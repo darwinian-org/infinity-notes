@@ -13,13 +13,18 @@ const cacheHeaders = {
 
 const app = new Hono<{Bindings: Env}>()
 
+const isAllowedOrigin = (origin: string, allowed: string[]): boolean =>
+  allowed.some((entry) =>
+    entry.startsWith('*.') ? origin.endsWith(entry.slice(1)) : entry === origin,
+  )
+
 app.use(
   '/api/*',
   cors({
     origin: (origin, c) => {
       const allowed = c.env.ALLOWED_ORIGINS?.split(',') || ['*']
       if (allowed.includes('*')) return origin || '*'
-      return origin && allowed.includes(origin) ? origin : ''
+      return origin && isAllowedOrigin(origin, allowed) ? origin : ''
     },
   }),
 )

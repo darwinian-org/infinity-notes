@@ -124,6 +124,28 @@ describe('worker API', () => {
     expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com')
   })
 
+  it('should allow exact and wildcard-subdomain origins when ALLOWED_ORIGINS is set', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/_catalog.json', JSON.stringify({books: []}))
+    const env = {ALLOWED_ORIGINS: 'https://ohmybeliefs.com,*.infinity-notes-96c.pages.dev'}
+
+    const exact = await request('/api/books', bucket, {
+      headers: {Origin: 'https://ohmybeliefs.com'},
+    }, env)
+    const preview = await request('/api/books', bucket, {
+      headers: {Origin: 'https://209410cd.infinity-notes-96c.pages.dev'},
+    }, env)
+    const denied = await request('/api/books', bucket, {
+      headers: {Origin: 'https://evil.example.com'},
+    }, env)
+
+    expect(exact.headers.get('access-control-allow-origin')).toBe('https://ohmybeliefs.com')
+    expect(preview.headers.get('access-control-allow-origin')).toBe(
+      'https://209410cd.infinity-notes-96c.pages.dev',
+    )
+    expect(denied.headers.get('access-control-allow-origin')).toBeNull()
+  })
+
   it('should use R2_PREFIX for all rebuild and read operations', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put(

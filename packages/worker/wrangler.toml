@@ -11,6 +11,7 @@ bucket_name = "carto-captures"
 R2_PREFIX = "infinity-notes/books"
 CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
 CHAT_MODEL = "glm-4.7"
+ALLOWED_ORIGINS = "https://ohmybeliefs.com,https://www.ohmybeliefs.com,*.infinity-notes-96c.pages.dev"
 
 [[ratelimits]]
 name = "CHAT_RATE_LIMITER"
