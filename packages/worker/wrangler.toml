@@ -9,6 +9,15 @@ bucket_name = "carto-captures"
 
 [vars]
 R2_PREFIX = "infinity-notes/books"
+CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
+CHAT_MODEL = "glm-4.7"
+
+[[ratelimits]]
+name = "CHAT_RATE_LIMITER"
+namespace_id = "1001"
+[ratelimits.simple]
+limit = 10
+period = 60
 
 [env.staging.vars]
 R2_PREFIX = "infinity-notes/staging/books"

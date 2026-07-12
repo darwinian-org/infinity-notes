@@ -1,0 +1,116 @@
+// ABOUTME: Tests the chat HTTP route: validation, rate limiting, wiring
+import {simulateReadableStream} from 'ai'
+import {MockLanguageModelV4} from 'ai/test'
+import {describe, expect, it, vi} from 'vitest'
+import app from '../index'
+import {FakeR2Bucket, seedBook} from '../test/fakes'
+import {clearContextCache} from './context'
+import {chatModel} from './model'
+
+vi.mock('./model', () => ({chatModel: vi.fn()}))
+
+const mockTextModel = () =>
+  new MockLanguageModelV4({
+    doStream: async () => ({
+      stream: simulateReadableStream({
+        chunks: [
+          {type: 'text-start', id: 't1'},
+          {type: 'text-delta', id: 't1', delta: 'Hello.'},
+          {type: 'text-end', id: 't1'},
+          {
+            type: 'finish',
+            finishReason: {unified: 'stop', raw: undefined},
+            usage: {
+              inputTokens: {total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined},
+              outputTokens: {total: 1, text: 1, reasoning: undefined},
+            },
+          },
+        ],
+      }),
+    }),
+  })
+
+const userBody = JSON.stringify({
+  messages: [{id: 'm1', role: 'user', parts: [{type: 'text', text: 'Hi'}]}],
+})
+
+const post = (bucket: FakeR2Bucket, body: string, env: object = {}) =>
+  app.request(
+    'http://worker.test/api/books/hofstadter/chat',
+    {method: 'POST', body, headers: {'content-type': 'application/json'}},
+    {NOTES_BUCKET: bucket as unknown as R2Bucket, ...env},
+  )
+
+const seededBucket = async () => {
+  clearContextCache()
+  const bucket = new FakeR2Bucket()
+  await seedBook(bucket)
+  await app.request(
+    'http://worker.test/api/books/hofstadter/rebuild',
+    {method: 'POST'},
+    {NOTES_BUCKET: bucket as unknown as R2Bucket},
+  )
+  return bucket
+}
+
+describe('chat route', () => {
+  it('should stream a chat response for a valid request', async () => {
+    vi.mocked(chatModel).mockReturnValue(mockTextModel())
+    const bucket = await seededBucket()
+
+    const response = await post(bucket, userBody)
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('x-vercel-ai-ui-message-stream')).toBe('v1')
+    expect(await response.text()).toContain('Hello.')
+  })
+
+  it('should reject malformed bodies', async () => {
+    const bucket = await seededBucket()
+
+    expect((await post(bucket, 'not json')).status).toBe(400)
+    expect((await post(bucket, JSON.stringify({messages: 'nope'}))).status).toBe(400)
+  })
+
+  it('should reject oversized conversations', async () => {
+    const bucket = await seededBucket()
+    const messages = Array.from({length: 41}, (_, index) => ({
+      id: `m${index}`,
+      role: 'user',
+      parts: [{type: 'text', text: 'x'}],
+    }))
+
+    const response = await post(bucket, JSON.stringify({messages}))
+
+    expect(response.status).toBe(400)
+  })
+
+  it('should reject conversations with too much text', async () => {
+    const bucket = await seededBucket()
+    const messages = [
+      {id: 'm1', role: 'user', parts: [{type: 'text', text: 'x'.repeat(8001)}]},
+    ]
+
+    const response = await post(bucket, JSON.stringify({messages}))
+
+    expect(response.status).toBe(400)
+  })
+
+  it('should return 404 for unknown books', async () => {
+    clearContextCache()
+    const bucket = new FakeR2Bucket()
+
+    const response = await post(bucket, userBody)
+
+    expect(response.status).toBe(404)
+  })
+
+  it('should return 429 when the rate limiter denies', async () => {
+    const bucket = await seededBucket()
+    const limiter = {limit: async () => ({success: false})}
+
+    const response = await post(bucket, userBody, {CHAT_RATE_LIMITER: limiter})
+
+    expect(response.status).toBe(429)
+  })
+})

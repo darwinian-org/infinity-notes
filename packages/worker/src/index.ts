@@ -1,6 +1,7 @@
 import {Hono} from 'hono'
 import {cors} from 'hono/cors'
 import {NotePreview, resolveNotePath} from '@infinity-notes/note-processor'
+import {chatRoute} from './chat/route'
 import {rebuildBook} from './indexer'
 import {r2Key, readJson} from './storage/r2'
 import {Env} from './types'
@@ -82,6 +83,8 @@ app.get('/api/books/:bookId/note/*', async (c) => {
 
   return c.json(resolvedNote, 200, cacheHeaders)
 })
+
+app.post('/api/books/:bookId/chat', chatRoute)
 
 app.post('/api/books/:bookId/rebuild', async (c) => {
   const started = Date.now()

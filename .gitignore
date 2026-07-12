@@ -21,3 +21,6 @@ examples/*
 !examples/README.md
 !examples/demo-basic/
 !examples/demo-basic/**
+
+.dev.vars
+**/.dev.vars
