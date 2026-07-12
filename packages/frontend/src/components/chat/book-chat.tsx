@@ -1,0 +1,89 @@
+// ABOUTME: Floating chat widget for book pages: collapsed circle bottom-left,
+// ABOUTME: expands to a panel (desktop) or bottom sheet (mobile)
+
+import React, {useState} from 'react'
+import {useNavigate} from 'react-router-dom'
+import {useChat} from '@ai-sdk/react'
+import clsx from 'clsx'
+import {PortalBody} from '../portal-body'
+import {useMediaQuery} from '../../helpers/use-media-query'
+import {singleNoteUrl} from '../../helpers/note-url'
+import {getBookChat} from './chat-store'
+import {ChatMessages} from './chat-messages'
+import {ChatComposer} from './chat-composer'
+
+interface Props {
+  bookId: string
+  starterQuestions?: string[]
+}
+
+export const BookChat: React.FC<Props> = ({bookId, starterQuestions = []}) => {
+  const [open, setOpen] = useState(false)
+  const isDesktop = useMediaQuery('(min-width: 768px)')
+  const navigate = useNavigate()
+  const {messages, sendMessage, status, stop} = useChat({chat: getBookChat(bookId)})
+
+  return (
+    <PortalBody>
+      {open ? (
+        <div
+          className={clsx(
+            'fixed z-40 flex flex-col overflow-hidden bg-white shadow-2xl ring-1 ring-gray-200',
+            isDesktop
+              ? 'bottom-4 left-4 h-[560px] w-[380px] rounded-xl'
+              : 'inset-x-0 bottom-0 h-[85dvh] rounded-t-xl',
+          )}
+        >
+          <div className="flex items-center justify-between border-b border-gray-200 px-4 py-2">
+            <span className="text-sm font-medium">Chat with this book</span>
+            <button
+              type="button"
+              aria-label="Close chat"
+              className="px-1 text-gray-400 hover:text-gray-700"
+              onClick={() => setOpen(false)}
+            >
+              ×
+            </button>
+          </div>
+          {messages.length === 0 ? (
+            <div className="flex flex-1 flex-col gap-2 p-4 text-sm text-gray-500">
+              <p>Ask anything about this book.</p>
+              {starterQuestions.map((question) => (
+                <button
+                  key={question}
+                  type="button"
+                  className="rounded-md border border-gray-200 px-3 py-2 text-left hover:bg-gray-50"
+                  onClick={() => sendMessage({text: question})}
+                >
+                  {question}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="flex-1 overflow-y-auto">
+              <ChatMessages
+                bookId={bookId}
+                messages={messages}
+                onNavigate={(path) => navigate(singleNoteUrl(bookId, path))}
+              />
+            </div>
+          )}
+          <ChatComposer
+            status={status}
+            onSend={(text) => sendMessage({text})}
+            onStop={stop}
+          />
+        </div>
+      ) : (
+        <button
+          type="button"
+          aria-label="Chat about this book"
+          onClick={() => setOpen(true)}
+          className="fixed bottom-4 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-gray-900 text-lg text-white shadow-lg hover:bg-gray-700"
+        >
+          ✳
+        </button>
+      )}
+    </PortalBody>
+  )
+}
