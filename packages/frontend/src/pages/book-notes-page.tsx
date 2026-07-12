@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react'
 import {getCachedNote, getCachedPreviews, populateNoteCache} from '../api/cache'
+import {BookChat} from '../components/chat/book-chat'
 import {Header} from '../components/header'
 import {Layout} from '../components/layout'
 import {Notes} from '../components/notes'
@@ -51,6 +52,13 @@ export const BookNotesPage: React.FC<Props> = ({bookId, notePaths}) => {
       ) : (
         <Notes bookId={bookId} initialNotes={notes} concepts={concepts} />
       )}
+      <BookChat
+        bookId={bookId}
+        starterQuestions={previews
+          .filter((preview) => preview.type === 'thread')
+          .slice(0, 3)
+          .map((preview) => `What is "${preview.title}" about?`)}
+      />
     </Layout>
   )
 }
