@@ -1,6 +1,7 @@
 name = "infinity-notes-api"
 main = "src/index.ts"
-compatibility_date = "2024-01-01"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
 
 [[r2_buckets]]
 binding = "NOTES_BUCKET"
@@ -8,6 +9,16 @@ bucket_name = "carto-captures"
 
 [vars]
 R2_PREFIX = "infinity-notes/books"
+CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
+CHAT_MODEL = "glm-4.7"
+ALLOWED_ORIGINS = "https://ohmybeliefs.com,https://www.ohmybeliefs.com,*.infinity-notes-96c.pages.dev"
+
+[[ratelimits]]
+name = "CHAT_RATE_LIMITER"
+namespace_id = "1001"
+[ratelimits.simple]
+limit = 10
+period = 60
 
 [env.staging.vars]
 R2_PREFIX = "infinity-notes/staging/books"

@@ -9,7 +9,7 @@ export const resolveApiBase = (
   return env.PROD ? PRODUCTION_API_BASE : '/api'
 }
 
-const API_BASE = resolveApiBase(import.meta.env)
+export const API_BASE = resolveApiBase(import.meta.env)
 
 const requireOk = async (response: Response): Promise<Response> => {
   if (!response.ok) {

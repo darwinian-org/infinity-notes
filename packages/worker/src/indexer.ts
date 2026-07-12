@@ -1,4 +1,9 @@
-import {BookMeta, buildBookIndex, parseNote} from '@infinity-notes/note-processor'
+import {
+  BookMeta,
+  buildBookIndex,
+  buildSearchIndex,
+  parseNote,
+} from '@infinity-notes/note-processor'
 import {listAllKeys, r2Key, readJson, readText, writeJson} from './storage/r2'
 import {Env} from './types'
 
@@ -46,6 +51,10 @@ export const rebuildBook = async (
   const index = buildBookIndex(rawNotes)
 
   await writeJson(bucket, r2Key(env, bookId, '_previews.json'), index.previews)
+  await bucket.put(
+    r2Key(env, bookId, '_search_index.json'),
+    buildSearchIndex(Object.values(index.notes)),
+  )
   await Promise.all(
     Object.entries(index.notes).map(([notePath, note]) =>
       writeJson(bucket, r2Key(env, bookId, '_notes', `${notePath}.json`), note),

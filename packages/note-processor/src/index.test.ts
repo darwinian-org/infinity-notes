@@ -1,13 +1,64 @@
 import {
+  Note,
   backlinkNames,
   buildBookIndex,
+  buildSearchIndex,
   getBreadcrumbChain,
   getConceptPreviews,
   hydrateNote,
+  loadSearchIndex,
   parseNote,
   resolveNotePath,
+  searchIndex,
 } from './index'
 import {describe, expect, it, vi} from 'vitest'
+
+describe('search index', () => {
+  const notes: Note[] = [
+    {
+      path: 'concepts/Zeugma',
+      title: 'Zeugma',
+      snippet: 'A word bridges unlike senses.',
+      type: 'concept',
+      markdown: '# Zeugma\n\nA figure of speech where one word yokes two thoughts.',
+      linkedFromNotes: [],
+    },
+    {
+      path: 'threads/Analogy',
+      title: 'Analogy as Core',
+      snippet: 'The engine of thought.',
+      type: 'thread',
+      markdown: '# Analogy as Core\n\nCategories grow through zeugma-like extension.',
+      linkedFromNotes: [],
+    },
+  ]
+
+  it('should round-trip through JSON and find notes by body-only terms', () => {
+    const index = loadSearchIndex(buildSearchIndex(notes))
+    const hits = searchIndex(index, 'yokes')
+
+    expect(hits).toEqual([
+      expect.objectContaining({path: 'concepts/Zeugma', title: 'Zeugma'}),
+    ])
+    expect(hits[0].score).toBeGreaterThan(0)
+  })
+
+  it('should rank title matches above body matches', () => {
+    const index = loadSearchIndex(buildSearchIndex(notes))
+    const hits = searchIndex(index, 'zeugma')
+
+    expect(hits.map((hit) => hit.path)).toEqual([
+      'concepts/Zeugma',
+      'threads/Analogy',
+    ])
+  })
+
+  it('should cap results at the given limit', () => {
+    const index = loadSearchIndex(buildSearchIndex(notes))
+
+    expect(searchIndex(index, 'zeugma', 1)).toHaveLength(1)
+  })
+})
 
 describe('parseNote', () => {
   it('should parse all book note frontmatter fields', () => {

@@ -1,6 +1,8 @@
 import {Hono} from 'hono'
 import {cors} from 'hono/cors'
 import {NotePreview, resolveNotePath} from '@infinity-notes/note-processor'
+import {clearContextCache} from './chat/context'
+import {chatRoute} from './chat/route'
 import {rebuildBook} from './indexer'
 import {r2Key, readJson} from './storage/r2'
 import {Env} from './types'
@@ -11,13 +13,18 @@ const cacheHeaders = {
 
 const app = new Hono<{Bindings: Env}>()
 
+const isAllowedOrigin = (origin: string, allowed: string[]): boolean =>
+  allowed.some((entry) =>
+    entry.startsWith('*.') ? origin.endsWith(entry.slice(1)) : entry === origin,
+  )
+
 app.use(
   '/api/*',
   cors({
     origin: (origin, c) => {
       const allowed = c.env.ALLOWED_ORIGINS?.split(',') || ['*']
       if (allowed.includes('*')) return origin || '*'
-      return origin && allowed.includes(origin) ? origin : ''
+      return origin && isAllowedOrigin(origin, allowed) ? origin : ''
     },
   }),
 )
@@ -83,9 +90,12 @@ app.get('/api/books/:bookId/note/*', async (c) => {
   return c.json(resolvedNote, 200, cacheHeaders)
 })
 
+app.post('/api/books/:bookId/chat', chatRoute)
+
 app.post('/api/books/:bookId/rebuild', async (c) => {
   const started = Date.now()
   const {noteCount} = await rebuildBook(c.env, c.req.param('bookId'))
+  clearContextCache()
 
   return c.json({
     success: true,

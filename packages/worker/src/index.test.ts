@@ -1,88 +1,7 @@
 import app from './index'
+import {loadSearchIndex, searchIndex} from '@infinity-notes/note-processor'
 import {describe, expect, it} from 'vitest'
-
-class FakeR2Object {
-  constructor(private readonly value: string) {}
-
-  async text() {
-    return this.value
-  }
-
-  async json<T>() {
-    return JSON.parse(this.value) as T
-  }
-}
-
-class FakeR2Bucket {
-  readonly objects = new Map<string, string>()
-  readonly getCalls: string[] = []
-
-  async get(key: string) {
-    this.getCalls.push(key)
-    const value = this.objects.get(key)
-    return value === undefined ? null : new FakeR2Object(value)
-  }
-
-  async put(key: string, value: string | ReadableStream | ArrayBuffer) {
-    if (typeof value !== 'string') throw new Error('FakeR2Bucket only supports strings')
-    this.objects.set(key, value)
-    return null
-  }
-
-  async list(options?: {prefix?: string; cursor?: string}) {
-    const keys = [...this.objects.keys()]
-      .filter((key) => key.startsWith(options?.prefix || ''))
-      .sort()
-    const cursor = options?.cursor ? Number(options.cursor) : 0
-    const page = keys.slice(cursor, cursor + 2)
-    const next = cursor + 2
-
-    return {
-      objects: page.map((key) => ({key})),
-      truncated: next < keys.length,
-      cursor: next < keys.length ? String(next) : undefined,
-    }
-  }
-}
-
-const seedBook = async (bucket: FakeR2Bucket) => {
-  await bucket.put(
-    'books/hofstadter/meta.json',
-    JSON.stringify({
-      id: 'hofstadter',
-      title: 'Surfaces and Essences',
-      authors: ['Douglas Hofstadter', 'Emmanuel Sander'],
-      description: 'Analogy as the fuel and fire of thinking',
-    }),
-  )
-  await bucket.put(
-    'books/hofstadter/notes/Welcome.md',
-    '# Welcome\n\nStart with [[Zeugma]] and [[Root Thread]].',
-  )
-  await bucket.put(
-    'books/hofstadter/notes/concepts/Zeugma.md',
-    `---
-title: Zeugma
-snippet: A word bridges unlike senses.
-type: concept
----
-
-# Zeugma
-`,
-  )
-  await bucket.put(
-    'books/hofstadter/notes/threads/Root Thread.md',
-    `---
-title: Root Thread
-type: thread
----
-
-# Root Thread
-
-Use [[Zeugma]].
-`,
-  )
-}
+import {FakeR2Bucket, seedBook} from './test/fakes'
 
 const request = (
   path: string,
@@ -129,6 +48,11 @@ describe('worker API', () => {
 
     const catalog = JSON.parse(bucket.objects.get('books/_catalog.json')!)
     expect(catalog.books).toEqual([expect.objectContaining({id: 'hofstadter', noteCount: 3})])
+
+    const searchIndexJson = bucket.objects.get('books/hofstadter/_search_index.json')
+    expect(searchIndexJson).toBeDefined()
+    const searchHits = searchIndex(loadSearchIndex(searchIndexJson!), 'zeugma')
+    expect(searchHits[0]).toEqual(expect.objectContaining({path: 'concepts/Zeugma'}))
   })
 
   it('should serve catalog, previews, concepts, and individual hydrated notes', async () => {
@@ -198,6 +122,28 @@ describe('worker API', () => {
       'public, max-age=3600, s-maxage=86400',
     )
     expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com')
+  })
+
+  it('should allow exact and wildcard-subdomain origins when ALLOWED_ORIGINS is set', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/_catalog.json', JSON.stringify({books: []}))
+    const env = {ALLOWED_ORIGINS: 'https://ohmybeliefs.com,*.infinity-notes-96c.pages.dev'}
+
+    const exact = await request('/api/books', bucket, {
+      headers: {Origin: 'https://ohmybeliefs.com'},
+    }, env)
+    const preview = await request('/api/books', bucket, {
+      headers: {Origin: 'https://209410cd.infinity-notes-96c.pages.dev'},
+    }, env)
+    const denied = await request('/api/books', bucket, {
+      headers: {Origin: 'https://evil.example.com'},
+    }, env)
+
+    expect(exact.headers.get('access-control-allow-origin')).toBe('https://ohmybeliefs.com')
+    expect(preview.headers.get('access-control-allow-origin')).toBe(
+      'https://209410cd.infinity-notes-96c.pages.dev',
+    )
+    expect(denied.headers.get('access-control-allow-origin')).toBeNull()
   })
 
   it('should use R2_PREFIX for all rebuild and read operations', async () => {
