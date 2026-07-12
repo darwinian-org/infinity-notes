@@ -18,10 +18,12 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.23",
     "@headlessui/react": "^1.7.19",
     "@infinity-notes/note-processor": "workspace:*",
     "@popperjs/core": "^2.11.8",
     "@vitejs/plugin-react": "^4.3.4",
+    "ai": "^7.0.22",
     "clsx": "^2.1.1",
     "katex": "^0.16.27",
     "marked": "^12.0.2",
