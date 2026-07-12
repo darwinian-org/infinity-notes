@@ -11,7 +11,7 @@ export const NoteBacklink: React.FC<Props> = ({bookId, path, onClick}) => {
   return (
     <NotePreview bookId={bookId} path={path}>
       <a className="text-blue-500" href={path} onClick={onClick}>
-        {path}
+        {path.split('/').pop()}
       </a>
     </NotePreview>
   )
