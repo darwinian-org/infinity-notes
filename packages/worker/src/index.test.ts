@@ -1,4 +1,5 @@
 import app from './index'
+import {loadSearchIndex, searchIndex} from '@infinity-notes/note-processor'
 import {describe, expect, it} from 'vitest'
 
 class FakeR2Object {
@@ -129,6 +130,11 @@ describe('worker API', () => {
 
     const catalog = JSON.parse(bucket.objects.get('books/_catalog.json')!)
     expect(catalog.books).toEqual([expect.objectContaining({id: 'hofstadter', noteCount: 3})])
+
+    const searchIndexJson = bucket.objects.get('books/hofstadter/_search_index.json')
+    expect(searchIndexJson).toBeDefined()
+    const searchHits = searchIndex(loadSearchIndex(searchIndexJson!), 'zeugma')
+    expect(searchHits[0]).toEqual(expect.objectContaining({path: 'concepts/Zeugma'}))
   })
 
   it('should serve catalog, previews, concepts, and individual hydrated notes', async () => {
