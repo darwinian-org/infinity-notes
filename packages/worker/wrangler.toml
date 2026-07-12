@@ -1,6 +1,7 @@
 name = "infinity-notes-api"
 main = "src/index.ts"
-compatibility_date = "2024-01-01"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
 
 [[r2_buckets]]
 binding = "NOTES_BUCKET"
