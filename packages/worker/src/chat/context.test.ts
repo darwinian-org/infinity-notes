@@ -66,4 +66,24 @@ describe('loadBookContext', () => {
 
     expect(await loadBookContext(envFor(bucket), 'nope')).toBeNull()
   })
+
+  it('should not serve a stale context after a rebuild', async () => {
+    clearContextCache()
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await rebuild(bucket)
+    const env = envFor(bucket)
+
+    const before = await loadBookContext(env, 'hofstadter')
+    expect(before?.previews).toHaveLength(3)
+
+    await bucket.put(
+      'books/hofstadter/notes/concepts/Analogy.md',
+      '---\ntitle: Analogy\ntype: concept\n---\n\n# Analogy\n',
+    )
+    await rebuild(bucket)
+
+    const after = await loadBookContext(env, 'hofstadter')
+    expect(after?.previews).toHaveLength(4)
+  })
 })

@@ -1,6 +1,7 @@
 import {Hono} from 'hono'
 import {cors} from 'hono/cors'
 import {NotePreview, resolveNotePath} from '@infinity-notes/note-processor'
+import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {rebuildBook} from './indexer'
 import {r2Key, readJson} from './storage/r2'
@@ -89,6 +90,7 @@ app.post('/api/books/:bookId/chat', chatRoute)
 app.post('/api/books/:bookId/rebuild', async (c) => {
   const started = Date.now()
   const {noteCount} = await rebuildBook(c.env, c.req.param('bookId'))
+  clearContextCache()
 
   return c.json({
     success: true,
