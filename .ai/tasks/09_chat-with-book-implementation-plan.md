@@ -7,7 +7,7 @@
 > superpowers:subagent-driven-development in-session) to implement this plan
 > task-by-task.
 
-**Status**: Planning
+**Status**: Completed
 **Created**: 2026-07-12
 **Updated**: 2026-07-12
 **Assigned**: Claude + Remy
@@ -1778,5 +1778,36 @@ present merge options per superpowers:finishing-a-development-branch.
 
 ## Notes
 
-(Record spike findings, API deviations, and decisions made during
-implementation here.)
+- Task 4 spike (2026-07-12): PASSED first try. `baseURL:
+  https://api.z.ai/api/anthropic/v1` + `authToken` (Bearer) + `glm-4.7`
+  streams and executes tools correctly via ai@7.0.22 / @ai-sdk/anthropic@4.0.12.
+  `instructions`, `isStepCount`, `inputSchema` confirmed as valid v7 API.
+  Usage reporting works (`inputTokenDetails.cacheReadTokens` present).
+  Spike script had to live inside `packages/worker/` (not the scratchpad)
+  for bare-specifier module resolution; deleted after the run, never
+  committed.
+- Implementation deviations from plan (all recorded 2026-07-12):
+  - `chatRoute` context typed as `Context<{Bindings: Env}, '/api/books/:bookId/chat'>`
+    so `c.req.param('bookId')` typechecks.
+  - Bumped `@cloudflare/workers-types` ships `RateLimit`; no local declaration
+    needed.
+  - Added beyond plan: rebuild now calls `clearContextCache()` — a warm
+    isolate otherwise served a stale index/previews after rebuild (found
+    during live smoke; covered by a regression test).
+  - `NoteBacklink` displays `path.split('/').pop()` instead of the full
+    path — chat citations use full paths (`[[concepts/Zeugma]]`) and read
+    poorly otherwise; no-op for existing short links.
+  - `useChat({chat: getBookChat(bookId)})` confirmed supported in
+    @ai-sdk/react 4.0.23 (`Chat` requires an explicit `UIMessage` type
+    argument); primary store approach used, no fallback needed.
+  - CORS: `ALLOWED_ORIGINS` gained `*.` wildcard-suffix matching so Pages
+    preview deployments keep working; prod value set in `[vars]`
+    (domain is ohmybeliefs.com — the plan text had a typo).
+  - `MockLanguageModelV4` chunk shapes from the research were correct as
+    documented; tool-loop tested via the call-counter closure.
+- Deployment evidence (2026-07-12): worker version 536a0e78 with
+  CHAT_RATE_LIMITER binding; all 12 books rebuilt (search indexes written);
+  prod chat smoke streamed 169 text deltas over 3 steps with 3 executed
+  tool calls; CORS verified (evil origin denied, site origin allowed);
+  Pages deployment fc7a8db7 live on ohmybeliefs.com with the chat widget
+  in the active bundle.
