@@ -3,6 +3,7 @@ import {cors} from 'hono/cors'
 import {NotePreview, resolveNotePath} from '@infinity-notes/note-processor'
 import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
+import {missingConfig} from './config'
 import {rebuildBook} from './indexer'
 import {r2Key, readJson} from './storage/r2'
 import {Env} from './types'
@@ -26,6 +27,13 @@ app.use(
       if (allowed.includes('*')) return origin || '*'
       return origin && isAllowedOrigin(origin, allowed) ? origin : ''
     },
+  }),
+)
+
+app.get('/api/health', (c) =>
+  c.json({
+    status: 'ok',
+    chat: missingConfig(c.env, 'chat').length ? 'unconfigured' : 'ready',
   }),
 )
 

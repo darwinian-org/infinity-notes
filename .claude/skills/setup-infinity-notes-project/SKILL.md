@@ -10,13 +10,23 @@ description: Use when creating a new infinity notes project, scaffolding from th
 Infinity Notes runs as three packages:
 
 - **note-processor** — Pure logic for parsing, linking, and hydrating notes (no I/O)
-- **worker** — Hono server on Cloudflare Workers, reads/writes markdown in R2
+- **worker** — Hono server on Cloudflare Workers; reads book content from R2
+  and writes generated artifacts during rebuild
 - **frontend** — Vite React SPA served via Cloudflare Pages
 
-The CLI (`create-infinity-notes`) scaffolds two things:
+The current CLI (`create-infinity-notes`) scaffolds a **book**: a content
+directory with metadata, starter notes, and an upload script. The shared
+monorepo provides the Worker and frontend platform.
 
-1. **Platform** — The full worker + frontend monorepo (first-time infrastructure setup)
-2. **Book** — A content directory with metadata, starter notes, and an upload script
+## Chat runtime configuration
+
+The Worker serves streaming book chat at `POST /api/books/:bookId/chat`. The
+authoritative runtime configuration is `packages/worker/src/config.ts`
+(`PLATFORM_CONFIG`): enable `nodejs_compat`, use a compatibility date of at
+least `2026-06-01`, set production `ALLOWED_ORIGINS`, configure the production
+`CHAT_RATE_LIMITER` binding, and set `CHAT_API_KEY` with Wrangler. Optional
+`CHAT_API_BASE_URL` and `CHAT_MODEL` have manifest defaults. `GET /api/health`
+reports chat readiness without exposing values. CORS is not authorization.
 
 Notes are organized into two optional subdirectories under `notes/`:
 - **`concepts/`** — atomic, reusable knowledge entries (definitions, terms, mechanisms)
@@ -29,6 +39,11 @@ Flat notes in `notes/` root (like `Welcome.md` and `About.md`) work as standalon
 ## Scaffolding
 
 ### Scaffold a platform
+
+> **Status: Planned — not yet implemented.** `create-infinity-notes` has no
+> `platform` mode today. The design below is tracked in
+> `.ai/tasks/02_cli_create-infinity-notes-redesign.md`; deploy the shared
+> worker/frontend monorepo directly instead.
 
 ```bash
 npx create-infinity-notes platform
@@ -113,7 +128,7 @@ my-infinity-notes/
 ### Scaffold a book
 
 ```bash
-npx create-infinity-notes book
+npx create-infinity-notes
 ```
 
 **Interactive prompts:**
@@ -123,7 +138,7 @@ npx create-infinity-notes book
 ? Book title: Surfaces and Essences
 ? Authors (comma-separated): Douglas Hofstadter, Emmanuel Sander
 ? Description: Analogy as the fuel and fire of thinking
-? API URL for your platform: https://api.notes.example.com
+? R2 key prefix (default: books): books
 ```
 
 **Output:**
@@ -143,6 +158,9 @@ surfaces-and-essences/
 ```
 
 ### Scaffold a book translation
+
+> **Status: Planned — not yet implemented.** The current scaffold has no
+> language option and the Worker has no multilingual storage or routing.
 
 ```bash
 npx create-infinity-notes book --lang ko
@@ -177,7 +195,10 @@ No `meta.json` is created — the language entry is added to the existing book's
 
 ### No subcommand
 
-Running `npx create-infinity-notes` without a subcommand prompts for a choice:
+> **Status: Planned — not yet implemented.** The subcommand chooser below does
+> not ship. Running `npx create-infinity-notes` creates a book directly.
+
+The planned CLI behavior is:
 
 ```
 Welcome to create-infinity-notes!
@@ -193,6 +214,9 @@ Welcome to create-infinity-notes!
 
 ### Platform tokens
 
+> **Status: Planned — not yet implemented.** These platform tokens are not
+> emitted by the current book-only scaffold.
+
 | Token | Where it appears | Source |
 |---|---|---|
 | `__PLATFORM_NAME__` | Root `package.json` name | Platform name prompt |
@@ -207,9 +231,10 @@ Welcome to create-infinity-notes!
 |---|---|---|
 | `__BOOK_ID__` | `meta.json` id, `upload.sh` BOOK_ID | Book ID prompt |
 | `__BOOK_TITLE__` | `meta.json` title, `Welcome.md` title/content, `About.md` | Book title prompt |
-| `__BOOK_AUTHORS__` | `meta.json` authors array, `Welcome.md`, `About.md` | Authors prompt |
+| `__BOOK_AUTHORS_JSON__` | `meta.json` authors array | Authors prompt |
+| `__BOOK_AUTHORS_TEXT__` | `Welcome.md`, `About.md` | Authors prompt |
 | `__BOOK_DESCRIPTION__` | `meta.json` description | Description prompt |
-| `__API_URL__` | `upload.sh` API_URL default | API URL prompt |
+| `__R2_PREFIX__` | `upload.sh` R2_PREFIX default | R2 key prefix prompt |
 
 ### Verify interpolation
 
@@ -219,7 +244,7 @@ grep -r "__PLATFORM_NAME__\|__R2_BUCKET__\|__R2_PREFIX__\|__FRONTEND_DOMAIN__\|_
   my-infinity-notes/ && echo "FAIL: placeholders remain" || echo "PASS"
 
 # Book
-grep -r "__BOOK_ID__\|__BOOK_TITLE__\|__BOOK_AUTHORS__\|__BOOK_DESCRIPTION__\|__API_URL__" \
+grep -r "__BOOK_ID__\|__BOOK_TITLE__\|__BOOK_AUTHORS_JSON__\|__BOOK_AUTHORS_TEXT__\|__BOOK_DESCRIPTION__\|__R2_PREFIX__" \
   surfaces-and-essences/ && echo "FAIL: placeholders remain" || echo "PASS"
 ```
 
@@ -229,9 +254,13 @@ grep -r "__BOOK_ID__\|__BOOK_TITLE__\|__BOOK_AUTHORS__\|__BOOK_DESCRIPTION__\|__
 
 ### Platform
 
+> **Status: Planned — not yet implemented.** The current platform is the
+> shared monorepo. When scaffolding lands, it must use `CHAT_API_KEY`, not
+> `API_TOKEN`, and include the chat configuration above.
+
 ```bash
 cd my-infinity-notes && npm install
-cd worker && wrangler secret put API_TOKEN
+cd worker && wrangler secret put CHAT_API_KEY
 cd worker && wrangler deploy
 cd frontend && npm run build    # Deploy dist/ to Cloudflare Pages
 ```
@@ -245,7 +274,10 @@ The `concepts/` and `threads/` directories are already created. Write notes
 there following the format below, then upload:
 
 ```bash
-API_TOKEN=your-token bash upload.sh
+INFINITY_NOTES_BUCKET=<bucket> \
+INFINITY_NOTES_R2_PREFIX=<prefix> \
+INFINITY_NOTES_WORKER_URL=https://api.example.com \
+bash upload.sh
 ```
 
 ---
@@ -330,21 +362,37 @@ indexer rebuilds each language independently.
 
 ### upload.sh (generated by book scaffold)
 
-The upload script uses the Worker's HTTP API with bearer token auth:
+The upload script uploads raw content directly to R2, then calls
+`POST /api/books/:bookId/rebuild`. It uses no bearer token:
 
 ```bash
-API_TOKEN=your-token bash upload.sh
+INFINITY_NOTES_BUCKET=<bucket> \
+INFINITY_NOTES_R2_PREFIX=<prefix> \
+INFINITY_NOTES_WORKER_URL=https://api.example.com \
+bash upload.sh
 ```
 
 The script:
-1. Uploads `meta.json` via `PUT /api/books/:bookId/meta`
-2. Uploads each `.md` file via `PUT /api/books/:bookId/notes/:path`
-3. Triggers `POST /api/books/:bookId/rebuild` to recompute the index
+1. Uploads `meta.json` directly to R2
+2. Uploads each `.md` file directly to R2
+3. Triggers `POST /api/books/:bookId/rebuild` to recompute previews, hydrated
+   notes, the catalog, and `_search_index.json`
 
-For translations, the generated `upload.sh` includes `LANG=ko` and passes
-`?lang=ko` to all API calls.
+After rebuild, verify the derived index and readiness:
+
+```bash
+wrangler r2 object get --remote \
+  "$INFINITY_NOTES_BUCKET/$INFINITY_NOTES_R2_PREFIX/$BOOK_ID/_search_index.json" \
+  --pipe > /dev/null
+curl -fsS "$INFINITY_NOTES_WORKER_URL/api/books/$BOOK_ID/previews" > /dev/null
+curl -fsS "$INFINITY_NOTES_WORKER_URL/api/health"
+```
 
 ### API endpoints (write, auth required)
+
+> **Status: Planned — not yet implemented.** The write API and bearer
+> `API_TOKEN` below are design work, not deployed behavior. Use `upload.sh`
+> above for current uploads.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -358,6 +406,11 @@ For translations, the generated `upload.sh` includes `LANG=ko` and passes
 | `POST` | `/api/books/:bookId/rebuild` | Rebuild the pre-computed index |
 
 ### API endpoints (read, public)
+
+> **Status: Planned — not yet implemented.** The language query behavior and
+> raw-markdown route below are not in the deployed Worker. The current public
+> routes are `/api/books`, previews, concepts, one hydrated note,
+> `POST /rebuild`, and `POST /chat`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -515,6 +568,10 @@ Thread notes with a `parent` field display a breadcrumb trail above the title: `
 Notes with a `type` field display a subtle badge ("concept" or "thread") near the title for orientation.
 
 ### Language Selector
+
+> **Status: Planned — not yet implemented.** The current frontend has no
+> language toggle and the Worker does not accept `?lang=`.
+
 Multilingual books show a language toggle in the header (e.g., `[EN] [KO]`). Switching languages re-fetches content for the current note. If a note isn't translated, the default language is shown with a "not yet translated" indicator.
 
 ### Multi-Book Selector
@@ -523,6 +580,10 @@ The frontend home page lists all available books. Each book card shows title, au
 ---
 
 ## Frontend URL Structure
+
+> **Status: Planned — not yet implemented for multilingual paths.** The
+> current frontend supports the non-language book and note paths below; ignore
+> `?lang=` examples until multilingual support ships.
 
 ```
 /                                              # Book selector
@@ -538,13 +599,17 @@ The frontend home page lists all available books. Each book card shows title, au
 
 ```bash
 # Terminal 1: Start the Hono worker locally
-cd packages/worker && wrangler dev
+pnpm --filter @infinity-notes/worker dev
 
 # Terminal 2: Start the Vite frontend (proxies /api to localhost:8787)
-cd packages/frontend && npm run dev
+pnpm --filter @infinity-notes/frontend dev
 
 # Terminal 3: Upload notes and rebuild
-cd my-book && API_URL=http://localhost:8787 API_TOKEN=dev-token bash upload.sh
+cd my-book && \
+  INFINITY_NOTES_BUCKET=<bucket> \
+  INFINITY_NOTES_R2_PREFIX=<prefix> \
+  INFINITY_NOTES_WORKER_URL=http://localhost:8787 \
+  bash upload.sh
 ```
 
 ---

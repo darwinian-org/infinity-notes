@@ -2,12 +2,13 @@
 
 import {createAnthropic} from '@ai-sdk/anthropic'
 import type {LanguageModel} from 'ai'
+import {configValue} from '../config'
 import {Env} from '../types'
 
 export const chatModel = (env: Env): LanguageModel => {
   const provider = createAnthropic({
-    baseURL: env.CHAT_API_BASE_URL ?? 'https://api.z.ai/api/anthropic/v1',
+    baseURL: configValue(env, 'CHAT_API_BASE_URL')!,
     authToken: env.CHAT_API_KEY,
   })
-  return provider(env.CHAT_MODEL ?? 'glm-4.7')
+  return provider(configValue(env, 'CHAT_MODEL')!)
 }

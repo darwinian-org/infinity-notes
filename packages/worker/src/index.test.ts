@@ -2,12 +2,13 @@ import app from './index'
 import {loadSearchIndex, searchIndex} from '@infinity-notes/note-processor'
 import {describe, expect, it} from 'vitest'
 import {FakeR2Bucket, seedBook} from './test/fakes'
+import type {Env} from './types'
 
 const request = (
   path: string,
   bucket: FakeR2Bucket,
   init?: RequestInit,
-  env?: Partial<{R2_PREFIX: string; ALLOWED_ORIGINS: string}>,
+  env?: Partial<Omit<Env, 'NOTES_BUCKET'>>,
 ) => {
   return app.request(`http://worker.test${path}`, init, {
     NOTES_BUCKET: bucket as unknown as R2Bucket,
@@ -16,6 +17,20 @@ const request = (
 }
 
 describe('worker API', () => {
+  it('should report whether chat is configured', async () => {
+    const bucket = new FakeR2Bucket()
+
+    const ready = await request('/api/health', bucket, undefined, {CHAT_API_KEY: 'key'})
+    const unconfigured = await request('/api/health', bucket)
+
+    expect(ready.status).toBe(200)
+    await expect(ready.json()).resolves.toMatchObject({status: 'ok', chat: 'ready'})
+    await expect(unconfigured.json()).resolves.toMatchObject({
+      status: 'ok',
+      chat: 'unconfigured',
+    })
+  })
+
   it('should rebuild a book into previews, hydrated notes, metadata, and catalog', async () => {
     const bucket = new FakeR2Bucket()
     await seedBook(bucket)

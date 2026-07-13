@@ -3,6 +3,7 @@
 
 import type {Context} from 'hono'
 import type {UIMessage} from 'ai'
+import {missingConfig} from '../config'
 import {Env} from '../types'
 import {loadBookContext} from './context'
 import {chatModel} from './model'
@@ -29,6 +30,14 @@ const parseMessages = (body: unknown): UIMessage[] | null => {
 export const chatRoute = async (
   c: Context<{Bindings: Env}, '/api/books/:bookId/chat'>,
 ) => {
+  const missing = missingConfig(c.env, 'chat')
+  if (missing.length) {
+    return c.json(
+      {error: {message: `chat is not configured: missing ${missing.join(', ')}`}},
+      503,
+    )
+  }
+
   const body = await c.req.json().catch(() => null)
   const messages = parseMessages(body)
   if (!messages) return c.json({error: {message: 'invalid chat request'}}, 400)

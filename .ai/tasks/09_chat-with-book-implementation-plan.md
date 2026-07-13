@@ -14,6 +14,8 @@
 **Priority**: High
 **Dependencies**: .ai/analyses/05_chat-with-book-architecture.md (approved)
 **References**: [.ai/analyses/05_chat-with-book-architecture.md, .ai/analyses/02_update-deployment-recipe.md, packages/worker/src/index.ts, packages/worker/src/indexer.ts, packages/note-processor/src/index.ts, packages/frontend/src/pages/book-notes-page.tsx, https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0, https://ai-sdk.dev/docs/ai-sdk-core/testing, https://docs.z.ai/guides/llm/glm-4.7]
+**Follow-up**: The post-implementation provisioning hardening work is planned
+in `.ai/tasks/09_addendum01_platform-provisioning-stability.md`.
 
 ---
 
@@ -41,17 +43,17 @@ persistence, no vector search, no feed-page chat).
 
 ## Success Criteria
 
-- [ ] `POST /api/books/:bookId/rebuild` writes `_search_index.json`; loading
+- [x] `POST /api/books/:bookId/rebuild` writes `_search_index.json`; loading
       it finds notes by body-only terms
-- [ ] `POST /api/books/:bookId/chat` streams a UI-message SSE response,
+- [x] `POST /api/books/:bookId/chat` streams a UI-message SSE response,
       calls tools against the index/R2, and enforces input/rate caps
-- [ ] Widget: circle bottom-left on book pages → expands to panel (desktop)
+- [x] Widget: circle bottom-left on book pages → expands to panel (desktop)
       / bottom sheet (mobile); streams answers; `[[citations]]` are clickable
       and navigate to notes; conversation survives note navigation within a
       book; resets on reload (ephemeral)
-- [ ] All existing tests still pass after the `nodejs_compat` bump
-- [ ] `pnpm verify` passes at every commit
-- [ ] Live E2E smoke against z.ai succeeds locally and in production
+- [x] All existing tests still pass after the `nodejs_compat` bump
+- [x] `pnpm verify` passes at every commit
+- [x] Live E2E smoke against z.ai succeeds locally and in production
 
 ## Verified API facts the implementer must not "correct"
 
@@ -1706,7 +1708,7 @@ git commit -m "Mount book chat on note pages"
 ### Task 14: Production config, deploy, prod smoke, docs
 
 **Step 1: Production CORS** — in `wrangler.toml` production env vars, set
-`ALLOWED_ORIGINS = "https://ohmybelieves.com"` (add the Pages preview origin
+`ALLOWED_ORIGINS = "https://ohmybeliefs.com"` (add the Pages preview origin
 if needed). Dev stays permissive.
 
 **Step 2: Secret** (Remy runs, or with his auth):
@@ -1729,7 +1731,7 @@ done
 `packages/frontend/dist`).
 
 **Step 5: Production E2E smoke** (real APIs, no mocks): on
-ohmybelieves.com, open a book, ask a question whose answer lives in a
+ohmybeliefs.com, open a book, ask a question whose answer lives in a
 specific note; verify grounded streamed answer + working citation link +
 429 behavior by hammering >10 requests/min (optional).
 
