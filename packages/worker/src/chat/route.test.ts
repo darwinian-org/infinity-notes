@@ -38,7 +38,7 @@ const post = (bucket: FakeR2Bucket, body: string, env: object = {}) =>
   app.request(
     'http://worker.test/api/books/hofstadter/chat',
     {method: 'POST', body, headers: {'content-type': 'application/json'}},
-    {NOTES_BUCKET: bucket as unknown as R2Bucket, ...env},
+    {NOTES_BUCKET: bucket as unknown as R2Bucket, CHAT_API_KEY: 'test-key', ...env},
   )
 
 const seededBucket = async () => {
@@ -54,6 +54,22 @@ const seededBucket = async () => {
 }
 
 describe('chat route', () => {
+  it('should return 503 when chat configuration is missing', async () => {
+    vi.mocked(chatModel).mockReturnValue(mockTextModel())
+    const bucket = await seededBucket()
+
+    const response = await app.request(
+      'http://worker.test/api/books/hofstadter/chat',
+      {method: 'POST', body: userBody, headers: {'content-type': 'application/json'}},
+      {NOTES_BUCKET: bucket as unknown as R2Bucket},
+    )
+
+    expect(response.status).toBe(503)
+    await expect(response.json()).resolves.toMatchObject({
+      error: {message: expect.stringContaining('CHAT_API_KEY')},
+    })
+  })
+
   it('should stream a chat response for a valid request', async () => {
     vi.mocked(chatModel).mockReturnValue(mockTextModel())
     const bucket = await seededBucket()
