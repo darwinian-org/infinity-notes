@@ -33,7 +33,7 @@ describe('integration: copyTemplate with real template', () => {
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'notes/concepts/.gitkeep'))).toBe(true)
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'notes/threads/.gitkeep'))).toBe(true)
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'upload.sh'))).toBe(true)
-    expect(fs.existsSync(path.join(OUTPUT_DIR, 'wrangler.toml'))).toBe(true)
+    expect(fs.existsSync(path.join(OUTPUT_DIR, 'wrangler.toml'))).toBe(false)
 
     // Interpolation worked
     const meta = JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, 'meta.json'), 'utf8'))
@@ -53,9 +53,6 @@ describe('integration: copyTemplate with real template', () => {
     expect(upload).toContain('wrangler r2 object put --remote')
     expect(upload).toContain('$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json')
     expect(fs.statSync(path.join(OUTPUT_DIR, 'upload.sh')).mode & 0o111).toBeTruthy()
-
-    const wrangler = fs.readFileSync(path.join(OUTPUT_DIR, 'wrangler.toml'), 'utf8')
-    expect(wrangler).toContain('R2_PREFIX = "content/books"')
 
     // No leftover placeholders anywhere
     const allFiles = getAllFiles(OUTPUT_DIR)
