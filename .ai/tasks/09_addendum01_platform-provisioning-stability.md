@@ -8,7 +8,7 @@
 > task-by-task. TDD is mandatory: failing test first, minimal code to pass,
 > refactor green.
 
-**Status**: Ready for implementation
+**Status**: Completed
 **Created**: 2026-07-12
 **Updated**: 2026-07-12
 **Assigned**: Claude + Remy
@@ -43,24 +43,24 @@ CLI-redesign task.
 
 ## Success Criteria
 
-- [ ] `packages/worker/src/config.ts` is the single enumerated source of
+- [x] `packages/worker/src/config.ts` is the single enumerated source of
       platform config; `missingConfig(env, scope)` derives from it.
-- [ ] `POST /api/books/:id/chat` returns 503 (naming missing keys, not values)
+- [x] `POST /api/books/:id/chat` returns 503 (naming missing keys, not values)
       when chat config is absent; content routes still 200.
-- [ ] `GET /api/health` reports `{status, chat: 'ready'|'unconfigured'}`.
-- [ ] A worker test fails if `wrangler.toml` drops `nodejs_compat`, has an old
+- [x] `GET /api/health` reports `{status, chat: 'ready'|'unconfigured'}`.
+- [x] A worker test fails if `wrangler.toml` drops `nodejs_compat`, has an old
       compat date, or omits a manifest-required/production var or binding from
       its correct Wrangler table.
-- [ ] The book template no longer ships vestigial worker config;
+- [x] The book template no longer ships vestigial worker config;
       `packages/worker/.dev.vars.example` documents `CHAT_API_KEY`.
-- [ ] Both skill homes document the real chat/CORS/compat surface (pointing at
+- [x] Both skill homes document the real chat/CORS/compat surface (pointing at
       the manifest) and mark platform-mode / write-API / multilingual as
       "Planned — not yet implemented"; card mirror synced; skills validate.
-- [ ] `deploy-book` and the deployment recipe include a post-rebuild
+- [x] `deploy-book` and the deployment recipe include a post-rebuild
       search-index verification step.
-- [ ] `02_cli_create-infinity-notes-redesign.md` records the chat/config/CORS
+- [x] `02_cli_create-infinity-notes-redesign.md` records the chat/config/CORS
       requirements a future platform scaffold must include.
-- [ ] `pnpm verify` passes at every commit.
+- [x] `pnpm verify` passes at every commit.
 
 ## Verified facts the implementer must not "correct"
 
@@ -911,5 +911,17 @@ skills-repo commit is separate and pushes to its own remote.
 
 ## Notes
 
-(Record the Task 5 template decision, any script-name specifics for the
-external repo, and API deviations here during implementation.)
+- Task 5 decision: deleted the book template `wrangler.toml`. `upload.sh`
+  supplies the R2 object path directly, and Wrangler 4 supports that operation
+  without a project config.
+- External skills validation and card sync use `node scripts/validate-skills.mjs`
+  and `node scripts/sync-card-skills.mjs --check`; both passed. Repository-wide
+  Markdown lint remains blocked by pre-existing errors in the external repo's
+  unrelated untracked `.ai/tasks/migrate-enrichment-to-meta-json.md`; the four
+  modified skills lint cleanly.
+- Local Worker smoke: health returned `{status: 'ok', chat: 'ready'}`, the
+  configured CORS origin was allowed, and a valid chat-shaped unknown-book
+  request returned 404 without calling the model.
+- Deployed Worker version `4ff4e135-0154-40cd-b9b3-f376a3ae1aa2`: health,
+  CORS allow/deny behavior, R2 search-index retrieval, and a real streamed
+  grounded chat answer with citations all passed.

@@ -517,6 +517,30 @@ from the normal `upload.sh` rebuild step. `ALLOWED_ORIGINS` supports
 `*.domain` entries that match any subdomain, which keeps Pages preview
 deployments working.
 
+### Post-rebuild index and readiness check
+
+The authoritative runtime requirements are in
+`packages/worker/src/config.ts` (`PLATFORM_CONFIG`). After a rebuild, verify
+that the index artifact exists in R2, the public book serves, and chat reports
+its configuration state:
+
+```bash
+BOOK_ID=<book-id>
+BUCKET=carto-captures
+R2_PREFIX=infinity-notes/books
+WORKER_URL=https://infinity-notes-api.dev-726.workers.dev
+
+cd /Users/pureicis/dev/infinity-notes/packages/worker
+wrangler r2 object get --remote \
+  "$BUCKET/$R2_PREFIX/$BOOK_ID/_search_index.json" --pipe > /dev/null
+curl -fsS "$WORKER_URL/api/books/$BOOK_ID/previews" > /dev/null
+curl -fsS "$WORKER_URL/api/health"
+```
+
+`/api/health` returns `{"chat":"ready"}` when `CHAT_API_KEY` is configured
+and `{"chat":"unconfigured"}` otherwise. `ALLOWED_ORIGINS` is a browser
+allow-list when configured; it is not an authorization control.
+
 ---
 
 ## When Cleanup Is Required
