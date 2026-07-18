@@ -5,7 +5,7 @@ import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
 import {rebuildBook} from './indexer'
-import {r2Key, readJson} from './storage/r2'
+import {getObject, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
 const cacheHeaders = {
@@ -96,6 +96,42 @@ app.get('/api/books/:bookId/note/*', async (c) => {
   if (!resolvedNote) return c.json({error: {message: 'unknown note'}}, 404)
 
   return c.json(resolvedNote, 200, cacheHeaders)
+})
+
+const assetContentTypes: Record<string, string> = {
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  svg: 'image/svg+xml',
+  webp: 'image/webp',
+  avif: 'image/avif',
+}
+
+app.get('/api/books/:bookId/assets/*', async (c) => {
+  const bookId = c.req.param('bookId')
+  const prefix = `/api/books/${bookId}/assets/`
+  const assetPath = decodeURIComponent(new URL(c.req.url).pathname.slice(prefix.length))
+  const object = await getObject(
+    c.env.NOTES_BUCKET,
+    r2Key(c.env, bookId, 'assets', assetPath),
+  )
+
+  if (!object) return c.json({error: {message: 'unknown asset'}}, 404)
+
+  const extension = assetPath.split('.').pop()?.toLowerCase() || ''
+
+  return new Response(object.body, {
+    headers: {
+      ...cacheHeaders,
+      'Content-Type':
+        object.httpMetadata?.contentType ||
+        assetContentTypes[extension] ||
+        'application/octet-stream',
+      ETag: object.httpEtag,
+      'X-Content-Type-Options': 'nosniff',
+    },
+  })
 })
 
 app.post('/api/books/:bookId/chat', chatRoute)

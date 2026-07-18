@@ -23,6 +23,13 @@ export const listAllKeys = async (bucket: R2Bucket, prefix: string): Promise<str
   return keys
 }
 
+export const getObject = async (
+  bucket: R2Bucket,
+  key: string,
+): Promise<R2ObjectBody | null> => {
+  return bucket.get(key)
+}
+
 export const readText = async (bucket: R2Bucket, key: string): Promise<string | null> => {
   const object = await bucket.get(key)
   return object ? await object.text() : null
