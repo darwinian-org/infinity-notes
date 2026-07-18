@@ -15,6 +15,23 @@ find notes -name '*.md' | while read -r file; do
   wrangler r2 object put --remote "$BUCKET/$key" --file "$file"
 done
 
+if [ -d assets ]; then
+  echo "Uploading assets to R2..."
+  find assets -type f ! -name '.gitkeep' | while read -r file; do
+    key="$R2_PREFIX/$BOOK_ID/$file"
+    case "$file" in
+      *.png) content_type="image/png" ;;
+      *.jpg|*.jpeg) content_type="image/jpeg" ;;
+      *.gif) content_type="image/gif" ;;
+      *.svg) content_type="image/svg+xml" ;;
+      *.webp) content_type="image/webp" ;;
+      *.avif) content_type="image/avif" ;;
+      *) content_type="application/octet-stream" ;;
+    esac
+    wrangler r2 object put --remote "$BUCKET/$key" --file "$file" --content-type "$content_type"
+  done
+fi
+
 echo "Triggering rebuild..."
 curl -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
 

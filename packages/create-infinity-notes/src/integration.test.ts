@@ -32,6 +32,7 @@ describe('integration: copyTemplate with real template', () => {
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'notes/About.md'))).toBe(true)
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'notes/concepts/.gitkeep'))).toBe(true)
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'notes/threads/.gitkeep'))).toBe(true)
+    expect(fs.existsSync(path.join(OUTPUT_DIR, 'assets/.gitkeep'))).toBe(true)
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'upload.sh'))).toBe(true)
     expect(fs.existsSync(path.join(OUTPUT_DIR, 'wrangler.toml'))).toBe(false)
 
@@ -52,6 +53,8 @@ describe('integration: copyTemplate with real template', () => {
     expect(upload).toContain('R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-content/books}"')
     expect(upload).toContain('wrangler r2 object put --remote')
     expect(upload).toContain('$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json')
+    expect(upload).toContain("find assets -type f ! -name '.gitkeep'")
+    expect(upload).toContain('--content-type "$content_type"')
     expect(fs.statSync(path.join(OUTPUT_DIR, 'upload.sh')).mode & 0o111).toBeTruthy()
 
     // No leftover placeholders anywhere

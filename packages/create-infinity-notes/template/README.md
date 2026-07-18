@@ -9,7 +9,14 @@ This directory contains content for the shared Infinity Notes Vite + Hono + R2 d
 - `notes/About.md` - source and navigation guide
 - `notes/concepts/` - concept notes
 - `notes/threads/` - argument thread notes
+- `assets/` - images and other binary files referenced from notes
 - `upload.sh` - uploads content to R2 and triggers rebuild
+
+## Images
+
+Put image files in `assets/` and reference them from notes with standard
+markdown: `![A diagram](assets/diagram.png)`. `upload.sh` uploads them with
+the matching content type, and the platform serves them per book.
 
 ## Upload
 
