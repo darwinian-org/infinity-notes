@@ -109,6 +109,36 @@ Second useful sentence.
     expect(note.parent).toBe('Parent Thread')
   })
 
+  it('should replace image references with their alt text in generated snippets', () => {
+    const note = parseNote(
+      'concepts/Value',
+      `# Value
+
+![Value circulation diagram](assets/value-circulation.png)
+
+Capital moves in cycles.
+`,
+    )
+
+    expect(note.snippet).toBe('Value circulation diagram Capital moves in cycles.')
+  })
+
+  it('should drop image references without alt text from generated snippets', () => {
+    const note = parseNote(
+      'concepts/Value',
+      `# Value
+
+![](assets/fig.png)
+
+Capital moves in cycles.
+
+A second sentence.
+`,
+    )
+
+    expect(note.snippet).toBe('Capital moves in cycles. A second sentence.')
+  })
+
   it('should omit undefined optional fields so notes serialize through JSON', () => {
     const note = parseNote('Welcome', '# Welcome\n\nStart here.')
 

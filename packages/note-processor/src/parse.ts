@@ -4,6 +4,7 @@ import {Note} from './types'
 export const markdownToSnippet = (markdown: string): string => {
   return markdown
     .replace(/^#.+$/gm, '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .split('\n')
     .filter((line) => line.trim())
     .slice(0, 2)
