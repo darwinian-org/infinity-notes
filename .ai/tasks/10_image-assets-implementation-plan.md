@@ -3,7 +3,7 @@
 
 # Task 10: Image Assets Implementation Plan
 
-**Status**: Completed (pending end-of-feature commit)
+**Status**: Completed
 **Created**: 2026-07-18
 **Updated**: 2026-07-18
 **Assigned**: Claude + Remy
@@ -86,7 +86,7 @@ Per Remy's direction (2026-07-18), work happens directly in the current working 
 - [x] Full gate: `pnpm verify`
 - [x] Manual smoke (real stack, no mocks): `wrangler dev` with local R2 + seeded test image + `vite dev`; confirmed the image renders at desktop column width and 390px mobile width, and a missing asset returns the JSON 404. Screenshots in `.ai/image-assets-smoke-desktop.png` and `.ai/image-assets-smoke-mobile.png`
 - [x] Mark `analyses/07_image-assets-architecture.md` status Final; record outcomes in Notes below
-- [ ] Present the completed, verified work to Remy for the end-of-feature commit (no commits before this point)
+- [x] Present the completed, verified work to Remy for the end-of-feature commit (committed in six grouped commits after his go-ahead, then deployed and verified on Cloudflare)
 
 ## Acceptance Criteria
 
@@ -113,5 +113,6 @@ Unit-first per package with the repo's established patterns: pure vitest for not
 
 - Decisions (2026-07-18, Remy): asset cache TTL uses the platform convention; `If-None-Match`/304 handling deferred as a fast follow; wikilink `![[...]]` embeds deferred with `NoteImage` accepting optional width/height as the additive hedge; the EPUB pipeline follow-up task is created in `infinity-notes-skills` after this merges; all work happens in the current tree with commits only at full completion.
 - Verification record (2026-07-18): all four package suites green — note-processor 17, worker 46, frontend 93, create-infinity-notes 18; `pnpm verify` passes end-to-end. Real-stack smoke against `wrangler dev` local R2: rebuild produced the alt-text snippet, the asset route returned `Content-Type: image/png`, the platform cache headers, a real MD5 `ETag`, and `nosniff`; the fetched PNG was byte-identical to the upload; a missing asset returned the JSON 404; the note rendered the image in the desktop column and at 390px mobile width with no overflow. Local dev R2 state was restored afterwards (smoke objects deleted, catalog rebuilt for the pre-existing book).
+- Cloudflare verification record (2026-07-18): worker version `596bd1a0` uploaded via `wrangler versions upload` and verified on its preview URL against production R2 (correct content type, cache headers, etag, nosniff, byte-identical PNG, JSON 404), then promoted to 100% with `wrangler versions deploy`; existing read routes confirmed healthy before and after. Frontend built with the production API URL, verified on a Pages preview branch via a transient `image-assets-smoke` book (rendered screenshot: `.ai/image-assets-smoke-deployed.png`), then deployed to the Pages `production` branch; ohmybeliefs.com confirmed healthy on the new build. All smoke objects deleted afterwards, the catalog rebuilt back to the original 12 books, and the inert test asset removed; smoke routes verified 404.
 - Non-goals (per the architecture doc): image optimization, `![[wikilink]]` embeds, asset write API, video/PDF rendering, EPUB pipeline changes. The `infinity-notes-skills` repo needs its own follow-up task (extract EPUB binaries to `assets/`, rewrite `../images/<name>` → `assets/<name>`, upload with content types) once this lands.
 - No wrangler.toml, config manifest, indexer, or `Note`/`NotePreview` type changes anywhere in this plan — if implementation discovers a need for one, stop and revisit the architecture doc with Remy first.
