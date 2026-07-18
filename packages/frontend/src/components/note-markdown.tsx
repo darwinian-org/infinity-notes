@@ -1,6 +1,7 @@
 import React, {MouseEvent} from 'react'
 import {markdownToTokens} from '../helpers/markdown'
 import {NoteBacklink} from './note-backlink'
+import {NoteImage} from './note-image'
 import clsx from 'clsx'
 import {MathBlock, MathInline} from './math'
 
@@ -80,6 +81,15 @@ const tokenToElement = (token: MarkdownToken, options: MarkdownOptions) => {
           bookId={options.bookId}
           path={token.path}
           onClick={(event) => options.onClickBacklink?.(event, token.path)}
+        />
+      )
+    case 'image':
+      return (
+        <NoteImage
+          bookId={options.bookId}
+          src={token.href}
+          alt={token.text}
+          title={token.title || undefined}
         />
       )
     case 'em':

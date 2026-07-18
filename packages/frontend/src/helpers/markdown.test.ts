@@ -67,6 +67,18 @@ describe('markdownToTokens', () => {
     ])
   })
 
+  it('should emit image tokens for standard markdown image syntax', () => {
+    const tokens = flattenTokens(markdownToTokens('![A diagram](assets/fig.png)'))
+
+    expect(tokens).toContainEqual(
+      expect.objectContaining({
+        type: 'image',
+        href: 'assets/fig.png',
+        text: 'A diagram',
+      }),
+    )
+  })
+
   it('should still tokenize backlinks', () => {
     expect(inlineTokens('See [[Backlink]].')).toEqual([
       expect.objectContaining({type: 'text', text: 'See '}),

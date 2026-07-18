@@ -40,4 +40,43 @@ describe('NoteMarkdown', () => {
       'Welcome',
     )
   })
+
+  it('should render images through the book asset route', () => {
+    const {container} = renderMarkdown('![A diagram](assets/fig.png)')
+    const img = container.querySelector('img')
+
+    expect(img).toHaveAttribute('src', '/api/books/test-book/assets/fig.png')
+    expect(img).toHaveAttribute('alt', 'A diagram')
+    expect(img).toHaveAttribute('loading', 'lazy')
+  })
+
+  it('should render images inline within paragraph text', () => {
+    const {container} = renderMarkdown('Before ![fig](fig.png) after.')
+
+    expect(container.querySelector('p img')).toHaveAttribute(
+      'src',
+      '/api/books/test-book/assets/fig.png',
+    )
+    expect(container.querySelector('p')).toHaveTextContent('Before')
+    expect(container.querySelector('p')).toHaveTextContent('after.')
+  })
+
+  it('should render external image sources untouched', () => {
+    const {container} = renderMarkdown('![External](https://example.com/fig.png)')
+
+    expect(container.querySelector('img')).toHaveAttribute(
+      'src',
+      'https://example.com/fig.png',
+    )
+  })
+
+  it('should render images alongside math and backlinks', () => {
+    const {container} = renderMarkdown(
+      'See [[Welcome]], math $x^2$, and ![fig](fig.png).',
+    )
+
+    expect(container.querySelector('.katex')).toBeInTheDocument()
+    expect(screen.getByRole('link', {name: 'Welcome'})).toBeInTheDocument()
+    expect(container.querySelector('img')).toBeInTheDocument()
+  })
 })
