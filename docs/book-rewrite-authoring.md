@@ -48,6 +48,32 @@ source file, logical chapter, local section, and short exact excerpt when a
 quotation is used. Paraphrases belong in synthesis and explanation fields,
 never in quotation fields.
 
+Validate section records before generation:
+
+```bash
+node scripts/book-rewrite/validate-sections.mjs \
+  --manifest /absolute/path/to/book/book-build/source-manifest.json \
+  --dir /absolute/path/to/book/book-build/sections
+```
+
+Evidence records use this shape:
+
+```json
+{
+  "file": "epub_book_008_chapter.md",
+  "chapter_index": 8,
+  "section": "Local source heading",
+  "quote": "Exact short excerpt from the source.",
+  "quote_sha256": "SHA-256 of the whitespace-normalized excerpt"
+}
+```
+
+Quotes are normalized only for CRLF and runs of Unicode whitespace. Punctuation
+and letter case remain significant. A translated quotation must be labeled as
+a translation and retain a locator to the original-language source. When no
+useful quotation exists for a thread step, use an empty quote and do not invent
+one.
+
 ## 4. Generate, validate, and review
 
 Validate section records against the source manifest before generating notes.
