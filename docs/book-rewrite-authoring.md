@@ -124,7 +124,42 @@ Generated content is not complete until root and top-level threads, central
 concepts, and a chapter-stratified sample of the remaining notes pass editorial
 review.
 
-## 5. Keep deployment inputs narrow
+## 5. Validate bilingual semantic parity
+
+For a bilingual book, keep the same relative note slug in both language trees.
+Titles and prose are localized, while filenames, thread `parent` values, and
+wikilink targets remain stable identifiers. Run the parity gate after each
+language tree passes `validate-notes.mjs`:
+
+```bash
+node scripts/book-rewrite/validate-bilingual.mjs \
+  --source-language ko \
+  --source-notes /absolute/path/to/book/ko/notes \
+  --target-language en \
+  --target-notes /absolute/path/to/book/en/notes \
+  --report /absolute/path/to/book/book-build/bilingual-validation.json
+```
+
+The validator treats missing paired notes and mismatches in `type`, `parent`,
+`source_chapter`, concept/thread wikilink targets, or thread argument-step count
+as errors. It also requires localized type-specific headings. The built-in
+English concept headings are `Key Examples`, `Why It Matters`, and
+`Source References`; English threads use `The Argument` and `Source References`.
+Korean concepts use `핵심 사례`, `왜 중요한가`, and `출처`; Korean threads use
+`논증` and `출처`.
+
+Label translated block quotations with `translation` or `번역`, and place an
+explicit `Original-language evidence: ...` or `원문 근거: ...` locator within
+the following lines. The locator points back to the original-language file and
+section; translated wording is not itself source evidence.
+
+Large source/target body-size ratios are heuristic warnings rather than
+automatic failures. They require editorial sign-off because differences in
+language density are normal, while very large differences can reveal omitted
+examples or argument steps. The JSON report records structural errors,
+heuristic warnings, and paired per-note metrics.
+
+## 6. Keep deployment inputs narrow
 
 Only publish `meta.json`, generated content notes, and explicitly supported
 assets. The tracked uploader inventories Markdown with:

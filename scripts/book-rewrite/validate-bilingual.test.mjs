@@ -1,0 +1,330 @@
+import assert from "node:assert/strict";
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+
+const script = new URL("./validate-bilingual.mjs", import.meta.url).pathname;
+
+function write(path, content) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+}
+
+function frontmatter({ title, type, parent, chapters = [] }) {
+  return `---
+title: "${title}"
+${type ? `type: "${type}"\n` : ""}${parent ? `parent: "${parent}"\n` : ""}source_chapter: [${chapters.join(", ")}]
+---
+`;
+}
+
+function concept(language, {
+  title = language === "ko" ? "핵심 개념" : "Core Concept",
+  type = "concept",
+  chapters = [1],
+  links = ["supporting-concept"],
+  longBody = false,
+  translatedQuote = false,
+  evidenceLocator = true,
+  omitLocalizedHeading = false,
+} = {}) {
+  const headings = language === "ko"
+    ? {
+        examples: omitLocalizedHeading ? "Key Examples" : "핵심 사례",
+        matters: "왜 중요한가",
+        sources: "출처",
+      }
+    : {
+        examples: omitLocalizedHeading ? "핵심 사례" : "Key Examples",
+        matters: "Why It Matters",
+        sources: "Source References",
+      };
+  const body = longBody
+    ? "This deliberately expanded body contains many additional explanatory words. ".repeat(30)
+    : language === "ko"
+      ? "이 개념은 논증의 핵심 작동 방식을 설명한다."
+      : "This concept explains the central mechanism of the argument.";
+  const quote = translatedQuote
+    ? `\n> This is a translated quotation. *(translation)*\n${
+      evidenceLocator ? "\nOriginal-language evidence: chapter-1.md § 원문 절\n" : ""
+    }`
+    : "";
+  return `${frontmatter({ title, type, chapters })}
+# ${title}
+
+${body}
+
+## ${headings.examples}
+
+${quote || "A source-grounded example develops the mechanism."}
+
+## ${headings.matters}
+
+The implications connect to ${links.map((link) => `[[${link}]]`).join(" and ")}.
+
+## ${headings.sources}
+
+- Chapter 1 — source evidence
+`;
+}
+
+function thread(language, {
+  title = language === "ko" ? "핵심 논증" : "Core Argument",
+  type = "thread",
+  parent,
+  chapters = [1, 2],
+  links = ["core-concept", "supporting-concept"],
+  steps = 2,
+  omitLocalizedHeading = false,
+} = {}) {
+  const argumentHeading = language === "ko"
+    ? (omitLocalizedHeading ? "The Argument" : "논증")
+    : (omitLocalizedHeading ? "논증" : "The Argument");
+  const sourceHeading = language === "ko" ? "출처" : "Source References";
+  const argumentSteps = Array.from({ length: steps }, (_, index) =>
+    `${index + 1}. **${language === "ko" ? "단계" : "Step"} ${index + 1}**\n   ${
+      links.map((link) => `[[${link}]]`).join(" and ")
+    } develop the argument.`
+  ).join("\n\n");
+  return `${frontmatter({ title, type, parent, chapters })}
+# ${title}
+
+The thread reconstructs the book's argument.
+
+## ${argumentHeading}
+
+${argumentSteps}
+
+## ${sourceHeading}
+
+- Chapter 1 — source evidence
+`;
+}
+
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), "validate-bilingual-"));
+  const sourceNotes = join(root, "ko", "notes");
+  const targetNotes = join(root, "en", "notes");
+  const report = join(root, "book-build", "bilingual-validation.json");
+
+  for (const notes of [sourceNotes, targetNotes]) {
+    write(
+      join(notes, "concepts", "supporting-concept.md"),
+      concept(notes === sourceNotes ? "ko" : "en", { links: ["core-concept"] }),
+    );
+  }
+  write(join(sourceNotes, "concepts", "core-concept.md"), concept("ko"));
+  write(join(targetNotes, "concepts", "core-concept.md"), concept("en"));
+  write(join(sourceNotes, "threads", "core-argument.md"), thread("ko"));
+  write(join(targetNotes, "threads", "core-argument.md"), thread("en"));
+
+  return { root, sourceNotes, targetNotes, report };
+}
+
+function run(f) {
+  return spawnSync(process.execPath, [
+    script,
+    "--source-language", "ko",
+    "--source-notes", f.sourceNotes,
+    "--target-language", "en",
+    "--target-notes", f.targetNotes,
+    "--report", f.report,
+  ], { encoding: "utf8" });
+}
+
+function reportFor(f) {
+  return JSON.parse(readFileSync(f.report, "utf8"));
+}
+
+function codes(issues) {
+  return issues.map((entry) => entry.code);
+}
+
+test("writes a passing parity report for structurally equivalent localized trees", () => {
+  const f = fixture();
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const report = reportFor(f);
+  assert.equal(report.status, "passed");
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.warnings, []);
+  assert.equal(report.summary.paired_notes, 3);
+  assert.equal(report.note_metrics.length, 3);
+});
+
+test("reports a note missing in either language by stable relative slug", () => {
+  const f = fixture();
+  rmSync(join(f.sourceNotes, "concepts", "supporting-concept.md"));
+  write(join(f.targetNotes, "concepts", "target-only.md"), concept("en"));
+  write(join(f.sourceNotes, "concepts", "source-only.md"), concept("ko"));
+
+  assert.notEqual(run(f).status, 0);
+  const missing = reportFor(f).errors.filter((entry) => entry.code === "missing-note");
+  assert.deepEqual(
+    missing.map((entry) => [entry.slug, entry.missing_language]).sort(),
+    [
+      ["concepts/supporting-concept", "ko"],
+      ["concepts/target-only", "ko"],
+      ["concepts/source-only", "en"],
+    ].sort(),
+  );
+});
+
+test("reports mismatched type, parent, and source chapters", () => {
+  const f = fixture();
+  write(
+    join(f.targetNotes, "threads", "core-argument.md"),
+    thread("en", {
+      type: "concept",
+      parent: "different-parent",
+      chapters: [2, 3],
+    }),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const errorCodes = codes(reportFor(f).errors);
+  assert.ok(errorCodes.includes("type-mismatch"));
+  assert.ok(errorCodes.includes("parent-mismatch"));
+  assert.ok(errorCodes.includes("source-chapter-mismatch"));
+});
+
+test("reports mismatched concept and thread link targets", () => {
+  const f = fixture();
+  write(
+    join(f.targetNotes, "concepts", "core-concept.md"),
+    concept("en", { links: ["different-concept"] }),
+  );
+  write(
+    join(f.targetNotes, "threads", "core-argument.md"),
+    thread("en", { links: ["core-concept", "different-concept"] }),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const mismatches = reportFor(f).errors.filter(
+    (entry) => entry.code === "link-target-mismatch",
+  );
+  assert.deepEqual(
+    mismatches.map((entry) => entry.slug).sort(),
+    ["concepts/core-concept", "threads/core-argument"],
+  );
+});
+
+test("reports mismatched thread argument-step counts", () => {
+  const f = fixture();
+  write(join(f.targetNotes, "threads", "core-argument.md"), thread("en", { steps: 1 }));
+
+  assert.notEqual(run(f).status, 0);
+  const mismatch = reportFor(f).errors.find(
+    (entry) => entry.code === "argument-step-count-mismatch",
+  );
+  assert.equal(mismatch.slug, "threads/core-argument");
+  assert.equal(mismatch.source_count, 2);
+  assert.equal(mismatch.target_count, 1);
+});
+
+test("counts argument steps only inside the localized argument section", () => {
+  const f = fixture();
+  const targetPath = join(f.targetNotes, "threads", "core-argument.md");
+  write(
+    targetPath,
+    `${readFileSync(targetPath, "utf8")}\n## Further Reading\n\n1. An ordered bibliography entry.\n`,
+  );
+
+  assert.equal(run(f).status, 0);
+  assert.ok(
+    !codes(reportFor(f).errors).includes("argument-step-count-mismatch"),
+  );
+});
+
+test("reports missing type-specific localized headings", () => {
+  const f = fixture();
+  write(
+    join(f.sourceNotes, "concepts", "core-concept.md"),
+    concept("ko", { omitLocalizedHeading: true }),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const missing = reportFor(f).errors.find(
+    (entry) => entry.code === "missing-localized-heading",
+  );
+  assert.equal(missing.language, "ko");
+  assert.equal(missing.heading, "핵심 사례");
+});
+
+test("warns without failing when paired bodies have a large size ratio", () => {
+  const f = fixture();
+  write(
+    join(f.targetNotes, "concepts", "core-concept.md"),
+    concept("en", { longBody: true }),
+  );
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const report = reportFor(f);
+  assert.equal(report.status, "passed_with_warnings");
+  const warning = report.warnings.find((entry) => entry.code === "body-size-ratio");
+  assert.equal(warning.slug, "concepts/core-concept");
+  assert.ok(warning.ratio > 2);
+});
+
+test("reports a translated quote without its original-language evidence locator", () => {
+  const f = fixture();
+  write(
+    join(f.targetNotes, "concepts", "core-concept.md"),
+    concept("en", { translatedQuote: true, evidenceLocator: false }),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const error = reportFor(f).errors.find(
+    (entry) => entry.code === "missing-original-evidence-locator",
+  );
+  assert.equal(error.slug, "concepts/core-concept");
+  assert.equal(error.language, "en");
+});
+
+test("recognizes a translation label immediately after a block quotation", () => {
+  const f = fixture();
+  const path = join(f.targetNotes, "concepts", "core-concept.md");
+  write(
+    path,
+    concept("en").replace(
+      "A source-grounded example develops the mechanism.",
+      "> This is translated source prose.\n\n*Translation from the Korean original.*",
+    ),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(
+    codes(reportFor(f).errors).includes("missing-original-evidence-locator"),
+  );
+});
+
+test("accepts a translated quote with an explicit original-language locator", () => {
+  const f = fixture();
+  write(
+    join(f.targetNotes, "concepts", "core-concept.md"),
+    concept("en", { translatedQuote: true, evidenceLocator: true }),
+  );
+
+  assert.equal(run(f).status, 0);
+  assert.ok(!codes(reportFor(f).errors).includes("missing-original-evidence-locator"));
+});
+
+test("rejects incomplete CLI arguments without writing a report", () => {
+  const f = fixture();
+  const result = spawnSync(process.execPath, [
+    script,
+    "--source-language", "ko",
+  ], { encoding: "utf8" });
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /missing required option --source-notes/i);
+});
