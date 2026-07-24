@@ -148,6 +148,13 @@ English concept headings are `Key Examples`, `Why It Matters`, and
 Korean concepts use `핵심 사례`, `왜 중요한가`, and `출처`; Korean threads use
 `논증` and `출처`.
 
+The source and target note roots must both exist, be directories, contain at
+least one Markdown note, and resolve to different paths. Source and target
+language identifiers must also differ (case-insensitively). These are CLI input
+invariants: a violation exits non-zero with a specific error and does not write
+or replace the requested report. A structurally valid comparison always writes
+the report, including when parity errors make its final status `failed`.
+
 Label translated block quotations with `translation` or `번역`, and place an
 explicit `Original-language evidence: ...` or `원문 근거: ...` locator within
 the following lines. The locator points back to the original-language file and

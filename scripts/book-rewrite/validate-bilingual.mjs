@@ -3,6 +3,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -226,6 +227,17 @@ function readTree(root) {
   return new Map(notes.map((note) => [note.slug, note]));
 }
 
+function validateNoteRoot(root, side) {
+  const resolvedRoot = resolve(root);
+  if (!existsSync(resolvedRoot)) {
+    throw new Error(`${side} note root does not exist: ${resolvedRoot}`);
+  }
+  if (!statSync(resolvedRoot).isDirectory()) {
+    throw new Error(`${side} note root is not a directory: ${resolvedRoot}`);
+  }
+  return resolvedRoot;
+}
+
 function issue(code, message, details = {}) {
   return { code, message, ...details };
 }
@@ -300,8 +312,30 @@ export function validateBilingual({
   targetLanguage,
   targetNotes,
 }) {
-  const sourceTree = readTree(sourceNotes);
-  const targetTree = readTree(targetNotes);
+  const resolvedSourceNotes = validateNoteRoot(sourceNotes, "source");
+  const resolvedTargetNotes = validateNoteRoot(targetNotes, "target");
+  if (resolvedSourceNotes === resolvedTargetNotes) {
+    throw new Error("source and target note roots must differ");
+  }
+  if (
+    sourceLanguage.trim().toLocaleLowerCase() ===
+    targetLanguage.trim().toLocaleLowerCase()
+  ) {
+    throw new Error("source and target language identifiers must differ");
+  }
+
+  const sourceTree = readTree(resolvedSourceNotes);
+  const targetTree = readTree(resolvedTargetNotes);
+  if (sourceTree.size === 0) {
+    throw new Error(
+      `source note root contains no Markdown notes: ${resolvedSourceNotes}`,
+    );
+  }
+  if (targetTree.size === 0) {
+    throw new Error(
+      `target note root contains no Markdown notes: ${resolvedTargetNotes}`,
+    );
+  }
   const allSlugs = [...new Set([...sourceTree.keys(), ...targetTree.keys()])]
     .sort((left, right) => left.localeCompare(right));
   const errors = [];
@@ -435,9 +469,9 @@ export function validateBilingual({
     schema_version: 1,
     generated_at: new Date().toISOString(),
     source_language: sourceLanguage,
-    source_notes: resolve(sourceNotes),
+    source_notes: resolvedSourceNotes,
     target_language: targetLanguage,
-    target_notes: resolve(targetNotes),
+    target_notes: resolvedTargetNotes,
     status: errors.length > 0
       ? "failed"
       : warnings.length > 0

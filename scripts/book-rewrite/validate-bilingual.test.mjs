@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -129,14 +130,14 @@ function fixture() {
   return { root, sourceNotes, targetNotes, report };
 }
 
-function run(f) {
+function run(f, overrides = {}) {
   return spawnSync(process.execPath, [
     script,
-    "--source-language", "ko",
-    "--source-notes", f.sourceNotes,
-    "--target-language", "en",
-    "--target-notes", f.targetNotes,
-    "--report", f.report,
+    "--source-language", overrides.sourceLanguage ?? "ko",
+    "--source-notes", overrides.sourceNotes ?? f.sourceNotes,
+    "--target-language", overrides.targetLanguage ?? "en",
+    "--target-notes", overrides.targetNotes ?? f.targetNotes,
+    "--report", overrides.report ?? f.report,
   ], { encoding: "utf8" });
 }
 
@@ -359,4 +360,81 @@ test("rejects incomplete CLI arguments without writing a report", () => {
 
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /missing required option --source-notes/i);
+});
+
+test("rejects either missing note root without writing a report", () => {
+  for (const side of ["source", "target"]) {
+    const f = fixture();
+    const missing = join(f.root, `${side}-missing`, "notes");
+    const result = run(f, {
+      [`${side}Notes`]: missing,
+    });
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(`${side} note root does not exist`, "i"));
+    assert.equal(existsSync(f.report), false);
+  }
+});
+
+test("rejects either note root when it is not a directory", () => {
+  for (const side of ["source", "target"]) {
+    const f = fixture();
+    const file = join(f.root, `${side}-notes.txt`);
+    write(file, "not a note directory");
+    const result = run(f, {
+      [`${side}Notes`]: file,
+    });
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(`${side} note root is not a directory`, "i"));
+    assert.equal(existsSync(f.report), false);
+  }
+});
+
+test("rejects either note tree when it contains no Markdown notes", () => {
+  for (const side of ["source", "target"]) {
+    const f = fixture();
+    const emptyNotes = join(f.root, `${side}-empty`, "notes");
+    mkdirSync(emptyNotes, { recursive: true });
+    write(join(emptyNotes, "README.txt"), "not Markdown");
+    const result = run(f, {
+      [`${side}Notes`]: emptyNotes,
+    });
+
+    assert.notEqual(result.status, 0);
+    assert.match(
+      result.stderr,
+      new RegExp(`${side} note root contains no Markdown notes`, "i"),
+    );
+    assert.equal(existsSync(f.report), false);
+  }
+});
+
+test("rejects source and target note roots that resolve to the same path", () => {
+  const f = fixture();
+  const result = run(f, { targetNotes: join(f.sourceNotes, ".") });
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /source and target note roots must differ/i);
+  assert.equal(existsSync(f.report), false);
+});
+
+test("rejects source and target language identifiers that are equivalent", () => {
+  const f = fixture();
+  const result = run(f, { sourceLanguage: "KO", targetLanguage: "ko" });
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /source and target language identifiers must differ/i);
+  assert.equal(existsSync(f.report), false);
+});
+
+test("leaves an existing report untouched when an input invariant fails", () => {
+  const f = fixture();
+  write(f.report, "previous validated report\n");
+  const result = run(f, {
+    targetNotes: join(f.root, "missing-target", "notes"),
+  });
+
+  assert.notEqual(result.status, 0);
+  assert.equal(readFileSync(f.report, "utf8"), "previous validated report\n");
 });
