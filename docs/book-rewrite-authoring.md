@@ -97,6 +97,26 @@ configuration before replacing generated concepts, threads, Welcome, About, or
 metadata. It preserves `notes/source/`, although that directory is never a
 deployment input.
 
+Validate the generated Markdown before editorial review or deployment:
+
+```bash
+node scripts/book-rewrite/validate-notes.mjs \
+  --book /absolute/path/to/book \
+  --manifest /absolute/path/to/book/book-build/source-manifest.json \
+  --report /absolute/path/to/book/book-build/validation-report.json
+```
+
+The command exits non-zero when it finds duplicate titles, unresolved links,
+missing or cyclic thread parents, orphan concepts, missing required sections,
+filename/title drift, stale Welcome counts or About inventories, unknown or
+uncovered source chapters, or known legacy-generator boilerplate.
+
+`validation-report.json` records every error and warning, per-note word,
+heading, source-chapter, and outbound-link metrics, aggregate resolved and
+unresolved link counts, substantive source coverage, and a final `status`.
+Private Markdown found under `notes/source/` produces a publishing-risk warning
+even though the tracked upload template excludes that tree.
+
 Generated content is not complete until root and top-level threads, central
 concepts, and a chapter-stratified sample of the remaining notes pass editorial
 review.
@@ -104,7 +124,13 @@ review.
 ## 5. Keep deployment inputs narrow
 
 Only publish `meta.json`, generated content notes, and explicitly supported
-assets. Never publish:
+assets. The tracked uploader inventories Markdown with:
+
+```bash
+find notes -type f -name '*.md' ! -path 'notes/source/*'
+```
+
+Never publish:
 
 - `notes/source/**`
 - external raw source corpora

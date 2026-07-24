@@ -1,0 +1,477 @@
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const REQUIRED_HEADINGS = {
+  concept: ["Key Examples", "Why It Matters", "Source References"],
+  thread: ["The Argument", "Source References"],
+  Welcome: ["Reading Paths"],
+  About: ["Source", "Method", "Concepts", "Thread Organization"],
+};
+
+const LEGACY_BOILERPLATE = [
+  "functions as a reusable lens for reading the book's larger argument rather than as a standalone fact",
+  "use this note to ask what the concept explains, what it leaves out",
+  "works as a reusable lens rather than as an isolated fact",
+  "use this note to ask what the concept explains, which rival explanations it rejects",
+];
+
+function parseArgs(argv) {
+  const options = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (!argument.startsWith("--")) {
+      throw new Error(`unexpected argument: ${argument}`);
+    }
+    const value = argv[index + 1];
+    if (!value || value.startsWith("--")) {
+      throw new Error(`missing value for ${argument}`);
+    }
+    options[argument.slice(2)] = value;
+    index += 1;
+  }
+  for (const required of ["book", "manifest", "report"]) {
+    if (!options[required]) {
+      throw new Error(`missing required option --${required}`);
+    }
+  }
+  return options;
+}
+
+function walk(root) {
+  if (!existsSync(root)) return [];
+  const files = [];
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    const path = join(root, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...walk(path));
+    } else if (entry.isFile()) {
+      files.push(path);
+    }
+  }
+  return files;
+}
+
+function normalizedPath(root, path) {
+  return relative(root, path).split(sep).join("/");
+}
+
+function scalar(value) {
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1);
+  }
+  if (/^-?\d+$/.test(trimmed)) return Number.parseInt(trimmed, 10);
+  return trimmed;
+}
+
+function frontmatter(content) {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) return {};
+  const result = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const field = line.match(/^([A-Za-z0-9_-]+):\s*(.*?)\s*$/);
+    if (!field) continue;
+    const [, key, rawValue] = field;
+    if (rawValue.startsWith("[") && rawValue.endsWith("]")) {
+      const inner = rawValue.slice(1, -1).trim();
+      result[key] = inner
+        ? inner.split(",").map((value) => scalar(value))
+        : [];
+    } else {
+      result[key] = scalar(rawValue);
+    }
+  }
+  return result;
+}
+
+function wikilinks(content) {
+  return [...content.matchAll(/\[\[([^\]\n]+)\]\]/g)].map((match) => {
+    const raw = match[1];
+    return raw.split("|", 1)[0].split("#", 1)[0].trim();
+  });
+}
+
+function headings(content) {
+  return [...content.matchAll(/^##\s+(.+?)\s*$/gm)].map((match) => match[1]);
+}
+
+function section(content, heading) {
+  const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = new RegExp(`^##\\s+${escaped}\\s*$`, "m").exec(content);
+  if (!match) return "";
+  const remainder = content.slice(match.index + match[0].length);
+  const nextHeading = remainder.search(/^##\s+/m);
+  return nextHeading === -1 ? remainder : remainder.slice(0, nextHeading);
+}
+
+function makeNote(notesRoot, path) {
+  const content = readFileSync(path, "utf8");
+  const metadata = frontmatter(content);
+  const relativePath = normalizedPath(notesRoot, path);
+  const expectedTitle = basename(path, extname(path));
+  const navigation = relativePath === "Welcome.md"
+    ? "Welcome"
+    : relativePath === "About.md"
+      ? "About"
+      : null;
+  const sourceChapters = Array.isArray(metadata.source_chapter)
+    ? metadata.source_chapter
+    : metadata.source_chapter === undefined || metadata.source_chapter === ""
+      ? []
+      : [metadata.source_chapter];
+  return {
+    path: relativePath,
+    expectedTitle,
+    title: metadata.title,
+    type: metadata.type,
+    parent: metadata.parent,
+    sourceChapters,
+    content,
+    headings: headings(content),
+    links: wikilinks(content),
+    navigation,
+  };
+}
+
+function issue(code, message, details = {}) {
+  return { code, message, ...details };
+}
+
+function sameSet(actual, expected) {
+  if (actual.size !== expected.size) return false;
+  return [...actual].every((value) => expected.has(value));
+}
+
+function inventoryLinks(note, heading) {
+  return new Set(wikilinks(section(note.content, heading)));
+}
+
+function sourceId(file) {
+  return file.chapter_index ?? file.path;
+}
+
+function isSubstantive(file) {
+  const classification = String(file.classification ?? "")
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .trim();
+  return classification === "substantive" ||
+    classification === "substantive text" ||
+    classification === "chapter";
+}
+
+function detectParentCycles(threads, errors) {
+  const byTitle = new Map(threads.map((note) => [note.title, note]));
+  const visited = new Set();
+  const active = new Set();
+  const stack = [];
+  const reported = new Set();
+
+  function visit(title) {
+    if (active.has(title)) {
+      const start = stack.indexOf(title);
+      const cycle = [...stack.slice(start), title];
+      const signature = [...new Set(cycle)].sort().join("\0");
+      if (!reported.has(signature)) {
+        errors.push(issue(
+          "parent-cycle",
+          `thread parent cycle: ${cycle.join(" -> ")}`,
+          { cycle },
+        ));
+        reported.add(signature);
+      }
+      return;
+    }
+    if (visited.has(title)) return;
+    visited.add(title);
+    active.add(title);
+    stack.push(title);
+    const parent = byTitle.get(title)?.parent;
+    if (parent && byTitle.has(parent)) visit(parent);
+    stack.pop();
+    active.delete(title);
+  }
+
+  for (const title of byTitle.keys()) visit(title);
+}
+
+function checkNavigationCounts(welcome, counts, errors) {
+  if (!welcome) return;
+  const patterns = [
+    { kind: "concept", expected: counts.concepts, regex: /(\d+)\s+concept notes?\b/gi },
+    { kind: "thread", expected: counts.threads, regex: /(\d+)\s+(?:argument\s+)?threads?\b/gi },
+  ];
+  for (const { kind, expected, regex } of patterns) {
+    for (const match of welcome.content.matchAll(regex)) {
+      const declared = Number.parseInt(match[1], 10);
+      if (declared !== expected) {
+        errors.push(issue(
+          "stale-navigation-count",
+          `Welcome declares ${declared} ${kind}s but the filesystem contains ${expected}`,
+          { note: welcome.path, kind, declared, actual: expected },
+        ));
+      }
+    }
+  }
+}
+
+export function validateBook({ book, manifest: manifestPath }) {
+  const bookDirectory = resolve(book);
+  const notesRoot = join(bookDirectory, "notes");
+  const manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8"));
+  const errors = [];
+  const warnings = [];
+
+  const sourcePaths = walk(join(notesRoot, "source"))
+    .filter((path) => extname(path).toLowerCase() === ".md");
+  if (sourcePaths.length > 0) {
+    warnings.push(issue(
+      "source-publishing-risk",
+      "notes/source contains private Markdown and must remain excluded from deployment",
+      { files: sourcePaths.map((path) => normalizedPath(notesRoot, path)).sort() },
+    ));
+  }
+
+  const notePaths = walk(notesRoot)
+    .filter((path) => extname(path).toLowerCase() === ".md")
+    .filter((path) => !normalizedPath(notesRoot, path).startsWith("source/"))
+    .sort((left, right) =>
+      normalizedPath(notesRoot, left).localeCompare(normalizedPath(notesRoot, right))
+    );
+  const notes = notePaths.map((path) => makeNote(notesRoot, path));
+  const concepts = notes.filter((note) => note.type === "concept");
+  const threads = notes.filter((note) => note.type === "thread");
+  const welcome = notes.find((note) => note.navigation === "Welcome");
+  const about = notes.find((note) => note.navigation === "About");
+
+  const notesByTitle = new Map();
+  for (const note of notes) {
+    if (typeof note.title !== "string" || !note.title.trim()) {
+      errors.push(issue("missing-title", `${note.path} has no frontmatter title`, {
+        note: note.path,
+      }));
+      continue;
+    }
+    const previous = notesByTitle.get(note.title);
+    if (previous) {
+      errors.push(issue(
+        "duplicate-title",
+        `duplicate title "${note.title}" in ${previous.path} and ${note.path}`,
+        { title: note.title, notes: [previous.path, note.path] },
+      ));
+    } else {
+      notesByTitle.set(note.title, note);
+    }
+    if (note.title !== note.expectedTitle) {
+      errors.push(issue(
+        "filename-title-mismatch",
+        `${note.path} has title "${note.title}", expected "${note.expectedTitle}"`,
+        { note: note.path, title: note.title, expected: note.expectedTitle },
+      ));
+    }
+  }
+
+  for (const note of notes) {
+    const key = note.navigation ?? note.type;
+    for (const required of REQUIRED_HEADINGS[key] ?? []) {
+      if (!note.headings.includes(required)) {
+        errors.push(issue(
+          "missing-heading",
+          `${note.path} is missing "## ${required}"`,
+          { note: note.path, heading: required },
+        ));
+      }
+    }
+    const lowerContent = note.content.toLowerCase();
+    for (const phrase of LEGACY_BOILERPLATE) {
+      if (lowerContent.includes(phrase)) {
+        errors.push(issue(
+          "legacy-boilerplate",
+          `${note.path} contains forbidden legacy boilerplate`,
+          { note: note.path, phrase },
+        ));
+      }
+    }
+  }
+
+  let totalLinks = 0;
+  let resolvedLinks = 0;
+  for (const note of notes) {
+    for (const target of note.links) {
+      totalLinks += 1;
+      if (notesByTitle.has(target)) {
+        resolvedLinks += 1;
+      } else {
+        errors.push(issue(
+          "unresolved-wikilink",
+          `${note.path} links to missing note "${target}"`,
+          { note: note.path, target },
+        ));
+      }
+    }
+  }
+
+  const threadTitles = new Set(threads.map((note) => note.title));
+  for (const threadNote of threads) {
+    if (threadNote.parent && !threadTitles.has(threadNote.parent)) {
+      errors.push(issue(
+        "missing-parent",
+        `${threadNote.path} names missing thread parent "${threadNote.parent}"`,
+        { note: threadNote.path, parent: threadNote.parent },
+      ));
+    }
+  }
+  detectParentCycles(threads, errors);
+
+  const conceptsUsedByThreads = new Set(
+    threads.flatMap((threadNote) =>
+      threadNote.links.filter((target) =>
+        concepts.some((conceptNote) => conceptNote.title === target)
+      )
+    ),
+  );
+  for (const conceptNote of concepts) {
+    if (!conceptsUsedByThreads.has(conceptNote.title)) {
+      errors.push(issue(
+        "orphan-concept",
+        `concept "${conceptNote.title}" is not linked from any thread`,
+        { note: conceptNote.path, title: conceptNote.title },
+      ));
+    }
+  }
+
+  checkNavigationCounts(welcome, {
+    concepts: concepts.length,
+    threads: threads.length,
+  }, errors);
+  if (about) {
+    const actualConcepts = new Set(concepts.map((note) => note.title));
+    const actualThreads = new Set(threads.map((note) => note.title));
+    const listedConcepts = inventoryLinks(about, "Concepts");
+    const listedThreads = inventoryLinks(about, "Thread Organization");
+    for (const [kind, listed, actual] of [
+      ["concept", listedConcepts, actualConcepts],
+      ["thread", listedThreads, actualThreads],
+    ]) {
+      if (!sameSet(listed, actual)) {
+        errors.push(issue(
+          "stale-about-inventory",
+          `About ${kind} inventory does not match the generated filesystem`,
+          {
+            note: about.path,
+            kind,
+            missing: [...actual].filter((title) => !listed.has(title)).sort(),
+            unexpected: [...listed].filter((title) => !actual.has(title)).sort(),
+          },
+        ));
+      }
+    }
+  }
+
+  const manifestFiles = Array.isArray(manifest.files) ? manifest.files : [];
+  const knownSourceIds = new Set(
+    manifestFiles.flatMap((file) =>
+      file.chapter_index === null || file.chapter_index === undefined
+        ? [file.path]
+        : [file.chapter_index, file.path]
+    ),
+  );
+  const referencedSources = new Set();
+  for (const note of [...concepts, ...threads]) {
+    for (const chapter of note.sourceChapters) {
+      if (!knownSourceIds.has(chapter)) {
+        errors.push(issue(
+          "unknown-source-chapter",
+          `${note.path} references source chapter "${chapter}" absent from the manifest`,
+          { note: note.path, chapter },
+        ));
+      } else {
+        referencedSources.add(chapter);
+        const numeric = typeof chapter === "number"
+          ? chapter
+          : Number.isInteger(Number(chapter))
+            ? Number(chapter)
+            : null;
+        if (numeric !== null) referencedSources.add(numeric);
+      }
+    }
+  }
+
+  const substantiveIds = manifestFiles.filter(isSubstantive).map(sourceId);
+  const uncovered = substantiveIds.filter((id) => !referencedSources.has(id));
+  for (const chapter of uncovered) {
+    errors.push(issue(
+      "uncovered-source-chapter",
+      `substantive source chapter "${chapter}" is absent from note coverage`,
+      { chapter },
+    ));
+  }
+  const covered = substantiveIds.filter((id) => referencedSources.has(id));
+
+  const noteMetrics = notes.map((note) => ({
+    path: note.path,
+    title: note.title ?? null,
+    type: note.navigation?.toLowerCase() ?? note.type ?? null,
+    words: note.content.match(/\S+/g)?.length ?? 0,
+    headings: note.headings,
+    source_chapters: note.sourceChapters,
+    outbound_links: note.links.length,
+  }));
+  return {
+    status: errors.length === 0 ? "passed" : "failed",
+    errors,
+    warnings,
+    note_metrics: noteMetrics,
+    link_counts: {
+      total: totalLinks,
+      resolved: resolvedLinks,
+      unresolved: totalLinks - resolvedLinks,
+    },
+    source_coverage: {
+      substantive_count: substantiveIds.length,
+      covered_count: covered.length,
+      covered,
+      uncovered,
+      percent: substantiveIds.length === 0
+        ? 100
+        : Number(((covered.length / substantiveIds.length) * 100).toFixed(2)),
+    },
+  };
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const options = parseArgs(argv);
+    const report = validateBook(options);
+    const reportPath = resolve(options.report);
+    mkdirSync(dirname(reportPath), { recursive: true });
+    writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+    if (report.errors.length > 0) {
+      console.error(
+        `validate-notes: ${report.errors.length} error(s), ${report.warnings.length} warning(s)`,
+      );
+      process.exitCode = 1;
+    } else {
+      console.log(
+        `Validated ${report.note_metrics.length} notes with ${report.warnings.length} warning(s)`,
+      );
+    }
+  } catch (error) {
+    console.error(`validate-notes: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

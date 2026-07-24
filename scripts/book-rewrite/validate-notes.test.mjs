@@ -1,0 +1,288 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+
+const script = new URL("./validate-notes.mjs", import.meta.url).pathname;
+
+function write(path, content) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+}
+
+function frontmatter({ title, type, parent, chapters = [1] }) {
+  return `---
+title: "${title}"
+snippet: "A source-grounded note."
+${type ? `type: "${type}"\n` : ""}${parent ? `parent: "${parent}"\n` : ""}source_chapter: [${chapters.join(", ")}]
+---
+`;
+}
+
+function concept(title, chapters = [1]) {
+  return `${frontmatter({ title, type: "concept", chapters })}
+# ${title}
+
+Developed synthesis for ${title}.
+
+## Key Examples
+
+**A grounded example**
+
+The example explains the mechanism.
+
+## Why It Matters
+
+This concept clarifies the larger argument.
+
+## Source References
+
+- Chapter ${chapters[0]} — on the relevant evidence
+`;
+}
+
+function thread(title, {
+  parent,
+  chapters = [1, 2],
+  links = ["Concept One", "Concept Two"],
+} = {}) {
+  return `${frontmatter({ title, type: "thread", parent, chapters })}
+# ${title}
+
+The argument connects evidence to consequences.
+
+## The Argument
+
+1. **First step**
+   ${links.map((link) => `[[${link}]]`).join(", ")} — source-grounded reasoning.
+
+## Source References
+
+- Chapter ${chapters[0]} — on the argument
+`;
+}
+
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), "validate-notes-"));
+  const book = join(root, "book");
+  const manifest = join(book, "book-build", "source-manifest.json");
+  const report = join(book, "book-build", "validation-report.json");
+
+  write(join(book, "notes", "concepts", "Concept One.md"), concept("Concept One", [1]));
+  write(join(book, "notes", "concepts", "Concept Two.md"), concept("Concept Two", [2]));
+  write(join(book, "notes", "threads", "Root Argument.md"), thread("Root Argument"));
+  write(join(book, "notes", "Welcome.md"), `${frontmatter({ title: "Welcome", chapters: [] })}
+# Example Book
+
+These notes contain 2 concept notes and 1 argument thread.
+
+## Reading Paths
+
+- [[Root Argument]]
+- [[About]]
+`);
+  write(join(book, "notes", "About.md"), `${frontmatter({ title: "About", chapters: [] })}
+# About These Notes
+
+## Source
+
+The original Markdown corpus.
+
+## Method
+
+A complete mapping read and source-grounded rewrite.
+
+## Concepts
+
+- [[Concept One]]
+- [[Concept Two]]
+
+## Thread Organization
+
+- [[Root Argument]] — root
+`);
+  write(manifest, `${JSON.stringify({
+    schema_version: 1,
+    files: [
+      { path: "chapter-1.md", chapter_index: 1, title: "One", classification: "substantive" },
+      { path: "chapter-2.md", chapter_index: 2, title: "Two", classification: "substantive" },
+      { path: "copyright.md", chapter_index: 99, title: "Copyright", classification: "front matter" },
+    ],
+  }, null, 2)}\n`);
+
+  return { book, manifest, report };
+}
+
+function run(fixturePaths) {
+  return spawnSync(process.execPath, [
+    script,
+    "--book", fixturePaths.book,
+    "--manifest", fixturePaths.manifest,
+    "--report", fixturePaths.report,
+  ], { encoding: "utf8" });
+}
+
+function reportFor(fixturePaths) {
+  return JSON.parse(readFileSync(fixturePaths.report, "utf8"));
+}
+
+function codes(items) {
+  return items.map((item) => item.code);
+}
+
+test("writes a passing report with note, link, and source-coverage metrics", () => {
+  const f = fixture();
+  const result = run(f);
+
+  assert.equal(result.status, 0, result.stderr);
+  const report = reportFor(f);
+  assert.equal(report.status, "passed");
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.note_metrics.length, 5);
+  assert.deepEqual(report.link_counts, {
+    total: 7,
+    resolved: 7,
+    unresolved: 0,
+  });
+  assert.deepEqual(report.source_coverage.uncovered, []);
+  assert.equal(report.source_coverage.covered_count, 2);
+  assert.equal(report.source_coverage.substantive_count, 2);
+});
+
+test("reports duplicate titles", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept Two.md");
+  write(path, readFileSync(path, "utf8").replace('title: "Concept Two"', 'title: "Concept One"'));
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("duplicate-title"));
+});
+
+test("reports unresolved wikilinks", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "threads", "Root Argument.md");
+  write(path, `${readFileSync(path, "utf8")}\n[[Missing Note]]\n`);
+
+  assert.notEqual(run(f).status, 0);
+  const report = reportFor(f);
+  assert.ok(codes(report.errors).includes("unresolved-wikilink"));
+  assert.equal(report.link_counts.unresolved, 1);
+});
+
+test("reports a missing thread parent", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "threads", "Root Argument.md");
+  write(path, readFileSync(path, "utf8").replace('type: "thread"', 'type: "thread"\nparent: "Missing Parent"'));
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("missing-parent"));
+});
+
+test("reports a thread parent cycle", () => {
+  const f = fixture();
+  const rootPath = join(f.book, "notes", "threads", "Root Argument.md");
+  write(rootPath, readFileSync(rootPath, "utf8").replace('type: "thread"', 'type: "thread"\nparent: "Child Argument"'));
+  write(
+    join(f.book, "notes", "threads", "Child Argument.md"),
+    thread("Child Argument", { parent: "Root Argument", links: ["Concept One"] }),
+  );
+  const aboutPath = join(f.book, "notes", "About.md");
+  write(aboutPath, `${readFileSync(aboutPath, "utf8")}\n- [[Child Argument]] — supports [[Root Argument]]\n`);
+  const welcomePath = join(f.book, "notes", "Welcome.md");
+  write(welcomePath, readFileSync(welcomePath, "utf8").replace("1 argument thread", "2 argument threads"));
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("parent-cycle"));
+});
+
+test("reports concepts that no thread uses", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "threads", "Root Argument.md");
+  write(path, readFileSync(path, "utf8").replace("[[Concept Two]]", "second concept"));
+
+  assert.notEqual(run(f).status, 0);
+  const orphan = reportFor(f).errors.find((error) => error.code === "orphan-concept");
+  assert.equal(orphan.title, "Concept Two");
+});
+
+test("reports missing type-specific headings", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(path, readFileSync(path, "utf8").replace("## Why It Matters", "## Consequences"));
+
+  assert.notEqual(run(f).status, 0);
+  const error = reportFor(f).errors.find((item) => item.code === "missing-heading");
+  assert.equal(error.heading, "Why It Matters");
+});
+
+test("reports a filename and title mismatch", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(path, readFileSync(path, "utf8").replace('title: "Concept One"', 'title: "Renamed Concept"'));
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("filename-title-mismatch"));
+});
+
+test("reports stale Welcome counts and incomplete About inventories", () => {
+  const f = fixture();
+  const welcomePath = join(f.book, "notes", "Welcome.md");
+  write(welcomePath, readFileSync(welcomePath, "utf8").replace("2 concept notes", "3 concept notes"));
+  const aboutPath = join(f.book, "notes", "About.md");
+  write(aboutPath, readFileSync(aboutPath, "utf8").replace("- [[Concept Two]]\n", ""));
+
+  assert.notEqual(run(f).status, 0);
+  const reportCodes = codes(reportFor(f).errors);
+  assert.ok(reportCodes.includes("stale-navigation-count"));
+  assert.ok(reportCodes.includes("stale-about-inventory"));
+});
+
+test("reports note source chapters that are absent from the manifest", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(path, readFileSync(path, "utf8").replace("source_chapter: [1]", "source_chapter: [404]"));
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("unknown-source-chapter"));
+});
+
+test("reports substantive manifest chapters missing from note coverage", () => {
+  const f = fixture();
+  const manifest = JSON.parse(readFileSync(f.manifest, "utf8"));
+  manifest.files.push({
+    path: "chapter-3.md",
+    chapter_index: 3,
+    title: "Three",
+    classification: "substantive",
+  });
+  write(f.manifest, `${JSON.stringify(manifest, null, 2)}\n`);
+
+  assert.notEqual(run(f).status, 0);
+  const report = reportFor(f);
+  assert.ok(codes(report.errors).includes("uncovered-source-chapter"));
+  assert.deepEqual(report.source_coverage.uncovered, [3]);
+});
+
+test("reports forbidden legacy boilerplate", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(path, `${readFileSync(path, "utf8")}
+This concept functions as a reusable lens for reading the book's larger argument rather than as a standalone fact.
+`);
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("legacy-boilerplate"));
+});
+
+test("warns when private source Markdown exists under notes/source", () => {
+  const f = fixture();
+  write(join(f.book, "notes", "source", "chapter.md"), "Private source text.");
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const report = reportFor(f);
+  assert.equal(report.status, "passed");
+  assert.ok(codes(report.warnings).includes("source-publishing-risk"));
+});

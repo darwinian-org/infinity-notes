@@ -10,7 +10,7 @@ echo "Uploading meta.json to R2..."
 wrangler r2 object put --remote "$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json" --file meta.json
 
 echo "Uploading markdown notes to R2..."
-find notes -name '*.md' | while read -r file; do
+find notes -type f -name '*.md' ! -path 'notes/source/*' | while read -r file; do
   key="$R2_PREFIX/$BOOK_ID/$file"
   wrangler r2 object put --remote "$BUCKET/$key" --file "$file"
 done

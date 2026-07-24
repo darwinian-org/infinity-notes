@@ -53,6 +53,7 @@ describe('integration: copyTemplate with real template', () => {
     expect(upload).toContain('R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-content/books}"')
     expect(upload).toContain('wrangler r2 object put --remote')
     expect(upload).toContain('$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json')
+    expect(upload).toContain("find notes -type f -name '*.md' ! -path 'notes/source/*'")
     expect(upload).toContain("find assets -type f ! -name '.gitkeep'")
     expect(upload).toContain('--content-type "$content_type"')
     expect(fs.statSync(path.join(OUTPUT_DIR, 'upload.sh')).mode & 0o111).toBeTruthy()
