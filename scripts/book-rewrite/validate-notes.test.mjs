@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -226,6 +232,68 @@ test("reports a filename and title mismatch", () => {
   assert.ok(codes(reportFor(f).errors).includes("filename-title-mismatch"));
 });
 
+test("requires both Welcome.md and About.md", () => {
+  for (const filename of ["Welcome.md", "About.md"]) {
+    const f = fixture();
+    rmSync(join(f.book, "notes", filename));
+
+    assert.notEqual(run(f).status, 0);
+    const error = reportFor(f).errors.find(
+      (item) => item.code === "missing-navigation-note" && item.note === filename,
+    );
+    assert.ok(error, `expected a missing-navigation-note error for ${filename}`);
+  }
+});
+
+test("validates concept structure from its directory when type is missing", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(
+    path,
+    readFileSync(path, "utf8")
+      .replace('type: "concept"\n', "")
+      .replace("## Why It Matters", "## Consequences"),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const errors = reportFor(f).errors;
+  assert.ok(codes(errors).includes("missing-note-type"));
+  assert.ok(errors.some(
+    (item) => item.code === "missing-heading" && item.heading === "Why It Matters",
+  ));
+});
+
+test("rejects invalid and directory-inconsistent note types", () => {
+  const invalid = fixture();
+  const invalidPath = join(invalid.book, "notes", "concepts", "Concept One.md");
+  write(
+    invalidPath,
+    readFileSync(invalidPath, "utf8").replace('type: "concept"', 'type: "glossary"'),
+  );
+  assert.notEqual(run(invalid).status, 0);
+  assert.ok(codes(reportFor(invalid).errors).includes("invalid-note-type"));
+
+  const inconsistent = fixture();
+  const inconsistentPath = join(
+    inconsistent.book,
+    "notes",
+    "concepts",
+    "Concept One.md",
+  );
+  write(
+    inconsistentPath,
+    readFileSync(inconsistentPath, "utf8")
+      .replace('type: "concept"', 'type: "thread"')
+      .replace("## Why It Matters", "## Consequences"),
+  );
+  assert.notEqual(run(inconsistent).status, 0);
+  const inconsistentErrors = reportFor(inconsistent).errors;
+  assert.ok(codes(inconsistentErrors).includes("directory-type-mismatch"));
+  assert.ok(inconsistentErrors.some(
+    (item) => item.code === "missing-heading" && item.heading === "Why It Matters",
+  ));
+});
+
 test("reports stale Welcome counts and incomplete About inventories", () => {
   const f = fixture();
   const welcomePath = join(f.book, "notes", "Welcome.md");
@@ -281,6 +349,33 @@ test("reports substantive manifest chapters missing from note coverage", () => {
   const report = reportFor(f);
   assert.ok(codes(report.errors).includes("uncovered-source-chapter"));
   assert.deepEqual(report.source_coverage.uncovered, [3]);
+});
+
+test("credits a manifest path reference to its numeric chapter coverage", () => {
+  const f = fixture();
+  const conceptPath = join(f.book, "notes", "concepts", "Concept Two.md");
+  write(
+    conceptPath,
+    readFileSync(conceptPath, "utf8").replace(
+      "source_chapter: [2]",
+      'source_chapter: ["chapter-2.md"]',
+    ),
+  );
+  const threadPath = join(f.book, "notes", "threads", "Root Argument.md");
+  write(
+    threadPath,
+    readFileSync(threadPath, "utf8").replace("source_chapter: [1, 2]", "source_chapter: [1]"),
+  );
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(reportFor(f).source_coverage, {
+    substantive_count: 2,
+    covered_count: 2,
+    covered: [1, 2],
+    uncovered: [],
+    percent: 100,
+  });
 });
 
 test("reports forbidden legacy boilerplate", () => {

@@ -107,9 +107,10 @@ node scripts/book-rewrite/validate-notes.mjs \
 ```
 
 The command exits non-zero when it finds duplicate titles, unresolved links,
-missing or cyclic thread parents, orphan concepts, missing required sections,
-filename/title drift, stale Welcome/About counts or About inventories, unknown
-or uncovered source chapters, or known legacy-generator boilerplate.
+missing `Welcome.md` or `About.md`, missing or cyclic thread parents, orphan
+concepts, missing required sections, invalid or directory-inconsistent note
+types, filename/title drift, stale Welcome/About counts or About inventories,
+unknown or uncovered source chapters, or known legacy-generator boilerplate.
 
 `validation-report.json` records every error and warning, per-note word,
 heading, source-chapter, and outbound-link metrics, aggregate resolved and

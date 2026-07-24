@@ -124,6 +124,11 @@ function makeNote(notesRoot, path) {
     : relativePath === "About.md"
       ? "About"
       : null;
+  const directoryType = relativePath.startsWith("concepts/")
+    ? "concept"
+    : relativePath.startsWith("threads/")
+      ? "thread"
+      : null;
   const sourceChapters = Array.isArray(metadata.source_chapter)
     ? metadata.source_chapter
     : metadata.source_chapter === undefined || metadata.source_chapter === ""
@@ -134,6 +139,7 @@ function makeNote(notesRoot, path) {
     expectedTitle,
     title: metadata.title,
     type: metadata.type,
+    directoryType,
     parent: metadata.parent,
     sourceChapters,
     content,
@@ -249,10 +255,22 @@ export function validateBook({ book, manifest: manifestPath }) {
       normalizedPath(notesRoot, left).localeCompare(normalizedPath(notesRoot, right))
     );
   const notes = notePaths.map((path) => makeNote(notesRoot, path));
-  const concepts = notes.filter((note) => note.type === "concept");
-  const threads = notes.filter((note) => note.type === "thread");
+  const concepts = notes.filter((note) => note.directoryType === "concept");
+  const threads = notes.filter((note) => note.directoryType === "thread");
   const welcome = notes.find((note) => note.navigation === "Welcome");
   const about = notes.find((note) => note.navigation === "About");
+  for (const [filename, note] of [
+    ["Welcome.md", welcome],
+    ["About.md", about],
+  ]) {
+    if (!note) {
+      errors.push(issue(
+        "missing-navigation-note",
+        `required navigation note ${filename} is missing`,
+        { note: filename },
+      ));
+    }
+  }
 
   const notesByTitle = new Map();
   for (const note of notes) {
@@ -282,7 +300,28 @@ export function validateBook({ book, manifest: manifestPath }) {
   }
 
   for (const note of notes) {
-    const key = note.navigation ?? note.type;
+    if (!note.navigation && note.directoryType) {
+      if (note.type === undefined || note.type === "") {
+        errors.push(issue(
+          "missing-note-type",
+          `${note.path} has no frontmatter type`,
+          { note: note.path, expected: note.directoryType },
+        ));
+      } else if (!["concept", "thread"].includes(note.type)) {
+        errors.push(issue(
+          "invalid-note-type",
+          `${note.path} has invalid type "${note.type}"`,
+          { note: note.path, type: note.type, expected: note.directoryType },
+        ));
+      } else if (note.type !== note.directoryType) {
+        errors.push(issue(
+          "directory-type-mismatch",
+          `${note.path} has type "${note.type}" but is in ${note.directoryType}s/`,
+          { note: note.path, type: note.type, expected: note.directoryType },
+        ));
+      }
+    }
+    const key = note.navigation ?? note.directoryType ?? note.type;
     for (const required of REQUIRED_HEADINGS[key] ?? []) {
       if (!note.headings.includes(required)) {
         errors.push(issue(
@@ -381,30 +420,25 @@ export function validateBook({ book, manifest: manifestPath }) {
   }
 
   const manifestFiles = Array.isArray(manifest.files) ? manifest.files : [];
-  const knownSourceIds = new Set(
-    manifestFiles.flatMap((file) =>
-      file.chapter_index === null || file.chapter_index === undefined
-        ? [file.path]
-        : [file.chapter_index, file.path]
-    ),
-  );
+  const sourceAliases = new Map();
+  for (const file of manifestFiles) {
+    const canonical = sourceId(file);
+    sourceAliases.set(file.path, canonical);
+    if (file.chapter_index !== null && file.chapter_index !== undefined) {
+      sourceAliases.set(file.chapter_index, canonical);
+    }
+  }
   const referencedSources = new Set();
   for (const note of [...concepts, ...threads]) {
     for (const chapter of note.sourceChapters) {
-      if (!knownSourceIds.has(chapter)) {
+      if (!sourceAliases.has(chapter)) {
         errors.push(issue(
           "unknown-source-chapter",
           `${note.path} references source chapter "${chapter}" absent from the manifest`,
           { note: note.path, chapter },
         ));
       } else {
-        referencedSources.add(chapter);
-        const numeric = typeof chapter === "number"
-          ? chapter
-          : Number.isInteger(Number(chapter))
-            ? Number(chapter)
-            : null;
-        if (numeric !== null) referencedSources.add(numeric);
+        referencedSources.add(sourceAliases.get(chapter));
       }
     }
   }
