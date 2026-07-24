@@ -70,11 +70,13 @@ artifacts until the mapping pass is rerun.
 
 ## Rewrite Architecture
 
-### Stage 0: Shared quality tooling
+### Stage 0: Repository-local quality tooling
 
-Harden the shared authoring pipeline in
-`/Users/pureicis/dev/infinity-notes-skills/skills/author-notes/` before
-rewriting any book.
+Build the rewrite and validation pipeline in
+`/Users/pureicis/dev/infinity-notes/scripts/book-rewrite/` before rewriting
+any book. The existing authoring implementation in
+`/Users/pureicis/dev/infinity-notes-skills/skills/author-notes/` is read-only
+reference material; this project does not modify the skills repository.
 
 The tooling must:
 
@@ -89,6 +91,8 @@ The tooling must:
   navigation counts, and source coverage;
 - report unsupported or unverified quotations;
 - support a bilingual parity manifest for Age of Thinking.
+- make the deployment inventory explicit and exclude `notes/source/**`,
+  `book-build/**`, source manifests, and section JSON from publication.
 
 ### Stage 1: Source normalization
 
@@ -266,7 +270,7 @@ meaningful graph relationships.
 
 ## Execution Order
 
-1. Harden shared quality tooling.
+1. Build repository-local quality tooling.
 2. Rewrite Sapiens as the pilot and revise the process from its editorial
    findings.
 3. Rewrite Homo Deus using the validated Harari workflow.

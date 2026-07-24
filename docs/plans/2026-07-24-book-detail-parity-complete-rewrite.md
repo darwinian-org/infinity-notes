@@ -4,20 +4,20 @@
 
 **Goal:** Completely rewrite seven under-detailed Infinity Notes books from their verified original Markdown corpora and make the process reproducible, source-traceable, and enforceable.
 
-**Architecture:** A shared Node.js pipeline first inventories and hashes each source corpus, validates source-grounded section JSON, generates Markdown, and audits the finished note graph. Each book then repeats a full mapping read and synthesis pass from the original Markdown; existing notes are comparison material only. Book-derived examples remain ignored local data, while reusable tooling and plans are committed in their respective repositories.
+**Architecture:** A repository-local Node.js pipeline first inventories and hashes each source corpus, validates source-grounded section JSON, generates Markdown, and audits the finished note graph. Each book then repeats a full mapping read and synthesis pass from the original Markdown; existing notes are comparison material only. Book-derived examples remain ignored local data, while reusable tooling and plans are committed to `infinity-notes`.
 
-**Tech Stack:** Node.js ESM, `node:test`, JSON Schema, Markdown, Infinity Notes `[[wikilinks]]`, existing `infinity-notes-skills/skills/author-notes` generator and validators.
+**Tech Stack:** Node.js ESM, `node:test`, JSON Schema, Markdown, Infinity Notes `[[wikilinks]]`, and the existing `infinity-notes-skills/skills/author-notes` implementation as read-only design reference.
 
 ---
 
 ## Repository and Safety Rules
 
 - Main repository: `/Users/pureicis/dev/infinity-notes`
-- Shared skills repository: `/Users/pureicis/dev/infinity-notes-skills`
 - Design: `/Users/pureicis/dev/infinity-notes/docs/plans/2026-07-24-book-detail-parity-complete-rewrite-design.md`
 - Book outputs under `/Users/pureicis/dev/infinity-notes/examples/*` are intentionally ignored by the main repository. Do not force-add private or book-derived content.
-- Commit reusable tooling only in `infinity-notes-skills`.
-- Commit plans and non-book-specific documentation only in `infinity-notes`.
+- Put reusable tooling and tests under `scripts/book-rewrite/` in `infinity-notes`.
+- Treat `/Users/pureicis/dev/infinity-notes-skills/skills/author-notes/` as read-only reference material.
+- Commit reusable tooling, tests, plans, and sanitized documentation only in `infinity-notes`.
 - Before regenerating a book, create a recoverable local backup of its current `notes/` and `book-build/` directories outside the book directory.
 - Never publish `notes/source/` or external raw corpora through the book uploader.
 - Existing generator summaries, concept arrays, and thread arrays are not evidence. Only the original Markdown corpus is evidence.
@@ -41,12 +41,13 @@ Every rewritten book must satisfy all of these:
 
 ### Task 1: Add deterministic source-manifest generation
 
-**Repository:** `/Users/pureicis/dev/infinity-notes-skills`
+**Repository:** `/Users/pureicis/dev/infinity-notes`
 
 **Files:**
-- Create: `skills/author-notes/scripts/source-manifest.mjs`
-- Create: `skills/author-notes/scripts/source-manifest.test.mjs`
-- Modify: `skills/author-notes/SKILL.md`
+- Create: `scripts/book-rewrite/source-manifest.mjs`
+- Create: `scripts/book-rewrite/source-manifest.test.mjs`
+- Create: `docs/book-rewrite-authoring.md`
+- Modify: `package.json`
 
 **Step 1: Write failing tests**
 
@@ -69,8 +70,8 @@ Use temporary fixtures created through `mkdtempSync` in the test.
 Run:
 
 ```bash
-cd /Users/pureicis/dev/infinity-notes-skills
-node --test skills/author-notes/scripts/source-manifest.test.mjs
+cd /Users/pureicis/dev/infinity-notes
+node --test scripts/book-rewrite/source-manifest.test.mjs
 ```
 
 Expected: FAIL because `source-manifest.mjs` does not exist.
@@ -80,7 +81,7 @@ Expected: FAIL because `source-manifest.mjs` does not exist.
 CLI:
 
 ```bash
-node skills/author-notes/scripts/source-manifest.mjs \
+node scripts/book-rewrite/source-manifest.mjs \
   --root /absolute/source/root \
   --include 'epub_prefix_*.md' \
   --output /absolute/book/book-build/source-manifest.json
@@ -114,17 +115,25 @@ path sorting. Do not add dependencies.
 
 **Step 4: Document the source-manifest gate**
 
-In `skills/author-notes/SKILL.md`, make manifest generation the first action
+In `docs/book-rewrite-authoring.md`, make manifest generation the first action
 before the chapter map. State that a changed corpus hash invalidates the
 chapter map, inventories, section JSON, and generated notes.
+
+Add root scripts:
+
+```json
+{
+  "test:book-rewrite": "node --test scripts/book-rewrite/*.test.mjs"
+}
+```
 
 **Step 5: Verify**
 
 Run:
 
 ```bash
-node --test skills/author-notes/scripts/source-manifest.test.mjs
-node --test skills/author-notes/scripts/*.test.mjs
+node --test scripts/book-rewrite/source-manifest.test.mjs
+node --test scripts/book-rewrite/*.test.mjs
 ```
 
 Expected: all tests pass.
@@ -132,23 +141,23 @@ Expected: all tests pass.
 **Step 6: Commit**
 
 ```bash
-git add skills/author-notes/SKILL.md \
-  skills/author-notes/scripts/source-manifest.mjs \
-  skills/author-notes/scripts/source-manifest.test.mjs
-git commit -m "feat(author-notes): add source corpus manifests"
+git add package.json docs/book-rewrite-authoring.md \
+  scripts/book-rewrite/source-manifest.mjs \
+  scripts/book-rewrite/source-manifest.test.mjs
+git commit -m "feat(book-rewrite): add source corpus manifests"
 ```
 
 ---
 
 ### Task 2: Add source evidence and quote verification
 
-**Repository:** `/Users/pureicis/dev/infinity-notes-skills`
+**Repository:** `/Users/pureicis/dev/infinity-notes`
 
 **Files:**
-- Modify: `skills/author-notes/scripts/section-schema.json`
-- Modify: `skills/author-notes/scripts/validate-book.mjs`
-- Modify: `skills/author-notes/scripts/validate-book.test.mjs`
-- Modify: `skills/author-notes/SKILL.md`
+- Create: `scripts/book-rewrite/section-schema.json`
+- Create: `scripts/book-rewrite/validate-sections.mjs`
+- Create: `scripts/book-rewrite/validate-sections.test.mjs`
+- Modify: `docs/book-rewrite-authoring.md`
 
 **Step 1: Extend the schema tests**
 
@@ -179,7 +188,7 @@ Test rejection of:
 **Step 2: Run the focused test and confirm failure**
 
 ```bash
-node --test skills/author-notes/scripts/validate-book.test.mjs
+node --test scripts/book-rewrite/validate-sections.test.mjs
 ```
 
 Expected: new evidence tests fail.
@@ -189,7 +198,7 @@ Expected: new evidence tests fail.
 Add CLI options:
 
 ```bash
-node skills/author-notes/scripts/validate-book.mjs \
+node scripts/book-rewrite/validate-sections.mjs \
   --manifest /absolute/book/book-build/source-manifest.json \
   --dir /absolute/book/book-build/sections
 ```
@@ -211,24 +220,24 @@ Document that:
 **Step 5: Verify and commit**
 
 ```bash
-node --test skills/author-notes/scripts/*.test.mjs
-git add skills/author-notes/SKILL.md \
-  skills/author-notes/scripts/section-schema.json \
-  skills/author-notes/scripts/validate-book.mjs \
-  skills/author-notes/scripts/validate-book.test.mjs
-git commit -m "feat(author-notes): verify note evidence against source"
+node --test scripts/book-rewrite/*.test.mjs
+git add docs/book-rewrite-authoring.md \
+  scripts/book-rewrite/section-schema.json \
+  scripts/book-rewrite/validate-sections.mjs \
+  scripts/book-rewrite/validate-sections.test.mjs
+git commit -m "feat(book-rewrite): verify note evidence against source"
 ```
 
 ---
 
 ### Task 3: Fix rich generation and prohibit skeletal root threads
 
-**Repository:** `/Users/pureicis/dev/infinity-notes-skills`
+**Repository:** `/Users/pureicis/dev/infinity-notes`
 
 **Files:**
-- Modify: `skills/author-notes/scripts/gen-book.mjs`
-- Modify: `skills/author-notes/scripts/gen-book.test.mjs`
-- Modify: `skills/author-notes/scripts/gen-book-welcome.test.mjs`
+- Create: `scripts/book-rewrite/gen-book.mjs`
+- Create: `scripts/book-rewrite/gen-book.test.mjs`
+- Reference only: `/Users/pureicis/dev/infinity-notes-skills/skills/author-notes/scripts/gen-book.mjs`
 
 **Step 1: Add failing regression tests**
 
@@ -246,8 +255,7 @@ Tests must prove:
 
 ```bash
 node --test \
-  skills/author-notes/scripts/gen-book.test.mjs \
-  skills/author-notes/scripts/gen-book-welcome.test.mjs
+  scripts/book-rewrite/gen-book.test.mjs
 ```
 
 Expected: regression tests fail against the current fallback behavior.
@@ -267,23 +275,24 @@ Preserve full reader-facing source descriptions, for example:
 **Step 4: Verify and commit**
 
 ```bash
-node --test skills/author-notes/scripts/*.test.mjs
-git add skills/author-notes/scripts/gen-book.mjs \
-  skills/author-notes/scripts/gen-book.test.mjs \
-  skills/author-notes/scripts/gen-book-welcome.test.mjs
-git commit -m "fix(author-notes): enforce rich source-grounded generation"
+node --test scripts/book-rewrite/*.test.mjs
+git add scripts/book-rewrite/gen-book.mjs \
+  scripts/book-rewrite/gen-book.test.mjs
+git commit -m "feat(book-rewrite): generate rich source-grounded notes"
 ```
 
 ---
 
 ### Task 4: Validate the generated Markdown graph
 
-**Repository:** `/Users/pureicis/dev/infinity-notes-skills`
+**Repository:** `/Users/pureicis/dev/infinity-notes`
 
 **Files:**
-- Create: `skills/author-notes/scripts/validate-notes.mjs`
-- Create: `skills/author-notes/scripts/validate-notes.test.mjs`
-- Modify: `skills/author-notes/SKILL.md`
+- Create: `scripts/book-rewrite/validate-notes.mjs`
+- Create: `scripts/book-rewrite/validate-notes.test.mjs`
+- Modify: `docs/book-rewrite-authoring.md`
+- Modify: `packages/create-infinity-notes/template/upload.sh`
+- Modify: `packages/create-infinity-notes/src/integration.test.ts`
 
 **Step 1: Write failing graph-validator tests**
 
@@ -301,11 +310,12 @@ Fixtures must cover:
 - substantive manifest chapter absent from the coverage report;
 - forbidden boilerplate phrases;
 - `notes/source/` publication warning.
+- upload template including a content note while excluding `notes/source/**`.
 
 **Step 2: Run the failing test**
 
 ```bash
-node --test skills/author-notes/scripts/validate-notes.test.mjs
+node --test scripts/book-rewrite/validate-notes.test.mjs
 ```
 
 Expected: FAIL because the validator does not exist.
@@ -313,7 +323,7 @@ Expected: FAIL because the validator does not exist.
 **Step 3: Implement the CLI**
 
 ```bash
-node skills/author-notes/scripts/validate-notes.mjs \
+node scripts/book-rewrite/validate-notes.mjs \
   --book /absolute/book \
   --manifest /absolute/book/book-build/source-manifest.json \
   --report /absolute/book/book-build/validation-report.json
@@ -322,26 +332,42 @@ node skills/author-notes/scripts/validate-notes.mjs \
 The JSON report must include `errors`, `warnings`, per-note metrics, link
 counts, source coverage, and a final `status`.
 
-**Step 4: Verify and commit**
+**Step 4: Make deployment input explicit**
+
+Update the tracked upload template so its Markdown inventory includes generated
+content notes but excludes `notes/source/**`. Add an integration assertion that
+the exclusion is present. Source manifests and section JSON remain under
+`book-build/` and are never upload inputs.
+
+Use a deployment-safe find expression equivalent to:
 
 ```bash
-node --test skills/author-notes/scripts/*.test.mjs
-git add skills/author-notes/SKILL.md \
-  skills/author-notes/scripts/validate-notes.mjs \
-  skills/author-notes/scripts/validate-notes.test.mjs
-git commit -m "feat(author-notes): validate generated note graphs"
+find notes -type f -name '*.md' ! -path 'notes/source/*'
+```
+
+**Step 5: Verify and commit**
+
+```bash
+node --test scripts/book-rewrite/*.test.mjs
+pnpm --filter create-infinity-notes test
+git add docs/book-rewrite-authoring.md \
+  scripts/book-rewrite/validate-notes.mjs \
+  scripts/book-rewrite/validate-notes.test.mjs \
+  packages/create-infinity-notes/template/upload.sh \
+  packages/create-infinity-notes/src/integration.test.ts
+git commit -m "feat(book-rewrite): validate generated note graphs"
 ```
 
 ---
 
 ### Task 5: Add bilingual semantic-parity validation
 
-**Repository:** `/Users/pureicis/dev/infinity-notes-skills`
+**Repository:** `/Users/pureicis/dev/infinity-notes`
 
 **Files:**
-- Create: `skills/author-notes/scripts/validate-bilingual.mjs`
-- Create: `skills/author-notes/scripts/validate-bilingual.test.mjs`
-- Modify: `skills/author-notes/SKILL.md`
+- Create: `scripts/book-rewrite/validate-bilingual.mjs`
+- Create: `scripts/book-rewrite/validate-bilingual.test.mjs`
+- Modify: `docs/book-rewrite-authoring.md`
 
 **Step 1: Write failing parity tests**
 
@@ -360,7 +386,7 @@ Compare two note trees using their stable relative slugs. Test:
 CLI:
 
 ```bash
-node skills/author-notes/scripts/validate-bilingual.mjs \
+node scripts/book-rewrite/validate-bilingual.mjs \
   --source-language ko \
   --source-notes /absolute/book/ko/notes \
   --target-language en \
@@ -374,11 +400,11 @@ warnings requiring editorial sign-off.
 **Step 3: Verify and commit**
 
 ```bash
-node --test skills/author-notes/scripts/*.test.mjs
-git add skills/author-notes/SKILL.md \
-  skills/author-notes/scripts/validate-bilingual.mjs \
-  skills/author-notes/scripts/validate-bilingual.test.mjs
-git commit -m "feat(author-notes): validate bilingual note parity"
+node --test scripts/book-rewrite/*.test.mjs
+git add docs/book-rewrite-authoring.md \
+  scripts/book-rewrite/validate-bilingual.mjs \
+  scripts/book-rewrite/validate-bilingual.test.mjs
+git commit -m "feat(book-rewrite): validate bilingual note parity"
 ```
 
 ---
@@ -460,12 +486,12 @@ For each substantive chapter:
 Run:
 
 ```bash
-node /Users/pureicis/dev/infinity-notes-skills/skills/author-notes/scripts/validate-book.mjs \
+node scripts/book-rewrite/validate-sections.mjs \
   --manifest examples/sapiens/book-build/source-manifest.json \
   --dir examples/sapiens/book-build/sections
-node /Users/pureicis/dev/infinity-notes-skills/skills/author-notes/scripts/gen-book.mjs \
+node scripts/book-rewrite/gen-book.mjs \
   examples/sapiens/book-build/book-config.json
-node /Users/pureicis/dev/infinity-notes-skills/skills/author-notes/scripts/validate-notes.mjs \
+node scripts/book-rewrite/validate-notes.mjs \
   --book examples/sapiens \
   --manifest examples/sapiens/book-build/source-manifest.json \
   --report examples/sapiens/book-build/validation-report.json
@@ -808,8 +834,8 @@ Do not broadly rewrite subordinate notes that already pass.
 **Step 1: Run shared tooling tests**
 
 ```bash
-cd /Users/pureicis/dev/infinity-notes-skills
-node --test skills/author-notes/scripts/*.test.mjs
+cd /Users/pureicis/dev/infinity-notes
+node --test scripts/book-rewrite/*.test.mjs
 ```
 
 Expected: zero failures.
