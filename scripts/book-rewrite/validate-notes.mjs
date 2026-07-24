@@ -271,6 +271,15 @@ export function validateBook({ book, manifest: manifestPath }) {
       ));
     }
   }
+  for (const note of notes) {
+    if (!note.navigation && !note.directoryType) {
+      errors.push(issue(
+        "unrecognized-note-location",
+        `${note.path} is publishable Markdown outside Welcome.md, About.md, concepts/, or threads/`,
+        { note: note.path },
+      ));
+    }
+  }
 
   const notesByTitle = new Map();
   for (const note of notes) {

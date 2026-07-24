@@ -245,6 +245,24 @@ test("requires both Welcome.md and About.md", () => {
   }
 });
 
+test("rejects publishable Markdown outside recognized note locations", () => {
+  const f = fixture();
+  write(
+    join(f.book, "notes", "Draft.md"),
+    `${frontmatter({ title: "Draft", chapters: [] })}
+# Draft
+
+This file would otherwise be included by the uploader.
+`,
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const error = reportFor(f).errors.find(
+    (item) => item.code === "unrecognized-note-location",
+  );
+  assert.equal(error?.note, "Draft.md");
+});
+
 test("validates concept structure from its directory when type is missing", () => {
   const f = fixture();
   const path = join(f.book, "notes", "concepts", "Concept One.md");
