@@ -20,6 +20,26 @@ const LOCALIZED_HEADINGS = {
 };
 
 const BODY_SIZE_RATIO_WARNING = 2.5;
+const TARGET_SEMANTIC_COVERAGE_WARNING = 0.6;
+
+const SEMANTIC_SECTIONS = {
+  concept: [
+    {
+      key: "examples",
+      headings: { en: "Key Examples", ko: "핵심 사례" },
+    },
+    {
+      key: "implications",
+      headings: { en: "Why It Matters", ko: "왜 중요한가" },
+    },
+  ],
+  thread: [
+    {
+      key: "argument",
+      headings: { en: "The Argument", ko: "논증" },
+    },
+  ],
+};
 
 function parseArgs(argv) {
   const options = {};
@@ -109,6 +129,30 @@ function headings(content) {
   return [...content.matchAll(/^##\s+(.+?)\s*$/gm)].map((match) => match[1]);
 }
 
+function section(content, heading) {
+  const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = new RegExp(`^##\\s+${escaped}\\s*$`, "m").exec(content);
+  if (!match) return null;
+  const remainder = content.slice(match.index + match[0].length);
+  const nextHeading = remainder.search(/^##\s+/m);
+  return nextHeading === -1 ? remainder : remainder.slice(0, nextHeading);
+}
+
+function semanticBlockCount(content) {
+  if (content === null) return null;
+  return content
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) =>
+      block
+        .replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, "$1")
+        .replace(/[#>*_`~\-\d.[\]()]/g, "")
+        .replace(/\s/gu, "")
+    )
+    .filter((block) => block.length >= 10)
+    .length;
+}
+
 function bodySize(content) {
   return content
     .replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "")
@@ -165,6 +209,7 @@ function noteFromPath(root, path) {
     argumentSteps: argumentStepCount(content),
     bodySize: bodySize(content),
     missingEvidenceLines: translatedQuotesWithoutLocator(content),
+    content,
   };
 }
 
@@ -213,6 +258,40 @@ function evidenceErrors(note, language) {
     `${note.path}:${line} labels a translated quotation without an original-language evidence locator`,
     { slug: note.slug, language, line },
   ));
+}
+
+function semanticCoverage(note, target, sourceLanguage, targetLanguage) {
+  const metrics = [];
+  const warnings = [];
+  for (const definition of SEMANTIC_SECTIONS[note.type] ?? []) {
+    const sourceHeading = definition.headings[sourceLanguage];
+    const targetHeading = definition.headings[targetLanguage];
+    if (!sourceHeading || !targetHeading) continue;
+    const sourceBlocks = semanticBlockCount(section(note.content, sourceHeading));
+    const targetBlocks = semanticBlockCount(section(target.content, targetHeading));
+    if (sourceBlocks === null || targetBlocks === null) continue;
+    const targetCoverageRatio = sourceBlocks === 0
+      ? 1
+      : targetBlocks / sourceBlocks;
+    const metric = {
+      section: definition.key,
+      source_blocks: sourceBlocks,
+      target_blocks: targetBlocks,
+      target_coverage_ratio: targetCoverageRatio,
+    };
+    metrics.push(metric);
+    if (
+      sourceBlocks > 0 &&
+      targetCoverageRatio < TARGET_SEMANTIC_COVERAGE_WARNING
+    ) {
+      warnings.push(issue(
+        "semantic-section-coverage",
+        `${note.slug} target ${definition.key} section covers only ${(targetCoverageRatio * 100).toFixed(0)}% of the source semantic blocks`,
+        { slug: note.slug, ...metric },
+      ));
+    }
+  }
+  return { metrics, warnings };
 }
 
 export function validateBilingual({
@@ -320,6 +399,13 @@ export function validateBilingual({
         },
       ));
     }
+    const sectionCoverage = semanticCoverage(
+      source,
+      target,
+      sourceLanguage,
+      targetLanguage,
+    );
+    warnings.push(...sectionCoverage.warnings);
     noteMetrics.push({
       slug,
       source: {
@@ -341,6 +427,7 @@ export function validateBilingual({
         argument_step_count: target.argumentSteps,
       },
       body_size_ratio: ratio,
+      semantic_section_coverage: sectionCoverage.metrics,
     });
   }
 
@@ -356,6 +443,7 @@ export function validateBilingual({
       : warnings.length > 0
         ? "passed_with_warnings"
         : "passed",
+    editorial_sign_off_required: warnings.length > 0,
     summary: {
       source_notes: sourceTree.size,
       target_notes: targetTree.size,

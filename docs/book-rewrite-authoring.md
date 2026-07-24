@@ -153,11 +153,25 @@ explicit `Original-language evidence: ...` or `원문 근거: ...` locator withi
 the following lines. The locator points back to the original-language file and
 section; translated wording is not itself source evidence.
 
-Large source/target body-size ratios are heuristic warnings rather than
-automatic failures. They require editorial sign-off because differences in
-language density are normal, while very large differences can reveal omitted
-examples or argument steps. The JSON report records structural errors,
-heuristic warnings, and paired per-note metrics.
+Two parity heuristics produce warnings rather than automatic failures:
+
+- a body-size ratio greater than `2.5`;
+- target semantic-section coverage below `60%` of the source.
+
+Semantic-section coverage compares substantive Markdown blocks inside paired
+localized sections: Key Examples/핵심 사례 and Why It Matters/왜 중요한가 for
+concepts, and The Argument/논증 for threads. It is directional because the
+source-language tree is the evidence-bearing baseline. A block is a
+blank-line-delimited paragraph or list step with at least ten non-whitespace
+content characters after Markdown markers are removed. The heuristic catches a
+translation that preserves filenames, links, and headings while dropping most
+examples or argument development; it does not claim to measure translation
+quality.
+
+Every heuristic warning requires editorial sign-off because language density
+and legitimate paragraph restructuring vary. The JSON report sets
+`editorial_sign_off_required` when warnings exist and records both heuristics in
+paired per-note metrics so the editor can assess the underlying counts.
 
 ## 6. Keep deployment inputs narrow
 

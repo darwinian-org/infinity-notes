@@ -156,6 +156,7 @@ test("writes a passing parity report for structurally equivalent localized trees
   assert.equal(report.status, "passed");
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.warnings, []);
+  assert.equal(report.editorial_sign_off_required, false);
   assert.equal(report.summary.paired_notes, 3);
   assert.equal(report.note_metrics.length, 3);
 });
@@ -273,6 +274,37 @@ test("warns without failing when paired bodies have a large size ratio", () => {
   const warning = report.warnings.find((entry) => entry.code === "body-size-ratio");
   assert.equal(warning.slug, "concepts/core-concept");
   assert.ok(warning.ratio > 2);
+});
+
+test("warns when a target localized section covers too few source semantic blocks", () => {
+  const f = fixture();
+  const sourcePath = join(f.sourceNotes, "concepts", "core-concept.md");
+  write(
+    sourcePath,
+    readFileSync(sourcePath, "utf8").replace(
+      "A source-grounded example develops the mechanism.",
+      [
+        "첫 번째 사례는 개념의 원인이 어떻게 작동하는지 구체적으로 설명한다.",
+        "두 번째 사례는 같은 메커니즘이 다른 조건에서 어떻게 달라지는지 보여 준다.",
+        "세 번째 사례는 반례를 통해 개념의 적용 한계와 판단 기준을 분명하게 만든다.",
+      ].join("\n\n"),
+    ),
+  );
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const report = reportFor(f);
+  assert.equal(report.status, "passed_with_warnings");
+  assert.equal(report.editorial_sign_off_required, true);
+  assert.ok(!codes(report.warnings).includes("body-size-ratio"));
+  const warning = report.warnings.find(
+    (entry) => entry.code === "semantic-section-coverage",
+  );
+  assert.equal(warning.slug, "concepts/core-concept");
+  assert.equal(warning.section, "examples");
+  assert.equal(warning.source_blocks, 3);
+  assert.equal(warning.target_blocks, 1);
+  assert.ok(warning.target_coverage_ratio < 0.6);
 });
 
 test("reports a translated quote without its original-language evidence locator", () => {
