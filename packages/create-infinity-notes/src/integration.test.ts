@@ -3,12 +3,15 @@
 import {describe, it, expect, afterAll} from 'vitest'
 import path from 'path'
 import fs from 'fs'
+import {spawnSync} from 'child_process'
 import {copyTemplate} from './copy-template'
 
 const OUTPUT_DIR = '/tmp/scaffold-test-integration'
+const UPLOAD_OUTPUT_DIR = '/tmp/scaffold-test-upload-integration'
 
 afterAll(() => {
   fs.rmSync(OUTPUT_DIR, {recursive: true, force: true})
+  fs.rmSync(UPLOAD_OUTPUT_DIR, {recursive: true, force: true})
 })
 
 describe('integration: copyTemplate with real template', () => {
@@ -66,6 +69,55 @@ describe('integration: copyTemplate with real template', () => {
         /__BOOK_ID__|__BOOK_TITLE__|__BOOK_AUTHORS_JSON__|__BOOK_AUTHORS_TEXT__|__BOOK_DESCRIPTION__|__R2_PREFIX__/,
       )
     }
+  })
+
+  it('uploads content Markdown while excluding notes/source', async () => {
+    await copyTemplate(
+      path.join(__dirname, '..', 'template'),
+      UPLOAD_OUTPUT_DIR,
+      {
+        __BOOK_ID__: 'upload-test',
+        __BOOK_TITLE__: 'Upload Test',
+        __BOOK_AUTHORS_JSON__: '["Test Author"]',
+        __BOOK_AUTHORS_TEXT__: 'Test Author',
+        __BOOK_DESCRIPTION__: 'Upload inventory test',
+        __R2_PREFIX__: 'content/books',
+      },
+    )
+
+    const publicNote = path.join(UPLOAD_OUTPUT_DIR, 'notes/concepts/Published.md')
+    const privateSource = path.join(UPLOAD_OUTPUT_DIR, 'notes/source/Private.md')
+    fs.mkdirSync(path.dirname(publicNote), {recursive: true})
+    fs.mkdirSync(path.dirname(privateSource), {recursive: true})
+    fs.writeFileSync(publicNote, '# Published\n')
+    fs.writeFileSync(privateSource, '# Private source\n')
+
+    const fakeBin = path.join(UPLOAD_OUTPUT_DIR, 'fake-bin')
+    const uploadLog = path.join(UPLOAD_OUTPUT_DIR, 'uploads.log')
+    fs.mkdirSync(fakeBin)
+    for (const command of ['wrangler', 'curl']) {
+      const commandPath = path.join(fakeBin, command)
+      fs.writeFileSync(
+        commandPath,
+        '#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$UPLOAD_LOG"\n',
+        {mode: 0o755},
+      )
+    }
+
+    const result = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+      },
+    })
+
+    expect(result.status, result.stderr).toBe(0)
+    const uploads = fs.readFileSync(uploadLog, 'utf8')
+    expect(uploads).toContain('notes/concepts/Published.md')
+    expect(uploads).not.toContain('notes/source/Private.md')
   })
 })
 

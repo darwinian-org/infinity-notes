@@ -239,6 +239,24 @@ test("reports stale Welcome counts and incomplete About inventories", () => {
   assert.ok(reportCodes.includes("stale-about-inventory"));
 });
 
+test("reports stale numeric counts in About", () => {
+  const f = fixture();
+  const aboutPath = join(f.book, "notes", "About.md");
+  write(
+    aboutPath,
+    `${readFileSync(aboutPath, "utf8")}\nThese notes contain 3 concept notes and 1 argument thread.\n`,
+  );
+
+  assert.notEqual(run(f).status, 0);
+  const error = reportFor(f).errors.find(
+    (item) => item.code === "stale-navigation-count" && item.note === "About.md",
+  );
+  assert.deepEqual(
+    { kind: error?.kind, declared: error?.declared, actual: error?.actual },
+    { kind: "concept", declared: 3, actual: 2 },
+  );
+});
+
 test("reports note source chapters that are absent from the manifest", () => {
   const f = fixture();
   const path = join(f.book, "notes", "concepts", "Concept One.md");

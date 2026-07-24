@@ -205,20 +205,20 @@ function detectParentCycles(threads, errors) {
   for (const title of byTitle.keys()) visit(title);
 }
 
-function checkNavigationCounts(welcome, counts, errors) {
-  if (!welcome) return;
+function checkDeclaredCounts(note, counts, errors) {
+  if (!note) return;
   const patterns = [
     { kind: "concept", expected: counts.concepts, regex: /(\d+)\s+concept notes?\b/gi },
     { kind: "thread", expected: counts.threads, regex: /(\d+)\s+(?:argument\s+)?threads?\b/gi },
   ];
   for (const { kind, expected, regex } of patterns) {
-    for (const match of welcome.content.matchAll(regex)) {
+    for (const match of note.content.matchAll(regex)) {
       const declared = Number.parseInt(match[1], 10);
       if (declared !== expected) {
         errors.push(issue(
           "stale-navigation-count",
-          `Welcome declares ${declared} ${kind}s but the filesystem contains ${expected}`,
-          { note: welcome.path, kind, declared, actual: expected },
+          `${note.path} declares ${declared} ${kind}s but the filesystem contains ${expected}`,
+          { note: note.path, kind, declared, actual: expected },
         ));
       }
     }
@@ -350,10 +350,12 @@ export function validateBook({ book, manifest: manifestPath }) {
     }
   }
 
-  checkNavigationCounts(welcome, {
+  const generatedCounts = {
     concepts: concepts.length,
     threads: threads.length,
-  }, errors);
+  };
+  checkDeclaredCounts(welcome, generatedCounts, errors);
+  checkDeclaredCounts(about, generatedCounts, errors);
   if (about) {
     const actualConcepts = new Set(concepts.map((note) => note.title));
     const actualThreads = new Set(threads.map((note) => note.title));
