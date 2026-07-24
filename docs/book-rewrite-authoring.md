@@ -80,6 +80,23 @@ Validate section records against the source manifest before generating notes.
 Then validate the completed Markdown graph for structure, links, hierarchy,
 coverage, boilerplate, navigation accuracy, and deployment safety.
 
+All concepts and threads—including root and part-level threads—live in validated
+section JSON and use the same rich schema. `book-config.json` names the
+`root_thread` and supplies only book metadata plus complete Welcome/About
+context. Legacy string-only thread points are rejected.
+
+Generate only after section validation passes:
+
+```bash
+node scripts/book-rewrite/gen-book.mjs \
+  /absolute/path/to/book/book-build/book-config.json
+```
+
+The generator builds output in a staging directory and validates its complete
+configuration before replacing generated concepts, threads, Welcome, About, or
+metadata. It preserves `notes/source/`, although that directory is never a
+deployment input.
+
 Generated content is not complete until root and top-level threads, central
 concepts, and a chapter-stratified sample of the remaining notes pass editorial
 review.
