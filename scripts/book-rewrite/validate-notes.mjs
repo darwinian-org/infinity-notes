@@ -15,11 +15,39 @@ import {
 } from "./image-utils.mjs";
 import { parseMarkdownImages } from "./markdown-images.mjs";
 
-const REQUIRED_HEADINGS = {
-  concept: ["Key Examples", "Why It Matters", "Source References"],
-  thread: ["The Argument", "Source References"],
-  Welcome: ["Reading Paths"],
-  About: ["Source", "Method", "Concepts", "Thread Organization"],
+const LANGUAGE_RULES = {
+  en: {
+    headings: {
+      concept: ["Key Examples", "Why It Matters", "Source References"],
+      thread: ["The Argument", "Source References"],
+      Welcome: ["Reading Paths"],
+      About: ["Source", "Method", "Concepts", "Thread Organization"],
+    },
+    inventories: {
+      concepts: "Concepts",
+      threads: "Thread Organization",
+    },
+    counts: {
+      concept: /(\d+)\s+concept(?:s| notes?)\b/gi,
+      thread: /(\d+)\s+(?:argument\s+)?threads?\b/gi,
+    },
+  },
+  ko: {
+    headings: {
+      concept: ["핵심 사례", "왜 중요한가", "출처"],
+      thread: ["논증", "출처"],
+      Welcome: ["읽기 경로"],
+      About: ["출처", "집필 방법", "개념", "논증 구조"],
+    },
+    inventories: {
+      concepts: "개념",
+      threads: "논증 구조",
+    },
+    counts: {
+      concept: /(\d+)\s*개\s*개념(?:\s*노트)?/gu,
+      thread: /(\d+)\s*개\s*(?:논증\s*)?(?:스레드|논증)/gu,
+    },
+  },
 };
 
 const LEGACY_BOILERPLATE = [
@@ -130,6 +158,10 @@ function makeNote(notesRoot, path) {
   const metadata = frontmatter(content);
   const relativePath = normalizedPath(notesRoot, path);
   const expectedTitle = basename(path, extname(path));
+  const expectedCanonicalSlug = relativePath.slice(
+    0,
+    -extname(relativePath).length,
+  );
   const navigation = relativePath === "Welcome.md"
     ? "Welcome"
     : relativePath === "About.md"
@@ -148,7 +180,10 @@ function makeNote(notesRoot, path) {
   return {
     path: relativePath,
     expectedTitle,
+    expectedCanonicalSlug,
     title: metadata.title,
+    slug: metadata.slug ?? expectedTitle,
+    canonicalSlug: metadata.canonical_slug ?? expectedCanonicalSlug,
     type: metadata.type,
     directoryType,
     parent: metadata.parent,
@@ -189,16 +224,19 @@ function isSubstantive(file) {
 }
 
 function detectParentCycles(threads, errors) {
-  const byTitle = new Map(threads.map((note) => [note.title, note]));
+  const bySlug = new Map(threads.map((note) => [note.slug, note]));
+  const canonicalToSlug = new Map(
+    threads.map((note) => [note.canonicalSlug, note.slug]),
+  );
   const visited = new Set();
   const active = new Set();
   const stack = [];
   const reported = new Set();
 
-  function visit(title) {
-    if (active.has(title)) {
-      const start = stack.indexOf(title);
-      const cycle = [...stack.slice(start), title];
+  function visit(slug) {
+    if (active.has(slug)) {
+      const start = stack.indexOf(slug);
+      const cycle = [...stack.slice(start), slug];
       const signature = [...new Set(cycle)].sort().join("\0");
       if (!reported.has(signature)) {
         errors.push(issue(
@@ -210,24 +248,25 @@ function detectParentCycles(threads, errors) {
       }
       return;
     }
-    if (visited.has(title)) return;
-    visited.add(title);
-    active.add(title);
-    stack.push(title);
-    const parent = byTitle.get(title)?.parent;
-    if (parent && byTitle.has(parent)) visit(parent);
+    if (visited.has(slug)) return;
+    visited.add(slug);
+    active.add(slug);
+    stack.push(slug);
+    const declaredParent = bySlug.get(slug)?.parent;
+    const parent = canonicalToSlug.get(declaredParent) ?? declaredParent;
+    if (parent && bySlug.has(parent)) visit(parent);
     stack.pop();
-    active.delete(title);
+    active.delete(slug);
   }
 
-  for (const title of byTitle.keys()) visit(title);
+  for (const slug of bySlug.keys()) visit(slug);
 }
 
-function checkDeclaredCounts(note, counts, errors) {
+function checkDeclaredCounts(note, counts, errors, countRules) {
   if (!note) return;
   const patterns = [
-    { kind: "concept", expected: counts.concepts, regex: /(\d+)\s+concept notes?\b/gi },
-    { kind: "thread", expected: counts.threads, regex: /(\d+)\s+(?:argument\s+)?threads?\b/gi },
+    { kind: "concept", expected: counts.concepts, regex: countRules.concept },
+    { kind: "thread", expected: counts.threads, regex: countRules.thread },
   ];
   for (const { kind, expected, regex } of patterns) {
     for (const match of note.content.matchAll(regex)) {
@@ -243,11 +282,34 @@ function checkDeclaredCounts(note, counts, errors) {
   }
 }
 
+function isSafeStableIdentifier(value, { allowSlash }) {
+  if (typeof value !== "string" || value !== value.trim() || !value) return false;
+  if (
+    value.startsWith("/") ||
+    value.endsWith("/") ||
+    value.includes("\\") ||
+    /[\u0000-\u001f\u007f<>"|?#*:]/u.test(value)
+  ) {
+    return false;
+  }
+  if (!allowSlash && value.includes("/")) return false;
+  return value.split("/").every((segment) =>
+    segment && segment !== "." && segment !== ".."
+  );
+}
+
 export function validateBook({
   book,
   manifest: manifestPath,
   "image-manifest": imageManifestPath,
+  language = "en",
 }) {
+  const languageRules = LANGUAGE_RULES[language];
+  if (!languageRules) {
+    throw new Error(
+      `unsupported language "${language}"; expected ${Object.keys(LANGUAGE_RULES).join(" or ")}`,
+    );
+  }
   const bookDirectory = resolve(book);
   const notesRoot = join(bookDirectory, "notes");
   const manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8"));
@@ -301,6 +363,8 @@ export function validateBook({
   }
 
   const notesByTitle = new Map();
+  const notesBySlug = new Map();
+  const notesByCanonicalSlug = new Map();
   for (const note of notes) {
     if (typeof note.title !== "string" || !note.title.trim()) {
       errors.push(issue("missing-title", `${note.path} has no frontmatter title`, {
@@ -318,12 +382,62 @@ export function validateBook({
     } else {
       notesByTitle.set(note.title, note);
     }
-    if (note.title !== note.expectedTitle) {
+
+    if (!isSafeStableIdentifier(note.slug, { allowSlash: false })) {
       errors.push(issue(
-        "filename-title-mismatch",
-        `${note.path} has title "${note.title}", expected "${note.expectedTitle}"`,
-        { note: note.path, title: note.title, expected: note.expectedTitle },
+        "unsafe-slug",
+        `${note.path} has unsafe slug "${note.slug}"`,
+        { note: note.path, slug: note.slug },
       ));
+    }
+    if (note.slug !== note.expectedTitle) {
+      errors.push(issue(
+        "slug-filename-mismatch",
+        `${note.path} has slug "${note.slug}", expected "${note.expectedTitle}"`,
+        { note: note.path, slug: note.slug, expected: note.expectedTitle },
+      ));
+    }
+    const previousSlug = notesBySlug.get(note.slug);
+    if (previousSlug) {
+      errors.push(issue(
+        "duplicate-slug",
+        `duplicate slug "${note.slug}" in ${previousSlug.path} and ${note.path}`,
+        { slug: note.slug, notes: [previousSlug.path, note.path] },
+      ));
+    } else {
+      notesBySlug.set(note.slug, note);
+    }
+
+    if (!isSafeStableIdentifier(note.canonicalSlug, { allowSlash: true })) {
+      errors.push(issue(
+        "unsafe-canonical-slug",
+        `${note.path} has unsafe canonical_slug "${note.canonicalSlug}"`,
+        { note: note.path, canonical_slug: note.canonicalSlug },
+      ));
+    }
+    if (note.canonicalSlug !== note.expectedCanonicalSlug) {
+      errors.push(issue(
+        "canonical-slug-path-mismatch",
+        `${note.path} has canonical_slug "${note.canonicalSlug}", expected "${note.expectedCanonicalSlug}"`,
+        {
+          note: note.path,
+          canonical_slug: note.canonicalSlug,
+          expected: note.expectedCanonicalSlug,
+        },
+      ));
+    }
+    const previousCanonical = notesByCanonicalSlug.get(note.canonicalSlug);
+    if (previousCanonical) {
+      errors.push(issue(
+        "duplicate-canonical-slug",
+        `duplicate canonical_slug "${note.canonicalSlug}" in ${previousCanonical.path} and ${note.path}`,
+        {
+          canonical_slug: note.canonicalSlug,
+          notes: [previousCanonical.path, note.path],
+        },
+      ));
+    } else {
+      notesByCanonicalSlug.set(note.canonicalSlug, note);
     }
   }
 
@@ -350,7 +464,7 @@ export function validateBook({
       }
     }
     const key = note.navigation ?? note.directoryType ?? note.type;
-    for (const required of REQUIRED_HEADINGS[key] ?? []) {
+    for (const required of languageRules.headings[key] ?? []) {
       if (!note.headings.includes(required)) {
         errors.push(issue(
           "missing-heading",
@@ -376,7 +490,7 @@ export function validateBook({
   for (const note of notes) {
     for (const target of note.links) {
       totalLinks += 1;
-      if (notesByTitle.has(target)) {
+      if (notesBySlug.has(target) || notesByCanonicalSlug.has(target)) {
         resolvedLinks += 1;
       } else {
         errors.push(issue(
@@ -388,9 +502,16 @@ export function validateBook({
     }
   }
 
-  const threadTitles = new Set(threads.map((note) => note.title));
+  const threadSlugs = new Set(threads.map((note) => note.slug));
+  const threadCanonicalSlugs = new Set(
+    threads.map((note) => note.canonicalSlug),
+  );
   for (const threadNote of threads) {
-    if (threadNote.parent && !threadTitles.has(threadNote.parent)) {
+    if (
+      threadNote.parent &&
+      !threadSlugs.has(threadNote.parent) &&
+      !threadCanonicalSlugs.has(threadNote.parent)
+    ) {
       errors.push(issue(
         "missing-parent",
         `${threadNote.path} names missing thread parent "${threadNote.parent}"`,
@@ -403,12 +524,17 @@ export function validateBook({
   const conceptsUsedByThreads = new Set(
     threads.flatMap((threadNote) =>
       threadNote.links.filter((target) =>
-        concepts.some((conceptNote) => conceptNote.title === target)
+        concepts.some((conceptNote) =>
+          conceptNote.slug === target || conceptNote.canonicalSlug === target
+        )
       )
     ),
   );
   for (const conceptNote of concepts) {
-    if (!conceptsUsedByThreads.has(conceptNote.title)) {
+    if (
+      !conceptsUsedByThreads.has(conceptNote.slug) &&
+      !conceptsUsedByThreads.has(conceptNote.canonicalSlug)
+    ) {
       errors.push(issue(
         "orphan-concept",
         `concept "${conceptNote.title}" is not linked from any thread`,
@@ -421,13 +547,28 @@ export function validateBook({
     concepts: concepts.length,
     threads: threads.length,
   };
-  checkDeclaredCounts(welcome, generatedCounts, errors);
-  checkDeclaredCounts(about, generatedCounts, errors);
+  checkDeclaredCounts(
+    welcome,
+    generatedCounts,
+    errors,
+    languageRules.counts,
+  );
+  checkDeclaredCounts(about, generatedCounts, errors, languageRules.counts);
   if (about) {
-    const actualConcepts = new Set(concepts.map((note) => note.title));
-    const actualThreads = new Set(threads.map((note) => note.title));
-    const listedConcepts = inventoryLinks(about, "Concepts");
-    const listedThreads = inventoryLinks(about, "Thread Organization");
+    const actualConcepts = new Set(concepts.map((note) => note.canonicalSlug));
+    const actualThreads = new Set(threads.map((note) => note.canonicalSlug));
+    const canonicalizeLink = (target) =>
+      notesBySlug.get(target)?.canonicalSlug ??
+      notesByCanonicalSlug.get(target)?.canonicalSlug ??
+      target;
+    const listedConcepts = new Set(
+      [...inventoryLinks(about, languageRules.inventories.concepts)]
+        .map(canonicalizeLink),
+    );
+    const listedThreads = new Set(
+      [...inventoryLinks(about, languageRules.inventories.threads)]
+        .map(canonicalizeLink),
+    );
     for (const [kind, listed, actual] of [
       ["concept", listedConcepts, actualConcepts],
       ["thread", listedThreads, actualThreads],
@@ -485,6 +626,8 @@ export function validateBook({
   const noteMetrics = notes.map((note) => ({
     path: note.path,
     title: note.title ?? null,
+    slug: note.slug,
+    canonical_slug: note.canonicalSlug,
     type: note.navigation?.toLowerCase() ?? note.type ?? null,
     words: note.content.match(/\S+/g)?.length ?? 0,
     headings: note.headings,

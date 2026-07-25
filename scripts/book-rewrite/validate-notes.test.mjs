@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -122,7 +123,7 @@ A complete mapping read and source-grounded rewrite.
   return { book, manifest, report };
 }
 
-function run(fixturePaths, imageManifest) {
+function run(fixturePaths, imageManifest, language) {
   const args = [
     script,
     "--book", fixturePaths.book,
@@ -130,6 +131,7 @@ function run(fixturePaths, imageManifest) {
     "--report", fixturePaths.report,
   ];
   if (imageManifest) args.push("--image-manifest", imageManifest);
+  if (language) args.push("--language", language);
   return spawnSync(process.execPath, args, { encoding: "utf8" });
 }
 
@@ -503,6 +505,41 @@ test("reports a thread parent cycle", () => {
   assert.ok(codes(reportFor(f).errors).includes("parent-cycle"));
 });
 
+test("reports a thread cycle when parents use canonical stable slugs", () => {
+  const f = fixture();
+  const rootPath = join(f.book, "notes", "threads", "Root Argument.md");
+  write(
+    rootPath,
+    readFileSync(rootPath, "utf8").replace(
+      'type: "thread"',
+      'type: "thread"\nparent: "threads/Child Argument"',
+    ),
+  );
+  write(
+    join(f.book, "notes", "threads", "Child Argument.md"),
+    thread("Child Argument", {
+      parent: "threads/Root Argument",
+      links: ["Concept One"],
+    }),
+  );
+  const aboutPath = join(f.book, "notes", "About.md");
+  write(
+    aboutPath,
+    `${readFileSync(aboutPath, "utf8")}\n- [[Child Argument]] — supports [[Root Argument]]\n`,
+  );
+  const welcomePath = join(f.book, "notes", "Welcome.md");
+  write(
+    welcomePath,
+    readFileSync(welcomePath, "utf8").replace(
+      "1 argument thread",
+      "2 argument threads",
+    ),
+  );
+
+  assert.notEqual(run(f).status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("parent-cycle"));
+});
+
 test("reports concepts that no thread uses", () => {
   const f = fixture();
   const path = join(f.book, "notes", "threads", "Root Argument.md");
@@ -523,13 +560,127 @@ test("reports missing type-specific headings", () => {
   assert.equal(error.heading, "Why It Matters");
 });
 
-test("reports a filename and title mismatch", () => {
+test("allows a localized display title to differ from the stable filename slug", () => {
   const f = fixture();
   const path = join(f.book, "notes", "concepts", "Concept One.md");
-  write(path, readFileSync(path, "utf8").replace('title: "Concept One"', 'title: "Renamed Concept"'));
+  write(
+    path,
+    readFileSync(path, "utf8")
+      .replace('title: "Concept One"', 'title: "Localized Concept"')
+      .replace("# Concept One", "# Localized Concept"),
+  );
 
-  assert.notEqual(run(f).status, 0);
-  assert.ok(codes(reportFor(f).errors).includes("filename-title-mismatch"));
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("resolves localized titles, links, parents, and inventories by stable slug", () => {
+  const f = fixture();
+  const conceptOne = join(f.book, "notes", "concepts", "핵심 개념.md");
+  const conceptTwo = join(f.book, "notes", "concepts", "보조 개념.md");
+  const rootThread = join(f.book, "notes", "threads", "핵심 논증.md");
+  renameSync(
+    join(f.book, "notes", "concepts", "Concept One.md"),
+    conceptOne,
+  );
+  renameSync(
+    join(f.book, "notes", "concepts", "Concept Two.md"),
+    conceptTwo,
+  );
+  renameSync(
+    join(f.book, "notes", "threads", "Root Argument.md"),
+    rootThread,
+  );
+  write(conceptOne, readFileSync(conceptOne, "utf8")
+    .replace('title: "Concept One"', 'title: "Core Concept"\nslug: "핵심 개념"\ncanonical_slug: "concepts/핵심 개념"')
+    .replace("# Concept One", "# Core Concept")
+    .replace("## Key Examples", "## 핵심 사례")
+    .replace("## Why It Matters", "## 왜 중요한가")
+    .replace("## Source References", "## 출처"));
+  write(conceptTwo, readFileSync(conceptTwo, "utf8")
+    .replace('title: "Concept Two"', 'title: "Supporting Concept"\nslug: "보조 개념"\ncanonical_slug: "concepts/보조 개념"')
+    .replace("# Concept Two", "# Supporting Concept")
+    .replace("## Key Examples", "## 핵심 사례")
+    .replace("## Why It Matters", "## 왜 중요한가")
+    .replace("## Source References", "## 출처"));
+  write(rootThread, readFileSync(rootThread, "utf8")
+    .replace('title: "Root Argument"', 'title: "Central Argument"\nslug: "핵심 논증"\ncanonical_slug: "threads/핵심 논증"')
+    .replace("# Root Argument", "# Central Argument")
+    .replaceAll("[[Concept One]]", "[[핵심 개념]]")
+    .replaceAll("[[Concept Two]]", "[[보조 개념]]")
+    .replace("## The Argument", "## 논증")
+    .replace("## Source References", "## 출처"));
+  const welcomePath = join(f.book, "notes", "Welcome.md");
+  write(welcomePath, readFileSync(welcomePath, "utf8")
+    .replace('title: "Welcome"', 'title: "환영합니다"\nslug: "Welcome"\ncanonical_slug: "Welcome"')
+    .replace("## Reading Paths", "## 읽기 경로")
+    .replace("[[Root Argument]]", "[[핵심 논증]]"));
+  const aboutPath = join(f.book, "notes", "About.md");
+  write(aboutPath, readFileSync(aboutPath, "utf8")
+    .replace('title: "About"', 'title: "이 노트에 대하여"\nslug: "About"\ncanonical_slug: "About"')
+    .replace("## Source", "## 출처")
+    .replace("## Method", "## 집필 방법")
+    .replace("## Concepts", "## 개념")
+    .replace("## Thread Organization", "## 논증 구조")
+    .replace("[[Concept One]]", "[[핵심 개념]]")
+    .replace("[[Concept Two]]", "[[보조 개념]]")
+    .replace("[[Root Argument]]", "[[핵심 논증]]"));
+
+  const result = run(f, undefined, "ko");
+  assert.equal(result.status, 0, result.stderr);
+  const report = reportFor(f);
+  assert.deepEqual(report.errors, []);
+  assert.equal(
+    report.note_metrics.find((note) => note.path === "concepts/핵심 개념.md")
+      ?.canonical_slug,
+    "concepts/핵심 개념",
+  );
+});
+
+test("rejects unsafe, filename-mismatched, and duplicate stable slugs", () => {
+  for (const [mutation, expectedCode] of [
+    [
+      (content) => content.replace(
+        'title: "Concept One"',
+        'title: "Concept One"\nslug: "../escape"',
+      ),
+      "unsafe-slug",
+    ],
+    [
+      (content) => content.replace(
+        'title: "Concept One"',
+        'title: "Concept One"\nslug: "wrong-name"',
+      ),
+      "slug-filename-mismatch",
+    ],
+    [
+      (content) => content.replace(
+        'title: "Concept One"',
+        'title: "Concept One"\ncanonical_slug: "threads/Concept One"',
+      ),
+      "canonical-slug-path-mismatch",
+    ],
+  ]) {
+    const f = fixture();
+    const path = join(f.book, "notes", "concepts", "Concept One.md");
+    write(path, mutation(readFileSync(path, "utf8")));
+    assert.notEqual(run(f).status, 0);
+    assert.ok(codes(reportFor(f).errors).includes(expectedCode));
+  }
+
+  const duplicated = fixture();
+  const first = join(duplicated.book, "notes", "concepts", "Concept One.md");
+  const second = join(duplicated.book, "notes", "concepts", "Concept Two.md");
+  write(first, readFileSync(first, "utf8").replace(
+    'title: "Concept One"',
+    'title: "Concept One"\nslug: "Concept One"',
+  ));
+  write(second, readFileSync(second, "utf8").replace(
+    'title: "Concept Two"',
+    'title: "Concept Two"\nslug: "Concept One"',
+  ));
+  assert.notEqual(run(duplicated).status, 0);
+  assert.ok(codes(reportFor(duplicated).errors).includes("duplicate-slug"));
 });
 
 test("requires both Welcome.md and About.md", () => {
@@ -641,6 +792,69 @@ test("reports stale numeric counts in About", () => {
     { kind: error?.kind, declared: error?.declared, actual: error?.actual },
     { kind: "concept", declared: 3, actual: 2 },
   );
+});
+
+test("reports natural-language plural counts in English and Korean navigation", () => {
+  const english = fixture();
+  const englishWelcome = join(english.book, "notes", "Welcome.md");
+  write(
+    englishWelcome,
+    readFileSync(englishWelcome, "utf8").replace(
+      "2 concept notes and 1 argument thread",
+      "3 concepts and 1 argument thread",
+    ),
+  );
+  assert.notEqual(run(english).status, 0);
+  assert.ok(reportFor(english).errors.some(
+    (item) =>
+      item.code === "stale-navigation-count" &&
+      item.kind === "concept" &&
+      item.declared === 3,
+  ));
+
+  const korean = fixture();
+  const koreanWelcome = join(korean.book, "notes", "Welcome.md");
+  write(
+    koreanWelcome,
+    readFileSync(koreanWelcome, "utf8")
+      .replace("2 concept notes and 1 argument thread", "3개 개념과 1개 논증 스레드")
+      .replace("## Reading Paths", "## 읽기 경로"),
+  );
+  const koreanAbout = join(korean.book, "notes", "About.md");
+  write(
+    koreanAbout,
+    readFileSync(koreanAbout, "utf8")
+      .replace("## Source", "## 출처")
+      .replace("## Method", "## 집필 방법")
+      .replace("## Concepts", "## 개념")
+      .replace("## Thread Organization", "## 논증 구조"),
+  );
+  for (const path of [
+    join(korean.book, "notes", "concepts", "Concept One.md"),
+    join(korean.book, "notes", "concepts", "Concept Two.md"),
+  ]) {
+    write(
+      path,
+      readFileSync(path, "utf8")
+        .replace("## Key Examples", "## 핵심 사례")
+        .replace("## Why It Matters", "## 왜 중요한가")
+        .replace("## Source References", "## 출처"),
+    );
+  }
+  const koreanThread = join(korean.book, "notes", "threads", "Root Argument.md");
+  write(
+    koreanThread,
+    readFileSync(koreanThread, "utf8")
+      .replace("## The Argument", "## 논증")
+      .replace("## Source References", "## 출처"),
+  );
+  assert.notEqual(run(korean, undefined, "ko").status, 0);
+  assert.ok(reportFor(korean).errors.some(
+    (item) =>
+      item.code === "stale-navigation-count" &&
+      item.kind === "concept" &&
+      item.declared === 3,
+  ));
 });
 
 test("reports note source chapters that are absent from the manifest", () => {

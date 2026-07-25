@@ -217,14 +217,45 @@ node scripts/book-rewrite/validate-notes.mjs \
   --book /absolute/path/to/book \
   --manifest /absolute/path/to/book/book-build/source-manifest.json \
   --image-manifest /absolute/path/to/book/book-build/image-manifest.json \
+  --language en \
   --report /absolute/path/to/book/book-build/validation-report.json
 ```
 
-The command exits non-zero when it finds duplicate titles, unresolved links,
+`--language` defaults to `en`; set it to `ko` for a Korean tree. English and
+Korean use localized required headings for concept, thread, Welcome, and About
+notes. Korean navigation headings are `읽기 경로`, `출처`, `집필 방법`, `개념`,
+and `논증 구조`, in addition to the concept/thread headings described below.
+
+Each note may declare two stable identifiers:
+
+```yaml
+title: "Conceptual Blending"
+slug: "개념적 혼성"
+canonical_slug: "concepts/개념적 혼성"
+```
+
+`title` and the H1 are display text and may be localized. `slug` is the exact
+filename stem; `canonical_slug` is the exact path relative to `notes/` without
+`.md`. Omitting either field derives that value from the path. When both are
+present, their separate filename and relative-path contracts guarantee that
+they identify the same note; they are not literal string aliases because the
+canonical value includes `concepts/` or `threads/`. Slugs may contain Unicode
+and spaces but may not contain traversal segments, separators in the short
+form, control characters, URL fragments or queries, or filesystem-reserved
+punctuation.
+
+Wikilink targets, thread `parent` values, orphan checks, and Welcome/About
+inventories resolve through these stable identifiers rather than localized
+titles. This permits a bilingual pair to retain Korean graph identifiers while
+presenting natural Korean and English titles. Localized titles must still be
+unique within one tree.
+
+The command exits non-zero when it finds duplicate titles or slugs, unsafe or
+path-mismatched slugs, unresolved links,
 missing `Welcome.md` or `About.md`, missing or cyclic thread parents, orphan
 concepts, missing required sections, invalid or directory-inconsistent note
 types, publishable Markdown outside the recognized navigation, concept, and
-thread locations, filename/title drift, stale Welcome/About counts or About
+thread locations, stale Welcome/About counts or About
 inventories, unknown or uncovered source chapters, or known legacy-generator
 boilerplate. When images are present, it also rejects broken, external,
 `data:`, and traversal references; weak alt text; unmanifested or unreferenced
@@ -247,10 +278,10 @@ review.
 
 ## 6. Validate bilingual semantic parity
 
-For a bilingual book, keep the same relative note slug in both language trees.
-Titles and prose are localized, while filenames, thread `parent` values, and
-wikilink targets remain stable identifiers. Run the parity gate after each
-language tree passes `validate-notes.mjs`:
+For a bilingual book, keep the same short and canonical slug in both language
+trees. Titles, H1s, and prose are localized, while filenames, thread `parent`
+values, and wikilink targets remain stable identifiers. Run the parity gate
+after each language tree passes `validate-notes.mjs` with its own `--language`:
 
 ```bash
 node scripts/book-rewrite/validate-bilingual.mjs \
