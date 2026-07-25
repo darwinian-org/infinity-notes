@@ -5,11 +5,20 @@ function maskRange(value) {
 }
 
 export function maskMarkdownCode(content) {
-  const fenced = content.replace(
-    /(^|\n)( {0,3})(`{3,}|~{3,})[^\r\n]*(?:\r?\n)([\s\S]*?)(?:\r?\n)\2\3[^\r\n]*(?=\r?\n|$)/g,
-    (value) => maskRange(value),
-  );
-  return fenced.replace(
+  let blocks = content;
+  let cursor = 0;
+  for (const token of marked.lexer(content)) {
+    const raw = String(token.raw ?? "");
+    const index = content.indexOf(raw, cursor);
+    if (index === -1) continue;
+    if (token.type === "code") {
+      blocks = `${blocks.slice(0, index)}${maskRange(raw)}${
+        blocks.slice(index + raw.length)
+      }`;
+    }
+    cursor = index + raw.length;
+  }
+  return blocks.replace(
     /(`+)(?!`)([^\r\n]*?)\1(?!`)/g,
     (value) => maskRange(value),
   );

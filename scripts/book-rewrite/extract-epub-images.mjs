@@ -6,6 +6,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   renameSync,
   rmSync,
   statSync,
@@ -43,6 +44,12 @@ const ALLOWED_OPTIONS = new Set([
   "output",
   "publishable",
 ]);
+const OWNERSHIP_FILE = ".infinity-notes-epub-image-inventory.json";
+const OWNERSHIP_RECORD = {
+  schema_version: 1,
+  owner: "infinity-notes/extract-epub-images",
+  publishable: false,
+};
 
 function parseArgs(argv) {
   const options = {};
@@ -107,9 +114,22 @@ function hasAssetsSegment(path) {
   return resolve(path).split(sep).some((segment) => segment.toLowerCase() === "assets");
 }
 
+function canonicalProspectivePath(path) {
+  let existing = resolve(path);
+  const missing = [];
+  while (!existsSync(existing)) {
+    const parent = dirname(existing);
+    if (parent === existing) break;
+    missing.unshift(basename(existing));
+    existing = parent;
+  }
+  const canonicalExisting = realpathSync(existing);
+  return resolve(canonicalExisting, ...missing);
+}
+
 function ensurePrivateOutput(privateRootPath, outputPath) {
-  const privateRoot = resolve(privateRootPath);
-  const output = resolve(outputPath);
+  const privateRoot = canonicalProspectivePath(privateRootPath);
+  const output = canonicalProspectivePath(outputPath);
   if (hasAssetsSegment(privateRoot) || hasAssetsSegment(output)) {
     throw new Error("refusing extraction under assets/; use a dedicated private inventory root");
   }
@@ -122,7 +142,46 @@ function ensurePrivateOutput(privateRootPath, outputPath) {
   ) {
     throw new Error("--output must be a file inside --private-root");
   }
+  if (relation.split(sep)[0] === "files") {
+    throw new Error("--output cannot use the reserved private files/ directory");
+  }
   return { privateRoot, output };
+}
+
+function validateExistingPrivateRoot(privateRoot, current = privateRoot) {
+  if (!existsSync(current)) return;
+  const stat = lstatSync(current);
+  if (stat.isSymbolicLink()) {
+    throw new Error(`symbolic link is not allowed in private root: ${current}`);
+  }
+  if (current === privateRoot && !stat.isDirectory()) {
+    throw new Error(`private root must be a directory when it already exists: ${privateRoot}`);
+  }
+  if (current === privateRoot) {
+    const ownershipPath = join(privateRoot, OWNERSHIP_FILE);
+    if (!existsSync(ownershipPath) || lstatSync(ownershipPath).isSymbolicLink()) {
+      throw new Error(
+        `unrecognized private root: missing extractor ownership record ${OWNERSHIP_FILE}`,
+      );
+    }
+    let ownership;
+    try {
+      ownership = JSON.parse(readFileSync(ownershipPath, "utf8"));
+    } catch (error) {
+      throw new Error(`invalid private-root ownership record: ${error.message}`);
+    }
+    if (
+      ownership?.schema_version !== OWNERSHIP_RECORD.schema_version ||
+      ownership?.owner !== OWNERSHIP_RECORD.owner ||
+      ownership?.publishable !== false
+    ) {
+      throw new Error("invalid private-root ownership schema");
+    }
+  }
+  if (!stat.isDirectory()) return;
+  for (const entry of readdirSync(current)) {
+    validateExistingPrivateRoot(privateRoot, join(current, entry));
+  }
 }
 
 function assertNoSymlinkWithin(root, path) {
@@ -211,7 +270,7 @@ function sourceFiles(options) {
       return { absolute, path };
     });
     files.sort((left, right) => left.path.localeCompare(right.path));
-    return { mode: "manifest", files };
+    return { mode: "manifest", root, files };
   }
 
   const root = resolve(options["source-root"]);
@@ -223,7 +282,7 @@ function sourceFiles(options) {
   if (files.length === 0) {
     throw new Error(`no source files matched "${options.include}"`);
   }
-  return { mode: "root", files };
+  return { mode: "root", root, files };
 }
 
 function frontmatterMember(content, sourcePath) {
@@ -256,18 +315,34 @@ function lineNumber(content, index) {
 }
 
 function decodeReference(value, sourcePath, line) {
-  if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(value) || value.startsWith("//")) {
-    throw new Error(`${sourcePath}:${line}: external image reference is not allowed: ${value}`);
+  function assertAllowedReference(candidate) {
+    if (
+      /^[A-Za-z][A-Za-z0-9+.-]*:/.test(candidate) ||
+      candidate.startsWith("//")
+    ) {
+      throw new Error(
+        `${sourcePath}:${line}: external image scheme is not allowed: ${value}`,
+      );
+    }
+    if (
+      candidate.includes("#") ||
+      candidate.includes("?") ||
+      /\.x?html?(?:$|[#?])/i.test(candidate)
+    ) {
+      throw new Error(
+        `${sourcePath}:${line}: HTML, query, or fragment image reference is not allowed: ${value}`,
+      );
+    }
   }
-  if (value.includes("#") || value.includes("?") || /\.x?html?(?:$|[#?])/i.test(value)) {
-    throw new Error(`${sourcePath}:${line}: HTML or fragment image reference is not allowed: ${value}`);
-  }
+  assertAllowedReference(value);
   let decoded;
   try {
     decoded = decodeURIComponent(value);
   } catch {
     throw new Error(`${sourcePath}:${line}: malformed percent escape in image reference: ${value}`);
   }
+  decoded = decoded.normalize("NFC");
+  assertAllowedReference(decoded);
   if (
     !decoded ||
     decoded.includes("\0") ||
@@ -277,7 +352,7 @@ function decodeReference(value, sourcePath, line) {
   ) {
     throw new Error(`${sourcePath}:${line}: unsafe image reference: ${value}`);
   }
-  return decoded.normalize("NFC");
+  return decoded;
 }
 
 function safeArchiveMember(value, label = "archive member") {
@@ -322,10 +397,15 @@ async function archiveInventory(epubBytes) {
   const members = [];
   const keys = new Map();
   for (const entry of Object.values(zip.files)) {
-    if (entry.dir) continue;
     const original = entry.unsafeOriginalName ?? entry.name;
-    const member = safeArchiveMember(original);
-    if (entry.name.normalize("NFC") !== member) {
+    const originalWithoutSlash = entry.dir && original.endsWith("/")
+      ? original.slice(0, -1)
+      : original;
+    const entryWithoutSlash = entry.dir && entry.name.endsWith("/")
+      ? entry.name.slice(0, -1)
+      : entry.name;
+    const member = safeArchiveMember(originalWithoutSlash);
+    if (entryWithoutSlash.normalize("NFC") !== member) {
       throw new Error(`unsafe archive member traversal: ${original}`);
     }
     if (isZipSymlink(entry)) throw new Error(`symbolic link archive member is not allowed: ${member}`);
@@ -334,6 +414,7 @@ async function archiveInventory(epubBytes) {
       throw new Error(`archive member case collision: "${keys.get(key)}" and "${member}"`);
     }
     keys.set(key, member);
+    if (entry.dir) continue;
     members.push({ member, entry });
   }
   members.sort((left, right) => left.member.localeCompare(right.member));
@@ -415,6 +496,10 @@ function commitPrivateInventory({ privateRoot, output, assets, manifest }) {
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, asset.content);
     }
+    writeFileSync(
+      join(stage, OWNERSHIP_FILE),
+      `${JSON.stringify(OWNERSHIP_RECORD, null, 2)}\n`,
+    );
     const outputRelative = relative(privateRoot, output);
     const stagedOutput = join(stage, outputRelative);
     mkdirSync(dirname(stagedOutput), { recursive: true });
@@ -454,17 +539,44 @@ function commitPrivateInventory({ privateRoot, output, assets, manifest }) {
   }
 }
 
+function containsPath(parent, child) {
+  const relation = relative(parent, child);
+  return relation === "" ||
+    !(relation === ".." || relation.startsWith(`..${sep}`) || isAbsolute(relation));
+}
+
+function pathsOverlap(left, right) {
+  return containsPath(left, right) || containsPath(right, left);
+}
+
+function assertInputsOutsidePrivateRoot({ privateRoot, epubPath, source }) {
+  const canonicalEpub = realpathSync(epubPath);
+  if (pathsOverlap(privateRoot, canonicalEpub)) {
+    throw new Error("private root must not overlap the EPUB input");
+  }
+  const canonicalSourceRoot = realpathSync(source.root);
+  if (pathsOverlap(privateRoot, canonicalSourceRoot)) {
+    throw new Error("private root must not overlap the source root");
+  }
+  for (const file of source.files) {
+    if (pathsOverlap(privateRoot, realpathSync(file.absolute))) {
+      throw new Error(`private root must not overlap source file: ${file.path}`);
+    }
+  }
+}
+
 export async function extractEpubImages(options) {
   const { privateRoot, output } = ensurePrivateOutput(
     options["private-root"],
     options.output,
   );
-  assertNoSymlinkWithin(privateRoot, privateRoot);
-  assertNoSymlinkWithin(privateRoot, output);
-
   const epubPath = resolve(options.epub);
   const epubBytes = readFileSync(epubPath);
   const source = sourceFiles(options);
+  assertInputsOutsidePrivateRoot({ privateRoot, epubPath, source });
+  validateExistingPrivateRoot(privateRoot);
+  assertNoSymlinkWithin(privateRoot, privateRoot);
+  assertNoSymlinkWithin(privateRoot, output);
   const archive = await archiveInventory(epubBytes);
   const occurrences = [];
 

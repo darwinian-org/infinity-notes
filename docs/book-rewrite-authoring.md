@@ -131,6 +131,10 @@ record is forced to `publishable: false` and
 `rights_status: review-required`; the CLI refuses output beneath any `assets/`
 directory. Use a dedicated private root because each successful run replaces
 that inventory transactionally so removed references cannot leave stale media.
+The first run writes an extractor ownership record; later runs refuse to replace
+a directory without that exact schema. Canonical-path checks reject `assets/`
+aliases, a manifest in the reserved private `files/` directory, and any overlap
+between the replaceable inventory and the immutable EPUB or Markdown sources.
 Keep this source inventory private. A human must separately document provenance
 and rights before any approved byte is copied into the publication inventory
 described next. Never deploy directly from the extraction output.

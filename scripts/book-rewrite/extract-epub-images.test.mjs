@@ -6,6 +6,8 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  renameSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -231,6 +233,25 @@ ${markup}
   assert.equal(manifest.occurrences[0].line, 7);
 });
 
+test("ignores image-like markup in parser-recognized indented code", async () => {
+  const f = await fixture({
+    members: { "image.png": png() },
+    sources: {
+      "chapter.md": `# Chapter
+
+    ![Inert example](not-real.png)
+
+![Real figure](image.png)
+`,
+    },
+  });
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(readFileSync(f.output, "utf8"));
+  assert.equal(manifest.occurrence_count, 1);
+  assert.equal(manifest.occurrences[0].line, 5);
+});
+
 test("replaces its dedicated private inventory without retaining stale extracted files", async () => {
   const f = await fixture({
     members: {
@@ -300,6 +321,17 @@ test("rejects archive case collisions, traversal members, and symlinks", async (
   assert.notEqual(traversalResult.status, 0);
   assert.match(traversalResult.stderr, /unsafe.*archive member|traversal/i);
 
+  const traversalDirectory = await fixture({
+    members: {
+      "../unsafe/": { bytes: Buffer.alloc(0), options: { dir: true } },
+      "image.png": png(),
+    },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  const directoryResult = run(traversalDirectory);
+  assert.notEqual(directoryResult.status, 0);
+  assert.match(directoryResult.stderr, /unsafe.*archive member|traversal/i);
+
   const linked = await fixture({
     members: {
       "EPUB/Images/link.png": {
@@ -331,6 +363,23 @@ epub_member: chapter.xhtml
     const f = await fixture({
       members: { "image.png": png() },
       sources: { "chapter.md": source },
+    });
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, expected);
+  }
+});
+
+test("rejects prohibited references after URI decoding", async () => {
+  for (const [encoded, member, expected] of [
+    ["image.png%23figure", "image.png#figure", /fragment|html/i],
+    ["image.png%3Fdownload", "image.png?download", /query|html/i],
+    ["%68%74%74%70%3Aimage.png", "http:image.png", /external|scheme/i],
+    ["chapter%2Exhtml", "chapter.xhtml", /html/i],
+  ]) {
+    const f = await fixture({
+      members: { [member]: png() },
+      sources: { "chapter.md": `# Chapter\n\n![Encoded](${encoded})\n` },
     });
     const result = run(f);
     assert.notEqual(result.status, 0);
@@ -395,4 +444,99 @@ test("refuses publication status and any output rooted under assets", async () =
   });
   assert.notEqual(assetsResult.status, 0);
   assert.match(assetsResult.stderr, /assets.*not.*private|refus/i);
+});
+
+test("refuses unsafe reuse of the dedicated private root", async () => {
+  const regularFileRoot = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  writeFileSync(regularFileRoot.privateRoot, "not an inventory directory");
+  const fileResult = run(regularFileRoot);
+  assert.notEqual(fileResult.status, 0);
+  assert.match(fileResult.stderr, /private root.*directory/i);
+
+  const linkedRoot = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  mkdirSync(join(linkedRoot.privateRoot, "files"), { recursive: true });
+  writeFileSync(
+    join(linkedRoot.privateRoot, ".infinity-notes-epub-image-inventory.json"),
+    JSON.stringify({
+      schema_version: 1,
+      owner: "infinity-notes/extract-epub-images",
+      publishable: false,
+    }),
+  );
+  const external = join(linkedRoot.root, "external.png");
+  writeFileSync(external, png());
+  symlinkSync(external, join(linkedRoot.privateRoot, "files", "linked.png"));
+  const linkedResult = run(linkedRoot);
+  assert.notEqual(linkedResult.status, 0);
+  assert.match(linkedResult.stderr, /symbolic link.*private/i);
+  assert.deepEqual(readFileSync(external), png());
+
+  const unownedRoot = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  mkdirSync(unownedRoot.privateRoot, { recursive: true });
+  const unrelated = join(unownedRoot.privateRoot, "unrelated-private-data.txt");
+  writeFileSync(unrelated, "must be preserved");
+  const unownedResult = run(unownedRoot);
+  assert.notEqual(unownedResult.status, 0);
+  assert.match(unownedResult.stderr, /ownership|unrecognized.*private root/i);
+  assert.equal(readFileSync(unrelated, "utf8"), "must be preserved");
+
+  const reservedOutput = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  reservedOutput.output = join(reservedOutput.privateRoot, "files", "manifest.json");
+  const reservedResult = run(reservedOutput);
+  assert.notEqual(reservedResult.status, 0);
+  assert.match(reservedResult.stderr, /output.*files|reserved/i);
+});
+
+test("rejects canonical assets aliases and overlap with immutable inputs", async () => {
+  const aliased = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  const publicRoot = join(aliased.root, "book", "assets", "private-target");
+  mkdirSync(publicRoot, { recursive: true });
+  const alias = join(aliased.root, "private-alias");
+  symlinkSync(publicRoot, alias);
+  aliased.privateRoot = join(alias, "inventory");
+  aliased.output = join(aliased.privateRoot, "manifest.json");
+  const aliasResult = run(aliased);
+  assert.notEqual(aliasResult.status, 0);
+  assert.match(aliasResult.stderr, /assets|symbolic.*ancestor/i);
+
+  const epubOverlap = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  mkdirSync(epubOverlap.privateRoot, { recursive: true });
+  const nestedEpub = join(epubOverlap.privateRoot, "book.epub");
+  renameSync(epubOverlap.epub, nestedEpub);
+  epubOverlap.epub = nestedEpub;
+  const epubResult = run(epubOverlap);
+  assert.notEqual(epubResult.status, 0);
+  assert.match(epubResult.stderr, /private root.*overlap.*epub|epub.*overlap/i);
+  assert.equal(existsSync(nestedEpub), true);
+
+  const sourceOverlap = await fixture({
+    members: { "image.png": png() },
+    sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+  });
+  const nestedSource = join(sourceOverlap.privateRoot, "source");
+  mkdirSync(sourceOverlap.privateRoot, { recursive: true });
+  renameSync(sourceOverlap.sourceRoot, nestedSource);
+  sourceOverlap.sourceRoot = nestedSource;
+  const sourceResult = run(sourceOverlap);
+  assert.notEqual(sourceResult.status, 0);
+  assert.match(sourceResult.stderr, /private root.*overlap.*source|source.*overlap/i);
+  assert.equal(existsSync(join(nestedSource, "chapter.md")), true);
 });
