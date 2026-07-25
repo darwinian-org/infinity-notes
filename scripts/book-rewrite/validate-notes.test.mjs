@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
   mkdtempSync,
   mkdirSync,
@@ -121,13 +122,15 @@ A complete mapping read and source-grounded rewrite.
   return { book, manifest, report };
 }
 
-function run(fixturePaths) {
-  return spawnSync(process.execPath, [
+function run(fixturePaths, imageManifest) {
+  const args = [
     script,
     "--book", fixturePaths.book,
     "--manifest", fixturePaths.manifest,
     "--report", fixturePaths.report,
-  ], { encoding: "utf8" });
+  ];
+  if (imageManifest) args.push("--image-manifest", imageManifest);
+  return spawnSync(process.execPath, args, { encoding: "utf8" });
 }
 
 function reportFor(fixturePaths) {
@@ -136,6 +139,55 @@ function reportFor(fixturePaths) {
 
 function codes(items) {
   return items.map((item) => item.code);
+}
+
+function png(width = 2, height = 3) {
+  const data = Buffer.alloc(24);
+  Buffer.from("89504e470d0a1a0a", "hex").copy(data);
+  data.writeUInt32BE(13, 8);
+  data.write("IHDR", 12, "ascii");
+  data.writeUInt32BE(width, 16);
+  data.writeUInt32BE(height, 20);
+  return data;
+}
+
+function addImageFixture(f, {
+  path = "chapter-01/diagram.png",
+  referenced = true,
+  bytes = png(),
+} = {}) {
+  const assetPath = join(f.book, "assets", path);
+  write(assetPath, bytes);
+  const imageManifest = join(
+    f.book,
+    "book-build",
+    "image-manifest.json",
+  );
+  write(imageManifest, `${JSON.stringify({
+    schema_version: 1,
+    asset_root: join(f.book, "assets"),
+    files: [{
+      path,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+      bytes: bytes.length,
+      mime: "image/png",
+      width: 2,
+      height: 3,
+      provenance: "Created for the edition",
+      rights: "Licensed for publication",
+      publishable: true,
+    }],
+  }, null, 2)}\n`);
+  if (referenced) {
+    const note = join(f.book, "notes", "concepts", "Concept One.md");
+    write(
+      note,
+      `${readFileSync(note, "utf8")}
+![A diagram maps the first concept](assets/${path} "A useful diagram")
+`,
+    );
+  }
+  return imageManifest;
 }
 
 test("writes a passing report with note, link, and source-coverage metrics", () => {
@@ -155,6 +207,114 @@ test("writes a passing report with note, link, and source-coverage metrics", () 
   assert.deepEqual(report.source_coverage.uncovered, []);
   assert.equal(report.source_coverage.covered_count, 2);
   assert.equal(report.source_coverage.substantive_count, 2);
+});
+
+test("validates manifest-backed images and records image metrics", () => {
+  const f = fixture();
+  const imageManifest = addImageFixture(f);
+  const result = run(f, imageManifest);
+  assert.equal(result.status, 0, result.stderr);
+
+  const report = reportFor(f);
+  assert.deepEqual(report.image_counts, {
+    references: 1,
+    resolved: 1,
+    unresolved: 0,
+    publish_assets: 1,
+    referenced_assets: 1,
+    unreferenced_assets: 0,
+  });
+  const note = report.note_metrics.find(
+    (metric) => metric.path === "concepts/Concept One.md",
+  );
+  assert.equal(note.images, 1);
+});
+
+test("requires an image manifest for every publishable local image", () => {
+  const f = fixture();
+  addImageFixture(f);
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("missing-image-manifest"));
+});
+
+test("reports broken, external, data, and traversal image references", () => {
+  for (const [source, expected] of [
+    ["assets/missing.png", "broken-image-reference"],
+    ["https://example.com/figure.png", "external-image-reference"],
+    ["data:image/png;base64,AAAA", "data-image-reference"],
+    ["assets/../source/private.png", "unsafe-image-reference"],
+  ]) {
+    const f = fixture();
+    const imageManifest = addImageFixture(f, { referenced: false });
+    const note = join(f.book, "notes", "concepts", "Concept One.md");
+    write(
+      note,
+      `${readFileSync(note, "utf8")}\n![A descriptive image reference](${source})\n`,
+    );
+    const result = run(f, imageManifest);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes(expected), result.stderr);
+  }
+});
+
+test("reports missing or weak image alt text", () => {
+  for (const alt of ["", "diagram"]) {
+    const f = fixture();
+    const imageManifest = addImageFixture(f, { referenced: false });
+    const note = join(f.book, "notes", "concepts", "Concept One.md");
+    write(
+      note,
+      `${readFileSync(note, "utf8")}\n![${alt}](assets/chapter-01/diagram.png)\n`,
+    );
+    const result = run(f, imageManifest);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("weak-image-alt"));
+  }
+});
+
+test("reports unmanifested and unreferenced publish assets", () => {
+  const unmanifested = fixture();
+  const imageManifest = addImageFixture(unmanifested);
+  write(join(unmanifested.book, "assets", "extra.png"), png(4, 4));
+  assert.notEqual(run(unmanifested, imageManifest).status, 0);
+  assert.ok(
+    codes(reportFor(unmanifested).errors).includes("unmanifested-publish-asset"),
+  );
+
+  const unreferenced = fixture();
+  const unreferencedManifest = addImageFixture(unreferenced, { referenced: false });
+  assert.notEqual(run(unreferenced, unreferencedManifest).status, 0);
+  assert.ok(codes(reportFor(unreferenced).errors).includes("unreferenced-asset"));
+});
+
+test("reports image manifest hash, byte, and MIME drift", () => {
+  for (const mutate of [
+    (file) => { file.sha256 = "0".repeat(64); },
+    (file) => { file.bytes += 1; },
+    (file) => { file.mime = "image/jpeg"; },
+  ]) {
+    const f = fixture();
+    const imageManifest = addImageFixture(f);
+    const manifest = JSON.parse(readFileSync(imageManifest, "utf8"));
+    mutate(manifest.files[0]);
+    write(imageManifest, JSON.stringify(manifest));
+    const result = run(f, imageManifest);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("image-manifest-drift"));
+  }
+});
+
+test("rejects manifest assets without explicit publication approval", () => {
+  const f = fixture();
+  const imageManifest = addImageFixture(f);
+  const manifest = JSON.parse(readFileSync(imageManifest, "utf8"));
+  manifest.files[0].publishable = false;
+  write(imageManifest, JSON.stringify(manifest));
+
+  const result = run(f, imageManifest);
+  assert.notEqual(result.status, 0);
+  assert.ok(codes(reportFor(f).errors).includes("unapproved-image-asset"));
 });
 
 test("reports duplicate titles", () => {

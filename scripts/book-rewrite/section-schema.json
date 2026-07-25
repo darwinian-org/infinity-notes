@@ -49,6 +49,38 @@
         "source": { "$ref": "#/$defs/evidence" }
       }
     },
+    "localizedText": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset",
+        "alt",
+        "caption",
+        "placement",
+        "kind",
+        "provenance",
+        "rights"
+      ],
+      "properties": {
+        "asset": { "type": "string", "minLength": 1 },
+        "alt": { "$ref": "#/$defs/localizedText" },
+        "caption": { "$ref": "#/$defs/localizedText" },
+        "placement": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": ["source-figure", "editorial-diagram"]
+        },
+        "provenance": { "type": "string", "minLength": 1 },
+        "rights": { "type": "string", "minLength": 1 }
+      }
+    },
     "concept": {
       "type": "object",
       "required": [
@@ -73,6 +105,10 @@
           "type": "array",
           "minItems": 1,
           "items": { "type": "integer" }
+        },
+        "images": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/image" }
         }
       }
     },
@@ -120,6 +156,10 @@
           "type": "array",
           "minItems": 1,
           "items": { "type": "integer" }
+        },
+        "images": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/image" }
         }
       }
     }

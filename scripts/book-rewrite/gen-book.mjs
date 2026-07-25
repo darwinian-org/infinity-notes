@@ -10,6 +10,7 @@ import {
 import { basename, dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { isSafeAssetPath } from "./image-utils.mjs";
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -34,6 +35,24 @@ function assertName(name, type) {
 
 function same(left, right) {
   return JSON.stringify(left) === JSON.stringify(right);
+}
+
+function mergeImages(existing, incoming, noteType, noteName) {
+  const images = [...(existing ?? [])];
+  for (const image of incoming ?? []) {
+    const match = images.find(
+      (candidate) =>
+        candidate.asset === image.asset &&
+        candidate.placement === image.placement,
+    );
+    if (match && !same(match, image)) {
+      throw new Error(
+        `conflicting image "${image.asset}" for ${noteType} "${noteName}"`,
+      );
+    }
+    if (!match) images.push(structuredClone(image));
+  }
+  return images;
 }
 
 function mergeConcepts(sections) {
@@ -67,6 +86,12 @@ function mergeConcepts(sections) {
           ...(concept.source_chapters ?? []),
         ]),
       ];
+      existing.images = mergeImages(
+        existing.images,
+        concept.images,
+        "concept",
+        concept.name,
+      );
     }
   }
   return concepts;
@@ -113,6 +138,12 @@ function mergeThreads(sections) {
           ...(thread.source_chapters ?? []),
         ]),
       ];
+      existing.images = mergeImages(
+        existing.images,
+        thread.images,
+        "thread",
+        thread.name,
+      );
     }
   }
   return threads;
@@ -135,7 +166,32 @@ function sourceReferences(items) {
     .join("\n")}\n`;
 }
 
-export function renderConcept(concept) {
+function encodeAssetPath(path) {
+  return path
+    .split("/")
+    .map((segment) =>
+      encodeURIComponent(segment).replace(/[!'()*]/g, (character) =>
+        `%${character.charCodeAt(0).toString(16).toUpperCase()}`
+      )
+    )
+    .join("/");
+}
+
+function renderFigures(images, placement, language) {
+  const figures = (images ?? []).filter((image) => image.placement === placement);
+  if (figures.length === 0) return "";
+  return `\n${figures.map((image) => {
+    const alt = image.alt[language].trim();
+    const caption = image.caption[language].trim();
+    const title = caption.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+    const kind = image.kind === "source-figure"
+      ? "Source figure"
+      : "Editorial diagram";
+    return `![${alt}](assets/${encodeAssetPath(image.asset)} "${title}")\n\n*${kind} — ${caption} Provenance: ${image.provenance}. Rights: ${image.rights}.*`;
+  }).join("\n\n")}\n`;
+}
+
+export function renderConcept(concept, language = "en") {
   let markdown = `---
 title: "${escapeYaml(concept.name)}"
 snippet: "${escapeYaml(concept.snippet)}"
@@ -146,6 +202,7 @@ source_chapter: ${frontmatterArray(concept.source_chapters)}
 # ${concept.name}
 
 ${concept.synthesis}
+${renderFigures(concept.images, "after-synthesis", language)}
 
 ## Key Examples
 `;
@@ -160,16 +217,18 @@ ${example.setup}
 > — ${example.chapter_ref}
 `;
   }
+  markdown += renderFigures(concept.images, "after-key-examples", language);
   markdown += `
 ## Why It Matters
 
 ${concept.why_it_matters}
 `;
+  markdown += renderFigures(concept.images, "after-why-it-matters", language);
   markdown += sourceReferences(concept.key_examples ?? []);
   return markdown;
 }
 
-export function renderThread(thread) {
+export function renderThread(thread, language = "en") {
   let markdown = `---
 title: "${escapeYaml(thread.name)}"
 snippet: "${escapeYaml(thread.snippet)}"
@@ -182,6 +241,7 @@ type: "thread"
 # ${thread.name}
 
 ${thread.claim}
+${renderFigures(thread.images, "after-claim", language)}
 
 ## The Argument
 
@@ -205,6 +265,7 @@ ${thread.claim}
     }
     markdown += "\n";
   }
+  markdown += renderFigures(thread.images, "after-argument", language);
   if (thread.children?.length) {
     markdown += `## Sub-threads
 
@@ -212,6 +273,7 @@ ${thread.children.map((child) => `- [[${child}]]`).join("\n")}
 
 `;
   }
+  markdown += renderFigures(thread.images, "after-sub-threads", language);
   markdown += sourceReferences(thread.points);
   return markdown;
 }
@@ -272,7 +334,60 @@ ${[...threads.values()]
 `;
 }
 
-function validateConfig(config, threads) {
+function validateImageRecords(config, concepts, threads) {
+  const language = config.meta?.language;
+  const placements = {
+    concept: new Set([
+      "after-synthesis",
+      "after-key-examples",
+      "after-why-it-matters",
+    ]),
+    thread: new Set([
+      "after-claim",
+      "after-argument",
+      "after-sub-threads",
+    ]),
+  };
+  for (const [type, records] of [
+    ["concept", concepts.values()],
+    ["thread", threads.values()],
+  ]) {
+    for (const record of records) {
+      for (const image of record.images ?? []) {
+        if (!language) {
+          throw new Error(`image in ${type} "${record.name}" requires meta.language`);
+        }
+        if (!isSafeAssetPath(image?.asset)) {
+          throw new Error(`image in ${type} "${record.name}" has unsafe asset path`);
+        }
+        for (const field of ["alt", "caption"]) {
+          if (
+            !image[field] ||
+            typeof image[field][language] !== "string" ||
+            !image[field][language].trim()
+          ) {
+            throw new Error(
+              `image "${image.asset}" is missing localized ${field} for "${language}"`,
+            );
+          }
+        }
+        if (!["source-figure", "editorial-diagram"].includes(image.kind)) {
+          throw new Error(`image "${image.asset}" has invalid kind`);
+        }
+        if (!placements[type].has(image.placement)) {
+          throw new Error(`image "${image.asset}" has invalid ${type} placement`);
+        }
+        for (const field of ["provenance", "rights"]) {
+          if (typeof image[field] !== "string" || !image[field].trim()) {
+            throw new Error(`image "${image.asset}" is missing ${field}`);
+          }
+        }
+      }
+    }
+  }
+}
+
+function validateConfig(config, concepts, threads) {
   if (!config.meta?.id || !config.meta?.title || !Array.isArray(config.meta?.authors)) {
     throw new Error("missing complete meta context");
   }
@@ -291,6 +406,7 @@ function validateConfig(config, threads) {
   if (!threads.has(config.root_thread)) {
     throw new Error(`root thread "${config.root_thread}" not found in sections`);
   }
+  validateImageRecords(config, concepts, threads);
 }
 
 function writeGeneratedTree(root, config, concepts, threads) {
@@ -303,13 +419,13 @@ function writeGeneratedTree(root, config, concepts, threads) {
   for (const concept of concepts.values()) {
     writeFileSync(
       join(conceptDirectory, `${concept.name}.md`),
-      renderConcept(concept),
+      renderConcept(concept, config.meta.language),
     );
   }
   for (const thread of threads.values()) {
     writeFileSync(
       join(threadDirectory, `${thread.name}.md`),
-      renderThread(thread),
+      renderThread(thread, config.meta.language),
     );
   }
   writeFileSync(join(notes, "Welcome.md"), renderWelcome(config));
@@ -336,7 +452,7 @@ export function generateBook(configPath) {
   const sections = sectionFiles.map((file) => readJson(join(sectionsDirectory, file)));
   const concepts = mergeConcepts(sections);
   const threads = mergeThreads(sections);
-  validateConfig(config, threads);
+  validateConfig(config, concepts, threads);
 
   const stagingRoot = mkdtempSync(join(tmpdir(), "infinity-notes-book-"));
   try {

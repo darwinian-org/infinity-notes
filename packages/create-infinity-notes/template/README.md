@@ -16,7 +16,13 @@ This directory contains content for the shared Infinity Notes Vite + Hono + R2 d
 
 Put image files in `assets/` and reference them from notes with standard
 markdown: `![A diagram](assets/diagram.png)`. `upload.sh` uploads them with
-the matching content type, and the platform serves them per book.
+the matching content type, and the platform serves them per book. Supported
+image filename extensions are matched case-insensitively.
+
+Only publish images you have the right to reproduce. Keep the original source,
+creator or extraction locator, and applicable license or permission in your
+authoring records. Do not infer a license from availability on the web, and do
+not use external or `data:` image URLs in published notes.
 
 ## Upload
 

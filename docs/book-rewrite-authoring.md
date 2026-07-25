@@ -74,7 +74,86 @@ a translation and retain a locator to the original-language source. When no
 useful quotation exists for a thread step, use an empty quote and do not invent
 one.
 
-## 4. Generate, validate, and review
+## 4. Inventory publishable images
+
+The platform serves standard Markdown images from a book's `assets/` tree.
+Before a rewrite references any image, create explicit metadata keyed by its
+safe path relative to that tree:
+
+```json
+{
+  "assets": {
+    "chapter-01/figure.png": {
+      "provenance": "Original figure in Chapter 1, extracted from the licensed EPUB",
+      "rights": "Included under the publisher's documented reproduction permission",
+      "publishable": true
+    }
+  }
+}
+```
+
+Never infer provenance or rights from a filename, visual appearance, or public
+availability. Commercial-book, library, LibGen, Z-Library, Anna's Archive, and
+other acquisition provenance defaults to private and not publishable unless a
+separate, explicit permission or license is documented. If permission is
+unknown, set `"publishable": false` and omit the image from publishable notes.
+The manifest still inventories and hashes private media for provenance audits,
+but section and final-note validation prohibit embedding it. The CLI requires
+an explicit boolean; an absent status is never promoted implicitly. SVG and
+unrecognized binaries fail closed.
+
+Generate the deterministic inventory:
+
+```bash
+node scripts/book-rewrite/image-manifest.mjs \
+  --root /absolute/path/to/book/assets \
+  --metadata /absolute/path/to/book/book-build/image-metadata.json \
+  --output /absolute/path/to/book/book-build/image-manifest.json
+```
+
+The manifest detects MIME from magic bytes rather than extensions and records
+hashes, bytes, available dimensions, provenance, and rights. It rejects
+symlinks, unsafe paths, duplicate content, case-insensitive path collisions,
+missing metadata, and extension/signature mismatches.
+
+Section records may include images on concepts or threads:
+
+```json
+{
+  "asset": "chapter-01/figure.png",
+  "alt": {
+    "en": "A diagram contrasts the model with the territory",
+    "ko": "도식은 모형과 실제 영역을 대비한다"
+  },
+  "caption": {
+    "en": "The chapter's central distinction.",
+    "ko": "이 장의 핵심 구분."
+  },
+  "placement": "after-synthesis",
+  "kind": "source-figure",
+  "provenance": "Original figure in Chapter 1, extracted from the licensed EPUB",
+  "rights": "Included under the publisher's documented reproduction permission"
+}
+```
+
+Allowed kinds are `source-figure` and `editorial-diagram`. Concept placements
+are `after-synthesis`, `after-key-examples`, and
+`after-why-it-matters`; thread placements are `after-claim`,
+`after-argument`, and `after-sub-threads`. Validate localized fields and
+manifest reconciliation with:
+
+```bash
+node scripts/book-rewrite/validate-sections.mjs \
+  --manifest /absolute/path/to/book/book-build/source-manifest.json \
+  --dir /absolute/path/to/book/book-build/sections \
+  --image-manifest /absolute/path/to/book/book-build/image-manifest.json \
+  --language en
+```
+
+The generator owns figure Markdown. Add or move a figure by editing its section
+record, never by patching generated notes.
+
+## 5. Generate, validate, and review
 
 Validate section records against the source manifest before generating notes.
 Then validate the completed Markdown graph for structure, links, hierarchy,
@@ -103,6 +182,7 @@ Validate the generated Markdown before editorial review or deployment:
 node scripts/book-rewrite/validate-notes.mjs \
   --book /absolute/path/to/book \
   --manifest /absolute/path/to/book/book-build/source-manifest.json \
+  --image-manifest /absolute/path/to/book/book-build/image-manifest.json \
   --report /absolute/path/to/book/book-build/validation-report.json
 ```
 
@@ -112,7 +192,9 @@ concepts, missing required sections, invalid or directory-inconsistent note
 types, publishable Markdown outside the recognized navigation, concept, and
 thread locations, filename/title drift, stale Welcome/About counts or About
 inventories, unknown or uncovered source chapters, or known legacy-generator
-boilerplate.
+boilerplate. When images are present, it also rejects broken, external,
+`data:`, and traversal references; weak alt text; unmanifested or unreferenced
+publish assets; and hash, byte, or MIME drift.
 
 `validation-report.json` records every error and warning, per-note word,
 heading, source-chapter, and outbound-link metrics, aggregate resolved and
@@ -124,7 +206,7 @@ Generated content is not complete until root and top-level threads, central
 concepts, and a chapter-stratified sample of the remaining notes pass editorial
 review.
 
-## 5. Validate bilingual semantic parity
+## 6. Validate bilingual semantic parity
 
 For a bilingual book, keep the same relative note slug in both language trees.
 Titles and prose are localized, while filenames, thread `parent` values, and
@@ -180,7 +262,14 @@ and legitimate paragraph restructuring vary. The JSON report sets
 `editorial_sign_off_required` when warnings exist and records both heuristics in
 paired per-note metrics so the editor can assess the underlying counts.
 
-## 6. Keep deployment inputs narrow
+For the bilingual *Age of Thinking* rewrite, paired language notes use the same
+asset path, kind, and placement. Each note renders alt text and caption for its
+configured language (`meta.language`), so both `en` and `ko` entries must be
+authored before generation. The binary, provenance, and rights records are
+shared and remain byte-for-byte identical across the paired trees. A translated
+caption does not change or replace the original provenance or rights basis.
+
+## 7. Keep deployment inputs narrow
 
 Only publish `meta.json`, generated content notes, and explicitly supported
 assets. The tracked uploader inventories Markdown with:

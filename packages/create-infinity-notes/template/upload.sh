@@ -19,7 +19,8 @@ if [ -d assets ]; then
   echo "Uploading assets to R2..."
   find assets -type f ! -name '.gitkeep' | while read -r file; do
     key="$R2_PREFIX/$BOOK_ID/$file"
-    case "$file" in
+    lower_file=$(printf '%s' "$file" | tr '[:upper:]' '[:lower:]')
+    case "$lower_file" in
       *.png) content_type="image/png" ;;
       *.jpg|*.jpeg) content_type="image/jpeg" ;;
       *.gif) content_type="image/gif" ;;

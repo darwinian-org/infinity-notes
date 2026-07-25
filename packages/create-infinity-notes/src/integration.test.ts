@@ -87,10 +87,16 @@ describe('integration: copyTemplate with real template', () => {
 
     const publicNote = path.join(UPLOAD_OUTPUT_DIR, 'notes/concepts/Published.md')
     const privateSource = path.join(UPLOAD_OUTPUT_DIR, 'notes/source/Private.md')
+    const uppercasePng = path.join(UPLOAD_OUTPUT_DIR, 'assets/chapter-01/FIGURE.PNG')
+    const mixedCaseJpeg = path.join(UPLOAD_OUTPUT_DIR, 'assets/chapter-02/photo.JpEg')
     fs.mkdirSync(path.dirname(publicNote), {recursive: true})
     fs.mkdirSync(path.dirname(privateSource), {recursive: true})
+    fs.mkdirSync(path.dirname(uppercasePng), {recursive: true})
+    fs.mkdirSync(path.dirname(mixedCaseJpeg), {recursive: true})
     fs.writeFileSync(publicNote, '# Published\n')
     fs.writeFileSync(privateSource, '# Private source\n')
+    fs.writeFileSync(uppercasePng, 'png fixture')
+    fs.writeFileSync(mixedCaseJpeg, 'jpeg fixture')
 
     const fakeBin = path.join(UPLOAD_OUTPUT_DIR, 'fake-bin')
     const uploadLog = path.join(UPLOAD_OUTPUT_DIR, 'uploads.log')
@@ -118,6 +124,12 @@ describe('integration: copyTemplate with real template', () => {
     const uploads = fs.readFileSync(uploadLog, 'utf8')
     expect(uploads).toContain('notes/concepts/Published.md')
     expect(uploads).not.toContain('notes/source/Private.md')
+    expect(uploads).toMatch(
+      /assets\/chapter-01\/FIGURE\.PNG.*--content-type image\/png/,
+    )
+    expect(uploads).toMatch(
+      /assets\/chapter-02\/photo\.JpEg.*--content-type image\/jpeg/,
+    )
   })
 })
 

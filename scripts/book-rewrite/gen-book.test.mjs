@@ -85,6 +85,7 @@ function fixture() {
       title: "Book",
       authors: ["Author"],
       description: "A source-grounded book.",
+      language: "en",
     },
     bookDir,
     sectionsDir,
@@ -194,4 +195,100 @@ test("rejects a configured root thread that is absent from sections", () => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /root thread.*Missing Root.*not found/i);
   assert.equal(existsSync(join(f.bookDir, "notes", "concepts")), false);
+});
+
+test("emits localized image figures at stable concept and thread placements", () => {
+  const f = fixture();
+  const baseImage = {
+    asset: "chapter 01/model (detail).png",
+    alt: { en: "A model omits details found in the territory" },
+    caption: { en: "A visual comparison of representation and reality." },
+    kind: "editorial-diagram",
+    provenance: "Created for this Infinity Notes edition",
+    rights: "Copyright the edition author; licensed for publication",
+  };
+  f.section.concepts[0].images = [
+    { ...structuredClone(baseImage), placement: "after-synthesis" },
+    {
+      ...structuredClone(baseImage),
+      asset: "chapter-01/source.png",
+      kind: "source-figure",
+      placement: "after-key-examples",
+      alt: { en: "The original source figure labels model and territory" },
+    },
+  ];
+  f.section.threads[0].images = [{
+    ...structuredClone(baseImage),
+    asset: "chapter-01/argument.png",
+    placement: "after-argument",
+  }];
+  writeFileSync(f.sectionPath, `${JSON.stringify(f.section, null, 2)}\n`);
+
+  const first = run(f.configPath);
+  assert.equal(first.status, 0, first.stderr);
+  const conceptPath = join(
+    f.bookDir,
+    "notes",
+    "concepts",
+    "Map and Territory.md",
+  );
+  const concept = readFileSync(conceptPath, "utf8");
+  const synthesisFigure = concept.indexOf(
+    '![A model omits details found in the territory](assets/chapter%2001/model%20%28detail%29.png "A visual comparison of representation and reality.")',
+  );
+  assert.ok(synthesisFigure > concept.indexOf("[[Map]] is useful"));
+  assert.ok(synthesisFigure < concept.indexOf("## Key Examples"));
+  const sourceFigure = concept.indexOf("assets/chapter-01/source.png");
+  assert.ok(sourceFigure > concept.indexOf("**Models omit detail**"));
+  assert.ok(sourceFigure < concept.indexOf("## Why It Matters"));
+  assert.match(concept, /Editorial diagram — A visual comparison/);
+  assert.match(concept, /Provenance: Created for this Infinity Notes edition/);
+  assert.match(concept, /Rights: Copyright the edition author/);
+
+  const threadPath = join(
+    f.bookDir,
+    "notes",
+    "threads",
+    "Models Must Remain Correctable.md",
+  );
+  const thread = readFileSync(threadPath, "utf8");
+  assert.ok(thread.indexOf("assets/chapter-01/argument.png") > thread.indexOf("1. **"));
+  assert.ok(thread.indexOf("assets/chapter-01/argument.png") < thread.indexOf("## Source References"));
+
+  const firstConcept = readFileSync(conceptPath, "utf8");
+  const firstThread = readFileSync(threadPath, "utf8");
+  const second = run(f.configPath);
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(readFileSync(conceptPath, "utf8"), firstConcept);
+  assert.equal(readFileSync(threadPath, "utf8"), firstThread);
+});
+
+test("rejects unsafe or untranslated image records before replacing output", () => {
+  for (const mutate of [
+    (image) => { image.asset = "../escape.png"; },
+    (image) => { delete image.alt.en; },
+    (image) => { delete image.caption.en; },
+  ]) {
+    const f = fixture();
+    const existing = join(f.bookDir, "notes", "concepts", "Existing.md");
+    mkdirSync(join(f.bookDir, "notes", "concepts"), { recursive: true });
+    writeFileSync(existing, "keep me");
+    const image = {
+      asset: "figure.png",
+      alt: { en: "A useful description of the book figure" },
+      caption: { en: "A useful localized caption." },
+      placement: "after-synthesis",
+      kind: "source-figure",
+      provenance: "Original book",
+      rights: "Permission documented",
+    };
+    mutate(image);
+    f.section.concepts[0].images = [image];
+    writeFileSync(f.sectionPath, `${JSON.stringify(f.section, null, 2)}\n`);
+
+    const result = run(f.configPath);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /image/i);
+    assert.equal(readFileSync(existing, "utf8"), "keep me");
+  }
 });

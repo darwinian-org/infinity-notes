@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isSafeAssetPath } from "./image-utils.mjs";
 
 const INLINE_LINK_RE = /\[\[([^\]]+)\]\]/g;
 const ATTRIBUTION_RE = /^.+,\s+on\s+.+$/;
@@ -58,6 +59,83 @@ function loadJson(path, errors) {
 
 function evidenceLocation(noteType, noteName, itemLabel) {
   return `${noteType} "${noteName}" evidence "${itemLabel}"`;
+}
+
+const IMAGE_KINDS = new Set(["source-figure", "editorial-diagram"]);
+const IMAGE_PLACEMENTS = {
+  concept: new Set([
+    "after-synthesis",
+    "after-key-examples",
+    "after-why-it-matters",
+  ]),
+  thread: new Set([
+    "after-claim",
+    "after-argument",
+    "after-sub-threads",
+  ]),
+};
+
+function localizedText(value, language) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return "";
+  return typeof value[language] === "string" ? value[language].trim() : "";
+}
+
+function validateImages(images, noteType, noteName, context) {
+  if (images === undefined) return;
+  const { errors, imageManifestFiles, language } = context;
+  const location = `${noteType} "${noteName}"`;
+  if (!Array.isArray(images)) {
+    errors.push(`${location}: images must be an array`);
+    return;
+  }
+  if (!imageManifestFiles || !language) {
+    errors.push(
+      `${location}: image manifest and language are required when section images exist`,
+    );
+    return;
+  }
+  const seen = new Set();
+  for (const image of images) {
+    const asset = image?.asset;
+    const imageLocation = `${location} image "${asset ?? "<missing>"}"`;
+    if (!isSafeAssetPath(asset) || /^(?:https?:|data:)/i.test(String(asset))) {
+      errors.push(`${imageLocation}: unsafe image asset`);
+      continue;
+    }
+    const key = `${asset}\0${image.placement}`;
+    if (seen.has(key)) {
+      errors.push(`${imageLocation}: duplicate image placement`);
+    }
+    seen.add(key);
+    const manifestFile = imageManifestFiles.get(asset);
+    if (!manifestFile) {
+      errors.push(`${imageLocation}: unknown image asset "${asset}"`);
+      continue;
+    }
+    if (manifestFile.publishable !== true) {
+      errors.push(`${imageLocation}: image asset is not approved for publication`);
+    }
+    const alt = localizedText(image.alt, language);
+    if (alt.length < 12 || alt.split(/\s+/u).length < 3) {
+      errors.push(`${imageLocation}: localized alt "${language}" is missing or too weak`);
+    }
+    if (!localizedText(image.caption, language)) {
+      errors.push(`${imageLocation}: localized caption "${language}" is missing`);
+    }
+    if (!IMAGE_KINDS.has(image.kind)) {
+      errors.push(`${imageLocation}: invalid image kind "${image.kind}"`);
+    }
+    if (!IMAGE_PLACEMENTS[noteType].has(image.placement)) {
+      errors.push(
+        `${imageLocation}: invalid ${noteType} placement "${image.placement}"`,
+      );
+    }
+    for (const field of ["provenance", "rights"]) {
+      if (image[field] !== manifestFile[field]) {
+        errors.push(`${imageLocation}: ${field} does not match image manifest`);
+      }
+    }
+  }
 }
 
 function validateEvidence({
@@ -162,6 +240,7 @@ function validateConcept(concept, context) {
   if (!Array.isArray(concept?.source_chapters) || concept.source_chapters.length === 0) {
     errors.push(`${location}: source_chapters must be a non-empty array`);
   }
+  validateImages(concept?.images, "concept", concept?.name, context);
 }
 
 function validateThread(thread, context) {
@@ -209,9 +288,15 @@ function validateThread(thread, context) {
   if (!Array.isArray(thread?.source_chapters) || thread.source_chapters.length === 0) {
     errors.push(`${location}: source_chapters must be a non-empty array`);
   }
+  validateImages(thread?.images, "thread", thread?.name, context);
 }
 
-export function validateSections({ manifestPath, sectionDirectory }) {
+export function validateSections({
+  manifestPath,
+  sectionDirectory,
+  imageManifestPath,
+  language,
+}) {
   const errors = [];
   const manifest = loadJson(manifestPath, errors);
   if (!manifest) return { files: [], errors };
@@ -223,6 +308,12 @@ export function validateSections({ manifestPath, sectionDirectory }) {
   const manifestFiles = new Map(
     (manifest.files ?? []).map((file) => [file.path, file]),
   );
+  const imageManifest = imageManifestPath
+    ? loadJson(imageManifestPath, errors)
+    : null;
+  const imageManifestFiles = imageManifest
+    ? new Map((imageManifest.files ?? []).map((file) => [file.path, file]))
+    : null;
   const files = readdirSync(sectionDirectory)
     .filter((file) => file.endsWith(".json"))
     .sort();
@@ -239,6 +330,8 @@ export function validateSections({ manifestPath, sectionDirectory }) {
       errors,
       manifestFiles,
       sourceRoot: manifest.source_root,
+      imageManifestFiles,
+      language,
     };
     for (const concept of section.concepts ?? []) validateConcept(concept, context);
     for (const thread of section.threads ?? []) validateThread(thread, context);
@@ -252,6 +345,10 @@ export function main(argv = process.argv.slice(2)) {
     const result = validateSections({
       manifestPath: resolve(options.manifest),
       sectionDirectory: resolve(options.dir),
+      imageManifestPath: options["image-manifest"]
+        ? resolve(options["image-manifest"])
+        : undefined,
+      language: options.language,
     });
     if (result.errors.length > 0) {
       console.error(`Section validation failed (${result.errors.length} errors):`);

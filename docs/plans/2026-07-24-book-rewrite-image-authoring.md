@@ -14,8 +14,11 @@
 
 - The image manifest CLI accepts `--root`, `--metadata`, and `--output`.
 - Metadata is keyed by safe path relative to `assets/`; every asset must have
-  non-empty `provenance` and `rights`. The tool copies these values verbatim and
-  never infers ownership, license, source, or permission.
+  non-empty `provenance` and `rights` plus an explicit boolean `publishable`.
+  The tool copies these values verbatim and never infers ownership, license,
+  source, permission, or approval. Private `false` records remain auditable in
+  the manifest, while section and final publish validation reject embedding
+  them; a missing status fails closed.
 - Supported raster signatures are PNG, JPEG, GIF, WebP, and AVIF. SVG and every
   unknown binary format fail closed. Dimensions are recorded when a supported
   header exposes them without decoding pixels.

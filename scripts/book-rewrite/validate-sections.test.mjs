@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -84,13 +84,60 @@ function fixture() {
   };
   writeFileSync(sectionPath, `${JSON.stringify(section, null, 2)}\n`);
 
-  return { manifestPath, section, sectionPath, sectionRoot };
+  const imageManifestPath = join(root, "image-manifest.json");
+  const imageRecord = {
+    asset: "chapter-01/diagram.png",
+    alt: { en: "A map contrasts a simplified model with its territory" },
+    caption: { en: "The chapter's central distinction rendered as a diagram." },
+    placement: "after-synthesis",
+    kind: "editorial-diagram",
+    provenance: "Diagram created for this Infinity Notes edition",
+    rights: "Copyright the edition author; licensed for publication",
+  };
+  writeFileSync(imageManifestPath, `${JSON.stringify({
+    schema_version: 1,
+    asset_root: join(root, "assets"),
+    files: [{
+      path: imageRecord.asset,
+      sha256: "c".repeat(64),
+      bytes: 24,
+      mime: "image/png",
+      width: 2,
+      height: 3,
+      provenance: imageRecord.provenance,
+      rights: imageRecord.rights,
+      publishable: true,
+    }],
+  }, null, 2)}\n`);
+
+  return {
+    imageManifestPath,
+    imageRecord,
+    manifestPath,
+    section,
+    sectionPath,
+    sectionRoot,
+  };
 }
 
 function run(f) {
   return spawnSync(
     process.execPath,
     [CLI.pathname, "--manifest", f.manifestPath, "--dir", f.sectionRoot],
+    { encoding: "utf8" },
+  );
+}
+
+function runWithImages(f, language = "en") {
+  return spawnSync(
+    process.execPath,
+    [
+      CLI.pathname,
+      "--manifest", f.manifestPath,
+      "--dir", f.sectionRoot,
+      "--image-manifest", f.imageManifestPath,
+      "--language", language,
+    ],
     { encoding: "utf8" },
   );
 }
@@ -181,4 +228,113 @@ test("rejects legacy string thread points and insufficient inline links", () => 
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /fewer than 2 inline links/i);
   assert.match(result.stderr, /legacy string point/i);
+});
+
+test("accepts a localized image record reconciled with the image manifest", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].images = [f.imageRecord];
+  });
+
+  const result = runWithImages(f);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("requires an image manifest and language whenever section images exist", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].images = [f.imageRecord];
+  });
+
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /image manifest.*language.*required/i);
+});
+
+test("rejects missing and unsafe image assets", () => {
+  for (const [asset, expected] of [
+    ["missing.png", /unknown image asset.*missing\.png/i],
+    ["../escape.png", /unsafe image asset/i],
+    ["https://example.com/figure.png", /unsafe image asset/i],
+    ["data:image/png;base64,AAAA", /unsafe image asset/i],
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      section.concepts[0].images = [{ ...f.imageRecord, asset }];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, expected);
+  }
+});
+
+test("requires useful localized alt and caption fields", () => {
+  for (const mutate of [
+    (image) => { image.alt.en = "diagram"; },
+    (image) => { delete image.alt.en; },
+    (image) => { image.caption.en = " "; },
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      const image = structuredClone(f.imageRecord);
+      mutate(image);
+      section.concepts[0].images = [image];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /localized (alt|caption)/i);
+  }
+});
+
+test("rejects image placement, kind, provenance, and rights drift", () => {
+  for (const [field, value, expected] of [
+    ["placement", "before-title", /invalid concept placement/i],
+    ["kind", "decorative", /invalid image kind/i],
+    ["provenance", "Invented source", /provenance.*does not match/i],
+    ["rights", "Probably fair use", /rights.*does not match/i],
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      section.concepts[0].images = [{ ...structuredClone(f.imageRecord), [field]: value }];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, expected);
+  }
+});
+
+test("uses thread-specific image placements", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].images = [{
+      ...f.imageRecord,
+      placement: "after-argument",
+      kind: "source-figure",
+    }];
+  });
+  assert.equal(runWithImages(f).status, 0);
+
+  writeSection(f, (section) => {
+    section.threads[0].images = [{
+      ...f.imageRecord,
+      placement: "after-synthesis",
+    }];
+  });
+  const result = runWithImages(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /invalid thread placement/i);
+});
+
+test("rejects an image manifest entry without explicit publication approval", () => {
+  const f = fixture();
+  const manifest = JSON.parse(readFileSync(f.imageManifestPath, "utf8"));
+  manifest.files[0].publishable = false;
+  writeFileSync(f.imageManifestPath, JSON.stringify(manifest));
+  writeSection(f, (section) => {
+    section.concepts[0].images = [f.imageRecord];
+  });
+
+  const result = runWithImages(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /not approved for publication/i);
 });
