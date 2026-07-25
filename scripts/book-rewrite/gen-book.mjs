@@ -1,14 +1,16 @@
 import {
+  cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
   renameSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { isSafeAssetPath } from "./image-utils.mjs";
 
@@ -177,6 +179,14 @@ function encodeAssetPath(path) {
     .join("/");
 }
 
+function escapeImageAlt(value) {
+  return value.replace(/([\\[\]()])/g, "\\$1");
+}
+
+function escapeImageCaption(value) {
+  return value.replace(/([\\*_[\]()])/g, "\\$1");
+}
+
 function renderFigures(images, placement, language) {
   const figures = (images ?? []).filter((image) => image.placement === placement);
   if (figures.length === 0) return "";
@@ -187,7 +197,22 @@ function renderFigures(images, placement, language) {
     const kind = image.kind === "source-figure"
       ? "Source figure"
       : "Editorial diagram";
-    return `![${alt}](assets/${encodeAssetPath(image.asset)} "${title}")\n\n*${kind} — ${caption} Provenance: ${image.provenance}. Rights: ${image.rights}.*`;
+    const metadata = Buffer.from(JSON.stringify({
+      asset: image.asset,
+      placement: image.placement,
+      kind: image.kind,
+      provenance: image.provenance,
+      rights: image.rights,
+      alt,
+      caption,
+    })).toString("base64url");
+    return `<!-- infinity-image-meta:${metadata} -->\n![${
+      escapeImageAlt(alt)
+    }](assets/${encodeAssetPath(image.asset)} "${title}")\n\n*${kind} — ${
+      escapeImageCaption(caption)
+    } Provenance: ${escapeImageCaption(image.provenance)}. Rights: ${
+      escapeImageCaption(image.rights)
+    }.*`;
   }).join("\n\n")}\n`;
 }
 
@@ -370,6 +395,9 @@ function validateImageRecords(config, concepts, threads) {
               `image "${image.asset}" is missing localized ${field} for "${language}"`,
             );
           }
+          if (/[\r\n\u2028\u2029]/u.test(image[field][language])) {
+            throw new Error(`image "${image.asset}" has multiline image text`);
+          }
         }
         if (!["source-figure", "editorial-diagram"].includes(image.kind)) {
           throw new Error(`image "${image.asset}" has invalid kind`);
@@ -380,6 +408,9 @@ function validateImageRecords(config, concepts, threads) {
         for (const field of ["provenance", "rights"]) {
           if (typeof image[field] !== "string" || !image[field].trim()) {
             throw new Error(`image "${image.asset}" is missing ${field}`);
+          }
+          if (/[\r\n\u2028\u2029]/u.test(image[field])) {
+            throw new Error(`image "${image.asset}" has multiline image text`);
           }
         }
       }
@@ -433,10 +464,74 @@ function writeGeneratedTree(root, config, concepts, threads) {
   writeFileSync(join(root, "meta.json"), `${JSON.stringify(config.meta, null, 2)}\n`);
 }
 
-function replacePath(generatedPath, targetPath) {
-  rmSync(targetPath, { recursive: true, force: true });
-  mkdirSync(dirname(targetPath), { recursive: true });
-  renameSync(generatedPath, targetPath);
+export function commitGeneratedTree(
+  bookDirectory,
+  stagingRoot,
+  { rename = renameSync, remove = rmSync } = {},
+) {
+  const parent = dirname(bookDirectory);
+  const staged = [
+    { name: "notes", source: join(stagingRoot, "notes"), target: join(bookDirectory, "notes") },
+    { name: "meta.json", source: join(stagingRoot, "meta.json"), target: join(bookDirectory, "meta.json") },
+  ];
+  for (const move of staged) {
+    if (!existsSync(move.source)) {
+      throw new Error(`generated preflight failed: missing ${move.source}`);
+    }
+  }
+  if (statSync(stagingRoot).dev !== statSync(parent).dev) {
+    throw new Error("generated preflight failed: staging and book are on different filesystems");
+  }
+
+  const backupRoot = mkdtempSync(
+    join(parent, `.${basename(bookDirectory)}-rewrite-backup-`),
+  );
+  const backups = [];
+  const installed = [];
+  try {
+    for (const move of staged) {
+      if (!existsSync(move.target)) continue;
+      const backup = join(backupRoot, move.name);
+      rename(move.target, backup);
+      backups.push({ target: move.target, backup });
+    }
+    for (const move of staged) {
+      rename(move.source, move.target);
+      installed.push(move.target);
+    }
+  } catch (commitError) {
+    const rollbackErrors = [];
+    for (const target of [...installed].reverse()) {
+      try {
+        remove(target, { recursive: true, force: true });
+      } catch (error) {
+        rollbackErrors.push(error);
+      }
+    }
+    for (const move of [...backups].reverse()) {
+      try {
+        if (existsSync(move.target)) {
+          remove(move.target, { recursive: true, force: true });
+        }
+        rename(move.backup, move.target);
+      } catch (error) {
+        rollbackErrors.push(error);
+      }
+    }
+    try {
+      remove(backupRoot, { recursive: true, force: true });
+    } catch (error) {
+      rollbackErrors.push(error);
+    }
+    if (rollbackErrors.length > 0) {
+      throw new AggregateError(
+        [commitError, ...rollbackErrors],
+        `generated commit and rollback failed: ${commitError.message}`,
+      );
+    }
+    throw commitError;
+  }
+  remove(backupRoot, { recursive: true, force: true });
 }
 
 export function generateBook(configPath) {
@@ -454,26 +549,21 @@ export function generateBook(configPath) {
   const threads = mergeThreads(sections);
   validateConfig(config, concepts, threads);
 
-  const stagingRoot = mkdtempSync(join(tmpdir(), "infinity-notes-book-"));
+  const stagingRoot = mkdtempSync(
+    join(
+      dirname(bookDirectory),
+      `.${basename(bookDirectory)}-rewrite-stage-`,
+    ),
+  );
   try {
+    const existingSource = join(bookDirectory, "notes", "source");
+    if (existsSync(existingSource)) {
+      cpSync(existingSource, join(stagingRoot, "notes", "source"), {
+        recursive: true,
+      });
+    }
     writeGeneratedTree(stagingRoot, config, concepts, threads);
-    replacePath(
-      join(stagingRoot, "notes", "concepts"),
-      join(bookDirectory, "notes", "concepts"),
-    );
-    replacePath(
-      join(stagingRoot, "notes", "threads"),
-      join(bookDirectory, "notes", "threads"),
-    );
-    replacePath(
-      join(stagingRoot, "notes", "Welcome.md"),
-      join(bookDirectory, "notes", "Welcome.md"),
-    );
-    replacePath(
-      join(stagingRoot, "notes", "About.md"),
-      join(bookDirectory, "notes", "About.md"),
-    );
-    replacePath(join(stagingRoot, "meta.json"), join(bookDirectory, "meta.json"));
+    commitGeneratedTree(bookDirectory, stagingRoot);
   } finally {
     rmSync(stagingRoot, { recursive: true, force: true });
   }

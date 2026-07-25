@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,6 +13,7 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const CLI = new URL("./gen-book.mjs", import.meta.url);
+const { commitGeneratedTree } = await import("./gen-book.mjs");
 
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), "gen-book-"));
@@ -291,4 +293,120 @@ test("rejects unsafe or untranslated image records before replacing output", () 
     assert.match(result.stderr, /image/i);
     assert.equal(readFileSync(existing, "utf8"), "keep me");
   }
+});
+
+test("escapes Markdown punctuation in figures and emits parseable metadata", () => {
+  const f = fixture();
+  f.section.concepts[0].images = [{
+    asset: "figure.png",
+    alt: { en: "A [model] contrasts (selected) territory" },
+    caption: { en: 'A *selected* view [with context] and "labels".' },
+    placement: "after-synthesis",
+    kind: "editorial-diagram",
+    provenance: "Edition [diagram] *team*",
+    rights: "Licensed (print and web) *edition*",
+  }];
+  writeFileSync(f.sectionPath, `${JSON.stringify(f.section, null, 2)}\n`);
+
+  const result = run(f.configPath);
+  assert.equal(result.status, 0, result.stderr);
+  const markdown = readFileSync(
+    join(f.bookDir, "notes", "concepts", "Map and Territory.md"),
+    "utf8",
+  );
+  assert.match(markdown, /<!-- infinity-image-meta:[A-Za-z0-9_-]+ -->/);
+  assert.match(
+    markdown,
+    /!\[A \\\[model\\\] contrasts \\\(selected\\\) territory\]/,
+  );
+  assert.match(markdown, /A \\\*selected\\\* view \\\[with context\\\]/);
+  assert.match(markdown, /Provenance: Edition \\\[diagram\\\] \\\*team\\\*/);
+});
+
+test("rejects multiline figure text before replacing generated notes", () => {
+  for (const field of ["alt", "caption", "provenance", "rights"]) {
+    const f = fixture();
+    const existing = join(f.bookDir, "notes", "concepts", "Existing.md");
+    mkdirSync(join(f.bookDir, "notes", "concepts"), { recursive: true });
+    writeFileSync(existing, "keep me");
+    const image = {
+      asset: "figure.png",
+      alt: { en: "A useful description of the figure" },
+      caption: { en: "A useful localized caption." },
+      placement: "after-synthesis",
+      kind: "source-figure",
+      provenance: "Original book",
+      rights: "Permission documented",
+    };
+    if (field === "alt" || field === "caption") {
+      image[field].en += "\nInjected Markdown";
+    } else {
+      image[field] += "\nInjected Markdown";
+    }
+    f.section.concepts[0].images = [image];
+    writeFileSync(f.sectionPath, `${JSON.stringify(f.section, null, 2)}\n`);
+
+    const result = run(f.configPath);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /multiline image text/i);
+    assert.equal(readFileSync(existing, "utf8"), "keep me");
+  }
+});
+
+function transactionFixture() {
+  const root = mkdtempSync(join(tmpdir(), "gen-book-transaction-"));
+  const bookDir = join(root, "book");
+  const stagingRoot = join(root, "staging");
+  writeFileSync(join(root, ".keep"), "");
+  mkdirSync(join(bookDir, "notes", "concepts"), { recursive: true });
+  mkdirSync(join(stagingRoot, "notes", "concepts"), { recursive: true });
+  writeFileSync(join(bookDir, "notes", "concepts", "Old.md"), "old notes");
+  writeFileSync(join(bookDir, "meta.json"), "old meta");
+  writeFileSync(join(stagingRoot, "notes", "concepts", "New.md"), "new notes");
+  writeFileSync(join(stagingRoot, "meta.json"), "new meta");
+  return { root, bookDir, stagingRoot };
+}
+
+function failRenameAt(callToFail, code = "EIO") {
+  let calls = 0;
+  return (source, target) => {
+    calls += 1;
+    if (calls === callToFail) {
+      const error = new Error(`injected rename failure ${callToFail}`);
+      error.code = code;
+      throw error;
+    }
+    renameSync(source, target);
+  };
+}
+
+function assertOldGenerationPreserved(f) {
+  assert.equal(
+    readFileSync(join(f.bookDir, "notes", "concepts", "Old.md"), "utf8"),
+    "old notes",
+  );
+  assert.equal(readFileSync(join(f.bookDir, "meta.json"), "utf8"), "old meta");
+  assert.equal(existsSync(join(f.bookDir, "notes", "concepts", "New.md")), false);
+}
+
+test("rolls back the entire generated set when commit fails mid-replacement", () => {
+  const f = transactionFixture();
+  assert.throws(
+    () => commitGeneratedTree(f.bookDir, f.stagingRoot, {
+      rename: failRenameAt(4),
+    }),
+    /injected rename failure/,
+  );
+  assertOldGenerationPreserved(f);
+});
+
+test("rolls back on a cross-device-like staged rename error", () => {
+  const f = transactionFixture();
+  assert.throws(
+    () => commitGeneratedTree(f.bookDir, f.stagingRoot, {
+      rename: failRenameAt(3, "EXDEV"),
+    }),
+    /injected rename failure/,
+  );
+  assertOldGenerationPreserved(f);
 });

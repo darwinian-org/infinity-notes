@@ -171,10 +171,12 @@ node scripts/book-rewrite/gen-book.mjs \
   /absolute/path/to/book/book-build/book-config.json
 ```
 
-The generator builds output in a staging directory and validates its complete
-configuration before replacing generated concepts, threads, Welcome, About, or
-metadata. It preserves `notes/source/`, although that directory is never a
-deployment input.
+The generator builds a complete `notes/` tree and `meta.json` in a sibling
+staging directory on the book filesystem. It preflights the replacement, moves
+the previous generated set to a sibling backup, and rolls the whole set back if
+any commit rename fails. This prevents a cross-device rename or mid-commit
+failure from leaving mixed old and new notes. It preserves `notes/source/`,
+although that directory is never a deployment input.
 
 Validate the generated Markdown before editorial review or deployment:
 
@@ -268,6 +270,15 @@ configured language (`meta.language`), so both `en` and `ko` entries must be
 authored before generation. The binary, provenance, and rights records are
 shared and remain byte-for-byte identical across the paired trees. A translated
 caption does not change or replace the original provenance or rights basis.
+Generated figures carry opaque machine-readable metadata alongside visible
+Markdown. `validate-bilingual.mjs` compares figure order, asset, kind,
+placement, provenance, rights, localized-text presence, and SHA-256 binary
+identity. The gate fails if either language binary is missing or differs.
+
+Figure fields must remain single-line. The generator escapes Markdown brackets,
+parentheses, emphasis characters, and backslashes in visible alt/caption and
+provenance text; multiline values are rejected by section validation before
+generation.
 
 ## 7. Keep deployment inputs narrow
 

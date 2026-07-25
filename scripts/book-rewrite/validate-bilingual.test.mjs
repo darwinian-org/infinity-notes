@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
   existsSync,
   mkdtempSync,
@@ -149,6 +150,56 @@ function codes(issues) {
   return issues.map((entry) => entry.code);
 }
 
+function figure({
+  asset = "chapter-01/diagram.png",
+  alt,
+  caption,
+  placement = "after-synthesis",
+  kind = "editorial-diagram",
+  provenance = "Created for this edition",
+  rights = "Licensed for publication",
+} = {}) {
+  const metadata = {
+    asset,
+    placement,
+    kind,
+    provenance,
+    rights,
+    alt,
+    caption,
+  };
+  const encoded = Buffer.from(JSON.stringify(metadata)).toString("base64url");
+  return `<!-- infinity-image-meta:${encoded} -->
+![${alt}](assets/${asset} "${caption}")
+
+*${kind} — ${caption} Provenance: ${provenance}. Rights: ${rights}.*
+`;
+}
+
+function addPairedFigure(f, overrides = {}) {
+  const sourcePath = join(f.sourceNotes, "concepts", "core-concept.md");
+  const targetPath = join(f.targetNotes, "concepts", "core-concept.md");
+  const sourceFigure = figure({
+    alt: "영역보다 단순한 모형을 보여 주는 도식",
+    caption: "모형과 영역의 관계.",
+    ...overrides.source,
+  });
+  const targetFigure = figure({
+    alt: "A diagram shows a model simpler than its territory",
+    caption: "The relationship between model and territory.",
+    ...overrides.target,
+  });
+  write(sourcePath, `${readFileSync(sourcePath, "utf8")}\n${sourceFigure}`);
+  write(targetPath, `${readFileSync(targetPath, "utf8")}\n${targetFigure}`);
+  const bytes = overrides.sourceBytes ?? Buffer.from("same-image-bytes");
+  write(join(f.root, "ko", "assets", "chapter-01", "diagram.png"), bytes);
+  write(
+    join(f.root, "en", "assets", "chapter-01", "diagram.png"),
+    overrides.targetBytes ?? bytes,
+  );
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
 test("writes a passing parity report for structurally equivalent localized trees", () => {
   const f = fixture();
   const result = run(f);
@@ -160,6 +211,94 @@ test("writes a passing parity report for structurally equivalent localized trees
   assert.equal(report.editorial_sign_off_required, false);
   assert.equal(report.summary.paired_notes, 3);
   assert.equal(report.note_metrics.length, 3);
+});
+
+test("accepts localized figure text while enforcing shared image identity", () => {
+  const f = fixture();
+  const hash = addPairedFigure(f);
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const metric = reportFor(f).note_metrics.find(
+    (entry) => entry.slug === "concepts/core-concept",
+  );
+  assert.equal(metric.source.image_count, 1);
+  assert.equal(metric.target.image_count, 1);
+  assert.equal(metric.images[0].sha256, hash);
+});
+
+test("reports mismatched image asset, kind, placement, provenance, rights, or order", () => {
+  for (const [field, value] of [
+    ["asset", "chapter-01/other.png"],
+    ["kind", "source-figure"],
+    ["placement", "after-key-examples"],
+    ["provenance", "Different provenance"],
+    ["rights", "Different rights"],
+  ]) {
+    const f = fixture();
+    addPairedFigure(f, { target: { [field]: value } });
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("image-parity-mismatch"));
+  }
+
+  const ordered = fixture();
+  addPairedFigure(ordered);
+  const sourcePath = join(ordered.sourceNotes, "concepts", "core-concept.md");
+  const targetPath = join(ordered.targetNotes, "concepts", "core-concept.md");
+  const secondSource = figure({
+    asset: "chapter-02/second.png",
+    alt: "두 번째 상세 도식은 논증 순서를 보여 준다",
+    caption: "두 번째 도식.",
+    placement: "after-key-examples",
+    kind: "source-figure",
+  });
+  const secondTarget = figure({
+    asset: "chapter-02/second.png",
+    alt: "A second detailed diagram shows the argument order",
+    caption: "The second diagram.",
+    placement: "after-key-examples",
+    kind: "source-figure",
+  });
+  write(sourcePath, `${readFileSync(sourcePath, "utf8")}\n${secondSource}`);
+  write(
+    targetPath,
+    readFileSync(targetPath, "utf8").replace(
+      /<!-- infinity-image-meta:[A-Za-z0-9_-]+ -->[\s\S]*$/,
+      `${secondTarget}\n${readFileSync(targetPath, "utf8").match(/<!-- infinity-image-meta:[A-Za-z0-9_-]+ -->[\s\S]*$/)[0]}`,
+    ),
+  );
+  for (const language of ["ko", "en"]) {
+    write(
+      join(ordered.root, language, "assets", "chapter-02", "second.png"),
+      Buffer.from("second-image"),
+    );
+  }
+  const result = run(ordered);
+  assert.notEqual(result.status, 0);
+  assert.ok(codes(reportFor(ordered).errors).includes("image-parity-mismatch"));
+});
+
+test("requires localized figure alt and caption text", () => {
+  for (const field of ["alt", "caption"]) {
+    const f = fixture();
+    addPairedFigure(f, { target: { [field]: "" } });
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("missing-localized-image-text"));
+  }
+});
+
+test("reports missing or byte-different paired image binaries", () => {
+  const different = fixture();
+  addPairedFigure(different, { targetBytes: Buffer.from("different-image") });
+  assert.notEqual(run(different).status, 0);
+  assert.ok(codes(reportFor(different).errors).includes("image-binary-mismatch"));
+
+  const missing = fixture();
+  addPairedFigure(missing);
+  rmSync(join(missing.root, "en", "assets", "chapter-01", "diagram.png"));
+  assert.notEqual(run(missing).status, 0);
+  assert.ok(codes(reportFor(missing).errors).includes("missing-image-binary"));
 });
 
 test("reports a note missing in either language by stable relative slug", () => {

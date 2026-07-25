@@ -38,7 +38,11 @@
   manifest, any publishable local image reference or asset is an error.
 - For the bilingual Age rewrite, paired notes use the same asset and placement.
   Alt text and captions must exist in each tree's configured language; image
-  binaries, provenance, and rights remain identical.
+  binaries, provenance, rights, kind, placement, and figure order remain
+  identical and are checked by SHA-256 plus generated metadata.
+- Figure prose is single-line. Visible Markdown punctuation is escaped, and the
+  generator commits the complete generated set through a same-filesystem
+  sibling staging/backup transaction with rollback on rename failure.
 
 ### Task 1: Deterministic image manifest
 

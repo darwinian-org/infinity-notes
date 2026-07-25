@@ -119,8 +119,17 @@ function validateImages(images, noteType, noteName, context) {
     if (alt.length < 12 || alt.split(/\s+/u).length < 3) {
       errors.push(`${imageLocation}: localized alt "${language}" is missing or too weak`);
     }
-    if (!localizedText(image.caption, language)) {
+    const caption = localizedText(image.caption, language);
+    if (!caption) {
       errors.push(`${imageLocation}: localized caption "${language}" is missing`);
+    }
+    if (
+      /[\r\n\u2028\u2029]/u.test(String(image.alt?.[language] ?? "")) ||
+      /[\r\n\u2028\u2029]/u.test(String(image.caption?.[language] ?? "")) ||
+      /[\r\n\u2028\u2029]/u.test(String(image.provenance ?? "")) ||
+      /[\r\n\u2028\u2029]/u.test(String(image.rights ?? ""))
+    ) {
+      errors.push(`${imageLocation}: multiline image text is not allowed`);
     }
     if (!IMAGE_KINDS.has(image.kind)) {
       errors.push(`${imageLocation}: invalid image kind "${image.kind}"`);

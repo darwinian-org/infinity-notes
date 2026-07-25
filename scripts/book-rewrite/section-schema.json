@@ -54,7 +54,8 @@
       "minProperties": 1,
       "additionalProperties": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
       }
     },
     "image": {
@@ -77,8 +78,16 @@
         "kind": {
           "enum": ["source-figure", "editorial-diagram"]
         },
-        "provenance": { "type": "string", "minLength": 1 },
-        "rights": { "type": "string", "minLength": 1 }
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+        }
       }
     },
     "concept": {

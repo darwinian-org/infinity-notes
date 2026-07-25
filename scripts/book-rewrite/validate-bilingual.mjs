@@ -6,8 +6,10 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isSafeAssetPath } from "./image-utils.mjs";
 
 const LOCALIZED_HEADINGS = {
   en: {
@@ -189,6 +191,21 @@ function translatedQuotesWithoutLocator(content) {
   return missing;
 }
 
+function imageRecords(content) {
+  return [...content.matchAll(
+    /<!--\s+infinity-image-meta:([A-Za-z0-9_-]+)\s+-->/g,
+  )].map((match, index) => {
+    try {
+      return {
+        ...JSON.parse(Buffer.from(match[1], "base64url").toString("utf8")),
+        order: index,
+      };
+    } catch (error) {
+      return { order: index, parseError: error.message };
+    }
+  });
+}
+
 function noteFromPath(root, path) {
   const relativePath = normalizedRelative(root, path);
   const content = readFileSync(path, "utf8");
@@ -210,8 +227,19 @@ function noteFromPath(root, path) {
     argumentSteps: argumentStepCount(content),
     bodySize: bodySize(content),
     missingEvidenceLines: translatedQuotesWithoutLocator(content),
+    images: imageRecords(content),
     content,
   };
+}
+
+function findAssetRoot(notesRoot) {
+  const candidates = [
+    join(dirname(notesRoot), "assets"),
+    join(dirname(dirname(notesRoot)), "assets"),
+  ];
+  return candidates.find((candidate) =>
+    existsSync(candidate) && statSync(candidate).isDirectory()
+  ) ?? candidates[0];
 }
 
 function readTree(root) {
@@ -341,6 +369,8 @@ export function validateBilingual({
   const errors = [];
   const warnings = [];
   const noteMetrics = [];
+  const sourceAssetRoot = findAssetRoot(resolvedSourceNotes);
+  const targetAssetRoot = findAssetRoot(resolvedTargetNotes);
   let pairedNotes = 0;
 
   for (const slug of allSlugs) {
@@ -404,6 +434,102 @@ export function validateBilingual({
         },
       ));
     }
+
+    for (const [side, note, language] of [
+      ["source", source, sourceLanguage],
+      ["target", target, targetLanguage],
+    ]) {
+      for (const image of note.images) {
+        if (image.parseError) {
+          errors.push(issue(
+            "invalid-image-metadata",
+            `${slug} has invalid generated image metadata in the ${side} tree`,
+            { slug, side, order: image.order },
+          ));
+          continue;
+        }
+        for (const field of ["alt", "caption"]) {
+          if (typeof image[field] !== "string" || !image[field].trim()) {
+            errors.push(issue(
+              "missing-localized-image-text",
+              `${slug} ${side} image ${image.order + 1} lacks localized ${field}`,
+              { slug, side, language, field, order: image.order },
+            ));
+          }
+        }
+      }
+    }
+
+    const parityFields = ["asset", "kind", "placement", "provenance", "rights"];
+    const parityMatches =
+      source.images.length === target.images.length &&
+      source.images.every((image, index) => {
+        const counterpart = target.images[index];
+        return counterpart &&
+          parityFields.every((field) => image[field] === counterpart[field]);
+      });
+    if (!parityMatches) {
+      errors.push(issue(
+        "image-parity-mismatch",
+        `${slug} has different image assets, metadata, placement, or order`,
+        {
+          slug,
+          source_images: source.images.map((image) =>
+            Object.fromEntries(parityFields.map((field) => [field, image[field] ?? null]))
+          ),
+          target_images: target.images.map((image) =>
+            Object.fromEntries(parityFields.map((field) => [field, image[field] ?? null]))
+          ),
+        },
+      ));
+    }
+
+    const imageMetrics = [];
+    const pairedImageCount = Math.min(source.images.length, target.images.length);
+    for (let index = 0; index < pairedImageCount; index += 1) {
+      const sourceImage = source.images[index];
+      const targetImage = target.images[index];
+      if (
+        sourceImage.parseError ||
+        targetImage.parseError ||
+        sourceImage.asset !== targetImage.asset ||
+        !isSafeAssetPath(sourceImage.asset)
+      ) {
+        continue;
+      }
+      const sourcePath = join(sourceAssetRoot, sourceImage.asset);
+      const targetPath = join(targetAssetRoot, targetImage.asset);
+      if (!existsSync(sourcePath) || !existsSync(targetPath)) {
+        errors.push(issue(
+          "missing-image-binary",
+          `${slug} image "${sourceImage.asset}" is missing from a language asset tree`,
+          {
+            slug,
+            asset: sourceImage.asset,
+            source_exists: existsSync(sourcePath),
+            target_exists: existsSync(targetPath),
+          },
+        ));
+        continue;
+      }
+      const sourceHash = createHash("sha256")
+        .update(readFileSync(sourcePath))
+        .digest("hex");
+      const targetHash = createHash("sha256")
+        .update(readFileSync(targetPath))
+        .digest("hex");
+      if (sourceHash !== targetHash) {
+        errors.push(issue(
+          "image-binary-mismatch",
+          `${slug} image "${sourceImage.asset}" has different language-tree bytes`,
+          { slug, asset: sourceImage.asset, source_sha256: sourceHash, target_sha256: targetHash },
+        ));
+      }
+      imageMetrics.push({
+        asset: sourceImage.asset,
+        sha256: sourceHash === targetHash ? sourceHash : null,
+      });
+    }
     if (
       (source.type === "thread" || target.type === "thread") &&
       source.argumentSteps !== target.argumentSteps
@@ -450,6 +576,7 @@ export function validateBilingual({
         heading_count: source.headings.length,
         link_target_count: source.linkTargets.length,
         argument_step_count: source.argumentSteps,
+        image_count: source.images.length,
       },
       target: {
         path: target.path,
@@ -459,9 +586,11 @@ export function validateBilingual({
         heading_count: target.headings.length,
         link_target_count: target.linkTargets.length,
         argument_step_count: target.argumentSteps,
+        image_count: target.images.length,
       },
       body_size_ratio: ratio,
       semantic_section_coverage: sectionCoverage.metrics,
+      images: imageMetrics,
     });
   }
 

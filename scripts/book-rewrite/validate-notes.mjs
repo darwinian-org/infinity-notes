@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  expectedMimeForPath,
   inspectImage,
   isSafeAssetPath,
 } from "./image-utils.mjs";
@@ -108,9 +109,9 @@ function wikilinks(content) {
 
 function markdownImages(content) {
   return [...content.matchAll(
-    /!\[([^\]\n]*)\]\(\s*(?:<([^>\n]+)>|([^\s)\n]+))(?:\s+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)/g,
+    /!\[((?:\\.|[^\]\\\n])*)\]\(\s*(?:<([^>\n]+)>|([^\s)\n]+))(?:\s+(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))?\s*\)/g,
   )].map((match) => ({
-    alt: match[1].trim(),
+    alt: match[1].replace(/\\([\\[\]()])/g, "$1").trim(),
     source: (match[2] ?? match[3]).trim(),
   }));
 }
@@ -623,6 +624,25 @@ export function validateBook({
       }
       const bytes = readFileSync(path);
       const inspected = inspectImage(bytes);
+      if (inspected.unsupported || !inspected.mime) {
+        errors.push(issue(
+          "unsupported-image-binary",
+          `asset "${asset}" has unsupported image bytes`,
+          { asset, detected_mime: inspected.mime },
+        ));
+      }
+      const extensionMime = expectedMimeForPath(asset);
+      if (!extensionMime || extensionMime !== inspected.mime) {
+        errors.push(issue(
+          "image-extension-mime-mismatch",
+          `asset "${asset}" extension does not match its magic-byte MIME`,
+          {
+            asset,
+            extension_mime: extensionMime,
+            detected_mime: inspected.mime,
+          },
+        ));
+      }
       const actual = {
         sha256: createHash("sha256").update(bytes).digest("hex"),
         bytes: bytes.length,

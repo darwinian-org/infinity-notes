@@ -338,3 +338,21 @@ test("rejects an image manifest entry without explicit publication approval", ()
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /not approved for publication/i);
 });
+
+test("rejects multiline image text before Markdown generation", () => {
+  for (const field of ["alt", "caption", "provenance", "rights"]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      const image = structuredClone(f.imageRecord);
+      if (field === "alt" || field === "caption") {
+        image[field].en += "\nInjected Markdown";
+      } else {
+        image[field] += "\nInjected Markdown";
+      }
+      section.concepts[0].images = [image];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /multiline image text/i);
+  }
+});

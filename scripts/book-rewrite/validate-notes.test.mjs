@@ -317,6 +317,54 @@ test("rejects manifest assets without explicit publication approval", () => {
   assert.ok(codes(reportFor(f).errors).includes("unapproved-image-asset"));
 });
 
+test("independently rejects unsupported image bytes even when a manifest is hand-edited", () => {
+  for (const [path, bytes, mime] of [
+    ["chapter-01/unknown.bin", Buffer.from("not an image"), null],
+    [
+      "chapter-01/vector.svg",
+      Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'),
+      "image/svg+xml",
+    ],
+  ]) {
+    const f = fixture();
+    const imageManifest = addImageFixture(f, { path, bytes });
+    const manifest = JSON.parse(readFileSync(imageManifest, "utf8"));
+    manifest.files[0].mime = mime;
+    write(imageManifest, JSON.stringify(manifest));
+    const result = run(f, imageManifest);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("unsupported-image-binary"));
+  }
+});
+
+test("independently rejects extension and magic-byte MIME disagreement", () => {
+  const f = fixture();
+  const imageManifest = addImageFixture(f, {
+    path: "chapter-01/disguised.jpg",
+    bytes: png(),
+  });
+  const result = run(f, imageManifest);
+  assert.notEqual(result.status, 0);
+  assert.ok(
+    codes(reportFor(f).errors).includes("image-extension-mime-mismatch"),
+  );
+});
+
+test("parses escaped Markdown punctuation emitted by the figure generator", () => {
+  const f = fixture();
+  const imageManifest = addImageFixture(f, { referenced: false });
+  const note = join(f.book, "notes", "concepts", "Concept One.md");
+  write(
+    note,
+    `${readFileSync(note, "utf8")}
+![A \\[model\\] contrasts \\(selected\\) territory](assets/chapter-01/diagram.png "A \\"quoted\\" caption")
+`,
+  );
+  const result = run(f, imageManifest);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(reportFor(f).image_counts.resolved, 1);
+});
+
 test("reports duplicate titles", () => {
   const f = fixture();
   const path = join(f.book, "notes", "concepts", "Concept Two.md");
