@@ -252,6 +252,39 @@ test("ignores image-like markup in parser-recognized indented code", async () =>
   assert.equal(manifest.occurrences[0].line, 5);
 });
 
+test("ignores image-like markup in nested blockquote and list code blocks", async () => {
+  const f = await fixture({
+    members: { "image.png": png() },
+    sources: {
+      "chapter.md": `# Chapter
+
+>     ![Quoted indented example](not-real-one.png)
+
+> \`\`\`md
+> ![Quoted fenced example](not-real-two.png)
+> \`\`\`
+
+- Example
+
+      ![List indented example](not-real-three.png)
+
+- Another example
+
+  \`\`\`md
+  ![List fenced example](not-real-four.png)
+  \`\`\`
+
+![Real figure](image.png)
+`,
+    },
+  });
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(readFileSync(f.output, "utf8"));
+  assert.equal(manifest.occurrence_count, 1);
+  assert.equal(manifest.occurrences[0].line, 19);
+});
+
 test("replaces its dedicated private inventory without retaining stale extracted files", async () => {
   const f = await fixture({
     members: {
@@ -539,4 +572,20 @@ test("rejects canonical assets aliases and overlap with immutable inputs", async
   assert.notEqual(sourceResult.status, 0);
   assert.match(sourceResult.stderr, /private root.*overlap.*source|source.*overlap/i);
   assert.equal(existsSync(join(nestedSource, "chapter.md")), true);
+});
+
+test("reserves private control paths with portable collision rules", async () => {
+  for (const relativeOutput of [
+    "FILES/manifest.json",
+    ".infinity-notes-epub-image-inventory.json",
+  ]) {
+    const f = await fixture({
+      members: { "image.png": png() },
+      sources: { "chapter.md": "# Chapter\n\n![Figure](image.png)\n" },
+    });
+    f.output = join(f.privateRoot, ...relativeOutput.split("/"));
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /reserved|ownership|files/i);
+  }
 });

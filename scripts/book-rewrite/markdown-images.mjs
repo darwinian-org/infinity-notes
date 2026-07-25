@@ -4,8 +4,41 @@ function maskRange(value) {
   return value.replace(/[^\r\n]/g, " ");
 }
 
+function maskContainerCodeBlocks(content) {
+  let fence = null;
+  return content.replace(/[^\r\n]*(?:\r?\n|$)/g, (line) => {
+    if (!line) return line;
+    const body = line.replace(/\r?\n$/, "");
+    const dequoted = body.replace(/^(?: {0,3}> ?)+/, "");
+    const candidate = dequoted.replace(
+      /^ {0,3}(?:[-+*]|\d+[.)])[ \t]+/,
+      "",
+    );
+    const possibleFence = candidate.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (fence) {
+      const close = candidate.trimStart();
+      if (
+        close[0] === fence.character &&
+        close.match(new RegExp(`^\\${fence.character}{${fence.length},}(?:\\s|$)`))
+      ) {
+        fence = null;
+      }
+      return maskRange(line);
+    }
+    if (possibleFence) {
+      fence = {
+        character: possibleFence[1][0],
+        length: possibleFence[1].length,
+      };
+      return maskRange(line);
+    }
+    if (/^ {4,}\S/.test(dequoted)) return maskRange(line);
+    return line;
+  });
+}
+
 export function maskMarkdownCode(content) {
-  let blocks = content;
+  let blocks = maskContainerCodeBlocks(content);
   let cursor = 0;
   for (const token of marked.lexer(content)) {
     const raw = String(token.raw ?? "");

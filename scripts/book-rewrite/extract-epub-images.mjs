@@ -142,8 +142,15 @@ function ensurePrivateOutput(privateRootPath, outputPath) {
   ) {
     throw new Error("--output must be a file inside --private-root");
   }
-  if (relation.split(sep)[0] === "files") {
+  const portableRelation = relation.normalize("NFC").toLocaleLowerCase("en-US");
+  if (portableRelation.split(sep)[0] === "files") {
     throw new Error("--output cannot use the reserved private files/ directory");
+  }
+  if (
+    portableRelation ===
+      OWNERSHIP_FILE.normalize("NFC").toLocaleLowerCase("en-US")
+  ) {
+    throw new Error("--output cannot replace the reserved private ownership record");
   }
   return { privateRoot, output };
 }
