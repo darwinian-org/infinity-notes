@@ -61,6 +61,7 @@ function fixture() {
     name: "Models Must Remain Correctable",
     snippet: "Useful models remain open to correction.",
     claim: "Models help only while people remember their limits.",
+    strands: ["quantum physics", "Popperian epistemology"],
     parent: null,
     children: [],
     points: [{
@@ -144,6 +145,10 @@ test("generates rich concepts, root threads, navigation, and descriptive sources
     "utf8",
   );
   assert.match(thread, /1\. \*\*Representations remain partial\*\*/);
+  assert.match(
+    thread,
+    /strands: \["quantum physics", "Popperian epistemology"\]/,
+  );
   assert.match(thread, /\[\[Map and Territory\]\] —/);
   assert.match(thread, /> The map is not the territory\./);
   assert.doesNotMatch(thread, /1\. Models help/);
@@ -160,6 +165,32 @@ test("generates rich concepts, root threads, navigation, and descriptive sources
   assert.equal(
     readFileSync(join(f.bookDir, "notes", "source", "chapter.md"), "utf8"),
     "private source",
+  );
+});
+
+test("merges canonical strands when a thread spans section records", () => {
+  const f = fixture();
+  const secondSection = {
+    concepts: [],
+    threads: [{
+      ...structuredClone(f.section.threads[0]),
+      strands: ["universal computation"],
+    }],
+  };
+  writeFileSync(
+    join(f.config.sectionsDir, "02-section.json"),
+    `${JSON.stringify(secondSection, null, 2)}\n`,
+  );
+
+  const result = run(f.configPath);
+  assert.equal(result.status, 0, result.stderr);
+  const thread = readFileSync(
+    join(f.bookDir, "notes", "threads", "Models Must Remain Correctable.md"),
+    "utf8",
+  );
+  assert.match(
+    thread,
+    /strands: \["quantum physics", "Popperian epistemology", "universal computation"\]/,
   );
 });
 

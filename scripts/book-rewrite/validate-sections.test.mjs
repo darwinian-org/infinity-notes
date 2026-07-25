@@ -155,6 +155,22 @@ test("accepts rich section records whose evidence matches the source", () => {
   assert.match(result.stdout, /1 section file.*validated/i);
 });
 
+test("rejects empty or noncanonical thread strands", () => {
+  for (const strands of [
+    [],
+    ["quantum"],
+    ["quantum physics", "quantum physics"],
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      section.threads[0].strands = strands;
+    });
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /thread strands/i);
+  }
+});
+
 test("rejects evidence that names an unknown source file", () => {
   const f = fixture();
   writeSection(f, (section) => {

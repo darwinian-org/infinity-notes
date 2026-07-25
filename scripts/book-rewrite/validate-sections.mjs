@@ -255,9 +255,27 @@ function validateConcept(concept, context) {
 function validateThread(thread, context) {
   const { errors } = context;
   const location = `thread "${thread?.name ?? "<unnamed>"}"`;
+  const allowedStrands = new Set([
+    "quantum physics",
+    "Popperian epistemology",
+    "universal computation",
+    "Darwinian evolution",
+  ]);
   if (!nonEmptyString(thread?.name)) errors.push(`${location}: missing name`);
   if (!nonEmptyString(thread?.snippet)) errors.push(`${location}: missing snippet`);
   if (!nonEmptyString(thread?.claim)) errors.push(`${location}: missing claim`);
+  if (thread?.strands !== undefined) {
+    if (
+      !Array.isArray(thread.strands) ||
+      thread.strands.length === 0 ||
+      new Set(thread.strands).size !== thread.strands.length ||
+      thread.strands.some((strand) => !allowedStrands.has(strand))
+    ) {
+      errors.push(
+        `${location}: thread strands must be a non-empty unique array of canonical strand names`,
+      );
+    }
+  }
   if (!Array.isArray(thread?.points) || thread.points.length === 0) {
     errors.push(`${location}: points must be a non-empty array`);
   } else {

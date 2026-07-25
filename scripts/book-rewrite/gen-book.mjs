@@ -26,6 +26,12 @@ function frontmatterArray(values) {
   return `[${[...new Set(values ?? [])].sort((a, b) => a - b).join(", ")}]`;
 }
 
+function frontmatterStringArray(values) {
+  return `[${[...new Set(values ?? [])]
+    .map((value) => `"${escapeYaml(value)}"`)
+    .join(", ")}]`;
+}
+
 function assertName(name, type) {
   if (typeof name !== "string" || !name.trim()) {
     throw new Error(`${type} is missing a name`);
@@ -139,6 +145,9 @@ function mergeThreads(sections) {
           ...(existing.source_chapters ?? []),
           ...(thread.source_chapters ?? []),
         ]),
+      ];
+      existing.strands = [
+        ...new Set([...(existing.strands ?? []), ...(thread.strands ?? [])]),
       ];
       existing.images = mergeImages(
         existing.images,
@@ -259,6 +268,9 @@ title: "${escapeYaml(thread.name)}"
 snippet: "${escapeYaml(thread.snippet)}"
 type: "thread"
 `;
+  if (thread.strands) {
+    markdown += `strands: ${frontmatterStringArray(thread.strands)}\n`;
+  }
   if (thread.parent) markdown += `parent: "${escapeYaml(thread.parent)}"\n`;
   markdown += `source_chapter: ${frontmatterArray(thread.source_chapters)}
 ---
