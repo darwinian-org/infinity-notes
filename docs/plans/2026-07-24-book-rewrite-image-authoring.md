@@ -23,8 +23,10 @@
   the manifest, while section and final publish validation reject embedding
   them; a missing status fails closed.
 - Supported raster signatures are PNG, JPEG, GIF, WebP, and AVIF. SVG and every
-  unknown binary format fail closed. Dimensions are recorded when a supported
-  header exposes them without decoding pixels.
+  unknown binary format fail closed. The template uploader and worker mirror
+  this exact extension/MIME allowlist and reject unknown image MIME values,
+  non-image values, and extension/MIME mismatches. Dimensions are recorded
+  when a supported header exposes them without decoding pixels.
 - A section image record has `asset`, `alt`, `caption`, `placement`, `kind`,
   `provenance`, and `rights`. `alt` and `caption` are locale-keyed objects.
   `kind` is `source-figure` or `editorial-diagram`.

@@ -105,6 +105,15 @@ type ActiveAsset = {
   mime: string
 }
 
+const assetMimeByExtension: Record<string, string> = {
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+}
+
 const assetHeaders = {'Cache-Control': 'private, no-store'}
 const unknownAsset = (c: Context<{Bindings: Env}>) =>
   c.json({error: {message: 'unknown asset'}}, 404, assetHeaders)
@@ -114,6 +123,13 @@ const safeAssetPath = (path: string): boolean =>
   !path.startsWith('/') &&
   !path.includes('\\') &&
   path.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
+
+const expectedAssetMime = (path: string): string | null => {
+  const filename = path.slice(path.lastIndexOf('/') + 1)
+  const extensionIndex = filename.lastIndexOf('.')
+  if (extensionIndex < 0) return null
+  return assetMimeByExtension[filename.slice(extensionIndex).toLowerCase()] ?? null
+}
 
 const activeAssets = async (
   bucket: R2Bucket,
@@ -138,7 +154,7 @@ const activeAssets = async (
         typeof file.sha256 !== 'string' ||
         !/^[a-f0-9]{64}$/.test(file.sha256) ||
         typeof file.mime !== 'string' ||
-        !/^image\/[a-z0-9.+-]+$/i.test(file.mime) ||
+        expectedAssetMime(file.path) !== file.mime ||
         approved.has(file.path)
       ) return null
       approved.set(file.path, file as ActiveAsset)

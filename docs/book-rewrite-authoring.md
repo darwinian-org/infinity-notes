@@ -100,7 +100,10 @@ unknown, set `"publishable": false` and omit the image from publishable notes.
 The manifest still inventories and hashes private media for provenance audits,
 but section and final-note validation prohibit embedding it. The CLI requires
 an explicit boolean; an absent status is never promoted implicitly. SVG and
-unrecognized binaries fail closed.
+unrecognized binaries fail closed. The uploader and runtime worker independently
+enforce the same exact extension/MIME pairs: PNG, JPEG (`.jpg` or `.jpeg`), GIF,
+WebP, and AVIF. SVG, unknown `image/*` types, non-image MIME values, and
+extension/MIME mismatches are rejected.
 
 Generate the deterministic inventory:
 

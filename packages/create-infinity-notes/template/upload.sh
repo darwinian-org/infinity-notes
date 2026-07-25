@@ -44,6 +44,14 @@ const safePath = value =>
   !value.startsWith('/') &&
   posix.normalize(value) === value &&
   !value.split('/').some(segment => !segment || segment === '.' || segment === '..')
+const imageMimeByExtension = {
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+}
 const walk = root => readdirSync(root, {withFileTypes: true}).flatMap(entry => {
   const path = join(root, entry.name)
   if (entry.isDirectory()) return walk(path)
@@ -77,7 +85,8 @@ const validated = allowed.map(path => {
   if (hash !== file.sha256 || bytes.length !== file.bytes) {
     throw new Error(`image manifest hash mismatch: ${path}`)
   }
-  if (typeof file.mime !== 'string' || !file.mime.startsWith('image/')) {
+  const expectedMime = imageMimeByExtension[posix.extname(path).toLowerCase()]
+  if (!expectedMime || file.mime !== expectedMime) {
     throw new Error(`image manifest MIME is invalid: ${path}`)
   }
   return {file, localPath, path}

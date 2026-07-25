@@ -61,6 +61,34 @@ describe('GET /api/books/:bookId/assets/*', () => {
     expect(await response.text()).toBe('png-bytes')
   })
 
+  it('accepts the exact raster extension and MIME allowlist', async () => {
+    const bucket = new FakeR2Bucket()
+    const allowed = [
+      ['figure.PNG', 'image/png'],
+      ['photo.jpg', 'image/jpeg'],
+      ['photo.JPEG', 'image/jpeg'],
+      ['animation.gif', 'image/gif'],
+      ['diagram.WebP', 'image/webp'],
+      ['cover.avif', 'image/avif'],
+    ]
+    const files: ApprovedAsset[] = []
+    for (const [path, mime] of allowed) {
+      const body = `bytes:${path}`
+      await bucket.put(`books/hofstadter/assets/${path}`, body)
+      files.push({path, mime, sha256: await hash(body)})
+    }
+    await activate(bucket, files)
+
+    for (const [path, mime] of allowed) {
+      const response = await request(
+        `/api/books/hofstadter/assets/${path}`,
+        bucket,
+      )
+      expect(response.status, path).toBe(200)
+      expect(response.headers.get('Content-Type'), path).toBe(mime)
+    }
+  })
+
   it('denies every asset when the active manifest is missing or malformed', async () => {
     for (const manifest of [undefined, '{bad json', JSON.stringify({files: 'bad'})]) {
       const bucket = new FakeR2Bucket()
@@ -126,6 +154,31 @@ describe('GET /api/books/:bookId/assets/*', () => {
     const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
     expect(response.status).toBe(404)
+  })
+
+  it('denies SVG, unknown image MIME, non-image MIME, and extension mismatches', async () => {
+    for (const [path, mime] of [
+      ['diagram.svg', 'image/svg+xml'],
+      ['photo.heic', 'image/heic'],
+      ['payload.png', 'text/plain'],
+      ['mismatch.jpg', 'image/png'],
+      ['unknown.bin', 'image/png'],
+    ]) {
+      const bucket = new FakeR2Bucket()
+      await bucket.put(`books/hofstadter/assets/${path}`, 'asset-bytes')
+      await activate(bucket, [{
+        path,
+        sha256: await hash('asset-bytes'),
+        mime,
+      }])
+
+      const response = await request(
+        `/api/books/hofstadter/assets/${path}`,
+        bucket,
+      )
+
+      expect(response.status, `${path} with ${mime}`).toBe(404)
+    }
   })
 
   it('resolves nested and URL-encoded approved paths', async () => {

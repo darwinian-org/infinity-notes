@@ -224,6 +224,30 @@ esac
       ],
     })
 
+    for (const invalidMime of [
+      'image/svg+xml',
+      'image/heic',
+      'text/plain',
+      'image/jpeg',
+    ]) {
+      imageManifest.files[0].mime = invalidMime
+      fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+      const invalidManifest = spawnSync('bash', ['upload.sh'], {
+        cwd: UPLOAD_OUTPUT_DIR,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          PATH: `${fakeBin}:${process.env.PATH}`,
+          UPLOAD_LOG: uploadLog,
+          ACTIVATION_LOG: activationLog,
+        },
+      })
+      expect(invalidManifest.status, invalidMime).not.toBe(0)
+      expect(invalidManifest.stderr).toMatch(/image manifest MIME is invalid/i)
+    }
+    imageManifest.files[0].mime = 'image/png'
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+
     fs.rmSync(imageManifestPath)
     const missingManifest = spawnSync('bash', ['upload.sh'], {
       cwd: UPLOAD_OUTPUT_DIR,
