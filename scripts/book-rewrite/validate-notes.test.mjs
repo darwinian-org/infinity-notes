@@ -683,6 +683,92 @@ test("rejects unsafe, filename-mismatched, and duplicate stable slugs", () => {
   assert.ok(codes(reportFor(duplicated).errors).includes("duplicate-slug"));
 });
 
+test("rejects encoded traversal, portable trailing characters, and Windows devices", () => {
+  for (const slug of [
+    "%2e%2e",
+    "Core%2fEscape",
+    "Core%5cEscape",
+    "Core%ZZ",
+    "Core.",
+    "Core ",
+    "CON",
+    "con.txt",
+  ]) {
+    const f = fixture();
+    const path = join(f.book, "notes", "concepts", "Concept One.md");
+    write(
+      path,
+      readFileSync(path, "utf8").replace(
+        'title: "Concept One"',
+        `title: "Concept One"\nslug: "${slug}"`,
+      ),
+    );
+    assert.notEqual(run(f).status, 0, `expected "${slug}" to fail`);
+    assert.ok(
+      codes(reportFor(f).errors).includes("unsafe-slug"),
+      `expected unsafe-slug for "${slug}"`,
+    );
+  }
+});
+
+test("rejects case-folded and Unicode-normalized portable identifier collisions", () => {
+  for (const [firstSlug, secondSlug] of [
+    ["Core", "core"],
+    ["Café", "Cafe\u0301"],
+  ]) {
+    const f = fixture();
+    const first = join(f.book, "notes", "concepts", "Concept One.md");
+    const second = join(f.book, "notes", "concepts", "Concept Two.md");
+    write(first, readFileSync(first, "utf8").replace(
+      'title: "Concept One"',
+      `title: "Concept One"\nslug: "${firstSlug}"`,
+    ));
+    write(second, readFileSync(second, "utf8").replace(
+      'title: "Concept Two"',
+      `title: "Concept Two"\nslug: "${secondSlug}"`,
+    ));
+    assert.notEqual(run(f).status, 0);
+    assert.ok(
+      codes(reportFor(f).errors).includes("portable-slug-collision"),
+      `${firstSlug} and ${secondSlug} should collide portably`,
+    );
+  }
+
+  const canonical = fixture();
+  const first = join(canonical.book, "notes", "concepts", "Concept One.md");
+  const second = join(canonical.book, "notes", "concepts", "Concept Two.md");
+  write(first, readFileSync(first, "utf8").replace(
+    'title: "Concept One"',
+    'title: "Concept One"\ncanonical_slug: "concepts/Core"',
+  ));
+  write(second, readFileSync(second, "utf8").replace(
+    'title: "Concept Two"',
+    'title: "Concept Two"\ncanonical_slug: "concepts/core"',
+  ));
+  assert.notEqual(run(canonical).status, 0);
+  assert.ok(
+    codes(reportFor(canonical).errors).includes(
+      "portable-canonical-slug-collision",
+    ),
+  );
+
+  const titles = fixture();
+  const titleOne = join(titles.book, "notes", "concepts", "Concept One.md");
+  const titleTwo = join(titles.book, "notes", "concepts", "Concept Two.md");
+  write(titleOne, readFileSync(titleOne, "utf8").replace(
+    'title: "Concept One"',
+    'title: "Café"',
+  ));
+  write(titleTwo, readFileSync(titleTwo, "utf8").replace(
+    'title: "Concept Two"',
+    'title: "CAFÉ"',
+  ));
+  assert.notEqual(run(titles).status, 0);
+  assert.ok(
+    codes(reportFor(titles).errors).includes("portable-title-collision"),
+  );
+});
+
 test("requires both Welcome.md and About.md", () => {
   for (const filename of ["Welcome.md", "About.md"]) {
     const f = fixture();
@@ -854,6 +940,75 @@ test("reports natural-language plural counts in English and Korean navigation", 
       item.code === "stale-navigation-count" &&
       item.kind === "concept" &&
       item.declared === 3,
+  ));
+});
+
+test("recognizes correct and stale bare singular concept and thread counts", () => {
+  const correct = fixture();
+  rmSync(join(correct.book, "notes", "concepts", "Concept Two.md"));
+  const correctThread = join(
+    correct.book,
+    "notes",
+    "threads",
+    "Root Argument.md",
+  );
+  write(
+    correctThread,
+    readFileSync(correctThread, "utf8").replace(
+      ", [[Concept Two]]",
+      "",
+    ),
+  );
+  const correctWelcome = join(correct.book, "notes", "Welcome.md");
+  write(
+    correctWelcome,
+    readFileSync(correctWelcome, "utf8").replace(
+      "2 concept notes and 1 argument thread",
+      "1 concept and 1 thread",
+    ),
+  );
+  const correctAbout = join(correct.book, "notes", "About.md");
+  write(
+    correctAbout,
+    `${readFileSync(correctAbout, "utf8")
+      .replace("- [[Concept Two]]\n", "")}
+This edition contains 1 concept and 1 thread.
+`,
+  );
+  const correctResult = run(correct);
+  assert.equal(correctResult.status, 0, correctResult.stderr);
+
+  const stale = fixture();
+  rmSync(join(stale.book, "notes", "concepts", "Concept Two.md"));
+  const staleThread = join(stale.book, "notes", "threads", "Root Argument.md");
+  write(
+    staleThread,
+    readFileSync(staleThread, "utf8").replace(", [[Concept Two]]", ""),
+  );
+  const staleWelcome = join(stale.book, "notes", "Welcome.md");
+  write(
+    staleWelcome,
+    readFileSync(staleWelcome, "utf8").replace(
+      "2 concept notes and 1 argument thread",
+      "2 concept and 2 thread",
+    ),
+  );
+  const staleAbout = join(stale.book, "notes", "About.md");
+  write(
+    staleAbout,
+    `${readFileSync(staleAbout, "utf8").replace("- [[Concept Two]]\n", "")}
+This edition contains 2 concept and 2 thread.
+`,
+  );
+  assert.notEqual(run(stale).status, 0);
+  const staleCountIssues = reportFor(stale).errors.filter(
+    (item) => item.code === "stale-navigation-count",
+  );
+  assert.ok(staleCountIssues.some(
+    (item) => item.kind === "concept" && item.declared === 2,
+  ));
+  assert.ok(staleCountIssues.some(
+    (item) => item.kind === "thread" && item.declared === 2,
   ));
 });
 

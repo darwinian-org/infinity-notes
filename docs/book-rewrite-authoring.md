@@ -240,9 +240,18 @@ filename stem; `canonical_slug` is the exact path relative to `notes/` without
 present, their separate filename and relative-path contracts guarantee that
 they identify the same note; they are not literal string aliases because the
 canonical value includes `concepts/` or `threads/`. Slugs may contain Unicode
-and spaces but may not contain traversal segments, separators in the short
-form, control characters, URL fragments or queries, or filesystem-reserved
-punctuation.
+and interior spaces. The validator URL-decodes identifiers once before its
+safety checks. It rejects malformed percent escapes; encoded separators or
+traversal; separators in the short form; dot segments; trailing dots or spaces
+in any segment; control characters; URL fragments or queries; filesystem-
+reserved punctuation; and Windows device stems such as `CON`, `NUL`, `COM1`,
+or `LPT1`, including forms with extensions.
+
+Duplicate detection uses a portable collision key: one safe URL decode for
+slugs, Unicode NFC normalization, and case folding. Slugs, canonical paths,
+and localized titles that differ only by case or composed/decomposed Unicode
+therefore fail before publication, while reports retain their original display
+forms.
 
 Wikilink targets, thread `parent` values, orphan checks, and Welcome/About
 inventories resolve through these stable identifiers rather than localized

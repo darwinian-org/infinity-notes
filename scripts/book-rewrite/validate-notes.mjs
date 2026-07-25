@@ -28,7 +28,7 @@ const LANGUAGE_RULES = {
       threads: "Thread Organization",
     },
     counts: {
-      concept: /(\d+)\s+concept(?:s| notes?)\b/gi,
+      concept: /(\d+)\s+concept(?:s| notes?)?\b/gi,
       thread: /(\d+)\s+(?:argument\s+)?threads?\b/gi,
     },
   },
@@ -284,18 +284,47 @@ function checkDeclaredCounts(note, counts, errors, countRules) {
 
 function isSafeStableIdentifier(value, { allowSlash }) {
   if (typeof value !== "string" || value !== value.trim() || !value) return false;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(value);
+  } catch {
+    return false;
+  }
   if (
-    value.startsWith("/") ||
-    value.endsWith("/") ||
-    value.includes("\\") ||
-    /[\u0000-\u001f\u007f<>"|?#*:]/u.test(value)
+    /%(?:2f|5c)/iu.test(value) ||
+    decoded.startsWith("/") ||
+    decoded.endsWith("/") ||
+    decoded.includes("\\") ||
+    /[\u0000-\u001f\u007f<>"|?#*:]/u.test(decoded)
   ) {
     return false;
   }
-  if (!allowSlash && value.includes("/")) return false;
-  return value.split("/").every((segment) =>
-    segment && segment !== "." && segment !== ".."
-  );
+  if (!allowSlash && decoded.includes("/")) return false;
+  return decoded.split("/").every((segment) => {
+    if (
+      !segment ||
+      segment === "." ||
+      segment === ".." ||
+      /[. ]$/u.test(segment)
+    ) {
+      return false;
+    }
+    const deviceStem = segment.split(".", 1)[0].toUpperCase();
+    return !/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/u.test(deviceStem);
+  });
+}
+
+function portableCollisionKey(value, { decode = false } = {}) {
+  if (typeof value !== "string") return null;
+  let normalized = value;
+  if (decode) {
+    try {
+      normalized = decodeURIComponent(value);
+    } catch {
+      return null;
+    }
+  }
+  return normalized.normalize("NFC").toLocaleLowerCase("und");
 }
 
 export function validateBook({
@@ -365,6 +394,9 @@ export function validateBook({
   const notesByTitle = new Map();
   const notesBySlug = new Map();
   const notesByCanonicalSlug = new Map();
+  const titlesByPortableKey = new Map();
+  const slugsByPortableKey = new Map();
+  const canonicalSlugsByPortableKey = new Map();
   for (const note of notes) {
     if (typeof note.title !== "string" || !note.title.trim()) {
       errors.push(issue("missing-title", `${note.path} has no frontmatter title`, {
@@ -381,6 +413,20 @@ export function validateBook({
       ));
     } else {
       notesByTitle.set(note.title, note);
+    }
+    const portableTitle = portableCollisionKey(note.title);
+    const previousPortableTitle = titlesByPortableKey.get(portableTitle);
+    if (previousPortableTitle && previousPortableTitle.title !== note.title) {
+      errors.push(issue(
+        "portable-title-collision",
+        `titles "${previousPortableTitle.title}" and "${note.title}" collide after Unicode normalization and case folding`,
+        {
+          title: note.title,
+          notes: [previousPortableTitle.path, note.path],
+        },
+      ));
+    } else if (!previousPortableTitle) {
+      titlesByPortableKey.set(portableTitle, note);
     }
 
     if (!isSafeStableIdentifier(note.slug, { allowSlash: false })) {
@@ -406,6 +452,20 @@ export function validateBook({
       ));
     } else {
       notesBySlug.set(note.slug, note);
+    }
+    const portableSlug = portableCollisionKey(note.slug, { decode: true });
+    const previousPortableSlug = slugsByPortableKey.get(portableSlug);
+    if (previousPortableSlug && previousPortableSlug.slug !== note.slug) {
+      errors.push(issue(
+        "portable-slug-collision",
+        `slugs "${previousPortableSlug.slug}" and "${note.slug}" collide after URL decoding, Unicode normalization, and case folding`,
+        {
+          slug: note.slug,
+          notes: [previousPortableSlug.path, note.path],
+        },
+      ));
+    } else if (!previousPortableSlug && portableSlug !== null) {
+      slugsByPortableKey.set(portableSlug, note);
     }
 
     if (!isSafeStableIdentifier(note.canonicalSlug, { allowSlash: true })) {
@@ -438,6 +498,30 @@ export function validateBook({
       ));
     } else {
       notesByCanonicalSlug.set(note.canonicalSlug, note);
+    }
+    const portableCanonicalSlug = portableCollisionKey(note.canonicalSlug, {
+      decode: true,
+    });
+    const previousPortableCanonical = canonicalSlugsByPortableKey.get(
+      portableCanonicalSlug,
+    );
+    if (
+      previousPortableCanonical &&
+      previousPortableCanonical.canonicalSlug !== note.canonicalSlug
+    ) {
+      errors.push(issue(
+        "portable-canonical-slug-collision",
+        `canonical slugs "${previousPortableCanonical.canonicalSlug}" and "${note.canonicalSlug}" collide after URL decoding, Unicode normalization, and case folding`,
+        {
+          canonical_slug: note.canonicalSlug,
+          notes: [previousPortableCanonical.path, note.path],
+        },
+      ));
+    } else if (
+      !previousPortableCanonical &&
+      portableCanonicalSlug !== null
+    ) {
+      canonicalSlugsByPortableKey.set(portableCanonicalSlug, note);
     }
   }
 
