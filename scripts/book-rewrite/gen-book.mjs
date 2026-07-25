@@ -518,15 +518,18 @@ export function commitGeneratedTree(
         rollbackErrors.push(error);
       }
     }
-    try {
-      remove(backupRoot, { recursive: true, force: true });
-    } catch (error) {
-      rollbackErrors.push(error);
-    }
     if (rollbackErrors.length > 0) {
       throw new AggregateError(
         [commitError, ...rollbackErrors],
-        `generated commit and rollback failed: ${commitError.message}`,
+        `generated commit and rollback failed: ${commitError.message}; backup preserved at: ${backupRoot}`,
+      );
+    }
+    try {
+      remove(backupRoot, { recursive: true, force: true });
+    } catch (cleanupError) {
+      throw new AggregateError(
+        [commitError, cleanupError],
+        `generated commit failed and rollback completed, but backup cleanup failed at: ${backupRoot}`,
       );
     }
     throw commitError;

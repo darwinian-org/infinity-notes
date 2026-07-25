@@ -178,6 +178,12 @@ any commit rename fails. This prevents a cross-device rename or mid-commit
 failure from leaving mixed old and new notes. It preserves `notes/source/`,
 although that directory is never a deployment input.
 
+If the rollback itself cannot restore a backup rename, the generator preserves
+the sibling `.book-id-rewrite-backup-*` directory instead of cleaning it up and
+reports its absolute path in the error. Treat that path as recovery material;
+do not rerun generation until the prior `notes/` and `meta.json` have been
+restored or the backup has been copied aside.
+
 Validate the generated Markdown before editorial review or deployment:
 
 ```bash

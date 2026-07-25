@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   renameSync,
   writeFileSync,
 } from "node:fs";
@@ -409,4 +410,42 @@ test("rolls back on a cross-device-like staged rename error", () => {
     /injected rename failure/,
   );
   assertOldGenerationPreserved(f);
+});
+
+test("preserves and reports the backup when rollback restore renames fail", () => {
+  const f = transactionFixture();
+  let calls = 0;
+  const rename = (source, target) => {
+    calls += 1;
+    if (calls === 4) {
+      const error = new Error("injected commit failure");
+      error.code = "EIO";
+      throw error;
+    }
+    if (source.includes("-rewrite-backup-")) {
+      const error = new Error("persistent restore failure");
+      error.code = "EACCES";
+      throw error;
+    }
+    renameSync(source, target);
+  };
+
+  assert.throws(
+    () => commitGeneratedTree(f.bookDir, f.stagingRoot, { rename }),
+    (error) => {
+      assert.ok(error instanceof AggregateError);
+      assert.match(error.message, /backup preserved at:/i);
+      return true;
+    },
+  );
+
+  const backups = readdirSync(f.root)
+    .filter((entry) => entry.startsWith(".book-rewrite-backup-"));
+  assert.equal(backups.length, 1);
+  const backupRoot = join(f.root, backups[0]);
+  assert.equal(
+    readFileSync(join(backupRoot, "notes", "concepts", "Old.md"), "utf8"),
+    "old notes",
+  );
+  assert.equal(readFileSync(join(backupRoot, "meta.json"), "utf8"), "old meta");
 });
