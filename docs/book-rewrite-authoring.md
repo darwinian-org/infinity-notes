@@ -106,7 +106,7 @@ Generate the deterministic inventory:
 
 ```bash
 node scripts/book-rewrite/image-manifest.mjs \
-  --root /absolute/path/to/book/assets \
+  --root /absolute/path/to/book/book-build/image-inventory \
   --metadata /absolute/path/to/book/book-build/image-metadata.json \
   --output /absolute/path/to/book/book-build/image-manifest.json
 ```
@@ -115,6 +115,14 @@ The manifest detects MIME from magic bytes rather than extensions and records
 hashes, bytes, available dimensions, provenance, and rights. It rejects
 symlinks, unsafe paths, duplicate content, case-insensitive path collisions,
 missing metadata, and extension/signature mismatches.
+
+Keep this inventory outside `assets/`: it may contain both approved and private
+media. Copy only records with `publishable: true` into the same relative path
+under `assets/`. The uploader treats the image manifest as the publish
+allowlist, verifies the complete `assets/` inventory plus every byte count and
+SHA-256, and fails closed on a missing, stale, extra, modified, or private file.
+`publishable: false` records remain hash-auditable in the private inventory but
+are never upload inputs.
 
 Section records may include images on concepts or threads:
 
@@ -184,6 +192,11 @@ reports its absolute path in the error. Treat that path as recovery material;
 do not rerun generation until the prior `notes/` and `meta.json` have been
 restored or the backup has been copied aside.
 
+If the new notes and metadata commit successfully but old-backup cleanup fails,
+the generator returns `committed_with_backup_cleanup_warning`, keeps and reports
+the backup path, and exits successfully. This state means the new generation is
+live and only cleanup remains; it is distinct from a failed commit or rollback.
+
 Validate the generated Markdown before editorial review or deployment:
 
 ```bash
@@ -209,6 +222,11 @@ heading, source-chapter, and outbound-link metrics, aggregate resolved and
 unresolved link counts, substantive source coverage, and a final `status`.
 Private Markdown found under `notes/source/` produces a publishing-risk warning
 even though the tracked upload template excludes that tree.
+
+Image discovery uses the same `marked` parser family as the frontend rather
+than regular-expression matching. Inline, full-reference, collapsed-reference,
+shortcut-reference, nested, and escaped Markdown forms therefore receive the
+same external/data/traversal and manifest checks as rendered notes.
 
 Generated content is not complete until root and top-level threads, central
 concepts, and a chapter-stratified sample of the remaining notes pass editorial

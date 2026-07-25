@@ -4,7 +4,7 @@
 
 **Goal:** Add a deterministic, rights-aware image authoring and validation layer to the tracked book-rewrite pipeline without extracting source binaries or changing private example books.
 
-**Architecture:** `image-manifest.mjs` inventories a book's publishable `assets/` tree from binary signatures and author-supplied rights metadata. Section JSON may then reference only manifest assets through localized figure records; generation emits those records at explicit semantic placements, and final note validation reconciles Markdown references, manifest bytes, and the complete publishable asset inventory. The existing worker and frontend asset-serving architecture remains unchanged.
+**Architecture:** `image-manifest.mjs` inventories a private audit tree from binary signatures and author-supplied rights metadata; `assets/` is a verified projection of only approved records. Section JSON may reference publishable manifest assets through localized figure records, generation emits those records at explicit semantic placements, and final validation reconciles parser tokens, manifest bytes, and the complete upload allowlist. The existing worker and frontend asset-serving architecture remains unchanged.
 
 **Tech Stack:** Node.js ESM and built-in `node:test`, JSON section/build artifacts, POSIX-compatible Bash, Vitest integration tests.
 
@@ -13,7 +13,10 @@
 ## Contract decisions
 
 - The image manifest CLI accepts `--root`, `--metadata`, and `--output`.
-- Metadata is keyed by safe path relative to `assets/`; every asset must have
+- The manifest root is a private audit inventory outside `assets/`; `assets/`
+  contains only hash-identical `publishable: true` projections. The scaffold
+  uploader uses the manifest as a strict allowlist and fails closed on drift.
+- Metadata is keyed by safe path relative to the inventory root; every asset must have
   non-empty `provenance` and `rights` plus an explicit boolean `publishable`.
   The tool copies these values verbatim and never infers ownership, license,
   source, permission, or approval. Private `false` records remain auditable in
@@ -33,6 +36,9 @@
   caption containing kind, provenance, and rights. Regeneration derives it from
   section JSON, so figures remain stable rather than relying on edits to
   generated Markdown.
+- Final discovery uses recursive `marked` tokens, and bilingual validation
+  reconciles every opaque metadata comment one-to-one with its adjacent visible
+  image token before comparing language trees.
 - `validate-notes.mjs` keeps the source manifest in `--manifest` and accepts the
   image inventory separately as optional `--image-manifest`. With no image
   manifest, any publishable local image reference or asset is an error.

@@ -13,6 +13,7 @@ import {
   inspectImage,
   isSafeAssetPath,
 } from "./image-utils.mjs";
+import { parseMarkdownImages } from "./markdown-images.mjs";
 
 const REQUIRED_HEADINGS = {
   concept: ["Key Examples", "Why It Matters", "Source References"],
@@ -108,12 +109,7 @@ function wikilinks(content) {
 }
 
 function markdownImages(content) {
-  return [...content.matchAll(
-    /!\[((?:\\.|[^\]\\\n])*)\]\(\s*(?:<([^>\n]+)>|([^\s)\n]+))(?:\s+(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))?\s*\)/g,
-  )].map((match) => ({
-    alt: match[1].replace(/\\([\\[\]()])/g, "$1").trim(),
-    source: (match[2] ?? match[3]).trim(),
-  }));
+  return parseMarkdownImages(content);
 }
 
 function headings(content) {
@@ -571,7 +567,14 @@ export function validateBook({
       }
       const manifestFile = imageManifestFiles.get(asset);
       const assetExists = publishAssetPaths.includes(asset);
-      if (!manifestFile || !assetExists) {
+      if (!manifestFile || manifestFile.publishable !== true || !assetExists) {
+        if (manifestFile?.publishable === false) {
+          errors.push(issue(
+            "unapproved-image-asset",
+            `${note.path} embeds private image "${asset}"`,
+            { note: note.path, asset },
+          ));
+        }
         errors.push(issue(
           "broken-image-reference",
           `${note.path} references missing or unmanifested image "${asset}"`,
@@ -585,44 +588,51 @@ export function validateBook({
   }
 
   if (imageManifest) {
-    const expectedRoot = resolve(assetsRoot);
-    if (
-      typeof imageManifest.asset_root !== "string" ||
-      resolve(imageManifest.asset_root) !== expectedRoot
-    ) {
+    const inventoryRoot = typeof imageManifest.asset_root === "string"
+      ? resolve(imageManifest.asset_root)
+      : null;
+    if (!inventoryRoot || !existsSync(inventoryRoot)) {
       errors.push(issue(
-        "image-manifest-root-mismatch",
-        `image manifest asset_root does not match ${expectedRoot}`,
-        { expected: expectedRoot, actual: imageManifest.asset_root ?? null },
+        "missing-image-inventory-root",
+        "image manifest asset_root is missing or unreadable",
+        { actual: imageManifest.asset_root ?? null },
       ));
     }
     for (const asset of publishAssetPaths) {
-      if (!imageManifestFiles.has(asset)) {
+      const manifestFile = imageManifestFiles.get(asset);
+      if (!manifestFile) {
         errors.push(issue(
           "unmanifested-publish-asset",
           `publishable asset "${asset}" is absent from the image manifest`,
           { asset },
         ));
-      }
-    }
-    for (const [asset, expected] of imageManifestFiles) {
-      if (expected.publishable !== true) {
+      } else if (manifestFile.publishable !== true) {
         errors.push(issue(
           "unapproved-image-asset",
-          `manifest asset "${asset}" is not approved for publication`,
+          `private inventory asset "${asset}" is present in the publish tree`,
           { asset },
         ));
       }
-      const path = join(assetsRoot, asset);
-      if (!publishAssetPaths.includes(asset)) {
+    }
+    for (const [asset, expected] of imageManifestFiles) {
+      if (!isSafeAssetPath(asset)) {
         errors.push(issue(
-          "broken-image-reference",
-          `manifest image "${asset}" is missing from assets/`,
+          "unsafe-image-manifest-path",
+          `image manifest contains unsafe path "${asset}"`,
           { asset },
         ));
         continue;
       }
-      const bytes = readFileSync(path);
+      const inventoryPath = inventoryRoot ? join(inventoryRoot, asset) : null;
+      if (!inventoryPath || !existsSync(inventoryPath)) {
+        errors.push(issue(
+          "missing-inventory-asset",
+          `manifest image "${asset}" is missing from its inventory root`,
+          { asset },
+        ));
+        continue;
+      }
+      const bytes = readFileSync(inventoryPath);
       const inspected = inspectImage(bytes);
       if (inspected.unsupported || !inspected.mime) {
         errors.push(issue(
@@ -663,6 +673,31 @@ export function validateBook({
           }, actual },
         ));
       }
+      if (expected.publishable !== true) continue;
+
+      const publishPath = join(assetsRoot, asset);
+      if (!publishAssetPaths.includes(asset)) {
+        errors.push(issue(
+          "broken-image-reference",
+          `approved manifest image "${asset}" is missing from assets/`,
+          { asset },
+        ));
+        continue;
+      }
+      if (resolve(publishPath) !== resolve(inventoryPath)) {
+        const publishBytes = readFileSync(publishPath);
+        const publishHash = createHash("sha256").update(publishBytes).digest("hex");
+        if (
+          publishHash !== expected.sha256 ||
+          publishBytes.length !== expected.bytes
+        ) {
+          errors.push(issue(
+            "image-manifest-drift",
+            `publish copy "${asset}" no longer matches its image manifest`,
+            { asset },
+          ));
+        }
+      }
       if (!referencedAssets.has(asset)) {
         errors.push(issue(
           "unreferenced-asset",
@@ -690,8 +725,10 @@ export function validateBook({
       publish_assets: publishAssetPaths.length,
       referenced_assets: referencedAssets.size,
       unreferenced_assets: imageManifest
-        ? [...imageManifestFiles.keys()]
-          .filter((asset) => !referencedAssets.has(asset)).length
+        ? [...imageManifestFiles.values()]
+          .filter((file) =>
+            file.publishable === true && !referencedAssets.has(file.path)
+          ).length
         : publishAssetPaths.length,
     },
     source_coverage: {

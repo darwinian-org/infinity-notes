@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isSafeAssetPath } from "./image-utils.mjs";
+import { parseGeneratedFigures } from "./markdown-images.mjs";
 
 const LOCALIZED_HEADINGS = {
   en: {
@@ -191,21 +192,6 @@ function translatedQuotesWithoutLocator(content) {
   return missing;
 }
 
-function imageRecords(content) {
-  return [...content.matchAll(
-    /<!--\s+infinity-image-meta:([A-Za-z0-9_-]+)\s+-->/g,
-  )].map((match, index) => {
-    try {
-      return {
-        ...JSON.parse(Buffer.from(match[1], "base64url").toString("utf8")),
-        order: index,
-      };
-    } catch (error) {
-      return { order: index, parseError: error.message };
-    }
-  });
-}
-
 function noteFromPath(root, path) {
   const relativePath = normalizedRelative(root, path);
   const content = readFileSync(path, "utf8");
@@ -215,6 +201,7 @@ function noteFromPath(root, path) {
     : metadata.source_chapter === undefined || metadata.source_chapter === ""
       ? []
       : [metadata.source_chapter];
+  const parsedFigures = parseGeneratedFigures(content);
   return {
     path: relativePath,
     slug: relativePath.slice(0, -extname(relativePath).length),
@@ -227,7 +214,8 @@ function noteFromPath(root, path) {
     argumentSteps: argumentStepCount(content),
     bodySize: bodySize(content),
     missingEvidenceLines: translatedQuotesWithoutLocator(content),
-    images: imageRecords(content),
+    images: parsedFigures.figures,
+    imageErrors: parsedFigures.errors,
     content,
   };
 }
@@ -439,15 +427,14 @@ export function validateBilingual({
       ["source", source, sourceLanguage],
       ["target", target, targetLanguage],
     ]) {
+      for (const imageError of note.imageErrors) {
+        errors.push(issue(
+          imageError.code,
+          `${slug} ${side}: ${imageError.message}`,
+          { slug, side, language, ...imageError },
+        ));
+      }
       for (const image of note.images) {
-        if (image.parseError) {
-          errors.push(issue(
-            "invalid-image-metadata",
-            `${slug} has invalid generated image metadata in the ${side} tree`,
-            { slug, side, order: image.order },
-          ));
-          continue;
-        }
         for (const field of ["alt", "caption"]) {
           if (typeof image[field] !== "string" || !image[field].trim()) {
             errors.push(issue(
@@ -490,8 +477,6 @@ export function validateBilingual({
       const sourceImage = source.images[index];
       const targetImage = target.images[index];
       if (
-        sourceImage.parseError ||
-        targetImage.parseError ||
         sourceImage.asset !== targetImage.asset ||
         !isSafeAssetPath(sourceImage.asset)
       ) {

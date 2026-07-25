@@ -4,6 +4,7 @@ import {describe, it, expect, afterAll} from 'vitest'
 import path from 'path'
 import fs from 'fs'
 import {spawnSync} from 'child_process'
+import {createHash} from 'crypto'
 import {copyTemplate} from './copy-template'
 
 const OUTPUT_DIR = '/tmp/scaffold-test-integration'
@@ -58,7 +59,8 @@ describe('integration: copyTemplate with real template', () => {
     expect(upload).toContain('$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json')
     expect(upload).toContain("find notes -type f -name '*.md' ! -path 'notes/source/*'")
     expect(upload).toContain("find assets -type f ! -name '.gitkeep'")
-    expect(upload).toContain('--content-type "$content_type"')
+    expect(upload).toContain('book-build/image-manifest.json')
+    expect(upload).toContain('"--content-type", file.mime')
     expect(fs.statSync(path.join(OUTPUT_DIR, 'upload.sh')).mode & 0o111).toBeTruthy()
 
     // No leftover placeholders anywhere
@@ -97,6 +99,52 @@ describe('integration: copyTemplate with real template', () => {
     fs.writeFileSync(privateSource, '# Private source\n')
     fs.writeFileSync(uppercasePng, 'png fixture')
     fs.writeFileSync(mixedCaseJpeg, 'jpeg fixture')
+    const privateAsset = path.join(
+      UPLOAD_OUTPUT_DIR,
+      'book-build/private-assets/private.png',
+    )
+    fs.mkdirSync(path.dirname(privateAsset), {recursive: true})
+    fs.writeFileSync(privateAsset, 'private fixture')
+    const hash = (value: string) =>
+      createHash('sha256').update(value).digest('hex')
+    const imageManifestPath = path.join(
+      UPLOAD_OUTPUT_DIR,
+      'book-build/image-manifest.json',
+    )
+    const imageManifest = {
+      schema_version: 1,
+      asset_root: path.join(UPLOAD_OUTPUT_DIR, 'book-build/private-assets'),
+      files: [
+        {
+          path: 'chapter-01/FIGURE.PNG',
+          sha256: hash('png fixture'),
+          bytes: 'png fixture'.length,
+          mime: 'image/png',
+          provenance: 'Approved test fixture',
+          rights: 'Test publication permission',
+          publishable: true,
+        },
+        {
+          path: 'chapter-02/photo.JpEg',
+          sha256: hash('jpeg fixture'),
+          bytes: 'jpeg fixture'.length,
+          mime: 'image/jpeg',
+          provenance: 'Approved test fixture',
+          rights: 'Test publication permission',
+          publishable: true,
+        },
+        {
+          path: 'private.png',
+          sha256: hash('private fixture'),
+          bytes: 'private fixture'.length,
+          mime: 'image/png',
+          provenance: 'Private inventory fixture',
+          rights: 'Not licensed for publication',
+          publishable: false,
+        },
+      ],
+    }
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
 
     const fakeBin = path.join(UPLOAD_OUTPUT_DIR, 'fake-bin')
     const uploadLog = path.join(UPLOAD_OUTPUT_DIR, 'uploads.log')
@@ -130,6 +178,49 @@ describe('integration: copyTemplate with real template', () => {
     expect(uploads).toMatch(
       /assets\/chapter-02\/photo\.JpEg.*--content-type image\/jpeg/,
     )
+    expect(uploads).not.toContain('private.png')
+
+    fs.rmSync(imageManifestPath)
+    const missingManifest = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+      },
+    })
+    expect(missingManifest.status).not.toBe(0)
+    expect(missingManifest.stderr).toMatch(/image manifest.*required/i)
+
+    imageManifest.files[0].sha256 = '0'.repeat(64)
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+    const staleManifest = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+      },
+    })
+    expect(staleManifest.status).not.toBe(0)
+    expect(staleManifest.stderr).toMatch(/hash mismatch/i)
+
+    imageManifest.files[0].sha256 = hash('png fixture')
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+    fs.rmSync(path.join(UPLOAD_OUTPUT_DIR, 'assets'), {recursive: true})
+    const missingProjection = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+      },
+    })
+    expect(missingProjection.status).not.toBe(0)
+    expect(missingProjection.stderr).toMatch(/stale image publish allowlist/i)
   })
 })
 

@@ -6,6 +6,7 @@ import {
   readFileSync,
   readdirSync,
   renameSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -448,4 +449,34 @@ test("preserves and reports the backup when rollback restore renames fail", () =
     "old notes",
   );
   assert.equal(readFileSync(join(backupRoot, "meta.json"), "utf8"), "old meta");
+});
+
+test("reports committed output separately when backup cleanup fails", () => {
+  const f = transactionFixture();
+  const remove = (target, options) => {
+    if (target.includes("-rewrite-backup-")) {
+      const error = new Error("persistent cleanup failure");
+      error.code = "EACCES";
+      throw error;
+    }
+    rmSync(target, options);
+  };
+
+  const result = commitGeneratedTree(f.bookDir, f.stagingRoot, { remove });
+  assert.equal(result.status, "committed_with_backup_cleanup_warning");
+  assert.match(result.warning, /output was committed/i);
+  assert.match(result.warning, /backup cleanup failed/i);
+  assert.ok(result.backup_path.includes("-rewrite-backup-"));
+  assert.equal(
+    readFileSync(join(f.bookDir, "notes", "concepts", "New.md"), "utf8"),
+    "new notes",
+  );
+  assert.equal(readFileSync(join(f.bookDir, "meta.json"), "utf8"), "new meta");
+  assert.equal(
+    readFileSync(
+      join(result.backup_path, "notes", "concepts", "Old.md"),
+      "utf8",
+    ),
+    "old notes",
+  );
 });

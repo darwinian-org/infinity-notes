@@ -534,7 +534,17 @@ export function commitGeneratedTree(
     }
     throw commitError;
   }
-  remove(backupRoot, { recursive: true, force: true });
+  try {
+    remove(backupRoot, { recursive: true, force: true });
+  } catch (cleanupError) {
+    return {
+      status: "committed_with_backup_cleanup_warning",
+      backup_path: backupRoot,
+      warning:
+        `Generated output was committed, but backup cleanup failed at ${backupRoot}: ${cleanupError.message}`,
+    };
+  }
+  return { status: "committed", backup_path: null, warning: null };
 }
 
 export function generateBook(configPath) {
@@ -558,6 +568,7 @@ export function generateBook(configPath) {
       `.${basename(bookDirectory)}-rewrite-stage-`,
     ),
   );
+  let commitResult;
   try {
     const existingSource = join(bookDirectory, "notes", "source");
     if (existsSync(existingSource)) {
@@ -566,7 +577,7 @@ export function generateBook(configPath) {
       });
     }
     writeGeneratedTree(stagingRoot, config, concepts, threads);
-    commitGeneratedTree(bookDirectory, stagingRoot);
+    commitResult = commitGeneratedTree(bookDirectory, stagingRoot);
   } finally {
     rmSync(stagingRoot, { recursive: true, force: true });
   }
@@ -574,6 +585,9 @@ export function generateBook(configPath) {
     bookDirectory,
     concepts: concepts.size,
     threads: threads.size,
+    commit_status: commitResult.status,
+    backup_path: commitResult.backup_path,
+    warning: commitResult.warning,
   };
 }
 
@@ -584,6 +598,7 @@ export function main(argv = process.argv.slice(2)) {
       throw new Error("usage: node gen-book.mjs <book-config.json>");
     }
     const result = generateBook(resolve(configPath));
+    if (result.warning) console.warn(`gen-book: ${result.warning}`);
     console.log(
       `Generated ${result.concepts} concepts and ${result.threads} threads in ${result.bookDirectory}`,
     );

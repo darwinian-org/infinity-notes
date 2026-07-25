@@ -301,6 +301,55 @@ test("reports missing or byte-different paired image binaries", () => {
   assert.ok(codes(reportFor(missing).errors).includes("missing-image-binary"));
 });
 
+test("reconciles metadata comments with adjacent rendered image tokens", () => {
+  for (const [mutate, expected] of [
+    [
+      (content) => content.replace(
+        "assets/chapter-01/diagram.png",
+        "assets/chapter-01/divergent.png",
+      ),
+      "rendered-image-metadata-mismatch",
+    ],
+    [
+      (content) => content.replace(
+        "![A diagram shows a model simpler than its territory]",
+        "![A visibly different localized alt]",
+      ),
+      "rendered-image-metadata-mismatch",
+    ],
+    [
+      (content) => content.replace(
+        ' "The relationship between model and territory.")',
+        ' "A different visible caption")',
+      ),
+      "rendered-image-metadata-mismatch",
+    ],
+    [
+      (content) => content.replace(
+        /(-->\n)(!\[A diagram)/,
+        "$1Intervening prose.\n\n$2",
+      ),
+      "image-metadata-adjacency",
+    ],
+    [
+      (content) => content.replace(
+        /<!-- infinity-image-meta:[A-Za-z0-9_-]+ -->\n/,
+        "",
+      ),
+      "unpaired-rendered-image",
+    ],
+  ]) {
+    const f = fixture();
+    addPairedFigure(f);
+    const targetPath = join(f.targetNotes, "concepts", "core-concept.md");
+    write(targetPath, mutate(readFileSync(targetPath, "utf8")));
+
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes(expected), result.stderr);
+  }
+});
+
 test("reports a note missing in either language by stable relative slug", () => {
   const f = fixture();
   rmSync(join(f.sourceNotes, "concepts", "supporting-concept.md"));

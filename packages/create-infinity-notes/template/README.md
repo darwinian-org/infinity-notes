@@ -24,6 +24,13 @@ creator or extraction locator, and applicable license or permission in your
 authoring records. Do not infer a license from availability on the web, and do
 not use external or `data:` image URLs in published notes.
 
+When `assets/` contains files, `upload.sh` requires
+`book-build/image-manifest.json`. It uploads only entries explicitly marked
+`publishable: true` and verifies the exact path inventory, byte counts, and
+SHA-256 hashes first. Keep private `publishable: false` media in the manifest's
+separate inventory root, not in `assets/`; it remains auditable but cannot be
+uploaded accidentally.
+
 ## Upload
 
 ```bash

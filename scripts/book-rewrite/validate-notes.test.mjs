@@ -317,6 +317,40 @@ test("rejects manifest assets without explicit publication approval", () => {
   assert.ok(codes(reportFor(f).errors).includes("unapproved-image-asset"));
 });
 
+test("keeps private inventory auditable outside the publishable assets tree", () => {
+  const f = fixture();
+  const privateRoot = join(f.book, "book-build", "private-assets");
+  const privateBytes = png(4, 4);
+  write(join(privateRoot, "private.png"), privateBytes);
+  const imageManifest = join(f.book, "book-build", "image-manifest.json");
+  write(imageManifest, `${JSON.stringify({
+    schema_version: 1,
+    asset_root: privateRoot,
+    files: [{
+      path: "private.png",
+      sha256: createHash("sha256").update(privateBytes).digest("hex"),
+      bytes: privateBytes.length,
+      mime: "image/png",
+      width: 4,
+      height: 4,
+      provenance: "Private source inventory",
+      rights: "Not licensed for publication",
+      publishable: false,
+    }],
+  }, null, 2)}\n`);
+
+  const result = run(f, imageManifest);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(reportFor(f).image_counts, {
+    references: 0,
+    resolved: 0,
+    unresolved: 0,
+    publish_assets: 0,
+    referenced_assets: 0,
+    unreferenced_assets: 0,
+  });
+});
+
 test("independently rejects unsupported image bytes even when a manifest is hand-edited", () => {
   for (const [path, bytes, mime] of [
     ["chapter-01/unknown.bin", Buffer.from("not an image"), null],
@@ -363,6 +397,64 @@ test("parses escaped Markdown punctuation emitted by the figure generator", () =
   const result = run(f, imageManifest);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(reportFor(f).image_counts.resolved, 1);
+});
+
+test("discovers parser-equivalent inline and reference images recursively", () => {
+  const f = fixture();
+  const imageManifest = addImageFixture(f, { referenced: false });
+  const note = join(f.book, "notes", "concepts", "Concept One.md");
+  write(
+    note,
+    `${readFileSync(note, "utf8")}
+- ![An inline nested diagram](assets/chapter-01/diagram.png)
+
+> ![A full reference diagram][full-figure]
+
+![A collapsed reference diagram][]
+
+![A shortcut reference diagram]
+
+\\![Escaped syntax is not an image](https://example.com/not-an-image.png)
+
+[full-figure]: assets/chapter-01/diagram.png "Full"
+[A collapsed reference diagram]: assets/chapter-01/diagram.png "Collapsed"
+[A shortcut reference diagram]: assets/chapter-01/diagram.png "Shortcut"
+`,
+  );
+
+  const result = run(f, imageManifest);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(reportFor(f).image_counts, {
+    references: 4,
+    resolved: 4,
+    unresolved: 0,
+    publish_assets: 1,
+    referenced_assets: 1,
+    unreferenced_assets: 0,
+  });
+});
+
+test("rejects prohibited sources discovered through reference image syntax", () => {
+  for (const [source, expected] of [
+    ["https://example.com/image.png", "external-image-reference"],
+    ["data:image/png;base64,AAAA", "data-image-reference"],
+    ["assets/../source/private.png", "unsafe-image-reference"],
+  ]) {
+    const f = fixture();
+    const imageManifest = addImageFixture(f, { referenced: false });
+    const note = join(f.book, "notes", "concepts", "Concept One.md");
+    write(
+      note,
+      `${readFileSync(note, "utf8")}
+![A descriptive reference image][prohibited]
+
+[prohibited]: ${source}
+`,
+    );
+    const result = run(f, imageManifest);
+    assert.notEqual(result.status, 0);
+    assert.ok(codes(reportFor(f).errors).includes(expected), result.stderr);
+  }
 });
 
 test("reports duplicate titles", () => {

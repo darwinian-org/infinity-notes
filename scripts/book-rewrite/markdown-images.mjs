@@ -1,0 +1,137 @@
+import { marked } from "marked";
+
+function imageTokens(content) {
+  const images = [];
+  const visited = new WeakSet();
+  function visit(value) {
+    if (!value || typeof value !== "object" || visited.has(value)) return;
+    visited.add(value);
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item);
+      return;
+    }
+    if (value.type === "image") {
+      images.push({
+        alt: String(value.text ?? "").trim(),
+        source: String(value.href ?? "").trim(),
+        title: value.title === null || value.title === undefined
+          ? null
+          : String(value.title),
+        raw: String(value.raw ?? ""),
+      });
+    }
+    for (const nested of Object.values(value)) {
+      if (nested && typeof nested === "object") visit(nested);
+    }
+  }
+  visit(marked.lexer(content));
+  return images;
+}
+
+export function parseMarkdownImages(content) {
+  let cursor = 0;
+  return imageTokens(content).map((image) => {
+    const index = content.indexOf(image.raw, cursor);
+    if (index === -1) {
+      throw new Error(`cannot locate parsed image token: ${image.raw}`);
+    }
+    cursor = index + image.raw.length;
+    return { ...image, index, end: cursor };
+  });
+}
+
+function decodeMetadata(encoded) {
+  return JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"));
+}
+
+export function parseGeneratedFigures(content) {
+  const images = parseMarkdownImages(content);
+  const comments = [...content.matchAll(
+    /<!--\s+infinity-image-meta:([A-Za-z0-9_-]+)\s+-->/g,
+  )].map((match) => ({
+    encoded: match[1],
+    index: match.index,
+    end: match.index + match[0].length,
+  }));
+  const errors = [];
+  const usedImages = new Set();
+  const figures = [];
+
+  for (let order = 0; order < comments.length; order += 1) {
+    const comment = comments[order];
+    const imageIndex = images.findIndex(
+      (image, index) => !usedImages.has(index) && image.index >= comment.end,
+    );
+    if (imageIndex === -1) {
+      errors.push({
+        code: "unpaired-image-metadata",
+        message: `image metadata ${order + 1} has no following rendered image`,
+        order,
+      });
+      continue;
+    }
+    const image = images[imageIndex];
+    usedImages.add(imageIndex);
+    if (content.slice(comment.end, image.index).trim()) {
+      errors.push({
+        code: "image-metadata-adjacency",
+        message: `image metadata ${order + 1} is not adjacent to its rendered image`,
+        order,
+      });
+    }
+    let metadata;
+    try {
+      metadata = decodeMetadata(comment.encoded);
+    } catch (error) {
+      errors.push({
+        code: "invalid-image-metadata",
+        message: `image metadata ${order + 1} cannot be decoded: ${error.message}`,
+        order,
+      });
+      continue;
+    }
+    let renderedAsset = null;
+    if (image.source.startsWith("assets/")) {
+      try {
+        renderedAsset = decodeURIComponent(image.source.slice("assets/".length));
+      } catch {
+        renderedAsset = null;
+      }
+    }
+    if (
+      renderedAsset !== metadata.asset ||
+      image.alt !== metadata.alt ||
+      image.title !== metadata.caption
+    ) {
+      errors.push({
+        code: "rendered-image-metadata-mismatch",
+        message: `image metadata ${order + 1} differs from its rendered Markdown image`,
+        order,
+        metadata: {
+          asset: metadata.asset ?? null,
+          alt: metadata.alt ?? null,
+          caption: metadata.caption ?? null,
+        },
+        rendered: {
+          asset: renderedAsset,
+          source: image.source,
+          alt: image.alt,
+          caption: image.title,
+        },
+      });
+    }
+    figures.push({ ...metadata, order, rendered: image });
+  }
+
+  for (let index = 0; index < images.length; index += 1) {
+    if (!usedImages.has(index)) {
+      errors.push({
+        code: "unpaired-rendered-image",
+        message: `rendered image ${index + 1} has no adjacent generated metadata`,
+        order: index,
+        source: images[index].source,
+      });
+    }
+  }
+  return { figures, errors, images };
+}
