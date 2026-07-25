@@ -74,7 +74,68 @@ a translation and retain a locator to the original-language source. When no
 useful quotation exists for a thread step, use an empty quote and do not invent
 one.
 
-## 4. Inventory publishable images
+## 4. Extract referenced EPUB images into a private review inventory
+
+Locate the licensed EPUB independently from the extracted Markdown. On macOS,
+an EPUB stored in iCloud Drive may be visible in Finder while its local file is
+beneath the user's `Library/Mobile Documents/com~apple~CloudDocs` tree. Confirm
+that the file is downloaded locally before extraction. Record its SHA-256 in
+the private build record; do not commit its path, title-derived iCloud path, or
+binary.
+
+Do not assume the visible book label and source filename are identical. In
+particular, a Fabric of Reality source may use a shortened display label while
+the Markdown corpus uses the `fabric-of-reality` identifier. Match the EPUB to
+the intended corpus through reviewed metadata and hashes, not a fuzzy title
+guess. Great Mental Models archive members and Markdown references may use
+composed or decomposed Unicode. The extractor compares member names in Unicode
+NFC while preserving the original EPUB and source names; do not rename source
+files merely to make matching convenient.
+
+When an extracted Markdown file knows its original content-document member,
+record that member in frontmatter:
+
+```yaml
+epub_member: OEBPS/Text/chapter-01.xhtml
+```
+
+The extractor then resolves image paths relative to that member. Without this
+metadata, it permits only an exact archive-root match or a unique,
+Unicode-normalized basename match. An ambiguous or missing match fails closed.
+
+Run extraction with either a Markdown root/include pair:
+
+```bash
+node scripts/book-rewrite/extract-epub-images.mjs \
+  --epub /path/to/licensed-book.epub \
+  --source-root /path/to/original-markdown \
+  --include '**/*.md' \
+  --private-root /path/to/private-book-build/image-source-inventory \
+  --output /path/to/private-book-build/image-source-inventory/image-source-manifest.json
+```
+
+or replace `--source-root` and `--include` with
+`--source-manifest /path/to/source-manifest.json`.
+
+Only EPUB members referenced by real Markdown image tokens are extracted.
+Reference-style images are supported; ordinary links are not treated as
+images. HTML image elements, HTML or fragment targets, malformed image syntax,
+traversal, symlinks, case collisions, missing members, ambiguous basenames,
+unsupported bytes, and extension/signature mismatches are rejected. The
+deterministic manifest records the archive hash, source file and line, original
+reference, archive member, safe private filename, MIME, dimensions, byte count,
+and SHA-256.
+
+Extraction does **not** establish a license or permission to publish. Every
+record is forced to `publishable: false` and
+`rights_status: review-required`; the CLI refuses output beneath any `assets/`
+directory. Use a dedicated private root because each successful run replaces
+that inventory transactionally so removed references cannot leave stale media.
+Keep this source inventory private. A human must separately document provenance
+and rights before any approved byte is copied into the publication inventory
+described next. Never deploy directly from the extraction output.
+
+## 5. Inventory publishable images
 
 The platform serves standard Markdown images from a book's `assets/` tree.
 Before a rewrite references any image, create explicit metadata keyed by its
@@ -174,7 +235,7 @@ node scripts/book-rewrite/validate-sections.mjs \
 The generator owns figure Markdown. Add or move a figure by editing its section
 record, never by patching generated notes.
 
-## 5. Generate, validate, and review
+## 6. Generate, validate, and review
 
 Validate section records against the source manifest before generating notes.
 Then validate the completed Markdown graph for structure, links, hierarchy,
@@ -285,7 +346,7 @@ Generated content is not complete until root and top-level threads, central
 concepts, and a chapter-stratified sample of the remaining notes pass editorial
 review.
 
-## 6. Validate bilingual semantic parity
+## 7. Validate bilingual semantic parity
 
 For a bilingual book, keep the same short and canonical slug in both language
 trees. Titles, H1s, and prose are localized, while filenames, thread `parent`
@@ -357,7 +418,7 @@ parentheses, emphasis characters, and backslashes in visible alt/caption and
 provenance text; multiline values are rejected by section validation before
 generation.
 
-## 7. Keep deployment inputs narrow
+## 8. Keep deployment inputs narrow
 
 Only publish `meta.json`, generated content notes, and explicitly supported
 assets. The tracked uploader inventories Markdown with:

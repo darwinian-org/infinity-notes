@@ -11,6 +11,7 @@
     "verify": "pnpm --filter @infinity-notes/note-processor build && pnpm -r --filter './packages/*' test && pnpm --filter @infinity-notes/worker build && pnpm --filter @infinity-notes/frontend build && pnpm --filter create-infinity-notes build && pnpm test:release-files"
   },
   "devDependencies": {
+    "jszip": "3.10.1",
     "marked": "12.0.2"
   },
   "workspaces": [

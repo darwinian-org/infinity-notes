@@ -1,5 +1,20 @@
 import { marked } from "marked";
 
+function maskRange(value) {
+  return value.replace(/[^\r\n]/g, " ");
+}
+
+export function maskMarkdownCode(content) {
+  const fenced = content.replace(
+    /(^|\n)( {0,3})(`{3,}|~{3,})[^\r\n]*(?:\r?\n)([\s\S]*?)(?:\r?\n)\2\3[^\r\n]*(?=\r?\n|$)/g,
+    (value) => maskRange(value),
+  );
+  return fenced.replace(
+    /(`+)(?!`)([^\r\n]*?)\1(?!`)/g,
+    (value) => maskRange(value),
+  );
+}
+
 function imageTokens(content) {
   const images = [];
   const visited = new WeakSet();
@@ -30,8 +45,9 @@ function imageTokens(content) {
 
 export function parseMarkdownImages(content) {
   let cursor = 0;
+  const searchable = maskMarkdownCode(content);
   return imageTokens(content).map((image) => {
-    const index = content.indexOf(image.raw, cursor);
+    const index = searchable.indexOf(image.raw, cursor);
     if (index === -1) {
       throw new Error(`cannot locate parsed image token: ${image.raw}`);
     }
