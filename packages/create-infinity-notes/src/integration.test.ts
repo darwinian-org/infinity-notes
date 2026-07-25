@@ -148,12 +148,27 @@ describe('integration: copyTemplate with real template', () => {
 
     const fakeBin = path.join(UPLOAD_OUTPUT_DIR, 'fake-bin')
     const uploadLog = path.join(UPLOAD_OUTPUT_DIR, 'uploads.log')
+    const activationLog = path.join(UPLOAD_OUTPUT_DIR, 'activation.json')
     fs.mkdirSync(fakeBin)
     for (const command of ['wrangler', 'curl']) {
       const commandPath = path.join(fakeBin, command)
       fs.writeFileSync(
         commandPath,
-        '#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$UPLOAD_LOG"\n',
+        `#!/bin/sh
+printf '%s\\n' "$*" >> "$UPLOAD_LOG"
+case "$*" in
+  *"_asset-manifest.json"*)
+    while [ "$#" -gt 0 ]; do
+      if [ "$1" = "--file" ]; then
+        shift
+        cp "$1" "$ACTIVATION_LOG"
+        break
+      fi
+      shift
+    done
+    ;;
+esac
+`,
         {mode: 0o755},
       )
     }
@@ -165,6 +180,7 @@ describe('integration: copyTemplate with real template', () => {
         ...process.env,
         PATH: `${fakeBin}:${process.env.PATH}`,
         UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
       },
     })
 
@@ -179,6 +195,34 @@ describe('integration: copyTemplate with real template', () => {
       /assets\/chapter-02\/photo\.JpEg.*--content-type image\/jpeg/,
     )
     expect(uploads).not.toContain('private.png')
+    const uploadLines = uploads.trim().split('\n')
+    const activationIndex = uploadLines.findIndex(line =>
+      line.includes('_asset-manifest.json'),
+    )
+    expect(activationIndex).toBeGreaterThan(
+      uploadLines.findIndex(line => line.includes('assets/chapter-01/FIGURE.PNG')),
+    )
+    expect(activationIndex).toBeGreaterThan(
+      uploadLines.findIndex(line => line.includes('assets/chapter-02/photo.JpEg')),
+    )
+    expect(uploadLines[activationIndex]).toMatch(
+      /_asset-manifest\.json.*--content-type application\/json/,
+    )
+    expect(JSON.parse(fs.readFileSync(activationLog, 'utf8'))).toEqual({
+      schema_version: 1,
+      files: [
+        {
+          path: 'chapter-01/FIGURE.PNG',
+          sha256: hash('png fixture'),
+          mime: 'image/png',
+        },
+        {
+          path: 'chapter-02/photo.JpEg',
+          sha256: hash('jpeg fixture'),
+          mime: 'image/jpeg',
+        },
+      ],
+    })
 
     fs.rmSync(imageManifestPath)
     const missingManifest = spawnSync('bash', ['upload.sh'], {
@@ -188,6 +232,7 @@ describe('integration: copyTemplate with real template', () => {
         ...process.env,
         PATH: `${fakeBin}:${process.env.PATH}`,
         UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
       },
     })
     expect(missingManifest.status).not.toBe(0)
@@ -202,6 +247,7 @@ describe('integration: copyTemplate with real template', () => {
         ...process.env,
         PATH: `${fakeBin}:${process.env.PATH}`,
         UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
       },
     })
     expect(staleManifest.status).not.toBe(0)
@@ -217,10 +263,28 @@ describe('integration: copyTemplate with real template', () => {
         ...process.env,
         PATH: `${fakeBin}:${process.env.PATH}`,
         UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
       },
     })
     expect(missingProjection.status).not.toBe(0)
     expect(missingProjection.stderr).toMatch(/stale image publish allowlist/i)
+
+    fs.rmSync(imageManifestPath)
+    const revokeAll = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
+      },
+    })
+    expect(revokeAll.status, revokeAll.stderr).toBe(0)
+    expect(JSON.parse(fs.readFileSync(activationLog, 'utf8'))).toEqual({
+      schema_version: 1,
+      files: [],
+    })
   })
 })
 

@@ -1,9 +1,15 @@
-// ABOUTME: Tests for the book asset route: content types, cache and etag headers,
-// ABOUTME: path decoding, R2 prefix isolation, and miss behavior
+// ABOUTME: Tests fail-closed book asset authorization, integrity, MIME, and cache behavior.
+// ABOUTME: Covers publication activation and immediate rights revocation without object deletion.
 
 import {describe, expect, it} from 'vitest'
 import app from './index'
 import {FakeR2Bucket} from './test/fakes'
+
+type ApprovedAsset = {
+  path: string
+  sha256: string
+  mime: string
+}
 
 const request = (
   path: string,
@@ -15,12 +21,38 @@ const request = (
     ...env,
   })
 
+const hash = async (body: string) => {
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(body),
+  )
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+const activate = async (
+  bucket: FakeR2Bucket,
+  files: ApprovedAsset[],
+  prefix = 'books',
+) => {
+  await bucket.put(
+    `${prefix}/hofstadter/_asset-manifest.json`,
+    JSON.stringify({schema_version: 1, files}),
+  )
+}
+
 describe('GET /api/books/:bookId/assets/*', () => {
-  it('should serve an asset with the content type recorded at upload', async () => {
+  it('serves only a path approved by the active manifest with its declared MIME', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes', {
-      httpMetadata: {contentType: 'image/png'},
+      httpMetadata: {contentType: 'text/plain'},
     })
+    await activate(bucket, [{
+      path: 'fig.png',
+      sha256: await hash('png-bytes'),
+      mime: 'image/png',
+    }])
 
     const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
@@ -29,27 +61,81 @@ describe('GET /api/books/:bookId/assets/*', () => {
     expect(await response.text()).toBe('png-bytes')
   })
 
-  it('should fall back to the file extension when upload metadata is absent', async () => {
-    const bucket = new FakeR2Bucket()
-    await bucket.put('books/hofstadter/assets/fig.webp', 'webp-bytes')
+  it('denies every asset when the active manifest is missing or malformed', async () => {
+    for (const manifest of [undefined, '{bad json', JSON.stringify({files: 'bad'})]) {
+      const bucket = new FakeR2Bucket()
+      await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes')
+      if (manifest !== undefined) {
+        await bucket.put('books/hofstadter/_asset-manifest.json', manifest)
+      }
 
-    const response = await request('/api/books/hofstadter/assets/fig.webp', bucket)
+      const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
-    expect(response.headers.get('Content-Type')).toBe('image/webp')
+      expect(response.status).toBe(404)
+      expect(await response.json()).toEqual({error: {message: 'unknown asset'}})
+    }
   })
 
-  it('should serve unknown extensions as octet streams', async () => {
+  it('immediately denies public-to-private and removed paths while stale bytes remain', async () => {
     const bucket = new FakeR2Bucket()
-    await bucket.put('books/hofstadter/assets/data.bin', 'bytes')
+    await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes')
+    const publicEntry = {
+      path: 'fig.png',
+      sha256: await hash('png-bytes'),
+      mime: 'image/png',
+    }
+    await activate(bucket, [publicEntry])
+    expect((await request('/api/books/hofstadter/assets/fig.png', bucket)).status)
+      .toBe(200)
 
-    const response = await request('/api/books/hofstadter/assets/data.bin', bucket)
+    await activate(bucket, [])
+    const revoked = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
-    expect(response.headers.get('Content-Type')).toBe('application/octet-stream')
+    expect(revoked.status).toBe(404)
+    expect(revoked.headers.get('Cache-Control')).toBe('private, no-store')
+    expect(bucket.objects.has('books/hofstadter/assets/fig.png')).toBe(true)
   })
 
-  it('should resolve nested and URL-encoded asset paths', async () => {
+  it('serves a newly approved path after manifest activation', async () => {
+    const bucket = new FakeR2Bucket()
+    await activate(bucket, [])
+    await bucket.put('books/hofstadter/assets/new.webp', 'new-bytes')
+    expect((await request('/api/books/hofstadter/assets/new.webp', bucket)).status)
+      .toBe(404)
+
+    await activate(bucket, [{
+      path: 'new.webp',
+      sha256: await hash('new-bytes'),
+      mime: 'image/webp',
+    }])
+    const approved = await request('/api/books/hofstadter/assets/new.webp', bucket)
+
+    expect(approved.status).toBe(200)
+    expect(approved.headers.get('Content-Type')).toBe('image/webp')
+  })
+
+  it('denies an approved path when its stored bytes do not match the active hash', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/hofstadter/assets/fig.png', 'stale-bytes')
+    await activate(bucket, [{
+      path: 'fig.png',
+      sha256: await hash('approved-bytes'),
+      mime: 'image/png',
+    }])
+
+    const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
+
+    expect(response.status).toBe(404)
+  })
+
+  it('resolves nested and URL-encoded approved paths', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('books/hofstadter/assets/ch07/fig 2.png', 'nested-bytes')
+    await activate(bucket, [{
+      path: 'ch07/fig 2.png',
+      sha256: await hash('nested-bytes'),
+      mime: 'image/png',
+    }])
 
     const response = await request(
       '/api/books/hofstadter/assets/ch07/fig%202.png',
@@ -60,31 +146,30 @@ describe('GET /api/books/:bookId/assets/*', () => {
     expect(await response.text()).toBe('nested-bytes')
   })
 
-  it('should return the standard JSON error for missing assets', async () => {
-    const bucket = new FakeR2Bucket()
-
-    const response = await request('/api/books/hofstadter/assets/missing.png', bucket)
-
-    expect(response.status).toBe(404)
-    expect(await response.json()).toEqual({error: {message: 'unknown asset'}})
-  })
-
-  it('should send cache, etag, and nosniff headers', async () => {
+  it('sends no-store and nosniff headers so revocation cannot be cached', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes')
+    await activate(bucket, [{
+      path: 'fig.png',
+      sha256: await hash('png-bytes'),
+      mime: 'image/png',
+    }])
 
     const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
-    expect(response.headers.get('Cache-Control')).toBe(
-      'public, max-age=3600, s-maxage=86400',
-    )
+    expect(response.headers.get('Cache-Control')).toBe('private, no-store')
     expect(response.headers.get('ETag')).toBe('"fake-9"')
     expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff')
   })
 
-  it('should not reach objects outside the book assets prefix', async () => {
+  it('does not reach objects outside the book assets prefix', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('books/hofstadter/meta.json', '{"id":"hofstadter"}')
+    await activate(bucket, [{
+      path: '../meta.json',
+      sha256: await hash('{"id":"hofstadter"}'),
+      mime: 'application/json',
+    }])
 
     const response = await request(
       '/api/books/hofstadter/assets/..%2Fmeta.json',
@@ -95,9 +180,17 @@ describe('GET /api/books/:bookId/assets/*', () => {
     expect(await response.json()).toEqual({error: {message: 'unknown asset'}})
   })
 
-  it('should read assets under a configured R2 prefix', async () => {
+  it('reads the active manifest and assets under a configured R2 prefix', async () => {
     const bucket = new FakeR2Bucket()
-    await bucket.put('custom/prefix/hofstadter/assets/fig.png', 'prefixed-bytes')
+    await bucket.put(
+      'custom/prefix/hofstadter/assets/fig.png',
+      'prefixed-bytes',
+    )
+    await activate(bucket, [{
+      path: 'fig.png',
+      sha256: await hash('prefixed-bytes'),
+      mime: 'image/png',
+    }], 'custom/prefix')
 
     const response = await request('/api/books/hofstadter/assets/fig.png', bucket, {
       R2_PREFIX: 'custom/prefix',

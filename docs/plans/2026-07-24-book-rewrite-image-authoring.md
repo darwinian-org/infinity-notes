@@ -4,7 +4,7 @@
 
 **Goal:** Add a deterministic, rights-aware image authoring and validation layer to the tracked book-rewrite pipeline without extracting source binaries or changing private example books.
 
-**Architecture:** `image-manifest.mjs` inventories a private audit tree from binary signatures and author-supplied rights metadata; `assets/` is a verified projection of only approved records. Section JSON may reference publishable manifest assets through localized figure records, generation emits those records at explicit semantic placements, and final validation reconciles parser tokens, manifest bytes, and the complete upload allowlist. The existing worker and frontend asset-serving architecture remains unchanged.
+**Architecture:** `image-manifest.mjs` inventories a private audit tree from binary signatures and author-supplied rights metadata; `assets/` is a verified projection of only approved records. Section JSON may reference publishable manifest assets through localized figure records, generation emits those records at explicit semantic placements, and final validation reconciles parser tokens, manifest bytes, and the complete upload allowlist. After verified assets upload, a compact runtime manifest is activated atomically under the exact book prefix; the worker serves only path/hash/MIME records in that active manifest and otherwise fails closed.
 
 **Tech Stack:** Node.js ESM and built-in `node:test`, JSON section/build artifacts, POSIX-compatible Bash, Vitest integration tests.
 
@@ -49,6 +49,10 @@
 - Figure prose is single-line. Visible Markdown punctuation is escaped, and the
   generator commits the complete generated set through a same-filesystem
   sibling staging/backup transaction with rollback on rename failure.
+- The uploader activates `_asset-manifest.json` only after all approved asset
+  objects succeed. Empty activation revokes previous approvals. The worker
+  denies missing/malformed manifests, unsafe or absent paths, and hash drift;
+  asset responses are `private, no-store` so cache state cannot outlive rights.
 
 ### Task 1: Deterministic image manifest
 
@@ -121,16 +125,22 @@
 - Modify: `packages/create-infinity-notes/src/integration.test.ts`
 - Modify: `packages/create-infinity-notes/template/upload.sh`
 - Modify: `packages/create-infinity-notes/template/README.md`
+- Modify: `packages/worker/src/assets.test.ts`
+- Modify: `packages/worker/src/index.ts`
 - Modify: `docs/book-rewrite-authoring.md`
 
 1. Extend the executable integration fixture with uppercase and mixed-case
    image extensions; assert their uploaded MIME types.
 2. Run the package test and observe the case-sensitive failure.
-3. Normalize the upload case discriminator without GNU-only utilities and keep
-   the existing content/source exclusion behavior.
-4. Document the manifest workflow, safe rights policy, figure schema, and Age
+3. Validate all approved binaries before upload, then atomically activate a
+   compact path/hash/MIME manifest after asset success.
+4. Require the worker route to authorize and hash-check against the current
+   manifest, deny missing/malformed manifests, and return `private, no-store`.
+5. Cover public-to-private, removed, newly approved, and missing-manifest
+   lifecycle behavior without relying on deletion of stale remote bytes.
+6. Document the manifest workflow, safe rights policy, figure schema, and Age
    bilingual parity contract.
-5. Run package, rewrite, and full repository verification.
+7. Run package, rewrite, and full repository verification.
 
 ### Task 6: Review and commit
 

@@ -122,7 +122,17 @@ under `assets/`. The uploader treats the image manifest as the publish
 allowlist, verifies the complete `assets/` inventory plus every byte count and
 SHA-256, and fails closed on a missing, stale, extra, modified, or private file.
 `publishable: false` records remain hash-auditable in the private inventory but
-are never upload inputs.
+are never upload inputs. Once every approved binary upload succeeds, the
+uploader atomically replaces the compact runtime `_asset-manifest.json` beneath
+the exact book prefix. That activation file contains only approved path,
+SHA-256, and MIME records; an empty activation immediately revokes all prior
+assets without depending on remote object deletion.
+
+The worker treats the active runtime manifest—not object existence—as the
+authorization boundary. A missing or malformed manifest, absent path, unsafe
+path, hash mismatch, or invalid MIME record returns 404. Asset responses use
+`Cache-Control: private, no-store`, so removing approval takes effect on the
+next request even when stale bytes remain in R2.
 
 Section records may include images on concepts or threads:
 

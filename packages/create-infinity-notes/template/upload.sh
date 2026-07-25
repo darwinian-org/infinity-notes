@@ -11,20 +11,29 @@ HAS_ASSETS=false
 if [ -d assets ] && [ -n "$(find assets -type f ! -name '.gitkeep' -print -quit)" ]; then
   HAS_ASSETS=true
 fi
-if [ "$HAS_ASSETS" = true ] || [ -f "$IMAGE_MANIFEST" ]; then
-  echo "Uploading assets to R2..."
-  if [ ! -f "$IMAGE_MANIFEST" ]; then
-    echo "Asset upload failed: image manifest is required at $IMAGE_MANIFEST" >&2
-    exit 1
-  fi
-  BOOK_ID="$BOOK_ID" BUCKET="$BUCKET" R2_PREFIX="$R2_PREFIX" \
-    IMAGE_MANIFEST="$IMAGE_MANIFEST" node <<'NODE'
+echo "Validating and uploading assets to R2..."
+if [ "$HAS_ASSETS" = true ] && [ ! -f "$IMAGE_MANIFEST" ]; then
+  echo "Asset upload failed: image manifest is required at $IMAGE_MANIFEST" >&2
+  exit 1
+fi
+BOOK_ID="$BOOK_ID" BUCKET="$BUCKET" R2_PREFIX="$R2_PREFIX" \
+  IMAGE_MANIFEST="$IMAGE_MANIFEST" node <<'NODE'
 const {createHash} = require('node:crypto')
-const {existsSync, readdirSync, readFileSync} = require('node:fs')
+const {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} = require('node:fs')
+const {tmpdir} = require('node:os')
 const {join, posix, relative, sep} = require('node:path')
 const {spawnSync} = require('node:child_process')
 
-const manifest = JSON.parse(readFileSync(process.env.IMAGE_MANIFEST, 'utf8'))
+const manifest = existsSync(process.env.IMAGE_MANIFEST)
+  ? JSON.parse(readFileSync(process.env.IMAGE_MANIFEST, 'utf8'))
+  : {files: []}
 if (!Array.isArray(manifest.files)) {
   throw new Error('image manifest files must be an array')
 }
@@ -86,10 +95,42 @@ for (const {file, localPath, path} of validated) {
     ],
     {stdio: 'inherit'},
   )
-  if (result.status !== 0) process.exit(result.status ?? 1)
+  if (result.status !== 0) {
+    throw new Error(`asset upload failed: ${path}`)
+  }
+}
+
+const activation = {
+  schema_version: 1,
+  files: validated.map(({file, path}) => ({
+    path,
+    sha256: file.sha256,
+    mime: file.mime,
+  })),
+}
+const activationDirectory = mkdtempSync(join(tmpdir(), 'infinity-assets-'))
+const activationPath = join(activationDirectory, '_asset-manifest.json')
+try {
+  writeFileSync(activationPath, `${JSON.stringify(activation)}\n`)
+  const activationKey =
+    `${process.env.R2_PREFIX}/${process.env.BOOK_ID}/_asset-manifest.json`
+  const result = spawnSync(
+    'wrangler',
+    [
+      'r2', 'object', 'put', '--remote',
+      `${process.env.BUCKET}/${activationKey}`,
+      '--file', activationPath,
+      '--content-type', 'application/json',
+    ],
+    {stdio: 'inherit'},
+  )
+  if (result.status !== 0) {
+    throw new Error('asset manifest activation failed')
+  }
+} finally {
+  rmSync(activationDirectory, {recursive: true, force: true})
 }
 NODE
-fi
 
 echo "Uploading meta.json to R2..."
 wrangler r2 object put --remote "$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json" --file meta.json
