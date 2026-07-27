@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+# Safe, synchronized R2 publisher for a fully rewritten book.  It intentionally
+# defaults to a network-free inventory run; only --apply can mutate R2.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+BOOK_ID="${1:?usage: publish-book.sh BOOK_ID [--dry-run|--apply] [--bootstrap]}"
+shift
+MODE=dry-run
+BOOTSTRAP=0
+for argument in "$@"; do
+  case "$argument" in
+    --apply) MODE=apply ;;
+    --dry-run) MODE=dry-run ;;
+    --bootstrap) BOOTSTRAP=1 ;;
+    *) echo "Unknown option: $argument" >&2; exit 2 ;;
+  esac
+done
+
+BOOK_DIR="${INFINITY_NOTES_BOOK_DIR:-$PWD}"
+META_PATH="${INFINITY_NOTES_META_PATH:-$BOOK_DIR/meta.json}"
+IMAGE_MANIFEST="${INFINITY_NOTES_IMAGE_MANIFEST:-$BOOK_DIR/book-build/image-manifest.json}"
+SOURCE_MANIFEST="${INFINITY_NOTES_SOURCE_MANIFEST:-$BOOK_DIR/book-build/source-manifest.json}"
+BUCKET="${INFINITY_NOTES_BUCKET:-dry-run-bucket}"
+R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-dry-run/books}"
+WORKER_URL="${INFINITY_NOTES_WORKER_URL:-https://dry-run.invalid}"
+WRANGLER_BIN="${WRANGLER_BIN:-wrangler}"
+CURL_BIN="${CURL_BIN:-curl}"
+
+if [[ "$MODE" == apply ]]; then
+  for required in INFINITY_NOTES_BUCKET INFINITY_NOTES_R2_PREFIX INFINITY_NOTES_WORKER_URL; do
+    [[ -n "${!required:-}" ]] || { echo "--apply requires explicit $required" >&2; exit 2; }
+  done
+  [[ -f "$SOURCE_MANIFEST" ]] || { echo "--apply requires source manifest: $SOURCE_MANIFEST" >&2; exit 1; }
+  node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$SOURCE_MANIFEST" \
+    || { echo "source manifest is not valid JSON: $SOURCE_MANIFEST" >&2; exit 1; }
+fi
+[[ -d "$BOOK_DIR/notes" ]] || { echo "notes directory is missing: $BOOK_DIR/notes" >&2; exit 1; }
+[[ -f "$META_PATH" ]] || { echo "metadata is missing: $META_PATH" >&2; exit 1; }
+
+TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/infinity-book-upload.XXXXXX")"
+trap 'rm -rf -- "$TEMP_DIR"' EXIT
+PREVIEWS="$TEMP_DIR/previews.json"
+PENDING="$TEMP_DIR/pending.json"
+PLAN="$TEMP_DIR/plan.json"
+MARKER="$TEMP_DIR/pending-prune.json"
+ACTIVATION="$TEMP_DIR/_asset-manifest.json"
+REMOTE_ROOT="$BUCKET/$R2_PREFIX/$BOOK_ID"
+
+if [[ "$MODE" == dry-run ]]; then
+  printf '[]\n' > "$PREVIEWS"
+  printf '{"attempted_raw":[],"stale_derived":[]}\n' > "$PENDING"
+else
+  if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_previews.json" --pipe > "$PREVIEWS"; then
+    [[ "$BOOTSTRAP" == 1 ]] || { echo "Cannot read remote previews; refusing to guess stale-note state (use --bootstrap only for a confirmed first publish)." >&2; exit 1; }
+    printf '[]\n' > "$PREVIEWS"
+  fi
+  if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_upload-pending-prune.json" --pipe > "$PENDING"; then
+    [[ "$BOOTSTRAP" == 1 ]] || { echo "Cannot read pending-prune state; refusing to discard recovery state (use --bootstrap only for a confirmed first publish)." >&2; exit 1; }
+    printf '{"attempted_raw":[],"stale_derived":[]}\n' > "$PENDING"
+  fi
+fi
+
+node - "$BOOK_DIR" "$META_PATH" "$BOOK_ID" "$R2_PREFIX" "$PREVIEWS" "$PENDING" "$IMAGE_MANIFEST" "$PLAN" <<'NODE'
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const [book, metaPath, id, prefix, previewsFile, pendingFile, imageManifest, output] = process.argv.slice(2);
+const unsafe = value => !value || value.startsWith('/') || value.includes('\\') || value.split('/').some(x => !x || x === '.' || x === '..');
+if (unsafe(id) || unsafe(prefix)) throw new Error('unsafe book id or R2 prefix');
+const walk = dir => fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => {
+  const p = path.join(dir,e.name); if (e.isDirectory()) return e.name === 'source' ? [] : walk(p);
+  return e.isFile() && e.name.endsWith('.md') ? [p] : [];
+});
+const digest = file => { const b=fs.readFileSync(file); return {sha256:crypto.createHash('sha256').update(b).digest('hex'),bytes:b.length}; };
+const notes = path.join(book,'notes');
+const uploads = walk(notes).map(local_path => { const rel=path.relative(notes,local_path).split(path.sep).join('/'); if(unsafe(rel)) throw new Error('unsafe note path'); return {local_path,key:`${prefix}/${id}/notes/${rel}`,...digest(local_path)}; }).sort((a,b)=>a.key.localeCompare(b.key));
+const preview = JSON.parse(fs.readFileSync(previewsFile,'utf8')); if (!Array.isArray(preview)) throw new Error('remote previews must be an array');
+const pending = JSON.parse(fs.readFileSync(pendingFile,'utf8')); if (!Array.isArray(pending.stale_derived || []) || !Array.isArray(pending.attempted_raw || [])) throw new Error('invalid recovery marker');
+const raw = new Set(uploads.map(x=>x.key));
+const old = preview.map(x => { if(typeof x?.path !== 'string' || unsafe(x.path)) throw new Error('unsafe remote preview path'); return x.path; });
+const stale_raw = old.map(p=>`${prefix}/${id}/notes/${p}.md`).filter(k=>!raw.has(k));
+const stale_derived = [...new Set([...old.map(p=>`${prefix}/${id}/_notes/${p}.json`).filter((_,i)=>!raw.has(`${prefix}/${id}/notes/${old[i]}.md`)), ...pending.stale_derived])].sort();
+for (const k of [...pending.attempted_raw, ...pending.stale_derived]) if (typeof k !== 'string' || !k.startsWith(`${prefix}/${id}/`)) throw new Error('recovery marker escapes book prefix');
+let assets=[];
+if (fs.existsSync(imageManifest)) {
+  const manifest=JSON.parse(fs.readFileSync(imageManifest,'utf8')); if(manifest.schema_version!==1 || !Array.isArray(manifest.files)) throw new Error('invalid image manifest');
+  const root=path.join(book,'assets'); const actual=fs.existsSync(root)?walkAssets(root):[];
+  const approved=manifest.files.filter(x=>x.publishable===true); if(manifest.files.some(x=>typeof x.publishable!=='boolean')) throw new Error('image manifest must explicitly classify every asset');
+  const names=new Set(approved.map(x=>x.path)); if(approved.some(x=>unsafe(x.path))) throw new Error('unsafe image path');
+  if(actual.some(x=>!names.has(x)) || approved.some(x=>!actual.includes(x))) throw new Error('image manifest/assets drift; refusing publication');
+  assets=approved.map(x=>{const local_path=path.join(root,x.path), d=digest(local_path); if(d.sha256!==x.sha256||d.bytes!==x.bytes) throw new Error(`image manifest hash mismatch: ${x.path}`); return {local_path,path:x.path,key:`${prefix}/${id}/assets/${x.path}`,sha256:d.sha256,bytes:d.bytes,mime:x.mime};});
+} else if (fs.existsSync(path.join(book, 'assets')) && walkAssets(path.join(book, 'assets')).length) {
+  throw new Error('assets exist but no image manifest classifies publication rights');
+}
+function walkAssets(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=path.join(dir,e.name);if(e.isDirectory())return walkAssets(p);return e.isFile()&&e.name!=='.gitkeep'?[path.relative(path.join(book,'assets'),p).split(path.sep).join('/')]:[]})}
+fs.writeFileSync(output,JSON.stringify({uploads,assets,stale_raw:[...new Set(stale_raw)].sort(),stale_derived,meta:{local_path:metaPath,...digest(metaPath)}},null,2)+'\n');
+NODE
+
+node - "$PLAN" <<'NODE'
+const p=require(process.argv[2]); console.log(`Deploy inventory: ${p.uploads.length} notes, ${p.assets.length} approved assets, ${p.stale_raw.length} stale raw notes, ${p.stale_derived.length} stale derived notes.`);
+for(const x of p.uploads) console.log(`UPLOAD ${x.key} sha256=${x.sha256}`); for(const x of p.assets) console.log(`ASSET ${x.key} sha256=${x.sha256} mime=${x.mime}`); for(const x of p.stale_raw) console.log(`PRUNE RAW ${x}`); for(const x of p.stale_derived) console.log(`PRUNE DERIVED ${x}`);
+NODE
+echo "ASSET ACTIVATION: $(node -e 'console.log(require(process.argv[1]).assets.length)' "$PLAN") approved assets."
+[[ "$MODE" == apply ]] || { echo "Dry run only. Re-run with --apply and explicit deployment environment after reviewing the inventory."; exit 0; }
+
+node - "$PLAN" "$MARKER" <<'NODE'
+const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,attempted_raw:p.uploads.map(x=>x.key),stale_derived:p.stale_derived},null,2)+'\n');
+NODE
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json
+node - "$PLAN" "$ACTIVATION" <<'NODE'
+const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,files:p.assets.map(x=>({path:x.path,sha256:x.sha256,mime:x.mime}))})+'\n');
+NODE
+node - "$PLAN" <<'NODE' | while IFS=$'\t' read -r local key mime; do "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime"; done
+const p=require(process.argv[2]); for(const x of p.assets) console.log([x.local_path,x.key,x.mime].join('\t'));
+NODE
+node - "$PLAN" <<'NODE' | while IFS=$'\t' read -r local key; do "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local"; done
+const p=require(process.argv[2]); for(const x of p.uploads) console.log([x.local_path,x.key].join('\t'));
+NODE
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key"; done
+const p=require(process.argv[2]); for(const x of p.stale_raw) console.log(x);
+NODE
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json
+"$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key"; done
+const p=require(process.argv[2]); for(const x of p.stale_derived) console.log(x);
+NODE
+printf '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n' > "$MARKER"
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json
+echo "Done."

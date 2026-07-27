@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+
+const uploader = new URL("./publish-book.sh", import.meta.url).pathname;
+
+test("dry run inventories public notes and activates an empty asset set without network tools", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes", "concepts"), { recursive: true });
+  mkdirSync(join(root, "notes", "source"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "notes", "concepts", "Useful.md"), "# Useful\n");
+  writeFileSync(join(root, "notes", "source", "Private.md"), "# Private\n");
+  writeFileSync(join(root, "assets", ".gitkeep"), "");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  writeFileSync(join(root, "image-manifest.json"), '{"schema_version":1,"files":[]}\n');
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, INFINITY_NOTES_BOOK_DIR: root, INFINITY_NOTES_IMAGE_MANIFEST: join(root, "image-manifest.json") },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /UPLOAD dry-run\/books\/fixture\/notes\/Welcome\.md/);
+  assert.doesNotMatch(result.stdout, /Private\.md/);
+  assert.match(result.stdout, /ASSET ACTIVATION.*0 approved assets/);
+  assert.doesNotMatch(result.stdout + result.stderr, /wrangler|curl/i);
+});
+
+test("apply rejects missing explicit deployment configuration before network access", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  const result = spawnSync("bash", [uploader, "fixture", "--apply"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, INFINITY_NOTES_BOOK_DIR: root },
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /requires explicit INFINITY_NOTES_BUCKET/);
+});
+
+test("apply rejects an unreadable source manifest before contacting R2", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  const manifest = join(root, "source-manifest.json");
+  writeFileSync(manifest, "not json\n");
+  const result = spawnSync("bash", [uploader, "fixture", "--apply", "--bootstrap"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      PATH: `${dirname(process.execPath)}:/usr/bin:/bin`,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: "bucket",
+      INFINITY_NOTES_R2_PREFIX: "books",
+      INFINITY_NOTES_WORKER_URL: "https://worker.invalid",
+    },
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /source manifest is not valid JSON/);
+  assert.doesNotMatch(result.stderr, /wrangler/);
+});
+
+test("refuses public assets without an explicit rights manifest", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  writeFileSync(join(root, "assets", "unreviewed.jpg"), "not-an-image");
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, INFINITY_NOTES_BOOK_DIR: root },
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /assets exist but no image manifest/i);
+});
