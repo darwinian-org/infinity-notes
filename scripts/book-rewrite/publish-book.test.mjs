@@ -98,7 +98,11 @@ test("apply initializes a missing recovery marker while preserving fail-closed p
   writeFileSync(wrangler, `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$CALL_LOG"
 if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then printf '[]\\n'; exit 0; fi
-if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then echo 'The specified key does not exist.' >&2; exit 1; fi
+if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then
+  echo 'wrangler 4.0.0' >&2
+  printf '\\033[31mThe specified key does not exist.\\033[0m\\n' >&2
+  exit 1
+fi
 `);
   writeFileSync(curl, "#!/usr/bin/env bash\nexit 0\n");
   chmodSync(wrangler, 0o755);

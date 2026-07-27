@@ -43,6 +43,7 @@ trap 'rm -rf -- "$TEMP_DIR"' EXIT
 PREVIEWS="$TEMP_DIR/previews.json"
 PENDING="$TEMP_DIR/pending.json"
 PENDING_ERROR="$TEMP_DIR/pending.err"
+PENDING_ERROR_NORMALIZED="$TEMP_DIR/pending.normalized.err"
 PLAN="$TEMP_DIR/plan.json"
 MARKER="$TEMP_DIR/pending-prune.json"
 ACTIVATION="$TEMP_DIR/_asset-manifest.json"
@@ -57,7 +58,8 @@ else
     printf '[]\n' > "$PREVIEWS"
   fi
   if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_upload-pending-prune.json" --pipe > "$PENDING" 2> "$PENDING_ERROR"; then
-    if grep -Fqx 'The specified key does not exist.' "$PENDING_ERROR"; then
+    node -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[2],fs.readFileSync(process.argv[1],"utf8").replace(/\x1B\[[0-?]*[ -/]*[@-~]/g,""))' "$PENDING_ERROR" "$PENDING_ERROR_NORMALIZED"
+    if grep -Fq 'The specified key does not exist.' "$PENDING_ERROR_NORMALIZED"; then
       # The recovery marker is optional before the first interrupted publish.
       # A missing marker is not a missing inventory: initialize it locally.
       printf '{"attempted_raw":[],"stale_derived":[]}\n' > "$PENDING"
