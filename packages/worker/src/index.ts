@@ -1,4 +1,5 @@
 import {Hono} from 'hono'
+import type {Context} from 'hono'
 import {cors} from 'hono/cors'
 import {NotePreview, resolveNotePath} from '@infinity-notes/note-processor'
 import {clearContextCache} from './chat/context'
@@ -98,36 +99,109 @@ app.get('/api/books/:bookId/note/*', async (c) => {
   return c.json(resolvedNote, 200, cacheHeaders)
 })
 
-const assetContentTypes: Record<string, string> = {
-  png: 'image/png',
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  gif: 'image/gif',
-  svg: 'image/svg+xml',
-  webp: 'image/webp',
-  avif: 'image/avif',
+type ActiveAsset = {
+  path: string
+  sha256: string
+  mime: string
+}
+
+const assetMimeByExtension: Record<string, string> = {
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+}
+
+const assetHeaders = {'Cache-Control': 'private, no-store'}
+const unknownAsset = (c: Context<{Bindings: Env}>) =>
+  c.json({error: {message: 'unknown asset'}}, 404, assetHeaders)
+
+const safeAssetPath = (path: string): boolean =>
+  path.length > 0 &&
+  !path.startsWith('/') &&
+  !path.includes('\\') &&
+  path.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
+
+const expectedAssetMime = (path: string): string | null => {
+  const filename = path.slice(path.lastIndexOf('/') + 1)
+  const extensionIndex = filename.lastIndexOf('.')
+  if (extensionIndex < 0) return null
+  return assetMimeByExtension[filename.slice(extensionIndex).toLowerCase()] ?? null
+}
+
+const activeAssets = async (
+  bucket: R2Bucket,
+  key: string,
+): Promise<Map<string, ActiveAsset> | null> => {
+  try {
+    const manifest = await readJson<unknown>(bucket, key)
+    if (
+      !manifest ||
+      typeof manifest !== 'object' ||
+      (manifest as {schema_version?: unknown}).schema_version !== 1 ||
+      !Array.isArray((manifest as {files?: unknown}).files)
+    ) return null
+
+    const approved = new Map<string, ActiveAsset>()
+    for (const value of (manifest as {files: unknown[]}).files) {
+      if (!value || typeof value !== 'object') return null
+      const file = value as Partial<ActiveAsset>
+      if (
+        typeof file.path !== 'string' ||
+        !safeAssetPath(file.path) ||
+        typeof file.sha256 !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(file.sha256) ||
+        typeof file.mime !== 'string' ||
+        expectedAssetMime(file.path) !== file.mime ||
+        approved.has(file.path)
+      ) return null
+      approved.set(file.path, file as ActiveAsset)
+    }
+    return approved
+  } catch {
+    return null
+  }
+}
+
+const sha256 = async (bytes: ArrayBuffer): Promise<string> => {
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('')
 }
 
 app.get('/api/books/:bookId/assets/*', async (c) => {
   const bookId = c.req.param('bookId')
   const prefix = `/api/books/${bookId}/assets/`
-  const assetPath = decodeURIComponent(new URL(c.req.url).pathname.slice(prefix.length))
+  let assetPath: string
+  try {
+    assetPath = decodeURIComponent(new URL(c.req.url).pathname.slice(prefix.length))
+  } catch {
+    return unknownAsset(c)
+  }
+  if (!safeAssetPath(assetPath)) return unknownAsset(c)
+  const manifest = await activeAssets(
+    c.env.NOTES_BUCKET,
+    r2Key(c.env, bookId, '_asset-manifest.json'),
+  )
+  const approved = manifest?.get(assetPath)
+  if (!approved) return unknownAsset(c)
+
   const object = await getObject(
     c.env.NOTES_BUCKET,
     r2Key(c.env, bookId, 'assets', assetPath),
   )
 
-  if (!object) return c.json({error: {message: 'unknown asset'}}, 404)
+  if (!object) return unknownAsset(c)
+  const bytes = await object.arrayBuffer()
+  if (await sha256(bytes) !== approved.sha256) return unknownAsset(c)
 
-  const extension = assetPath.split('.').pop()?.toLowerCase() || ''
-
-  return new Response(object.body, {
+  return new Response(bytes, {
     headers: {
-      ...cacheHeaders,
-      'Content-Type':
-        object.httpMetadata?.contentType ||
-        assetContentTypes[extension] ||
-        'application/octet-stream',
+      ...assetHeaders,
+      'Content-Type': approved.mime,
       ETag: object.httpEtag,
       'X-Content-Type-Options': 'nosniff',
     },

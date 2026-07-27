@@ -1,0 +1,374 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+
+const CLI = new URL("./validate-sections.mjs", import.meta.url);
+
+function normalizedQuote(value) {
+  return value.replace(/\r\n?/g, "\n").replace(/\s+/gu, " ").trim();
+}
+
+function quoteHash(value) {
+  return createHash("sha256").update(normalizedQuote(value)).digest("hex");
+}
+
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), "validate-sections-"));
+  const sourceRoot = join(root, "source");
+  const sectionRoot = join(root, "sections");
+  mkdirSync(sourceRoot);
+  mkdirSync(sectionRoot);
+
+  const sourceFile = "book_001_chapter.md";
+  const quote = "The map is not the territory.";
+  writeFileSync(
+    join(sourceRoot, sourceFile),
+    `---\ntitle: Chapter One\nchapter_index: 1\n---\n\n# Chapter One\n\n${quote}\n`,
+  );
+
+  const manifestPath = join(root, "source-manifest.json");
+  writeFileSync(
+    manifestPath,
+    `${JSON.stringify({
+      schema_version: 1,
+      source_root: sourceRoot,
+      files: [{
+        path: sourceFile,
+        chapter_index: 1,
+        title: "Chapter One",
+      }],
+    }, null, 2)}\n`,
+  );
+
+  const sectionPath = join(sectionRoot, "01-section.json");
+  const evidence = {
+    file: sourceFile,
+    chapter_index: 1,
+    section: "Chapter One",
+    quote,
+    quote_sha256: quoteHash(quote),
+  };
+  const section = {
+    concepts: [{
+      name: "Map and Territory",
+      snippet: "Representations simplify reality.",
+      synthesis: "[[Map]] differs from [[Territory]] in important ways.",
+      key_examples: [{
+        label: "The map warning",
+        setup: "The source states the distinction directly.",
+        quote,
+        chapter_ref: "Chapter 1: Chapter One, on representation",
+        source: evidence,
+      }],
+      why_it_matters: "It limits [[Model]] use and encourages [[Error Correction]].",
+      source_chapters: [1],
+    }],
+    threads: [{
+      name: "Models Must Remain Correctable",
+      snippet: "Models fail when mistaken for reality.",
+      claim: "Useful models remain open to correction.",
+      points: [{
+        label: "Representations remain partial",
+        concept_links: ["Map and Territory"],
+        text: "[[Map and Territory]] explains why every model omits detail.",
+        quote,
+        chapter_ref: "Chapter 1: Chapter One, on representation",
+        source: evidence,
+      }],
+      source_chapters: [1],
+    }],
+  };
+  writeFileSync(sectionPath, `${JSON.stringify(section, null, 2)}\n`);
+
+  const imageManifestPath = join(root, "image-manifest.json");
+  const imageRecord = {
+    asset: "chapter-01/diagram.png",
+    alt: { en: "A map contrasts a simplified model with its territory" },
+    caption: { en: "The chapter's central distinction rendered as a diagram." },
+    placement: "after-synthesis",
+    kind: "editorial-diagram",
+    provenance: "Diagram created for this Infinity Notes edition",
+    rights: "Copyright the edition author; licensed for publication",
+  };
+  writeFileSync(imageManifestPath, `${JSON.stringify({
+    schema_version: 1,
+    asset_root: join(root, "assets"),
+    files: [{
+      path: imageRecord.asset,
+      sha256: "c".repeat(64),
+      bytes: 24,
+      mime: "image/png",
+      width: 2,
+      height: 3,
+      provenance: imageRecord.provenance,
+      rights: imageRecord.rights,
+      publishable: true,
+    }],
+  }, null, 2)}\n`);
+
+  return {
+    imageManifestPath,
+    imageRecord,
+    manifestPath,
+    section,
+    sectionPath,
+    sectionRoot,
+  };
+}
+
+function run(f) {
+  return spawnSync(
+    process.execPath,
+    [CLI.pathname, "--manifest", f.manifestPath, "--dir", f.sectionRoot],
+    { encoding: "utf8" },
+  );
+}
+
+function runWithImages(f, language = "en") {
+  return spawnSync(
+    process.execPath,
+    [
+      CLI.pathname,
+      "--manifest", f.manifestPath,
+      "--dir", f.sectionRoot,
+      "--image-manifest", f.imageManifestPath,
+      "--language", language,
+    ],
+    { encoding: "utf8" },
+  );
+}
+
+function writeSection(f, mutate) {
+  const section = structuredClone(f.section);
+  mutate(section);
+  writeFileSync(f.sectionPath, `${JSON.stringify(section, null, 2)}\n`);
+}
+
+test("accepts rich section records whose evidence matches the source", () => {
+  const f = fixture();
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /1 section file.*validated/i);
+});
+
+test("rejects empty or noncanonical thread strands", () => {
+  for (const strands of [
+    [],
+    ["quantum"],
+    ["quantum physics", "quantum physics"],
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      section.threads[0].strands = strands;
+    });
+    const result = run(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /thread strands/i);
+  }
+});
+
+test("rejects evidence that names an unknown source file", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].key_examples[0].source.file = "missing.md";
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /unknown source file.*missing\.md/i);
+});
+
+test("rejects a source chapter mismatch", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].points[0].source.chapter_index = 2;
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /chapter_index 2.*manifest.*1/i);
+});
+
+test("requires a non-empty section locator", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].key_examples[0].source.section = " ";
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /missing source section/i);
+});
+
+test("rejects a quotation that is absent from the source", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    const example = section.concepts[0].key_examples[0];
+    example.quote = "A synthesized sentence.";
+    example.source.quote = example.quote;
+    example.source.quote_sha256 = quoteHash(example.quote);
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /quote not found in source/i);
+});
+
+test("rejects a quotation hash mismatch", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].points[0].source.quote_sha256 = "0".repeat(64);
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /quote_sha256 mismatch/i);
+});
+
+test("rejects evidence whose quote differs from the rendered quote", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].key_examples[0].source.quote = "Different quote.";
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /rendered quote does not match source\.quote/i);
+});
+
+test("rejects legacy string thread points and insufficient inline links", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].points = ["A legacy point"];
+    section.concepts[0].synthesis = "No links here.";
+  });
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /fewer than 2 inline links/i);
+  assert.match(result.stderr, /legacy string point/i);
+});
+
+test("accepts a localized image record reconciled with the image manifest", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].images = [f.imageRecord];
+  });
+
+  const result = runWithImages(f);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("requires an image manifest and language whenever section images exist", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.concepts[0].images = [f.imageRecord];
+  });
+
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /image manifest.*language.*required/i);
+});
+
+test("rejects missing and unsafe image assets", () => {
+  for (const [asset, expected] of [
+    ["missing.png", /unknown image asset.*missing\.png/i],
+    ["../escape.png", /unsafe image asset/i],
+    ["https://example.com/figure.png", /unsafe image asset/i],
+    ["data:image/png;base64,AAAA", /unsafe image asset/i],
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      section.concepts[0].images = [{ ...f.imageRecord, asset }];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, expected);
+  }
+});
+
+test("requires useful localized alt and caption fields", () => {
+  for (const mutate of [
+    (image) => { image.alt.en = "diagram"; },
+    (image) => { delete image.alt.en; },
+    (image) => { image.caption.en = " "; },
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      const image = structuredClone(f.imageRecord);
+      mutate(image);
+      section.concepts[0].images = [image];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /localized (alt|caption)/i);
+  }
+});
+
+test("rejects image placement, kind, provenance, and rights drift", () => {
+  for (const [field, value, expected] of [
+    ["placement", "before-title", /invalid concept placement/i],
+    ["kind", "decorative", /invalid image kind/i],
+    ["provenance", "Invented source", /provenance.*does not match/i],
+    ["rights", "Probably fair use", /rights.*does not match/i],
+  ]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      section.concepts[0].images = [{ ...structuredClone(f.imageRecord), [field]: value }];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, expected);
+  }
+});
+
+test("uses thread-specific image placements", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].images = [{
+      ...f.imageRecord,
+      placement: "after-argument",
+      kind: "source-figure",
+    }];
+  });
+  assert.equal(runWithImages(f).status, 0);
+
+  writeSection(f, (section) => {
+    section.threads[0].images = [{
+      ...f.imageRecord,
+      placement: "after-synthesis",
+    }];
+  });
+  const result = runWithImages(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /invalid thread placement/i);
+});
+
+test("rejects an image manifest entry without explicit publication approval", () => {
+  const f = fixture();
+  const manifest = JSON.parse(readFileSync(f.imageManifestPath, "utf8"));
+  manifest.files[0].publishable = false;
+  writeFileSync(f.imageManifestPath, JSON.stringify(manifest));
+  writeSection(f, (section) => {
+    section.concepts[0].images = [f.imageRecord];
+  });
+
+  const result = runWithImages(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /not approved for publication/i);
+});
+
+test("rejects multiline image text before Markdown generation", () => {
+  for (const field of ["alt", "caption", "provenance", "rights"]) {
+    const f = fixture();
+    writeSection(f, (section) => {
+      const image = structuredClone(f.imageRecord);
+      if (field === "alt" || field === "caption") {
+        image[field].en += "\nInjected Markdown";
+      } else {
+        image[field] += "\nInjected Markdown";
+      }
+      section.concepts[0].images = [image];
+    });
+    const result = runWithImages(f);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /multiline image text/i);
+  }
+});
