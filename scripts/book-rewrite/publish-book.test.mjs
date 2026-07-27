@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -83,4 +83,41 @@ test("refuses public assets without an explicit rights manifest", () => {
   });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /assets exist but no image manifest/i);
+});
+
+test("apply initializes a missing recovery marker while preserving fail-closed preview inventory", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  const manifest = join(root, "source-manifest.json");
+  writeFileSync(manifest, "{}\n");
+  const log = join(root, "calls.log");
+  const wrangler = join(root, "wrangler");
+  const curl = join(root, "curl");
+  writeFileSync(wrangler, `#!/usr/bin/env bash
+printf '%s\\n' "$*" >> "$CALL_LOG"
+if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then printf '[]\\n'; exit 0; fi
+if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then echo 'The specified key does not exist.' >&2; exit 1; fi
+`);
+  writeFileSync(curl, "#!/usr/bin/env bash\nexit 0\n");
+  chmodSync(wrangler, 0o755);
+  chmodSync(curl, 0o755);
+  const result = spawnSync("bash", [uploader, "fixture", "--apply"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      CALL_LOG: log,
+      WRANGLER_BIN: wrangler,
+      CURL_BIN: curl,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: "bucket",
+      INFINITY_NOTES_R2_PREFIX: "books",
+      INFINITY_NOTES_WORKER_URL: "https://worker.invalid",
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(readFileSync(log, "utf8"), /put --remote bucket\/books\/fixture\/_upload-pending-prune\.json/);
 });
