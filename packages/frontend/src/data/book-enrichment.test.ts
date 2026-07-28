@@ -115,6 +115,35 @@ describe('toPresentationBooks', () => {
 
     expect(raw).toEqual(snapshot)
   })
+
+  it('suppresses the legacy Age record when both language editions are available', () => {
+    const legacyAge: BookMeta = {
+      id: 'age-of-thinking',
+      title: 'The Age of Thinking',
+      authors: ['Kim Yong-kyu'],
+      description: 'The retained legacy edition route.',
+      noteCount: 33,
+    }
+    const raw = enrichBooks([legacyAge, ageKorean, ageEnglish])
+
+    const presented = toPresentationBooks(raw)
+
+    expect(presented).toHaveLength(1)
+    expect(presented[0]).toMatchObject({
+      id: 'age-of-thinking-en',
+      presentationGroupId: 'age-of-thinking',
+      editions: [
+        {label: 'EN', bookId: 'age-of-thinking-en'},
+        {label: '한국어', bookId: 'age-of-thinking-ko'},
+      ],
+    })
+    expect(
+      presented[0].editions?.some(
+        (edition) => edition.bookId === 'age-of-thinking',
+      ),
+    ).toBe(false)
+    expect(raw.map((book) => book.id)).toContain('age-of-thinking')
+  })
 })
 
 describe('published catalog curation', () => {

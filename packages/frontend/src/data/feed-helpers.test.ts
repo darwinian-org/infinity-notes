@@ -83,6 +83,13 @@ describe('matchScore', () => {
     const presented = toPresentationBooks(
       enrichBooks([
         {
+          id: 'age-of-thinking',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'The retained legacy edition route.',
+          noteCount: 33,
+        },
+        {
           id: 'age-of-thinking-en',
           title: 'The Age of Thinking',
           authors: ['Kim Yong-kyu'],
@@ -256,6 +263,13 @@ describe('selectEditorialRecommendation', () => {
   it('resolves a presentation group schedule entry to its English-primary book', () => {
     const presented = toPresentationBooks(
       enrichBooks([
+        {
+          id: 'age-of-thinking',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'The retained legacy edition route.',
+          noteCount: 33,
+        },
         {
           id: 'age-of-thinking-en',
           title: 'The Age of Thinking',

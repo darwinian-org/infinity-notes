@@ -44,6 +44,7 @@ interface PresentationGroupDefinition {
   id: string
   primaryBookId: string
   editions: readonly PresentationEdition[]
+  suppressedAliases?: readonly string[]
 }
 
 export const PRESENTATION_GROUPS: readonly PresentationGroupDefinition[] = [
@@ -54,6 +55,7 @@ export const PRESENTATION_GROUPS: readonly PresentationGroupDefinition[] = [
       {label: 'EN', bookId: 'age-of-thinking-en'},
       {label: '한국어', bookId: 'age-of-thinking-ko'},
     ],
+    suppressedAliases: ['age-of-thinking'],
   },
 ]
 
@@ -331,15 +333,22 @@ export function toPresentationBooks(
   books: EnrichedBook[],
 ): PresentationBook[] {
   const byId = new Map(books.map((book) => [book.id, book]))
-  const groupByEditionId = new Map(
+  const groupByMemberId = new Map(
     PRESENTATION_GROUPS.flatMap((group) =>
-      group.editions.map((edition) => [edition.bookId, group] as const),
+      [
+        ...group.editions.map(
+          (edition) => [edition.bookId, group] as const,
+        ),
+        ...(group.suppressedAliases ?? []).map(
+          (bookId) => [bookId, group] as const,
+        ),
+      ],
     ),
   )
   const emittedGroups = new Set<string>()
 
   return books.flatMap((book) => {
-    const group = groupByEditionId.get(book.id)
+    const group = groupByMemberId.get(book.id)
     if (!group) return [book]
 
     const primary = byId.get(group.primaryBookId)
