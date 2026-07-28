@@ -140,10 +140,13 @@ describe('HomePage', () => {
       name: /Open Sapiens/i,
     })
     await user.click(sapiensCovers[0])
-    const drawer = await screen.findByRole('complementary', {
-      name: /Sapiens.*details/i,
-    })
+    const drawer = await screen.findByRole('dialog', {name: /Sapiens/i})
     expect(drawer).toHaveAttribute('aria-roledescription', 'bottom sheet')
+    expect(drawer).toHaveAttribute('aria-modal', 'true')
+    expect(drawer).toHaveAttribute(
+      'aria-labelledby',
+      within(drawer).getByRole('heading', {name: /Sapiens/i}).id,
+    )
     expect(drawer.querySelector('.feed-sheet-handle')).toBeInTheDocument()
     expect(drawer.querySelector('.feed-trail')).not.toBeInTheDocument()
     expect(
@@ -155,6 +158,66 @@ describe('HomePage', () => {
     expect(
       within(drawer).getByRole('link', {name: /Read the Book/i}),
     ).toHaveAttribute('href', '/books/sapiens')
+  })
+
+  it('moves focus into the sheet and wraps keyboard navigation within it', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    const trigger = (await screen.findAllByRole('button', {
+      name: /Open Sapiens/i,
+    }))[0]
+
+    await user.click(trigger)
+
+    const sheet = await screen.findByRole('dialog', {name: /Sapiens/i})
+    const close = within(sheet).getByRole('button', {name: /Close details/i})
+    const last = within(sheet).getByRole('button', {
+      name: /Homo Deus: A Brief History of Tomorrow/i,
+    })
+    expect(close).toHaveFocus()
+
+    await user.tab({shift: true})
+    expect(last).toHaveFocus()
+    await user.tab()
+    expect(close).toHaveFocus()
+  })
+
+  it('restores trigger focus and makes the mounted exit sheet inert', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    const trigger = (await screen.findAllByRole('button', {
+      name: /Open Sapiens/i,
+    }))[0]
+    await user.click(trigger)
+    const sheet = await screen.findByRole('dialog', {name: /Sapiens/i})
+
+    await user.keyboard('{Escape}')
+
+    expect(trigger).toHaveFocus()
+    expect(sheet).toHaveAttribute('aria-hidden', 'true')
+    expect(sheet).toHaveAttribute('inert')
+    await user.tab({shift: true})
+    expect(sheet.contains(document.activeElement)).toBe(false)
+  })
+
+  it('restores the opening trigger when the close control dismisses the sheet', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    const trigger = (await screen.findAllByRole('button', {
+      name: /Open Sapiens/i,
+    }))[0]
+    await user.click(trigger)
+    const sheet = await screen.findByRole('dialog', {name: /Sapiens/i})
+
+    await user.click(
+      within(sheet).getByRole('button', {name: /Close details/i}),
+    )
+
+    expect(trigger).toHaveFocus()
+    expect(sheet).toHaveAttribute('inert')
   })
 
   it('filters into a results grid when the user searches', async () => {
@@ -233,9 +296,7 @@ describe('HomePage', () => {
       within(shelf).getByRole('button', {name: '한국어 edition'}),
     )
 
-    const drawer = await screen.findByRole('complementary', {
-      name: '생각의 시대 details',
-    })
+    const drawer = await screen.findByRole('dialog', {name: '생각의 시대'})
     expect(
       within(drawer).getByRole('link', {name: /Read the Book/i}),
     ).toHaveAttribute('href', '/books/age-of-thinking-ko')
