@@ -2,7 +2,13 @@
 // ABOUTME: Pinned dates and seeded book sets verify deterministic browse behaviour.
 
 import {describe, expect, it} from 'vitest'
-import {dailyBook, feedRelated, matchScore, yearNum} from './feed-helpers'
+import {
+  dailyBook,
+  feedRelated,
+  matchScore,
+  selectEditorialRecommendation,
+  yearNum,
+} from './feed-helpers'
 import type {EnrichedBook} from './book-enrichment'
 
 const mkBook = (over: Partial<EnrichedBook>): EnrichedBook => ({
@@ -91,6 +97,66 @@ describe('dailyBook', () => {
 
   it('returns null when no books are available', () => {
     expect(dailyBook([], new Date())).toBeNull()
+  })
+})
+
+describe('selectEditorialRecommendation', () => {
+  const books = [
+    mkBook({id: 'sapiens'}),
+    mkBook({id: 'nexus'}),
+    mkBook({id: 'great-mental-models'}),
+  ]
+  const schedule = [
+    {
+      startsOn: '2026-07-01',
+      endsOn: '2026-07-14',
+      bookId: 'sapiens',
+      reason: 'See how shared stories scale cooperation.',
+    },
+    {
+      startsOn: '2026-07-15',
+      endsOn: '2026-07-28',
+      bookId: 'nexus',
+      reason: 'Examine the information networks shaping truth.',
+    },
+  ]
+
+  it('selects the ordered entry for its explicit calendar window', () => {
+    expect(
+      selectEditorialRecommendation(
+        books,
+        schedule,
+        new Date('2026-07-14T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'sapiens'}, reason: schedule[0].reason})
+    expect(
+      selectEditorialRecommendation(
+        books,
+        schedule,
+        new Date('2026-07-15T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}, reason: schedule[1].reason})
+  })
+
+  it('falls back to the first available scheduled book when the active book is absent', () => {
+    expect(
+      selectEditorialRecommendation(
+        books.filter((book) => book.id !== 'nexus'),
+        schedule,
+        new Date('2026-07-20T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'sapiens'}, reason: schedule[0].reason})
+  })
+
+  it('preserves the editorial reason attached to the selected entry', () => {
+    const recommendation = selectEditorialRecommendation(
+      books,
+      schedule,
+      new Date('2026-07-20T12:00:00Z'),
+    )
+    expect(recommendation?.reason).toBe(
+      'Examine the information networks shaping truth.',
+    )
   })
 })
 

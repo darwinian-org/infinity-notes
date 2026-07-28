@@ -4,14 +4,15 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {fetchBooks} from '../api/client'
 import {
+  EDITORIAL_ROTATION,
   enrichBooks,
   getCluster,
   type EnrichedBook,
 } from '../data/book-enrichment'
 import {
-  dailyBook,
   feedRelated,
   matchScore,
+  selectEditorialRecommendation,
 } from '../data/feed-helpers'
 import {FeedTopBar} from '../components/feed/feed-topbar'
 import {FeedHero} from '../components/feed/feed-hero'
@@ -50,7 +51,10 @@ export const HomePage: React.FC = () => {
     return m
   }, [books])
 
-  const featured = useMemo(() => dailyBook(books), [books])
+  const recommendation = useMemo(
+    () => selectEditorialRecommendation(books, EDITORIAL_ROTATION),
+    [books],
+  )
   const selBook = selectedId ? byId.get(selectedId) ?? null : null
 
   const openBook = useCallback(
@@ -149,12 +153,13 @@ export const HomePage: React.FC = () => {
             </div>
           )}
         </div>
-      ) : featured ? (
+      ) : recommendation ? (
         <>
           <FeedHero
-            book={featured}
-            hue={hueOf(featured)}
-            clusterShort={shortOf(featured)}
+            book={recommendation.book}
+            hue={hueOf(recommendation.book)}
+            clusterShort={shortOf(recommendation.book)}
+            editorialReason={recommendation.reason}
             onOpen={openBook}
             onSurprise={surprise}
           />

@@ -3,6 +3,18 @@
 
 import type {EnrichedBook} from './book-enrichment'
 
+export interface EditorialRotationEntry {
+  startsOn: string
+  endsOn: string
+  bookId: string
+  reason: string
+}
+
+export interface EditorialRecommendation {
+  book: EnrichedBook
+  reason: string
+}
+
 export function yearNum(year: string): number {
   const digits = year.match(/\d+/)?.[0]
   if (!digits) return 0
@@ -34,6 +46,28 @@ export function dailyBook(
   const yearStart = new Date(date.getFullYear(), 0, 0)
   const doy = Math.floor((date.getTime() - yearStart.getTime()) / 86_400_000)
   return books[doy % books.length]
+}
+
+export function selectEditorialRecommendation(
+  books: EnrichedBook[],
+  schedule: readonly EditorialRotationEntry[],
+  date: Date = new Date(),
+): EditorialRecommendation | null {
+  if (!books.length || !schedule.length) return null
+
+  const byId = new Map(books.map((book) => [book.id, book]))
+  const day = date.toISOString().slice(0, 10)
+  const active = schedule.find(
+    (entry) => entry.startsOn <= day && day <= entry.endsOn,
+  )
+  const selected = active && byId.get(active.bookId)
+  if (selected) return {book: selected, reason: active.reason}
+
+  for (const entry of schedule) {
+    const fallback = byId.get(entry.bookId)
+    if (fallback) return {book: fallback, reason: entry.reason}
+  }
+  return null
 }
 
 export function feedRelated(

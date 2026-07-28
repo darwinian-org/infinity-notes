@@ -2,6 +2,7 @@
 // ABOUTME: Frontend overlay until the worker can ship the same fields inside BookMeta.
 
 import type {BookMeta} from '@infinity-notes/note-processor'
+import type {EditorialRotationEntry} from './feed-helpers'
 
 export interface ClusterDef {
   id: string
@@ -48,6 +49,48 @@ export const PUBLISHED_CATALOG_IDS = [
   'square-and-tower',
   'mastra-guidebook',
 ] as const
+
+// A deliberate, calendar-based recommendation sequence. The selector is pure
+// and does not use visitors' behavior; unavailable scheduled books fall back
+// to the first available entry in this editorial order.
+export const EDITORIAL_ROTATION: readonly EditorialRotationEntry[] = [
+  {
+    startsOn: '2026-07-28',
+    endsOn: '2026-08-10',
+    bookId: 'age-of-thinking',
+    reason: 'Return to five Greek tools that still shape how we reason.',
+  },
+  {
+    startsOn: '2026-08-11',
+    endsOn: '2026-08-24',
+    bookId: 'nexus',
+    reason: 'Examine how information networks determine what a society can know.',
+  },
+  {
+    startsOn: '2026-08-25',
+    endsOn: '2026-09-07',
+    bookId: 'great-mental-models',
+    reason: 'Build a richer latticework for seeing one problem from many angles.',
+  },
+  {
+    startsOn: '2026-09-08',
+    endsOn: '2026-09-21',
+    bookId: 'sapiens',
+    reason: 'See how shared stories let strangers cooperate at civilizational scale.',
+  },
+  {
+    startsOn: '2026-09-22',
+    endsOn: '2026-10-05',
+    bookId: 'fabric-of-reality',
+    reason: 'Follow the explanatory threads linking knowledge, nature, and progress.',
+  },
+  {
+    startsOn: '2026-10-06',
+    endsOn: '2026-10-19',
+    bookId: 'capital',
+    reason: 'Make the social machinery of value and accumulation visible again.',
+  },
+]
 
 export const CLUSTERS: ClusterDef[] = [
   {

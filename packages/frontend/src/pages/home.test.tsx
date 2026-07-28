@@ -59,6 +59,14 @@ describe('HomePage', () => {
     ).toBeInTheDocument()
   })
 
+  it('shows the stable editorial rationale for the featured recommendation', async () => {
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    expect(
+      await screen.findByText(/Editor's note:/i),
+    ).toBeInTheDocument()
+  })
+
   it('renders cluster rows for clusters that have books', async () => {
     mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
     renderHome()

@@ -8,6 +8,7 @@ interface Props {
   book: EnrichedBook
   hue: number
   clusterShort: string
+  editorialReason: string
   onOpen: (book: EnrichedBook) => void
   onSurprise: () => void
 }
@@ -16,6 +17,7 @@ export const FeedHero: React.FC<Props> = ({
   book,
   hue,
   clusterShort,
+  editorialReason,
   onOpen,
   onSurprise,
 }) => {
@@ -32,6 +34,9 @@ export const FeedHero: React.FC<Props> = ({
           <b>{book.title}</b> &nbsp;·&nbsp; {book.authors.join(', ')}
           {book.year ? ` · ${book.year}` : ''} &nbsp;·&nbsp; {book.clusterName}
         </div>
+        <p className="feed-hero-reason">
+          <b>Editor&apos;s note:</b> {editorialReason}
+        </p>
         <div className="feed-hero-actions">
           <button
             className="feed-btn feed-btn-solid"
