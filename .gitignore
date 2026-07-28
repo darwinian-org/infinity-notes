@@ -21,6 +21,19 @@ examples/*
 !examples/README.md
 !examples/demo-basic/
 !examples/demo-basic/**
+# Age of Thinking has two independently published public books. Keep only the
+# small publication descriptors and launcher tracked; notes, source material,
+# and generated image bytes remain private.
+!examples/age-of-thinking/
+examples/age-of-thinking/*
+!examples/age-of-thinking/README.md
+!examples/age-of-thinking/upload.sh
+!examples/age-of-thinking/en/
+examples/age-of-thinking/en/*
+!examples/age-of-thinking/en/meta.json
+!examples/age-of-thinking/ko/
+examples/age-of-thinking/ko/*
+!examples/age-of-thinking/ko/meta.json
 
 .dev.vars
 **/.dev.vars

@@ -1,0 +1,158 @@
+import assert from "node:assert/strict";
+import { chmodSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+
+const uploader = new URL("./publish-book.sh", import.meta.url).pathname;
+
+test("dry run inventories public notes and activates an empty asset set without network tools", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes", "concepts"), { recursive: true });
+  mkdirSync(join(root, "notes", "source"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "notes", "concepts", "Useful.md"), "# Useful\n");
+  writeFileSync(join(root, "notes", "source", "Private.md"), "# Private\n");
+  writeFileSync(join(root, "assets", ".gitkeep"), "");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  writeFileSync(join(root, "image-manifest.json"), '{"schema_version":1,"files":[]}\n');
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, INFINITY_NOTES_BOOK_DIR: root, INFINITY_NOTES_IMAGE_MANIFEST: join(root, "image-manifest.json") },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /UPLOAD dry-run\/books\/fixture\/notes\/Welcome\.md/);
+  assert.doesNotMatch(result.stdout, /Private\.md/);
+  assert.match(result.stdout, /ASSET ACTIVATION.*0 approved assets/);
+  assert.doesNotMatch(result.stdout + result.stderr, /wrangler|curl/i);
+});
+
+test("apply rejects missing explicit deployment configuration before network access", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  const result = spawnSync("bash", [uploader, "fixture", "--apply"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, INFINITY_NOTES_BOOK_DIR: root },
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /requires explicit INFINITY_NOTES_BUCKET/);
+});
+
+test("apply rejects an unreadable source manifest before contacting R2", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  const manifest = join(root, "source-manifest.json");
+  writeFileSync(manifest, "not json\n");
+  const result = spawnSync("bash", [uploader, "fixture", "--apply", "--bootstrap"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      PATH: `${dirname(process.execPath)}:/usr/bin:/bin`,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: "bucket",
+      INFINITY_NOTES_R2_PREFIX: "books",
+      INFINITY_NOTES_WORKER_URL: "https://worker.invalid",
+    },
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /source manifest is not valid JSON/);
+  assert.doesNotMatch(result.stderr, /wrangler/);
+});
+
+test("refuses public assets without an explicit rights manifest", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  writeFileSync(join(root, "assets", "unreviewed.jpg"), "not-an-image");
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, INFINITY_NOTES_BOOK_DIR: root },
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /assets exist but no image manifest/i);
+});
+
+test("dry run accepts an explicitly approved cover asset", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture","coverImage":"assets/cover.png"}\n');
+  writeFileSync(join(root, "assets", "cover.png"), "approved cover bytes");
+  writeFileSync(join(root, "image-manifest.json"), JSON.stringify({
+    schema_version: 1,
+    files: [{
+      path: "cover.png",
+      sha256: "1a26e2069888527ed71dfc43456fc42b67b5688397801161ba7566ae988e0e81",
+      bytes: 20,
+      mime: "image/png",
+      publishable: true,
+    }],
+  }));
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_IMAGE_MANIFEST: join(root, "image-manifest.json"),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /ASSET dry-run\/books\/fixture\/assets\/cover\.png/);
+  assert.match(result.stdout, /ASSET ACTIVATION: 1 approved assets/);
+});
+
+test("apply initializes a missing recovery marker while preserving fail-closed preview inventory", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  const manifest = join(root, "source-manifest.json");
+  writeFileSync(manifest, "{}\n");
+  const log = join(root, "calls.log");
+  const wrangler = join(root, "wrangler");
+  const curl = join(root, "curl");
+  writeFileSync(wrangler, `#!/usr/bin/env bash
+printf '%s\\n' "$*" >> "$CALL_LOG"
+if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then printf '[]\\n'; exit 0; fi
+if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then
+  echo 'wrangler 4.0.0' >&2
+  printf '\\033[31mThe specified key does not exist.\\033[0m\\n' >&2
+  exit 1
+fi
+`);
+  writeFileSync(curl, "#!/usr/bin/env bash\nexit 0\n");
+  chmodSync(wrangler, 0o755);
+  chmodSync(curl, 0o755);
+  const result = spawnSync("bash", [uploader, "fixture", "--apply"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      CALL_LOG: log,
+      WRANGLER_BIN: wrangler,
+      CURL_BIN: curl,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: "bucket",
+      INFINITY_NOTES_R2_PREFIX: "books",
+      INFINITY_NOTES_WORKER_URL: "https://worker.invalid",
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(readFileSync(log, "utf8"), /put --remote bucket\/books\/fixture\/_upload-pending-prune\.json/);
+});
