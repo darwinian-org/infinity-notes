@@ -87,6 +87,28 @@ describe('HomePage', () => {
     ).toBeInTheDocument()
   })
 
+  it('links the featured recommendation directly to reading and chat', async () => {
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+
+    const hero = await screen.findByRole('region', {
+      name: /Perspective of the day/i,
+    })
+    expect(
+      within(hero).getByRole('link', {name: 'Read the Book'}),
+    ).toHaveAttribute('href', '/books/sapiens')
+    expect(within(hero).getByRole('link', {name: 'Chat'})).toHaveAttribute(
+      'href',
+      '/books/sapiens?chat=1',
+    )
+    expect(
+      within(hero).queryByRole('button', {name: /Open the belief/i}),
+    ).not.toBeInTheDocument()
+    expect(
+      within(hero).queryByRole('button', {name: /Surprise me/i}),
+    ).not.toBeInTheDocument()
+  })
+
   it('renders cluster rows for clusters that have books', async () => {
     mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
     renderHome()

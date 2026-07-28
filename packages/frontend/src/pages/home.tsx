@@ -187,7 +187,6 @@ export const HomePage: React.FC = () => {
             clusterShort={shortOf(recommendation.book)}
             editorialReason={recommendation.reason}
             onOpen={openBook}
-            onSurprise={surprise}
           />
           <div className="feed-rows">
             {becauseRow.length > 0 && lastOpened ? (

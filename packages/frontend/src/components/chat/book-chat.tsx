@@ -15,10 +15,15 @@ import {ChatComposer} from './chat-composer'
 interface Props {
   bookId: string
   starterQuestions?: string[]
+  initiallyOpen?: boolean
 }
 
-export const BookChat: React.FC<Props> = ({bookId, starterQuestions = []}) => {
-  const [open, setOpen] = useState(false)
+export const BookChat: React.FC<Props> = ({
+  bookId,
+  starterQuestions = [],
+  initiallyOpen = false,
+}) => {
+  const [open, setOpen] = useState(initiallyOpen)
   const isDesktop = useMediaQuery('(min-width: 768px)')
   const navigate = useNavigate()
   const {messages, sendMessage, status, stop} = useChat({chat: getBookChat(bookId)})

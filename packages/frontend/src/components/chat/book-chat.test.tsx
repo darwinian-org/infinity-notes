@@ -26,4 +26,21 @@ describe('BookChat', () => {
     await userEvent.click(screen.getByRole('button', {name: /close chat/i}))
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
+
+  it('can start open and remains dismissible', async () => {
+    render(
+      <MemoryRouter>
+        <BookChat bookId="hofstadter" initiallyOpen />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('textbox')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', {name: /close chat/i}))
+
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {name: /chat about this book/i}),
+    ).toBeInTheDocument()
+  })
 })
