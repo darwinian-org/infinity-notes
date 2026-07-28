@@ -436,6 +436,107 @@ async function archiveInventory(epubBytes) {
   return { members, byName, byBasename };
 }
 
+function xmlAttributes(markup) {
+  const attributes = new Map();
+  for (const match of markup.matchAll(/\s([A-Za-z_:][A-Za-z0-9_.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+    attributes.set(match[1].toLocaleLowerCase("en-US"), match[2] ?? match[3] ?? "");
+  }
+  return attributes;
+}
+
+function resolveArchiveHref(href, fromMember, archive) {
+  if (typeof href !== "string") return null;
+  const withoutFragment = href.split("#", 1)[0].split("?", 1)[0];
+  if (!withoutFragment) return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(withoutFragment).normalize("NFC");
+  } catch {
+    return null;
+  }
+  if (decoded.includes("\\") || decoded.startsWith("/") || /^[A-Za-z]:/.test(decoded)) {
+    return null;
+  }
+  const candidate = posix.normalize(posix.join(posix.dirname(fromMember), decoded));
+  if (candidate === ".." || candidate.startsWith("../") || candidate.startsWith("/")) return null;
+  return archive.byName.get(candidate) ?? null;
+}
+
+async function privateCoverCandidates(archive) {
+  const container = archive.byName.get("META-INF/container.xml");
+  if (!container) return [];
+  const containerXml = await container.entry.async("text");
+  const rootfile = [...containerXml.matchAll(/<rootfile\b[^>]*>/gi)]
+    .map((match) => xmlAttributes(match[0]).get("full-path"))
+    .find(Boolean);
+  if (!rootfile) return [];
+  const opf = archive.byName.get(rootfile.normalize("NFC"));
+  if (!opf) return [];
+
+  const opfXml = await opf.entry.async("text");
+  const manifestItems = new Map();
+  for (const match of opfXml.matchAll(/<item\b[^>]*>/gi)) {
+    const attributes = xmlAttributes(match[0]);
+    const id = attributes.get("id");
+    const href = attributes.get("href");
+    if (!id || !href) continue;
+    const member = resolveArchiveHref(href, opf.member, archive);
+    if (!member) continue;
+    manifestItems.set(id, { member, properties: attributes.get("properties") ?? "" });
+  }
+
+  const candidates = [];
+  const add = (member, evidence, priority) => {
+    if (!member) return;
+    candidates.push({ member: member.member, entry: member.entry, evidence, priority });
+  };
+  for (const match of opfXml.matchAll(/<meta\b[^>]*>/gi)) {
+    const attributes = xmlAttributes(match[0]);
+    if (attributes.get("name")?.toLocaleLowerCase("en-US") !== "cover") continue;
+    add(manifestItems.get(attributes.get("content"))?.member, "opf-meta-cover", 2);
+  }
+  for (const item of manifestItems.values()) {
+    if (/\bcover-image\b/i.test(item.properties)) {
+      add(item.member, "opf-cover-image-property", 1);
+    }
+  }
+
+  const coverPages = [];
+  for (const match of opfXml.matchAll(/<reference\b[^>]*>/gi)) {
+    const attributes = xmlAttributes(match[0]);
+    if (attributes.get("type")?.toLocaleLowerCase("en-US") !== "cover") continue;
+    const page = resolveArchiveHref(attributes.get("href"), opf.member, archive);
+    if (page) coverPages.push(page);
+  }
+  for (const page of coverPages) {
+    const markup = await page.entry.async("text");
+    for (const match of markup.matchAll(/<img\b[^>]*>/gi)) {
+      const image = resolveArchiveHref(xmlAttributes(match[0]).get("src"), page.member, archive);
+      if (image) add(image, "cover-page-markup", 3);
+    }
+  }
+
+  const merged = new Map();
+  for (const candidate of candidates) {
+    const current = merged.get(candidate.member);
+    if (!current) {
+      merged.set(candidate.member, {
+        member: candidate.member,
+        entry: candidate.entry,
+        priority: candidate.priority,
+        evidence: [candidate.evidence],
+      });
+      continue;
+    }
+    current.priority = Math.min(current.priority, candidate.priority);
+    if (!current.evidence.includes(candidate.evidence)) current.evidence.push(candidate.evidence);
+  }
+  return [...merged.values()]
+    .map((candidate) => ({ ...candidate, evidence: candidate.evidence.sort() }))
+    .sort((left, right) => left.priority - right.priority || left.member.localeCompare(right.member))
+    .map(({ member, entry, evidence }, index) => ({ member, entry, evidence, rank: index + 1 }));
+}
+
 function resolveMember({ reference, epubMember, archive, sourcePath, line }) {
   const decoded = decodeReference(reference, sourcePath, line);
   if (epubMember) {
@@ -585,6 +686,7 @@ export async function extractEpubImages(options) {
   assertNoSymlinkWithin(privateRoot, privateRoot);
   assertNoSymlinkWithin(privateRoot, output);
   const archive = await archiveInventory(epubBytes);
+  const coverCandidates = await privateCoverCandidates(archive);
   const occurrences = [];
 
   for (const file of source.files) {
@@ -615,32 +717,45 @@ export async function extractEpubImages(options) {
   }
   if (occurrences.length === 0) throw new Error("no Markdown image references found");
 
+  const recordsToExtract = new Map();
+  for (const occurrence of occurrences) recordsToExtract.set(occurrence.member, occurrence.entry);
+  for (const candidate of coverCandidates) {
+    recordsToExtract.set(candidate.member, candidate.entry);
+  }
+
+  const coverByMember = new Map(coverCandidates.map((candidate) => [candidate.member, candidate]));
   const memberRecords = new Map();
-  for (const occurrence of occurrences) {
-    if (memberRecords.has(occurrence.member)) continue;
-    const bytes = await occurrence.entry.async("nodebuffer");
+  for (const [member, entry] of recordsToExtract) {
+    if (!entry) throw new Error(`cover candidate has no archive entry: ${member}`);
+    const bytes = await entry.async("nodebuffer");
     const inspected = inspectImage(bytes);
     if (inspected.unsupported) {
-      throw new Error(`${occurrence.member}: ${inspected.unsupported}`);
+      throw new Error(`${member}: ${inspected.unsupported}`);
     }
-    const expected = expectedMimeForPath(occurrence.member);
+    const expected = expectedMimeForPath(member);
     if (!expected) {
-      throw new Error(`${occurrence.member}: unsupported image extension for ${inspected.mime}`);
+      throw new Error(`${member}: unsupported image extension for ${inspected.mime}`);
     }
     if (expected !== inspected.mime) {
       throw new Error(
-        `${occurrence.member}: extension does not match detected ${inspected.mime}`,
+        `${member}: extension does not match detected ${inspected.mime}`,
       );
     }
     const hash = sha256(bytes);
-    memberRecords.set(occurrence.member, {
-      member: occurrence.member,
-      path: safeOutputName(occurrence.member, hash, inspected.mime),
+    const cover = coverByMember.get(member);
+    memberRecords.set(member, {
+      member,
+      path: safeOutputName(member, hash, inspected.mime),
       sha256: hash,
       bytes: bytes.length,
       mime: inspected.mime,
       ...(inspected.width ? { width: inspected.width } : {}),
       ...(inspected.height ? { height: inspected.height } : {}),
+      candidate_role: cover ? "cover" : "figure",
+      ...(cover ? {
+        candidate_rank: cover.rank,
+        candidate_evidence: cover.evidence,
+      } : {}),
       publishable: false,
       rights_status: "review-required",
       content: bytes,
@@ -679,6 +794,7 @@ export async function extractEpubImages(options) {
     },
     asset_count: assets.length,
     occurrence_count: cleanOccurrences.length,
+    cover_candidates: coverCandidates.map(({ member, rank, evidence }) => ({ member, rank, evidence })),
     assets: assets.map(({ content, ...asset }) => asset),
     occurrences: cleanOccurrences,
   };

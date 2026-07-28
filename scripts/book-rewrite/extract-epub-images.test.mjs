@@ -197,6 +197,99 @@ test("extracts only real referenced images with deterministic occurrence provena
   assert.deepEqual(readdirSync(join(f.privateRoot, "files")).sort(), firstFiles);
 });
 
+test("privately ranks OPF and cover-page images ahead of ordinary figures", async () => {
+  const f = await fixture({
+    members: {
+      "META-INF/container.xml": `<?xml version="1.0"?>
+<container><rootfiles><rootfile full-path="OEBPS/content.opf"/></rootfiles></container>`,
+      "OEBPS/content.opf": `<package><metadata><meta name="cover" content="cover-art"/></metadata>
+<manifest>
+  <item id="cover-art" href="Images/metadata-cover.jpg" media-type="image/jpeg"/>
+  <item id="cover-page" href="Text/cover.xhtml" media-type="application/xhtml+xml"/>
+</manifest>
+<guide><reference type="cover" href="Text/cover.xhtml"/></guide></package>`,
+      "OEBPS/Text/cover.xhtml": `<html><body><img src="../Images/page-cover.png" alt="Cover page"/></body></html>`,
+      "OEBPS/Images/metadata-cover.jpg": jpeg(50, 80),
+      "OEBPS/Images/page-cover.png": png(40, 60),
+      "OEBPS/Images/diagram.png": png(),
+    },
+    sources: {
+      "chapter.md": `---
+epub_member: OEBPS/Text/chapter.xhtml
+---
+![Diagram](../Images/diagram.png)
+`,
+    },
+  });
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+
+  const manifest = JSON.parse(readFileSync(f.output, "utf8"));
+  assert.deepEqual(
+    manifest.assets.map(({ member, candidate_role, candidate_rank, candidate_evidence }) => ({
+      member,
+      candidate_role,
+      ...(candidate_rank ? { candidate_rank } : {}),
+      ...(candidate_evidence ? { candidate_evidence } : {}),
+    })),
+    [
+      { member: "OEBPS/Images/diagram.png", candidate_role: "figure" },
+      {
+        member: "OEBPS/Images/metadata-cover.jpg",
+        candidate_role: "cover",
+        candidate_rank: 1,
+        candidate_evidence: ["opf-meta-cover"],
+      },
+      {
+        member: "OEBPS/Images/page-cover.png",
+        candidate_role: "cover",
+        candidate_rank: 2,
+        candidate_evidence: ["cover-page-markup"],
+      },
+    ],
+  );
+  assert.deepEqual(manifest.cover_candidates, [
+    {
+      member: "OEBPS/Images/metadata-cover.jpg",
+      rank: 1,
+      evidence: ["opf-meta-cover"],
+    },
+    {
+      member: "OEBPS/Images/page-cover.png",
+      rank: 2,
+      evidence: ["cover-page-markup"],
+    },
+  ]);
+  for (const asset of manifest.assets) assert.equal(asset.publishable, false);
+});
+
+test("prefers an EPUB 3 cover-image manifest property deterministically", async () => {
+  const f = await fixture({
+    members: {
+      "META-INF/container.xml": `<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>`,
+      "book.opf": `<package><manifest>
+<item id="cover" href="images/cover.png" properties="cover-image"/>
+</manifest></package>`,
+      "images/cover.png": png(30, 40),
+      "images/diagram.png": png(),
+    },
+    sources: { "chapter.md": "![Diagram](images/diagram.png)\n" },
+  });
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(readFileSync(f.output, "utf8"));
+  assert.deepEqual(manifest.cover_candidates, [{
+    member: "images/cover.png",
+    rank: 1,
+    evidence: ["opf-cover-image-property"],
+  }]);
+  assert.equal(
+    manifest.assets.find((asset) => asset.member === "images/cover.png").candidate_role,
+    "cover",
+  );
+});
+
 test("uses a unique NFC-normalized basename fallback without source member metadata", async () => {
   const f = await fixture({
     members: { "EPUB/Images/Café.png": png() },
