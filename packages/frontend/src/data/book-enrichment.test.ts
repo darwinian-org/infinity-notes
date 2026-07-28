@@ -10,6 +10,7 @@ import {
   enrichBook,
   enrichBooks,
   getCluster,
+  toPresentationBooks,
 } from './book-enrichment'
 
 const sapiens: BookMeta = {
@@ -66,6 +67,53 @@ describe('enrichBooks', () => {
     const order = [unknownBook, sapiens]
     const enriched = enrichBooks(order)
     expect(enriched.map((b) => b.id)).toEqual(['made-up-book-id', 'sapiens'])
+  })
+})
+
+describe('toPresentationBooks', () => {
+  const ageEnglish: BookMeta = {
+    id: 'age-of-thinking-en',
+    title: 'The Age of Thinking',
+    authors: ['Kim Yong-kyu'],
+    description: 'Five Greek tools for thinking clearly.',
+    noteCount: 33,
+  }
+  const ageKorean: BookMeta = {
+    id: 'age-of-thinking-ko',
+    title: '생각의 시대',
+    authors: ['김용규'],
+    description: '은유와 원리, 문법으로 생각하는 법.',
+    noteCount: 33,
+  }
+
+  it('represents the Age language editions as one English-primary card', () => {
+    const unrelated = enrichBook(sapiens)
+    const raw = [unrelated, enrichBook(ageKorean), enrichBook(ageEnglish)]
+
+    const presented = toPresentationBooks(raw)
+
+    expect(presented.map((book) => book.id)).toEqual([
+      'sapiens',
+      'age-of-thinking-en',
+    ])
+    expect(presented[1]).toMatchObject({
+      id: 'age-of-thinking-en',
+      title: 'The Age of Thinking',
+      editions: [
+        {label: 'EN', bookId: 'age-of-thinking-en'},
+        {label: '한국어', bookId: 'age-of-thinking-ko'},
+      ],
+    })
+    expect(presented[0]).toBe(unrelated)
+  })
+
+  it('does not mutate either raw edition', () => {
+    const raw = [enrichBook(ageEnglish), enrichBook(ageKorean)]
+    const snapshot = structuredClone(raw)
+
+    toPresentationBooks(raw)
+
+    expect(raw).toEqual(snapshot)
   })
 })
 

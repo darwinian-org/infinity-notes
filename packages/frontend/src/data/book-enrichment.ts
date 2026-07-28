@@ -29,6 +29,34 @@ export interface EnrichedBook extends BookMeta {
   kindred: string[]
 }
 
+export interface PresentationEdition {
+  label: string
+  bookId: string
+}
+
+export interface PresentationBook extends EnrichedBook {
+  presentationGroupId?: string
+  editions?: readonly PresentationEdition[]
+  presentationSearchText?: string
+}
+
+interface PresentationGroupDefinition {
+  id: string
+  primaryBookId: string
+  editions: readonly PresentationEdition[]
+}
+
+export const PRESENTATION_GROUPS: readonly PresentationGroupDefinition[] = [
+  {
+    id: 'age-of-thinking',
+    primaryBookId: 'age-of-thinking-en',
+    editions: [
+      {label: 'EN', bookId: 'age-of-thinking-en'},
+      {label: '한국어', bookId: 'age-of-thinking-ko'},
+    ],
+  },
+]
+
 export const UNCATEGORIZED_CLUSTER_ID = 'uncategorized'
 
 // Keep this list explicit: a newly deployed book should receive editorial
@@ -286,4 +314,51 @@ export function enrichBook(book: BookMeta): EnrichedBook {
 
 export function enrichBooks(books: BookMeta[]): EnrichedBook[] {
   return books.map(enrichBook)
+}
+
+function searchableBookText(book: EnrichedBook): string {
+  return [
+    book.title,
+    book.authors.join(' '),
+    book.description,
+    book.essence,
+    book.synthesis,
+    book.clusterName,
+  ].join(' ')
+}
+
+export function toPresentationBooks(
+  books: EnrichedBook[],
+): PresentationBook[] {
+  const byId = new Map(books.map((book) => [book.id, book]))
+  const groupByEditionId = new Map(
+    PRESENTATION_GROUPS.flatMap((group) =>
+      group.editions.map((edition) => [edition.bookId, group] as const),
+    ),
+  )
+  const emittedGroups = new Set<string>()
+
+  return books.flatMap((book) => {
+    const group = groupByEditionId.get(book.id)
+    if (!group) return [book]
+
+    const primary = byId.get(group.primaryBookId)
+    if (!primary) return [book]
+    if (emittedGroups.has(group.id)) return []
+    emittedGroups.add(group.id)
+
+    const availableEditions = group.editions.filter((edition) =>
+      byId.has(edition.bookId),
+    )
+    const editionBooks = availableEditions.map(
+      (edition) => byId.get(edition.bookId)!,
+    )
+
+    return [{
+      ...primary,
+      presentationGroupId: group.id,
+      editions: availableEditions,
+      presentationSearchText: editionBooks.map(searchableBookText).join(' '),
+    }]
+  })
 }

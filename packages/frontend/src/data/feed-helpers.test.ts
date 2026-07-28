@@ -9,7 +9,11 @@ import {
   selectEditorialRecommendation,
   yearNum,
 } from './feed-helpers'
-import type {EnrichedBook} from './book-enrichment'
+import {
+  enrichBooks,
+  toPresentationBooks,
+  type EnrichedBook,
+} from './book-enrichment'
 
 const mkBook = (over: Partial<EnrichedBook>): EnrichedBook => ({
   id: 'x',
@@ -73,6 +77,47 @@ describe('matchScore', () => {
   it('returns false when query is empty', () => {
     expect(matchScore(book, '')).toBe(false)
     expect(matchScore(book, '   ')).toBe(false)
+  })
+
+  it('matches either Age edition while returning one presentation result', () => {
+    const presented = toPresentationBooks(
+      enrichBooks([
+        {
+          id: 'age-of-thinking-en',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'Five Greek tools for clear thought.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-ko',
+          title: '생각의 시대',
+          authors: ['김용규'],
+          description: '은유와 원리로 생각하는 법.',
+          noteCount: 33,
+        },
+        {
+          id: 'sapiens',
+          title: 'Sapiens',
+          authors: ['Yuval Noah Harari'],
+          description: 'A history of humankind.',
+          noteCount: 88,
+        },
+      ]),
+    )
+
+    expect(
+      presented.filter((candidate) => matchScore(candidate, 'Thinking')),
+    ).toHaveLength(1)
+    expect(
+      presented.filter((candidate) => matchScore(candidate, '생각의 시대')),
+    ).toHaveLength(1)
+    expect(
+      presented.filter((candidate) => matchScore(candidate, '은유')),
+    ).toHaveLength(1)
+    expect(
+      presented.filter((candidate) => matchScore(candidate, 'Sapiens')),
+    ).toHaveLength(1)
   })
 })
 

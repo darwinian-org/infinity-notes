@@ -1,7 +1,7 @@
 // ABOUTME: Browse-feed utilities — year parsing, search, daily pick, kindred relation.
 // ABOUTME: Pure functions kept independent of React so they can be tested in isolation.
 
-import type {EnrichedBook} from './book-enrichment'
+import type {EnrichedBook, PresentationBook} from './book-enrichment'
 
 export interface EditorialRotationEntry {
   startsOn: string
@@ -22,7 +22,7 @@ export function yearNum(year: string): number {
   return /bce/i.test(year) ? -n : n
 }
 
-export function matchScore(book: EnrichedBook, query: string): boolean {
+export function matchScore(book: PresentationBook, query: string): boolean {
   const q = query.trim().toLowerCase()
   if (!q) return false
   const hay = [
@@ -32,6 +32,7 @@ export function matchScore(book: EnrichedBook, query: string): boolean {
     book.synthesis,
     book.description,
     book.clusterName,
+    book.presentationSearchText ?? '',
   ]
     .join(' ')
     .toLowerCase()
