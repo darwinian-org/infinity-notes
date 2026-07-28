@@ -41,12 +41,19 @@ export const BookCover: React.FC<CoverProps> = ({
         style={{width, height, background: coverFaceColor(hue)}}
       >
         {showCoverImage ? (
-          <img
-            className="feed-cover-image"
-            src={assetUrl(book.id, book.coverImage!)}
-            alt={`Cover of ${book.title}`}
-            onError={() => setCoverFailed(true)}
-          />
+          <>
+            <img
+              className="feed-cover-image"
+              src={assetUrl(book.id, book.coverImage!)}
+              alt={`Cover of ${book.title}`}
+              onError={() => setCoverFailed(true)}
+            />
+            <div className="feed-cover-image-lockup">
+              <div className="feed-cover-image-title">{book.title}</div>
+              <div className="feed-cover-image-author">{book.authors.join(', ')}</div>
+              {book.year ? <div className="feed-cover-image-year">{book.year}</div> : null}
+            </div>
+          </>
         ) : (
           <>
             <div className="feed-cover-frame" />

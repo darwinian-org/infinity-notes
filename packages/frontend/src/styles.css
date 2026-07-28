@@ -356,7 +356,45 @@ body,
   height: 100%;
   object-fit: cover;
 }
-.feed-cover:hover .feed-cover-face,
+.feed-cover-image-lockup {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 38px 13px 12px;
+  background: linear-gradient(0deg, rgba(12, 10, 7, 0.92) 0%, rgba(12, 10, 7, 0.64) 58%, transparent 100%);
+  color: var(--cream);
+  pointer-events: none;
+}
+.feed-cover-image-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.feed-cover-image-author {
+  margin-top: 5px;
+  font-family: var(--feed-body);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.2;
+}
+.feed-cover-image-year {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  opacity: 0.74;
+}
+@media (hover: hover) and (pointer: fine) {
+  .feed-cover:hover .feed-cover-face {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 14px rgba(24, 22, 18, 0.18),
+      0 22px 50px rgba(24, 22, 18, 0.22);
+  }
+}
 .feed-cover:focus-visible .feed-cover-face {
   transform: translateY(-8px);
   box-shadow: 0 8px 14px rgba(24, 22, 18, 0.18),
@@ -420,9 +458,15 @@ body,
   transition: opacity 0.26s;
   pointer-events: none;
 }
-.feed-cover:hover .feed-cover-essence,
 .feed-cover:focus-visible .feed-cover-essence {
   opacity: 1;
+  z-index: 2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .feed-cover:hover .feed-cover-essence {
+    opacity: 1;
+    z-index: 2;
+  }
 }
 .feed-cover-essence p {
   font-family: var(--feed-body);
@@ -770,17 +814,8 @@ body,
   }
 }
 
-/* Touch devices never get :hover; surface the tagline by default and drop
-   the row hover-arrows in favour of native swipe + a right-edge fade. */
+/* Touch devices use native swipe and a right-edge fade instead of row arrows. */
 @media (hover: none) {
-  .feed-cover-essence {
-    opacity: 1;
-    background: linear-gradient(
-      0deg,
-      rgba(12, 10, 7, 0.78) 0%,
-      rgba(12, 10, 7, 0.05) 70%
-    );
-  }
   .feed-row-arrow {
     display: none;
   }

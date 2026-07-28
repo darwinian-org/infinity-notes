@@ -22,7 +22,7 @@ const book = (coverImage?: string): EnrichedBook => ({
 
 const renderCover = (coverImage?: string) => {
   const onOpen = vi.fn()
-  render(
+  const view = render(
     <BookCover
       book={book(coverImage)}
       hue={352}
@@ -30,7 +30,7 @@ const renderCover = (coverImage?: string) => {
       onOpen={onOpen}
     />,
   )
-  return {onOpen}
+  return {onOpen, ...view}
 }
 
 describe('BookCover', () => {
@@ -43,19 +43,31 @@ describe('BookCover', () => {
     )
   })
 
+  it('keeps the title, authors, and year visible over a declared cover image', () => {
+    const {container} = renderCover('assets/cover.jpg')
+
+    const lockup = container.querySelector('.feed-cover-image-lockup')
+    expect(lockup).toBeInTheDocument()
+    expect(lockup).toHaveTextContent('Sapiens')
+    expect(lockup).toHaveTextContent('Yuval Noah Harari')
+    expect(lockup).toHaveTextContent('2011')
+  })
+
   it('keeps the typographic face when no cover image is declared', () => {
-    renderCover()
+    const {container} = renderCover()
 
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(container.querySelector('.feed-cover-image-lockup')).not.toBeInTheDocument()
     expect(screen.getByText('Sapiens')).toBeInTheDocument()
   })
 
   it('falls back to the typographic face when the cover image fails', () => {
-    renderCover('assets/cover.jpg')
+    const {container} = renderCover('assets/cover.jpg')
 
     fireEvent.error(screen.getByRole('img', {name: 'Cover of Sapiens'}))
 
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(container.querySelector('.feed-cover-image-lockup')).not.toBeInTheDocument()
     expect(screen.getByText('Sapiens')).toBeInTheDocument()
   })
 })
