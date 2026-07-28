@@ -89,6 +89,18 @@ describe('HomePage', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('uses topical shelves only, without duplicate chronological rows', async () => {
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    await screen.findByRole('heading', {name: /Society & Power/i})
+    expect(
+      screen.queryByRole('heading', {name: /Ancient roots/i}),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', {name: /The contemporary shelf/i}),
+    ).not.toBeInTheDocument()
+  })
+
   it('opens the drawer with belief and synthesis when a cover is clicked', async () => {
     const user = userEvent.setup()
     mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])

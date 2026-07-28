@@ -12,25 +12,19 @@ import {
   dailyBook,
   feedRelated,
   matchScore,
-  yearNum,
 } from '../data/feed-helpers'
 import {FeedTopBar} from '../components/feed/feed-topbar'
 import {FeedHero} from '../components/feed/feed-hero'
 import {ClusterRow, BookCover} from '../components/feed/feed-cover-row'
 import {FeedDrawer} from '../components/feed/feed-drawer'
 
-const ROW_ORDER: ReadonlyArray<string | '__ancient' | '__contemporary'> = [
+const ROW_ORDER: ReadonlyArray<string> = [
   'mind-models',
   'society-power',
   'science-reality',
   'meaning-life',
   'economy-value',
-  '__ancient',
-  '__contemporary',
 ]
-
-const ANCIENT_CUTOFF = 1600
-const CONTEMPORARY_CUTOFF = 2000
 
 const hueOf = (book: EnrichedBook): number =>
   getCluster(book.cluster)?.hue ?? 24
@@ -102,41 +96,7 @@ export const HomePage: React.FC = () => {
   )
 
   const rows = useMemo(() => {
-    const ancient = books
-      .filter((b) => {
-        const n = yearNum(b.year)
-        return n !== 0 && n < ANCIENT_CUTOFF
-      })
-      .sort((a, z) => yearNum(a.year) - yearNum(z.year))
-    const contemporary = books
-      .filter((b) => yearNum(b.year) >= CONTEMPORARY_CUTOFF)
-      .sort((a, z) => yearNum(z.year) - yearNum(a.year))
-
     return ROW_ORDER.flatMap((id) => {
-      if (id === '__ancient') {
-        return ancient.length
-          ? [
-              {
-                key: 'ancient',
-                label: 'Ancient roots',
-                blurb: 'the oldest still-living ideas',
-                books: ancient,
-              },
-            ]
-          : []
-      }
-      if (id === '__contemporary') {
-        return contemporary.length
-          ? [
-              {
-                key: 'contemporary',
-                label: 'The contemporary shelf',
-                blurb: 'minds of our own century',
-                books: contemporary,
-              },
-            ]
-          : []
-      }
       const cluster = getCluster(id)
       if (!cluster) return []
       const bucket = books.filter((b) => b.cluster === id)

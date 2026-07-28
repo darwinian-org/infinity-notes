@@ -30,6 +30,25 @@ export interface EnrichedBook extends BookMeta {
 
 export const UNCATEGORIZED_CLUSTER_ID = 'uncategorized'
 
+// Keep this list explicit: a newly deployed book should receive editorial
+// curation here before it appears in the main topical shelves.
+export const PUBLISHED_CATALOG_IDS = [
+  'sapiens',
+  'homo-deus',
+  'nexus',
+  'fabric-of-reality',
+  'surfaces-and-essences',
+  'great-mental-models',
+  'narrative-and-numbers',
+  'age-of-thinking',
+  'age-of-thinking-ko',
+  'age-of-thinking-en',
+  'a-world-appears',
+  'capital',
+  'square-and-tower',
+  'mastra-guidebook',
+] as const
+
 export const CLUSTERS: ClusterDef[] = [
   {
     id: 'mind-models',
@@ -189,6 +208,14 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
       'Niall Ferguson reads history through the tension between informal networks and formal hierarchies. From the Reformation to the internet, neither form wins permanently; power changes as each exploits the weaknesses of the other.',
     year: '2017',
     kindred: ['nexus', 'sapiens', 'homo-deus'],
+  },
+  'mastra-guidebook': {
+    cluster: 'mind-models',
+    essence: 'A practical guide to building capable AI agents with clear tools and memory.',
+    synthesis:
+      'The Mastra guidebook frames agent systems as a discipline of explicit models, tools, memory, and evaluation. It turns the vague idea of an AI assistant into a set of design choices that can be inspected and improved.',
+    year: '2025',
+    kindred: ['great-mental-models', 'homo-deus', 'surfaces-and-essences'],
   },
 }
 

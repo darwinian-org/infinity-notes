@@ -5,6 +5,7 @@ import {describe, expect, it} from 'vitest'
 import type {BookMeta} from '@infinity-notes/note-processor'
 import {
   CLUSTERS,
+  PUBLISHED_CATALOG_IDS,
   UNCATEGORIZED_CLUSTER_ID,
   enrichBook,
   enrichBooks,
@@ -69,7 +70,7 @@ describe('enrichBooks', () => {
 })
 
 describe('published catalog curation', () => {
-  const publishedCatalogIds = [
+  const expectedPublishedCatalogIds = [
     'sapiens',
     'homo-deus',
     'nexus',
@@ -83,7 +84,12 @@ describe('published catalog curation', () => {
     'a-world-appears',
     'capital',
     'square-and-tower',
+    'mastra-guidebook',
   ]
+
+  it('records the complete currently-published catalog explicitly', () => {
+    expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
+  })
 
   it('assigns every published catalog book to one approved topical shelf', () => {
     const approvedShelves = new Set([
@@ -94,7 +100,7 @@ describe('published catalog curation', () => {
       'economy-value',
     ])
 
-    for (const id of publishedCatalogIds) {
+    for (const id of expectedPublishedCatalogIds) {
       const enriched = enrichBook({...sapiens, id})
       expect(enriched.cluster).not.toBe(UNCATEGORIZED_CLUSTER_ID)
       expect(approvedShelves.has(enriched.cluster)).toBe(true)
