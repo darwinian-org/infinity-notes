@@ -8,6 +8,8 @@ import {
   enrichBooks,
   getCluster,
   type EnrichedBook,
+  type PresentationBook,
+  toPresentationBooks,
 } from '../data/book-enrichment'
 import {
   feedRelated,
@@ -33,7 +35,7 @@ const shortOf = (book: EnrichedBook): string =>
   getCluster(book.cluster)?.short ?? 'Unsorted'
 
 export const HomePage: React.FC = () => {
-  const [books, setBooks] = useState<EnrichedBook[]>([])
+  const [rawBooks, setRawBooks] = useState<EnrichedBook[]>([])
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -41,15 +43,27 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     fetchBooks()
-      .then((raw) => setBooks(enrichBooks(raw)))
+      .then((raw) => setRawBooks(enrichBooks(raw)))
       .finally(() => setLoading(false))
   }, [])
 
   const byId = useMemo(() => {
     const m = new Map<string, EnrichedBook>()
-    books.forEach((b) => m.set(b.id, b))
+    rawBooks.forEach((b) => m.set(b.id, b))
     return m
-  }, [books])
+  }, [rawBooks])
+
+  const books = useMemo(() => toPresentationBooks(rawBooks), [rawBooks])
+
+  const presentationOf = useCallback(
+    (book: EnrichedBook): PresentationBook =>
+      books.find(
+        (candidate) =>
+          candidate.id === book.id ||
+          candidate.editions?.some((edition) => edition.bookId === book.id),
+      ) ?? book,
+    [books],
+  )
 
   const recommendation = useMemo(
     () => selectEditorialRecommendation(books, EDITORIAL_ROTATION),
@@ -70,6 +84,14 @@ export const HomePage: React.FC = () => {
     [],
   )
 
+  const openEdition = useCallback(
+    (bookId: string) => {
+      const edition = byId.get(bookId)
+      if (edition) openBook(edition)
+    },
+    [byId, openBook],
+  )
+
   const surprise = useCallback(() => {
     if (!books.length) return
     const pick = books[Math.floor(Math.random() * books.length)]
@@ -78,9 +100,9 @@ export const HomePage: React.FC = () => {
 
   const stumble = useCallback(
     (from: EnrichedBook) => {
-      const rel = feedRelated(from, books)
+      const rel = feedRelated(presentationOf(from), books)
       if (!rel.length && !books.length) return
-      const visited = new Set(trail.map((t) => t.id))
+      const visited = new Set(trail.map((t) => presentationOf(t).id))
       const fresh = rel.filter((r) => !visited.has(r.id))
       const pool = fresh.length ? fresh : rel
       const next = pool.length
@@ -88,7 +110,7 @@ export const HomePage: React.FC = () => {
         : books[Math.floor(Math.random() * books.length)]
       openBook(next)
     },
-    [books, openBook, trail],
+    [books, openBook, presentationOf, trail],
   )
 
   const close = useCallback(() => setSelectedId(null), [])
@@ -118,9 +140,12 @@ export const HomePage: React.FC = () => {
 
   const lastOpened = trail[trail.length - 1]
   const becauseRow = lastOpened
-    ? feedRelated(lastOpened, books)
+    ? feedRelated(presentationOf(lastOpened), books)
     : []
-  const drawerRelated = selBook ? feedRelated(selBook, books) : []
+  const selectedPresentation = selBook ? presentationOf(selBook) : null
+  const drawerRelated = selectedPresentation
+    ? feedRelated(selectedPresentation, books)
+    : []
 
   return (
     <div className="feed-shell">
@@ -143,6 +168,7 @@ export const HomePage: React.FC = () => {
                   hue={hueOf(b)}
                   clusterShort={shortOf(b)}
                   onOpen={openBook}
+                  onSelectEdition={openEdition}
                 />
               ))}
             </div>
@@ -173,6 +199,7 @@ export const HomePage: React.FC = () => {
                 hueOf={hueOf}
                 shortOf={shortOf}
                 onOpen={openBook}
+                onSelectEdition={openEdition}
               />
             ) : null}
             {rows.map((r) => (
@@ -184,6 +211,7 @@ export const HomePage: React.FC = () => {
                 hueOf={hueOf}
                 shortOf={shortOf}
                 onOpen={openBook}
+                onSelectEdition={openEdition}
               />
             ))}
           </div>
@@ -212,6 +240,8 @@ export const HomePage: React.FC = () => {
         onClose={close}
         onPick={openBook}
         onStumble={stumble}
+        editions={selectedPresentation?.editions}
+        onSelectEdition={openEdition}
       />
     </div>
   )

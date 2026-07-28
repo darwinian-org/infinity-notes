@@ -30,6 +30,22 @@ const homoDeus = {
   noteCount: 40,
 }
 
+const ageEnglish = {
+  id: 'age-of-thinking-en',
+  title: 'The Age of Thinking',
+  authors: ['Kim Yong-kyu'],
+  description: 'Five Greek tools for thinking clearly.',
+  noteCount: 33,
+}
+
+const ageKorean = {
+  id: 'age-of-thinking-ko',
+  title: '생각의 시대',
+  authors: ['김용규'],
+  description: '은유와 원리, 문법으로 생각하는 법.',
+  noteCount: 33,
+}
+
 const renderHome = () =>
   render(
     <MemoryRouter>
@@ -157,5 +173,59 @@ describe('HomePage', () => {
     expect(
       await screen.findByText(/No perspectives are loaded yet/i),
     ).toBeInTheDocument()
+  })
+
+  it('shows the Age language editions as one English-primary shelf card', async () => {
+    mockedFetchBooks.mockResolvedValue([sapiens, ageEnglish, ageKorean])
+    renderHome()
+
+    const shelf = await screen.findByRole('region', {name: 'Mind & Models'})
+    expect(
+      within(shelf).getAllByRole('button', {name: 'Open The Age of Thinking'}),
+    ).toHaveLength(1)
+    expect(
+      within(shelf).queryByRole('button', {name: /Open 생각의 시대/}),
+    ).not.toBeInTheDocument()
+    expect(
+      within(shelf).getByRole('button', {name: 'EN edition'}),
+    ).toBeInTheDocument()
+    expect(
+      within(shelf).getByRole('button', {name: '한국어 edition'}),
+    ).toBeInTheDocument()
+  })
+
+  it('searches both Age languages without duplicating the presentation card', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, ageEnglish, ageKorean])
+    renderHome()
+
+    await screen.findByText(/Perspective of the day/i)
+    await user.type(screen.getByPlaceholderText(/Search a belief/i), '생각의 시대')
+
+    expect(await screen.findByText(/1 matching/i)).toBeInTheDocument()
+    expect(
+      screen.getAllByRole('button', {name: 'Open The Age of Thinking'}),
+    ).toHaveLength(1)
+  })
+
+  it('opens the exact Korean edition when its language pill is selected', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, ageEnglish, ageKorean])
+    renderHome()
+
+    const shelf = await screen.findByRole('region', {name: 'Mind & Models'})
+    await user.click(
+      within(shelf).getByRole('button', {name: '한국어 edition'}),
+    )
+
+    const drawer = await screen.findByRole('complementary', {
+      name: '생각의 시대 details',
+    })
+    expect(
+      within(drawer).getByRole('link', {name: /Enter this book/i}),
+    ).toHaveAttribute('href', '/books/age-of-thinking-ko')
+    expect(
+      within(drawer).getByRole('button', {name: '한국어 edition'}),
+    ).toHaveAttribute('aria-pressed', 'true')
   })
 })

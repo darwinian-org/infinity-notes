@@ -342,6 +342,37 @@ body,
   text-align: left;
   display: block;
 }
+.feed-cover-card {
+  flex: 0 0 auto;
+}
+.feed-edition-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.feed-edition-pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.feed-edition-pill:hover,
+.feed-edition-pill:focus-visible,
+.feed-edition-pill[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.feed-drawer-editions {
+  margin-top: 14px;
+}
 .feed-cover-face {
   position: relative;
   overflow: hidden;
@@ -764,6 +795,7 @@ body,
   /* Override the hero cover's JS-set inline dimensions and font sizes so it
      doesn't dominate the viewport. !important is the simplest way to beat
      inline styles without refactoring the cover component. */
+  .feed-hero .feed-cover-card,
   .feed-hero .feed-cover {
     width: 168px !important;
   }

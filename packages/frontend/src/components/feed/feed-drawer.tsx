@@ -4,7 +4,10 @@
 import {useEffect, useState} from 'react'
 import {createPortal} from 'react-dom'
 import {Link} from 'react-router-dom'
-import type {EnrichedBook} from '../../data/book-enrichment'
+import type {
+  EnrichedBook,
+  PresentationEdition,
+} from '../../data/book-enrichment'
 import {coverFaceColor} from './feed-cover-row'
 
 interface Props {
@@ -15,6 +18,8 @@ interface Props {
   onClose: () => void
   onPick: (book: EnrichedBook) => void
   onStumble: (from: EnrichedBook) => void
+  editions?: readonly PresentationEdition[]
+  onSelectEdition?: (bookId: string) => void
 }
 
 export const FeedDrawer: React.FC<Props> = ({
@@ -25,6 +30,8 @@ export const FeedDrawer: React.FC<Props> = ({
   onClose,
   onPick,
   onStumble,
+  editions,
+  onSelectEdition,
 }) => {
   const open = book !== null
   // keep the last book mounted through the slide-out transition
@@ -88,6 +95,25 @@ export const FeedDrawer: React.FC<Props> = ({
                 {b.authors.join(', ')}
                 {b.year ? ` · ${b.year}` : ''}
               </div>
+              {editions?.length && onSelectEdition ? (
+                <div
+                  className="feed-edition-pills feed-drawer-editions"
+                  aria-label={`${b.title} languages`}
+                >
+                  {editions.map((edition) => (
+                    <button
+                      key={edition.bookId}
+                      className="feed-edition-pill"
+                      aria-label={`${edition.label} edition`}
+                      aria-pressed={edition.bookId === b.id}
+                      onClick={() => onSelectEdition(edition.bookId)}
+                      type="button"
+                    >
+                      {edition.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
 
               {b.essence ? (
                 <div className="feed-drawer-belief">

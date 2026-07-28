@@ -1,9 +1,10 @@
 // ABOUTME: Tests image-backed book covers and their typographic fallback.
 
 import {fireEvent, render, screen} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 import {BookCover} from './feed-cover-row'
-import type {EnrichedBook} from '../../data/book-enrichment'
+import type {EnrichedBook, PresentationBook} from '../../data/book-enrichment'
 
 const book = (coverImage?: string): EnrichedBook => ({
   id: 'sapiens',
@@ -69,5 +70,36 @@ describe('BookCover', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
     expect(container.querySelector('.feed-cover-image-lockup')).not.toBeInTheDocument()
     expect(screen.getByText('Sapiens')).toBeInTheDocument()
+  })
+
+  it('selects a language edition without opening the primary cover', async () => {
+    const user = userEvent.setup()
+    const onOpen = vi.fn()
+    const onSelectEdition = vi.fn()
+    const ageBook: PresentationBook = {
+      ...book('assets/cover.jpg'),
+      id: 'age-of-thinking-en',
+      title: 'The Age of Thinking',
+      editions: [
+        {label: 'EN', bookId: 'age-of-thinking-en'},
+        {label: '한국어', bookId: 'age-of-thinking-ko'},
+      ],
+    }
+
+    render(
+      <BookCover
+        book={ageBook}
+        hue={244}
+        clusterShort="Mind & Models"
+        onOpen={onOpen}
+        onSelectEdition={onSelectEdition}
+      />,
+    )
+
+    expect(screen.getByRole('button', {name: 'EN edition'})).toBeInTheDocument()
+    await user.click(screen.getByRole('button', {name: '한국어 edition'}))
+
+    expect(onSelectEdition).toHaveBeenCalledWith('age-of-thinking-ko')
+    expect(onOpen).not.toHaveBeenCalled()
   })
 })
