@@ -2,6 +2,7 @@ import {
   BookMeta,
   buildBookIndex,
   buildSearchIndex,
+  isCoverImagePath,
   parseNote,
 } from '@infinity-notes/note-processor'
 import {listAllKeys, r2Key, readJson, readText, writeJson} from './storage/r2'
@@ -18,7 +19,11 @@ export const rebuildCatalog = async (env: Env): Promise<void> => {
   const books = (
     await Promise.all(metaKeys.map((key) => readJson<BookMeta>(env.NOTES_BUCKET, key)))
   )
-    .filter((book): book is BookMeta => Boolean(book))
+    .filter(
+      (book): book is BookMeta =>
+        book !== null &&
+        (book.coverImage === undefined || isCoverImagePath(book.coverImage)),
+    )
     .sort((a, b) => a.title.localeCompare(b.title))
 
   await writeJson(env.NOTES_BUCKET, r2Key(env, '_catalog.json'), {books})
@@ -61,12 +66,20 @@ export const rebuildBook = async (
     ),
   )
 
-  const meta = await readJson<Omit<BookMeta, 'noteCount'> & {noteCount?: number}>(
+  const meta = await readJson<
+    Omit<BookMeta, 'noteCount' | 'coverImage'> & {
+      noteCount?: number
+      coverImage?: unknown
+    }
+  >(
     bucket,
     r2Key(env, bookId, 'meta.json'),
   )
 
   if (meta) {
+    if (meta.coverImage !== undefined && !isCoverImagePath(meta.coverImage)) {
+      throw new Error('invalid cover image')
+    }
     await writeJson(bucket, r2Key(env, bookId, 'meta.json'), {
       ...meta,
       noteCount: rawNotes.length,

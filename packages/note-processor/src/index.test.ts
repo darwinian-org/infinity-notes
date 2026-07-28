@@ -6,6 +6,7 @@ import {
   getBreadcrumbChain,
   getConceptPreviews,
   hydrateNote,
+  isCoverImagePath,
   loadSearchIndex,
   parseNote,
   resolveNotePath,
@@ -145,6 +146,18 @@ A second sentence.
     expect(JSON.stringify(note)).toBe(
       '{"path":"Welcome","title":"Welcome","snippet":"Start here.","markdown":"# Welcome\\n\\nStart here.","linkedFromNotes":[]}',
     )
+  })
+})
+
+describe('book cover metadata', () => {
+  it('accepts only a safe assets-relative cover path', () => {
+    expect(isCoverImagePath('assets/cover.jpg')).toBe(true)
+    expect(isCoverImagePath('assets/covers/edition-1.webp')).toBe(true)
+
+    expect(isCoverImagePath('../cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/../cover.jpg')).toBe(false)
+    expect(isCoverImagePath('https://example.com/cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets\\cover.jpg')).toBe(false)
   })
 })
 

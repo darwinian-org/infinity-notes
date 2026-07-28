@@ -212,7 +212,15 @@ app.post('/api/books/:bookId/chat', chatRoute)
 
 app.post('/api/books/:bookId/rebuild', async (c) => {
   const started = Date.now()
-  const {noteCount} = await rebuildBook(c.env, c.req.param('bookId'))
+  let noteCount: number
+  try {
+    ({noteCount} = await rebuildBook(c.env, c.req.param('bookId')))
+  } catch (error) {
+    if (error instanceof Error && error.message === 'invalid cover image') {
+      return c.json({error: {message: error.message}}, 400)
+    }
+    throw error
+  }
   clearContextCache()
 
   return c.json({

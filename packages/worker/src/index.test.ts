@@ -34,6 +34,16 @@ describe('worker API', () => {
   it('should rebuild a book into previews, hydrated notes, metadata, and catalog', async () => {
     const bucket = new FakeR2Bucket()
     await seedBook(bucket)
+    await bucket.put(
+      'books/hofstadter/meta.json',
+      JSON.stringify({
+        id: 'hofstadter',
+        title: 'Surfaces and Essences',
+        authors: ['Douglas Hofstadter', 'Emmanuel Sander'],
+        description: 'Analogy as the fuel and fire of thinking',
+        coverImage: 'assets/cover.jpg',
+      }),
+    )
 
     const response = await request('/api/books/hofstadter/rebuild', bucket, {
       method: 'POST',
@@ -60,14 +70,53 @@ describe('worker API', () => {
 
     const meta = JSON.parse(bucket.objects.get('books/hofstadter/meta.json')!)
     expect(meta.noteCount).toBe(3)
+    expect(meta.coverImage).toBe('assets/cover.jpg')
 
     const catalog = JSON.parse(bucket.objects.get('books/_catalog.json')!)
-    expect(catalog.books).toEqual([expect.objectContaining({id: 'hofstadter', noteCount: 3})])
+    expect(catalog.books).toEqual([
+      expect.objectContaining({
+        id: 'hofstadter',
+        noteCount: 3,
+        coverImage: 'assets/cover.jpg',
+      }),
+    ])
 
     const searchIndexJson = bucket.objects.get('books/hofstadter/_search_index.json')
     expect(searchIndexJson).toBeDefined()
     const searchHits = searchIndex(loadSearchIndex(searchIndexJson!), 'zeugma')
     expect(searchHits[0]).toEqual(expect.objectContaining({path: 'concepts/Zeugma'}))
+  })
+
+  it('should reject a cover image outside the book assets directory', async () => {
+    const unsafeCoverImages = [
+      '../cover.jpg',
+      'assets/../cover.jpg',
+      'https://example.com/cover.jpg',
+    ]
+
+    for (const coverImage of unsafeCoverImages) {
+      const bucket = new FakeR2Bucket()
+      await seedBook(bucket)
+      await bucket.put(
+        'books/hofstadter/meta.json',
+        JSON.stringify({
+          id: 'hofstadter',
+          title: 'Surfaces and Essences',
+          authors: [],
+          description: 'Test',
+          coverImage,
+        }),
+      )
+
+      const response = await request('/api/books/hofstadter/rebuild', bucket, {
+        method: 'POST',
+      })
+
+      expect(response.status, coverImage).toBe(400)
+      await expect(response.json()).resolves.toEqual({
+        error: {message: 'invalid cover image'},
+      })
+    }
   })
 
   it('should serve catalog, previews, concepts, and individual hydrated notes', async () => {
