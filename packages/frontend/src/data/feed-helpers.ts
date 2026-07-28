@@ -15,6 +15,18 @@ export interface EditorialRecommendation {
   reason: string
 }
 
+function indexPresentationBooks(
+  books: readonly PresentationBook[],
+): Map<string, PresentationBook> {
+  const byId = new Map(books.map((book) => [book.id, book]))
+  for (const book of books) {
+    if (book.presentationGroupId) {
+      byId.set(book.presentationGroupId, book)
+    }
+  }
+  return byId
+}
+
 export function yearNum(year: string): number {
   const digits = year.match(/\d+/)?.[0]
   if (!digits) return 0
@@ -50,13 +62,13 @@ export function dailyBook(
 }
 
 export function selectEditorialRecommendation(
-  books: EnrichedBook[],
+  books: readonly PresentationBook[],
   schedule: readonly EditorialRotationEntry[],
   date: Date = new Date(),
 ): EditorialRecommendation | null {
   if (!books.length || !schedule.length) return null
 
-  const byId = new Map(books.map((book) => [book.id, book]))
+  const byId = indexPresentationBooks(books)
   const day = date.toISOString().slice(5, 10)
   const active = schedule.find(
     (entry) => {
@@ -79,18 +91,18 @@ export function selectEditorialRecommendation(
 
 export function feedRelated(
   book: EnrichedBook,
-  allBooks: EnrichedBook[],
+  allBooks: readonly PresentationBook[],
   maxCount = 4,
-): EnrichedBook[] {
-  const byId = new Map(allBooks.map((b) => [b.id, b]))
+): PresentationBook[] {
+  const byId = indexPresentationBooks(allBooks)
   const kindred = book.kindred
     .map((id) => byId.get(id))
-    .filter((b): b is EnrichedBook => Boolean(b) && b!.id !== book.id)
+    .filter((b): b is PresentationBook => Boolean(b) && b!.id !== book.id)
   const sameCluster = allBooks.filter(
     (b) => b.cluster === book.cluster && b.id !== book.id,
   )
   const seen = new Set<string>()
-  const ordered: EnrichedBook[] = []
+  const ordered: PresentationBook[] = []
   for (const candidate of [...kindred, ...sameCluster]) {
     if (seen.has(candidate.id)) continue
     seen.add(candidate.id)

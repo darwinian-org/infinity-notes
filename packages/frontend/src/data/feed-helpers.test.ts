@@ -252,6 +252,49 @@ describe('selectEditorialRecommendation', () => {
       'Examine the information networks shaping truth.',
     )
   })
+
+  it('resolves a presentation group schedule entry to its English-primary book', () => {
+    const presented = toPresentationBooks(
+      enrichBooks([
+        {
+          id: 'age-of-thinking-en',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'Five Greek tools for clear thought.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-ko',
+          title: '생각의 시대',
+          authors: ['김용규'],
+          description: '은유와 원리로 생각하는 법.',
+          noteCount: 33,
+        },
+      ]),
+    )
+    const ageSchedule = [
+      {
+        startsOn: '2026-07-28',
+        endsOn: '2026-08-10',
+        bookId: 'age-of-thinking',
+        reason: 'Return to five Greek tools that still shape how we reason.',
+      },
+    ]
+
+    expect(
+      selectEditorialRecommendation(
+        presented,
+        ageSchedule,
+        new Date('2026-08-01T12:00:00Z'),
+      ),
+    ).toMatchObject({
+      book: {
+        id: 'age-of-thinking-en',
+        presentationGroupId: 'age-of-thinking',
+      },
+      reason: ageSchedule[0].reason,
+    })
+  })
 })
 
 describe('feedRelated', () => {
@@ -295,5 +338,38 @@ describe('feedRelated', () => {
     const orphan = mkBook({id: 'o', cluster: 'stoic', kindred: ['ghost']})
     const related = feedRelated(orphan, [orphan, ...all])
     expect(related.find((b) => b.id === 'ghost')).toBeUndefined()
+  })
+
+  it('resolves a kindred presentation-group alias to its primary book', () => {
+    const presented = toPresentationBooks(
+      enrichBooks([
+        {
+          id: 'age-of-thinking-en',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'Five Greek tools for clear thought.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-ko',
+          title: '생각의 시대',
+          authors: ['김용규'],
+          description: '은유와 원리로 생각하는 법.',
+          noteCount: 33,
+        },
+      ]),
+    )
+    const target = mkBook({
+      id: 'surfaces-and-essences',
+      cluster: 'science-reality',
+      kindred: ['age-of-thinking'],
+    })
+
+    expect(feedRelated(target, [target, ...presented])).toMatchObject([
+      {
+        id: 'age-of-thinking-en',
+        presentationGroupId: 'age-of-thinking',
+      },
+    ])
   })
 })
