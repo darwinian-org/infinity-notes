@@ -1,8 +1,9 @@
 // ABOUTME: Typographic book cover and horizontally-scrollable themed row (drag + arrows).
 // ABOUTME: Suppresses click-after-drag so dragging a row never accidentally opens a book.
 
-import {useCallback, useRef} from 'react'
+import {useCallback, useRef, useState} from 'react'
 import type {EnrichedBook} from '../../data/book-enrichment'
+import {assetUrl} from '../../helpers/asset-url'
 
 export const coverFaceColor = (hue: number): string =>
   `oklch(0.5 0.135 ${hue})`
@@ -26,6 +27,8 @@ export const BookCover: React.FC<CoverProps> = ({
 }) => {
   const titleSize = Math.round(width * 0.155)
   const authorSize = Math.round(width * 0.083)
+  const [coverFailed, setCoverFailed] = useState(false)
+  const showCoverImage = Boolean(book.coverImage) && !coverFailed
   return (
     <button
       className="feed-cover"
@@ -37,17 +40,28 @@ export const BookCover: React.FC<CoverProps> = ({
         className="feed-cover-face"
         style={{width, height, background: coverFaceColor(hue)}}
       >
-        <div className="feed-cover-frame" />
-        <div className="feed-cover-inner">
-          <div className="feed-cover-tag">{clusterShort}</div>
-          <div className="feed-cover-title" style={{fontSize: titleSize}}>
-            {book.title}
-          </div>
-          <div className="feed-cover-author" style={{fontSize: authorSize}}>
-            {book.authors.join(', ')}
-          </div>
-          {book.year ? <div className="feed-cover-year">{book.year}</div> : null}
-        </div>
+        {showCoverImage ? (
+          <img
+            className="feed-cover-image"
+            src={assetUrl(book.id, book.coverImage!)}
+            alt={`Cover of ${book.title}`}
+            onError={() => setCoverFailed(true)}
+          />
+        ) : (
+          <>
+            <div className="feed-cover-frame" />
+            <div className="feed-cover-inner">
+              <div className="feed-cover-tag">{clusterShort}</div>
+              <div className="feed-cover-title" style={{fontSize: titleSize}}>
+                {book.title}
+              </div>
+              <div className="feed-cover-author" style={{fontSize: authorSize}}>
+                {book.authors.join(', ')}
+              </div>
+              {book.year ? <div className="feed-cover-year">{book.year}</div> : null}
+            </div>
+          </>
+        )}
         {book.essence ? (
           <div className="feed-cover-essence">
             <div>
