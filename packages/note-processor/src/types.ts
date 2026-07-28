@@ -3,6 +3,9 @@ export interface NotePreview {
   title: string
   snippet: string
   type?: 'concept' | 'thread'
+  volume?: 1 | 2 | 3 | 4
+  status?: 'alias' | 'merged'
+  crossVolume?: boolean
 }
 
 export interface Note extends NotePreview {

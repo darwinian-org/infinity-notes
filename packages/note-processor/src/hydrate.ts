@@ -12,6 +12,9 @@ export const noteToNotePreview = (note: Note): NotePreview => {
   }
 
   if (note.type) preview.type = note.type
+  if (note.volume) preview.volume = note.volume
+  if (note.status) preview.status = note.status
+  if (note.crossVolume !== undefined) preview.crossVolume = note.crossVolume
 
   return preview
 }

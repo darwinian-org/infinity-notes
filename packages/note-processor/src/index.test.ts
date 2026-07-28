@@ -89,6 +89,69 @@ The concept body.
     })
   })
 
+  it('should preserve valid navigation metadata on parsed notes', () => {
+    const note = parseNote(
+      'concepts/Systems',
+      `---
+title: Systems
+type: concept
+volume: 3
+status: alias
+cross_volume: true
+---
+
+# Systems
+`,
+    )
+
+    expect(note).toMatchObject({
+      volume: 3,
+      status: 'alias',
+      crossVolume: true,
+    })
+    expect(hydrateNote(note, [note])).toMatchObject({
+      volume: 3,
+      status: 'alias',
+      crossVolume: true,
+    })
+  })
+
+  it('should ignore unsupported values while preserving an explicit false flag', () => {
+    const note = parseNote(
+      'concepts/Systems',
+      `---
+title: Systems
+type: concept
+volume: 5
+status: retired
+cross_volume: false
+---
+
+# Systems
+`,
+    )
+
+    expect(note).not.toHaveProperty('volume')
+    expect(note).not.toHaveProperty('status')
+    expect(note).toHaveProperty('crossVolume', false)
+  })
+
+  it('should reject a quoted cross-volume boolean', () => {
+    const note = parseNote(
+      'concepts/Systems',
+      `---
+title: Systems
+type: concept
+cross_volume: "false"
+---
+
+# Systems
+`,
+    )
+
+    expect(note).not.toHaveProperty('crossVolume')
+  })
+
   it('should generate a snippet from non-heading body text when frontmatter omits it', () => {
     const note = parseNote(
       'threads/Root',
@@ -299,6 +362,9 @@ Use [[Zeugma]].
       expect.objectContaining({path: 'threads/Words', type: 'thread'}),
     ])
     expect(index.previews[0]).not.toHaveProperty('markdown')
+    expect(index.previews[0]).not.toHaveProperty('volume')
+    expect(index.previews[0]).not.toHaveProperty('status')
+    expect(index.previews[0]).not.toHaveProperty('crossVolume')
     expect(index.concepts).toEqual([
       expect.objectContaining({path: 'concepts/Zeugma', type: 'concept'}),
     ])
@@ -310,5 +376,57 @@ Use [[Zeugma]].
       'concepts/Zeugma': [],
       'threads/Words': ['concepts/Zeugma'],
     })
+  })
+
+  it('should include optional navigation metadata in book previews', () => {
+    const index = buildBookIndex([
+      parseNote(
+        'concepts/Systems',
+        `---
+title: Systems
+type: concept
+volume: 3
+status: merged
+cross_volume: true
+---
+
+# Systems
+`,
+      ),
+    ])
+
+    expect(index.previews).toEqual([
+      expect.objectContaining({
+        path: 'concepts/Systems',
+        volume: 3,
+        status: 'merged',
+        crossVolume: true,
+      }),
+    ])
+  })
+
+  it('should preserve an explicit false cross-volume flag in book previews', () => {
+    const index = buildBookIndex([
+      parseNote(
+        'concepts/Systems',
+        `---
+title: Systems
+type: concept
+volume: 3
+cross_volume: false
+---
+
+# Systems
+`,
+      ),
+    ])
+
+    expect(index.previews).toEqual([
+      expect.objectContaining({
+        path: 'concepts/Systems',
+        volume: 3,
+        crossVolume: false,
+      }),
+    ])
   })
 })
