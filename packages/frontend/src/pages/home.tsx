@@ -234,7 +234,6 @@ export const HomePage: React.FC = () => {
 
       <FeedDrawer
         book={selBook}
-        trail={trail}
         related={drawerRelated}
         hueOf={hueOf}
         onClose={close}

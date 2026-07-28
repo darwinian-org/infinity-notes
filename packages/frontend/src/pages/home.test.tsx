@@ -8,9 +8,13 @@ import {afterEach, describe, expect, it, vi} from 'vitest'
 import {HomePage} from './home'
 import {fetchBooks} from '../api/client'
 
-vi.mock('../api/client', () => ({
-  fetchBooks: vi.fn(),
-}))
+vi.mock('../api/client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../api/client')>()
+  return {
+    ...actual,
+    fetchBooks: vi.fn(),
+  }
+})
 
 const mockedFetchBooks = vi.mocked(fetchBooks)
 
@@ -125,9 +129,12 @@ describe('HomePage', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('opens the drawer with belief and synthesis when a cover is clicked', async () => {
+  it('opens a cover-led bottom sheet without a breadcrumb trail', async () => {
     const user = userEvent.setup()
-    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    mockedFetchBooks.mockResolvedValue([
+      {...sapiens, coverImage: 'assets/cover.jpg'},
+      homoDeus,
+    ])
     renderHome()
     const sapiensCovers = await screen.findAllByRole('button', {
       name: /Open Sapiens/i,
@@ -136,9 +143,17 @@ describe('HomePage', () => {
     const drawer = await screen.findByRole('complementary', {
       name: /Sapiens.*details/i,
     })
+    expect(drawer).toHaveAttribute('aria-roledescription', 'bottom sheet')
+    expect(drawer.querySelector('.feed-sheet-handle')).toBeInTheDocument()
+    expect(drawer.querySelector('.feed-trail')).not.toBeInTheDocument()
+    expect(
+      within(drawer).getByRole('img', {
+        name: /Cover of Sapiens: A Brief History of Humankind/i,
+      }),
+    ).toHaveAttribute('src', '/api/books/sapiens/assets/cover.jpg')
     expect(within(drawer).getByText(/The belief/i)).toBeInTheDocument()
     expect(
-      within(drawer).getByRole('link', {name: /Enter this book/i}),
+      within(drawer).getByRole('link', {name: /Read the Book/i}),
     ).toHaveAttribute('href', '/books/sapiens')
   })
 
@@ -222,7 +237,7 @@ describe('HomePage', () => {
       name: '생각의 시대 details',
     })
     expect(
-      within(drawer).getByRole('link', {name: /Enter this book/i}),
+      within(drawer).getByRole('link', {name: /Read the Book/i}),
     ).toHaveAttribute('href', '/books/age-of-thinking-ko')
     expect(
       within(drawer).getByRole('button', {name: '한국어 edition'}),

@@ -1,4 +1,4 @@
-// ABOUTME: Right-side detail drawer — belief, synthesis, stumble button, kindred jumps.
+// ABOUTME: Bottom detail sheet — cover, belief, synthesis, stumble button, kindred jumps.
 // ABOUTME: Portaled to document.body to escape any ancestor containing-block clipping.
 
 import {useEffect, useState} from 'react'
@@ -8,11 +8,11 @@ import type {
   EnrichedBook,
   PresentationEdition,
 } from '../../data/book-enrichment'
+import {assetUrl} from '../../helpers/asset-url'
 import {coverFaceColor} from './feed-cover-row'
 
 interface Props {
   book: EnrichedBook | null
-  trail: EnrichedBook[]
   related: EnrichedBook[]
   hueOf: (book: EnrichedBook) => number
   onClose: () => void
@@ -24,7 +24,6 @@ interface Props {
 
 export const FeedDrawer: React.FC<Props> = ({
   book,
-  trail,
   related,
   hueOf,
   onClose,
@@ -36,6 +35,7 @@ export const FeedDrawer: React.FC<Props> = ({
   const open = book !== null
   // keep the last book mounted through the slide-out transition
   const [shown, setShown] = useState<EnrichedBook | null>(book)
+  const [failedCoverSrc, setFailedCoverSrc] = useState<string | null>(null)
   useEffect(() => {
     if (book) setShown(book)
   }, [book])
@@ -50,6 +50,8 @@ export const FeedDrawer: React.FC<Props> = ({
 
   const b = book ?? shown
   const accent = b ? coverFaceColor(hueOf(b)) : undefined
+  const coverSrc = b?.coverImage ? assetUrl(b.id, b.coverImage) : null
+  const showCover = Boolean(coverSrc && failedCoverSrc !== coverSrc)
 
   if (typeof document === 'undefined') return null
 
@@ -61,24 +63,15 @@ export const FeedDrawer: React.FC<Props> = ({
         aria-hidden={!open}
       />
       <aside
-        className={`feed-drawer${open ? ' open' : ''}`}
-        style={{borderLeft: accent ? `3px solid ${accent}` : 'none'}}
+        className={`feed-sheet${open ? ' open' : ''}`}
         aria-hidden={!open}
         aria-label={b ? `${b.title} details` : 'Book details'}
+        aria-roledescription="bottom sheet"
       >
         {b ? (
           <>
             <div className="feed-drawer-top">
-              <div className="feed-trail">
-                {trail.length > 1
-                  ? trail.slice(-3).map((t, i, arr) => (
-                      <span key={t.id + ':' + i} style={{display: 'inline-flex', gap: 7}}>
-                        {i > 0 ? <span>→</span> : null}
-                        {i === arr.length - 1 ? <b>{t.title}</b> : <span>{t.title}</span>}
-                      </span>
-                    ))
-                  : null}
-              </div>
+              <div className="feed-sheet-handle" aria-hidden="true" />
               <button
                 className="feed-drawer-close"
                 onClick={onClose}
@@ -87,33 +80,54 @@ export const FeedDrawer: React.FC<Props> = ({
               />
             </div>
             <div className="feed-drawer-body">
-              <div className="feed-drawer-cluster" style={{color: accent}}>
-                {b.clusterName}
-              </div>
-              <h2 className="feed-drawer-title">{b.title}</h2>
-              <div className="feed-drawer-byline">
-                {b.authors.join(', ')}
-                {b.year ? ` · ${b.year}` : ''}
-              </div>
-              {editions?.length && onSelectEdition ? (
+              <header className="feed-sheet-header">
                 <div
-                  className="feed-edition-pills feed-drawer-editions"
-                  aria-label={`${b.title} languages`}
+                  className="feed-sheet-cover"
+                  style={{background: accent}}
                 >
-                  {editions.map((edition) => (
-                    <button
-                      key={edition.bookId}
-                      className="feed-edition-pill"
-                      aria-label={`${edition.label} edition`}
-                      aria-pressed={edition.bookId === b.id}
-                      onClick={() => onSelectEdition(edition.bookId)}
-                      type="button"
-                    >
-                      {edition.label}
-                    </button>
-                  ))}
+                  {showCover ? (
+                    <img
+                      src={coverSrc!}
+                      alt={`Cover of ${b.title}`}
+                      onError={() => setFailedCoverSrc(coverSrc)}
+                    />
+                  ) : (
+                    <span aria-hidden="true">{b.title.slice(0, 1)}</span>
+                  )}
                 </div>
-              ) : null}
+                <div className="feed-sheet-heading">
+                  <div
+                    className="feed-drawer-cluster"
+                    style={{color: accent}}
+                  >
+                    {b.clusterName}
+                  </div>
+                  <h2 className="feed-drawer-title">{b.title}</h2>
+                  <div className="feed-drawer-byline">
+                    {b.authors.join(', ')}
+                    {b.year ? ` · ${b.year}` : ''}
+                  </div>
+                  {editions?.length && onSelectEdition ? (
+                    <div
+                      className="feed-edition-pills feed-drawer-editions"
+                      aria-label={`${b.title} languages`}
+                    >
+                      {editions.map((edition) => (
+                        <button
+                          key={edition.bookId}
+                          className="feed-edition-pill"
+                          aria-label={`${edition.label} edition`}
+                          aria-pressed={edition.bookId === b.id}
+                          onClick={() => onSelectEdition(edition.bookId)}
+                          type="button"
+                        >
+                          {edition.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </header>
 
               {b.essence ? (
                 <div className="feed-drawer-belief">
@@ -127,7 +141,7 @@ export const FeedDrawer: React.FC<Props> = ({
               <p className="feed-drawer-note">{b.synthesis}</p>
 
               <Link to={`/books/${b.id}`} className="feed-drawer-enter">
-                Enter this book →
+                Read the Book
               </Link>
 
               {related.length > 0 ? (
