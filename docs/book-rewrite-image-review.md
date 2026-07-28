@@ -31,6 +31,11 @@ Candidates at the same level sort by their archive member path. The manifest's
 `cover_candidates` list records the final one-based rank and the evidence that
 caused each classification. Ranking is a review aid, not approval.
 
+An EPUB with no Markdown image references may still produce a private,
+cover-only inventory when it has a valid cover candidate. Such a manifest has
+`"occurrence_count": 0`; it remains equally non-publishable. The extractor
+rejects an inventory with neither Markdown figures nor a valid cover candidate.
+
 ## Reviewer checklist
 
 For each proposed public cover or inline figure, record all of the following

@@ -290,6 +290,69 @@ test("prefers an EPUB 3 cover-image manifest property deterministically", async 
   );
 });
 
+test("ignores cover-shaped XML text in comments, CDATA, processing instructions, and declarations", async () => {
+  const f = await fixture({
+    members: {
+      "META-INF/container.xml": `<!DOCTYPE container [ <!ELEMENT rootfile ANY> ]>
+<!-- <rootfile full-path="evil.opf"/> -->
+<![CDATA[<rootfile full-path="evil.opf"/>]]>
+<?cover <rootfile full-path="evil.opf"/>?>
+<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>`,
+      "book.opf": `<!DOCTYPE package [ <!ELEMENT item ANY> ]>
+<!-- <meta name="cover" content="evil"/><reference type="cover" href="evil.xhtml"/> -->
+<![CDATA[<meta name="cover" content="evil"/><reference type="cover" href="evil.xhtml"/>]]>
+<?cover <meta name="cover" content="evil"/>?>
+<package><manifest><item id="cover-page" href="cover.xhtml"/></manifest>
+<guide><reference type="cover" href="cover.xhtml"/></guide></package>`,
+      "cover.xhtml": `<!DOCTYPE html [ <!ELEMENT img ANY> ]>
+<!-- <img src="evil.png"/> -->
+<![CDATA[<img src="evil.png"/>]]>
+<?cover <img src="evil.png"/>?>
+<html><body><img src="real.png"/></body></html>`,
+      "real.png": png(30, 40),
+      "evil.png": png(90, 90),
+      "evil.opf": `<package><manifest><item id="evil" href="evil.png" properties="cover-image"/></manifest></package>`,
+    },
+    sources: { "chapter.md": "# No Markdown figures\n" },
+  });
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(readFileSync(f.output, "utf8"));
+  assert.equal(manifest.occurrence_count, 0);
+  assert.deepEqual(manifest.cover_candidates, [{
+    member: "real.png",
+    rank: 1,
+    evidence: ["cover-page-markup"],
+  }]);
+  assert.deepEqual(manifest.assets.map((asset) => asset.member), ["real.png"]);
+});
+
+test("creates a private cover-only inventory but rejects a book with neither covers nor figures", async () => {
+  const coverOnly = await fixture({
+    members: {
+      "META-INF/container.xml": `<container><rootfiles><rootfile full-path="book.opf"/></rootfiles></container>`,
+      "book.opf": `<package><manifest><item id="cover" href="cover.png" properties="cover-image"/></manifest></package>`,
+      "cover.png": png(30, 40),
+    },
+    sources: { "chapter.md": "# Cover-only source\n" },
+  });
+  const coverResult = run(coverOnly);
+  assert.equal(coverResult.status, 0, coverResult.stderr);
+  const coverManifest = JSON.parse(readFileSync(coverOnly.output, "utf8"));
+  assert.equal(coverManifest.occurrence_count, 0);
+  assert.equal(coverManifest.asset_count, 1);
+  assert.equal(coverManifest.assets[0].candidate_role, "cover");
+  assert.equal(coverManifest.assets[0].publishable, false);
+
+  const empty = await fixture({
+    members: { "unused.png": png() },
+    sources: { "chapter.md": "# No images\n" },
+  });
+  const emptyResult = run(empty);
+  assert.notEqual(emptyResult.status, 0);
+  assert.match(emptyResult.stderr, /no Markdown image references.*cover candidates|no.*images.*cover/i);
+});
+
 test("uses a unique NFC-normalized basename fallback without source member metadata", async () => {
   const f = await fixture({
     members: { "EPUB/Images/Café.png": png() },

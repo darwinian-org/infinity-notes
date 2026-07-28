@@ -444,6 +444,77 @@ function xmlAttributes(markup) {
   return attributes;
 }
 
+function xmlTagEnd(xml, start, trackDeclarationSubset = false) {
+  let quote = null;
+  let subsetDepth = 0;
+  for (let index = start; index < xml.length; index += 1) {
+    const character = xml[index];
+    if (quote) {
+      if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+    if (trackDeclarationSubset && character === "[") {
+      subsetDepth += 1;
+      continue;
+    }
+    if (trackDeclarationSubset && character === "]" && subsetDepth > 0) {
+      subsetDepth -= 1;
+      continue;
+    }
+    if (character === ">" && subsetDepth === 0) return index;
+  }
+  return -1;
+}
+
+function* xmlStartTags(xml) {
+  let cursor = 0;
+  while (cursor < xml.length) {
+    const start = xml.indexOf("<", cursor);
+    if (start === -1) return;
+    if (xml.startsWith("<!--", start)) {
+      const end = xml.indexOf("-->", start + 4);
+      cursor = end === -1 ? xml.length : end + 3;
+      continue;
+    }
+    if (xml.startsWith("<![CDATA[", start)) {
+      const end = xml.indexOf("]]>", start + 9);
+      cursor = end === -1 ? xml.length : end + 3;
+      continue;
+    }
+    if (xml.startsWith("<?", start)) {
+      const end = xml.indexOf("?>", start + 2);
+      cursor = end === -1 ? xml.length : end + 2;
+      continue;
+    }
+    if (xml.startsWith("<!", start)) {
+      const end = xmlTagEnd(xml, start + 2, /^<!DOCTYPE\b/i.test(xml.slice(start)));
+      cursor = end === -1 ? xml.length : end + 1;
+      continue;
+    }
+    if (xml.startsWith("</", start)) {
+      const end = xmlTagEnd(xml, start + 2);
+      cursor = end === -1 ? xml.length : end + 1;
+      continue;
+    }
+    const name = xml.slice(start).match(/^<([A-Za-z_:][A-Za-z0-9_.:-]*)\b/);
+    if (!name) {
+      cursor = start + 1;
+      continue;
+    }
+    const end = xmlTagEnd(xml, start + name[0].length);
+    if (end === -1) return;
+    yield {
+      name: name[1].toLocaleLowerCase("en-US"),
+      attributes: xmlAttributes(xml.slice(start, end + 1)),
+    };
+    cursor = end + 1;
+  }
+}
+
 function resolveArchiveHref(href, fromMember, archive) {
   if (typeof href !== "string") return null;
   const withoutFragment = href.split("#", 1)[0].split("?", 1)[0];
@@ -466,8 +537,9 @@ async function privateCoverCandidates(archive) {
   const container = archive.byName.get("META-INF/container.xml");
   if (!container) return [];
   const containerXml = await container.entry.async("text");
-  const rootfile = [...containerXml.matchAll(/<rootfile\b[^>]*>/gi)]
-    .map((match) => xmlAttributes(match[0]).get("full-path"))
+  const rootfile = [...xmlStartTags(containerXml)]
+    .filter((tag) => tag.name === "rootfile")
+    .map((tag) => tag.attributes.get("full-path"))
     .find(Boolean);
   if (!rootfile) return [];
   const opf = archive.byName.get(rootfile.normalize("NFC"));
@@ -475,8 +547,9 @@ async function privateCoverCandidates(archive) {
 
   const opfXml = await opf.entry.async("text");
   const manifestItems = new Map();
-  for (const match of opfXml.matchAll(/<item\b[^>]*>/gi)) {
-    const attributes = xmlAttributes(match[0]);
+  const opfTags = [...xmlStartTags(opfXml)];
+  for (const { name, attributes } of opfTags) {
+    if (name !== "item") continue;
     const id = attributes.get("id");
     const href = attributes.get("href");
     if (!id || !href) continue;
@@ -490,8 +563,8 @@ async function privateCoverCandidates(archive) {
     if (!member) return;
     candidates.push({ member: member.member, entry: member.entry, evidence, priority });
   };
-  for (const match of opfXml.matchAll(/<meta\b[^>]*>/gi)) {
-    const attributes = xmlAttributes(match[0]);
+  for (const { name, attributes } of opfTags) {
+    if (name !== "meta") continue;
     if (attributes.get("name")?.toLocaleLowerCase("en-US") !== "cover") continue;
     add(manifestItems.get(attributes.get("content"))?.member, "opf-meta-cover", 2);
   }
@@ -502,16 +575,17 @@ async function privateCoverCandidates(archive) {
   }
 
   const coverPages = [];
-  for (const match of opfXml.matchAll(/<reference\b[^>]*>/gi)) {
-    const attributes = xmlAttributes(match[0]);
+  for (const { name, attributes } of opfTags) {
+    if (name !== "reference") continue;
     if (attributes.get("type")?.toLocaleLowerCase("en-US") !== "cover") continue;
     const page = resolveArchiveHref(attributes.get("href"), opf.member, archive);
     if (page) coverPages.push(page);
   }
   for (const page of coverPages) {
     const markup = await page.entry.async("text");
-    for (const match of markup.matchAll(/<img\b[^>]*>/gi)) {
-      const image = resolveArchiveHref(xmlAttributes(match[0]).get("src"), page.member, archive);
+    for (const { name, attributes } of xmlStartTags(markup)) {
+      if (name !== "img") continue;
+      const image = resolveArchiveHref(attributes.get("src"), page.member, archive);
       if (image) add(image, "cover-page-markup", 3);
     }
   }
@@ -715,7 +789,9 @@ export async function extractEpubImages(options) {
       });
     }
   }
-  if (occurrences.length === 0) throw new Error("no Markdown image references found");
+  if (occurrences.length === 0 && coverCandidates.length === 0) {
+    throw new Error("no Markdown image references or EPUB cover candidates found");
+  }
 
   const recordsToExtract = new Map();
   for (const occurrence of occurrences) recordsToExtract.set(occurrence.member, occurrence.entry);
