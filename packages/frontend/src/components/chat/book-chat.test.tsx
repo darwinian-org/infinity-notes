@@ -43,4 +43,42 @@ describe('BookChat', () => {
       screen.getByRole('button', {name: /chat about this book/i}),
     ).toBeInTheDocument()
   })
+
+  it('resets its open state when the routed book or initial intent changes', async () => {
+    const {rerender} = render(
+      <MemoryRouter>
+        <BookChat bookId="book-a" />
+      </MemoryRouter>,
+    )
+
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+
+    rerender(
+      <MemoryRouter>
+        <BookChat bookId="book-b" initiallyOpen />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('textbox')).toBeInTheDocument()
+
+    rerender(
+      <MemoryRouter>
+        <BookChat bookId="book-c" initiallyOpen={false} />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+
+    rerender(
+      <MemoryRouter>
+        <BookChat bookId="book-d" initiallyOpen />
+      </MemoryRouter>,
+    )
+    await userEvent.click(screen.getByRole('button', {name: /close chat/i}))
+
+    rerender(
+      <MemoryRouter>
+        <BookChat bookId="book-d" initiallyOpen />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
 })

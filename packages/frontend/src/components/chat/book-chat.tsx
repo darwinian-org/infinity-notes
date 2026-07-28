@@ -1,7 +1,7 @@
 // ABOUTME: Floating chat widget for book pages: collapsed circle bottom-left,
 // ABOUTME: expands to a panel (desktop) or bottom sheet (mobile)
 
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {useChat} from '@ai-sdk/react'
 import clsx from 'clsx'
@@ -24,6 +24,11 @@ export const BookChat: React.FC<Props> = ({
   initiallyOpen = false,
 }) => {
   const [open, setOpen] = useState(initiallyOpen)
+
+  useEffect(() => {
+    setOpen(initiallyOpen)
+  }, [bookId, initiallyOpen])
+
   const isDesktop = useMediaQuery('(min-width: 768px)')
   const navigate = useNavigate()
   const {messages, sendMessage, status, stop} = useChat({chat: getBookChat(bookId)})
