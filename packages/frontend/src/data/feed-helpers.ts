@@ -56,9 +56,15 @@ export function selectEditorialRecommendation(
   if (!books.length || !schedule.length) return null
 
   const byId = new Map(books.map((book) => [book.id, book]))
-  const day = date.toISOString().slice(0, 10)
+  const day = date.toISOString().slice(5, 10)
   const active = schedule.find(
-    (entry) => entry.startsOn <= day && day <= entry.endsOn,
+    (entry) => {
+      const start = entry.startsOn.slice(5, 10)
+      const end = entry.endsOn.slice(5, 10)
+      return start <= end
+        ? start <= day && day <= end
+        : day >= start || day <= end
+    },
   )
   const selected = active && byId.get(active.bookId)
   if (selected) return {book: selected, reason: active.reason}

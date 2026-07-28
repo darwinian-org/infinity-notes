@@ -138,6 +138,16 @@ describe('selectEditorialRecommendation', () => {
     ).toMatchObject({book: {id: 'nexus'}, reason: schedule[1].reason})
   })
 
+  it('repeats the editorial windows in later calendar years', () => {
+    expect(
+      selectEditorialRecommendation(
+        books,
+        schedule,
+        new Date('2027-07-20T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}, reason: schedule[1].reason})
+  })
+
   it('falls back to the first available scheduled book when the active book is absent', () => {
     expect(
       selectEditorialRecommendation(
