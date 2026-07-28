@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { chmodSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -83,6 +84,40 @@ test("refuses public assets without an explicit rights manifest", () => {
   });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /assets exist but no image manifest/i);
+});
+
+test("dry run accepts a non-empty approved asset manifest", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-"));
+  const asset = "cover.png";
+  const bytes = Buffer.from("approved cover bytes");
+  mkdirSync(join(root, "notes"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "assets", asset), bytes);
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  writeFileSync(join(root, "image-manifest.json"), JSON.stringify({
+    schema_version: 1,
+    files: [{
+      path: asset,
+      publishable: true,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+      bytes: bytes.length,
+      mime: "image/png",
+    }],
+  }));
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      PATH: `${dirname(process.execPath)}:/usr/bin:/bin`,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_IMAGE_MANIFEST: join(root, "image-manifest.json"),
+    },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /ASSET dry-run\/books\/fixture\/assets\/cover\.png/);
+  assert.match(result.stdout, /ASSET ACTIVATION: 1 approved assets/);
 });
 
 test("apply initializes a missing recovery marker while preserving fail-closed preview inventory", () => {

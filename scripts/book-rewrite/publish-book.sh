@@ -96,7 +96,7 @@ if (fs.existsSync(imageManifest)) {
   const root=path.join(book,'assets'); const actual=fs.existsSync(root)?walkAssets(root):[];
   const approved=manifest.files.filter(x=>x.publishable===true); if(manifest.files.some(x=>typeof x.publishable!=='boolean')) throw new Error('image manifest must explicitly classify every asset');
   const names=new Set(approved.map(x=>x.path)); if(approved.some(x=>unsafe(x.path))) throw new Error('unsafe image path');
-  if(actual.some(x=>!names.has(x)) || approved.some(x=>!actual.includes(x))) throw new Error('image manifest/assets drift; refusing publication');
+  if(actual.some(x=>!names.has(x)) || approved.some(x=>!actual.includes(x.path))) throw new Error('image manifest/assets drift; refusing publication');
   assets=approved.map(x=>{const local_path=path.join(root,x.path), d=digest(local_path); if(d.sha256!==x.sha256||d.bytes!==x.bytes) throw new Error(`image manifest hash mismatch: ${x.path}`); return {local_path,path:x.path,key:`${prefix}/${id}/assets/${x.path}`,sha256:d.sha256,bytes:d.bytes,mime:x.mime};});
 } else if (fs.existsSync(path.join(book, 'assets')) && walkAssets(path.join(book, 'assets')).length) {
   throw new Error('assets exist but no image manifest classifies publication rights');
