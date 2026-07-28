@@ -148,6 +148,45 @@ describe('selectEditorialRecommendation', () => {
     ).toMatchObject({book: {id: 'nexus'}, reason: schedule[1].reason})
   })
 
+  it('matches a calendar window that wraps from December into January', () => {
+    const wrappingSchedule = [
+      {
+        startsOn: '2026-12-29',
+        endsOn: '2027-01-03',
+        bookId: 'nexus',
+        reason: 'Follow the signal across the turn of the year.',
+      },
+      {
+        startsOn: '2026-01-04',
+        endsOn: '2026-12-28',
+        bookId: 'sapiens',
+        reason: 'Return to the human story for the rest of the year.',
+      },
+    ]
+
+    expect(
+      selectEditorialRecommendation(
+        books,
+        wrappingSchedule,
+        new Date('2026-12-30T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}})
+    expect(
+      selectEditorialRecommendation(
+        books,
+        wrappingSchedule,
+        new Date('2027-01-02T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}})
+    expect(
+      selectEditorialRecommendation(
+        books,
+        wrappingSchedule,
+        new Date('2027-01-06T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'sapiens'}})
+  })
+
   it('falls back to the first available scheduled book when the active book is absent', () => {
     expect(
       selectEditorialRecommendation(
