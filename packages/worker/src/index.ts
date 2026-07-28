@@ -5,7 +5,7 @@ import {NotePreview, resolveNotePath} from '@infinity-notes/note-processor'
 import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
-import {rebuildBook} from './indexer'
+import {rebuildBook, rebuildCatalog} from './indexer'
 import {getObject, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
@@ -217,6 +217,7 @@ app.post('/api/books/:bookId/rebuild', async (c) => {
     ({noteCount} = await rebuildBook(c.env, c.req.param('bookId')))
   } catch (error) {
     if (error instanceof Error && error.message === 'invalid cover image') {
+      await rebuildCatalog(c.env)
       return c.json({error: {message: error.message}}, 400)
     }
     throw error

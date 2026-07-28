@@ -92,6 +92,10 @@ describe('worker API', () => {
       '../cover.jpg',
       'assets/../cover.jpg',
       'https://example.com/cover.jpg',
+      'assets/%2e%2e/cover.jpg',
+      'assets/cover%2Falternate.jpg',
+      'assets/cover%5Calternate.jpg',
+      'assets/cover%',
     ]
 
     for (const coverImage of unsafeCoverImages) {
@@ -117,6 +121,41 @@ describe('worker API', () => {
         error: {message: 'invalid cover image'},
       })
     }
+  })
+
+  it('should remove a previously cataloged cover after a rejected metadata update', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await bucket.put(
+      'books/hofstadter/meta.json',
+      JSON.stringify({
+        id: 'hofstadter',
+        title: 'Surfaces and Essences',
+        authors: [],
+        description: 'Test',
+        coverImage: 'assets/cover.jpg',
+      }),
+    )
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+
+    await bucket.put(
+      'books/hofstadter/meta.json',
+      JSON.stringify({
+        id: 'hofstadter',
+        title: 'Surfaces and Essences',
+        authors: [],
+        description: 'Test',
+        coverImage: 'assets/%2e%2e/cover.jpg',
+      }),
+    )
+    const rejected = await request('/api/books/hofstadter/rebuild', bucket, {
+      method: 'POST',
+    })
+
+    expect(rejected.status).toBe(400)
+    await expect((await request('/api/books', bucket)).json()).resolves.toEqual({
+      books: [],
+    })
   })
 
   it('should serve catalog, previews, concepts, and individual hydrated notes', async () => {

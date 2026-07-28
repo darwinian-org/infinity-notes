@@ -158,6 +158,10 @@ describe('book cover metadata', () => {
     expect(isCoverImagePath('assets/../cover.jpg')).toBe(false)
     expect(isCoverImagePath('https://example.com/cover.jpg')).toBe(false)
     expect(isCoverImagePath('assets\\cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/%2e%2e/cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/cover%2Falternate.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/cover%5Calternate.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/cover%')).toBe(false)
   })
 })
 

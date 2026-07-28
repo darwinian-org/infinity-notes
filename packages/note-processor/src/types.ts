@@ -27,11 +27,29 @@ export interface BookMeta {
  * This deliberately excludes URLs, traversal, and Windows-style paths before
  * metadata reaches a client-side asset resolver.
  */
-export const isCoverImagePath = (value: unknown): value is string =>
-  typeof value === 'string' &&
-  value.startsWith('assets/') &&
-  !value.includes('\\') &&
-  value.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
+export const isCoverImagePath = (value: unknown): value is string => {
+  if (
+    typeof value !== 'string' ||
+    !value.startsWith('assets/') ||
+    value.includes('\\')
+  ) return false
+
+  const segments = value.split('/')
+  try {
+    return segments.every((segment) => {
+      const decoded = decodeURIComponent(segment)
+      return (
+        decoded.length > 0 &&
+        decoded !== '.' &&
+        decoded !== '..' &&
+        !decoded.includes('/') &&
+        !decoded.includes('\\')
+      )
+    })
+  } catch {
+    return false
+  }
+}
 
 export interface BookIndex {
   previews: NotePreview[]
