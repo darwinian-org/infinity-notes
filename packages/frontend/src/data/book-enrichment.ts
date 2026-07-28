@@ -32,73 +32,53 @@ export const UNCATEGORIZED_CLUSTER_ID = 'uncategorized'
 
 export const CLUSTERS: ClusterDef[] = [
   {
-    id: 'stoic',
-    short: 'Stoicism',
-    name: 'Stoicism & Self-Mastery',
-    hue: 68,
-    blurb: 'Master the inner citadel; meet fate with a steady will.',
-  },
-  {
-    id: 'exist',
-    short: 'Existence',
-    name: 'Meaning & Existence',
-    hue: 34,
-    blurb: 'Confront the void and forge meaning anyway.',
-  },
-  {
-    id: 'east',
-    short: 'Eastern Paths',
-    name: 'Eastern Paths',
-    hue: 158,
-    blurb: 'Yield, flow, and dissolve the grasping self.',
-  },
-  {
-    id: 'mind',
-    short: 'The Mind',
-    name: 'Mind & Cognition',
+    id: 'mind-models',
+    short: 'Mind & Models',
+    name: 'Mind & Models',
     hue: 244,
-    blurb: 'How thinking really works — and how it fools us.',
+    blurb: 'How minds work, and the tools that make judgment clearer.',
   },
   {
-    id: 'cosmos',
-    short: 'Cosmos',
-    name: 'Cosmos & Science',
-    hue: 196,
-    blurb: 'Our place in a universe that needs no permission.',
-  },
-  {
-    id: 'power',
-    short: 'Power',
-    name: 'Power & Society',
+    id: 'society-power',
+    short: 'Society & Power',
+    name: 'Society & Power',
     hue: 352,
-    blurb: 'The mechanics of force, order and persuasion.',
+    blurb: 'The institutions, networks, and stories that organize collective life.',
   },
   {
-    id: 'living',
-    short: 'Living Well',
-    name: 'Practical Wisdom & Living',
-    hue: 122,
-    blurb: 'The art of an ordinary life, attended to.',
+    id: 'science-reality',
+    short: 'Science & Reality',
+    name: 'Science & Reality',
+    hue: 196,
+    blurb: 'Explanations of nature, consciousness, and the world we inhabit.',
   },
   {
-    id: 'just',
-    short: 'Justice',
-    name: 'Justice & Freedom',
+    id: 'meaning-life',
+    short: 'Meaning & Life',
+    name: 'Meaning & Life',
+    hue: 34,
+    blurb: 'Ways of meeting experience, purpose, and a human life.',
+  },
+  {
+    id: 'economy-value',
+    short: 'Economy & Value',
+    name: 'Economy & Value',
     hue: 92,
-    blurb: 'What we owe each other, and the cost of freedom.',
-  },
-  {
-    id: UNCATEGORIZED_CLUSTER_ID,
-    short: 'Unsorted',
-    name: 'Unsorted Perspectives',
-    hue: 24,
-    blurb: 'Books still waiting for a shelf.',
+    blurb: 'How value is created, measured, distributed, and contested.',
   },
 ]
 
 const CLUSTER_BY_ID = new Map(CLUSTERS.map((c) => [c.id, c]))
+const UNCATEGORIZED_CLUSTER: ClusterDef = {
+  id: UNCATEGORIZED_CLUSTER_ID,
+  short: 'Other',
+  name: 'Other Perspectives',
+  hue: 24,
+  blurb: 'A newly added perspective awaiting editorial curation.',
+}
 
 export function getCluster(id: string): ClusterDef | null {
+  if (id === UNCATEGORIZED_CLUSTER_ID) return UNCATEGORIZED_CLUSTER
   return CLUSTER_BY_ID.get(id) ?? null
 }
 
@@ -106,7 +86,7 @@ export function getCluster(id: string): ClusterDef | null {
 // shape we expect to fold into meta.json once the worker schema gains these fields.
 const ENRICHMENT: Record<string, BookEnrichment> = {
   sapiens: {
-    cluster: 'power',
+    cluster: 'society-power',
     essence: 'Shared fictions are what let strangers cooperate at scale.',
     synthesis:
       "Harari reads human history as the spread of imagined orders — money, gods, nations — that make millions of strangers move as one. Cognition gave us the trick; agriculture, empire, science and capitalism are its sequels.",
@@ -114,7 +94,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['homo-deus', 'nexus', 'great-mental-models'],
   },
   'homo-deus': {
-    cluster: 'mind',
+    cluster: 'mind-models',
     essence: 'Humanism is being quietly replaced by Dataism.',
     synthesis:
       'Once humanity solved famine, plague and war, its agenda turned to upgrading itself. Harari argues the algorithms that once served us are inheriting the authority to decide what is good — and what counts as human.',
@@ -122,7 +102,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['sapiens', 'nexus', 'fabric-of-reality'],
   },
   nexus: {
-    cluster: 'power',
+    cluster: 'society-power',
     essence: 'Information networks decide which truths a society can hold.',
     synthesis:
       'From oral myth to AI, every leap in how we move information has reshaped political order. Harari traces the cost of mistaking more information for more truth — and what an AI-mediated network does to both.',
@@ -130,7 +110,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['sapiens', 'homo-deus', 'narrative-and-numbers'],
   },
   'fabric-of-reality': {
-    cluster: 'mind',
+    cluster: 'science-reality',
     essence:
       'Reality is best explained by four interwoven strands, not one master theory.',
     synthesis:
@@ -139,7 +119,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'great-mental-models', 'homo-deus'],
   },
   'surfaces-and-essences': {
-    cluster: 'mind',
+    cluster: 'mind-models',
     essence: 'Analogy is the engine of thought, not its decoration.',
     synthesis:
       'Every concept we hold is a category-in-disguise; every new thought is a leap from one analogy to another. Hofstadter and Sander argue that thinking, at every scale, is the constant mapping of essences across surfaces.',
@@ -147,7 +127,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['fabric-of-reality', 'great-mental-models', 'age-of-thinking'],
   },
   'great-mental-models': {
-    cluster: 'mind',
+    cluster: 'mind-models',
     essence: 'Borrow models from every discipline; let them argue with each other.',
     synthesis:
       'A latticework of models — from physics to biology to economics — gives you more vantage points on the same situation. The argument among them is where judgement actually lives.',
@@ -155,7 +135,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'fabric-of-reality', 'narrative-and-numbers'],
   },
   'narrative-and-numbers': {
-    cluster: 'power',
+    cluster: 'economy-value',
     essence: 'Every valuation is a story dressed in numbers.',
     synthesis:
       "Damodaran insists the storyteller and the number-cruncher need each other: a price without a narrative is brittle, a narrative without numbers is wishful. Good investing is the discipline of holding both honest at once.",
@@ -163,12 +143,52 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['nexus', 'great-mental-models'],
   },
   'age-of-thinking': {
-    cluster: 'mind',
+    cluster: 'mind-models',
     essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
     synthesis:
       '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
     year: '2014',
     kindred: ['surfaces-and-essences', 'great-mental-models'],
+  },
+  'age-of-thinking-ko': {
+    cluster: 'mind-models',
+    essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
+    synthesis:
+      '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
+    year: '2014',
+    kindred: ['surfaces-and-essences', 'great-mental-models'],
+  },
+  'age-of-thinking-en': {
+    cluster: 'mind-models',
+    essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
+    synthesis:
+      '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
+    year: '2014',
+    kindred: ['surfaces-and-essences', 'great-mental-models'],
+  },
+  'a-world-appears': {
+    cluster: 'science-reality',
+    essence: 'Consciousness is a biological mystery that changes how we meet the world.',
+    synthesis:
+      'Michael Pollan follows consciousness from plant sentience and cellular bioelectricity through the biology of feeling and the phenomenology of thought. The result is less a settled theory than a more attentive relationship to the mystery of experience.',
+    year: '2024',
+    kindred: ['homo-deus', 'surfaces-and-essences', 'fabric-of-reality'],
+  },
+  capital: {
+    cluster: 'economy-value',
+    essence: 'Capital turns labor, money, and commodities into a system of accumulation.',
+    synthesis:
+      'Marx examines how commodities, labor-power, and money produce surplus value, and how capitalism conceals the social relations that sustain it. The book makes accumulation and class legible as a system rather than a series of isolated exchanges.',
+    year: '1867',
+    kindred: ['narrative-and-numbers', 'sapiens'],
+  },
+  'square-and-tower': {
+    cluster: 'society-power',
+    essence: 'Networks and hierarchies compete to shape global power.',
+    synthesis:
+      'Niall Ferguson reads history through the tension between informal networks and formal hierarchies. From the Reformation to the internet, neither form wins permanently; power changes as each exploits the weaknesses of the other.',
+    year: '2017',
+    kindred: ['nexus', 'sapiens', 'homo-deus'],
   },
 }
 

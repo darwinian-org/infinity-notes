@@ -6,7 +6,6 @@ import {fetchBooks} from '../api/client'
 import {
   enrichBooks,
   getCluster,
-  UNCATEGORIZED_CLUSTER_ID,
   type EnrichedBook,
 } from '../data/book-enrichment'
 import {
@@ -21,17 +20,13 @@ import {ClusterRow, BookCover} from '../components/feed/feed-cover-row'
 import {FeedDrawer} from '../components/feed/feed-drawer'
 
 const ROW_ORDER: ReadonlyArray<string | '__ancient' | '__contemporary'> = [
-  'stoic',
-  'exist',
-  'east',
+  'mind-models',
+  'society-power',
+  'science-reality',
+  'meaning-life',
+  'economy-value',
   '__ancient',
-  'mind',
-  'cosmos',
-  'power',
   '__contemporary',
-  'living',
-  'just',
-  UNCATEGORIZED_CLUSTER_ID,
 ]
 
 const ANCIENT_CUTOFF = 1600

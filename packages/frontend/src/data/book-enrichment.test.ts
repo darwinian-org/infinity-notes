@@ -68,9 +68,49 @@ describe('enrichBooks', () => {
   })
 })
 
+describe('published catalog curation', () => {
+  const publishedCatalogIds = [
+    'sapiens',
+    'homo-deus',
+    'nexus',
+    'fabric-of-reality',
+    'surfaces-and-essences',
+    'great-mental-models',
+    'narrative-and-numbers',
+    'age-of-thinking',
+    'age-of-thinking-ko',
+    'age-of-thinking-en',
+    'a-world-appears',
+    'capital',
+    'square-and-tower',
+  ]
+
+  it('assigns every published catalog book to one approved topical shelf', () => {
+    const approvedShelves = new Set([
+      'mind-models',
+      'society-power',
+      'science-reality',
+      'meaning-life',
+      'economy-value',
+    ])
+
+    for (const id of publishedCatalogIds) {
+      const enriched = enrichBook({...sapiens, id})
+      expect(enriched.cluster).not.toBe(UNCATEGORIZED_CLUSTER_ID)
+      expect(approvedShelves.has(enriched.cluster)).toBe(true)
+    }
+  })
+})
+
 describe('CLUSTERS', () => {
-  it('always includes the uncategorized cluster', () => {
-    expect(CLUSTERS.some((c) => c.id === UNCATEGORIZED_CLUSTER_ID)).toBe(true)
+  it('contains exactly the five approved topical shelves', () => {
+    expect(CLUSTERS.map((c) => c.id)).toEqual([
+      'mind-models',
+      'society-power',
+      'science-reality',
+      'meaning-life',
+      'economy-value',
+    ])
   })
 
   it('every cluster has a unique id and a hue', () => {
@@ -85,8 +125,8 @@ describe('CLUSTERS', () => {
 
 describe('getCluster', () => {
   it('returns the cluster definition for known ids', () => {
-    const stoic = getCluster('stoic')
-    expect(stoic?.short).toBe('Stoicism')
+    const mindModels = getCluster('mind-models')
+    expect(mindModels?.short).toBe('Mind & Models')
   })
 
   it('returns null for unknown ids', () => {

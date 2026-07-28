@@ -62,13 +62,31 @@ describe('HomePage', () => {
   it('renders cluster rows for clusters that have books', async () => {
     mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
     renderHome()
-    // Sapiens → "Power & Society"; Homo Deus → "Mind & Cognition"
+    // Sapiens → "Society & Power"; Homo Deus → "Mind & Models"
     expect(
-      await screen.findByRole('heading', {name: /Power & Society/i}),
+      await screen.findByRole('heading', {name: /Society & Power/i}),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', {name: /Mind & Cognition/i}),
+      screen.getByRole('heading', {name: /Mind & Models/i}),
     ).toBeInTheDocument()
+  })
+
+  it('keeps an unknown future book out of the curated shelf rows', async () => {
+    mockedFetchBooks.mockResolvedValue([
+      sapiens,
+      {
+        id: 'future-book',
+        title: 'A Future Perspective',
+        authors: ['Future Author'],
+        description: 'Awaiting editorial curation.',
+        noteCount: 1,
+      },
+    ])
+    renderHome()
+    await screen.findByRole('heading', {name: /Society & Power/i})
+    expect(
+      screen.queryByRole('heading', {name: /Other Perspectives/i}),
+    ).not.toBeInTheDocument()
   })
 
   it('opens the drawer with belief and synthesis when a cover is clicked', async () => {
