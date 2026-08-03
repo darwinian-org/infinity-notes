@@ -876,6 +876,23 @@ body,
     padding-left: 18px;
     padding-right: 18px;
   }
+  .feed-row-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px 12px;
+  }
+  .feed-row-head h2 {
+    grid-column: 1 / -1;
+    line-height: 1.08;
+  }
+  .feed-row-head .feed-row-blurb {
+    min-width: 0;
+  }
+  .feed-row-head .feed-row-count {
+    align-self: end;
+    margin-left: 0;
+  }
   .feed-sheet {
     width: 100%;
     max-height: 92dvh;
