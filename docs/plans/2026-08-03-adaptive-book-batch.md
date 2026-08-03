@@ -21,8 +21,11 @@
 - Freeze a book's source manifest before mapping. If source bytes or source-unit boundaries change, invalidate all downstream artifacts and remap.
 - At most two heavy mapping/authoring workflows may run concurrently. Publication applies one book at a time.
 - A book advances only through: `source frozen → mapped → gap-audited → graph approved → authored → evidence validated → rendered → curated → published → live verified`.
+- `mapped` means the complete pass-one whole-book map; `gap-audited` means a non-lead reviewer has approved the mapped ledgers for deep extraction. Pass-two deep extraction then produces or corrects the canonical section records. Final graph approval is forbidden until those pass-two records and all changed ledgers receive renewed independent approval. Reader-facing Markdown generation is the later `authored` transition.
 - A wave does not publish partially. A failed member remains private and pauses that wave until fixed or explicitly removed from scope by the user.
 - Never claim “finished,” “published,” or “live” from an upload exit code or HTTP 200 alone. Require the complete local/public/catalog/chat evidence named below.
+- All books in this batch use the currently implemented monolingual schema and routes. Do not introduce the planned multilingual metadata, language subtrees, `?lang=` behavior, or language selector as if they were deployed features.
+- Production mutation is blocked until Tasks 4–5 ship a non-mutating, remote-aware, persisted publication plan and plan-bound independent approval. A local-only `--dry-run`, `--bootstrap`, or apply-time remote fetch is not a substitute.
 
 ## Working locations
 
@@ -99,13 +102,26 @@ book-build/
 └── validation-report.json
 ```
 
-`coverage-ledger.json` must account for every substantive source unit with `role`, `synopsis`, `concepts`, `claims`, `qualifications`, `counterarguments`, `text_evidence`, `visual_evidence`, `covered_by`, `excluded`, `exclusion_reason`, and `review_status`.
+The fourteen artifacts must satisfy these schemas; a filename without the listed evidence is not conformance:
 
-`claim-ledger.json` must give every candidate and retained claim a stable ID, canonical claim, proposed note name, source-unit and evidence locators, parent claim ID, relationship, distinctness statement, reasoning steps, supporting concepts, disposition, and independent-review outcome.
+| Artifact | Required evidence |
+|---|---|
+| `source-manifest.json` | Immutable source path, byte size, SHA-256, edition and volume identity, language, ordered source-unit metadata and classifications, extraction rules, corpus hash, and rights/handling constraints. |
+| `source-unit-map.json` | Every ordered unit's stable ID, heading, textual role, visual references, cross-unit relationships, substantive classification, and mapping status. |
+| `coverage-ledger.json` | Per-unit concepts, claims, reasoning, qualifications, objections, counterarguments, examples, conclusions, textual/visual evidence, note coverage, exclusions with source-specific reasons, gaps, and unit plus aggregate `review_status`. |
+| `claim-ledger.json` | Stable `claim_id`, canonical claim, proposed note identity, evidence and source-unit locators, qualifications, reasoning steps, parent ID and explicit edge relationship, distinction from neighbors, supporting concepts, disposition, `independent_review_outcome`, and status. |
+| `visual-inventory.json` | Every candidate visual's unit locator, source order, context, bytes, MIME, dimensions, SHA-256, argumentative role, target concepts/threads, rights decision and basis, caption/alt text, publication decision, and disposition. |
+| `chapter-map.md` | Human-readable whole-book and source-order audit tied to the frozen unit IDs, including front/back matter, cross-unit dependencies, and deliberate exclusions. |
+| `concept-inventory.json` | Stable concept ID, definition, boundaries, source units, recurrence, neighboring concepts, merge/split questions, disposition, and review outcome. |
+| `thread-skeleton.json` | Stable claim IDs in one rooted argument tree, source support, explicit parent-edge relationship, depth, and approval status. |
+| `book-profile.json` | `source_scale`, `adaptive_depth_rationale`, `thread_planning_band` or `thread_exception`, `welcome_path_minimum`, visual/formal obligations, primary-shelf proposal, and separate editorial/independent approval objects naming reviewer, timestamp, rationale, frozen fingerprint, and reviewed artifact hashes. Unknowns remain explicitly pending. |
+| `book-config.json` | Publication metadata, monolingual language, root thread, approved Welcome paths and their claims/rationales, About context, deterministic generator inputs, and the approved profile reference/hash. |
+| `sections/` | Deterministic concept/thread records with stable IDs, evidence locators and hashes, reasoning, qualifications, links, selected visuals, and source-manifest binding. |
+| `quote-review.json` | Every warning's quote/locator identity, resolution or specific waiver, rationale, reviewer, and disposition; blanket waivers are invalid. |
+| `image-manifest.json` | Publishable asset path, bytes, SHA-256, MIME, dimensions, provenance, rights basis, accessibility text, caption, placement, and explicit publication decision. |
+| `validation-report.json` | Artifact hashes, deterministic test/review results, counts, warnings and resolutions, state-transition evidence, reviewer identities where required, and final disposition. |
 
-`visual-inventory.json` must give every extracted asset a source-unit locator, order, surrounding context, MIME type, dimensions, SHA-256, provisional role, publication decision and reason, caption, alt text, attribution/rights status, and linked concepts/threads.
-
-`book-profile.json` records the planning band, source-derived scale rationale, minimum Welcome paths, visual/formal obligations, primary-shelf proposal, any below-standard justification, and both editorial approvals. Validators check the evidence fields and structure; humans independently judge semantic distinctness and adequacy.
+Validators check structural evidence and frozen hashes; humans independently judge semantic distinctness, source adequacy, rights reasoning, and exceptions. Every claim and substantive unit remains pending until its required non-lead review is recorded.
 
 ## Reusable per-book execution contract
 
@@ -116,28 +132,32 @@ Each book-authoring task below instantiates this contract with its exact ID, sou
 1. Validate each EPUB archive with `unzip -t` and compute its SHA-256.
 2. Normalize it privately through PLibrary without changing the original EPUB.
 3. Review the spine, table of contents, front/back matter, chapter boundaries, word counts, and image order. Combine only mechanically split source units; do not omit substantive introductions, conclusions, appendices, dialogues, captions, notes carrying argument, or the second Rothschild volume.
-4. Generate `source-manifest.json`, `source-unit-map.json`, and the initial `visual-inventory.json`.
+4. Generate `source-manifest.json`, `source-unit-map.json`, `chapter-map.md`, the initial `visual-inventory.json`, and a pending `book-profile.json`, all bound to the corpus fingerprint. Record edition, language, volume, source-unit classification, extraction rules, source rights/handling, and visual rights constraints before extraction.
 5. Run the source and image-manifest tests. Record a `source frozen` transition only after hashes and unit counts are stable.
 
 ### B. Map every unit before synthesis
 
-For each source unit, read it in full and populate the coverage ledger with synopsis, role, concepts, mechanisms, claims, qualifications, counterarguments, examples, conclusions, and textual/visual evidence anchors. Run unit mapping in bounded groups; never ask one context window to infer a whole large book from summaries.
+For each substantive source unit, read it in full and populate the source-unit map and coverage ledger with synopsis, role, concepts, mechanisms, claims, complete reasoning, qualifications, objections/replies, counterarguments, examples, conclusions, textual/visual evidence anchors, cross-unit dependencies, gaps, and source-specific exclusions. Maintain `concept-inventory.json` and a provisional `thread-skeleton.json` in parallel. Run unit mapping in bounded groups; never ask one context window to infer a whole large book from summaries. Aggregate mapping cannot pass while a substantive unit is pending, disputed, or weakly covered.
 
-### C. Synthesize, deduplicate, and challenge the graph
+### C. Synthesize, deduplicate, and run the pass-one gap audit
 
 1. Reconcile unit candidates into canonical concepts and claim-ledger entries.
 2. Build one root, normally 6–9 top-level claims, and a 2–4-level supports/elaborates hierarchy.
 3. Record why every neighboring claim differs; concepts define things, while threads make claims.
-4. Run a fresh independent gap review against the source-unit and coverage ledgers. It must identify missing reasoning, qualifications, counterarguments, cross-unit synthesis, visual arguments, duplicate claims, chapter-shaped threads, and weak parent relationships.
-5. Resolve every blocker and set `graph approved` before prose authoring.
+4. Run a fresh non-lead independent gap review against the frozen manifest, book profile, source-unit map, coverage ledger, concept inventory, claim ledger, provisional thread skeleton, and visual inventory. It must identify missing reasoning, qualifications, objections/replies, counterarguments, cross-unit synthesis, visual arguments, duplicate claims, chapter-shaped threads, weak parent relationships, underrepresented periods/voices/formal work, and unsupported exclusions or exceptions.
+5. Resolve every blocker. Record a pass-one `gap-audited` decision and per-claim `independent_review_outcome`, bound to the exact artifact hashes. This is permission to begin pass-two deep extraction, not final graph approval and not permission to generate reader-facing notes.
 
-### D. Author concepts and threads from the approved ledgers
+### D. Complete pass-two deep extraction, then approve and generate the graph
 
-Concept notes require a definition/synthesis, meaningful inline links, source-grounded examples, why-it-matters reasoning, and only visuals that do argumentative work. Thread notes require a distinct claim, exact parent, multiple reasoning steps, meaningful concept links, and evidence for each material step. Use exact, self-contained quotations copied character-for-character from the frozen source; editorial interpretation stays outside quote blocks.
+1. Re-read every source unit in order with the gap-audited ledgers open. Expand or correct concepts, claims, reasoning, qualifications, objections, examples, exclusions, cross-unit dependencies, and visual roles. Capture the smallest self-contained evidence that supports each material claim and produce deterministic `sections/` records with stable IDs, source locators, source hashes, and approved relationships.
+2. New or changed claims must re-enter the claim ledger and distinctness discipline. When pass two changes the graph, profile, coverage, exception, visual obligation, or evidence boundary, return to mapping and a fresh non-lead gap review; never smuggle the discovery into a note.
+3. Only after pass two is complete, close every unit and aggregate review status, rerun independent review over the final artifact hashes, and record both editorial and independent approvals in `book-profile.json`. Set `graph approved` only when the final claim ledger, concept inventory, thread skeleton, visual inventory, sections, and profile are approved together. Then freeze `book-config.json` with publication metadata, monolingual language, root, approved Welcome claims/paths/rationales, About context, generator inputs, and the exact approved profile hash.
+4. Generate reader-facing Markdown only from those final approved pass-two records and the frozen config. Concept notes require a bounded definition, meaningful inline links, source-grounded examples, why-it-matters reasoning, and only visuals that do argumentative work. Thread notes require a distinct claim, exact parent, multiple reasoning steps, meaningful concept links, material qualifications, and evidence for each step. Never hand-fix generated Markdown without changing its canonical input.
+5. For every quotation, validate exact normalized substring, complete grammatical and semantic thought, qualifications, correct speaker/voice, surrounding context, concise separate reader-facing attribution, locator, and deterministic hash. Resolve every boundary, shortness, punctuation, repetition, or citation warning individually in `quote-review.json`; rendered quotation marks must enclose source prose only.
 
 ### E. Reconcile boundaries, links, and visuals
 
-Run the concept/thread boundary review, semantic-duplicate review, reserved-name normalization, exact link resolution, orphan prevention, quote review, image selection, captions, alt text, provenance, rights classification, and responsive placement. AI-generated art may explain editorial synthesis but may never replace source evidence.
+Run the concept/thread boundary review, semantic-duplicate review, reserved-name normalization, exact link resolution, backlink usefulness, concept-in-argument usage, orphan prevention, quote review, image selection, captions, alt text, provenance, rights classification, non-duplicative placement, and source-sequence preservation. Finalize `quote-review.json` and `image-manifest.json` from that review; every warning and candidate visual has an explicit disposition. A selected visual must have an explicit publication basis. If an essential visual cannot lawfully publish, investigate a permitted source, an original rights-cleared diagram that faithfully preserves structure, or an accessible textual substitute that preserves the actual argument; otherwise leave the book blocked. AI-generated art is decoration/editorial illustration only and may never impersonate or replace source evidence.
 
 ### F. Render and validate deterministically
 
@@ -155,19 +175,24 @@ node scripts/booklib/link-check.mjs "<absolute-book-dir>"
 
 Expected: all commands exit 0; one root; valid depth and top-level structure; no broken links, orphans, ambiguous/fabricated quotes, unclassified assets, manifest drift, unsafe paths, or unexplained coverage gaps. Render twice and compare inventories and hashes to prove determinism.
 
+Run the production-mode frontend locally against the rendered staging tree and inspect the DOM at desktop and mobile widths. Verify quote/citation semantic separation, Welcome paths, breadcrumbs, backlinks, dictionary entries, deep stacks, every selected visual's route/MIME/order/caption/alt text/responsive behavior, and no private provenance in reader-facing output. Record screenshots where layout or visual sequence carries evidence; structural validators alone do not set `rendered`.
+
 ### G. Compose the Welcome page and editorial record
 
-Choose at least the profile's minimum number of intellectually representative reading paths. Paths must span the root argument, major branches, tensions, and the book's characteristic visual or formal reasoning. Add/update the frontend enrichment record, exactly one primary shelf, the explicit production catalog inventory, kindred IDs, year, essence, and synthesis. Run catalog-completeness, shelf-mapping, feed, homepage, and full repository tests before publication.
+Choose at least the profile's minimum number of intellectually representative reading paths. Paths must span the root argument, major branches, tensions, and the book's characteristic visual or formal reasoning. Generate or exhaustively reconcile `About.md` against the exact edition, editorial method, and complete concept/thread inventories. Add/update the frontend enrichment record, exactly one approved primary shelf, the explicit production catalog inventory, edition grouping where applicable, resolvable kindred IDs, year, essence, and synthesis. Compare the intended production inventory with live `/api/books`; every live ID must be curated or an explicit edition alias. Run catalog-completeness, exact shelf-mapping, presentation grouping, kindred, feed, homepage rendering, production frontend build, and full repository tests before publication.
 
-### H. Dry-run, apply, and verify publication
+### H. Plan, approve, apply, and verify publication
 
-1. Run `publish-book.sh <id> --dry-run`; inspect note, asset, stale-raw, and stale-derived inventories.
-2. Capture a recoverable pre-apply R2 inventory/backup.
-3. Apply one explicit book publication. Use `--bootstrap` only after proving it is the first publication for that ID.
-4. Rebuild the Worker, then build and deploy the reviewed Cloudflare Pages frontend for the wave.
-5. Compare exact local/public path sets, normalized bodies, counts, image bytes/hashes, previews, search index, and catalog inventory.
-6. Verify the live homepage shelf and search, representative direct reading, backlinks, asset rendering, desktop/mobile layout, and a real production chat response grounded in the book.
-7. Record URLs, timestamps, hashes/counts, test results, and screenshots in the wave verification document. Only then set `live verified`.
+1. Run `publish-book.sh <id> --dry-run` only as a supplemental local inventory. It is local-only and cannot authorize mutation.
+2. Use the Task 5 remote-aware, non-mutating planner to read actual remote previews and the pending recovery marker and persist `book-build/publication-plan.json`. The plan must include the metadata hash/key; every local note path, normalized hash, and destination key; every approved asset path, bytes, MIME, hash, rights decision, and destination key; the current remote preview inventory; exact stale raw and derived keys; recovery-marker state; source/image manifest hashes; target environment; and a proven first-publish boolean.
+3. Export recoverable copies of affected raw notes, metadata, active asset manifest/assets, derived notes/previews/search/catalog, and the matching frontend release. Persist their hashes plus the tested restore procedure in the release dossier.
+4. A reviewer other than the plan author compares the remote-aware plan with the local dry run, manifests, backups, curation, and target. Persist `book-build/publication-plan-approval.json` with reviewer, timestamp, decision, rationale, and the exact plan SHA-256. Any unknown remote state, drift, unsafe path, unclassified right, missing recovery data, or discrepancy blocks apply.
+5. Apply with `publish-book.sh <id> --apply --plan <absolute-plan> --approval <absolute-approval>`. Before its first mutation, apply must recompute all local hashes, refetch actual previews and recovery state, verify the approved plan/approval hashes and target, and refuse any drift. `--bootstrap` never bypasses planning and is permitted only when the approved plan proves a first publication; it is prohibited for Market Design, The Book of Elon, and every other existing ID.
+6. Apply one book at a time: write the recovery marker, upload approved inactive assets, upload the canonical raw notes and metadata, prune only reviewed stale raw keys, atomically activate the asset manifest, rebuild the Worker, prune only reviewed stale derived keys, then clear the marker only after synchronized success. A failure pauses that book and preserves the marker/evidence.
+7. Prove exhaustive parity: normalized `meta.json`; raw note paths and normalized bodies; active asset paths/bytes/SHA-256/MIME; absence of removed raw/asset/derived keys; preview, hydrated-note, search-index, and canonical note path/count agreement; correct catalog metadata/count; and exact live `/api/books` versus committed curated inventory including edition aliases. Retain both inventories, hashes, mismatches, and the final report.
+8. After content parity passes, rebuild from the exact reviewed commit, record the build identity, and deploy the reviewed Vite frontend through production Cloudflare Pages even when a remediation did not change curation. Prove production serves that build, not a preview or stale commit.
+9. Run the complete live matrix with fresh requests and desktop/mobile browser evidence: Worker health/chat readiness; catalog; exactly one intended homepage shelf card and no uncategorized fallback; homepage search by title/author/essence/relevant terms; edition routes; Welcome and every curated path; representative root/deep thread/concept/source-heavy notes; breadcrumbs/children/backlinks/dictionary; all selected visuals; mobile layout/navigation; book-local search excluding removed paths; and a real substantive streamed chat response for this specific book.
+10. Record URLs, timestamps, hashes/counts, build/deployment IDs, test results, chat evidence, and screenshots in the wave verification document. On apply, rebuild, parity, Pages, or live failure, stop and execute the recorded stage-appropriate restore; rerun parity and the full live matrix against the restored state. Only then may the book set `published` and `live verified`.
 
 ---
 
@@ -294,6 +319,7 @@ Do not stage anything under `/Users/pureicis/dev/infinity-notes/.agents`; that a
 
 **Files:**
 - Create: `docs/plans/2026-08-03-book-batch-skill-conformance.md`
+- Modify only for conformance fixes: `docs/plans/2026-08-03-adaptive-book-batch.md`
 
 **Step 1: Read the updated skill as the operating authority**
 
@@ -301,21 +327,22 @@ The primary implementing agent must reread the active `SKILL.md` and all three a
 
 **Step 2: Audit the implementation plan**
 
-Create a requirement-by-requirement table mapping the updated skill to this plan's tasks and gates. Any mismatch is resolved in the skill first, then reflected in this plan/evidence; no source processing begins while the table has an open item.
+Create a requirement-by-requirement table mapping routing, source freeze, all fourteen artifacts, two-pass mapping, adaptive depth, independent review, quotes, visuals, remediation, Welcome/About, render, curation, remote-aware plan/apply, exact parity, Pages, live chat, rollback, and current monolingual scope to this plan's exact sections and tasks. The updated skill is authoritative: resolve mismatches in this plan, never by weakening the skill, and do not process a source while the table has an open item.
 
 **Step 3: Verify the prerequisite boundary**
 
 ```bash
 pnpm test:book-skill
 git status --short
+git diff --check
 ```
 
-Expected: the test passes; only the new conformance document is uncommitted; no private EPUB-derived artifact exists in the release worktree yet.
+Expected: the test passes; only the conformance document and this conformance patch are uncommitted; no private EPUB-derived artifact exists in the release worktree, no user EPUB/private example was touched, and the source-processing boundary remains closed.
 
 **Step 4: Commit conformance evidence**
 
 ```bash
-git add docs/plans/2026-08-03-book-batch-skill-conformance.md
+git add docs/plans/2026-08-03-book-batch-skill-conformance.md docs/plans/2026-08-03-adaptive-book-batch.md
 git commit -m "docs: verify batch conformance to authoring skill"
 ```
 
@@ -334,19 +361,23 @@ git commit -m "docs: verify batch conformance to authoring skill"
 - Create selectively: `scripts/booklib/repair-quotes.mjs`
 - Create selectively: `scripts/booklib/make-welcome.test.mjs`
 - Create selectively: `scripts/booklib/render-notes.test.mjs`
+- Modify: `scripts/book-rewrite/publish-book.test.mjs`
 - Modify: `package.json`
 
 **Step 1: Write compatibility tests before porting**
 
 Extend the upstream generator tests so they use the current section schema, rich evidence objects, image objects, multiline quotes, complete reading-path claims, aliased links, reserved-name handling, and current renderer output. Add a test that rejects the old `run-audit.mjs` dependency on missing `audit-quote-integrity.mjs`.
 
+Also add a publisher characterization test proving the existing `--dry-run` makes no remote reads and therefore cannot know actual previews, stale raw/derived keys, or recovery state. Name that limitation explicitly so Task 5 cannot mistake dry-run output for a publication plan. Inspect the current publisher and its tests rather than assuming flag behavior.
+
 **Step 2: Run RED**
 
 ```bash
 node --test scripts/booklib/*.test.mjs
+node --test scripts/book-rewrite/publish-book.test.mjs
 ```
 
-Expected: FAIL because the selected generators are not present on this branch.
+Expected: generator tests FAIL because the selected generators are not present; the publisher characterization passes and documents the remote-plan gap.
 
 **Step 3: Port only compatible reusable files**
 
@@ -379,19 +410,29 @@ git commit -m "feat: integrate hardened book batch generators"
 - Modify: `scripts/booklib/make-workflow.mjs`
 - Modify: `scripts/booklib/make-welcome.mjs`
 - Modify: `scripts/booklib/make-welcome.test.mjs`
+- Create: `scripts/book-rewrite/publication-plan.schema.json`
+- Create: `scripts/book-rewrite/publication-plan.mjs`
+- Create: `scripts/book-rewrite/publication-plan.test.mjs`
+- Modify: `scripts/book-rewrite/publish-book.sh`
+- Modify: `scripts/book-rewrite/publish-book.test.mjs`
 - Modify: `package.json`
 
 **Step 1: Write failing fixtures and tests**
 
-Cover: missing source unit; unreasoned exclusion; claim without evidence; duplicate canonical claim; topic/chapter-shaped placeholder without editorial disposition; multiple roots; top-level count outside 6–9 without justification; depth outside 2–4; fewer than seven Welcome paths; below-thirty graph without justification and independent approval; visually essential source unit with no selected visual or explicit exclusion; source/image manifest hash drift; and a valid large-book fixture.
+Cover: missing source unit; unreasoned exclusion; claim without evidence; duplicate canonical claim; topic/chapter-shaped placeholder without editorial disposition; multiple roots; top-level count outside 6–9 without justification; depth outside 2–4; fewer than seven Welcome paths; below-thirty graph without justification and independent approval; visually essential source unit with no selected visual or explicit exclusion; source/image manifest hash drift; incomplete approval objects or stale reviewed hashes; and a valid large-book fixture.
+
+For publication planning, use a fake Wrangler/R2 fixture and write failing tests that require a non-mutating planner to persist: exact local note/hash/key inventory; approved asset path/bytes/MIME/hash/rights/key inventory; metadata path/hash/key; actual remote previews; computed stale raw and derived keys; pending recovery-marker state; source/image manifest hashes; target environment; and first-publish status. Test ambiguous remote errors fail closed rather than becoming an empty inventory.
+
+Write publisher tests that refuse `--apply` when the plan or independent approval is absent, unknown, rejected, written by the plan author, hash-stale, target-mismatched, locally drifted, remotely drifted, recovery-marker-drifted, rights-incomplete, or unsafe. Require apply to refetch and compare remote state before its first write. Test that `--bootstrap` cannot bypass the plan and is rejected for an existing book.
 
 **Step 2: Run RED**
 
 ```bash
 node --test scripts/booklib/validate-ledgers.test.mjs scripts/booklib/make-welcome.test.mjs
+node --test scripts/book-rewrite/publication-plan.test.mjs scripts/book-rewrite/publish-book.test.mjs
 ```
 
-Expected: FAIL on unimplemented ledger validation and adaptive Welcome behavior.
+Expected: FAIL on unimplemented ledger/adaptive Welcome behavior and the missing remote-aware plan/apply gate.
 
 **Step 3: Implement the minimum durable gates**
 
@@ -399,7 +440,24 @@ Make the mapping workflow produce `source-unit-map.json`, `coverage-ledger.json`
 
 Make Welcome generation consume approved paths rather than inventing paths solely from thread order. Each path stores its representative claim IDs and rationale.
 
-**Step 4: Run GREEN and regression tests**
+**Step 4: Implement the non-mutating remote-aware plan and plan-bound apply**
+
+Implement `publication-plan.mjs` as a read-only command that uses the current environment's bucket/prefix, canonical public book directory, manifests, remote previews, and pending marker to write a schema-validated plan. It must not write R2, call rebuild, or deploy. A confirmed first publish is an explicit result of successful absence checks, never the consequence of an error or `--bootstrap` flag.
+
+Require a separate `publication-plan-approval.json` with a non-author reviewer, timestamp, `approved` decision, rationale, target, and exact plan SHA-256. Change `publish-book.sh --apply` to require `--plan` and `--approval`, recalculate canonical local/metadata/asset/manifests hashes, refetch previews and marker, reconstruct the remote observation, and compare everything before writing the recovery marker. Fail closed on any difference. Preserve local `--dry-run` as supplemental output and clearly label it `LOCAL-ONLY`; it never creates an approval-capable plan. Existing IDs may never use `--bootstrap`, and bootstrap for a proven first publish does not relax any plan, approval, backup, rights, or hash check.
+
+Use this exact pre-apply pattern after GREEN:
+
+```bash
+node scripts/book-rewrite/publication-plan.mjs --book "<absolute-book-dir>" --output "<absolute-book-dir>/book-build/publication-plan.json"
+# A non-lead reviewer writes publication-plan-approval.json bound to the plan SHA-256.
+bash scripts/book-rewrite/publish-book.sh <id> --dry-run
+bash scripts/book-rewrite/publish-book.sh <id> --apply --plan "<absolute-book-dir>/book-build/publication-plan.json" --approval "<absolute-book-dir>/book-build/publication-plan-approval.json"
+```
+
+Until both focused publication test suites pass and an actual plan has independent approval, every wave remains publication-blocked.
+
+**Step 5: Run GREEN and regression tests**
 
 ```bash
 pnpm test:booklib
@@ -409,11 +467,13 @@ pnpm verify
 
 Expected: PASS.
 
-**Step 5: Commit**
+**Step 6: Commit**
 
 ```bash
-git add package.json scripts/booklib
-git commit -m "feat: enforce adaptive book coverage ledgers"
+git add package.json scripts/booklib scripts/book-rewrite/publication-plan.schema.json \
+  scripts/book-rewrite/publication-plan.mjs scripts/book-rewrite/publication-plan.test.mjs \
+  scripts/book-rewrite/publish-book.sh scripts/book-rewrite/publish-book.test.mjs
+git commit -m "feat: enforce book ledgers and reviewed publication plans"
 ```
 
 ### Task 6: Freeze the twelve-book source inventory
@@ -424,6 +484,8 @@ git commit -m "feat: enforce adaptive book coverage ledgers"
 - Create per new book: `examples/<id>/book-build/source-manifest.json`
 - Create per new book: `examples/<id>/book-build/source-unit-map.json`
 - Create per new book: `examples/<id>/book-build/visual-inventory.json`
+- Create per new book: `examples/<id>/book-build/chapter-map.md`
+- Create per new book: `examples/<id>/book-build/book-profile.json`
 
 **Step 1: Resolve exactly thirteen EPUB files into twelve presentation books**
 
@@ -505,9 +567,9 @@ git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data
 git commit -m "feat: curate the visual and formal book pilots"
 ```
 
-**Step 5: Dry-run and apply both books sequentially**
+**Step 5: Plan, independently approve, and apply both books sequentially**
 
-Use `scripts/book-rewrite/publish-book.sh ways-of-seeing --dry-run`, then explicit production `--apply --bootstrap`; complete parity before applying `godel-escher-bach`. Never use `--bootstrap` if remote inventory proves the ID already exists.
+Execute reusable contract H for `ways-of-seeing`: retain the supplemental local-only dry run, persist the actual remote-aware plan and recovery/backup evidence, obtain non-lead plan-hash approval, then invoke plan-bound apply. Use bootstrap behavior only if the approved plan proves this exact ID is a first publication. Complete exact parity before repeating the entire plan/review/apply boundary for `godel-escher-bach`; never reuse a plan or approval across books.
 
 **Step 6: Deploy Pages and verify live behavior**
 
@@ -526,9 +588,9 @@ git commit -m "docs: verify the visual and formal book pilots"
 
 **Files (private/ignored):** `examples/market-design/**`
 
-Copy the existing private book into the release worktree without modifying the dirty main copy. Inventory its 55 concepts, 10 threads, 4 Welcome paths, quotes, images, links, and source hashes before editing.
+Copy the existing private book into the release worktree without modifying the dirty main copy. Freeze the exact source, then inventory its 55 concepts, 10 threads, 4 Welcome paths, quotes, images, links, source hashes, current remote raw/derived/asset inventories, catalog record, and live route state before editing. Preserve a recoverable local and public baseline.
 
-Build coverage and claim ledgers that mark existing valid notes as retained. Independently map the source for omitted mechanisms, assumptions, qualifications, counterarguments, comparisons, and conclusions. Expand toward 30–40 total distinct threads only where the source supports them; preserve sound filenames and links where possible. Increase Welcome to 7–9 representative paths.
+Reverse-map every existing note into the source-unit, coverage, concept, claim, thread, visual, and quote records, marking valid notes as retained and approvals pending. Independently map the source for omitted mechanisms, assumptions, qualifications, counterarguments, comparisons, and conclusions. Expand toward 30–40 total distinct threads only where the source supports them; preserve sound filenames and links where possible. Increase Welcome to 7–9 representative paths.
 
 Run the complete per-book validation contract and produce a before/after report proving coverage gained, notes preserved, and no filler introduced. Stop at `rendered`.
 
@@ -536,7 +598,7 @@ Run the complete per-book validation contract and produce a before/after report 
 
 **Files (private/ignored):** `examples/the-book-of-elon/**`
 
-Copy and inventory the existing 43 concepts, 24 threads, and 6 Welcome paths. Distinguish Musk/Jorgenson source statements from editorial inferences; an aphorism is evidence, not automatically a standalone argument.
+Copy and freeze the exact source, then inventory the existing 43 concepts, 24 threads, 6 Welcome paths, quotes, assets, local graph, current remote raw/derived/asset inventories, catalog record, and live route state. Preserve a recoverable baseline. Reverse-map every existing note into all applicable ledgers with approvals pending. Distinguish Musk/Jorgenson source statements from editorial inferences; an aphorism is evidence, not automatically a standalone argument.
 
 Map missing cross-cutting claims, tensions, qualifications, and clusters. Expand toward 30–40 total distinct threads where supported, retain valid notes and exact quotes, and provide 7–9 representative Welcome paths. Produce the same before/after preservation and coverage report. Stop at `rendered`.
 
@@ -548,7 +610,7 @@ Map missing cross-cutting claims, tensions, qualifications, and clusters. Expand
 - Modify only if justified: `packages/frontend/src/pages/home.test.tsx`
 - Create: `docs/plans/2026-08-03-remediation-wave-verification.md`
 
-Run focused frontend tests to prove existing shelf assignments remain exact. Dry-run and apply `market-design`, complete parity/live reading/chat, then repeat for `the-book-of-elon`. Deploy Pages only if committed editorial data or frontend code changed. Verify the homepage reflects updated Welcome/previews without duplicate cards.
+Run focused frontend tests to prove existing shelf assignments, catalog inventory, metadata, and presentation grouping remain exact. Execute reusable contract H for `market-design`, including a new persisted remote-aware plan and independent approval; `--bootstrap` is prohibited. Complete exact parity/live reading/chat, then repeat with a separately observed and approved plan for `the-book-of-elon`. Rebuild and deploy the exact reviewed production frontend through Cloudflare Pages after the content wave even if editorial data did not change. Verify the homepage reflects updated Welcome/previews without duplicate cards.
 
 If a tested catalog correction is required, commit it before publication. Commit
 the verification report only after both live checks pass:
@@ -598,7 +660,7 @@ git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data
 git commit -m "feat: curate the institutions and historical power wave"
 ```
 
-Dry-run and apply in this order: `house-of-rothschild`, `mystery-of-capital`, `hegels-world-revolutions`; require complete parity before the next apply. Deploy Pages once after all three backend applies, then verify shelf/search/direct/image/mobile/chat behavior for each. Commit evidence with:
+Execute reusable contract H in this order: `house-of-rothschild`, `mystery-of-capital`, `hegels-world-revolutions`. Each book requires its own current remote observation, persisted plan, backup/restore evidence, non-lead plan-hash approval, plan-bound apply, and complete parity before the next apply. Deploy the exact reviewed Pages build after all three content parity gates, then run the complete live matrix for each. Commit evidence with:
 
 ```bash
 git add docs/plans/2026-08-03-wave-3-verification.md
@@ -646,7 +708,7 @@ git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data
 git commit -m "feat: curate the knowledge and technological progress wave"
 ```
 
-Then dry-run/apply sequentially: `gifts-of-athena`, `power-of-creative-destruction`, `technological-republic`, `power-law`. Deploy Pages and verify all four books and the new shelf, including mobile layout and visual evidence. Commit evidence:
+Then execute reusable contract H sequentially for `gifts-of-athena`, `power-of-creative-destruction`, `technological-republic`, and `power-law`, with a separate current remote-aware plan, backup, independent approval, plan-bound apply, and parity gate for each. Deploy the exact reviewed Pages build and run the complete live matrix for all four books and the new shelf, including mobile layout and visual evidence. Commit evidence:
 
 ```bash
 git add docs/plans/2026-08-03-wave-4-verification.md
@@ -688,7 +750,7 @@ git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data
 git commit -m "feat: curate the risk behavior and judgment wave"
 ```
 
-Then dry-run/apply sequentially: `addiction-by-design`, `on-the-edge`, `the-sages`; deploy Pages; verify shelf/search/direct/image/mobile/chat for each. Commit evidence:
+Then execute reusable contract H sequentially for `addiction-by-design`, `on-the-edge`, and `the-sages`, with a separate current remote-aware plan, backup, independent approval, plan-bound apply, and parity gate for each. Deploy the exact reviewed Pages build and run the complete live matrix for each. Commit evidence:
 
 ```bash
 git add docs/plans/2026-08-03-wave-5-verification.md
@@ -711,7 +773,7 @@ Sample every book's root, top-level branches, deepest paths, concepts, quotes, v
 
 **Step 3: Run exact production reconciliation**
 
-Compare the live `/api/books` catalog with the explicit frontend production inventory. Require every live ID to be curated or an explicit edition alias, every one of the 30 presentation books to render exactly once, and all twelve new IDs to have exact note/preview/search/image parity.
+Compare the live `/api/books` catalog with the explicit frontend production inventory. Require every live ID to be curated or an explicit edition alias, every one of the 30 presentation books to render exactly once, and all twelve new IDs plus both remediations to have exact metadata/raw-note/asset/preview/hydrated-note/search/catalog parity and verified stale-object absence.
 
 **Step 4: Run final tests and production smoke suite**
 
