@@ -12,8 +12,81 @@ import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateManifest } from "../book-rewrite/source-manifest.mjs";
 
+const AUTHORIZATION_SCOPES = [
+  "private_processing",
+  "quotation_publication",
+  "source_visual_publication",
+  "derived_diagram_publication",
+];
+
+const GOVERNANCE_FIELDS = [
+  "handling",
+  "constraints",
+  "intended_transformations",
+  "intended_publication",
+];
+
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function approvedManifestSkeleton(path) {
+  if (!existsSync(path)) {
+    throw new Error(
+      "pre-extraction source-manifest skeleton is required before source access",
+    );
+  }
+  const skeleton = readJson(path);
+  if (
+    !skeleton ||
+    typeof skeleton !== "object" ||
+    Array.isArray(skeleton) ||
+    !skeleton.authorization_scopes ||
+    typeof skeleton.authorization_scopes !== "object" ||
+    Array.isArray(skeleton.authorization_scopes)
+  ) {
+    throw new Error(
+      "pre-extraction source-manifest skeleton requires authorization_scopes",
+    );
+  }
+  for (const scope of AUTHORIZATION_SCOPES) {
+    const record = skeleton.authorization_scopes[scope];
+    if (!record || typeof record !== "object" || Array.isArray(record)) {
+      throw new Error(`authorization scope "${scope}" is missing`);
+    }
+  }
+  for (const field of GOVERNANCE_FIELDS) {
+    if (!(field in skeleton) || skeleton[field] === null) {
+      throw new Error(`pre-extraction manifest is missing ${field}`);
+    }
+  }
+  const privateProcessing = skeleton.authorization_scopes.private_processing;
+  if (privateProcessing.status !== "approved") {
+    throw new Error(
+      `private_processing authorization is ${String(privateProcessing.status ?? "missing")}; approved is required before source access`,
+    );
+  }
+  const expirationField = [
+    "expires_at",
+    "expires_on",
+    "expiry_at",
+    "expiry_date",
+    "review_at",
+    "review_by",
+    "review_date",
+  ].find((field) => privateProcessing[field] !== undefined);
+  if (expirationField && privateProcessing[expirationField] !== null) {
+    const expiration = Date.parse(privateProcessing[expirationField]);
+    if (Number.isNaN(expiration)) {
+      throw new Error(
+        `private_processing authorization has invalid ${expirationField}`,
+      );
+    }
+    if (expiration <= Date.now()) {
+      throw new Error("private_processing authorization is expired");
+    }
+  }
+  return skeleton;
 }
 
 function chapterRecord(value) {
@@ -63,6 +136,7 @@ function assertSourcePath(value) {
 export function buildSource(book) {
   const bookDirectory = resolve(book);
   const buildDirectory = join(bookDirectory, "book-build");
+  const manifestPath = join(buildDirectory, "source-manifest.json");
   const spec = readJson(join(buildDirectory, "chapters.json"));
   const configuredSourceRoot = spec.source_root ?? spec.plibContent;
   if (!configuredSourceRoot) throw new Error("chapters.json requires source_root");
@@ -101,9 +175,14 @@ export function buildSource(book) {
     seenPortableSlugs.set(portableSlug, chapter.slug);
   }
 
+  const skeleton = approvedManifestSkeleton(manifestPath);
+
   const sourceOutput = join(buildDirectory, "source-private");
   const staging = mkdtempSync(join(buildDirectory, ".source-private-stage-"));
-  const backup = join(buildDirectory, ".source-private-backup");
+  const transaction = mkdtempSync(join(buildDirectory, ".source-commit-"));
+  const backup = join(transaction, "source-private-backup");
+  const stagedManifest = join(transaction, "source-manifest.json");
+  let preserveTransaction = false;
   try {
     for (const chapter of chapters) {
       const inputPath = join(sourceInput, chapter.file);
@@ -122,43 +201,60 @@ ${body}
       writeFileSync(join(staging, outputName), markdown);
       chapter.output = outputName;
     }
-    const manifest = generateManifest({
+    const generated = generateManifest({
       root: staging,
       include: "*.md",
       generatedAt: spec.frozen_at,
     });
-    if (manifest.file_count !== chapters.length) {
+    if (generated.file_count !== chapters.length) {
       throw new Error(
-        `private source manifest count mismatch: expected ${chapters.length}, found ${manifest.file_count}`,
+        `private source manifest count mismatch: expected ${chapters.length}, found ${generated.file_count}`,
       );
     }
-    manifest.source_root = sourceOutput;
-    manifest.files = manifest.files.map((file) => {
+    generated.source_root = sourceOutput;
+    generated.files = generated.files.map((file) => {
       const chapter = chapters.find((candidate) => candidate.output === file.path);
       return { ...file, classification: chapter.classification };
     });
-    if (spec.edition) manifest.edition = spec.edition;
-    if (spec.rights) manifest.rights = spec.rights;
+    const manifest = {
+      ...skeleton,
+      ...generated,
+      stage: "finalized",
+      ...(skeleton.edition === undefined && spec.edition
+        ? { edition: spec.edition }
+        : {}),
+      ...(skeleton.rights === undefined && spec.rights
+        ? { rights: spec.rights }
+        : {}),
+    };
+    writeFileSync(stagedManifest, `${JSON.stringify(manifest, null, 2)}\n`);
 
-    rmSync(backup, { recursive: true, force: true });
     if (existsSync(sourceOutput)) renameSync(sourceOutput, backup);
+    let committedSource = false;
     try {
       renameSync(staging, sourceOutput);
-      writeFileSync(
-        join(buildDirectory, "source-manifest.json"),
-        `${JSON.stringify(manifest, null, 2)}\n`,
-      );
+      committedSource = true;
+      renameSync(stagedManifest, manifestPath);
     } catch (error) {
-      if (existsSync(sourceOutput)) {
-        rmSync(sourceOutput, { recursive: true, force: true });
+      try {
+        if (committedSource && existsSync(sourceOutput)) {
+          rmSync(sourceOutput, { recursive: true, force: true });
+        }
+        if (existsSync(backup)) renameSync(backup, sourceOutput);
+      } catch (rollbackError) {
+        preserveTransaction = true;
+        throw new Error(
+          `source commit failed (${error.message}); rollback failed (${rollbackError.message}); backup preserved at ${transaction}`,
+        );
       }
-      if (existsSync(backup)) renameSync(backup, sourceOutput);
       throw error;
     }
-    rmSync(backup, { recursive: true, force: true });
     return manifest;
   } finally {
     rmSync(staging, { recursive: true, force: true });
+    if (!preserveTransaction) {
+      rmSync(transaction, { recursive: true, force: true });
+    }
   }
 }
 

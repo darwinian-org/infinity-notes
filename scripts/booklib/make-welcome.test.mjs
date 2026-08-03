@@ -5,6 +5,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -27,6 +28,109 @@ const repairQuotesScript = join(directory, "repair-quotes.mjs");
 
 function writeJson(path, value) {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+const AUTHORIZATION_SCOPES = [
+  "private_processing",
+  "quotation_publication",
+  "source_visual_publication",
+  "derived_diagram_publication",
+];
+
+function authorizationRecord(scope, status = "pending") {
+  return {
+    status,
+    evidence_basis: status === "approved"
+      ? "documented_user_or_organization_attestation"
+      : "pending_review",
+    evidence_reference: `fixture://authorization/${scope}`,
+    reviewer: {
+      identity: "Synthetic Rights Reviewer",
+      role: "rights reviewer",
+    },
+    confirmed_at: "2026-08-02T00:00:00.000Z",
+    permitted_scope: scope,
+    constraints: [`${scope} remains bound to the reviewed synthetic fixture.`],
+    expires_at: "2999-01-01T00:00:00.000Z",
+  };
+}
+
+function sourceManifestSkeleton() {
+  return {
+    schema_version: 1,
+    stage: "pre-extraction",
+    candidate: {
+      identity: "synthetic-fixture-source",
+      path: "synthetic-extracted",
+    },
+    presentation_id: "synthetic",
+    edition: {
+      title: "Synthetic Book",
+      volume: "single volume",
+      language: "en",
+    },
+    authorization_scopes: Object.fromEntries(
+      AUTHORIZATION_SCOPES.map((scope) => [
+        scope,
+        authorizationRecord(scope, scope === "private_processing" ? "approved" : "pending"),
+      ]),
+    ),
+    handling: {
+      text_quotations: {
+        constraints: ["Preserve exact evidence; publication remains separately gated.\nNo inferred grant."],
+      },
+      source_visuals: {
+        constraints: ["Private inventory only until source-visual approval."],
+      },
+    },
+    constraints: {
+      storage: "private workspace only",
+      redistribution: false,
+    },
+    intended_transformations: [
+      "Normalize authorized source text into deterministic private Markdown units.",
+    ],
+    intended_publication: {
+      quotations: "separately gated",
+      source_visuals: "separately gated",
+      derived_diagrams: "separately gated",
+    },
+    normalization_target: "book-build/source-private",
+    generated_at: null,
+    source_root: null,
+    corpus_sha256: null,
+    file_count: null,
+    word_count: null,
+    files: null,
+  };
+}
+
+function buildSourceFixture({ sourceExists = true } = {}) {
+  const root = mkdtempSync(join(tmpdir(), "booklib-authorized-source-"));
+  const book = join(root, "book");
+  const build = join(book, "book-build");
+  const extracted = join(root, "synthetic-extracted");
+  mkdirSync(build, { recursive: true });
+  mkdirSync(extracted);
+  if (sourceExists) writeFileSync(join(extracted, "one.md"), "Synthetic source bytes.\n");
+  writeJson(join(build, "chapters.json"), {
+    source_root: extracted,
+    frozen_at: "2026-08-03T00:00:00.000Z",
+    chapters: [{
+      file: "one.md",
+      chapter_index: 1,
+      title: "One",
+      slug: "book_001_one",
+      classification: "substantive",
+    }],
+  });
+  return {
+    root,
+    book,
+    build,
+    extracted,
+    manifestPath: join(build, "source-manifest.json"),
+  };
 }
 
 function fixture() {
@@ -216,6 +320,10 @@ test("builds a deterministic private source and prepares complete current config
       classification: "substantive",
     }],
   });
+  writeJson(
+    join(book, "book-build", "source-manifest.json"),
+    sourceManifestSkeleton(),
+  );
 
   const first = spawnSync(process.execPath, [buildSourceScript, book], {
     encoding: "utf8",
@@ -269,6 +377,211 @@ test("builds a deterministic private source and prepares complete current config
     "U.S. institutions adapt. The qualification remains visible.",
   );
   assert.match(config.about.method, /frozen source/i);
+});
+
+test("source build requires a pre-extraction manifest skeleton before source access", (t) => {
+  const fixture = buildSourceFixture();
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /pre-extraction source-manifest skeleton.*required/i);
+  assert.equal(existsSync(fixture.manifestPath), false);
+  assert.equal(existsSync(join(fixture.build, "source-private")), false);
+});
+
+test("source build rejects missing, pending, denied, and expired private approval", async (t) => {
+  const cases = [
+    {
+      label: "missing",
+      update(scopes) {
+        delete scopes.private_processing;
+      },
+      expected: /private_processing.*missing/i,
+    },
+    {
+      label: "pending",
+      update(scopes) {
+        scopes.private_processing.status = "pending";
+      },
+      expected: /private_processing.*pending/i,
+    },
+    {
+      label: "denied",
+      update(scopes) {
+        scopes.private_processing.status = "denied";
+      },
+      expected: /private_processing.*denied/i,
+    },
+    {
+      label: "expired",
+      update(scopes) {
+        scopes.private_processing.expires_at = "2000-01-01T00:00:00.000Z";
+      },
+      expected: /private_processing.*expired/i,
+    },
+  ];
+
+  for (const entry of cases) {
+    await t.test(entry.label, () => {
+      const fixture = buildSourceFixture();
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      entry.update(skeleton.authorization_scopes);
+      writeJson(fixture.manifestPath, skeleton);
+      const before = readFileSync(fixture.manifestPath, "utf8");
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, entry.expected);
+      assert.equal(readFileSync(fixture.manifestPath, "utf8"), before);
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("authorization is checked before attempting to read missing source bytes", (t) => {
+  const fixture = buildSourceFixture({ sourceExists: false });
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const skeleton = sourceManifestSkeleton();
+  skeleton.authorization_scopes.private_processing.status = "pending";
+  writeJson(fixture.manifestPath, skeleton);
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /private_processing.*pending/i);
+  assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
+});
+
+test("source build requires every canonical authorization scope", async (t) => {
+  for (const missingScope of AUTHORIZATION_SCOPES) {
+    await t.test(missingScope, () => {
+      const fixture = buildSourceFixture();
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      delete skeleton.authorization_scopes[missingScope];
+      writeJson(fixture.manifestPath, skeleton);
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(
+        result.stderr,
+        new RegExp(`authorization scope.*${missingScope}`, "i"),
+      );
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("source build requires reviewed handling and intended-use records", async (t) => {
+  for (const missingField of [
+    "handling",
+    "constraints",
+    "intended_transformations",
+    "intended_publication",
+  ]) {
+    await t.test(missingField, () => {
+      const fixture = buildSourceFixture();
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      delete skeleton[missingField];
+      writeJson(fixture.manifestPath, skeleton);
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(
+        result.stderr,
+        new RegExp(`pre-extraction manifest.*${missingField}`, "i"),
+      );
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("source finalization merges hashes and units without rewriting governance", (t) => {
+  const fixture = buildSourceFixture();
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const skeleton = sourceManifestSkeleton();
+  writeJson(fixture.manifestPath, skeleton);
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const finalized = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
+
+  for (const field of [
+    "candidate",
+    "presentation_id",
+    "edition",
+    "authorization_scopes",
+    "handling",
+    "constraints",
+    "intended_transformations",
+    "intended_publication",
+    "normalization_target",
+  ]) {
+    assert.equal(
+      JSON.stringify(finalized[field]),
+      JSON.stringify(skeleton[field]),
+      `${field} must retain the exact reviewed value`,
+    );
+  }
+  assert.equal(finalized.stage, "finalized");
+  assert.equal(finalized.generated_at, "2026-08-03T00:00:00.000Z");
+  assert.equal(finalized.file_count, 1);
+  assert.equal(finalized.files[0].path, "book_001_one.md");
+  assert.equal(finalized.files[0].classification, "substantive");
+  assert.match(finalized.files[0].sha256, /^[a-f0-9]{64}$/);
+  assert.match(finalized.corpus_sha256, /^[a-f0-9]{64}$/);
+});
+
+test("source build failure leaves the reviewed manifest and prior output untouched", (t) => {
+  const fixture = buildSourceFixture();
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const chaptersPath = join(fixture.build, "chapters.json");
+  const chapters = JSON.parse(readFileSync(chaptersPath, "utf8"));
+  chapters.chapters.push({
+    file: "missing.md",
+    chapter_index: 2,
+    title: "Missing",
+    slug: "book_002_missing",
+    classification: "substantive",
+  });
+  writeJson(chaptersPath, chapters);
+  const skeleton = sourceManifestSkeleton();
+  writeJson(fixture.manifestPath, skeleton);
+  const reviewedManifest = readFileSync(fixture.manifestPath, "utf8");
+  const output = join(fixture.build, "source-private");
+  mkdirSync(output);
+  writeFileSync(join(output, "sentinel.md"), "Previously committed private unit.\n");
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.notEqual(result.status, 0);
+  assert.equal(readFileSync(fixture.manifestPath, "utf8"), reviewedManifest);
+  assert.equal(
+    readFileSync(join(output, "sentinel.md"), "utf8"),
+    "Previously committed private unit.\n",
+  );
+  assert.deepEqual(readdirSync(output), ["sentinel.md"]);
+  assert.equal(
+    readdirSync(fixture.build).some((name) =>
+      name.startsWith(".source-private-") || name.startsWith(".source-commit-")
+    ),
+    false,
+  );
 });
 
 test("collects rich evidence and images, canonicalizes aliases, and repairs exact quotes", (t) => {
