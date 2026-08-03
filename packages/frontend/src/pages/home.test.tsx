@@ -105,6 +105,16 @@ const expectedPresentationTitles = [
   'The Square and the Tower: Networks, Hierarchies and the Struggle for Global Power',
 ].sort()
 
+const approvedShelfHeadings = [
+  'How Do We Understand and Communicate?',
+  'What Is Real?',
+  'How Did We Get Here?',
+  'How Do Structures Encode and Enable Power?',
+  'How Do We Coordinate?',
+  'Which Future Are We Building?',
+  'How Do We Make Better Decisions?',
+]
+
 const renderHome = () =>
   render(
     <MemoryRouter>
@@ -178,26 +188,20 @@ describe('HomePage', () => {
 
   it('renders every approved shelf and presentation book exactly once', async () => {
     mockedFetchBooks.mockResolvedValue(completeCatalog)
-    const {container} = renderHome()
+    renderHome()
 
-    for (const heading of [
-      'How Do We Understand and Communicate?',
-      'What Is Real?',
-      'How Did We Get Here?',
-      'How Do Structures Encode and Enable Power?',
-      'How Do We Coordinate?',
-      'Which Future Are We Building?',
-      'How Do We Make Better Decisions?',
-    ]) {
+    const shelfTitles: string[] = []
+    for (const heading of approvedShelfHeadings) {
+      const shelf = await screen.findByRole('region', {name: heading})
       expect(
-        await screen.findByRole('heading', {name: heading}),
+        within(shelf).getByRole('heading', {name: heading}),
       ).toBeInTheDocument()
+      shelfTitles.push(
+        ...within(shelf)
+          .getAllByRole('button', {name: /^Open /})
+          .map((button) => button.getAttribute('aria-label')!.slice(5)),
+      )
     }
-
-    const shelfTitles = Array.from(
-      container.querySelectorAll('.feed-row .feed-cover-title'),
-      (node) => node.textContent?.trim() ?? '',
-    )
 
     expect(shelfTitles).toHaveLength(18)
     expect(new Set(shelfTitles).size).toBe(18)
@@ -219,6 +223,9 @@ describe('HomePage', () => {
     await screen.findByRole('heading', {name: /How Did We Get Here\?/i})
     expect(
       screen.queryByRole('heading', {name: /Other Perspectives/i}),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', {name: 'Open A Future Perspective'}),
     ).not.toBeInTheDocument()
   })
 
