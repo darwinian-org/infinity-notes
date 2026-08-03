@@ -40,6 +40,7 @@ export const runBookChat = async ({
   })
 
   return result.toUIMessageStreamResponse({
+    originalMessages: messages,
     onError: () => 'The reading companion is unavailable right now.',
   })
 }
