@@ -214,6 +214,16 @@ describe('published catalog curation', () => {
     'square-and-tower',
   ]
 
+  const reciprocalKindredPairs = [
+    ['capital', 'americana'],
+    ['capital', 'capital-and-ideology'],
+    ['narrative-and-numbers', 'market-design'],
+    ['great-mental-models', 'measure-what-matters'],
+    ['great-mental-models', 'the-book-of-elon'],
+    ['homo-deus', 'the-infinity-machine'],
+    ['mastra-guidebook', 'the-infinity-machine'],
+  ] as const
+
   it('records the complete currently-published catalog explicitly', () => {
     expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
   })
@@ -223,6 +233,23 @@ describe('published catalog curation', () => {
       expect(enrichBook({...sapiens, id}).cluster).toBe(
         expectedShelfByCatalogId[id],
       )
+    }
+  })
+
+  it('resolves every curated kindred ID to a published catalog record', () => {
+    const publishedIds = new Set<string>(expectedPublishedCatalogIds)
+
+    for (const id of expectedPublishedCatalogIds) {
+      for (const kindredId of enrichBook({...sapiens, id}).kindred) {
+        expect(publishedIds.has(kindredId), `${id} -> ${kindredId}`).toBe(true)
+      }
+    }
+  })
+
+  it('connects newly curated books reciprocally to established books', () => {
+    for (const [establishedId, newId] of reciprocalKindredPairs) {
+      expect(enrichBook({...sapiens, id: establishedId}).kindred).toContain(newId)
+      expect(enrichBook({...sapiens, id: newId}).kindred).toContain(establishedId)
     }
   })
 

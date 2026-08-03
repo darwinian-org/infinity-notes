@@ -86,6 +86,14 @@ export const PUBLISHED_CATALOG_IDS = [
   'age-of-thinking',
 ] as const
 
+type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number]
+
+const PUBLISHED_CATALOG_ID_SET = new Set<string>(PUBLISHED_CATALOG_IDS)
+
+function isCatalogId(id: string): id is CatalogId {
+  return PUBLISHED_CATALOG_ID_SET.has(id)
+}
+
 // A deliberate, calendar-based recommendation sequence. The selector is pure
 // and does not use visitors' behavior; unavailable scheduled books fall back
 // to the first available entry in this editorial order.
@@ -128,7 +136,7 @@ export const EDITORIAL_ROTATION: readonly EditorialRotationEntry[] = [
   },
 ]
 
-export const CLUSTERS: ClusterDef[] = [
+export const CLUSTERS = [
   {
     id: 'understand-communicate',
     short: 'Understanding',
@@ -178,9 +186,18 @@ export const CLUSTERS: ClusterDef[] = [
     hue: 68,
     blurb: 'How goals, mental models, and practical judgment improve action.',
   },
-]
+] as const satisfies readonly ClusterDef[]
 
-const CLUSTER_BY_ID = new Map(CLUSTERS.map((c) => [c.id, c]))
+type ClusterId = (typeof CLUSTERS)[number]['id']
+
+type CuratedBookEnrichment = Omit<BookEnrichment, 'cluster' | 'kindred'> & {
+  cluster: ClusterId
+  kindred: CatalogId[]
+}
+
+const CLUSTER_BY_ID: ReadonlyMap<string, ClusterDef> = new Map(
+  CLUSTERS.map((c) => [c.id, c]),
+)
 const UNCATEGORIZED_CLUSTER: ClusterDef = {
   id: UNCATEGORIZED_CLUSTER_ID,
   short: 'Other',
@@ -196,7 +213,7 @@ export function getCluster(id: string): ClusterDef | null {
 
 // Curated enrichment for books currently in the catalog. Each entry mirrors the
 // shape we expect to fold into meta.json once the worker schema gains these fields.
-const ENRICHMENT: Record<string, BookEnrichment> = {
+const ENRICHMENT = {
   sapiens: {
     cluster: 'history',
     essence: 'Shared fictions are what let strangers cooperate at scale.',
@@ -211,7 +228,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     synthesis:
       'Once humanity solved famine, plague and war, its agenda turned to upgrading itself. Harari argues the algorithms that once served us are inheriting the authority to decide what is good — and what counts as human.',
     year: '2016',
-    kindred: ['sapiens', 'nexus', 'fabric-of-reality'],
+    kindred: ['the-infinity-machine', 'sapiens', 'nexus', 'fabric-of-reality'],
   },
   nexus: {
     cluster: 'structures-power',
@@ -244,7 +261,13 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     synthesis:
       'A latticework of models — from physics to biology to economics — gives you more vantage points on the same situation. The argument among them is where judgement actually lives.',
     year: '2019',
-    kindred: ['surfaces-and-essences', 'fabric-of-reality', 'narrative-and-numbers'],
+    kindred: [
+      'measure-what-matters',
+      'the-book-of-elon',
+      'surfaces-and-essences',
+      'fabric-of-reality',
+      'narrative-and-numbers',
+    ],
   },
   'narrative-and-numbers': {
     cluster: 'coordination',
@@ -252,7 +275,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     synthesis:
       "Damodaran insists the storyteller and the number-cruncher need each other: a price without a narrative is brittle, a narrative without numbers is wishful. Good investing is the discipline of holding both honest at once.",
     year: '2017',
-    kindred: ['nexus', 'great-mental-models'],
+    kindred: ['market-design', 'nexus', 'great-mental-models'],
   },
   'age-of-thinking': {
     cluster: 'understand-communicate',
@@ -292,7 +315,12 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     synthesis:
       'Marx examines how commodities, labor-power, and money produce surplus value, and how capitalism conceals the social relations that sustain it. The book makes accumulation and class legible as a system rather than a series of isolated exchanges.',
     year: '1867',
-    kindred: ['narrative-and-numbers', 'sapiens'],
+    kindred: [
+      'americana',
+      'capital-and-ideology',
+      'narrative-and-numbers',
+      'sapiens',
+    ],
   },
   'square-and-tower': {
     cluster: 'structures-power',
@@ -308,7 +336,12 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     synthesis:
       'The Mastra guidebook frames agent systems as a discipline of explicit models, tools, memory, and evaluation. It turns the vague idea of an AI assistant into a set of design choices that can be inspected and improved.',
     year: '2025',
-    kindred: ['great-mental-models', 'homo-deus', 'surfaces-and-essences'],
+    kindred: [
+      'the-infinity-machine',
+      'great-mental-models',
+      'homo-deus',
+      'surfaces-and-essences',
+    ],
   },
   americana: {
     cluster: 'history',
@@ -358,7 +391,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     year: '2026',
     kindred: ['homo-deus', 'mastra-guidebook', 'the-book-of-elon'],
   },
-}
+} satisfies Record<CatalogId, CuratedBookEnrichment>
 
 function firstSentence(text: string): string {
   const trimmed = text.trim()
@@ -368,7 +401,7 @@ function firstSentence(text: string): string {
 }
 
 export function enrichBook(book: BookMeta): EnrichedBook {
-  const overlay = ENRICHMENT[book.id]
+  const overlay = isCatalogId(book.id) ? ENRICHMENT[book.id] : undefined
   const clusterId = overlay?.cluster ?? UNCATEGORIZED_CLUSTER_ID
   const cluster = getCluster(clusterId) ?? getCluster(UNCATEGORIZED_CLUSTER_ID)!
   return {

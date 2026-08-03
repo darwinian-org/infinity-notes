@@ -115,7 +115,7 @@ The three Age IDs must still collapse into the existing one-card language group.
 Run:
 
 ```bash
-pnpm --filter @infinity-notes/frontend test -- src/data/book-enrichment.test.ts
+pnpm --filter @infinity-notes/frontend exec vitest run src/data/book-enrichment.test.ts
 ```
 
 Expected: FAIL because the current registry contains five old shelf IDs, only
@@ -271,7 +271,7 @@ English edition; Market Design 2018 MIT Press edition; Measure What Matters
 Run:
 
 ```bash
-pnpm --filter @infinity-notes/frontend test -- src/data/book-enrichment.test.ts
+pnpm --filter @infinity-notes/frontend exec vitest run src/data/book-enrichment.test.ts
 ```
 
 Expected: PASS with all twenty catalog IDs curated and eighteen unique
@@ -322,7 +322,7 @@ existing test proving an unknown future book stays outside curated rows.
 Run:
 
 ```bash
-pnpm --filter @infinity-notes/frontend test -- src/pages/home.test.tsx
+pnpm --filter @infinity-notes/frontend exec vitest run src/pages/home.test.tsx
 ```
 
 Expected: FAIL because `ROW_ORDER` still contains the five old shelf IDs.
@@ -349,7 +349,7 @@ behavior, or unknown-book fallback behavior.
 Run:
 
 ```bash
-pnpm --filter @infinity-notes/frontend test -- \
+pnpm --filter @infinity-notes/frontend exec vitest run \
   src/pages/home.test.tsx \
   src/data/book-enrichment.test.ts \
   src/data/feed-helpers.test.ts
@@ -478,7 +478,7 @@ be changed narrowly without staging or overwriting unrelated files.
 **Step 1: Run focused frontend tests**
 
 ```bash
-pnpm --filter @infinity-notes/frontend test -- \
+pnpm --filter @infinity-notes/frontend exec vitest run \
   src/data/book-enrichment.test.ts \
   src/pages/home.test.tsx \
   src/data/feed-helpers.test.ts
