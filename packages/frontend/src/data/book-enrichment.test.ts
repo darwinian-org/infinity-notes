@@ -148,51 +148,97 @@ describe('toPresentationBooks', () => {
 
 describe('published catalog curation', () => {
   const expectedPublishedCatalogIds = [
-    'sapiens',
-    'homo-deus',
-    'nexus',
-    'fabric-of-reality',
-    'surfaces-and-essences',
-    'great-mental-models',
-    'narrative-and-numbers',
-    'age-of-thinking',
-    'age-of-thinking-ko',
-    'age-of-thinking-en',
     'a-world-appears',
+    'americana',
+    'capital-and-ideology',
     'capital',
-    'square-and-tower',
+    'homo-deus',
+    'market-design',
     'mastra-guidebook',
-  ]
+    'measure-what-matters',
+    'narrative-and-numbers',
+    'nexus',
+    'sapiens',
+    'surfaces-and-essences',
+    'age-of-thinking-en',
+    'the-book-of-elon',
+    'fabric-of-reality',
+    'great-mental-models',
+    'the-infinity-machine',
+    'square-and-tower',
+    'age-of-thinking-ko',
+    'age-of-thinking',
+  ] as const
+
+  const expectedShelfByCatalogId: Record<string, string> = {
+    'surfaces-and-essences': 'understand-communicate',
+    'age-of-thinking': 'understand-communicate',
+    'age-of-thinking-en': 'understand-communicate',
+    'age-of-thinking-ko': 'understand-communicate',
+    'fabric-of-reality': 'reality',
+    'a-world-appears': 'reality',
+    sapiens: 'history',
+    americana: 'history',
+    'square-and-tower': 'structures-power',
+    capital: 'structures-power',
+    nexus: 'structures-power',
+    'narrative-and-numbers': 'coordination',
+    'market-design': 'coordination',
+    'capital-and-ideology': 'coordination',
+    'homo-deus': 'future-building',
+    'the-infinity-machine': 'future-building',
+    'mastra-guidebook': 'future-building',
+    'the-book-of-elon': 'decisions',
+    'great-mental-models': 'decisions',
+    'measure-what-matters': 'decisions',
+  }
 
   it('records the complete currently-published catalog explicitly', () => {
     expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
   })
 
-  it('assigns every published catalog book to one approved topical shelf', () => {
-    const approvedShelves = new Set([
-      'mind-models',
-      'society-power',
-      'science-reality',
-      'meaning-life',
-      'economy-value',
-    ])
-
+  it('assigns every production catalog record to its approved primary shelf', () => {
     for (const id of expectedPublishedCatalogIds) {
-      const enriched = enrichBook({...sapiens, id})
-      expect(enriched.cluster).not.toBe(UNCATEGORIZED_CLUSTER_ID)
-      expect(approvedShelves.has(enriched.cluster)).toBe(true)
+      expect(enrichBook({...sapiens, id}).cluster).toBe(
+        expectedShelfByCatalogId[id],
+      )
     }
+  })
+
+  it('presents every catalog book exactly once after edition grouping', () => {
+    const catalog = expectedPublishedCatalogIds.map((id) => ({
+      id,
+      title: id,
+      authors: ['Catalog Author'],
+      description: `Catalog description for ${id}.`,
+      noteCount: 1,
+    })) satisfies BookMeta[]
+
+    const presented = toPresentationBooks(enrichBooks(catalog))
+
+    expect(presented).toHaveLength(18)
+    expect(
+      presented.every(
+        (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
+      ),
+    ).toBe(true)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(18)
   })
 })
 
 describe('CLUSTERS', () => {
-  it('contains exactly the five approved topical shelves', () => {
-    expect(CLUSTERS.map((c) => c.id)).toEqual([
-      'mind-models',
-      'society-power',
-      'science-reality',
-      'meaning-life',
-      'economy-value',
+  it('contains exactly the seven approved question-led shelves', () => {
+    expect(CLUSTERS.map((cluster) => [cluster.id, cluster.name])).toEqual([
+      ['understand-communicate', 'How Do We Understand and Communicate?'],
+      ['reality', 'What Is Real?'],
+      ['history', 'How Did We Get Here?'],
+      [
+        'structures-power',
+        'How Do Structures Encode and Enable Power?',
+      ],
+      ['coordination', 'How Do We Coordinate?'],
+      ['future-building', 'Which Future Are We Building?'],
+      ['decisions', 'How Do We Make Better Decisions?'],
     ])
   })
 
@@ -208,8 +254,8 @@ describe('CLUSTERS', () => {
 
 describe('getCluster', () => {
   it('returns the cluster definition for known ids', () => {
-    const mindModels = getCluster('mind-models')
-    expect(mindModels?.short).toBe('Mind & Models')
+    const understanding = getCluster('understand-communicate')
+    expect(understanding?.short).toBe('Understanding')
   })
 
   it('returns null for unknown ids', () => {
