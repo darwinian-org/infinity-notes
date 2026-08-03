@@ -1,0 +1,215 @@
+# Book Quality Contract
+
+This contract defines when an Infinity Notes book may advance. Read it with
+`book-authoring-recipe.md` and `book-publication-runbook.md`. “Blocking” means
+stop at the current state, repair the evidence or artifact, and rerun the gate;
+schedule pressure, sunk effort, a passing count, and a successful upload do not
+weaken the requirement.
+
+## Canonical blocking requirements
+
+These rows are the normative release contract.
+
+| ID | Obligation | Normative requirement |
+|---|---|---|
+| BOOK-SOURCE-01 | BLOCKING | MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement. |
+| BOOK-MAP-01 | BLOCKING | MUST complete two-pass mapping before authoring; missing pass-one structure mapping or pass-two deep extraction blocks advancement. |
+| BOOK-LEDGER-01 | BLOCKING | MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement. |
+| BOOK-DEPTH-01 | BLOCKING | MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement. |
+| BOOK-VISUAL-01 | BLOCKING | MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement. |
+| BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
+| BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; unresolved material gaps block advancement. |
+| BOOK-WELCOME-01 | BLOCKING | MUST provide at least seven substantive Welcome reading paths unless a written source-specific exception passes independent review; missing coverage blocks advancement. |
+| BOOK-CURATION-01 | BLOCKING | MUST complete editorial homepage curation before publication; a direct URL alone never advances the book. |
+| BOOK-PARITY-01 | BLOCKING | MUST prove exact local/public parity for every reviewed public artifact; missing or mismatched parity blocks release closure. |
+| BOOK-PAGES-01 | BLOCKING | MUST deploy the reviewed frontend through Cloudflare Pages after content publication; an undeployed catalog blocks completion. |
+| BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
+
+## Adaptive intellectual depth
+
+Depth responds to the source rather than to a quota:
+
+- Standard full-length works normally support 30–45 substantive threads.
+- Large, multilayered, multi-volume, or unusually synthetic works normally
+  support 45–70 or more when the source's reasoning warrants it.
+- A short or tightly focused source may support fewer than 30 only with a
+  written source-specific justification and independent gap approval.
+- Use one central root, normally 6–9 top-level arguments, and a meaningful
+  hierarchy two to four levels deep.
+- `Welcome.md` normally contains at least seven intellectually representative
+  paths, not seven promotional phrasings of the same route.
+
+These are diagnostic bands, not targets to hit mechanically. If the source
+supports more distinct reasoning, include it. If it supports less, explain and
+independently review the exception. Never split one claim, rename a chapter,
+promote examples, or retain duplicates to satisfy a number.
+
+### Thread distinctness test
+
+Every thread must pass all of these tests:
+
+1. **Claim:** it can be stated as a contestable or explanatory proposition,
+   not merely a topic, person, period, chapter, or question.
+2. **Reasoning:** it reconstructs multiple source-grounded steps, including
+   material qualifications or objections.
+3. **Evidence:** its ledger names the source units and textual or visual
+   evidence that support it.
+4. **Parent:** its relationship to its parent is explicit and logical, not “is
+   related to.”
+5. **Distinctness:** a reader can explain how it differs from every sibling and
+   semantically neighboring claim.
+6. **Usefulness:** it creates a meaningful level of understanding rather than
+   a thin transit page or filler branch.
+
+Run semantic duplicate review in addition to filename and link checks. A graph
+with a compliant raw count still fails if removing duplicate or weak threads
+pushes its substantive coverage below the justified depth.
+
+## Concept quality
+
+A concept is a reusable term, mechanism, model, institution, or distinction,
+not a claim or isolated example. Each concept note must:
+
+- define what the concept is and what it is not in self-contained prose;
+- distinguish it from close neighbors and merge genuine synonyms;
+- include source-backed examples or evidence that illuminate the definition;
+- explain its role in the book's larger argument;
+- link only dependencies that help the current reader;
+- identify every source unit where it is materially developed; and
+- be invoked by at least one substantive thread.
+
+Reject concepts created only to distribute content, inflate a dictionary, or
+mirror headings.
+
+## Argument hierarchy and graph integrity
+
+The graph must have exactly one root thread. Every other thread has one valid
+parent, there are no parent cycles, and every child supports, elaborates,
+qualifies, counters, or operationalizes its parent. Cross-cutting similarities
+use contextual links, not false ancestry.
+
+Every link must resolve to one unique stable note identity. Link aliases may
+improve visible prose but never change graph identity. No concept or thread may
+be orphaned: each must be reachable from `Welcome.md`, and each concept must be
+used in an argument. About inventories and any declared counts must exactly
+match the generated filesystem.
+
+Reading only the root and top-level threads should yield an honest compressed
+model of the book. Descending a branch should add reasoning rather than repeat
+the parent in narrower words.
+
+## Textual evidence and quotations
+
+Separate four things:
+
+1. the author's exact words;
+2. a concise reader-facing source-unit and topic citation;
+3. editorial interpretation in ordinary prose; and
+4. internal provenance such as filenames, hashes, anchors, and translation
+   lineage in build records.
+
+A quotation must be the smallest self-contained source passage that supports
+the claim, not merely the shortest exact substring. It must:
+
+- normalize to an exact substring of the frozen declared source;
+- preserve qualifications that materially limit the meaning;
+- express a complete grammatical and semantic thought for the language;
+- identify the correct speaker or attributed voice;
+- remain faithful to its surrounding context;
+- have a concise reader-facing attribution distinct from quoted prose; and
+- match its recorded locator and deterministic hash.
+
+An exact fragment can still mislead and therefore blocks advancement. A short
+term, heading, formula, title, or aphorism is acceptable only when that short
+form itself is the evidence and the specific reason is recorded in
+`quote-review.json`. Do not use blanket length, chapter, language, or book
+waivers. Translation records must preserve the original-language evidence and
+lineage outside the visual quotation.
+
+Mechanical quote failures are blocking. Warnings for abrupt boundaries,
+missing punctuation, repetition of setup, suspicious shortness, or oversized
+citations require either corrected evidence or an individually reviewed,
+reasoned resolution. Rendered DOM review must prove quotation marks enclose the
+source prose only, not its attribution or editorial explanation.
+
+## Visual evidence
+
+If an image, diagram, layout, equation, table, artwork comparison, or sequence
+does argumentative work in the source, prose-only extraction is incomplete.
+The visual inventory must account for every candidate and preserve source
+order when order or juxtaposition carries meaning.
+
+For each selected visual, record and validate:
+
+- original source asset and source unit;
+- surrounding textual context and argumentative role;
+- deterministic hash, bytes, MIME type, and dimensions;
+- publication decision, provenance, rights basis, and attribution;
+- accurate, useful alt text and a caption that explains the evidentiary role;
+- target concepts or threads and non-duplicative placement; and
+- responsive rendered behavior through the public asset route.
+
+Private extraction is non-publishable by default. Licensing uncertainty does
+not make omission acceptable: investigate rights, seek a permitted asset, use
+an original rights-cleared editorial diagram when it can faithfully preserve
+the relevant structure, or document an accessible textual substitute that
+preserves the actual argument. If no lawful substitute preserves an essential
+visual claim, leave the book blocked rather than calling prose sufficient.
+
+AI-generated imagery is decoration or editorial illustration, never source
+evidence. Do not use it to impersonate a source artwork, diagram, document, or
+historical artifact. For formulas, use semantic Markdown or KaTeX when that
+preserves meaning; use a sourced figure when spatial or graphical structure is
+essential, always with a textual explanation.
+
+## Welcome and About quality
+
+`Welcome.md` must orient a reader who has not read the source: identify the
+book and central thesis, explain its significance, describe the note graph, and
+offer intellectually distinct reading paths. Paths should collectively cover
+the root, major argumentative regions, important methods or evidence, and
+meaningful alternative entrances. A list of seven near-synonyms fails.
+
+`About.md` must identify the exact source edition and describe the method,
+concept model, and thread organization. Its concept and thread inventories are
+generated or exhaustively reconciled, never manually stale.
+
+## Deterministic validation
+
+Before a graph or render advances, run current repository validators and retain
+their reports. The validation evidence must cover:
+
+- source-manifest integrity and substantive-unit coverage;
+- complete coverage and claim ledgers with reviewed exclusions;
+- independent gap-review disposition;
+- adaptive depth, distinctness, hierarchy depth, one root, parent validity,
+  and absence of cycles;
+- stable safe slugs, unique titles, resolved links, useful backlinks, and no
+  orphans;
+- required note sections, exact About inventories, Welcome paths, and no stale
+  declared counts;
+- exact quotations, citations, warning resolutions, and rendered semantics;
+- visual manifest/file equality, hashes, provenance, rights, captions, alt
+  text, placements, and responsive rendering;
+- deterministic regeneration and exact canonical path/content inventory; and
+- all applicable package, frontend, worker, and release tests.
+
+Inspect the current scripts and their tests before invoking them. Never infer
+that a validator checks a contract merely because its name sounds relevant.
+Where automation does not yet enforce a requirement, perform and record the
+equivalent independent review; missing tooling is not a waiver.
+
+## Red flags: stop and repair
+
+- “The source is short, so mapping can wait.”
+- “The count is high enough even though some threads repeat.”
+- “The chapter titles already provide the structure.”
+- “The quote is exact, so context cannot be wrong.”
+- “Licensing is unclear, so the visual argument can become prose.”
+- “The direct URL works, therefore the book is published.”
+- “Upload succeeded and spot checks are close enough.”
+- “We can curate or deploy Pages later.”
+- “Chat probably works because another book works.”
+
+Each is evidence of a skipped blocking gate. Return to the last valid state and
+produce the missing evidence.

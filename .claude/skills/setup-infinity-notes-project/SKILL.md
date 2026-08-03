@@ -1,6 +1,6 @@
 ---
 name: setup-infinity-notes-project
-description: Use when creating a new infinity notes project, scaffolding from the template, configuring site metadata, deploying to Cloudflare, or authoring interconnected note content.
+description: Use when creating, authoring, auditing, repairing, or deploying an Infinity Notes project, especially source-grounded book notes, translations, and Cloudflare publications.
 ---
 
 # Setting Up an Infinity Notes Project
@@ -17,6 +17,20 @@ Infinity Notes runs as three packages:
 The current CLI (`create-infinity-notes`) scaffolds a **book**: a content
 directory with metadata, starter notes, and an upload script. The shared
 monorepo provides the Worker and frontend platform.
+
+## Mandatory routing for book work
+
+For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all three references completely before acting:
+
+1. `references/book-authoring-recipe.md`
+2. `references/book-quality-contract.md`
+3. `references/book-publication-runbook.md`
+
+This is a blocking prerequisite. Do not inspect or transform a source, draft
+notes, approve a graph, remediate an existing book, upload content, or describe
+a book as finished until the applicable gates in all three references are
+understood. Their requirements supersede abbreviated examples and checklists
+later in this file when book work is in scope.
 
 ## Chat runtime configuration
 
