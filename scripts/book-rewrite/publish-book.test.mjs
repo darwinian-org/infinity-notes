@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { chmodSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -118,6 +125,46 @@ test("dry run accepts a non-empty approved asset manifest", () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /ASSET dry-run\/books\/fixture\/assets\/cover\.png/);
   assert.match(result.stdout, /ASSET ACTIVATION: 1 approved assets/);
+});
+
+test("dry run is local-only: without remote reads it cannot know previews, stale keys, recovery state, or the deployed metadata hash", () => {
+  const root = mkdtempSync(join(tmpdir(), "safe-book-upload-local-only-"));
+  mkdirSync(join(root, "notes"), { recursive: true });
+  mkdirSync(join(root, "assets"), { recursive: true });
+  writeFileSync(join(root, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(root, "assets", ".gitkeep"), "");
+  writeFileSync(join(root, "meta.json"), '{"id":"fixture"}\n');
+  writeFileSync(
+    join(root, "image-manifest.json"),
+    '{"schema_version":1,"files":[]}\n',
+  );
+  const calls = join(root, "remote-calls.log");
+  const remoteProbe = join(root, "remote-probe");
+  writeFileSync(
+    remoteProbe,
+    "#!/usr/bin/env bash\nprintf '%s\\n' \"$*\" >> \"$CALL_LOG\"\nexit 97\n",
+  );
+  chmodSync(remoteProbe, 0o755);
+
+  const result = spawnSync("bash", [uploader, "fixture", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      CALL_LOG: calls,
+      WRANGLER_BIN: remoteProbe,
+      CURL_BIN: remoteProbe,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_IMAGE_MANIFEST: join(root, "image-manifest.json"),
+    },
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(existsSync(calls), false, "--dry-run must not perform a remote read");
+  assert.doesNotMatch(
+    result.stdout,
+    /actual previews?|stale (?:raw|derived) keys?|remote recovery state|deployed metadata hash/i,
+  );
 });
 
 test("apply initializes a missing recovery marker while preserving fail-closed preview inventory", () => {

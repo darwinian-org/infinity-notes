@@ -1,0 +1,246 @@
+// Render canonical section records through the hardened book generator and validators.
+// Usage: node render-notes.mjs <bookDir>
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  commitGeneratedTree,
+  generateBook,
+} from "../book-rewrite/gen-book.mjs";
+import { validateBook } from "../book-rewrite/validate-notes.mjs";
+import { validateSections } from "../book-rewrite/validate-sections.mjs";
+
+const RESERVED_NAMES = new Set(["about", "welcome"]);
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function portableName(value) {
+  return String(value).normalize("NFC").toLocaleLowerCase("und");
+}
+
+function canonicalSections(sectionDirectory) {
+  return readdirSync(sectionDirectory)
+    .filter((file) => file.endsWith(".json"))
+    .sort()
+    .map((file) => {
+      const value = readJson(join(sectionDirectory, file));
+      if (!Array.isArray(value)) return { file, value };
+      if (file === "concepts.json") {
+        return { file, value: { concepts: value, threads: [] } };
+      }
+      if (file === "threads.json") {
+        return { file, value: { concepts: [], threads: value } };
+      }
+      throw new Error(
+        `legacy array section "${file}" must be named concepts.json or threads.json`,
+      );
+    });
+}
+
+function assertSafeNames(sections) {
+  const seen = new Map();
+  for (const section of sections) {
+    for (const [type, records] of [
+      ["concept", section.value.concepts ?? []],
+      ["thread", section.value.threads ?? []],
+    ]) {
+      for (const record of records) {
+        const name = String(record?.name ?? "").trim();
+        const key = portableName(name);
+        if (RESERVED_NAMES.has(key)) {
+          throw new Error(`note name "${name}" is reserved for navigation`);
+        }
+        const previous = seen.get(key);
+        if (previous && (previous.name !== name || previous.type !== type)) {
+          throw new Error(
+            `portable note-name collision between "${previous.name}" and "${name}"`,
+          );
+        }
+        seen.set(key, { name, type });
+      }
+    }
+  }
+}
+
+function blockquoteValue(value, continuationPrefix) {
+  const lines = String(value ?? "").replace(/\r\n?/g, "\n").split("\n");
+  while (lines.length > 0 && !lines[0].trim()) lines.shift();
+  while (lines.length > 0 && !lines.at(-1).trim()) lines.pop();
+  if (lines.length === 0) return "";
+  return lines
+    .map((line, index) => {
+      if (index === 0) return line;
+      return `${continuationPrefix}${line}`.trimEnd();
+    })
+    .join("\n");
+}
+
+function rendererSections(sections) {
+  return sections.map(({ file, value }) => {
+    const rendered = structuredClone(value);
+    for (const concept of rendered.concepts ?? []) {
+      for (const example of concept.key_examples ?? []) {
+        example.quote = blockquoteValue(example.quote, "> ");
+      }
+    }
+    for (const thread of rendered.threads ?? []) {
+      for (const point of thread.points ?? []) {
+        point.quote = blockquoteValue(point.quote, "   > ");
+      }
+    }
+    return { file, value: rendered };
+  });
+}
+
+function configPaths(bookDirectory, config) {
+  const buildDirectory = join(bookDirectory, "book-build");
+  return {
+    buildDirectory,
+    imageManifest: resolve(
+      config.image_manifest ?? join(bookDirectory, "image-manifest.json"),
+    ),
+    report: resolve(
+      config.validation_report ?? join(buildDirectory, "validation-report.json"),
+    ),
+    sections: resolve(config.sectionsDir ?? join(buildDirectory, "sections")),
+    sourceManifest: resolve(
+      config.source_manifest ?? join(buildDirectory, "source-manifest.json"),
+    ),
+  };
+}
+
+export function renderNotes(book) {
+  const bookDirectory = resolve(book);
+  const configPath = join(bookDirectory, "book-build", "book-config.json");
+  const config = readJson(configPath);
+  const paths = configPaths(bookDirectory, config);
+  if (!existsSync(paths.sourceManifest)) {
+    throw new Error(`source manifest is required: ${paths.sourceManifest}`);
+  }
+  const sections = canonicalSections(paths.sections);
+  if (sections.length === 0) throw new Error("no section JSON files found");
+  assertSafeNames(sections);
+
+  const usesImages = sections.some(({ value }) =>
+    [...(value.concepts ?? []), ...(value.threads ?? [])]
+      .some((record) => (record.images ?? []).length > 0)
+  );
+  const imageManifest = existsSync(paths.imageManifest)
+    ? paths.imageManifest
+    : undefined;
+  if (usesImages && !imageManifest) {
+    throw new Error(`image manifest is required: ${paths.imageManifest}`);
+  }
+
+  const parent = dirname(bookDirectory);
+  const stagingBook = mkdtempSync(
+    join(parent, `.${basename(bookDirectory)}-booklib-stage-`),
+  );
+  const rendererInput = mkdtempSync(
+    join(parent, `.${basename(bookDirectory)}-booklib-sections-`),
+  );
+  try {
+    for (const { file, value } of sections) {
+      writeFileSync(
+        join(rendererInput, file),
+        `${JSON.stringify(value, null, 2)}\n`,
+      );
+    }
+    const sectionValidation = validateSections({
+      manifestPath: paths.sourceManifest,
+      sectionDirectory: rendererInput,
+      imageManifestPath: imageManifest,
+      language: config.meta?.language ?? "en",
+    });
+    if (sectionValidation.errors.length > 0) {
+      throw new Error(
+        `section validation failed (${sectionValidation.errors.length} errors):\n- ${
+          sectionValidation.errors.join("\n- ")
+        }`,
+      );
+    }
+    for (const { file, value } of rendererSections(sections)) {
+      writeFileSync(
+        join(rendererInput, file),
+        `${JSON.stringify(value, null, 2)}\n`,
+      );
+    }
+    if (existsSync(join(bookDirectory, "assets"))) {
+      cpSync(join(bookDirectory, "assets"), join(stagingBook, "assets"), {
+        recursive: true,
+      });
+    } else {
+      mkdirSync(join(stagingBook, "assets"), { recursive: true });
+    }
+    const stagedConfig = {
+      ...config,
+      bookDir: stagingBook,
+      sectionsDir: rendererInput,
+    };
+    const stagedConfigPath = join(rendererInput, "book-config.json");
+    writeFileSync(
+      stagedConfigPath,
+      `${JSON.stringify(stagedConfig, null, 2)}\n`,
+    );
+    const generated = generateBook(stagedConfigPath);
+    const report = validateBook({
+      book: stagingBook,
+      manifest: paths.sourceManifest,
+      ...(imageManifest ? { "image-manifest": imageManifest } : {}),
+      language: config.meta?.language ?? "en",
+    });
+    if (report.errors.length > 0) {
+      throw new Error(
+        `note validation failed (${report.errors.length} errors):\n- ${
+          report.errors.map((error) => `${error.code}: ${error.message}`).join("\n- ")
+        }`,
+      );
+    }
+
+    const committed = commitGeneratedTree(bookDirectory, stagingBook);
+    mkdirSync(dirname(paths.report), { recursive: true });
+    writeFileSync(paths.report, `${JSON.stringify(report, null, 2)}\n`);
+    return {
+      concepts: generated.concepts,
+      threads: generated.threads,
+      report: paths.report,
+      commit_status: committed.status,
+      warning: committed.warning,
+    };
+  } finally {
+    rmSync(stagingBook, { recursive: true, force: true });
+    rmSync(rendererInput, { recursive: true, force: true });
+  }
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    if (!book || extra.length > 0) {
+      throw new Error("usage: node render-notes.mjs <bookDir>");
+    }
+    const result = renderNotes(book);
+    if (result.warning) console.warn(`render-notes: ${result.warning}`);
+    console.log(
+      `Rendered and validated ${result.concepts} concepts and ${result.threads} threads.`,
+    );
+  } catch (error) {
+    console.error(`render-notes: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

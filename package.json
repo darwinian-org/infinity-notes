@@ -6,10 +6,11 @@
     "build": "pnpm -r --filter './packages/*' build",
     "test": "pnpm -r --filter './packages/*' test",
     "test:book-rewrite": "node --test scripts/book-rewrite/*.test.mjs",
+    "test:booklib": "node --test scripts/booklib/*.test.mjs",
     "test:book-skill": "node --test scripts/book-skill-contract.test.mjs",
     "test:release-files": "node --test scripts/check-release-files.test.mjs",
     "pack:check": "node scripts/check-release-files.mjs",
-    "verify": "pnpm --filter @infinity-notes/note-processor build && pnpm -r --filter './packages/*' test && pnpm --filter @infinity-notes/worker build && pnpm --filter @infinity-notes/frontend build && pnpm --filter create-infinity-notes build && pnpm test:release-files && pnpm test:book-skill"
+    "verify": "pnpm --filter @infinity-notes/note-processor build && pnpm -r --filter './packages/*' test && pnpm --filter @infinity-notes/worker build && pnpm --filter @infinity-notes/frontend build && pnpm --filter create-infinity-notes build && pnpm test:release-files && pnpm test:book-skill && pnpm test:booklib"
   },
   "devDependencies": {
     "jszip": "3.10.1",
