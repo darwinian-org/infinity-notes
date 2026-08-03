@@ -31,24 +31,33 @@ Keep these records under the private book workspace's `book-build/` directory.
 Source files, extracted private assets, and copyrighted payloads stay outside
 the tracked public repository.
 
-| Record | Required contents |
-|---|---|
-| `source-manifest.json` | Immutable source paths, sizes, hashes, source-unit metadata, corpus hash, and classifications |
-| `source-unit-map.json` | Ordered source units, headings, textual role, visual references, and cross-unit relationships |
-| `coverage-ledger.json` | Per-unit concepts, claims, reasoning, qualifications, objections, examples, evidence, note coverage, exclusions, and gaps |
-| `claim-ledger.json` | Canonical claim, evidence, parent relationship, distinction from neighbors, reasoning steps, concepts, and status |
-| `visual-inventory.json` | Every candidate visual's source location, order, context, dimensions, MIME, hash, role, rights decision, and target notes |
-| `chapter-map.md` | Human-readable whole-book map and source-order audit |
-| `concept-inventory.json` | Candidate concepts, boundaries, source units, recurrence, and disposition |
-| `thread-skeleton.json` | One-root argument tree with source support and proposed parent-child relationships |
-| `book-config.json` | Metadata, language, root thread, Welcome paths, About context, and generator inputs |
-| `sections/` | Source-backed concept and thread authoring records used to generate notes |
-| `quote-review.json` | Specific resolutions for quote-integrity warnings; no blanket waivers |
-| `image-manifest.json` | Publishable asset hashes, MIME, dimensions, provenance, rights, and explicit publication decisions |
-| `validation-report.json` | Deterministic validation results, counts, warnings, reviews, and state-transition evidence |
+| Artifact ID | Path | Obligation | Required schema contract |
+|---|---|---|---|
+| BOOK-ARTIFACT-SOURCE-MANIFEST | `source-manifest.json` | REQUIRED | Immutable source paths, sizes, hashes, source-unit metadata, corpus hash, classifications, edition identity, and rights/handling constraints. |
+| BOOK-ARTIFACT-SOURCE-UNIT-MAP | `source-unit-map.json` | REQUIRED | Ordered source units, headings, textual roles, visual references, cross-unit relationships, and mapping status. |
+| BOOK-ARTIFACT-COVERAGE-LEDGER | `coverage-ledger.json` | REQUIRED | Per-unit concepts, claims, reasoning, qualifications, objections, examples, evidence, note coverage, exclusions, gaps, and review_status. |
+| BOOK-ARTIFACT-CLAIM-LEDGER | `claim-ledger.json` | REQUIRED | Stable claim_id, canonical claim, evidence, qualifications, parent relationship, distinction from neighbors, reasoning steps, concepts, disposition, independent_review_outcome, and status. |
+| BOOK-ARTIFACT-VISUAL-INVENTORY | `visual-inventory.json` | REQUIRED | Every candidate visual's source location, order, context, dimensions, MIME, hash, argumentative role, rights decision, target notes, and disposition. |
+| BOOK-ARTIFACT-CHAPTER-MAP | `chapter-map.md` | REQUIRED | Human-readable whole-book map and source-order audit linked to frozen source-unit identities. |
+| BOOK-ARTIFACT-CONCEPT-INVENTORY | `concept-inventory.json` | REQUIRED | Stable concept identity, definition, boundaries, source units, recurrence, neighboring concepts, merge/split questions, disposition, and review outcome. |
+| BOOK-ARTIFACT-THREAD-SKELETON | `thread-skeleton.json` | REQUIRED | Stable claim IDs in a one-root argument tree with source support, explicit parent-edge relationships, depth, and approval status. |
+| BOOK-ARTIFACT-BOOK-PROFILE | `book-profile.json` | REQUIRED | source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, and independent_approval. |
+| BOOK-ARTIFACT-BOOK-CONFIG | `book-config.json` | REQUIRED | Publication metadata, language, root thread, approved Welcome paths, About context, generator inputs, and book-profile reference. |
+| BOOK-ARTIFACT-SECTIONS | `sections/` | REQUIRED | Deterministic source-backed concept and thread authoring records with evidence locators and stable IDs. |
+| BOOK-ARTIFACT-QUOTE-REVIEW | `quote-review.json` | REQUIRED | Specific quote-integrity warning resolutions, reviewer, rationale, and disposition; no blanket waivers. |
+| BOOK-ARTIFACT-IMAGE-MANIFEST | `image-manifest.json` | REQUIRED | Publishable asset hashes, bytes, MIME, dimensions, provenance, rights, accessibility text, placement, and explicit publication decisions. |
+| BOOK-ARTIFACT-VALIDATION-REPORT | `validation-report.json` | REQUIRED | Deterministic validation results, artifact hashes, counts, warnings, reviews, state-transition evidence, and final disposition. |
 
 Do not manufacture a record after the fact merely to justify work that already
 advanced. Update it at the stage where the evidence is discovered.
+
+`book-profile.json` is the reusable, source-responsive planning contract. Its
+approval objects record status, reviewer, timestamp, rationale, and frozen
+source fingerprint. Initialize unknown values explicitly as pending; never
+infer approval from a count or later publication. `coverage-ledger.json` uses
+`review_status` per source unit and for aggregate coverage. Every claim receives
+a stable `claim_id`, an explicit `disposition` such as accepted, merged,
+rejected, or deferred, and an `independent_review_outcome` tied to the reviewer.
 
 ## Phase 0: Intake and source freeze
 
@@ -62,10 +71,15 @@ advanced. Update it at the stage where the evidence is discovered.
    dialogue, formulas, tables, or image references.
 4. Generate `source-manifest.json` with deterministic hashes and classify each
    unit as substantive or non-substantive. Generate a corpus fingerprint.
-5. Extract EPUB visuals only into a dedicated private inventory. Initial
+5. Initialize `book-profile.json` against that fingerprint. Record
+   `source_scale`, the provisional `adaptive_depth_rationale`, a provisional
+   `thread_planning_band` or pending `thread_exception`, the
+   `welcome_path_minimum`, known `visual_obligations` and
+   `formal_content_obligations`, and a pending `primary_shelf_proposal`.
+6. Extract EPUB visuals only into a dedicated private inventory. Initial
    extraction is non-publishable; later publication requires explicit
    provenance and rights classification.
-6. Freeze the manifest before mapping. If source bytes, ordering, edition, or
+7. Freeze the manifest before mapping. If source bytes, ordering, edition, or
    extraction rules change, invalidate downstream evidence and restart from the
    affected boundary.
 
@@ -88,6 +102,10 @@ For each unit, update the source-unit map and coverage ledger with:
 - visual evidence, including order and comparison when sequence matters;
 - cross-unit dependencies and unresolved questions;
 - deliberate exclusions with source-specific editorial reasons.
+
+Set each unit's `review_status` as it moves from mapped to independently
+reviewed, and maintain an aggregate status that cannot pass while any
+substantive unit remains pending, disputed, or weakly covered.
 
 Maintain two book-wide synthesis artifacts in parallel:
 
@@ -116,17 +134,21 @@ thematic similarity belongs in contextual links, not in the hierarchy.
 After the mapping read, synthesize all candidate claims into
 `claim-ledger.json`:
 
-1. Canonicalize each claim in one clear sentence.
+1. Assign a stable `claim_id` and canonicalize the claim in one clear sentence.
 2. Attach source units, evidence anchors, qualifications, and required reasoning
    steps.
 3. Identify its logical parent and state the edge relationship.
 4. Compare it with every nearby claim. Merge paraphrases and reject weak,
    chapter-label, example-only, and filler candidates.
 5. Link the concepts needed to understand the reasoning.
-6. Mark unresolved evidence or boundary questions; unresolved claims cannot
-   enter the approved skeleton.
+6. Give every candidate an explicit `disposition`. Mark unresolved evidence or
+   boundary questions; unresolved or deferred claims cannot enter the approved
+   skeleton.
 7. Apply the adaptive depth contract from `book-quality-contract.md`. Counts
    are diagnostic bands, never permission to pad or stop reading.
+8. Update `book-profile.json` with the mapped source scale, adaptive rationale,
+   planning band or source-specific exception, Welcome minimum, visual and
+   formal-content obligations, and primary shelf proposal.
 
 The lead synthesis owns coherence across units. It must not erase important
 minority claims, counterarguments, or late-book qualifications simply because
@@ -135,8 +157,8 @@ they complicate the central story.
 ## Independent gap review
 
 After mapping and before authoring, give a reviewer who did not lead the map the
-source manifest, source-unit map, coverage ledger, concept inventory, claim
-ledger, thread skeleton, and visual inventory.
+source manifest, book profile, source-unit map, coverage ledger, concept
+inventory, claim ledger, thread skeleton, and visual inventory.
 
 The reviewer must challenge:
 
@@ -152,6 +174,10 @@ The reviewer must challenge:
 
 Record findings and dispositions. Repair the ledgers and repeat review until no
 material gap is unresolved. The lead author cannot self-approve this gate.
+Write the outcome for every claim to `independent_review_outcome`. Record the
+lead editor's decision in `book-profile.json.editorial_approval` and the
+non-lead review decision in `book-profile.json.independent_approval`; both must
+name the reviewed artifact hashes and any approved exception.
 
 ## Pass 2: Deep extraction and authoring records
 
@@ -186,7 +212,8 @@ Only an independently gap-approved claim ledger may become notes.
   invokes supporting concepts, links approved children, preserves meaningful
   qualifications, and lists its source units.
 - `Welcome.md` explains the book for a new reader and offers representative
-  curated paths, including the root and intellectually different entrances.
+  curated paths, including the root and intellectually different entrances,
+  consistent with the approved `welcome_path_minimum`.
 - `About.md` identifies the exact source and explains the editorial method and
   complete concept/thread inventory.
 
@@ -204,7 +231,8 @@ Before publication, audit the complete generated graph:
 2. **Argument hierarchy:** confirm one root, valid parent relationships, no
    cycles, meaningful depth, and compressed understanding at each level.
 3. **Coverage:** reconcile every substantive source unit and every approved
-   claim with its note coverage or reviewed exclusion.
+   claim with its note coverage or reviewed exclusion, then close all
+   `review_status` and `independent_review_outcome` fields.
 4. **Links:** resolve every link, remove loose associations, confirm backlinks
    are useful, and prove every concept is used by an argument.
 5. **Evidence:** rerun source, quotation, citation, visual, and rendered-output
@@ -221,11 +249,13 @@ Repair an existing book without discarding sound work:
 1. Freeze the exact source and baseline the current notes, graph, quotes,
    images, paths, and public state.
 2. Reverse-map existing notes into the coverage and claim ledgers.
-3. Preserve valid claims, wording, evidence, identifiers, and links unless a
+3. Create or repair `book-profile.json` from the frozen source and baseline,
+   keeping approvals pending until the new review completes.
+4. Preserve valid claims, wording, evidence, identifiers, and links unless a
    recorded defect requires change.
-4. Run the whole-book mapping and independent gap review against the source.
-5. Add only distinct missing coverage; remove or merge duplication and padding.
-6. Reconcile changed Welcome paths, About inventories, editorial metadata,
+5. Run the whole-book mapping and independent gap review against the source.
+6. Add only distinct missing coverage; remove or merge duplication and padding.
+7. Reconcile changed Welcome paths, About inventories, editorial metadata,
    stale R2 objects, and exact local/public parity.
 
 A remediation is not complete because its thread count increased. The ledger

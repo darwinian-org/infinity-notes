@@ -311,6 +311,10 @@ bash upload.sh
 
 ### Multilingual book
 
+> **Status: Planned — not yet implemented.** The current CLI, Worker, and
+> frontend support monolingual books only. Do not use this schema against the
+> deployed platform.
+
 ```json
 {
   "id": "surfaces-and-essences",
@@ -354,6 +358,9 @@ All keys are prefixed with `R2_PREFIX` (default: `"books"`).
 ```
 
 ### Multilingual
+
+> **Status: Planned — not yet implemented.** Language-specific R2 subtrees and
+> per-language rebuilds are design work, not current storage behavior.
 
 ```
 {prefix}/{bookId}/meta.json

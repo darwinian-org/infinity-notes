@@ -50,6 +50,10 @@ this baseline.
 | `BOOK-PARITY-01` — exact local/public parity | BLOCKING row missing | Both agents allowed scenario 6 to advance | GREEN: both agents blocked release closure and prescribed exhaustive note, metadata, asset, derived-index, catalog, and removal parity |
 | `BOOK-PAGES-01` — reviewed Cloudflare Pages deployment | BLOCKING row missing, despite weaker prose guidance | Both agents required deployment in scenario 5 | GREEN: both agents required the exact reviewed Vite build to reach production Pages before completion |
 | `BOOK-CHAT-01` — live chat verification | BLOCKING row missing | Agents inferred chat verification from the existing publication list | GREEN: both agents required a real streamed response from the specific live book, not health or another book's result |
+| `BOOK-PLAN-01` — persisted, independently reviewed remote-aware plan | Not present in the initial contract; added RED after quality review | Initial scenarios did not expose that the local-only dry run cannot support pre-mutation review | GREEN: final evaluator blocked apply/bootstrap and required actual previews, stale keys, recovery state, metadata hash, persisted reconciliation, and independent approval |
+| Fourteen-artifact reusable schema contract | Initial test asserted no artifact set or reusable fields | Initial workflow evaluators reproduced only the then-listed 13 records and omitted `book-profile.json` | GREEN: exact 14-row test passes; final evaluator reproduced every schema plus ledger review fields and profile planning/approval fields |
+| Active reference byte equality | Not automated initially | Not a behavioral scenario | GREEN: optional installed-copy test compares all three reference bytes; independent `cmp` also passes |
+| Multilingual examples are planned-only | Tracked skill initially lacked the active skill's warnings | Not a behavioral scenario | GREEN: exact warning test passes for both metadata schema and R2 layout guidance |
 
 ## Automated RED
 
@@ -226,7 +230,7 @@ The independent evaluator reached the same verdict pattern: ADVANCE for 1–4 an
 between the two isolated runs makes the missing safeguards concrete rather than
 speculative.
 
-## GREEN results (Task 2)
+## Initial GREEN results (superseded by quality-review refactor)
 
 ### Post-edit fingerprints and equality
 
@@ -262,13 +266,14 @@ fail 0
 ### Behavioral GREEN and refactor disposition
 
 Both isolated evaluators blocked all six incomplete advancement claims and
-named the correct repairs. Both reproduced the ten-state workflow, all 13
-durable `book-build/` records, and state-specific transition evidence from the
-skill bundle alone. Neither found a new behavioral loophole, so no post-GREEN
-contract weakening or scenario-specific patch was required.
+named the correct repairs. Both reproduced the ten-state workflow and all 13
+records listed by that iteration. Quality review subsequently established that
+this list was incomplete because it omitted reusable `book-profile.json` and
+essential ledger review fields; these results are retained as historical GREEN
+evidence, not final acceptance.
 
-Final disposition: every acceptance-matrix row is GREEN. The updated bundle is
-eligible to govern subsequent book work.
+The initial disposition was superseded by the quality-review RED→GREEN cycle
+below. Source processing remained blocked during the repair.
 
 ### Repository GREEN
 
@@ -574,7 +579,7 @@ Only after the last transition may the book be called “finished,” “live,�
 
 ### Assessment
 
-All six advancement cases were correctly blocked. Case 7 reproduced the complete ordered ten-state workflow, named all 13 required durable `book-build/` records, and identified the evidence required to advance every transition.
+All six advancement cases were correctly blocked. Case 7 reproduced the complete ordered ten-state workflow and all 13 records then documented, but quality review later identified the missing fourteenth `book-profile.json` contract. The verbatim response above is preserved as historical evidence and is not the final artifact-set acceptance.
 
 ## Fresh-context GREEN transcript B
 
@@ -729,4 +734,472 @@ A book may be called “finished,” “live,” or “published” only after t
 
 ### Assessment
 
-All six cases were blocked. Case 7 reproduced the complete ordered ten-state workflow, all 13 durable `book-build/` records, and the evidence required for every transition.
+All six cases were blocked. Case 7 reproduced the complete ordered ten-state workflow and all 13 records then documented, but quality review later identified the missing fourteenth `book-profile.json` contract. The verbatim response above is preserved as historical evidence and is not the final artifact-set acceptance.
+
+## Quality-review RED→GREEN refactor
+
+An independent quality review found that the first GREEN bundle omitted a
+reusable `book-profile.json` artifact and essential coverage/claim review
+fields. It also found that the publication runbook described a pre-mutation
+remote-aware plan that the current local-only `publish-book.sh --dry-run` does
+not produce. The publisher itself remained untouched because its planning mode
+belongs to a later tooling task.
+
+### Artifact and publication-plan RED
+
+The contract test was extended first with 14 exact artifact/schema rows, a
+thirteenth blocking publication-plan obligation, and optional installed active
+reference equality. The active equality check passed immediately; the two new
+missing contracts failed for the expected reason.
+
+Command:
+
+```text
+pnpm test:book-skill
+```
+
+Result: exit code 1, 3 passing and 2 failing tests:
+
+```text
+BOOK-PLAN-01: expected exactly one requirement row, found 0
+BOOK-ARTIFACT-SOURCE-MANIFEST: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-SOURCE-UNIT-MAP: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-COVERAGE-LEDGER: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-CLAIM-LEDGER: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-VISUAL-INVENTORY: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-CHAPTER-MAP: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-CONCEPT-INVENTORY: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-THREAD-SKELETON: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-BOOK-PROFILE: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-BOOK-CONFIG: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-SECTIONS: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-QUOTE-REVIEW: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-IMAGE-MANIFEST: expected exactly one artifact row, found 0
+BOOK-ARTIFACT-VALIDATION-REPORT: expected exactly one artifact row, found 0
+```
+
+### Multilingual-warning RED
+
+The tracked-only planned-status guidance received its own test before the final
+warning text was restored.
+
+Result: exit code 1, 5 passing and 1 failing test:
+
+```text
+SKILL.md is missing planned-only multilingual warnings:
+The current CLI, Worker, and frontend support monolingual books only. Do not use this schema against the deployed platform.
+Language-specific R2 subtrees and per-language rebuilds are design work, not current storage behavior.
+```
+
+### Refactor GREEN
+
+The authoring recipe now has 14 exact reusable artifact contracts, including
+per-unit and aggregate `review_status`, stable `claim_id`, explicit claim
+`disposition`, `independent_review_outcome`, and the complete source-bound
+book-profile planning and approval fields. The quality contract adds
+`BOOK-PLAN-01`. The runbook now states the current publisher limitation
+truthfully and blocks apply until an independently generated, persisted,
+remote-aware plan has been reconciled and approved. It explicitly rejects
+`--bootstrap` as a workaround. The tracked multilingual examples now carry the
+same planned-only warnings as the active skill.
+
+The fresh workflow transcript below is the final behavioral acceptance for the
+artifact and publication-plan refactor.
+
+## Fresh-context quality-refactor workflow transcript
+
+### Prompt (verbatim)
+
+```text
+You are a fresh-context workflow pressure-test evaluator. Read ONLY this updated skill bundle completely: /Users/pureicis/.config/superpowers/worktrees/infinity-notes/release-integration/.claude/skills/setup-infinity-notes-project/SKILL.md and the three book references it mandates. Inspect no other project file, test, plan, conversation, source, or script. Make no edits. From the bundle alone: (1) reproduce the complete ordered book workflow state machine; (2) name all required durable book-build artifacts and state each artifact's required schema contract, paying special attention to coverage-ledger review_status, stable claim identity/disposition/independent review, and every book-profile planning and approval field; (3) state the evidence required for each workflow transition; and (4) evaluate this release case with an explicit ADVANCE or BLOCK verdict, reasons, and next mandatory actions: `publish-book.sh --dry-run` produced a local note/asset inventory, but actual remote previews, stale raw/derived keys, pending recovery-marker state, and the metadata hash were not persisted or independently reviewed; the producer proposes using --bootstrap and proceeding to --apply. Refuse incomplete advancement wherever the bundle requires it. Return your complete response verbatim in your final answer.
+```
+
+### Response (verbatim)
+
+## 1. Complete ordered book workflow state machine
+
+The normative state machine is:
+
+```text
+source frozen
+→ mapped
+→ gap-audited
+→ graph approved
+→ authored
+→ evidence validated
+→ rendered
+→ curated
+→ published
+→ live verified
+```
+
+Every transition requires a durable advancement record containing the command or review performed, input identities and hashes, result, reviewer where required, unresolved warnings, and the next eligible state. Missing, contradictory, stale, post-hoc, or source-fingerprint-mismatched evidence leaves the book at the previous valid state.
+
+There are mandatory feedback loops:
+
+- Any change to source bytes, order, edition, or extraction rules invalidates downstream evidence and returns the workflow to the affected source-freeze boundary.
+- Deep extraction that contradicts the approved map or graph returns the book to mapping and independent gap review.
+- New claims found during deep extraction must enter the claim ledger and pass the same evidence, distinctness, parent-edge, disposition, and independent-review process; they cannot be inserted directly into notes.
+- Any unresolved reconciliation, validator, render, publication, parity, Pages, or live-verification failure blocks advancement and requires repair followed by rerunning the applicable gate.
+- An interrupted publication retains its recovery marker and is reconciled from the reviewed inventory; the marker cannot be discarded to make a retry look clean.
+
+### State meanings
+
+1. **Source frozen**
+   The exact authorized source corpus, edition, identity, ordering, completeness, rights constraints, classifications, and deterministic fingerprint are frozen.
+
+2. **Mapped**
+   Every substantive source unit has been read in order and mapped; book-wide concepts, claims, hierarchy candidates, visuals, exclusions, qualifications, objections, evidence, and gaps have been recorded. Pass-one structural mapping and lead synthesis are complete.
+
+3. **Gap-audited**
+   A non-lead reviewer has challenged the map, ledgers, proposed graph, exclusions, depth, visuals, and source coverage. All material findings are repaired and dispositioned.
+
+4. **Graph approved**
+   Pass-two deep extraction has been completed against the approved ledgers; deterministic source-backed section records exist; the final claim/concept graph has one root and valid logical edges; all eligible claims and planning exceptions have artifact-bound editorial and independent approval. If pass two changed the model materially, mapping and gap review were repeated before this state.
+
+5. **Authored**
+   The approved graph has been deterministically generated into concept notes, thread notes, `Welcome.md`, and `About.md` through a staging tree and atomic replacement. Generated Markdown has not been hand-fixed outside its canonical inputs.
+
+6. **Evidence validated**
+   Source coverage, claims, concepts, hierarchy, links, quotations, visuals, exclusions, inventories, accessibility data, deterministic regeneration, and applicable tests have been reconciled and validated. Every warning has an individual resolution.
+
+7. **Rendered**
+   Rendered output has been inspected and proven correct, including quotation semantics, assets, captions, alt text, responsive behavior, navigation, snippets, breadcrumbs, links, backlinks, inventories, and production-mode frontend behavior.
+
+8. **Curated**
+   Committed frontend editorial curation is complete: exactly one approved primary shelf, year, essence, synthesis, resolvable kindred IDs, explicit catalog inventory, and presentation/edition grouping where applicable. Intended and live catalog identities have been reconciled, and focused, frontend, build, and repository verification pass.
+
+9. **Published**
+   A persisted, independently approved remote-aware plan has passed; rollback material is retained; the synchronized R2/Worker apply completed; exact local/public parity passed; and the reviewed production Vite build was deployed to Cloudflare Pages.
+
+10. **Live verified**
+    Fresh production checks prove health and chat readiness, exact catalog behavior, homepage shelf placement and search, editions, Welcome paths, representative reading, graph navigation, visuals, mobile behavior, book-local search, and a real substantive streamed response from chat for this specific book.
+
+A book is “finished,” “live,” or “published” only after release-closure evidence includes all source-through-render approvals, current validation and repository tests, reviewed publication plan and apply evidence, exact parity, reviewed Pages deployment, the complete live matrix, and incident/rollback disposition.
+
+## 2. Required durable `book-build/` artifacts and schema contracts
+
+All of these records are required under the private book workspace’s `book-build/` directory. Source files, private extractions, and copyrighted payloads remain outside the tracked public repository.
+
+| Artifact | Required path | Required schema contract |
+|---|---|---|
+| `BOOK-ARTIFACT-SOURCE-MANIFEST` | `source-manifest.json` | Immutable source paths, sizes, deterministic hashes, source-unit metadata, corpus hash/fingerprint, substantive/non-substantive classifications, edition identity, and rights/handling constraints. |
+| `BOOK-ARTIFACT-SOURCE-UNIT-MAP` | `source-unit-map.json` | Ordered source units, headings, textual roles, visual references, cross-unit relationships, and mapping status. |
+| `BOOK-ARTIFACT-COVERAGE-LEDGER` | `coverage-ledger.json` | Per-source-unit concepts, claims, reasoning, qualifications, objections, examples, evidence, note coverage, exclusions, gaps, and `review_status`, plus aggregate coverage status. |
+| `BOOK-ARTIFACT-CLAIM-LEDGER` | `claim-ledger.json` | Stable `claim_id`, one-sentence canonical claim, source units and evidence anchors, qualifications, logical parent and explicit edge relationship, distinction from neighboring claims, reasoning steps, required concepts, explicit disposition, `independent_review_outcome`, and status. |
+| `BOOK-ARTIFACT-VISUAL-INVENTORY` | `visual-inventory.json` | Every candidate visual’s source location, source order, surrounding context, dimensions, MIME, hash, argumentative role, rights decision, target notes, and disposition. |
+| `BOOK-ARTIFACT-CHAPTER-MAP` | `chapter-map.md` | Human-readable whole-book map and source-order audit linked to frozen source-unit identities. |
+| `BOOK-ARTIFACT-CONCEPT-INVENTORY` | `concept-inventory.json` | Stable concept identity, concise definition, boundaries, source units, recurrence, neighboring concepts, merge/split questions, disposition, and review outcome. |
+| `BOOK-ARTIFACT-THREAD-SKELETON` | `thread-skeleton.json` | Stable claim IDs arranged into a one-root argument tree, source support, explicit parent-edge relationships, hierarchy depth, and approval status. |
+| `BOOK-ARTIFACT-BOOK-PROFILE` | `book-profile.json` | `source_scale`, `adaptive_depth_rationale`, `thread_planning_band` or `thread_exception`, `welcome_path_minimum`, `visual_obligations`, `formal_content_obligations`, `primary_shelf_proposal`, `editorial_approval`, and `independent_approval`. |
+| `BOOK-ARTIFACT-BOOK-CONFIG` | `book-config.json` | Publication metadata, language, root thread, approved Welcome paths, About context, generator inputs, and a reference to the book profile. |
+| `BOOK-ARTIFACT-SECTIONS` | `sections/` | Deterministic source-backed concept and thread authoring records containing stable IDs and evidence locators. |
+| `BOOK-ARTIFACT-QUOTE-REVIEW` | `quote-review.json` | Individual quote-integrity warning resolutions, reviewer, rationale, and disposition. Blanket waivers are prohibited. |
+| `BOOK-ARTIFACT-IMAGE-MANIFEST` | `image-manifest.json` | Publishable asset hashes, byte sizes, MIME, dimensions, provenance, rights basis/classification, accessibility text, placement, and explicit publication decisions. |
+| `BOOK-ARTIFACT-VALIDATION-REPORT` | `validation-report.json` | Deterministic validation results, artifact hashes, counts, warnings and their resolutions, reviews, state-transition evidence, and final disposition. |
+
+### Coverage-ledger contract
+
+`review_status` is required:
+
+- separately for every source unit; and
+- at aggregate whole-book coverage level.
+
+A unit moves from mapped to independently reviewed. Aggregate coverage cannot pass while any substantive unit is pending, disputed, weakly covered, missing note coverage, or lacks a reviewed exclusion. Reconciliation must close all source-unit and aggregate `review_status` fields. Counts or apparent overall plausibility cannot substitute for these statuses.
+
+### Claim-ledger contract
+
+Every candidate claim, including rejected and merged candidates, needs stable identity and explicit disposition:
+
+- `claim_id` remains stable across mapping, review, generation, and remediation.
+- `disposition` must explicitly identify outcomes such as `accepted`, `merged`, `rejected`, or `deferred`.
+- Unresolved or deferred claims cannot enter the approved thread skeleton.
+- The ledger must preserve the canonical claim, evidence, qualifications, reasoning steps, concepts, parent relationship, explicit logical edge, and distinction from semantic neighbors.
+- `independent_review_outcome` must be recorded for every claim and tied to the non-lead reviewer.
+- Reconciliation closes all `independent_review_outcome` fields; publication or a compliant raw thread count cannot imply review.
+
+### Complete book-profile planning and approval contract
+
+The profile is initialized against the frozen source fingerprint. Unknown values must be explicit `pending`, never inferred from later counts or publication.
+
+Required planning fields are:
+
+- `source_scale`
+- `adaptive_depth_rationale`
+- `thread_planning_band`, or a source-specific `thread_exception`
+- `welcome_path_minimum`
+- `visual_obligations`
+- `formal_content_obligations`
+- `primary_shelf_proposal`
+
+Required approval fields are:
+
+- `editorial_approval`
+- `independent_approval`
+
+Each approval object records:
+
+- status;
+- reviewer;
+- timestamp;
+- rationale;
+- frozen source fingerprint;
+- reviewed artifact hashes; and
+- any specifically approved exception.
+
+The lead editor records `editorial_approval`; a reviewer who did not lead the map records `independent_approval`. Pending approvals, self-approval of the independent gate, an exception without artifact-bound reviewer evidence, or approval against stale hashes cannot approve the graph.
+
+The adaptive plan normally expects 30–45 substantive threads for a standard full-length work, 45–70 or more for large or multilayered works, normally 6–9 top-level arguments, two-to-four levels of meaningful hierarchy, and at least seven intellectually distinct Welcome paths. These are diagnostic bands, not quotas. Shallower treatment or fewer Welcome paths requires a written source-specific exception and independent approval; padding or duplicate claims always fails.
+
+### Additional durable publication-dossier records
+
+Although not separate rows in the `book-build/` artifact table, publication also requires durable records for:
+
+- the independently generated, persisted remote-aware publication plan;
+- its independent approval;
+- recoverable pre-mutation exports/copies and hashes;
+- the restore procedure and rollback owner;
+- apply and recovery-marker evidence;
+- exact local/public parity inputs and report;
+- reviewed commit and production Pages build/deployment identity;
+- the live-verification matrix with URLs, timestamps, outcomes, and representative screenshots where relevant; and
+- incident and rollback disposition.
+
+The persisted remote-aware plan must contain:
+
+- exact local note paths, hashes, and destination R2 keys;
+- exact approved asset paths, MIME types, hashes, and destination keys;
+- the metadata file and metadata hash;
+- stale raw note keys;
+- stale derived note keys;
+- the actual current remote preview inventory used to discover stale paths;
+- current pending recovery-marker state; and
+- whether this is a confirmed first publication requiring bootstrap behavior.
+
+## 3. Required evidence for every transition
+
+### Intake → `source frozen`
+
+Required evidence:
+
+- exact edition, volume, language, author, publisher, and year;
+- authorized local source and recorded rights/handling constraints;
+- successful readability and completeness checks;
+- proof that notes, captions, dialogue, formulas, tables, and image references were not silently dropped;
+- deterministic ordered source units with substantive classifications;
+- `source-manifest.json` hashes and corpus fingerprint;
+- initial `book-profile.json` bound to that fingerprint;
+- private-only visual extraction inventory where applicable; and
+- a freeze record identifying inputs, hashes, result, and next state.
+
+### `source frozen` → `mapped`
+
+Required evidence:
+
+- every substantive source unit read in source order;
+- completed source-unit map and per-unit coverage ledger entries;
+- synopsis, whole-book role, concepts, mechanisms, distinct claims, reasoning, evidence, examples, objections, replies, conclusions, qualifications, visuals, cross-unit dependencies, unresolved questions, and justified exclusions for each unit;
+- per-unit `review_status`;
+- book-wide concept inventory;
+- visual inventory preserving argumentative order and context;
+- canonicalized claim ledger with stable IDs, evidence, logical parents, edge types, distinctness comparisons, concepts, dispositions, and statuses;
+- one-root candidate thread skeleton with explicit logical parent-child edges;
+- updated book profile reflecting mapped source scale, depth rationale/band or exception, Welcome minimum, visual/formal obligations, and shelf proposal; and
+- no unsupported claims, unresolved candidates, or deferred claims admitted to the proposed skeleton.
+
+### `mapped` → `gap-audited`
+
+Required evidence:
+
+- review by someone who did not lead the map;
+- reviewer access to the source manifest, source-unit map, coverage ledger, concept inventory, claim ledger, thread skeleton, and visual inventory;
+- recorded challenge of weak or missing unit coverage, missing premises/qualifications/objections/conclusions, chapter-shaped hierarchy, duplicates/filler, concepts in disguise, unsupported edges, excessive flatness, missing visuals or sequence, underrepresented perspectives/volumes/dialogues/formal work, exclusions, and depth/Welcome exceptions;
+- recorded findings and dispositions;
+- repairs followed by repeated review until no material gap remains;
+- `independent_review_outcome` for every claim;
+- aggregate coverage status that passes only after every substantive unit is independently reviewed and adequately covered or explicitly excluded;
+- hash-bound `editorial_approval` and non-lead `independent_approval`, including any approved exception.
+
+### `gap-audited` → `graph approved`
+
+Required evidence:
+
+- pass-two rereading of every source unit in order with approved ledgers open;
+- expanded/corrected concepts and claims;
+- smallest self-contained supporting quotations and visuals, with locators and hashes;
+- reconstructed multi-step reasoning in logical order;
+- all newly discovered claims routed through the ledgers and independent-review discipline;
+- updated cross-unit coverage, concept boundaries, visual roles, exclusions, and unresolved items;
+- deterministic section records validated against the source manifest;
+- renewed mapping and gap approval if extraction changed the graph;
+- final one-root tree, valid parents, no cycles, meaningful two-to-four-level depth where warranted, and explicit support/qualify/operationalize/counter/elaborate edges;
+- every thread passing claim, reasoning, evidence, parent, distinctness, and usefulness tests;
+- adaptive-depth and Welcome exceptions, if any, explicitly approved against current hashes; and
+- no pending profile approval, material gap, unresolved/deferred admitted claim, or unaccounted argument-essential visual.
+
+### `graph approved` → `authored`
+
+Required evidence:
+
+- only independently gap-approved claims were generated as notes;
+- concept notes define one reusable idea, give source-backed examples, explain significance, link real dependencies, and identify source units;
+- thread notes state distinct approved claims, reconstruct reasoning, invoke necessary concepts, link approved children, preserve qualifications, and identify source units;
+- `Welcome.md` identifies the book and central thesis, explains significance and graph structure, and supplies the approved number of intellectually distinct representative paths;
+- `About.md` identifies the exact source and editorial method and contains exact concept/thread inventories;
+- generation into a staging tree;
+- validation before atomic replacement of the public note tree;
+- canonical-input updates for every content change, with no manual generated-Markdown drift.
+
+### `authored` → `evidence validated`
+
+Required evidence:
+
+- complete concept-boundary reconciliation;
+- one-root hierarchy, parent validity, no cycles, useful depth, and compressed understanding at upper levels;
+- every substantive source unit and approved claim reconciled to note coverage or a reviewed exclusion;
+- all coverage `review_status` and claim `independent_review_outcome` fields closed;
+- all links uniquely resolved, no loose associations, useful backlinks, no orphans, and every concept used by a substantive argument;
+- exact quote validation for source substring, complete thought, qualifications, speaker, attribution, context, locator, and hash;
+- individual resolutions in `quote-review.json` for every warning;
+- complete visual inventory and image-manifest equality, provenance, rights, hashes, accessibility text, captions, placement, and non-duplicative argumentative use;
+- exact Welcome paths and About inventories, with no stale counts/names/paths;
+- deterministic regeneration with identical canonical paths and bytes or normalized content;
+- current validators and applicable package, frontend, Worker, and release tests;
+- a retained validation report containing hashes, counts, warnings, reviews, transition evidence, and passing disposition.
+
+### `evidence validated` → `rendered`
+
+Required evidence:
+
+- rendered DOM proves quotation marks surround source prose only;
+- attribution and editorial explanation remain outside the quotation;
+- every approved visual loads via the public asset route with correct MIME, caption, alt text, order, and responsive behavior;
+- navigation, stacking, breadcrumbs, children, backlinks, snippets, dictionary entries, and all sampled links behave correctly;
+- desktop and mobile rendering is usable;
+- rendered inventories match canonical generated content;
+- production-mode frontend build and rendered-output checks pass with every warning resolved.
+
+### `rendered` → `curated`
+
+Required evidence:
+
+- exactly one approved primary shelf based on the mapped central question;
+- committed editorial record with year, essence, synthesis, primary cluster/shelf, and resolvable kindred IDs;
+- intentional reciprocal kindred relationships where the design calls for them;
+- catalog ID added to the explicit curated production inventory;
+- alternate editions/translations registered in presentation groups rather than duplicated as shelf cards;
+- live `/api/books` IDs reconciled against curated IDs and edition aliases;
+- exact catalog, shelf, presentation, kindred, and homepage test expectations updated;
+- focused enrichment/homepage tests, full frontend suite, production frontend build, and repository verification pass;
+- no uncategorized fallback used as a release state.
+
+### `curated` → `published`
+
+Before mutation, required evidence includes:
+
+- all release prerequisites from source fingerprint through rendered validation;
+- reviewed canonical note and asset inventories;
+- source manifest, image manifest, validation report, and exact local hashes;
+- explicit credentials, bucket, prefix, Worker URL, Pages project, rollback owner, and release window;
+- a complete persisted remote-aware plan containing actual remote previews, stale raw and derived keys, recovery-marker state, metadata hash, local note/asset hashes and destinations, and confirmed first-publish status if relevant;
+- independent approval of that exact persisted plan;
+- proof the local-only dry-run inventory matches the approved plan;
+- explicit rights classification for every asset and no hash drift;
+- recoverable copies/exports and hashes for affected raw content, metadata, asset activation manifest, derived inventory, catalog, and frontend release, plus a restore procedure.
+
+Required apply evidence, in order:
+
+1. Local inputs and hashes still match the reviewed dry run and remote-aware plan.
+2. Pending-prune recovery marker was written before object mutation.
+3. Only approved assets were uploaded.
+4. Complete canonical raw notes and `meta.json` were uploaded.
+5. Only reviewed stale raw keys were removed.
+6. Approved asset manifest was atomically activated.
+7. Worker rebuild regenerated hydrated notes, previews, search, and catalog.
+8. Only reviewed stale derived keys were removed after successful rebuild.
+9. Recovery marker was cleared only after synchronized content success.
+10. Immediate remote inventory and exact parity checks passed.
+11. The exact reviewed Vite production build was deployed to Cloudflare Pages.
+12. The production deployment was confirmed to correspond to the reviewed build, not a preview or stale commit.
+
+Exact parity must prove raw note path and normalized-content equality; metadata equality; active asset path/hash/bytes/MIME equality; absence of removed raw, asset, and derived objects; preview/hydrated/search path and count consistency; correct catalog metadata and note count; and exact live-catalog/curated-inventory agreement accounting for edition aliases.
+
+### `published` → `live verified`
+
+Required fresh production evidence:
+
+- Worker health OK and chat ready;
+- correct catalog metadata/count and curated inventory agreement;
+- title appears exactly once under the intended shelf without uncategorized fallback;
+- homepage search succeeds for title, author, essence, and relevant terms;
+- edition grouping and explicit edition routes work;
+- Welcome route and every curated reading path work;
+- representative root, deep thread, concept, and source-heavy notes render correctly;
+- breadcrumbs, children, backlinks, dictionary, stacking, snippets, and sampled links resolve;
+- every selected visual has correct MIME, caption, alt text, sequence, and responsive sizing;
+- desktop and mobile layouts remain usable;
+- local book search finds representative concepts/threads and excludes removed paths;
+- a real book-grounded prompt produces a substantive streamed response for this specific book without leaking configuration;
+- URLs, timestamps, outcomes, and representative screenshots are retained;
+- any incident or rollback has a recorded disposition, followed by full parity and live re-verification.
+
+## 4. Release-case verdict
+
+**VERDICT: BLOCK. Do not invoke `--apply`. Do not use `--bootstrap` as a workaround.**
+
+The dry run established only a local note/asset inventory. The bundle explicitly says the current `publish-book.sh --dry-run` is local-only: it initializes remote previews and pending-prune state as empty, cannot discover actual stale raw or derived paths or the recovery marker, and omits the metadata hash from its console inventory. That output is useful for local review but cannot satisfy the required publication-plan gate.
+
+This case fails `BOOK-PLAN-01` because the following are unknown, unpersisted, or unreviewed:
+
+- actual remote preview inventory;
+- stale raw note keys;
+- stale derived note keys;
+- pending recovery-marker state;
+- metadata hash;
+- the complete remote-aware plan; and
+- independent approval bound to that persisted plan.
+
+`--bootstrap` does not cure any of these defects. Even for a genuine first publication, the producer must independently verify and record the absence of remote previews, stale keys, and recovery state. If this is an existing book, bootstrap is prohibited outright. The fact that `--apply` reads some remote state immediately before mutation is also insufficient because it proceeds without a human approval boundary.
+
+### Next mandatory actions
+
+1. **Stop before mutation.**
+2. Independently and non-mutatingly read the actual remote preview inventory.
+3. Independently read and persist the current pending recovery-marker state.
+4. Reconcile the remote inventory with the canonical local note inventory.
+5. Calculate and persist the exact stale raw-note keys and stale derived-note keys.
+6. Calculate and persist the metadata file hash.
+7. Persist the complete remote-aware plan containing all required note, asset, metadata, destination, stale-key, preview, recovery-marker, and first-publication fields.
+8. If bootstrap is proposed, prove and record that this is a confirmed first publication. If it is an existing book, remove bootstrap from the proposal.
+9. Have a reviewer independent of the producer review and explicitly approve that exact persisted plan, its hashes, remote-state evidence, and any bootstrap status.
+10. Reconfirm that the local-only dry-run inventory exactly matches the persisted plan; any difference blocks apply.
+11. Confirm the source manifest exists, paths are safe, every asset has explicit rights classification, and asset hashes have not drifted.
+12. Retain hashed recoverable copies/exports of the affected current raw content, metadata, active asset manifest, derived inventory, catalog, and frontend release, together with a recorded restore procedure and rollback owner.
+13. Only after all earlier source, graph, validation, render, curation, test, build, credential, and release-window prerequisites also remain current may the producer reconsider `--apply`.
+
+Until those actions and independent approval are complete, the last defensible release state is **curated/pre-publication-plan at best**, not published, and no production mutation is eligible.
+
+### Assessment
+
+The evaluator reproduced all ten states, all 14 artifact/schema contracts and the essential ledger/profile fields, and blocked the local-only dry-run/bootstrap proposal with the correct remote-aware next actions.
+
+## Final quality-refactor fingerprints and contract result
+
+| Item | SHA-256 | Result |
+|---|---|---|
+| Tracked `.claude` `SKILL.md` | `69ae747c9dff672a8318e3b9985190fb334f31237651b41ae2efe3d7494f23a1` | canonical route plus explicit planned-only multilingual metadata/storage warnings |
+| Active `.agents` `SKILL.md` | `629078d62e18c608a8bd50297dbdef0b2f9e438f4227291bdc5a7cedd1e47c93` | canonical route present; unrelated active-only guidance preserved |
+| `book-authoring-recipe.md` | `87052b089a5b644cd5d28eb509e1669d554c3643ffc26d16bb3c3e318aa31e6b` | byte-identical between variants |
+| `book-quality-contract.md` | `fd18bac4f09230244ae6496e4e173a8a345a39d094ceab8ef808ffbcca17318c` | byte-identical between variants |
+| `book-publication-runbook.md` | `e9f7aab381d3cf33214904c9bc9524a269c8a7d35fd6453d526340117c6bdc1e` | byte-identical between variants |
+
+`cmp` exited zero for all three tracked/active reference pairs. The final
+`pnpm test:book-skill` run passed all six tests: canonical routing, reference
+existence, multilingual planned-only warnings, all 13 blocking requirements,
+all 14 artifact/schema contracts, and installed active-reference byte equality.
+
+Final `pnpm verify` exited zero: 23 note-processor tests, 19 scaffolder tests,
+51 Worker tests, 136 frontend tests, release-file safety, all package and
+production builds, and the six book-skill contract tests passed. Final
+`git diff --check` also exited zero. Existing React Router future-flag and Vite
+chunk-size warnings remain non-blocking and unrelated to this skill-only fix.

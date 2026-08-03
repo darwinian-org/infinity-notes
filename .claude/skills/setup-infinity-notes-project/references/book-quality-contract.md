@@ -24,6 +24,7 @@ These rows are the normative release contract.
 | BOOK-PARITY-01 | BLOCKING | MUST prove exact local/public parity for every reviewed public artifact; missing or mismatched parity blocks release closure. |
 | BOOK-PAGES-01 | BLOCKING | MUST deploy the reviewed frontend through Cloudflare Pages after content publication; an undeployed catalog blocks completion. |
 | BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
+| BOOK-PLAN-01 | BLOCKING | MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
 
 ## Adaptive intellectual depth
 
@@ -43,6 +44,12 @@ These are diagnostic bands, not targets to hit mechanically. If the source
 supports more distinct reasoning, include it. If it supports less, explain and
 independently review the exception. Never split one claim, rename a chapter,
 promote examples, or retain duplicates to satisfy a number.
+
+Record the source scale, adaptive rationale, planning band or exception,
+Welcome minimum, visual and formal-content obligations, primary shelf proposal,
+and both editorial and independent approvals in `book-profile.json`. A profile
+with pending approvals or an exception that lacks artifact-bound reviewer
+evidence cannot approve the graph.
 
 ### Thread distinctness test
 

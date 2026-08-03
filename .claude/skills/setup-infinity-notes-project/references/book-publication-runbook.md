@@ -28,16 +28,19 @@ use them for the current platform.
 Do not begin a production mutation until the release dossier proves:
 
 1. the frozen source fingerprint matches all authoring evidence;
-2. mapping, ledgers, independent gap review, and graph approval are complete;
-3. canonical inputs regenerate deterministically;
-4. note, link, hierarchy, quote, image, accessibility, and rendered-output
+2. `book-profile.json` is bound to that fingerprint and its editorial and
+   independent approvals cover the final planning band or exception, Welcome
+   minimum, evidence obligations, and shelf proposal;
+3. mapping, ledgers, independent gap review, and graph approval are complete;
+4. canonical inputs regenerate deterministically;
+5. note, link, hierarchy, quote, image, accessibility, and rendered-output
    validation pass with every warning resolved individually;
-5. `Welcome.md`, `About.md`, metadata, the canonical local note inventory, and
+6. `Welcome.md`, `About.md`, metadata, the canonical local note inventory, and
    the publishable asset inventory have been reviewed;
-6. the source manifest, image manifest, validation report, and exact local
+7. the source manifest, image manifest, validation report, and exact local
    artifact hashes are retained;
-7. repository tests and a production-mode frontend build pass; and
-8. deployment credentials, bucket, prefix, Worker URL, Pages project, rollback
+8. repository tests and a production-mode frontend build pass; and
+9. deployment credentials, bucket, prefix, Worker URL, Pages project, rollback
    owner, and release window are explicit.
 
 Never publish private source Markdown or private extraction directories. The
@@ -76,8 +79,32 @@ Use the current tested publisher under `scripts/book-rewrite/`. Inspect the
 script and tests before every release because flags and safety behavior may
 change.
 
-The current `publish-book.sh` defaults to a network-free dry run. The reviewed
-plan must list:
+### Current tooling limitation — blocking
+
+The current `publish-book.sh --dry-run` is local-only. It initializes remote
+previews and pending-prune state as empty instead of reading R2, so it cannot
+discover the actual stale raw paths, stale derived paths, or recovery marker.
+Its console inventory also omits the metadata hash even though an internal plan
+object calculates one. Therefore its dry-run output is useful for local note
+and asset review but is insufficient as the reviewed publication plan required
+by this runbook.
+
+Until later tooling provides a non-mutating remote-aware plan mode, independently
+read the actual remote previews and pending recovery marker, reconcile them
+against the canonical local inventory, calculate and record the metadata hash,
+and persist the complete plan before invoking `--apply`. An independent
+reviewer must approve that persisted plan. The fact that `--apply` reads some
+remote state immediately before mutation is not a review opportunity because
+the script proceeds without a human approval boundary.
+
+`--bootstrap` is never a workaround for a missing remote-aware plan. Even for a
+confirmed first publication, independently verify and record the absence of
+remote previews, stale keys, and recovery state. For an existing book,
+bootstrap is prohibited. Do not invoke `--apply` while current previews, stale
+raw or derived keys, the recovery marker, or the metadata hash are unknown or
+unreviewed.
+
+The independently generated, persisted remote-aware plan must list:
 
 - exact local note paths, hashes, and destination R2 keys;
 - exact approved asset paths, MIME types, hashes, and destination keys;
@@ -87,10 +114,10 @@ plan must list:
 - pending recovery-marker state from any interrupted earlier publish; and
 - whether this is a confirmed first publish requiring bootstrap behavior.
 
-An existing book may not use bootstrap to avoid reading its remote inventory.
-Refuse an apply when remote state is unknown, an asset lacks explicit rights
-classification, an asset hash drifts, the source manifest is absent, a path is
-unsafe, or the dry-run inventory is not reviewed.
+Refuse an apply when remote state is unknown, the remote-aware plan is missing
+or unreviewed, an asset lacks explicit rights classification, an asset hash
+drifts, the source manifest is absent, a path is unsafe, or the local-only
+dry-run inventory differs from the persisted plan.
 
 Before mutation, retain recoverable copies or exports of the affected current
 raw content, metadata, asset activation manifest, derived inventory, catalog,
@@ -102,7 +129,8 @@ plan.
 
 Run one book at a time through this order:
 
-1. Reconfirm local inputs and hashes match the reviewed dry run.
+1. Reconfirm local inputs and hashes match both the reviewed local-only dry run
+   and the independently approved remote-aware plan.
 2. Write the pending-prune recovery marker before changing book objects.
 3. Upload approved assets without activating unreviewed files.
 4. Upload the complete canonical raw note set and `meta.json`.
