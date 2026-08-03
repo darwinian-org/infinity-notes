@@ -2,6 +2,7 @@
 // ABOUTME: Mocks fetchBooks; relies on real enrichment data for known book IDs.
 
 import {render, screen, within} from '@testing-library/react'
+import type {BookMeta} from '@infinity-notes/note-processor'
 import userEvent from '@testing-library/user-event'
 import {MemoryRouter} from 'react-router-dom'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -49,6 +50,60 @@ const ageKorean = {
   description: '은유와 원리, 문법으로 생각하는 법.',
   noteCount: 33,
 }
+
+const completeCatalog = (
+  [
+    ['a-world-appears', 'A World Appears: Exploring the Labyrinth of Consciousness'],
+    ['americana', 'Americana'],
+    ['capital-and-ideology', 'Capital and Ideology'],
+    ['capital', 'Capital: A Critique of Political Economy, Volume One'],
+    ['homo-deus', 'Homo Deus: A Brief History of Tomorrow'],
+    ['market-design', 'Market Design'],
+    ['mastra-guidebook', "Mastra AI: A Practitioner's Guidebook"],
+    ['measure-what-matters', 'Measure What Matters'],
+    ['narrative-and-numbers', 'Narrative and Numbers'],
+    ['nexus', 'Nexus: A Brief History of Information Networks from the Stone Age to AI'],
+    ['sapiens', 'Sapiens: A Brief History of Humankind'],
+    ['surfaces-and-essences', 'Surfaces and Essences'],
+    ['age-of-thinking-en', 'The Age of Thinking'],
+    ['the-book-of-elon', 'The Book of Elon'],
+    ['fabric-of-reality', 'The Fabric of Reality'],
+    ['great-mental-models', 'The Great Mental Models'],
+    ['the-infinity-machine', 'The Infinity Machine'],
+    ['square-and-tower', 'The Square and the Tower: Networks, Hierarchies and the Struggle for Global Power'],
+    ['age-of-thinking-ko', '생각의 시대'],
+    ['age-of-thinking', '생각의 시대'],
+  ] as const
+).map(
+  ([id, title]): BookMeta => ({
+    id,
+    title,
+    authors: ['Catalog Author'],
+    description: `Catalog description for ${title}.`,
+    noteCount: 1,
+  }),
+)
+
+const expectedPresentationTitles = [
+  'A World Appears: Exploring the Labyrinth of Consciousness',
+  'Americana',
+  'Capital and Ideology',
+  'Capital: A Critique of Political Economy, Volume One',
+  'Homo Deus: A Brief History of Tomorrow',
+  'Market Design',
+  "Mastra AI: A Practitioner's Guidebook",
+  'Measure What Matters',
+  'Narrative and Numbers',
+  'Nexus: A Brief History of Information Networks from the Stone Age to AI',
+  'Sapiens: A Brief History of Humankind',
+  'Surfaces and Essences',
+  'The Age of Thinking',
+  'The Book of Elon',
+  'The Fabric of Reality',
+  'The Great Mental Models',
+  'The Infinity Machine',
+  'The Square and the Tower: Networks, Hierarchies and the Struggle for Global Power',
+].sort()
 
 const renderHome = () =>
   render(
@@ -112,13 +167,41 @@ describe('HomePage', () => {
   it('renders cluster rows for clusters that have books', async () => {
     mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
     renderHome()
-    // Sapiens → "Society & Power"; Homo Deus → "Mind & Models"
+    // Sapiens → history; Homo Deus → future-building.
     expect(
-      await screen.findByRole('heading', {name: /Society & Power/i}),
+      await screen.findByRole('heading', {name: /How Did We Get Here\?/i}),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', {name: /Mind & Models/i}),
+      screen.getByRole('heading', {name: /Which Future Are We Building\?/i}),
     ).toBeInTheDocument()
+  })
+
+  it('renders every approved shelf and presentation book exactly once', async () => {
+    mockedFetchBooks.mockResolvedValue(completeCatalog)
+    const {container} = renderHome()
+
+    for (const heading of [
+      'How Do We Understand and Communicate?',
+      'What Is Real?',
+      'How Did We Get Here?',
+      'How Do Structures Encode and Enable Power?',
+      'How Do We Coordinate?',
+      'Which Future Are We Building?',
+      'How Do We Make Better Decisions?',
+    ]) {
+      expect(
+        await screen.findByRole('heading', {name: heading}),
+      ).toBeInTheDocument()
+    }
+
+    const shelfTitles = Array.from(
+      container.querySelectorAll('.feed-row .feed-cover-title'),
+      (node) => node.textContent?.trim() ?? '',
+    )
+
+    expect(shelfTitles).toHaveLength(18)
+    expect(new Set(shelfTitles).size).toBe(18)
+    expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
   it('keeps an unknown future book out of the curated shelf rows', async () => {
@@ -133,7 +216,7 @@ describe('HomePage', () => {
       },
     ])
     renderHome()
-    await screen.findByRole('heading', {name: /Society & Power/i})
+    await screen.findByRole('heading', {name: /How Did We Get Here\?/i})
     expect(
       screen.queryByRole('heading', {name: /Other Perspectives/i}),
     ).not.toBeInTheDocument()
@@ -142,7 +225,7 @@ describe('HomePage', () => {
   it('uses topical shelves only, without duplicate chronological rows', async () => {
     mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
     renderHome()
-    await screen.findByRole('heading', {name: /Society & Power/i})
+    await screen.findByRole('heading', {name: /How Did We Get Here\?/i})
     expect(
       screen.queryByRole('heading', {name: /Ancient roots/i}),
     ).not.toBeInTheDocument()
@@ -279,7 +362,9 @@ describe('HomePage', () => {
     mockedFetchBooks.mockResolvedValue([sapiens, ageEnglish, ageKorean])
     renderHome()
 
-    const shelf = await screen.findByRole('region', {name: 'Mind & Models'})
+    const shelf = await screen.findByRole('region', {
+      name: 'How Do We Understand and Communicate?',
+    })
     expect(
       within(shelf).getAllByRole('button', {name: 'Open The Age of Thinking'}),
     ).toHaveLength(1)
@@ -313,7 +398,9 @@ describe('HomePage', () => {
     mockedFetchBooks.mockResolvedValue([sapiens, ageEnglish, ageKorean])
     renderHome()
 
-    const shelf = await screen.findByRole('region', {name: 'Mind & Models'})
+    const shelf = await screen.findByRole('region', {
+      name: 'How Do We Understand and Communicate?',
+    })
     await user.click(
       within(shelf).getByRole('button', {name: '한국어 edition'}),
     )

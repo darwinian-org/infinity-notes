@@ -22,11 +22,13 @@ import {ClusterRow, BookCover} from '../components/feed/feed-cover-row'
 import {FeedDrawer} from '../components/feed/feed-drawer'
 
 const ROW_ORDER: ReadonlyArray<string> = [
-  'mind-models',
-  'society-power',
-  'science-reality',
-  'meaning-life',
-  'economy-value',
+  'understand-communicate',
+  'reality',
+  'history',
+  'structures-power',
+  'coordination',
+  'future-building',
+  'decisions',
 ]
 
 const hueOf = (book: EnrichedBook): number =>
