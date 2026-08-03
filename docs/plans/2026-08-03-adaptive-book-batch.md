@@ -106,7 +106,7 @@ The fourteen artifacts must satisfy these schemas; a filename without the listed
 
 | Artifact | Required evidence |
 |---|---|
-| `source-manifest.json` | Immutable source path, byte size, SHA-256, edition and volume identity, language, ordered source-unit metadata and classifications, extraction rules, corpus hash, and rights/handling constraints. |
+| `source-manifest.json` | Immutable source path, byte size, SHA-256, edition and volume identity, language, ordered source-unit metadata and classifications, extraction rules, corpus hash, rights/handling constraints, and `source_authorization` with affirmative status, evidence/basis, authorizer, confirmation time, and permitted scope. Local possession or a filename is not authorization. |
 | `source-unit-map.json` | Every ordered unit's stable ID, heading, textual role, visual references, cross-unit relationships, substantive classification, and mapping status. |
 | `coverage-ledger.json` | Per-unit concepts, claims, reasoning, qualifications, objections, counterarguments, examples, conclusions, textual/visual evidence, note coverage, exclusions with source-specific reasons, gaps, and unit plus aggregate `review_status`. |
 | `claim-ledger.json` | Stable `claim_id`, canonical claim, proposed note identity, evidence and source-unit locators, qualifications, reasoning steps, parent ID and explicit edge relationship, distinction from neighbors, supporting concepts, disposition, `independent_review_outcome`, and status. |
@@ -129,11 +129,12 @@ Each book-authoring task below instantiates this contract with its exact ID, sou
 
 ### A. Freeze and inspect the source
 
-1. Validate each EPUB archive with `unzip -t` and compute its SHA-256.
-2. Normalize it privately through PLibrary without changing the original EPUB.
-3. Review the spine, table of contents, front/back matter, chapter boundaries, word counts, and image order. Combine only mechanically split source units; do not omit substantive introductions, conclusions, appendices, dialogues, captions, notes carrying argument, or the second Rothschild volume.
-4. Generate `source-manifest.json`, `source-unit-map.json`, `chapter-map.md`, the initial `visual-inventory.json`, and a pending `book-profile.json`, all bound to the corpus fingerprint. Record edition, language, volume, source-unit classification, extraction rules, source rights/handling, and visual rights constraints before extraction.
-5. Run the source and image-manifest tests. Record a `source frozen` transition only after hashes and unit counts are stable.
+1. Resolve each exact local source path without opening or reading its bytes, then obtain affirmative authorization to use that exact edition/volume for private editorial extraction, mapping, generation, and the intended publication workflow. Persist `source_authorization.status: approved` plus its evidence/basis, authorizer, confirmation timestamp, and scope in both the private batch manifest and the source manifest. Local possession, an archive filename, or presumed download provenance is not evidence of authorization. A missing, pending, denied, expired, scope-limited, or ambiguous authorization blocks all byte reads: do not run ZIP validation, hashing, normalization, source inspection, or extraction for that source.
+2. For an affirmatively authorized source, validate each EPUB archive with `unzip -t` and compute its SHA-256.
+3. Normalize it privately through PLibrary without changing the original EPUB.
+4. Review the spine, table of contents, front/back matter, chapter boundaries, word counts, and image order. Combine only mechanically split source units; do not omit substantive introductions, conclusions, appendices, dialogues, captions, notes carrying argument, or the second Rothschild volume.
+5. Generate `source-manifest.json`, `source-unit-map.json`, `chapter-map.md`, the initial `visual-inventory.json`, and a pending `book-profile.json`, all bound to the corpus fingerprint. Record edition, language, volume, source-unit classification, extraction rules, approved source authorization, source rights/handling, and visual rights constraints before extraction.
+6. Run the source and image-manifest tests. Record a `source frozen` transition only after authorization, hashes, and unit counts are stable.
 
 ### B. Map every unit before synthesis
 
@@ -370,6 +371,8 @@ Extend the upstream generator tests so they use the current section schema, rich
 
 Also add a publisher characterization test proving the existing `--dry-run` makes no remote reads and therefore cannot know actual previews, stale raw/derived keys, or recovery state. Name that limitation explicitly so Task 5 cannot mistake dry-run output for a publication plan. Inspect the current publisher and its tests rather than assuming flag behavior.
 
+With respect to publication tooling, Task 4 changes only the characterization test; do not modify `publish-book.sh` or implement remote planning/apply behavior here. Task 5 owns that RED/GREEN implementation.
+
 **Step 2: Run RED**
 
 ```bash
@@ -397,7 +400,7 @@ Expected: PASS.
 ```bash
 pnpm verify
 git diff --check
-git add package.json scripts/booklib
+git add package.json scripts/booklib scripts/book-rewrite/publish-book.test.mjs
 git commit -m "feat: integrate hardened book batch generators"
 ```
 
@@ -489,15 +492,15 @@ git commit -m "feat: enforce book ledgers and reviewed publication plans"
 
 **Step 1: Resolve exactly thirteen EPUB files into twelve presentation books**
 
-Use the filenames supplied by the user. `house-of-rothschild` has two ordered source volumes; every other ID has one source. Reject an ambiguous glob, missing file, duplicate match, zero-byte file, or failed ZIP test.
+Use the filenames supplied by the user only to resolve exact candidate paths without opening them. `house-of-rothschild` has two ordered source volumes; every other ID has one source. Initialize a private batch-manifest record for every candidate and require affirmative, evidenced authorization for that exact edition/volume and intended scope before reading any source bytes. Local possession and filename provenance are not authorization. If status is missing, pending, denied, expired, scope-limited, or ambiguous, record the blocker and stop that source before size inspection, hashing, ZIP testing, normalization, or mapping. Only after `source_authorization.status` is affirmatively `approved` may the task reject a zero-byte file or failed ZIP test. Reject an ambiguous glob, missing file, or duplicate path without opening candidates.
 
 **Step 2: Create the private batch manifest**
 
-For each source record absolute path, presentation ID, volume, title, author, year/edition, byte size, SHA-256, ZIP-test result, and normalization target. Record `source_count: 13` and `presentation_count: 12`.
+For each source record absolute path, presentation ID, volume, title, author, year/edition, `source_authorization` status/evidence/basis/authorizer/confirmation time/scope, byte size, SHA-256, ZIP-test result, and normalization target. Pending or blocked records retain authorization evidence but no byte-derived fields. Copy the approved authorization object into each per-book `source-manifest.json`. Record `source_count: 13` and `presentation_count: 12`; these counts do not imply that all sources are authorized or intake-eligible.
 
 **Step 3: Normalize privately and inspect structure**
 
-Use `/Users/pureicis/dev/plibrary/.venv/bin/python` and PLibrary's `ingest_epub` for text and image extraction into private staging under `/Users/pureicis/dev/plibrary/books`. Copy normalized source units and assets mechanically into the ignored release-worktree book directories. Create explicit `chapters.json`/source-unit maps only after reviewing the EPUB spine and TOC.
+For sources whose affirmative authorization gate passed, use `/Users/pureicis/dev/plibrary/.venv/bin/python` and PLibrary's `ingest_epub` for text and image extraction into private staging under `/Users/pureicis/dev/plibrary/books`. Copy normalized source units and assets mechanically into the ignored release-worktree book directories. Create explicit `chapters.json`/source-unit maps only after reviewing the EPUB spine and TOC. Never normalize or inspect a blocked source while another source proceeds.
 
 For the Rothschild books, prefix stable unit IDs with `v1-` or `v2-` and preserve volume metadata in every downstream locator.
 
