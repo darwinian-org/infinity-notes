@@ -595,6 +595,30 @@ The frontend home page lists all available books. Each book card shows title, au
 
 ---
 
+## Editorial homepage curation — required for every finished book
+
+R2 and Worker publication does not make a book fully published. Before calling
+a new or rewritten production book finished, live, or published:
+
+1. Add or update its committed frontend editorial record: primary shelf, year,
+   essence, synthesis, and kindred book IDs.
+2. Assign exactly one approved primary shelf; update edition grouping when the
+   catalog record is an alternate edition rather than a new presentation book.
+3. Update the explicit curated production catalog inventory.
+4. Compare the live `/api/books` ID set with that inventory. Every live ID must
+   be curated or explicitly registered as an edition alias.
+5. Run catalog-completeness, exact shelf-mapping, homepage-rendering, and full
+   repository tests.
+6. Build and deploy the production Cloudflare Pages frontend after the R2 and
+   Worker publication.
+7. Verify on the live homepage that the title appears under its intended shelf;
+   also verify homepage search, direct reading, and chat.
+
+An uncategorized fallback is resilience for unexpected data, not an acceptable
+release state. A direct book URL returning 200 is necessary but insufficient.
+
+---
+
 ## Local Development
 
 ```bash
@@ -630,3 +654,10 @@ cd my-book && \
 - [ ] All snippets read well as standalone tooltip text
 - [ ] No orphan notes — every note is reachable from Welcome through some chain of links
 - [ ] For multilingual books: `meta.json` has `languages` and `defaultLanguage` fields
+- [ ] The committed frontend editorial record includes primary shelf, year, essence, synthesis, and kindred book IDs
+- [ ] The book has exactly one approved primary shelf, or its catalog ID is explicitly registered as an edition alias
+- [ ] The explicit curated production catalog inventory matches the live `/api/books` ID set
+- [ ] Catalog-completeness, exact shelf-mapping, homepage-rendering, and full repository tests pass
+- [ ] The production Cloudflare Pages frontend is built and deployed after R2 and Worker publication
+- [ ] The live homepage shows the title under its intended shelf and homepage search finds it
+- [ ] Direct reading and chat work in production
