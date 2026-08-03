@@ -17,38 +17,82 @@ const references = [
   'references/book-publication-runbook.md',
 ];
 
+const canonicalRoutingStatement =
+  'For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all three references completely before acting:';
+
+const blockingRequirements = [
+  [
+    'BOOK-SOURCE-01',
+    'MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement.',
+  ],
+  [
+    'BOOK-MAP-01',
+    'MUST complete two-pass mapping before authoring; missing pass-one structure mapping or pass-two deep extraction blocks advancement.',
+  ],
+  [
+    'BOOK-LEDGER-01',
+    'MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement.',
+  ],
+  [
+    'BOOK-DEPTH-01',
+    'MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement.',
+  ],
+  [
+    'BOOK-VISUAL-01',
+    'MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement.',
+  ],
+  [
+    'BOOK-QUOTE-01',
+    'MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement.',
+  ],
+  [
+    'BOOK-GAP-01',
+    'MUST pass an independent gap review after mapping and before authoring; unresolved material gaps block advancement.',
+  ],
+  [
+    'BOOK-WELCOME-01',
+    'MUST provide at least seven substantive Welcome reading paths unless a written source-specific exception passes independent review; missing coverage blocks advancement.',
+  ],
+  [
+    'BOOK-CURATION-01',
+    'MUST complete editorial homepage curation before publication; a direct URL alone never advances the book.',
+  ],
+  [
+    'BOOK-PARITY-01',
+    'MUST prove exact local/public parity for every reviewed public artifact; missing or mismatched parity blocks release closure.',
+  ],
+  [
+    'BOOK-PAGES-01',
+    'MUST deploy the reviewed frontend through Cloudflare Pages after content publication; an undeployed catalog blocks completion.',
+  ],
+  [
+    'BOOK-CHAT-01',
+    'MUST verify live chat for the published book; failed or unverified live chat blocks completion.',
+  ],
+];
+
 function read(path) {
   return readFileSync(path, 'utf8');
 }
 
-test('book work routes to all three required references', () => {
+test('all book work routes through all three references before action', () => {
   const skill = read(skillPath);
-  const routes = [
-    {
-      label: 'book creation/authoring',
-      pattern:
-        /^(?=.*(?:book creation|new book|book authoring))(?=.*references\/book-authoring-recipe\.md).*$/im,
-    },
-    {
-      label: 'book remediation',
-      pattern:
-        /^(?=.*(?:book remediation|remediating|repairing a book))(?=.*references\/book-quality-contract\.md).*$/im,
-    },
-    {
-      label: 'book publication',
-      pattern:
-        /^(?=.*(?:book publication|publishing a book|publish a book))(?=.*references\/book-publication-runbook\.md).*$/im,
-    },
-  ];
+  const missingRoutingParts = [];
 
-  const missingRoutes = routes
-    .filter(({ pattern }) => !pattern.test(skill))
-    .map(({ label }) => label);
+  if (!skill.includes(canonicalRoutingStatement)) {
+    missingRoutingParts.push('canonical all-work routing statement');
+  }
+
+  for (const relativePath of references) {
+    if (!skill.includes(relativePath)) {
+      missingRoutingParts.push(relativePath);
+    }
+  }
 
   assert.deepEqual(
-    missingRoutes,
+    missingRoutingParts,
     [],
-    `SKILL.md is missing explicit reference routing for: ${missingRoutes.join(', ')}`,
+    `SKILL.md is missing required book-work routing parts: ${missingRoutingParts.join(', ')}`,
   );
 });
 
@@ -64,41 +108,39 @@ test('all routed book-authoring references exist', () => {
   );
 });
 
-test('the routed skill bundle states every book quality and release contract', () => {
+test('the routed skill bundle marks every canonical requirement as blocking', () => {
   const existingReferenceText = references
     .map((relativePath) => resolve(skillRoot, relativePath))
     .filter(existsSync)
     .map(read);
   const bundle = [read(skillPath), ...existingReferenceText].join('\n');
-  const contracts = [
-    ['source freezing', /source (?:freeze|freezing|frozen)/i],
-    ['two-pass mapping', /two[- ]pass (?:source )?(?:mapping|map|extraction)/i],
-    ['coverage ledger', /coverage ledger/i],
-    ['claim ledger', /claim ledger/i],
-    ['adaptive depth', /adaptive depth/i],
-    ['visual evidence', /visual evidence/i],
-    ['exact quotations', /exact (?:quotation|quotations|quote|quotes)/i],
-    ['independent gap review', /independent (?:coverage )?gap (?:audit|review)/i],
-    ['Welcome paths', /Welcome(?:\.md)? (?:reading )?paths/i],
-    ['homepage curation', /(?:editorial )?homepage curation/i],
-    [
-      'exact local/public parity',
-      /(?:exact|byte[- ]for[- ]byte) local(?:\/|[- ]and[- ])public parity/i,
-    ],
-    [
-      'Cloudflare Pages deployment',
-      /Cloudflare Pages[^\n]{0,100}(?:deploy|deployed|deployment|built and deployed)/i,
-    ],
-    ['live chat verification', /live chat (?:check|verification|verify|works|working)/i],
-  ];
+  const tableRows = bundle
+    .split('\n')
+    .filter((line) => /^\s*\|/.test(line))
+    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()))
+    .filter((cells) => cells.length >= 3);
+  const contractErrors = [];
 
-  const missingContracts = contracts
-    .filter(([, pattern]) => !pattern.test(bundle))
-    .map(([label]) => label);
+  for (const [id, canonicalStatement] of blockingRequirements) {
+    const rows = tableRows.filter(([rowId]) => rowId === id);
+
+    if (rows.length !== 1) {
+      contractErrors.push(`${id}: expected exactly one requirement row, found ${rows.length}`);
+      continue;
+    }
+
+    const [, obligation, statement] = rows[0];
+    if (obligation !== 'BLOCKING') {
+      contractErrors.push(`${id}: obligation must be BLOCKING, found ${obligation || '<empty>'}`);
+    }
+    if (statement !== canonicalStatement) {
+      contractErrors.push(`${id}: canonical normative statement mismatch`);
+    }
+  }
 
   assert.deepEqual(
-    missingContracts,
+    contractErrors,
     [],
-    `Book-authoring skill bundle is missing contract markers for: ${missingContracts.join(', ')}`,
+    `Book-authoring skill bundle has invalid blocking requirements:\n${contractErrors.join('\n')}`,
   );
 });

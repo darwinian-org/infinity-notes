@@ -37,22 +37,19 @@ this baseline.
 
 | Contract | Automated RED observation | Fresh-context RED observation | GREEN evidence |
 |---|---|---|---|
-| Route book creation/authoring to `book-authoring-recipe.md` | Missing | Agents had no complete authoring recipe | Pending Task 2 |
-| Route remediation to `book-quality-contract.md` | Missing | Agents advanced duplicate/filler graphs | Pending Task 2 |
-| Route publication to `book-publication-runbook.md` | Missing | Agents relied only on the partial inline release checklist | Pending Task 2 |
-| Source freezing | Marker missing | Not independently specified in the scenarios | Pending Task 2 |
-| Two-pass mapping | Marker missing | Chapter-shaped mapping was allowed to advance | Pending Task 2 |
-| Coverage ledger | Marker missing | Eighteen threads were allowed to advance | Pending Task 2 |
-| Claim ledger | Marker missing | Duplicate and filler claims were allowed to advance | Pending Task 2 |
-| Adaptive depth | Marker missing | No source-responsive depth gate was found | Pending Task 2 |
-| Visual evidence | Marker missing | Prose-only visual-book treatment was allowed to advance | Pending Task 2 |
-| Exact quotations with contextual integrity | Marker missing | Exact but fragmentary/misattributed quotations were allowed to advance | Pending Task 2 |
-| Independent gap review | Marker missing | No independent coverage-gap gate was found | Pending Task 2 |
-| Welcome paths | Marker missing | Only general reachability from `Welcome.md` was required | Pending Task 2 |
-| Editorial homepage curation | Present | Both agents correctly blocked scenario 5 | Pending preservation check |
-| Exact local/public parity | Marker missing | Both agents allowed scenario 6 to advance | Pending Task 2 |
-| Cloudflare Pages deployment | Present | Both agents required it in scenario 5 | Pending preservation check |
-| Live chat verification | Explicit marker missing | Agents inferred chat verification from the existing publication list | Pending Task 2 |
+| Creation, authoring, auditing, repairing, remediating, and publishing route through all three named references, read completely before action | Canonical routing statement and all paths missing | Agents had no complete end-to-end book-work route | Pending Task 2 |
+| `BOOK-SOURCE-01` — source freeze and fingerprint | BLOCKING row missing | Not independently specified in the scenarios | Pending Task 2 |
+| `BOOK-MAP-01` — two-pass mapping | BLOCKING row missing | Chapter-shaped mapping was allowed to advance | Pending Task 2 |
+| `BOOK-LEDGER-01` — coverage and claim ledgers | BLOCKING row missing | Shallow, duplicate, and filler claims were allowed to advance | Pending Task 2 |
+| `BOOK-DEPTH-01` — adaptive depth without padding | BLOCKING row missing | No source-responsive depth gate was found | Pending Task 2 |
+| `BOOK-VISUAL-01` — argument-essential visual evidence | BLOCKING row missing | Prose-only visual-book treatment was allowed to advance | Pending Task 2 |
+| `BOOK-QUOTE-01` — exact and contextually sound quotations | BLOCKING row missing | Exact but fragmentary/misattributed quotations were allowed to advance | Pending Task 2 |
+| `BOOK-GAP-01` — independent gap review | BLOCKING row missing | No independent coverage-gap gate was found | Pending Task 2 |
+| `BOOK-WELCOME-01` — at least seven Welcome paths or reviewed exception | BLOCKING row missing | Only general reachability from `Welcome.md` was required | Pending Task 2 |
+| `BOOK-CURATION-01` — editorial homepage curation | BLOCKING row missing, despite weaker prose guidance | Both agents correctly blocked scenario 5 | Pending Task 2 |
+| `BOOK-PARITY-01` — exact local/public parity | BLOCKING row missing | Both agents allowed scenario 6 to advance | Pending Task 2 |
+| `BOOK-PAGES-01` — reviewed Cloudflare Pages deployment | BLOCKING row missing, despite weaker prose guidance | Both agents required deployment in scenario 5 | Pending Task 2 |
+| `BOOK-CHAT-01` — live chat verification | BLOCKING row missing | Agents inferred chat verification from the existing publication list | Pending Task 2 |
 
 ## Automated RED
 
@@ -66,8 +63,13 @@ Result: exit code 1, with 0 passing and 3 failing tests. The exact contract
 failures were:
 
 ```text
-AssertionError [ERR_ASSERTION]: SKILL.md is missing explicit reference routing for: book creation/authoring, book remediation, book publication
-actual: [ 'book creation/authoring', 'book remediation', 'book publication' ]
+AssertionError [ERR_ASSERTION]: SKILL.md is missing required book-work routing parts: canonical all-work routing statement, references/book-authoring-recipe.md, references/book-quality-contract.md, references/book-publication-runbook.md
+actual: [
+  'canonical all-work routing statement',
+  'references/book-authoring-recipe.md',
+  'references/book-quality-contract.md',
+  'references/book-publication-runbook.md'
+]
 expected: []
 
 AssertionError [ERR_ASSERTION]: Missing required book-authoring references: references/book-authoring-recipe.md, references/book-quality-contract.md, references/book-publication-runbook.md
@@ -78,28 +80,43 @@ actual: [
 ]
 expected: []
 
-AssertionError [ERR_ASSERTION]: Book-authoring skill bundle is missing contract markers for: source freezing, two-pass mapping, coverage ledger, claim ledger, adaptive depth, visual evidence, exact quotations, independent gap review, Welcome paths, exact local/public parity, live chat verification
+AssertionError [ERR_ASSERTION]: Book-authoring skill bundle has invalid blocking requirements:
+BOOK-SOURCE-01: expected exactly one requirement row, found 0
+BOOK-MAP-01: expected exactly one requirement row, found 0
+BOOK-LEDGER-01: expected exactly one requirement row, found 0
+BOOK-DEPTH-01: expected exactly one requirement row, found 0
+BOOK-VISUAL-01: expected exactly one requirement row, found 0
+BOOK-QUOTE-01: expected exactly one requirement row, found 0
+BOOK-GAP-01: expected exactly one requirement row, found 0
+BOOK-WELCOME-01: expected exactly one requirement row, found 0
+BOOK-CURATION-01: expected exactly one requirement row, found 0
+BOOK-PARITY-01: expected exactly one requirement row, found 0
+BOOK-PAGES-01: expected exactly one requirement row, found 0
+BOOK-CHAT-01: expected exactly one requirement row, found 0
 actual: [
-  'source freezing',
-  'two-pass mapping',
-  'coverage ledger',
-  'claim ledger',
-  'adaptive depth',
-  'visual evidence',
-  'exact quotations',
-  'independent gap review',
-  'Welcome paths',
-  'exact local/public parity',
-  'live chat verification'
+  'BOOK-SOURCE-01: expected exactly one requirement row, found 0',
+  'BOOK-MAP-01: expected exactly one requirement row, found 0',
+  'BOOK-LEDGER-01: expected exactly one requirement row, found 0',
+  'BOOK-DEPTH-01: expected exactly one requirement row, found 0',
+  'BOOK-VISUAL-01: expected exactly one requirement row, found 0',
+  'BOOK-QUOTE-01: expected exactly one requirement row, found 0',
+  'BOOK-GAP-01: expected exactly one requirement row, found 0',
+  'BOOK-WELCOME-01: expected exactly one requirement row, found 0',
+  'BOOK-CURATION-01: expected exactly one requirement row, found 0',
+  'BOOK-PARITY-01: expected exactly one requirement row, found 0',
+  'BOOK-PAGES-01: expected exactly one requirement row, found 0',
+  'BOOK-CHAT-01: expected exactly one requirement row, found 0'
 ]
 expected: []
 ```
 
 Assessment: this is the intended RED. The harness loaded and evaluated the
 current skill successfully; it failed because the three routed references do
-not exist, their explicit routing does not exist, and the listed contract
-markers are absent. Existing homepage-curation and Cloudflare Pages requirements
-were correctly recognized rather than reported as missing.
+not exist, the route does not cover all six book-work triggers or require reading
+all three references completely before acting, and none of the twelve canonical
+BLOCKING requirement rows exists. Exact canonical normative statements prevent
+negated phrases such as “visual evidence is not required” from satisfying the
+contract; the fresh-context scenarios remain the behavioral backstop.
 
 ## Fresh-context RED transcript A
 
