@@ -170,7 +170,7 @@ describe('published catalog curation', () => {
     'age-of-thinking',
   ] as const
 
-  const expectedShelfByCatalogId: Record<string, string> = {
+  const expectedShelfByCatalogId = {
     'surfaces-and-essences': 'understand-communicate',
     'age-of-thinking': 'understand-communicate',
     'age-of-thinking-en': 'understand-communicate',
@@ -191,7 +191,28 @@ describe('published catalog curation', () => {
     'the-book-of-elon': 'decisions',
     'great-mental-models': 'decisions',
     'measure-what-matters': 'decisions',
-  }
+  } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
+
+  const expectedPresentationIds = [
+    'a-world-appears',
+    'americana',
+    'capital-and-ideology',
+    'capital',
+    'homo-deus',
+    'market-design',
+    'mastra-guidebook',
+    'measure-what-matters',
+    'narrative-and-numbers',
+    'nexus',
+    'sapiens',
+    'surfaces-and-essences',
+    'age-of-thinking-en',
+    'the-book-of-elon',
+    'fabric-of-reality',
+    'great-mental-models',
+    'the-infinity-machine',
+    'square-and-tower',
+  ]
 
   it('records the complete currently-published catalog explicitly', () => {
     expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
@@ -216,6 +237,9 @@ describe('published catalog curation', () => {
 
     const presented = toPresentationBooks(enrichBooks(catalog))
 
+    expect(presented.map((book) => book.id)).toEqual(
+      expectedPresentationIds,
+    )
     expect(presented).toHaveLength(18)
     expect(
       presented.every(
