@@ -22,7 +22,8 @@
 - At most two heavy mapping/authoring workflows may run concurrently. Publication applies one book at a time.
 - A book advances only through: `source frozen → mapped → gap-audited → graph approved → authored → evidence validated → rendered → curated → published → live verified`.
 - `mapped` means the complete pass-one whole-book map; `gap-audited` means a non-lead reviewer has approved the mapped ledgers for deep extraction. Pass-two deep extraction then produces or corrects the canonical section records. Final graph approval is forbidden until those pass-two records and all changed ledgers receive renewed independent approval. Reader-facing Markdown generation is the later `authored` transition.
-- A wave does not publish partially. A failed member remains private and pauses that wave until fixed or explicitly removed from scope by the user.
+- Waves are editorial and review cadence only, never release transactions. Each book owns an independent curation commit, remote plan/approval, apply, parity, Pages deploy, and live-verification boundary. A failed book pauses only itself; already live-verified peers remain live. Before another peer proceeds, revert or deactivate any undeployed failed-book curation so the next reviewed build neither activates nor references the failed ID.
+- Draft enrichment copy may be prepared privately, but a new book cannot enter `PUBLISHED_CATALOG_IDS`, an active shelf, presentation grouping, or deployed kindred relationship before its own one-book publication sequence. Activate and commit one book, publish/parity/deploy/live-verify it end-to-end, then activate the next. Every kindred ID must resolve at that intermediate live inventory; defer reciprocal links until both endpoints are active.
 - Never claim “finished,” “published,” or “live” from an upload exit code or HTTP 200 alone. Require the complete local/public/catalog/chat evidence named below.
 - All books in this batch use the currently implemented monolingual schema and routes. Do not introduce the planned multilingual metadata, language subtrees, `?lang=` behavior, or language selector as if they were deployed features.
 - Production mutation is blocked until Tasks 4–5 ship a non-mutating, remote-aware, persisted publication plan and plan-bound independent approval. A local-only `--dry-run`, `--bootstrap`, or apply-time remote fetch is not a substitute.
@@ -106,7 +107,7 @@ The fourteen artifacts must satisfy these schemas; a filename without the listed
 
 | Artifact | Required evidence |
 |---|---|
-| `source-manifest.json` | Immutable source path, byte size, SHA-256, edition and volume identity, language, ordered source-unit metadata and classifications, extraction rules, corpus hash, rights/handling constraints, and `source_authorization` with affirmative status, evidence/basis, authorizer, confirmation time, and permitted scope. Local possession or a filename is not authorization. |
+| `source-manifest.json` | Pre-extraction skeleton followed by finalized immutable source path, byte size, SHA-256, edition and volume identity, language, ordered source-unit metadata/classifications, extraction rules, corpus hash, and text/visual handling constraints. `authorization_scopes` separately records `private_processing`, `quotation_publication`, `source_visual_publication`, and `derived_diagram_publication`, each with status, admissible evidence basis/reference, authorizer or reviewer identity/role, confirmation time, permitted scope, constraints, and expiry/review date. |
 | `source-unit-map.json` | Every ordered unit's stable ID, heading, textual role, visual references, cross-unit relationships, substantive classification, and mapping status. |
 | `coverage-ledger.json` | Per-unit concepts, claims, reasoning, qualifications, objections, counterarguments, examples, conclusions, textual/visual evidence, note coverage, exclusions with source-specific reasons, gaps, and unit plus aggregate `review_status`. |
 | `claim-ledger.json` | Stable `claim_id`, canonical claim, proposed note identity, evidence and source-unit locators, qualifications, reasoning steps, parent ID and explicit edge relationship, distinction from neighbors, supporting concepts, disposition, `independent_review_outcome`, and status. |
@@ -114,7 +115,7 @@ The fourteen artifacts must satisfy these schemas; a filename without the listed
 | `chapter-map.md` | Human-readable whole-book and source-order audit tied to the frozen unit IDs, including front/back matter, cross-unit dependencies, and deliberate exclusions. |
 | `concept-inventory.json` | Stable concept ID, definition, boundaries, source units, recurrence, neighboring concepts, merge/split questions, disposition, and review outcome. |
 | `thread-skeleton.json` | Stable claim IDs in one rooted argument tree, source support, explicit parent-edge relationship, depth, and approval status. |
-| `book-profile.json` | `source_scale`, `adaptive_depth_rationale`, `thread_planning_band` or `thread_exception`, `welcome_path_minimum`, visual/formal obligations, primary-shelf proposal, and separate editorial/independent approval objects naming reviewer, timestamp, rationale, frozen fingerprint, and reviewed artifact hashes. Unknowns remain explicitly pending. |
+| `book-profile.json` | `source_scale`, `adaptive_depth_rationale`, `thread_planning_band` or `thread_exception`, `welcome_path_minimum`, visual/formal obligations, primary-shelf proposal, and separate editorial/independent approval objects. Each approval requires explicit status and decision, reviewer identity and role, timestamp, rationale, frozen fingerprint, reviewed artifact hashes, and the precise approved/rejected exception or `exception: null`. Unknowns remain explicitly pending. |
 | `book-config.json` | Publication metadata, monolingual language, root thread, approved Welcome paths and their claims/rationales, About context, deterministic generator inputs, and the approved profile reference/hash. |
 | `sections/` | Deterministic concept/thread records with stable IDs, evidence locators and hashes, reasoning, qualifications, links, selected visuals, and source-manifest binding. |
 | `quote-review.json` | Every warning's quote/locator identity, resolution or specific waiver, rationale, reviewer, and disposition; blanket waivers are invalid. |
@@ -129,12 +130,13 @@ Each book-authoring task below instantiates this contract with its exact ID, sou
 
 ### A. Freeze and inspect the source
 
-1. Resolve each exact local source path without opening or reading its bytes, then obtain affirmative authorization to use that exact edition/volume for private editorial extraction, mapping, generation, and the intended publication workflow. Persist `source_authorization.status: approved` plus its evidence/basis, authorizer, confirmation timestamp, and scope in both the private batch manifest and the source manifest. Local possession, an archive filename, or presumed download provenance is not evidence of authorization. A missing, pending, denied, expired, scope-limited, or ambiguous authorization blocks all byte reads: do not run ZIP validation, hashing, normalization, source inspection, or extraction for that source.
-2. For an affirmatively authorized source, validate each EPUB archive with `unzip -t` and compute its SHA-256.
-3. Normalize it privately through PLibrary without changing the original EPUB.
-4. Review the spine, table of contents, front/back matter, chapter boundaries, word counts, and image order. Combine only mechanically split source units; do not omit substantive introductions, conclusions, appendices, dialogues, captions, notes carrying argument, or the second Rothschild volume.
-5. Generate `source-manifest.json`, `source-unit-map.json`, `chapter-map.md`, the initial `visual-inventory.json`, and a pending `book-profile.json`, all bound to the corpus fingerprint. Record edition, language, volume, source-unit classification, extraction rules, approved source authorization, source rights/handling, and visual rights constraints before extraction.
-6. Run the source and image-manifest tests. Record a `source frozen` transition only after authorization, hashes, and unit counts are stable.
+1. Resolve each exact local source path without opening or reading its bytes. Create four separate authorization records: `private_processing`, `quotation_publication`, `source_visual_publication`, and `derived_diagram_publication`. Admissible evidence bases are limited to: (a) documented user or organization attestation that the exact copy is lawfully held and may be used for the stated scope; (b) publisher/rightsholder permission or license; (c) a documented public-domain or open-license basis; or (d) recorded counsel/legal/fair-use review appropriate to the exact intended scope. File possession, filename/provenance, or the request to process the book is never sufficient by itself.
+2. `private_processing` must be affirmatively `approved` before the first byte read. If authority or scope is unknown, ambiguous, expired, denied, or insufficient, persist the blocked status, report it, ask the user or responsible organization for evidence/clarification, and stop that source before ZIP validation, size/hash reads, normalization, inspection, or extraction. The three publication scopes may remain pending during private mapping, but pending `quotation_publication` blocks public quotations, pending `source_visual_publication` blocks source-image publication, and pending `derived_diagram_publication` blocks publication of derived diagrams.
+3. Immediately after private-processing approval and before ZIP validation, normalization, or extraction, create a pre-extraction `source-manifest.json` skeleton containing exact candidate identity, edition/volume, all four authorization records, text quotation handling constraints, visual handling constraints, intended transformations/publication scope, and pending byte/hash/unit/corpus fields. Bind every later source operation to this skeleton.
+4. Validate the authorized EPUB with `unzip -t`, then normalize it privately through PLibrary without changing the original EPUB. Preserve the preliminary byte hash for comparison but do not mark the manifest frozen yet.
+5. Review the validated extraction's spine, table of contents, front/back matter, chapter boundaries, word counts, formulas/tables, and image order. Combine only mechanically split units; do not omit substantive introductions, conclusions, appendices, dialogues, captions, notes carrying argument, or the second Rothschild volume.
+6. Finalize `source-manifest.json` only after validated extraction: record byte size and SHA-256, ordered unit identities/classifications and hashes, extraction rules/tool identity, corpus fingerprint, unchanged authorization/handling records, and validation outcome. Generate `source-unit-map.json`, `chapter-map.md`, the initial `visual-inventory.json`, and a pending `book-profile.json` against that finalized fingerprint.
+7. Run the source and image-manifest tests. Record `source frozen` only after private-processing authorization, extraction validation, final hashes/fingerprint, unit counts, and handling constraints are stable. Publication later checks the applicable quotation/visual/diagram authorization separately.
 
 ### B. Map every unit before synthesis
 
@@ -152,7 +154,7 @@ For each substantive source unit, read it in full and populate the source-unit m
 
 1. Re-read every source unit in order with the gap-audited ledgers open. Expand or correct concepts, claims, reasoning, qualifications, objections, examples, exclusions, cross-unit dependencies, and visual roles. Capture the smallest self-contained evidence that supports each material claim and produce deterministic `sections/` records with stable IDs, source locators, source hashes, and approved relationships.
 2. New or changed claims must re-enter the claim ledger and distinctness discipline. When pass two changes the graph, profile, coverage, exception, visual obligation, or evidence boundary, return to mapping and a fresh non-lead gap review; never smuggle the discovery into a note.
-3. Only after pass two is complete, close every unit and aggregate review status, rerun independent review over the final artifact hashes, and record both editorial and independent approvals in `book-profile.json`. Set `graph approved` only when the final claim ledger, concept inventory, thread skeleton, visual inventory, sections, and profile are approved together. Then freeze `book-config.json` with publication metadata, monolingual language, root, approved Welcome claims/paths/rationales, About context, generator inputs, and the exact approved profile hash.
+3. Only after pass two is complete, close every unit and aggregate review status, rerun independent review over the final artifact hashes, and record both editorial and independent approvals in `book-profile.json`. Each approval object explicitly records status, decision, reviewer identity and role, timestamp, rationale, frozen fingerprint, all reviewed artifact hashes, and the exact exception approved/rejected or `exception: null`; a missing field remains pending. Set `graph approved` only when the final claim ledger, concept inventory, thread skeleton, visual inventory, sections, and profile are approved together. Then freeze `book-config.json` with publication metadata, monolingual language, root, approved Welcome claims/paths/rationales, About context, generator inputs, and the exact approved profile hash.
 4. Generate reader-facing Markdown only from those final approved pass-two records and the frozen config. Concept notes require a bounded definition, meaningful inline links, source-grounded examples, why-it-matters reasoning, and only visuals that do argumentative work. Thread notes require a distinct claim, exact parent, multiple reasoning steps, meaningful concept links, material qualifications, and evidence for each step. Never hand-fix generated Markdown without changing its canonical input.
 5. For every quotation, validate exact normalized substring, complete grammatical and semantic thought, qualifications, correct speaker/voice, surrounding context, concise separate reader-facing attribution, locator, and deterministic hash. Resolve every boundary, shortness, punctuation, repetition, or citation warning individually in `quote-review.json`; rendered quotation marks must enclose source prose only.
 
@@ -180,20 +182,31 @@ Run the production-mode frontend locally against the rendered staging tree and i
 
 ### G. Compose the Welcome page and editorial record
 
-Choose at least the profile's minimum number of intellectually representative reading paths. Paths must span the root argument, major branches, tensions, and the book's characteristic visual or formal reasoning. Generate or exhaustively reconcile `About.md` against the exact edition, editorial method, and complete concept/thread inventories. Add/update the frontend enrichment record, exactly one approved primary shelf, the explicit production catalog inventory, edition grouping where applicable, resolvable kindred IDs, year, essence, and synthesis. Compare the intended production inventory with live `/api/books`; every live ID must be curated or an explicit edition alias. Run catalog-completeness, exact shelf-mapping, presentation grouping, kindred, feed, homepage rendering, production frontend build, and full repository tests before publication.
+Choose at least the profile's minimum number of intellectually representative reading paths. Paths must span the root argument, major branches, tensions, and the book's characteristic visual or formal reasoning. Generate or exhaustively reconcile `About.md` against the exact edition, editorial method, and complete concept/thread inventories.
+
+Prepare draft enrichment privately, but activate exactly one book per release unit: add/update that book's frontend enrichment record, one approved primary shelf, `PUBLISHED_CATALOG_IDS` entry, edition grouping where applicable, resolvable kindred IDs, year, essence, and synthesis. Do not activate or deploy a wave peer. Every kindred target must exist in the current intermediate production inventory; defer links or reciprocity to a later book activation if necessary. Compare current live `/api/books` with the currently deployed inventory, then compare the intended post-apply inventory with the one-book curation diff. Run catalog-completeness, exact shelf-mapping, presentation grouping, kindred, feed, homepage rendering, production frontend build, and full repository tests. Commit the one-book activation before its R2 apply, but do not deploy that frontend build until this book's content parity passes.
+
+For every one-book activation, run at minimum:
+
+```bash
+pnpm --filter @infinity-notes/frontend exec vitest run src/data/book-enrichment.test.ts src/data/feed-helpers.test.ts src/pages/home.test.tsx
+pnpm --filter @infinity-notes/frontend build
+pnpm verify
+```
 
 ### H. Plan, approve, apply, and verify publication
 
 1. Run `publish-book.sh <id> --dry-run` only as a supplemental local inventory. It is local-only and cannot authorize mutation.
-2. Use the Task 5 remote-aware, non-mutating planner to read actual remote previews and the pending recovery marker and persist `book-build/publication-plan.json`. The plan must include the metadata hash/key; every local note path, normalized hash, and destination key; every approved asset path, bytes, MIME, hash, rights decision, and destination key; the current remote preview inventory; exact stale raw and derived keys; recovery-marker state; source/image manifest hashes; target environment; and a proven first-publish boolean.
-3. Export recoverable copies of affected raw notes, metadata, active asset manifest/assets, derived notes/previews/search/catalog, and the matching frontend release. Persist their hashes plus the tested restore procedure in the release dossier.
-4. A reviewer other than the plan author compares the remote-aware plan with the local dry run, manifests, backups, curation, and target. Persist `book-build/publication-plan-approval.json` with reviewer, timestamp, decision, rationale, and the exact plan SHA-256. Any unknown remote state, drift, unsafe path, unclassified right, missing recovery data, or discrepancy blocks apply.
-5. Apply with `publish-book.sh <id> --apply --plan <absolute-plan> --approval <absolute-approval>`. Before its first mutation, apply must recompute all local hashes, refetch actual previews and recovery state, verify the approved plan/approval hashes and target, and refuse any drift. `--bootstrap` never bypasses planning and is permitted only when the approved plan proves a first publication; it is prohibited for Market Design, The Book of Elon, and every other existing ID.
-6. Apply one book at a time: write the recovery marker, upload approved inactive assets, upload the canonical raw notes and metadata, prune only reviewed stale raw keys, atomically activate the asset manifest, rebuild the Worker, prune only reviewed stale derived keys, then clear the marker only after synchronized success. A failure pauses that book and preserves the marker/evidence.
-7. Prove exhaustive parity: normalized `meta.json`; raw note paths and normalized bodies; active asset paths/bytes/SHA-256/MIME; absence of removed raw/asset/derived keys; preview, hydrated-note, search-index, and canonical note path/count agreement; correct catalog metadata/count; and exact live `/api/books` versus committed curated inventory including edition aliases. Retain both inventories, hashes, mismatches, and the final report.
-8. After content parity passes, rebuild from the exact reviewed commit, record the build identity, and deploy the reviewed Vite frontend through production Cloudflare Pages even when a remediation did not change curation. Prove production serves that build, not a preview or stale commit.
-9. Run the complete live matrix with fresh requests and desktop/mobile browser evidence: Worker health/chat readiness; catalog; exactly one intended homepage shelf card and no uncategorized fallback; homepage search by title/author/essence/relevant terms; edition routes; Welcome and every curated path; representative root/deep thread/concept/source-heavy notes; breadcrumbs/children/backlinks/dictionary; all selected visuals; mobile layout/navigation; book-local search excluding removed paths; and a real substantive streamed chat response for this specific book.
-10. Record URLs, timestamps, hashes/counts, build/deployment IDs, test results, chat evidence, and screenshots in the wave verification document. On apply, rebuild, parity, Pages, or live failure, stop and execute the recorded stage-appropriate restore; rerun parity and the full live matrix against the restored state. Only then may the book set `published` and `live verified`.
+2. Use the Task 5 remote-aware, non-mutating planner and persist `book-build/publication-plan.json`. The plan identity must include `schema_version`, `plan_author` identity and role, positional `book_id`, `meta_id`, explicit `environment_id`, `bucket`, `prefix`, `worker_rebuild_target`, `created_at`, `remote_observed_at`, `freshness_policy`, source/image manifest hashes, local canonical inventory hash, target git commit/build identity, and a proven first-publish boolean. The positional ID, `book_id`, `meta_id`, local directory identity, and remote prefix identity must all agree.
+3. Persist a complete remote prefix inventory or authoritative export, not previews alone: raw notes and metadata; active asset manifest and every active asset; derived hydrated notes; previews; search index; shared catalog entries/references; all book-scoped control, activation, prune, and recovery markers; and any other object under the book prefix. Record sorted keys, bytes, content hashes and ETags/version IDs where available, observation source/command, and the shared-object slices relevant to this book. From that complete observation compute exact stale raw, asset, derived, control, and orphan keys. Unknown objects or an incomplete/expired observation block the plan.
+4. Export recoverable copies of affected raw notes, metadata, active asset manifest/assets, derived notes/previews/search/catalog, book-scoped controls, and the matching frontend release. Persist their hashes plus the tested restore procedure in the release dossier.
+5. A reviewer other than the plan author compares the complete remote-aware plan with the local dry run, authorization scopes, manifests, backups, one-book curation diff, identities, target, and freshness. Persist `book-build/publication-plan-approval.json` with reviewer identity/role, timestamp, decision, rationale, exact plan SHA-256, environment/target identity, and permitted exception or `null`. Any unknown/incomplete/stale remote state, identity mismatch, drift, unsafe path, unapproved quotation/visual/diagram use, missing recovery data, orphan, or discrepancy blocks apply.
+6. Apply with `publish-book.sh <id> --apply --plan <absolute-plan> --approval <absolute-approval>`. Before its first mutation, apply must verify positional ID equals plan `book_id` and metadata ID; recompute every local/metadata/asset/manifest hash; re-observe the same complete remote prefix and shared-object slices; verify environment, bucket, prefix, Worker/rebuild target, plan/approval hash, timestamps/freshness, ETags/versions where available, control markers, and exact remote inventory; and refuse any drift, missing object, new orphan, or unknown key. `--bootstrap` never bypasses planning and is permitted only when the approved complete observation proves first publication; it is prohibited for existing IDs.
+7. Apply one book at a time: write the recovery marker, upload approved inactive assets, upload the canonical raw notes and metadata, prune only reviewed stale raw/asset/control keys, atomically activate the asset manifest, rebuild the Worker, prune only reviewed stale derived keys, then clear the marker only after synchronized success. A failure pauses this book only and preserves the marker/evidence; do not deploy its curation. Previously live-verified peers remain live. Revert/deactivate the failed book's undeployed activation before preparing any later peer's Pages build.
+8. Prove exhaustive parity: normalized `meta.json`; raw note paths and normalized bodies; active asset paths/bytes/SHA-256/MIME; absence of removed raw/asset/derived/control/orphan keys; preview, hydrated-note, search-index, and canonical note path/count agreement; correct catalog metadata/count; and exact live `/api/books` versus the one-book committed curated inventory including edition aliases. Retain both complete inventories, identities, hashes/ETags, mismatches, and the final report.
+9. After this book's content parity passes, rebuild from its exact reviewed curation commit, record the build identity, and deploy that one-book frontend activation through production Cloudflare Pages even when a remediation did not change curation. Prove production serves that build, not a preview or stale commit; no unapplied peer may appear.
+10. Run the complete live matrix for this book with fresh requests and desktop/mobile browser evidence: Worker health/chat readiness; catalog; exactly one intended homepage shelf card and no uncategorized fallback; homepage search by title/author/essence/relevant terms; edition routes; Welcome and every curated path; representative root/deep thread/concept/source-heavy notes; breadcrumbs/children/backlinks/dictionary; all selected visuals; mobile layout/navigation; book-local search excluding removed paths; and a real substantive streamed chat response for this specific book.
+11. Record URLs, timestamps, hashes/counts, build/deployment IDs, test results, chat evidence, and screenshots immediately in the verification document and commit this book's evidence before activating the next book. On apply, rebuild, parity, Pages, or live failure, stop this book and execute its recorded stage-appropriate restore; rerun parity and the full live matrix against the restored state. Before another ready peer proceeds, commit a tested revert/deactivation of the paused ID if its activation was committed; the next independent curation diff and build must neither activate nor reference it. Only then may this book set `published` and `live verified`.
 
 ---
 
@@ -338,7 +351,7 @@ git status --short
 git diff --check
 ```
 
-Expected: the test passes; only the conformance document and this conformance patch are uncommitted; no private EPUB-derived artifact exists in the release worktree, no user EPUB/private example was touched, and the source-processing boundary remains closed.
+Expected: the test passes; only the conformance document and this conformance patch are uncommitted; no observed private EPUB-derived artifact or user-source/private-example modification/staging exists in the release worktree; and the source-processing boundary remains closed. Record the implementing agent's attestation about source reads separately, without claiming filesystem-access proof when no access audit exists.
 
 **Step 4: Commit conformance evidence**
 
@@ -424,9 +437,15 @@ git commit -m "feat: integrate hardened book batch generators"
 
 Cover: missing source unit; unreasoned exclusion; claim without evidence; duplicate canonical claim; topic/chapter-shaped placeholder without editorial disposition; multiple roots; top-level count outside 6–9 without justification; depth outside 2–4; fewer than seven Welcome paths; below-thirty graph without justification and independent approval; visually essential source unit with no selected visual or explicit exclusion; source/image manifest hash drift; incomplete approval objects or stale reviewed hashes; and a valid large-book fixture.
 
-For publication planning, use a fake Wrangler/R2 fixture and write failing tests that require a non-mutating planner to persist: exact local note/hash/key inventory; approved asset path/bytes/MIME/hash/rights/key inventory; metadata path/hash/key; actual remote previews; computed stale raw and derived keys; pending recovery-marker state; source/image manifest hashes; target environment; and first-publish status. Test ambiguous remote errors fail closed rather than becoming an empty inventory.
+For publication planning, use a fake Wrangler/R2 fixture and write failing tests that require a non-mutating planner to persist:
 
-Write publisher tests that refuse `--apply` when the plan or independent approval is absent, unknown, rejected, written by the plan author, hash-stale, target-mismatched, locally drifted, remotely drifted, recovery-marker-drifted, rights-incomplete, or unsafe. Require apply to refetch and compare remote state before its first write. Test that `--bootstrap` cannot bypass the plan and is rejected for an existing book.
+- `schema_version`, `plan_author` identity/role, positional `book_id`, `meta_id`, local book identity, `environment_id`, `bucket`, `prefix`, `worker_rebuild_target`, `created_at`, `remote_observed_at`, `freshness_policy`, target commit/build identity, source/image manifest hashes, and first-publish status;
+- exact local metadata/note/asset inventories with paths, destination keys, normalized hashes, bytes/MIME, authorization scope decisions, and one canonical local inventory hash; and
+- a complete remote prefix inventory or authoritative export covering raw notes/metadata, asset activation manifest/assets, hydrated notes, previews, search, book-relevant catalog slices, control/activation/prune/recovery markers, and unknown/orphan objects, with hashes plus ETags/version IDs where available.
+
+Test computed stale raw/asset/derived/control keys and orphan detection. Test that ambiguous listing/get errors, partial pagination, missing shared-object slices, unknown objects, mismatched positional/book/meta IDs, environment/bucket/prefix/Worker targets, missing plan-author identity/role, invalid creation/observation times, or an observation outside its freshness policy fail closed rather than becoming an empty or approval-capable plan.
+
+Write publisher tests that refuse `--apply` when the plan or independent approval is absent, unknown, rejected, written by the plan author, hash-stale, stale by time policy, identity/target-mismatched, locally drifted, remotely drifted, recovery/control-marker-drifted, rights-scope-incomplete for selected public material, orphaned/unknown, or unsafe. Require apply to re-observe and compare the complete remote prefix plus catalog/shared slices before its first write, including hashes and ETags/versions where available. Test that `--bootstrap` cannot bypass the plan and is rejected for an existing book.
 
 **Step 2: Run RED**
 
@@ -445,9 +464,9 @@ Make Welcome generation consume approved paths rather than inventing paths solel
 
 **Step 4: Implement the non-mutating remote-aware plan and plan-bound apply**
 
-Implement `publication-plan.mjs` as a read-only command that uses the current environment's bucket/prefix, canonical public book directory, manifests, remote previews, and pending marker to write a schema-validated plan. It must not write R2, call rebuild, or deploy. A confirmed first publish is an explicit result of successful absence checks, never the consequence of an error or `--bootstrap` flag.
+Implement `publication-plan.mjs` as a read-only command that uses the explicit `environment_id`, bucket, prefix, Worker/rebuild target, canonical public book directory, manifests, full R2 prefix listing/export, and book-relevant shared catalog state to write a schema-validated plan with all named identity/author/time fields, local inventories, complete remote observation, hashes/ETags/versions, computed stale/orphan sets, and freshness policy required above. It must not write R2, call rebuild, or deploy. A confirmed first publish is an explicit result of a complete successful absence observation across raw, asset, derived, catalog, and control state, never the consequence of an error or `--bootstrap` flag.
 
-Require a separate `publication-plan-approval.json` with a non-author reviewer, timestamp, `approved` decision, rationale, target, and exact plan SHA-256. Change `publish-book.sh --apply` to require `--plan` and `--approval`, recalculate canonical local/metadata/asset/manifests hashes, refetch previews and marker, reconstruct the remote observation, and compare everything before writing the recovery marker. Fail closed on any difference. Preserve local `--dry-run` as supplemental output and clearly label it `LOCAL-ONLY`; it never creates an approval-capable plan. Existing IDs may never use `--bootstrap`, and bootstrap for a proven first publish does not relax any plan, approval, backup, rights, or hash check.
+Require a separate `publication-plan-approval.json` with a non-author reviewer identity/role, timestamp, `approved` decision, rationale, environment/target, exact plan SHA-256, and exception or `null`. Change `publish-book.sh --apply` to require `--plan` and `--approval`, verify positional/plan/meta/local/remote identities, recalculate canonical local/metadata/asset/manifest hashes, re-observe the same complete prefix plus shared catalog slices, enforce observation freshness, and compare keys/hashes/ETags/versions/control state before writing the recovery marker. Fail closed on any difference, partial observation, new orphan, or unknown key. Preserve local `--dry-run` as supplemental output and clearly label it `LOCAL-ONLY`; it never creates an approval-capable plan. Existing IDs may never use `--bootstrap`, and bootstrap for a proven first publish does not relax any plan, approval, backup, authorization, or hash check.
 
 Use this exact pre-apply pattern after GREEN:
 
@@ -492,23 +511,27 @@ git commit -m "feat: enforce book ledgers and reviewed publication plans"
 
 **Step 1: Resolve exactly thirteen EPUB files into twelve presentation books**
 
-Use the filenames supplied by the user only to resolve exact candidate paths without opening them. `house-of-rothschild` has two ordered source volumes; every other ID has one source. Initialize a private batch-manifest record for every candidate and require affirmative, evidenced authorization for that exact edition/volume and intended scope before reading any source bytes. Local possession and filename provenance are not authorization. If status is missing, pending, denied, expired, scope-limited, or ambiguous, record the blocker and stop that source before size inspection, hashing, ZIP testing, normalization, or mapping. Only after `source_authorization.status` is affirmatively `approved` may the task reject a zero-byte file or failed ZIP test. Reject an ambiguous glob, missing file, or duplicate path without opening candidates.
+Use the filenames supplied by the user only to resolve exact candidate paths without opening them. `house-of-rothschild` has two ordered source volumes; every other ID has one source. Reject an ambiguous glob, missing file, or duplicate path without opening candidates. Initialize a private batch-manifest record for every candidate with separate pending `private_processing`, `quotation_publication`, `source_visual_publication`, and `derived_diagram_publication` authorizations.
 
-**Step 2: Create the private batch manifest**
+**Step 2: Establish the private-processing authorization gate**
 
-For each source record absolute path, presentation ID, volume, title, author, year/edition, `source_authorization` status/evidence/basis/authorizer/confirmation time/scope, byte size, SHA-256, ZIP-test result, and normalization target. Pending or blocked records retain authorization evidence but no byte-derived fields. Copy the approved authorization object into each per-book `source-manifest.json`. Record `source_count: 13` and `presentation_count: 12`; these counts do not imply that all sources are authorized or intake-eligible.
+For each exact source, accept only a documented lawful-copy user/organization attestation, publisher/rightsholder permission/license, public-domain/open-license basis, or recorded counsel/legal/fair-use review appropriate to the scope. Record status, evidence basis/reference, authorizer or reviewer identity/role, confirmation time, permitted scope, constraints, and expiry/review date for all four scopes. File possession, filename/archive provenance, or the user's processing request alone is insufficient. If private-processing authority is missing or ambiguous, record the blocker, report it, and ask the user/responsible organization for the missing evidence; do not inspect size, hash, ZIP contents, or source structure. The other scopes may remain pending but block their corresponding public output.
 
-**Step 3: Normalize privately and inspect structure**
+**Step 3: Create pre-extraction source-manifest skeletons**
 
-For sources whose affirmative authorization gate passed, use `/Users/pureicis/dev/plibrary/.venv/bin/python` and PLibrary's `ingest_epub` for text and image extraction into private staging under `/Users/pureicis/dev/plibrary/books`. Copy normalized source units and assets mechanically into the ignored release-worktree book directories. Create explicit `chapters.json`/source-unit maps only after reviewing the EPUB spine and TOC. Never normalize or inspect a blocked source while another source proceeds.
+Immediately after `private_processing.status: approved` and before the first byte read, create each per-book `source-manifest.json` skeleton. Include candidate path/identity, presentation ID, edition/volume metadata known without source inspection, all four authorization objects, text quotation and visual handling constraints, intended transformations, normalization target, and pending byte-size/hash/ZIP/unit/corpus fields. For the private batch manifest, record `source_count: 13` and `presentation_count: 12`; counts never imply authorization or intake eligibility.
+
+**Step 4: Validate, normalize privately, and inspect structure**
+
+For eligible sources, reject a zero-byte or failed ZIP only after the skeleton exists, then use `/Users/pureicis/dev/plibrary/.venv/bin/python` and PLibrary's `ingest_epub` for text and image extraction into private staging under `/Users/pureicis/dev/plibrary/books`. Copy normalized units/assets mechanically into ignored release-worktree book directories. Review the EPUB spine/TOC and validated extraction before creating explicit unit maps. Never normalize or inspect a blocked source while another source proceeds.
 
 For the Rothschild books, prefix stable unit IDs with `v1-` or `v2-` and preserve volume metadata in every downstream locator.
 
-**Step 4: Build immutable manifests**
+**Step 5: Finalize immutable manifests after validated extraction**
 
-Run the current source/image manifest tools and verify no public note path includes `notes/source`.
+After validated extraction, finalize byte size/SHA-256, ZIP result, ordered unit metadata/hashes/classifications, extraction tool/rules, corpus fingerprint, authorization scopes, and handling constraints in each source manifest. Generate the source-unit/chapter/visual artifacts only from that finalized identity. Run the current source/image manifest tools and verify no public note path includes `notes/source`.
 
-**Step 5: Gate and record**
+**Step 6: Gate and record**
 
 ```bash
 pnpm test:book-rewrite
@@ -526,7 +549,7 @@ Execute the reusable per-book contract for `ways-of-seeing`, planning for 30–4
 
 The independent gap reviewer must explicitly test whether prose alone has flattened an image-led argument. Do not approve the graph until every visually essential source unit maps to selected evidence or a defensible exclusion.
 
-Run the complete deterministic validation sequence. Stop at `rendered`; do not publish before Task 9 curates the wave.
+Run the complete deterministic validation sequence. Stop at `rendered`; do not publish before Task 9 activates and commits this book's one-book curation diff.
 
 ### Task 8: Author the Gödel, Escher, Bach pilot from the updated skill
 
@@ -546,46 +569,43 @@ Run the complete deterministic validation sequence. Stop at `rendered`.
 - Modify: `packages/frontend/src/pages/home.test.tsx`
 - Create: `docs/plans/2026-08-03-wave-1-verification.md`
 
-**Step 1: Add failing catalog tests**
+Wave 1 is a cadence label. Complete these release units in order; a paused unit does not roll back an already live-verified unit.
 
-Require both IDs in the explicit production inventory, complete metadata, exactly one presentation card each, approved shelf mapping, searchable title, and kindred links. Expected presentation count becomes 20.
+**Step 1: Activate and publish `ways-of-seeing` only**
 
-**Step 2: Add editorial records**
-
-Place both books under `understand-communicate` unless their approved ledgers justify a recorded change. Write source-faithful essence/synthesis copy and kindred relationships.
-
-**Step 3: Run frontend and repository GREEN**
-
-```bash
-pnpm --filter @infinity-notes/frontend exec vitest run src/data/book-enrichment.test.ts src/data/feed-helpers.test.ts src/pages/home.test.tsx
-pnpm verify
-```
-
-Expected: PASS.
-
-**Step 4: Commit the reviewed catalog before external publication**
+Add RED tests for exactly 19 presentation cards, a complete/searchable `ways-of-seeing` record under `understand-communicate` unless its approved profile records a different shelf, and no active `godel-escher-bach` record. Kindred IDs must resolve within the 19-book inventory. Add the one record and inventory entry, run focused frontend tests plus `pnpm verify`, and commit only this activation:
 
 ```bash
 git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data/book-enrichment.test.ts packages/frontend/src/pages/home.test.tsx
-git commit -m "feat: curate the visual and formal book pilots"
+git commit -m "feat: curate ways of seeing"
 ```
 
-**Step 5: Plan, independently approve, and apply both books sequentially**
-
-Execute reusable contract H for `ways-of-seeing`: retain the supplemental local-only dry run, persist the actual remote-aware plan and recovery/backup evidence, obtain non-lead plan-hash approval, then invoke plan-bound apply. Use bootstrap behavior only if the approved plan proves this exact ID is a first publication. Complete exact parity before repeating the entire plan/review/apply boundary for `godel-escher-bach`; never reuse a plan or approval across books.
-
-**Step 6: Deploy Pages and verify live behavior**
-
-Deploy the reviewed production frontend, then verify both shelf cards, search, direct reading, representative source figures, backlinks, mobile layout, and one real grounded chat per book. Capture visual evidence in the verification document.
-
-**Step 7: Retrospective and commit evidence**
-
-Record the two pilot extremes, shortcomings, and any reusable corrections. Fix shared tooling/skill with RED/GREEN tests before later waves.
+Execute contracts G–H for `ways-of-seeing` through remote plan/approval, apply, exact parity, deployment of this 19-book Pages build, and its complete live matrix. Append and commit its evidence before continuing:
 
 ```bash
 git add docs/plans/2026-08-03-wave-1-verification.md
-git commit -m "docs: verify the visual and formal book pilots"
+git commit -m "docs: verify ways of seeing publication"
 ```
+
+**Step 2: Activate and publish `godel-escher-bach` only after Step 1 live-verifies or is fully restored and deactivated**
+
+On the nominal successful path, add RED tests for exactly 20 presentation cards and the new complete/searchable `godel-escher-bach` record. Activate only this second ID; now-safe reciprocal kindred links may be added because both endpoints resolve. If Ways is paused/deactivated and GEB is independently rescheduled first, test current deployed count plus one (19), omit every Ways reference, and record the cadence deviation; Ways later becomes the 20th card. Run focused frontend tests plus `pnpm verify`, then commit:
+
+```bash
+git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data/book-enrichment.test.ts packages/frontend/src/pages/home.test.tsx
+git commit -m "feat: curate godel escher bach"
+```
+
+Execute contracts G–H for `godel-escher-bach` through its independent plan/approval, apply, parity, deployment of the tested intermediate Pages build (20 books nominally; 19 only under the recorded paused-Ways path), and live matrix. Append and commit its evidence:
+
+```bash
+git add docs/plans/2026-08-03-wave-1-verification.md
+git commit -m "docs: verify godel escher bach publication"
+```
+
+**Step 3: Pilot retrospective**
+
+Compare the two pilot extremes only after both individual records are live verified. Record shortcomings and fix shared tooling/skill with RED/GREEN tests before later books. If the second book pauses, retain the valid 19-book deployment and report its separate blocker.
 
 ### Task 10: Remediate Market Design without replacing valid work
 
@@ -613,18 +633,21 @@ Map missing cross-cutting claims, tensions, qualifications, and clusters. Expand
 - Modify only if justified: `packages/frontend/src/pages/home.test.tsx`
 - Create: `docs/plans/2026-08-03-remediation-wave-verification.md`
 
-Run focused frontend tests to prove existing shelf assignments, catalog inventory, metadata, and presentation grouping remain exact. Execute reusable contract H for `market-design`, including a new persisted remote-aware plan and independent approval; `--bootstrap` is prohibited. Complete exact parity/live reading/chat, then repeat with a separately observed and approved plan for `the-book-of-elon`. Rebuild and deploy the exact reviewed production frontend through Cloudflare Pages after the content wave even if editorial data did not change. Verify the homepage reflects updated Welcome/previews without duplicate cards.
-
-If a tested catalog correction is required, commit it before publication. Commit
-the verification report only after both live checks pass:
+Complete `market-design` end-to-end before starting `the-book-of-elon`. For `market-design`, run focused tests proving its existing active inventory, shelf, metadata, grouping, and kindred IDs remain exact. If correction is required, commit only that correction as `fix: preserve market design curation`; otherwise record the reviewed existing curation commit. Execute contract H with a complete new remote plan/approval (`--bootstrap` prohibited), apply, parity, the exact reviewed Pages deploy, and the complete Market Design live matrix. Commit its evidence immediately:
 
 ```bash
 git add docs/plans/2026-08-03-remediation-wave-verification.md
-git commit -m "docs: verify the remediated argument graphs"
+git commit -m "docs: verify remediated market design"
 ```
 
-Use a separate pre-publication `fix: preserve remediated book curation` commit
-for any changed frontend paths; omit unchanged frontend paths entirely.
+After Market Design live-verifies—or, if it fails, after its content is restored, its undeployed correction is reverted/deactivated, and its blocker is durably recorded—repeat the full curation review, any isolated `fix: preserve book of elon curation` commit, independent remote plan/apply, parity, Pages deploy, and live matrix for `the-book-of-elon`; commit its evidence separately:
+
+```bash
+git add docs/plans/2026-08-03-remediation-wave-verification.md
+git commit -m "docs: verify remediated book of elon"
+```
+
+A failed remediation pauses only that ID. It cannot alter or roll back the already verified peer, and the next ID may proceed only from an independently reviewed frontend state that does not depend on the paused change.
 
 ### Task 13: Author the unified House of Rothschild
 
@@ -654,21 +677,19 @@ Execute the reusable contract for 35–50 threads and 7–9 paths. Distinguish B
 - Modify: `packages/frontend/src/pages/home.test.tsx`
 - Create: `docs/plans/2026-08-03-wave-3-verification.md`
 
-Add failing tests for three complete editorial records and an expected 23 presentation cards. Assign House and Mystery to `structures-power`, Hegel to `history`, unless a mapped central-question decision is recorded. Run focused/full tests.
+Wave 3 is three independent release units:
 
-Commit the reviewed catalog before publication:
+| Order | Activate only | Expected presentation count | Provisional shelf | Curation commit |
+|---:|---|---:|---|---|
+| 1 | `house-of-rothschild` | 21 | `structures-power` | `feat: curate house of rothschild` |
+| 2 | `mystery-of-capital` | 22 | `structures-power` | `feat: curate mystery of capital` |
+| 3 | `hegels-world-revolutions` | 23 | `history` | `feat: curate hegels world revolutions` |
 
-```bash
-git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data/book-enrichment.test.ts packages/frontend/src/pages/home.test.tsx
-git commit -m "feat: curate the institutions and historical power wave"
-```
+For each row, in order: write RED tests for exactly that intermediate count and record; activate only that book in enrichment, shelf, and `PUBLISHED_CATALOG_IDS`; keep every kindred relation resolvable at that count; run focused/full frontend tests and `pnpm verify`; and commit the isolated curation using the listed message. Then execute contracts G–H through its complete remote plan/approval, apply, exact parity, deployment of that intermediate Pages build, and complete live matrix. Append and commit that book's live evidence before the next row using `docs: verify <book-id> publication`; on failure, instead commit blocker/rollback evidence and a tested revert/deactivation before a later ready row proceeds.
 
-Execute reusable contract H in this order: `house-of-rothschild`, `mystery-of-capital`, `hegels-world-revolutions`. Each book requires its own current remote observation, persisted plan, backup/restore evidence, non-lead plan-hash approval, plan-bound apply, and complete parity before the next apply. Deploy the exact reviewed Pages build after all three content parity gates, then run the complete live matrix for each. Commit evidence with:
+Do not commit or deploy records for later rows. If a row pauses, its already live-verified predecessors remain deployed; a later independently ready row may proceed only without activating or referencing the paused ID.
 
-```bash
-git add docs/plans/2026-08-03-wave-3-verification.md
-git commit -m "docs: verify the institutions and historical power wave"
-```
+The table counts are the nominal successful listed order. If a paused ID is deliberately skipped, the next independent activation must test `current deployed presentation count + 1`, document the deviation, and omit the paused ID; the nominal final count is reached only when the paused book later completes its own release unit.
 
 ### Task 17: Author The Gifts of Athena
 
@@ -702,21 +723,20 @@ Execute the reusable contract for 35–50 threads and 7–9 paths. Separate the 
 - Modify: `packages/frontend/src/pages/home.test.tsx`
 - Create: `docs/plans/2026-08-03-wave-4-verification.md`
 
-Add RED tests for four records, 27 total presentation cards, and the new `knowledge-progress` shelf named “How Does Knowledge Become Progress?” The new shelf must have a distinct blurb/hue and exactly the three mapped titles unless mapping justifies a recorded adjustment. Assign `power-law` to `future-building` provisionally.
+Wave 4 is four independent release units:
 
-Run focused/full tests and commit the reviewed catalog before publication:
+| Order | Activate only | Expected presentation count | Active shelf expectation after this activation | Curation commit |
+|---:|---|---:|---|---|
+| 1 | `gifts-of-athena` | 24 | Create `knowledge-progress` / “How Does Knowledge Become Progress?” with exactly Gifts; distinct blurb/hue | `feat: curate gifts of athena` |
+| 2 | `power-of-creative-destruction` | 25 | `knowledge-progress` contains exactly Gifts and Creative Destruction | `feat: curate power of creative destruction` |
+| 3 | `technological-republic` | 26 | `knowledge-progress` contains exactly its three mapped books | `feat: curate technological republic` |
+| 4 | `power-law` | 27 | Activate Power Law under `future-building` provisionally; knowledge shelf remains its approved three | `feat: curate power law` |
 
-```bash
-git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data/book-enrichment.test.ts packages/frontend/src/pages/home.test.tsx
-git commit -m "feat: curate the knowledge and technological progress wave"
-```
+For each row, write RED tests for that exact intermediate count, shelf contents, complete/searchable record, and resolvable kindred IDs. Activate and commit only the row's ID, run focused/full frontend tests plus `pnpm verify`, then execute contracts G–H through its independent complete remote plan/approval, apply, exact parity, deployment of that intermediate Pages build, and complete live matrix including mobile/visual evidence. Append and commit the book's live evidence before the next row using `docs: verify <book-id> publication`; on failure, instead commit blocker/rollback evidence and a tested revert/deactivation before a later ready row proceeds.
 
-Then execute reusable contract H sequentially for `gifts-of-athena`, `power-of-creative-destruction`, `technological-republic`, and `power-law`, with a separate current remote-aware plan, backup, independent approval, plan-bound apply, and parity gate for each. Deploy the exact reviewed Pages build and run the complete live matrix for all four books and the new shelf, including mobile layout and visual evidence. Commit evidence:
+Do not encode the eventual three-book knowledge shelf in the 24- or 25-book inventories. Defer reciprocal kindred links until their targets are active. A paused row affects only itself; already verified counts remain live.
 
-```bash
-git add docs/plans/2026-08-03-wave-4-verification.md
-git commit -m "docs: verify the knowledge and technological progress wave"
-```
+The table counts and shelf contents are the nominal successful listed order. If a paused ID is deliberately skipped, the next independent activation must test `current deployed presentation count + 1`, derive shelf contents only from active IDs, document the deviation, and omit the paused ID; the nominal final state is reached when that book later completes.
 
 ### Task 22: Author Addiction by Design
 
@@ -744,21 +764,19 @@ Execute the reusable contract for 30–45 threads and 7–9 paths. Build a compa
 - Modify: `packages/frontend/src/pages/home.test.tsx`
 - Create: `docs/plans/2026-08-03-wave-5-verification.md`
 
-Add RED tests for three complete records and 30 total presentation cards. Provisionally assign Addiction to `structures-power` and On the Edge/The Sages to `decisions`; record mapping-based changes explicitly.
+Wave 5 is three independent release units:
 
-Run focused/full tests and commit the reviewed catalog before publication:
+| Order | Activate only | Expected presentation count | Provisional shelf | Curation commit |
+|---:|---|---:|---|---|
+| 1 | `addiction-by-design` | 28 | `structures-power` | `feat: curate addiction by design` |
+| 2 | `on-the-edge` | 29 | `decisions` | `feat: curate on the edge` |
+| 3 | `the-sages` | 30 | `decisions` | `feat: curate the sages` |
 
-```bash
-git add packages/frontend/src/data/book-enrichment.ts packages/frontend/src/data/book-enrichment.test.ts packages/frontend/src/pages/home.test.tsx
-git commit -m "feat: curate the risk behavior and judgment wave"
-```
+For each row, write RED tests for that exact intermediate count, shelf state, complete/searchable record, and resolvable kindred IDs; record any mapping-based shelf change. Activate and commit only that ID, run focused/full frontend tests plus `pnpm verify`, then execute contracts G–H through its complete remote plan/approval, apply, exact parity, deployment of that intermediate Pages build, and full live matrix. Append and commit the book's live evidence before the next row using `docs: verify <book-id> publication`; on failure, instead commit blocker/rollback evidence and a tested revert/deactivation before a later ready row proceeds.
 
-Then execute reusable contract H sequentially for `addiction-by-design`, `on-the-edge`, and `the-sages`, with a separate current remote-aware plan, backup, independent approval, plan-bound apply, and parity gate for each. Deploy the exact reviewed Pages build and run the complete live matrix for each. Commit evidence:
+Never activate the 29th or 30th presentation while its content remains unapplied. A paused row affects only itself and does not undo an already live-verified intermediate inventory.
 
-```bash
-git add docs/plans/2026-08-03-wave-5-verification.md
-git commit -m "docs: verify the risk behavior and judgment wave"
-```
+The table counts are the nominal successful listed order. If a paused ID is deliberately skipped, the next independent activation must test `current deployed presentation count + 1`, document the deviation, and omit the paused ID; the nominal count of 30 is reached only after every release unit completes.
 
 ### Task 26: Perform final independent specification, quality, and production review
 
