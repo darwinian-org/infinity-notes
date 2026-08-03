@@ -61,23 +61,29 @@ export const PRESENTATION_GROUPS: readonly PresentationGroupDefinition[] = [
 
 export const UNCATEGORIZED_CLUSTER_ID = 'uncategorized'
 
-// Keep this list explicit: a newly deployed book should receive editorial
-// curation here before it appears in the main topical shelves.
+// Keep this list explicit: release verification compares it with live
+// /api/books, and a newly deployed book must receive editorial curation here.
 export const PUBLISHED_CATALOG_IDS = [
-  'sapiens',
-  'homo-deus',
-  'nexus',
-  'fabric-of-reality',
-  'surfaces-and-essences',
-  'great-mental-models',
-  'narrative-and-numbers',
-  'age-of-thinking',
-  'age-of-thinking-ko',
-  'age-of-thinking-en',
   'a-world-appears',
+  'americana',
+  'capital-and-ideology',
   'capital',
-  'square-and-tower',
+  'homo-deus',
+  'market-design',
   'mastra-guidebook',
+  'measure-what-matters',
+  'narrative-and-numbers',
+  'nexus',
+  'sapiens',
+  'surfaces-and-essences',
+  'age-of-thinking-en',
+  'the-book-of-elon',
+  'fabric-of-reality',
+  'great-mental-models',
+  'the-infinity-machine',
+  'square-and-tower',
+  'age-of-thinking-ko',
+  'age-of-thinking',
 ] as const
 
 // A deliberate, calendar-based recommendation sequence. The selector is pure
@@ -124,39 +130,53 @@ export const EDITORIAL_ROTATION: readonly EditorialRotationEntry[] = [
 
 export const CLUSTERS: ClusterDef[] = [
   {
-    id: 'mind-models',
-    short: 'Mind & Models',
-    name: 'Mind & Models',
+    id: 'understand-communicate',
+    short: 'Understanding',
+    name: 'How Do We Understand and Communicate?',
     hue: 244,
-    blurb: 'How minds work, and the tools that make judgment clearer.',
+    blurb: 'How language, analogy, and conceptual tools make thought shareable.',
   },
   {
-    id: 'society-power',
-    short: 'Society & Power',
-    name: 'Society & Power',
-    hue: 352,
-    blurb: 'The institutions, networks, and stories that organize collective life.',
-  },
-  {
-    id: 'science-reality',
-    short: 'Science & Reality',
-    name: 'Science & Reality',
+    id: 'reality',
+    short: 'Reality',
+    name: 'What Is Real?',
     hue: 196,
-    blurb: 'Explanations of nature, consciousness, and the world we inhabit.',
+    blurb: 'How science and philosophy explain reality, life, and consciousness.',
   },
   {
-    id: 'meaning-life',
-    short: 'Meaning & Life',
-    name: 'Meaning & Life',
+    id: 'history',
+    short: 'History',
+    name: 'How Did We Get Here?',
     hue: 34,
-    blurb: 'Ways of meeting experience, purpose, and a human life.',
+    blurb: 'Long histories of the forces that made the modern world.',
   },
   {
-    id: 'economy-value',
-    short: 'Economy & Value',
-    name: 'Economy & Value',
+    id: 'structures-power',
+    short: 'Power',
+    name: 'How Do Structures Encode and Enable Power?',
+    hue: 352,
+    blurb: 'How networks, institutions, property, and information distribute agency and control.',
+  },
+  {
+    id: 'coordination',
+    short: 'Coordination',
+    name: 'How Do We Coordinate?',
     hue: 92,
-    blurb: 'How value is created, measured, distributed, and contested.',
+    blurb: 'How markets, rules, narratives, and institutions align action at scale.',
+  },
+  {
+    id: 'future-building',
+    short: 'Futures',
+    name: 'Which Future Are We Building?',
+    hue: 158,
+    blurb: 'How technology and new infrastructure reshape collective possibilities.',
+  },
+  {
+    id: 'decisions',
+    short: 'Decisions',
+    name: 'How Do We Make Better Decisions?',
+    hue: 68,
+    blurb: 'How goals, mental models, and practical judgment improve action.',
   },
 ]
 
@@ -178,7 +198,7 @@ export function getCluster(id: string): ClusterDef | null {
 // shape we expect to fold into meta.json once the worker schema gains these fields.
 const ENRICHMENT: Record<string, BookEnrichment> = {
   sapiens: {
-    cluster: 'society-power',
+    cluster: 'history',
     essence: 'Shared fictions are what let strangers cooperate at scale.',
     synthesis:
       "Harari reads human history as the spread of imagined orders — money, gods, nations — that make millions of strangers move as one. Cognition gave us the trick; agriculture, empire, science and capitalism are its sequels.",
@@ -186,7 +206,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['homo-deus', 'nexus', 'great-mental-models'],
   },
   'homo-deus': {
-    cluster: 'mind-models',
+    cluster: 'future-building',
     essence: 'Humanism is being quietly replaced by Dataism.',
     synthesis:
       'Once humanity solved famine, plague and war, its agenda turned to upgrading itself. Harari argues the algorithms that once served us are inheriting the authority to decide what is good — and what counts as human.',
@@ -194,7 +214,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['sapiens', 'nexus', 'fabric-of-reality'],
   },
   nexus: {
-    cluster: 'society-power',
+    cluster: 'structures-power',
     essence: 'Information networks decide which truths a society can hold.',
     synthesis:
       'From oral myth to AI, every leap in how we move information has reshaped political order. Harari traces the cost of mistaking more information for more truth — and what an AI-mediated network does to both.',
@@ -202,7 +222,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['sapiens', 'homo-deus', 'narrative-and-numbers'],
   },
   'fabric-of-reality': {
-    cluster: 'science-reality',
+    cluster: 'reality',
     essence:
       'Reality is best explained by four interwoven strands, not one master theory.',
     synthesis:
@@ -211,7 +231,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'great-mental-models', 'homo-deus'],
   },
   'surfaces-and-essences': {
-    cluster: 'mind-models',
+    cluster: 'understand-communicate',
     essence: 'Analogy is the engine of thought, not its decoration.',
     synthesis:
       'Every concept we hold is a category-in-disguise; every new thought is a leap from one analogy to another. Hofstadter and Sander argue that thinking, at every scale, is the constant mapping of essences across surfaces.',
@@ -219,7 +239,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['fabric-of-reality', 'great-mental-models', 'age-of-thinking'],
   },
   'great-mental-models': {
-    cluster: 'mind-models',
+    cluster: 'decisions',
     essence: 'Borrow models from every discipline; let them argue with each other.',
     synthesis:
       'A latticework of models — from physics to biology to economics — gives you more vantage points on the same situation. The argument among them is where judgement actually lives.',
@@ -227,7 +247,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'fabric-of-reality', 'narrative-and-numbers'],
   },
   'narrative-and-numbers': {
-    cluster: 'economy-value',
+    cluster: 'coordination',
     essence: 'Every valuation is a story dressed in numbers.',
     synthesis:
       "Damodaran insists the storyteller and the number-cruncher need each other: a price without a narrative is brittle, a narrative without numbers is wishful. Good investing is the discipline of holding both honest at once.",
@@ -235,7 +255,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['nexus', 'great-mental-models'],
   },
   'age-of-thinking': {
-    cluster: 'mind-models',
+    cluster: 'understand-communicate',
     essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
     synthesis:
       '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
@@ -243,7 +263,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'great-mental-models'],
   },
   'age-of-thinking-ko': {
-    cluster: 'mind-models',
+    cluster: 'understand-communicate',
     essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
     synthesis:
       '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
@@ -251,7 +271,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'great-mental-models'],
   },
   'age-of-thinking-en': {
-    cluster: 'mind-models',
+    cluster: 'understand-communicate',
     essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
     synthesis:
       '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
@@ -259,7 +279,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['surfaces-and-essences', 'great-mental-models'],
   },
   'a-world-appears': {
-    cluster: 'science-reality',
+    cluster: 'reality',
     essence: 'Consciousness is a biological mystery that changes how we meet the world.',
     synthesis:
       'Michael Pollan follows consciousness from plant sentience and cellular bioelectricity through the biology of feeling and the phenomenology of thought. The result is less a settled theory than a more attentive relationship to the mystery of experience.',
@@ -267,7 +287,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['homo-deus', 'surfaces-and-essences', 'fabric-of-reality'],
   },
   capital: {
-    cluster: 'economy-value',
+    cluster: 'structures-power',
     essence: 'Capital turns labor, money, and commodities into a system of accumulation.',
     synthesis:
       'Marx examines how commodities, labor-power, and money produce surplus value, and how capitalism conceals the social relations that sustain it. The book makes accumulation and class legible as a system rather than a series of isolated exchanges.',
@@ -275,7 +295,7 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['narrative-and-numbers', 'sapiens'],
   },
   'square-and-tower': {
-    cluster: 'society-power',
+    cluster: 'structures-power',
     essence: 'Networks and hierarchies compete to shape global power.',
     synthesis:
       'Niall Ferguson reads history through the tension between informal networks and formal hierarchies. From the Reformation to the internet, neither form wins permanently; power changes as each exploits the weaknesses of the other.',
@@ -283,12 +303,60 @@ const ENRICHMENT: Record<string, BookEnrichment> = {
     kindred: ['nexus', 'sapiens', 'homo-deus'],
   },
   'mastra-guidebook': {
-    cluster: 'mind-models',
+    cluster: 'future-building',
     essence: 'A practical guide to building capable AI agents with clear tools and memory.',
     synthesis:
       'The Mastra guidebook frames agent systems as a discipline of explicit models, tools, memory, and evaluation. It turns the vague idea of an AI assistant into a set of design choices that can be inspected and improved.',
     year: '2025',
     kindred: ['great-mental-models', 'homo-deus', 'surfaces-and-essences'],
+  },
+  americana: {
+    cluster: 'history',
+    essence: 'American capitalism grew through recurring partnerships between public power and private enterprise.',
+    synthesis:
+      'Bhu Srinivasan retells four centuries of American history through the industries, inventions, financiers, workers, and public institutions that repeatedly remade the economy. The result is a history of the United States seen through capitalism as both engine and contested social order.',
+    year: '2017',
+    kindred: ['capital', 'capital-and-ideology', 'square-and-tower'],
+  },
+  'capital-and-ideology': {
+    cluster: 'coordination',
+    essence: 'Every inequality regime depends on a story that explains why its arrangements are just.',
+    synthesis:
+      'Thomas Piketty compares the ideologies and institutions that have organized property, status, borders, and inequality across centuries. Because these regimes are politically constructed rather than natural, societies can redesign ownership, taxation, education, and transnational cooperation.',
+    year: '2020',
+    kindred: ['capital', 'market-design', 'square-and-tower'],
+  },
+  'market-design': {
+    cluster: 'coordination',
+    essence: 'Markets succeed or fail through the rules that organize participation, information, and incentives.',
+    synthesis:
+      'Guillaume Haeringer explains how auctions and matching mechanisms coordinate choices in settings from online advertising and finance to schools, hospitals, and kidney exchange. Market outcomes are designed: changing rules changes strategies, access, stability, and welfare.',
+    year: '2018',
+    kindred: ['narrative-and-numbers', 'capital-and-ideology', 'measure-what-matters'],
+  },
+  'measure-what-matters': {
+    cluster: 'decisions',
+    essence: 'Ambitious goals become executable when priorities and evidence of progress are explicit.',
+    synthesis:
+      'John Doerr presents Objectives and Key Results as a discipline for choosing what matters, measuring progress, aligning teams, and learning in public. The method joins aspiration to accountable execution without confusing metrics with the mission itself.',
+    year: '2018',
+    kindred: ['great-mental-models', 'the-book-of-elon', 'mastra-guidebook'],
+  },
+  'the-book-of-elon': {
+    cluster: 'decisions',
+    essence: 'Purpose, first-principles reasoning, and rapid feedback turn extreme ambition into concrete choices.',
+    synthesis:
+      'Eric Jorgenson organizes Elon Musk’s own words into a practical account of mission selection, first-principles reasoning, engineering judgment, iteration, and organizational intensity. It is a curated operating philosophy rather than a biography.',
+    year: '2026',
+    kindred: ['great-mental-models', 'measure-what-matters', 'the-infinity-machine'],
+  },
+  'the-infinity-machine': {
+    cluster: 'future-building',
+    essence: 'The race toward artificial general intelligence binds scientific ambition to capital, power, and existential risk.',
+    synthesis:
+      'Sebastian Mallaby follows Demis Hassabis and DeepMind from an audacious theory of machine intelligence into Google’s AI engine room. The story asks who directs transformative research when discovery, corporate competition, safety, and the prospect of superhuman cognition collide.',
+    year: '2026',
+    kindred: ['homo-deus', 'mastra-guidebook', 'the-book-of-elon'],
   },
 }
 
