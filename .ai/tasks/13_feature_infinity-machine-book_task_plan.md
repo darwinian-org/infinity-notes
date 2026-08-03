@@ -5,7 +5,7 @@
 
 **Date**: 2026-08-02
 **Author**: Claude + Remy
-**Status**: In progress
+**Status**: Complete — deployed to production 2026-08-02
 **References**:
 [.ai/analyses/01_book-to-infinity-notes-recipe.md,
 .ai/analyses/04_epub-to-notes-quality-architecture.md,
@@ -129,3 +129,21 @@ description "Demis Hassabis, DeepMind, and the quest for superintelligence."
   phases as separate workflow calls, batching chapters.
 - **Dirty tree**: book work on `main` atop an in-flight math/markdown refactor;
   book files are additive under `examples/` so entanglement risk is low.
+
+## Outcome
+
+Deployed to production and verified live at
+`https://ohmybeliefs.com/books/the-infinity-machine` (15th book in the catalog).
+
+- 116 notes (58 concepts + 56 threads + Welcome + About); rebuild `noteCount: 116`.
+- ~460 quotes, all verbatim (4 apostrophe near-misses auto-repaired, 1 fabricated
+  quote dropped); 0 broken links, 0 orphans, 0 hard quote-audit failures.
+- 39 non-blocking style warnings (mid-sentence / 10-word quotes) left for an
+  optional polish pass; `publish-book.sh` does not gate on them.
+- Deploy targets: bucket `carto-captures`, prefix `infinity-notes/books`, worker
+  `infinity-notes-api.dev-726.workers.dev`. Chat reports `ready`.
+- Tooling note: wrangler 3.114 removed the `--remote` flag (now default), so
+  `publish-book.sh` was run through a wrapper that strips `--remote`. The shared
+  script should be updated to drop `--remote` for wrangler 4.x compatibility.
+- Book content is not committed (repo policy: `examples/*` gitignored); it lives
+  locally and in R2, like every other book.
