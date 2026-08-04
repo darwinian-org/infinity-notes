@@ -219,6 +219,9 @@ function validateCandidate(candidate, index, field = `candidates[${index}]`) {
   if (!nonBlankString(candidate.path) || !isAbsolute(candidate.path)) {
     throw new Error(`${field}.path must be an absolute path`);
   }
+  if (candidate.path !== resolve(candidate.path)) {
+    throw new Error(`${field}.path must be a canonical absolute lexical path`);
+  }
   if (!Number.isSafeInteger(candidate.bytes) || candidate.bytes < 0) {
     throw new Error(`${field}.bytes must be a non-negative safe integer`);
   }
@@ -538,6 +541,34 @@ function canonicalFile(path, label) {
   }
   if (!lstatSync(path).isFile()) throw new Error(`${label} must be a regular file`);
   return canonical;
+}
+
+function canonicalCandidateFiles(candidates) {
+  const seenRealPaths = new Map();
+  const seenFileIdentities = new Map();
+  return candidates.map((candidate) => {
+    const path = canonicalFile(candidate.path, `${candidate.id} candidate path`);
+    const previousRealPath = seenRealPaths.get(path);
+    if (previousRealPath) {
+      throw new Error(
+        `duplicate candidate real path for ${previousRealPath} and ${candidate.id}`,
+      );
+    }
+    seenRealPaths.set(path, candidate.id);
+
+    const stats = lstatSync(path, { bigint: true });
+    const fileIdentity = `${stats.dev}:${stats.ino}`;
+    if (fileIdentity !== "0:0") {
+      const previousIdentity = seenFileIdentities.get(fileIdentity);
+      if (previousIdentity) {
+        throw new Error(
+          `duplicate candidate file identity (inode alias) for ${previousIdentity} and ${candidate.id}`,
+        );
+      }
+      seenFileIdentities.set(fileIdentity, candidate.id);
+    }
+    return { candidate, path };
+  });
 }
 
 function containedSourceFile(sourceRoot, sourcePath) {
@@ -914,10 +945,10 @@ export function buildSource(book) {
   const skeleton = validatedManifest(manifestPath);
   const meta = readJson(join(bookDirectory, "meta.json"));
   validateSourceIdentity({ skeleton, spec, meta, chapters });
+  const candidateFiles = canonicalCandidateFiles(skeleton.candidates);
   const sourceInput = canonicalDirectory(configuredSourceRoot, "source root");
-  for (const candidate of skeleton.candidates) {
-    const candidatePath = canonicalFile(candidate.path, `${candidate.id} candidate path`);
-    const candidateBytes = readFileSync(candidatePath);
+  for (const { candidate, path } of candidateFiles) {
+    const candidateBytes = readFileSync(path);
     verifyBytes(candidateBytes, candidate, `${candidate.id} candidate`);
   }
 

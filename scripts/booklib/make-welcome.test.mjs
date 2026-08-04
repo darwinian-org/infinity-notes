@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   existsSync,
+  linkSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -1027,6 +1028,89 @@ test("multi-source bindings reject candidate, authorization, and unit ambiguity"
       assert.notEqual(result.status, 0);
       assert.match(result.stderr, expected);
       assert.doesNotMatch(result.stderr, /ENOENT|v[12]-one\.md/i);
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("candidate paths reject lexical and filesystem aliases before any source read", async (t) => {
+  function bindCandidatePath(manifest, spec, index, path) {
+    manifest.candidates[index].path = path;
+    for (const scope of AUTHORIZATION_SCOPES) {
+      manifest.candidates[index].authorization_scopes[scope].candidate_path = path;
+    }
+    manifest.extraction.normalized_source.candidates[index].path = path;
+    spec.candidates[index].path = path;
+    spec.extraction.normalized_source.candidates[index].path = path;
+  }
+
+  const cases = [
+    ["dot-segment duplicate", ({ fixture, manifest, spec }) => {
+      const canonical = join(fixture.root, "inaccessible-candidate.epub");
+      bindCandidatePath(manifest, spec, 0, canonical);
+      bindCandidatePath(
+        manifest,
+        spec,
+        1,
+        `${fixture.root}/./inaccessible-candidate.epub`,
+      );
+    }, /candidate.*path.*canonical/i],
+    ["parent-segment duplicate", ({ fixture, manifest, spec }) => {
+      const canonical = join(fixture.root, "inaccessible-candidate.epub");
+      bindCandidatePath(manifest, spec, 0, canonical);
+      bindCandidatePath(
+        manifest,
+        spec,
+        1,
+        `${fixture.root}/nested/../inaccessible-candidate.epub`,
+      );
+    }, /candidate.*path.*canonical/i],
+    ["relative path", ({ manifest, spec }) => {
+      bindCandidatePath(manifest, spec, 0, "relative-candidate.epub");
+    }, /candidate.*path.*absolute/i],
+    ["symlink alias", ({ fixture, manifest, spec }) => {
+      const alias = join(fixture.root, "candidate-symlink.epub");
+      symlinkSync(fixture.candidates[1], alias);
+      bindCandidatePath(manifest, spec, 1, alias);
+      manifest.candidates[0].sha256 = "0".repeat(64);
+      manifest.extraction.normalized_source.candidates[0].sha256 = "0".repeat(64);
+      spec.candidates[0].sha256 = "0".repeat(64);
+      spec.extraction.normalized_source.candidates[0].sha256 = "0".repeat(64);
+    }, /source-v2 candidate path.*canonical|symlink/i],
+    ["hard-link inode alias", ({ fixture, manifest, spec }) => {
+      rmSync(fixture.candidates[1]);
+      linkSync(fixture.candidates[0], fixture.candidates[1]);
+      for (const binding of [
+        manifest.candidates[1],
+        manifest.extraction.normalized_source.candidates[1],
+        spec.candidates[1],
+        spec.extraction.normalized_source.candidates[1],
+      ]) {
+        binding.bytes = manifest.candidates[0].bytes;
+        binding.sha256 = manifest.candidates[0].sha256;
+      }
+    }, /duplicate candidate file identity|inode alias/i],
+  ];
+
+  for (const [label, mutate, expected] of cases) {
+    await t.test(label, () => {
+      const fixture = buildSourceFixture({ sourceExists: false, candidateCount: 2 });
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const manifest = extractionValidatedManifest(fixture.identity);
+      const specPath = join(fixture.build, "chapters.json");
+      const spec = JSON.parse(readFileSync(specPath, "utf8"));
+      mutate({ fixture, manifest, spec });
+      writeJson(fixture.manifestPath, manifest);
+      writeJson(specPath, spec);
+      const before = readFileSync(fixture.manifestPath, "utf8");
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, expected);
+      assert.doesNotMatch(result.stderr, /ENOENT|sha256 mismatch|v[12]-one\.md/i);
+      assert.equal(readFileSync(fixture.manifestPath, "utf8"), before);
       assert.equal(existsSync(join(fixture.build, "source-private")), false);
     });
   }
