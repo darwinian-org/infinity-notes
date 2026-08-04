@@ -762,6 +762,9 @@ function validatedManifest(path) {
   if (!new Set(["extraction_validated", "finalized"]).has(skeleton.stage)) {
     throw new Error(`unsupported source manifest stage ${String(skeleton.stage ?? "missing")}`);
   }
+  if (skeleton.schema_version !== 2) {
+    throw new Error("source manifest schema_version must be exact numeric 2");
+  }
   if (!Array.isArray(skeleton.candidates) || skeleton.candidates.length === 0) {
     throw new Error("source manifest candidates must be a non-empty ordered array");
   }

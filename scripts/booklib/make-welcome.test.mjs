@@ -866,6 +866,60 @@ test("source lifecycle blocks pre-extraction and incomplete validated states bef
   }
 });
 
+test("validated and finalized source manifests require exact numeric schema v2 before reads", async (t) => {
+  const invalidSchemas = [
+    ["missing", (manifest) => { delete manifest.schema_version; }],
+    ["null", (manifest) => { manifest.schema_version = null; }],
+    ["string", (manifest) => { manifest.schema_version = "2"; }],
+    ["unsupported", (manifest) => { manifest.schema_version = 3; }],
+  ];
+
+  for (const stage of ["extraction_validated", "finalized"]) {
+    for (const [schemaLabel, mutateSchema] of invalidSchemas) {
+      await t.test(`${stage} ${schemaLabel}`, () => {
+        const fixture = buildSourceFixture({ sourceExists: stage === "finalized" });
+        t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+        let manifest = extractionValidatedManifest(fixture.identity);
+        writeJson(fixture.manifestPath, manifest);
+        if (stage === "finalized") {
+          const setup = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+            encoding: "utf8",
+          });
+          assert.equal(setup.status, 0, setup.stderr);
+          manifest = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
+        }
+
+        const inaccessibleCandidate = join(fixture.root, "inaccessible-candidate.bin");
+        manifest.candidates[0].path = inaccessibleCandidate;
+        for (const scope of AUTHORIZATION_SCOPES) {
+          manifest.candidates[0].authorization_scopes[scope].candidate_path =
+            inaccessibleCandidate;
+        }
+        manifest.extraction.normalized_source.candidates[0].path = inaccessibleCandidate;
+        const specPath = join(fixture.build, "chapters.json");
+        const spec = JSON.parse(readFileSync(specPath, "utf8"));
+        spec.candidates[0].path = inaccessibleCandidate;
+        spec.extraction.normalized_source.candidates[0].path = inaccessibleCandidate;
+        writeJson(specPath, spec);
+        rmSync(join(fixture.extracted, "one.md"), { force: true });
+        mutateSchema(manifest);
+        writeJson(fixture.manifestPath, manifest);
+        const before = readFileSync(fixture.manifestPath, "utf8");
+        const hadOutput = existsSync(join(fixture.build, "source-private"));
+
+        const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+          encoding: "utf8",
+        });
+        assert.notEqual(result.status, 0);
+        assert.match(result.stderr, /schema_version.*exact numeric 2/i);
+        assert.doesNotMatch(result.stderr, /ENOENT|inaccessible-candidate|one\.md/i);
+        assert.equal(readFileSync(fixture.manifestPath, "utf8"), before);
+        assert.equal(existsSync(join(fixture.build, "source-private")), hadOutput);
+      });
+    }
+  }
+});
+
 test("builds and deterministically reruns one presentation from two ordered volumes", (t) => {
   const fixture = buildSourceFixture({ candidateCount: 2 });
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
