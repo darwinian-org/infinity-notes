@@ -181,6 +181,9 @@ describe('published catalog curation', () => {
     'shape',
     'uncountable',
     'thinking-in-bets',
+    'the-information',
+    'complete-conversations-with-god',
+    'getting-more',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -221,6 +224,9 @@ describe('published catalog curation', () => {
     shape: 'understand-communicate',
     uncountable: 'understand-communicate',
     'thinking-in-bets': 'decisions',
+    'the-information': 'understand-communicate',
+    'complete-conversations-with-god': 'reality',
+    'getting-more': 'coordination',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -257,6 +263,9 @@ describe('published catalog curation', () => {
     'shape',
     'uncountable',
     'thinking-in-bets',
+    'the-information',
+    'complete-conversations-with-god',
+    'getting-more',
   ]
 
   const reciprocalKindredPairs = [
@@ -299,6 +308,16 @@ describe('published catalog curation', () => {
     ['on-the-edge', 'thinking-in-bets'],
     ['the-sages', 'thinking-in-bets'],
     ['measure-what-matters', 'thinking-in-bets'],
+    ['nexus', 'the-information'],
+    ['godel-escher-bach', 'the-information'],
+    ['shape', 'the-information'],
+    ['surfaces-and-essences', 'the-information'],
+    ['a-world-appears', 'complete-conversations-with-god'],
+    ['fabric-of-reality', 'complete-conversations-with-god'],
+    ['sapiens', 'complete-conversations-with-god'],
+    ['market-design', 'getting-more'],
+    ['measure-what-matters', 'getting-more'],
+    ['thinking-in-bets', 'getting-more'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -344,13 +363,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(33)
+    expect(presented).toHaveLength(36)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(33)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(36)
   })
 })
 

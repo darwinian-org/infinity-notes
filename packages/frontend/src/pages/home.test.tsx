@@ -86,6 +86,9 @@ const completeCatalog = (
     ['shape', 'Shape: The Hidden Geometry of Information, Biology, Strategy, Democracy, and Everything Else'],
     ['uncountable', 'Uncountable: A Philosophical History of Number and Humanity'],
     ['thinking-in-bets', 'Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts'],
+    ['the-information', 'The Information: A History, a Theory, a Flood'],
+    ['complete-conversations-with-god', 'The Complete Conversations with God'],
+    ['getting-more', 'Getting More: How to Negotiate to Achieve Your Goals in the Real World'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
   ] as const
@@ -133,6 +136,9 @@ const expectedPresentationTitles = [
   'Shape: The Hidden Geometry of Information, Biology, Strategy, Democracy, and Everything Else',
   'Uncountable: A Philosophical History of Number and Humanity',
   'Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts',
+  'The Information: A History, a Theory, a Flood',
+  'The Complete Conversations with God',
+  'Getting More: How to Negotiate to Achieve Your Goals in the Real World',
 ].sort()
 
 const approvedShelfHeadings = [
@@ -233,8 +239,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(33)
-    expect(new Set(shelfTitles).size).toBe(33)
+    expect(shelfTitles).toHaveLength(36)
+    expect(new Set(shelfTitles).size).toBe(36)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 

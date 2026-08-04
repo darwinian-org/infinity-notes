@@ -97,6 +97,9 @@ export const PUBLISHED_CATALOG_IDS = [
   'shape',
   'uncountable',
   'thinking-in-bets',
+  'the-information',
+  'complete-conversations-with-god',
+  'getting-more',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -235,7 +238,12 @@ const ENRICHMENT = {
     synthesis:
       "Harari reads human history as the spread of imagined orders — money, gods, nations — that make millions of strangers move as one. Cognition gave us the trick; agriculture, empire, science and capitalism are its sequels.",
     year: '2011',
-    kindred: ['homo-deus', 'nexus', 'great-mental-models'],
+    kindred: [
+      'homo-deus',
+      'nexus',
+      'great-mental-models',
+      'complete-conversations-with-god',
+    ],
   },
   'homo-deus': {
     cluster: 'future-building',
@@ -257,6 +265,7 @@ const ENRICHMENT = {
       'narrative-and-numbers',
       'ways-of-seeing',
       'addiction-by-design',
+      'the-information',
     ],
   },
   'fabric-of-reality': {
@@ -272,6 +281,7 @@ const ENRICHMENT = {
       'homo-deus',
       'godel-escher-bach',
       'uncountable',
+      'complete-conversations-with-god',
     ],
   },
   'surfaces-and-essences': {
@@ -288,6 +298,7 @@ const ENRICHMENT = {
       'godel-escher-bach',
       'shape',
       'uncountable',
+      'the-information',
     ],
   },
   'great-mental-models': {
@@ -347,7 +358,12 @@ const ENRICHMENT = {
     synthesis:
       'Michael Pollan follows consciousness from plant sentience and cellular bioelectricity through the biology of feeling and the phenomenology of thought. The result is less a settled theory than a more attentive relationship to the mystery of experience.',
     year: '2024',
-    kindred: ['homo-deus', 'surfaces-and-essences', 'fabric-of-reality'],
+    kindred: [
+      'homo-deus',
+      'surfaces-and-essences',
+      'fabric-of-reality',
+      'complete-conversations-with-god',
+    ],
   },
   capital: {
     cluster: 'structures-power',
@@ -432,6 +448,7 @@ const ENRICHMENT = {
       'capital-and-ideology',
       'measure-what-matters',
       'mystery-of-capital',
+      'getting-more',
     ],
   },
   'measure-what-matters': {
@@ -445,6 +462,7 @@ const ENRICHMENT = {
       'the-book-of-elon',
       'mastra-guidebook',
       'thinking-in-bets',
+      'getting-more',
     ],
   },
   'the-book-of-elon': {
@@ -494,6 +512,7 @@ const ENRICHMENT = {
       'great-mental-models',
       'shape',
       'uncountable',
+      'the-information',
     ],
   },
   'house-of-rothschild': {
@@ -599,6 +618,7 @@ const ENRICHMENT = {
       'uncountable',
       'great-mental-models',
       'ways-of-seeing',
+      'the-information',
     ],
   },
   uncountable: {
@@ -625,7 +645,40 @@ const ENRICHMENT = {
       'on-the-edge',
       'the-sages',
       'measure-what-matters',
+      'getting-more',
     ],
+  },
+  'the-information': {
+    cluster: 'understand-communicate',
+    essence:
+      'Information became measurable when meaning was set aside—and harder to govern when abundance replaced scarcity.',
+    synthesis:
+      'James Gleick follows information from drums, alphabets, dictionaries, and telegraphs to entropy, genes, computation, and the networked flood. The history reveals a recurring bargain: abstraction makes messages transmissible and comparable, while every new channel changes what can be known, remembered, and lost.',
+    year: '2011',
+    kindred: [
+      'nexus',
+      'godel-escher-bach',
+      'shape',
+      'surfaces-and-essences',
+    ],
+  },
+  'complete-conversations-with-god': {
+    cluster: 'reality',
+    essence:
+      'A claimed conversation with the divine relocates spiritual authority from institutions to inner experience.',
+    synthesis:
+      'Neale Donald Walsch presents a dialogic spiritual system in which divinity, freedom, relationship, purpose, and social life are reconsidered through an asserted inner conversation. These notes map the work’s claims and tensions as a worldview—not as established theology, science, medicine, or personal advice.',
+    year: '2005',
+    kindred: ['a-world-appears', 'fabric-of-reality', 'sapiens'],
+  },
+  'getting-more': {
+    cluster: 'coordination',
+    essence:
+      'Negotiation improves when you begin with the other person’s world, not your own demands.',
+    synthesis:
+      'Stuart Diamond frames negotiation as a disciplined search for the other party’s perceptions, emotions, standards, and differently valued trades. His method replaces force and abstract rationality with preparation, incremental movement, and relationship-aware problem solving—presented here as a practical framework rather than a universal law of human behavior.',
+    year: '2010',
+    kindred: ['market-design', 'measure-what-matters', 'thinking-in-bets'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 
