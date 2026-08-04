@@ -103,6 +103,9 @@ export const PUBLISHED_CATALOG_IDS = [
   'this-is-strategy',
   'founding-sales',
   'what-is-power',
+  'genesis-ai-hope-and-the-human-spirit',
+  'how-to-win-friends-and-influence-people',
+  'poor-charlies-almanack',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -270,6 +273,7 @@ const ENRICHMENT = {
       'addiction-by-design',
       'the-information',
       'what-is-power',
+      'genesis-ai-hope-and-the-human-spirit',
     ],
   },
   'fabric-of-reality': {
@@ -324,6 +328,7 @@ const ENRICHMENT = {
       'thinking-in-bets',
       'shape',
       'this-is-strategy',
+      'poor-charlies-almanack',
     ],
   },
   'narrative-and-numbers': {
@@ -487,6 +492,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'the-infinity-machine',
       'this-is-strategy',
+      'genesis-ai-hope-and-the-human-spirit',
     ],
   },
   'the-infinity-machine': {
@@ -501,6 +507,7 @@ const ENRICHMENT = {
       'the-book-of-elon',
       'technological-republic',
       'power-law',
+      'genesis-ai-hope-and-the-human-spirit',
     ],
   },
   'ways-of-seeing': {
@@ -582,7 +589,13 @@ const ENRICHMENT = {
     synthesis:
       'Alexander Karp and Nicholas Zamiska call for a renewed alliance among technologists, democratic states, and ambitious national projects. Their prescription joins engineering capacity to civic confidence while raising hard questions about legitimacy, elite judgment, military power, and who gets to define the public purpose.',
     year: '2025',
-    kindred: ['the-infinity-machine', 'power-law', 'mastra-guidebook', 'addiction-by-design'],
+    kindred: [
+      'the-infinity-machine',
+      'power-law',
+      'mastra-guidebook',
+      'addiction-by-design',
+      'genesis-ai-hope-and-the-human-spirit',
+    ],
   },
   'addiction-by-design': {
     cluster: 'structures-power',
@@ -604,6 +617,7 @@ const ENRICHMENT = {
       'power-law',
       'addiction-by-design',
       'thinking-in-bets',
+      'poor-charlies-almanack',
     ],
   },
   'the-sages': {
@@ -617,6 +631,8 @@ const ENRICHMENT = {
       'great-mental-models',
       'narrative-and-numbers',
       'thinking-in-bets',
+      'how-to-win-friends-and-influence-people',
+      'poor-charlies-almanack',
     ],
   },
   'power-law': {
@@ -674,6 +690,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'getting-more',
       'this-is-strategy',
+      'poor-charlies-almanack',
     ],
   },
   'the-information': {
@@ -711,6 +728,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'thinking-in-bets',
       'founding-sales',
+      'how-to-win-friends-and-influence-people',
     ],
   },
   'this-is-strategy': {
@@ -739,6 +757,7 @@ const ENRICHMENT = {
       'market-design',
       'measure-what-matters',
       'power-law',
+      'how-to-win-friends-and-influence-people',
     ],
   },
   'what-is-power': {
@@ -746,13 +765,56 @@ const ENRICHMENT = {
     essence:
       'Power is most durable when it shapes action through continuity and freedom rather than visible coercion.',
     synthesis:
-      'Byung-Chul Han compares coercion, violence, mediation, communication, continuity, and freedom to ask how one will inhabits another. Power appears not only as prohibition but as a productive capacity to organize meaning and action—an interpretive framework whose neighboring concepts must remain carefully distinct.',
+      'Byung-Chul Han compares coercion, violence, mediation, communication, continuity, and freedom to ask how one person’s will can inhabit another’s action. Power appears not only as prohibition but as a productive capacity to organize meaning and action—an interpretive framework whose neighboring concepts must remain carefully distinct.',
     year: '2005',
     kindred: [
       'square-and-tower',
       'nexus',
       'capital-and-ideology',
       'hegels-world-revolutions',
+      'how-to-win-friends-and-influence-people',
+    ],
+  },
+  'genesis-ai-hope-and-the-human-spirit': {
+    cluster: 'future-building',
+    essence:
+      'AI changes the human horizon when synthetic intelligence becomes a partner, rival, and strategic actor at once.',
+    synthesis:
+      'Henry Kissinger, Craig Mundie, and Eric Schmidt examine AI as a new form of intelligence that can reshape knowledge, agency, war, politics, and human purpose. Their argument is a strategic and philosophical warning: institutions must govern systems whose reasoning and scale may exceed human comprehension without surrendering responsibility to them.',
+    year: '2024',
+    kindred: [
+      'technological-republic',
+      'nexus',
+      'the-book-of-elon',
+      'the-infinity-machine',
+    ],
+  },
+  'how-to-win-friends-and-influence-people': {
+    cluster: 'coordination',
+    essence:
+      'Influence begins with disciplined attention to another person’s dignity, motives, and point of view.',
+    synthesis:
+      'Dale Carnegie joins restraint, appreciation, listening, perspective-taking, and face-saving into an interpersonal operating system. Its enduring usefulness lies in reducing defensiveness; its enduring tension is that humane attention can become technique unless sincerity and the other person’s agency remain central.',
+    year: '1936',
+    kindred: [
+      'getting-more',
+      'founding-sales',
+      'what-is-power',
+      'the-sages',
+    ],
+  },
+  'poor-charlies-almanack': {
+    cluster: 'decisions',
+    essence:
+      'Judgment improves when many models meet fallibility, incentives, patience, and disciplined worldly evidence.',
+    synthesis:
+      'Charles T. Munger’s speeches—and Peter Kaufman’s framing—assemble a practical philosophy of multidisciplinary reasoning. Inversion, incentives, psychology, opportunity cost, temperament, and long compounding work together as safeguards against error, while biography, business cases, and attributed quotations remain examples rather than universal proof.',
+    year: '2005',
+    kindred: [
+      'great-mental-models',
+      'thinking-in-bets',
+      'the-sages',
+      'on-the-edge',
     ],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>

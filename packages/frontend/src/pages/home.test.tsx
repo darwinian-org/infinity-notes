@@ -92,6 +92,9 @@ const completeCatalog = (
     ['this-is-strategy', 'This Is Strategy'],
     ['founding-sales', 'Founding Sales: The Early Stage Go-to-Market Handbook'],
     ['what-is-power', 'What Is Power?'],
+    ['genesis-ai-hope-and-the-human-spirit', 'Genesis: Artificial Intelligence, Hope, and the Human Spirit'],
+    ['how-to-win-friends-and-influence-people', 'How to Win Friends and Influence People'],
+    ['poor-charlies-almanack', 'Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
   ] as const
@@ -145,6 +148,9 @@ const expectedPresentationTitles = [
   'This Is Strategy',
   'Founding Sales: The Early Stage Go-to-Market Handbook',
   'What Is Power?',
+  'Genesis: Artificial Intelligence, Hope, and the Human Spirit',
+  'How to Win Friends and Influence People',
+  'Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger',
 ].sort()
 
 const approvedShelfHeadings = [
@@ -245,8 +251,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(39)
-    expect(new Set(shelfTitles).size).toBe(39)
+    expect(shelfTitles).toHaveLength(42)
+    expect(new Set(shelfTitles).size).toBe(42)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 

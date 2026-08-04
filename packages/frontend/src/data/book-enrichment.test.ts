@@ -187,6 +187,9 @@ describe('published catalog curation', () => {
     'this-is-strategy',
     'founding-sales',
     'what-is-power',
+    'genesis-ai-hope-and-the-human-spirit',
+    'how-to-win-friends-and-influence-people',
+    'poor-charlies-almanack',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -233,6 +236,9 @@ describe('published catalog curation', () => {
     'this-is-strategy': 'decisions',
     'founding-sales': 'coordination',
     'what-is-power': 'structures-power',
+    'genesis-ai-hope-and-the-human-spirit': 'future-building',
+    'how-to-win-friends-and-influence-people': 'coordination',
+    'poor-charlies-almanack': 'decisions',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -275,6 +281,9 @@ describe('published catalog curation', () => {
     'this-is-strategy',
     'founding-sales',
     'what-is-power',
+    'genesis-ai-hope-and-the-human-spirit',
+    'how-to-win-friends-and-influence-people',
+    'poor-charlies-almanack',
   ]
 
   const reciprocalKindredPairs = [
@@ -339,6 +348,18 @@ describe('published catalog curation', () => {
     ['nexus', 'what-is-power'],
     ['capital-and-ideology', 'what-is-power'],
     ['hegels-world-revolutions', 'what-is-power'],
+    ['technological-republic', 'genesis-ai-hope-and-the-human-spirit'],
+    ['nexus', 'genesis-ai-hope-and-the-human-spirit'],
+    ['the-book-of-elon', 'genesis-ai-hope-and-the-human-spirit'],
+    ['the-infinity-machine', 'genesis-ai-hope-and-the-human-spirit'],
+    ['getting-more', 'how-to-win-friends-and-influence-people'],
+    ['founding-sales', 'how-to-win-friends-and-influence-people'],
+    ['what-is-power', 'how-to-win-friends-and-influence-people'],
+    ['the-sages', 'how-to-win-friends-and-influence-people'],
+    ['great-mental-models', 'poor-charlies-almanack'],
+    ['thinking-in-bets', 'poor-charlies-almanack'],
+    ['the-sages', 'poor-charlies-almanack'],
+    ['on-the-edge', 'poor-charlies-almanack'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -384,13 +405,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(39)
+    expect(presented).toHaveLength(42)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(39)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(42)
   })
 })
 
