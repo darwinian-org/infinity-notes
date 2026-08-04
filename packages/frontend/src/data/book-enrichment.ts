@@ -106,6 +106,9 @@ export const PUBLISHED_CATALOG_IDS = [
   'genesis-ai-hope-and-the-human-spirit',
   'how-to-win-friends-and-influence-people',
   'poor-charlies-almanack',
+  'from-tulips-to-bitcoins',
+  'power-and-progress',
+  'debt-the-first-5000-years',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -389,6 +392,7 @@ const ENRICHMENT = {
       'sapiens',
       'house-of-rothschild',
       'mystery-of-capital',
+      'debt-the-first-5000-years',
     ],
   },
   'square-and-tower': {
@@ -404,6 +408,7 @@ const ENRICHMENT = {
       'house-of-rothschild',
       'hegels-world-revolutions',
       'what-is-power',
+      'debt-the-first-5000-years',
     ],
   },
   'mastra-guidebook': {
@@ -448,6 +453,7 @@ const ENRICHMENT = {
       'mystery-of-capital',
       'hegels-world-revolutions',
       'what-is-power',
+      'debt-the-first-5000-years',
     ],
   },
   'market-design': {
@@ -552,7 +558,13 @@ const ENRICHMENT = {
     synthesis:
       'Hernando de Soto argues that assets become economically generative when institutions represent ownership, obligations, and identity in a common legal system. The provocative claim is that exclusion from formal property is not marginal to capitalism—it determines who can mobilize assets as capital.',
     year: '2000',
-    kindred: ['capital', 'capital-and-ideology', 'market-design'],
+    kindred: [
+      'capital',
+      'capital-and-ideology',
+      'market-design',
+      'power-and-progress',
+      'debt-the-first-5000-years',
+    ],
   },
   'hegels-world-revolutions': {
     cluster: 'history',
@@ -573,7 +585,13 @@ const ENRICHMENT = {
     synthesis:
       'Aghion, Antonin, and Bunel place creative destruction at the center of growth while refusing a laissez-faire conclusion. Competition, research, finance, education, labor protection, climate policy, and the state jointly determine whether innovation renews society or merely concentrates its gains.',
     year: '2021',
-    kindred: ['gifts-of-athena', 'power-law', 'americana', 'technological-republic'],
+    kindred: [
+      'gifts-of-athena',
+      'power-law',
+      'americana',
+      'technological-republic',
+      'power-and-progress',
+    ],
   },
   'gifts-of-athena': {
     cluster: 'history',
@@ -581,7 +599,12 @@ const ENRICHMENT = {
     synthesis:
       'Joel Mokyr explains the Industrial Revolution through the changing relationship between propositional knowledge—what is known—and prescriptive knowledge—how things are done. Institutions, beliefs, experts, and lower access costs made invention cumulative rather than episodic.',
     year: '2002',
-    kindred: ['power-of-creative-destruction', 'americana', 'power-law'],
+    kindred: [
+      'power-of-creative-destruction',
+      'americana',
+      'power-law',
+      'power-and-progress',
+    ],
   },
   'technological-republic': {
     cluster: 'future-building',
@@ -595,6 +618,7 @@ const ENRICHMENT = {
       'mastra-guidebook',
       'addiction-by-design',
       'genesis-ai-hope-and-the-human-spirit',
+      'power-and-progress',
     ],
   },
   'addiction-by-design': {
@@ -618,6 +642,7 @@ const ENRICHMENT = {
       'addiction-by-design',
       'thinking-in-bets',
       'poor-charlies-almanack',
+      'from-tulips-to-bitcoins',
     ],
   },
   'the-sages': {
@@ -633,6 +658,7 @@ const ENRICHMENT = {
       'thinking-in-bets',
       'how-to-win-friends-and-influence-people',
       'poor-charlies-almanack',
+      'from-tulips-to-bitcoins',
     ],
   },
   'power-law': {
@@ -647,6 +673,7 @@ const ENRICHMENT = {
       'on-the-edge',
       'power-of-creative-destruction',
       'founding-sales',
+      'from-tulips-to-bitcoins',
     ],
   },
   shape: {
@@ -691,6 +718,7 @@ const ENRICHMENT = {
       'getting-more',
       'this-is-strategy',
       'poor-charlies-almanack',
+      'from-tulips-to-bitcoins',
     ],
   },
   'the-information': {
@@ -815,6 +843,48 @@ const ENRICHMENT = {
       'thinking-in-bets',
       'the-sages',
       'on-the-edge',
+    ],
+  },
+  'from-tulips-to-bitcoins': {
+    cluster: 'decisions',
+    essence:
+      'Booms and busts turn on physical constraints, financial leverage, market power, and contagious belief—not one timeless bubble script.',
+    synthesis:
+      'Torsten Dennin compares commodity corners, shortages, financing structures, policy shocks, and digital-token speculation to show how markets amplify scarcity into narratives and narratives into fragility. The recurring cycle is a disciplined comparison, not a promise that every rise or crash has the same cause.',
+    year: '2019',
+    kindred: [
+      'power-law',
+      'on-the-edge',
+      'the-sages',
+      'thinking-in-bets',
+    ],
+  },
+  'power-and-progress': {
+    cluster: 'future-building',
+    essence:
+      'Technology becomes progress only when institutions direct its gains broadly instead of concentrating power and voice.',
+    synthesis:
+      'Daron Acemoglu and Simon Johnson trace how machines, science, labor conflict, state capacity, and democratic contest have repeatedly determined who benefits from innovation. Their question is not whether technology advances, but who shapes its direction, whose knowledge counts, and what institutions can make prosperity shared.',
+    year: '2023',
+    kindred: [
+      'power-of-creative-destruction',
+      'technological-republic',
+      'gifts-of-athena',
+      'mystery-of-capital',
+    ],
+  },
+  'debt-the-first-5000-years': {
+    cluster: 'structures-power',
+    essence:
+      'Debt is a moral and political relation whose accounting can organize domination—or make cancellation thinkable.',
+    synthesis:
+      'David Graeber follows debt through everyday obligation, money, law, empire, religion, patriarchy, violence, and modern finance. Against the idea that markets begin with barter, he argues that accounting systems encode social claims and that their apparent inevitability has repeatedly been challenged, revised, and forgiven.',
+    year: '2011',
+    kindred: [
+      'capital',
+      'capital-and-ideology',
+      'mystery-of-capital',
+      'square-and-tower',
     ],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>

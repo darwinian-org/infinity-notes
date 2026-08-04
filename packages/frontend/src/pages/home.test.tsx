@@ -95,6 +95,9 @@ const completeCatalog = (
     ['genesis-ai-hope-and-the-human-spirit', 'Genesis: Artificial Intelligence, Hope, and the Human Spirit'],
     ['how-to-win-friends-and-influence-people', 'How to Win Friends and Influence People'],
     ['poor-charlies-almanack', 'Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger'],
+    ['from-tulips-to-bitcoins', 'From Tulips to Bitcoins'],
+    ['power-and-progress', 'Power and Progress: Our Thousand-Year Struggle Over Technology and Prosperity'],
+    ['debt-the-first-5000-years', 'Debt: The First 5,000 Years'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
   ] as const
@@ -151,6 +154,9 @@ const expectedPresentationTitles = [
   'Genesis: Artificial Intelligence, Hope, and the Human Spirit',
   'How to Win Friends and Influence People',
   'Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger',
+  'From Tulips to Bitcoins',
+  'Power and Progress: Our Thousand-Year Struggle Over Technology and Prosperity',
+  'Debt: The First 5,000 Years',
 ].sort()
 
 const approvedShelfHeadings = [
@@ -251,8 +257,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(42)
-    expect(new Set(shelfTitles).size).toBe(42)
+    expect(shelfTitles).toHaveLength(45)
+    expect(new Set(shelfTitles).size).toBe(45)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
