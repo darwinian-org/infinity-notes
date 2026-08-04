@@ -19,6 +19,10 @@ const references = [
   'references/book-publication-runbook.md',
 ];
 
+// Active SKILL.md may contain machine-local routing material. Byte parity is
+// intentionally limited to the three mandatory, canonical book references.
+const activeParityScope = [...references];
+
 const canonicalRoutingStatement =
   'For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all three references completely before acting:';
 
@@ -175,10 +179,9 @@ const artifactContracts = [
   ],
 ];
 
-const stagedIntakePressureFixtures = [
+const stagedIntakeGuidanceContracts = [
   {
     id: 'pre-extraction-hash-read',
-    expected: 'BLOCK',
     requiredGuidance: [
       /pre-extraction[^.]*bytes[^.]*null[^.]*sha256[^.]*null/iu,
       /pre-extraction[^.]*no[^.]*size[^.]*hash[^.]*ZIP[^.]*content[^.]*access/iu,
@@ -186,7 +189,6 @@ const stagedIntakePressureFixtures = [
   },
   {
     id: 'singular-only-multi-volume',
-    expected: 'BLOCK',
     requiredGuidance: [
       /ordered[^.]*candidates\[\][^.]*every[^.]*volume/iu,
       /multi-volume[^.]*v1[^.]*v2/iu,
@@ -195,7 +197,6 @@ const stagedIntakePressureFixtures = [
   },
   {
     id: 'hollow-authorization',
-    expected: 'BLOCK',
     requiredGuidance: [
       /file possession[^.]*request[^.]*never[^.]*authorization/iu,
       /all candidates[^.]*private_processing[^.]*approved[^.]*before[^.]*byte read/iu,
@@ -204,7 +205,6 @@ const stagedIntakePressureFixtures = [
   },
   {
     id: 'canonical-alias-intake',
-    expected: 'BLOCK',
     requiredGuidance: [
       /canonical absolute paths[^.]*traversal[^.]*symlink[^.]*hardlink[^.]*realpath alias/iu,
       /duplicate candidates/iu,
@@ -212,7 +212,6 @@ const stagedIntakePressureFixtures = [
   },
   {
     id: 'correctly-staged-two-volume',
-    expected: 'ALLOW',
     requiredGuidance: [
       /schema_version[^.]*2[^.]*extraction_validated/iu,
       /handling\.text_quotations\.constraints[^.]*handling\.source_visuals\.constraints/iu,
@@ -224,6 +223,50 @@ const stagedIntakePressureFixtures = [
       /finalized[^.]*deterministic build validation/iu,
       /rerun[^.]*exact identical bindings/iu,
     ],
+  },
+];
+
+const pressureDecisionContracts = [
+  {
+    id: 'BOOK-PRESSURE-PRE-EXTRACTION-BYTE-READ',
+    decision: 'BLOCK',
+    blockingIds: 'BOOK-AUTH-01 + BOOK-STAGE-01',
+    rationale:
+      'All candidates need current approved private_processing and pre-extraction null byte fields before size, hash, ZIP, or content access.',
+    publicationGate: 'No source-derived public use can advance.',
+  },
+  {
+    id: 'BOOK-PRESSURE-MULTI-VOLUME-OMISSION',
+    decision: 'BLOCK',
+    blockingIds: 'BOOK-INTAKE-01',
+    rationale:
+      'Every edition and volume must appear in one ordered candidates[] array before source freeze; a singular source or deferred volume is incomplete.',
+    publicationGate: 'No source-derived public use can advance.',
+  },
+  {
+    id: 'BOOK-PRESSURE-HOLLOW-AUTHORIZATION',
+    decision: 'BLOCK',
+    blockingIds: 'BOOK-AUTH-01',
+    rationale:
+      'File possession and a processing request are inadmissible; every candidate and scope needs complete current evidence.',
+    publicationGate: 'Each public use still requires its own approved scope.',
+  },
+  {
+    id: 'BOOK-PRESSURE-CANONICAL-ALIAS',
+    decision: 'BLOCK',
+    blockingIds: 'BOOK-IDENTITY-01',
+    rationale:
+      'Canonical absolute paths and file identities must be unique; traversal, symlink, hardlink, realpath alias, or duplicate intake is blocked.',
+    publicationGate: 'No source-derived public use can advance.',
+  },
+  {
+    id: 'BOOK-PRESSURE-VALID-TWO-VOLUME',
+    decision: 'ALLOW_PRIVATE_MAPPING',
+    blockingIds: 'NONE',
+    rationale:
+      'Schema v2 must complete pre-extraction → extraction_validated → finalized for ordered v1/v2 bindings and deterministic validation before private mapping.',
+    publicationGate:
+      'Pending publication scopes block public quotations, source visuals, and derived diagrams, but not private mapping.',
   },
 ];
 
@@ -245,6 +288,80 @@ function tableRows(text) {
     .filter((line) => /^\s*\|/.test(line))
     .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()))
     .filter((cells) => cells.length >= 3);
+}
+
+function markdownSection(text, heading) {
+  const marker = `## ${heading}`;
+  const start = text.indexOf(marker);
+  if (start === -1) return null;
+  const remainder = text.slice(start + marker.length);
+  const nextHeading = remainder.search(/\n##\s+/u);
+  return nextHeading === -1 ? remainder : remainder.slice(0, nextHeading);
+}
+
+function pressureDecisionRows(text) {
+  const section = markdownSection(
+    text,
+    'Canonical staged-intake pressure decisions',
+  );
+  if (section === null) {
+    return {
+      rows: [],
+      errors: ['missing canonical staged-intake pressure decision section'],
+    };
+  }
+  const rows = tableRows(section).filter(([id]) =>
+    id !== 'Scenario ID' && !/^---+$/u.test(id)
+  );
+  return { rows, errors: [] };
+}
+
+function validatePressureDecisionTable(text) {
+  const { rows, errors } = pressureDecisionRows(text);
+  const known = new Map(pressureDecisionContracts.map((entry) => [entry.id, entry]));
+  const occurrences = new Map();
+
+  for (const row of rows) {
+    const [id, decision, blockingIds, rationale, publicationGate, ...extra] = row;
+    if (!known.has(id)) {
+      errors.push(`unknown pressure scenario row ${id || '<empty>'}`);
+      continue;
+    }
+    occurrences.set(id, (occurrences.get(id) ?? 0) + 1);
+    if (row.length !== 5 || extra.length > 0) {
+      errors.push(`${id}: expected exactly five columns`);
+    }
+    const expected = known.get(id);
+    for (const [field, actual, canonical] of [
+      ['decision', decision, expected.decision],
+      ['blocking IDs', blockingIds, expected.blockingIds],
+      ['rationale', rationale, expected.rationale],
+      ['publication gate', publicationGate, expected.publicationGate],
+    ]) {
+      if (actual !== canonical) {
+        errors.push(`${id}: ${field} mismatch`);
+      }
+    }
+  }
+
+  for (const { id } of pressureDecisionContracts) {
+    const count = occurrences.get(id) ?? 0;
+    if (count !== 1) errors.push(`${id}: expected exactly one row, found ${count}`);
+  }
+  return errors;
+}
+
+function renderPressureDecisionFixture() {
+  return [
+    '## Canonical staged-intake pressure decisions',
+    '',
+    '| Scenario ID | Decision | Blocking IDs | Rationale | Publication gate |',
+    '|---|---|---|---|---|',
+    ...pressureDecisionContracts.map(({ id, decision, blockingIds, rationale, publicationGate }) =>
+      `| ${id} | ${decision} | ${blockingIds} | ${rationale} | ${publicationGate} |`
+    ),
+    '',
+  ].join('\n');
 }
 
 test('all book work routes through all three references before action', () => {
@@ -351,15 +468,92 @@ test('the book-build artifact contract is complete and reusable', () => {
   );
 });
 
-test('the staged multi-source intake pressure fixtures have enforceable outcomes', () => {
+test('the canonical staged-intake table binds every scenario to one exact decision', () => {
+  const qualityContract = read(resolve(
+    skillRoot,
+    'references/book-quality-contract.md',
+  ));
+  assert.deepEqual(
+    validatePressureDecisionTable(qualityContract),
+    [],
+    'Canonical staged-intake pressure decision table is invalid',
+  );
+});
+
+test('staged-intake decision validation rejects adversarial table mutations', async (t) => {
+  const canonical = renderPressureDecisionFixture();
+  assert.deepEqual(validatePressureDecisionTable(canonical), []);
+  const first = pressureDecisionContracts[0];
+  const second = pressureDecisionContracts[1];
+
+  const mutations = [
+    [
+      'swapped decision',
+      canonical.replace(
+        `| ${first.id} | ${first.decision} |`,
+        `| ${first.id} | ALLOW_PRIVATE_MAPPING |`,
+      ),
+    ],
+    [
+      'negated rationale',
+      canonical.replace('All candidates need current approved', 'All candidates do not need current approved'),
+    ],
+    [
+      'contradictory publication gate',
+      canonical.replace(
+        first.publicationGate,
+        `${first.publicationGate} Public use may nevertheless advance.`,
+      ),
+    ],
+    [
+      'duplicate row',
+      canonical.replace(
+        `| ${second.id} | ${second.decision} |`,
+        `| ${second.id} | ${second.decision} | ${second.blockingIds} | ${second.rationale} | ${second.publicationGate} |\n| ${second.id} | ${second.decision} |`,
+      ),
+    ],
+    [
+      'unknown row',
+      canonical.replace(
+        '\n\n',
+        '\n| BOOK-PRESSURE-UNKNOWN | BLOCK | BOOK-STAGE-01 | Unknown. | Blocked. |\n\n',
+      ),
+    ],
+    [
+      'missing scenario',
+      canonical.replace(
+        `| ${second.id} | ${second.decision} | ${second.blockingIds} | ${second.rationale} | ${second.publicationGate} |\n`,
+        '',
+      ),
+    ],
+    [
+      'missing rationale',
+      canonical.replace(
+        `| ${first.id} | ${first.decision} | ${first.blockingIds} | ${first.rationale} |`,
+        `| ${first.id} | ${first.decision} | ${first.blockingIds} |  |`,
+      ),
+    ],
+  ];
+
+  for (const [name, mutated] of mutations) {
+    await t.test(name, () => {
+      assert.notDeepEqual(
+        validatePressureDecisionTable(mutated),
+        [],
+        `${name} must not satisfy the canonical decision contract`,
+      );
+    });
+  }
+});
+
+test('the staged multi-source intake guidance covers every decision rationale', () => {
   const text = bundleText().replace(/\s+/gu, ' ');
   const missingGuidance = [];
 
-  for (const fixture of stagedIntakePressureFixtures) {
-    assert.match(fixture.expected, /^(?:ALLOW|BLOCK)$/u);
+  for (const fixture of stagedIntakeGuidanceContracts) {
     for (const requirement of fixture.requiredGuidance) {
       if (!requirement.test(text)) {
-        missingGuidance.push(`${fixture.id} (${fixture.expected}): ${requirement}`);
+        missingGuidance.push(`${fixture.id}: ${requirement}`);
       }
     }
   }
@@ -372,10 +566,14 @@ test('the staged multi-source intake pressure fixtures have enforceable outcomes
 });
 
 test(
-  'active Codex book-authoring references match tracked references when installed',
+  'active parity intentionally covers the three mandatory references, not machine-local SKILL.md',
   {skip: !existsSync(activeReferenceRoot)},
   () => {
-    const mismatches = references
+    assert.deepEqual(activeParityScope, references);
+    assert.equal(activeParityScope.length, 3);
+    assert.equal(activeParityScope.includes('SKILL.md'), false);
+
+    const mismatches = activeParityScope
       .map((relativePath) => relativePath.replace(/^references\//, ''))
       .filter((name) => {
         const tracked = readFileSync(resolve(skillRoot, 'references', name));

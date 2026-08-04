@@ -31,6 +31,21 @@ These rows are the normative release contract.
 | BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
 | BOOK-PLAN-01 | BLOCKING | MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
 
+## Canonical staged-intake pressure decisions
+
+These rows are normative applications of the blocking requirements. A scenario
+has exactly one decision; prose elsewhere cannot negate, swap, or broaden it.
+`ALLOW_PRIVATE_MAPPING` authorizes only private mapping from the finalized
+source and never weakens an independently pending publication scope.
+
+| Scenario ID | Decision | Blocking IDs | Rationale | Publication gate |
+|---|---|---|---|---|
+| BOOK-PRESSURE-PRE-EXTRACTION-BYTE-READ | BLOCK | BOOK-AUTH-01 + BOOK-STAGE-01 | All candidates need current approved private_processing and pre-extraction null byte fields before size, hash, ZIP, or content access. | No source-derived public use can advance. |
+| BOOK-PRESSURE-MULTI-VOLUME-OMISSION | BLOCK | BOOK-INTAKE-01 | Every edition and volume must appear in one ordered candidates[] array before source freeze; a singular source or deferred volume is incomplete. | No source-derived public use can advance. |
+| BOOK-PRESSURE-HOLLOW-AUTHORIZATION | BLOCK | BOOK-AUTH-01 | File possession and a processing request are inadmissible; every candidate and scope needs complete current evidence. | Each public use still requires its own approved scope. |
+| BOOK-PRESSURE-CANONICAL-ALIAS | BLOCK | BOOK-IDENTITY-01 | Canonical absolute paths and file identities must be unique; traversal, symlink, hardlink, realpath alias, or duplicate intake is blocked. | No source-derived public use can advance. |
+| BOOK-PRESSURE-VALID-TWO-VOLUME | ALLOW_PRIVATE_MAPPING | NONE | Schema v2 must complete pre-extraction → extraction_validated → finalized for ordered v1/v2 bindings and deterministic validation before private mapping. | Pending publication scopes block public quotations, source visuals, and derived diagrams, but not private mapping. |
+
 ## Adaptive intellectual depth
 
 Depth responds to the source rather than to a quota:
