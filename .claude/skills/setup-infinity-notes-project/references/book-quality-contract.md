@@ -12,6 +12,11 @@ These rows are the normative release contract.
 
 | ID | Obligation | Normative requirement |
 |---|---|---|
+| BOOK-INTAKE-01 | BLOCKING | MUST represent every presentation book as one ordered non-empty candidates[] array, including every volume and edition; singular-only or unused candidates block source freeze. |
+| BOOK-AUTH-01 | BLOCKING | MUST record all four authorization scopes for every exact candidate using only admissible evidence; missing, hollow, expired, or ambiguous private_processing approval blocks every source-byte read. |
+| BOOK-STAGE-01 | BLOCKING | MUST enforce pre-extraction → extraction_validated → finalized source-manifest stages; byte-derived fields before extraction validation or finalization before deterministic build validation blocks advancement. |
+| BOOK-IDENTITY-01 | BLOCKING | MUST bind canonical absolute candidate paths and normalized units without traversal, symlink, hardlink, realpath aliases, duplicates, or unbound candidates; any identity ambiguity blocks intake. |
+| BOOK-RIGHTS-01 | BLOCKING | MUST independently gate public quotations, source visuals, and derived diagrams by their corresponding current approved scope; private_processing approval never authorizes publication. |
 | BOOK-SOURCE-01 | BLOCKING | MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement. |
 | BOOK-MAP-01 | BLOCKING | MUST complete two-pass mapping before authoring; missing pass-one structure mapping or pass-two deep extraction blocks advancement. |
 | BOOK-LEDGER-01 | BLOCKING | MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement. |
@@ -186,6 +191,16 @@ generated or exhaustively reconciled, never manually stale.
 Before a graph or render advances, run current repository validators and retain
 their reports. The validation evidence must cover:
 
+- ordered candidate completeness for every edition and volume, four scoped
+  authorization records per exact candidate, and the all-candidate
+  private-processing gate before source-byte access;
+- schema v2 `pre-extraction`, `extraction_validated`, and `finalized` transition
+  evidence, including null pre-extraction byte fields, extraction review,
+  immutable candidate fingerprints, normalized candidate/unit bindings, and
+  exact-binding deterministic rerun results;
+- canonical absolute candidate and source-root identity, rejecting traversal,
+  symlink, hardlink, realpath aliases, duplicate candidates, unbound units, and
+  candidates with no normalized unit;
 - source-manifest integrity and substantive-unit coverage;
 - complete coverage and claim ledgers with reviewed exclusions;
 - independent gap-review disposition;
@@ -208,6 +223,11 @@ equivalent independent review; missing tooling is not a waiver.
 
 ## Red flags: stop and repair
 
+- “I can hash it before the pre-extraction record because hashing is harmless.”
+- “The second volume can be added after we map the first.”
+- “Possessing the file and receiving a processing request proves authorization.”
+- “These two paths look different, so they cannot be aliases.”
+- “Private processing approval also covers public quotations and images.”
 - “The source is short, so mapping can wait.”
 - “The count is high enough even though some threads repeat.”
 - “The chapter titles already provide the structure.”

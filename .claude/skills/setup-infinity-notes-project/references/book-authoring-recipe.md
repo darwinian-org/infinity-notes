@@ -33,7 +33,7 @@ the tracked public repository.
 
 | Artifact ID | Path | Obligation | Required schema contract |
 |---|---|---|---|
-| BOOK-ARTIFACT-SOURCE-MANIFEST | `source-manifest.json` | REQUIRED | Immutable source paths, sizes, hashes, source-unit metadata, corpus hash, classifications, edition identity, and rights/handling constraints. |
+| BOOK-ARTIFACT-SOURCE-MANIFEST | `source-manifest.json` | REQUIRED | Schema v2 staged multi-source identity: ordered candidates with scoped authorizations; pre-extraction null byte-derived fields; extraction tool, rules, review evidence and normalized candidate/unit bindings; finalized deterministic source paths, sizes, hashes, corpus, classifications, edition/volume identity, and rights/handling constraints. |
 | BOOK-ARTIFACT-SOURCE-UNIT-MAP | `source-unit-map.json` | REQUIRED | Ordered source units, headings, textual roles, visual references, cross-unit relationships, and mapping status. |
 | BOOK-ARTIFACT-COVERAGE-LEDGER | `coverage-ledger.json` | REQUIRED | Per-unit concepts, claims, reasoning, qualifications, objections, examples, evidence, note coverage, exclusions, gaps, and review_status. |
 | BOOK-ARTIFACT-CLAIM-LEDGER | `claim-ledger.json` | REQUIRED | Stable claim_id, canonical claim, evidence, qualifications, parent relationship, distinction from neighbors, reasoning steps, concepts, disposition, independent_review_outcome, and status. |
@@ -61,25 +61,125 @@ rejected, or deferred, and an `independent_review_outcome` tied to the reviewer.
 
 ## Phase 0: Intake and source freeze
 
-1. Identify the exact source edition, volume, language, author, publisher, and
-   year. For multi-volume treatment, give every unit and evidence record a
-   volume identifier while retaining one presentation-book identity.
-2. Work from an authorized local source. Do not commit the source or private
-   extraction. Record rights and handling constraints before extracting assets.
-3. Validate that every input is readable and complete. Convert it into stable,
-   ordered textual source units without silently dropping notes, captions,
-   dialogue, formulas, tables, or image references.
-4. Generate `source-manifest.json` with deterministic hashes and classify each
-   unit as substantive or non-substantive. Generate a corpus fingerprint.
-5. Initialize `book-profile.json` against that fingerprint. Record
+One presentation book always has one ordered, non-empty `candidates[]` array.
+It includes every exact input edition and volume even when the presentation has
+only one candidate. A singular `source` field is not a substitute. Use stable
+candidate IDs; for a multi-volume work, use volume-scoped IDs such as `v1` and
+`v2`, and carry that ID and volume through every unit and evidence locator.
+
+### Authorization before source access
+
+For every exact candidate, record all four independent authorization scopes:
+`private_processing`, `quotation_publication`, `source_visual_publication`, and
+`derived_diagram_publication`. Each record includes a stable authorization ID,
+candidate ID and path, status, evidence basis and reference, authorizer or
+reviewer identity and role, confirmation time, permitted scope, constraints,
+and expiry or review date. The only admissible evidence bases are:
+
+1. documented user or organization attestation that the exact copy is lawfully
+   held and may be used for the stated scope;
+2. publisher or rightsholder permission or license;
+3. a documented public-domain or open-license basis; or
+4. recorded counsel, legal, or fair-use review appropriate to the exact scope.
+
+File possession, a filename, archive provenance, or a request to process the
+book is never authorization. All candidates need current, affirmative
+`private_processing: approved` evidence before any candidate or source byte
+read. This is an all-candidate gate: do not inspect an approved volume while
+another candidate remains pending, denied, expired, ambiguous, or hollow.
+Tool errors never imply source absence or authorization; record the error as an
+unknown or blocked observation and resolve the actual evidence.
+
+Private-processing approval authorizes private transformation only. Public
+quotations require current `quotation_publication: approved`, source images
+require current `source_visual_publication: approved`, and derived diagrams
+require current `derived_diagram_publication: approved`. One scope never
+implies another. Keep a public artifact blocked while its own scope is pending,
+denied, expired, ambiguous, or bound to a different candidate or use.
+
+### Schema v2 staged manifest
+
+Immediately after the all-candidate private-processing attestation and before
+any source-byte read, create `book-build/source-manifest.json` with
+`schema_version: 2` and `stage: pre-extraction`. Record the exact presentation
+identity, ordered candidates, edition and volume metadata, exact candidate
+paths, all authorization objects, handling constraints, intended
+transformations and publication, and the private normalization target. At
+`pre-extraction`, candidate `bytes` is `null` and `sha256` is `null`; extraction,
+normalized-source, unit, corpus, file-count, ZIP, and validation fields are
+also explicitly `null` or pending. Pre-extraction permits no size, hash, ZIP,
+or content access. Do not fill byte-derived values from filenames, prior runs,
+memory, or another edition.
+
+The governance object is concrete: `handling.text_quotations.constraints` and
+`handling.source_visuals.constraints` are non-empty meaningful lists;
+`constraints.storage` is meaningful and `constraints.redistribution` is an
+explicit boolean; `intended_transformations` is a non-empty meaningful list;
+and each `intended_publication` entry names its `authorization_scope` and the
+aggregate candidate authorization status. Set `normalization_target` exactly to
+`book-build/source-private`. Missing, placeholder, cross-scoped, or internally
+inconsistent governance blocks extraction.
+
+After the skeleton exists, perform metadata-only path identity checks before
+the extraction tool reads bytes. Require exact canonical absolute paths with no
+traversal, symlink, hardlink, realpath aliases, or duplicate candidates. Reject
+lexical variants and different paths that resolve to the same file identity.
+Do not use globs, a directory as a candidate, or a path outside the authorized
+candidate set.
+
+The authorized external extractor may then validate and normalize every
+candidate. It advances the manifest to `stage: extraction_validated` only with
+exact numeric `schema_version: 2`, immutable per-candidate bytes and SHA-256,
+the extraction tool name and version, explicit extraction rules, and review
+evidence identifying the validation outcome, archive test, evidence reference,
+reviewer identity and role, and validation time. Its normalized-source record
+contains the canonical absolute private root, corpus SHA-256, file count,
+ordered normalized candidate bindings, and ordered units. Every per-unit record
+contains source-unit ID, order, safe relative path, candidate ID, volume,
+bytes, SHA-256, and classification. Every unit binds to exactly one candidate;
+every candidate must supply at least one normalized unit; and the file count
+must equal the unit count.
+
+Only exact numeric `schema_version: 2` may enter `extraction_validated`.
+
+The deterministic private build may consume only `extraction_validated`. It
+advances the manifest to `finalized` only after deterministic build validation
+recomputes and binds the canonical private source root, corpus hash, file count,
+word count, and finalized files to the reviewed normalized units. A rerun is
+allowed only with exact identical bindings for candidate identity, order,
+volume, path, bytes, SHA-256, extraction evidence, normalized units, and corpus.
+Any changed binding requires a new staged intake and invalidates downstream
+evidence; never silently rewrite a finalized manifest.
+
+| Stage | Eligible operation | Blocking condition |
+|---|---|---|
+| `pre-extraction` | Record authorization, handling, intended use, and metadata-only canonical path identity | Any size/hash/ZIP/content read; any non-null byte-derived field; any candidate without current approved private processing |
+| `extraction_validated` | Deterministic private source build | Missing/changed candidate fingerprint, extraction tool/rules/review evidence, normalized binding, candidate coverage, or unit binding |
+| `finalized` | Whole-book mapping against the frozen fingerprint | Build output differs from reviewed normalized units or an exact-binding rerun |
+
+Pressure decisions follow directly: block a pre-extraction hash read; block a
+singular-only treatment that omits a second volume; block hollow authorization;
+block canonical alias or duplicate-candidate intake; allow a correctly staged
+two-volume build only after all `v1`/`v2` authorizations, fingerprints,
+normalized bindings, and extraction review evidence pass.
+
+### Freeze the validated source
+
+1. Validate that every authorized input is readable and complete. Convert it
+   into stable, ordered textual source units without silently dropping notes,
+   captions, dialogue, formulas, tables, or image references.
+2. Finalize `source-manifest.json` with the deterministic bindings above and
+   classify each unit as substantive or non-substantive. Generate a corpus
+   fingerprint.
+3. Initialize `book-profile.json` against that fingerprint. Record
    `source_scale`, the provisional `adaptive_depth_rationale`, a provisional
    `thread_planning_band` or pending `thread_exception`, the
    `welcome_path_minimum`, known `visual_obligations` and
    `formal_content_obligations`, and a pending `primary_shelf_proposal`.
-6. Extract EPUB visuals only into a dedicated private inventory. Initial
+4. Extract EPUB visuals only into a dedicated private inventory. Initial
    extraction is non-publishable; later publication requires explicit
    provenance and rights classification.
-7. Freeze the manifest before mapping. If source bytes, ordering, edition, or
+5. Freeze the manifest before mapping. If source bytes, ordering, edition, or
    extraction rules change, invalidate downstream evidence and restart from the
    affected boundary.
 

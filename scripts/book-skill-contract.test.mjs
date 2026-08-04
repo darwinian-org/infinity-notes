@@ -29,6 +29,26 @@ const multilingualPlannedWarnings = [
 
 const blockingRequirements = [
   [
+    'BOOK-INTAKE-01',
+    'MUST represent every presentation book as one ordered non-empty candidates[] array, including every volume and edition; singular-only or unused candidates block source freeze.',
+  ],
+  [
+    'BOOK-AUTH-01',
+    'MUST record all four authorization scopes for every exact candidate using only admissible evidence; missing, hollow, expired, or ambiguous private_processing approval blocks every source-byte read.',
+  ],
+  [
+    'BOOK-STAGE-01',
+    'MUST enforce pre-extraction → extraction_validated → finalized source-manifest stages; byte-derived fields before extraction validation or finalization before deterministic build validation blocks advancement.',
+  ],
+  [
+    'BOOK-IDENTITY-01',
+    'MUST bind canonical absolute candidate paths and normalized units without traversal, symlink, hardlink, realpath aliases, duplicates, or unbound candidates; any identity ambiguity blocks intake.',
+  ],
+  [
+    'BOOK-RIGHTS-01',
+    'MUST independently gate public quotations, source visuals, and derived diagrams by their corresponding current approved scope; private_processing approval never authorizes publication.',
+  ],
+  [
     'BOOK-SOURCE-01',
     'MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement.',
   ],
@@ -86,7 +106,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-SOURCE-MANIFEST',
     '`source-manifest.json`',
-    'Immutable source paths, sizes, hashes, source-unit metadata, corpus hash, classifications, edition identity, and rights/handling constraints.',
+    'Schema v2 staged multi-source identity: ordered candidates with scoped authorizations; pre-extraction null byte-derived fields; extraction tool, rules, review evidence and normalized candidate/unit bindings; finalized deterministic source paths, sizes, hashes, corpus, classifications, edition/volume identity, and rights/handling constraints.',
   ],
   [
     'BOOK-ARTIFACT-SOURCE-UNIT-MAP',
@@ -153,6 +173,58 @@ const artifactContracts = [
     '`validation-report.json`',
     'Deterministic validation results, artifact hashes, counts, warnings, reviews, state-transition evidence, and final disposition.',
   ],
+];
+
+const stagedIntakePressureFixtures = [
+  {
+    id: 'pre-extraction-hash-read',
+    expected: 'BLOCK',
+    requiredGuidance: [
+      /pre-extraction[^.]*bytes[^.]*null[^.]*sha256[^.]*null/iu,
+      /pre-extraction[^.]*no[^.]*size[^.]*hash[^.]*ZIP[^.]*content[^.]*access/iu,
+    ],
+  },
+  {
+    id: 'singular-only-multi-volume',
+    expected: 'BLOCK',
+    requiredGuidance: [
+      /ordered[^.]*candidates\[\][^.]*every[^.]*volume/iu,
+      /multi-volume[^.]*v1[^.]*v2/iu,
+      /every candidate[^.]*normalized unit/iu,
+    ],
+  },
+  {
+    id: 'hollow-authorization',
+    expected: 'BLOCK',
+    requiredGuidance: [
+      /file possession[^.]*request[^.]*never[^.]*authorization/iu,
+      /all candidates[^.]*private_processing[^.]*approved[^.]*before[^.]*byte read/iu,
+      /tool errors[^.]*never imply[^.]*absence[^.]*authorization/iu,
+    ],
+  },
+  {
+    id: 'canonical-alias-intake',
+    expected: 'BLOCK',
+    requiredGuidance: [
+      /canonical absolute paths[^.]*traversal[^.]*symlink[^.]*hardlink[^.]*realpath alias/iu,
+      /duplicate candidates/iu,
+    ],
+  },
+  {
+    id: 'correctly-staged-two-volume',
+    expected: 'ALLOW',
+    requiredGuidance: [
+      /schema_version[^.]*2[^.]*extraction_validated/iu,
+      /handling\.text_quotations\.constraints[^.]*handling\.source_visuals\.constraints/iu,
+      /constraints\.storage[^.]*constraints\.redistribution[^.]*boolean/iu,
+      /intended_publication[^.]*authorization_scope[^.]*aggregate[^.]*status/iu,
+      /normalization_target[^.]*book-build\/source-private/iu,
+      /ordered normalized candidate bindings/iu,
+      /per-unit[^.]*candidate[^.]*volume[^.]*bytes[^.]*SHA-256/iu,
+      /finalized[^.]*deterministic build validation/iu,
+      /rerun[^.]*exact identical bindings/iu,
+    ],
+  },
 ];
 
 function read(path) {
@@ -276,6 +348,26 @@ test('the book-build artifact contract is complete and reusable', () => {
     contractErrors,
     [],
     `Book-authoring skill bundle has invalid artifact contracts:\n${contractErrors.join('\n')}`,
+  );
+});
+
+test('the staged multi-source intake pressure fixtures have enforceable outcomes', () => {
+  const text = bundleText().replace(/\s+/gu, ' ');
+  const missingGuidance = [];
+
+  for (const fixture of stagedIntakePressureFixtures) {
+    assert.match(fixture.expected, /^(?:ALLOW|BLOCK)$/u);
+    for (const requirement of fixture.requiredGuidance) {
+      if (!requirement.test(text)) {
+        missingGuidance.push(`${fixture.id} (${fixture.expected}): ${requirement}`);
+      }
+    }
+  }
+
+  assert.deepEqual(
+    missingGuidance,
+    [],
+    `Book-authoring skill bundle cannot answer staged-intake pressure fixtures:\n${missingGuidance.join('\n')}`,
   );
 });
 
