@@ -109,6 +109,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'from-tulips-to-bitcoins',
   'power-and-progress',
   'debt-the-first-5000-years',
+  'high-growth-handbook',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -485,6 +486,7 @@ const ENRICHMENT = {
       'getting-more',
       'this-is-strategy',
       'founding-sales',
+      'high-growth-handbook',
     ],
   },
   'the-book-of-elon': {
@@ -674,6 +676,7 @@ const ENRICHMENT = {
       'power-of-creative-destruction',
       'founding-sales',
       'from-tulips-to-bitcoins',
+      'high-growth-handbook',
     ],
   },
   shape: {
@@ -771,6 +774,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'thinking-in-bets',
       'the-book-of-elon',
+      'high-growth-handbook',
     ],
   },
   'founding-sales': {
@@ -786,6 +790,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'power-law',
       'how-to-win-friends-and-influence-people',
+      'high-growth-handbook',
     ],
   },
   'what-is-power': {
@@ -885,6 +890,20 @@ const ENRICHMENT = {
       'capital-and-ideology',
       'mystery-of-capital',
       'square-and-tower',
+    ],
+  },
+  'high-growth-handbook': {
+    cluster: 'coordination',
+    essence:
+      'Sustained growth depends on turning founder-led effort into repeatable systems for leadership, talent, governance, capital, and responsibility.',
+    synthesis:
+      'Elad Gil assembles practitioner perspectives on the operating problems that follow product-market fit: executive leverage, boards, hiring, culture, market reach, product, financing, acquisition, and social responsibility. The framework makes scaling more inspectable while retaining its stage conditions, named voices, and the limits of any one company’s playbook.',
+    year: '2018',
+    kindred: [
+      'founding-sales',
+      'this-is-strategy',
+      'measure-what-matters',
+      'power-law',
     ],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
