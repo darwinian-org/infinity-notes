@@ -100,6 +100,9 @@ export const PUBLISHED_CATALOG_IDS = [
   'the-information',
   'complete-conversations-with-god',
   'getting-more',
+  'this-is-strategy',
+  'founding-sales',
+  'what-is-power',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -266,6 +269,7 @@ const ENRICHMENT = {
       'ways-of-seeing',
       'addiction-by-design',
       'the-information',
+      'what-is-power',
     ],
   },
   'fabric-of-reality': {
@@ -297,6 +301,7 @@ const ENRICHMENT = {
       'ways-of-seeing',
       'godel-escher-bach',
       'shape',
+      'this-is-strategy',
       'uncountable',
       'the-information',
     ],
@@ -318,6 +323,7 @@ const ENRICHMENT = {
       'the-sages',
       'thinking-in-bets',
       'shape',
+      'this-is-strategy',
     ],
   },
   'narrative-and-numbers': {
@@ -392,6 +398,7 @@ const ENRICHMENT = {
       'homo-deus',
       'house-of-rothschild',
       'hegels-world-revolutions',
+      'what-is-power',
     ],
   },
   'mastra-guidebook': {
@@ -435,6 +442,7 @@ const ENRICHMENT = {
       'square-and-tower',
       'mystery-of-capital',
       'hegels-world-revolutions',
+      'what-is-power',
     ],
   },
   'market-design': {
@@ -449,6 +457,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'mystery-of-capital',
       'getting-more',
+      'founding-sales',
     ],
   },
   'measure-what-matters': {
@@ -463,6 +472,8 @@ const ENRICHMENT = {
       'mastra-guidebook',
       'thinking-in-bets',
       'getting-more',
+      'this-is-strategy',
+      'founding-sales',
     ],
   },
   'the-book-of-elon': {
@@ -471,7 +482,12 @@ const ENRICHMENT = {
     synthesis:
       'Eric Jorgenson organizes Elon Musk’s own words into a practical account of mission selection, first-principles reasoning, engineering judgment, iteration, and organizational intensity. It is a curated operating philosophy rather than a biography.',
     year: '2026',
-    kindred: ['great-mental-models', 'measure-what-matters', 'the-infinity-machine'],
+    kindred: [
+      'great-mental-models',
+      'measure-what-matters',
+      'the-infinity-machine',
+      'this-is-strategy',
+    ],
   },
   'the-infinity-machine': {
     cluster: 'future-building',
@@ -537,7 +553,12 @@ const ENRICHMENT = {
     synthesis:
       'Richard Bourke reconstructs Hegel as a thinker of successive world revolutions rather than a prophet of automatic progress. Kant, Christianity, France, civil society, constitutional life, and later appropriations each transform what freedom can mean—and expose what it still fails to achieve.',
     year: '2023',
-    kindred: ['capital-and-ideology', 'square-and-tower', 'sapiens'],
+    kindred: [
+      'capital-and-ideology',
+      'square-and-tower',
+      'sapiens',
+      'what-is-power',
+    ],
   },
   'power-of-creative-destruction': {
     cluster: 'future-building',
@@ -604,7 +625,13 @@ const ENRICHMENT = {
     synthesis:
       'Sebastian Mallaby traces how venture institutions learned to search for outliers, compound privileged access, and intervene in company-building. The same machinery that funds improbable futures also concentrates control, magnifies selection effects, and makes private returns an incomplete measure of public value.',
     year: '2022',
-    kindred: ['technological-republic', 'the-infinity-machine', 'on-the-edge', 'power-of-creative-destruction'],
+    kindred: [
+      'technological-republic',
+      'the-infinity-machine',
+      'on-the-edge',
+      'power-of-creative-destruction',
+      'founding-sales',
+    ],
   },
   shape: {
     cluster: 'understand-communicate',
@@ -646,6 +673,7 @@ const ENRICHMENT = {
       'the-sages',
       'measure-what-matters',
       'getting-more',
+      'this-is-strategy',
     ],
   },
   'the-information': {
@@ -678,7 +706,54 @@ const ENRICHMENT = {
     synthesis:
       'Stuart Diamond frames negotiation as a disciplined search for the other party’s perceptions, emotions, standards, and differently valued trades. His method replaces force and abstract rationality with preparation, incremental movement, and relationship-aware problem solving—presented here as a practical framework rather than a universal law of human behavior.',
     year: '2010',
-    kindred: ['market-design', 'measure-what-matters', 'thinking-in-bets'],
+    kindred: [
+      'market-design',
+      'measure-what-matters',
+      'thinking-in-bets',
+      'founding-sales',
+    ],
+  },
+  'this-is-strategy': {
+    cluster: 'decisions',
+    essence:
+      'Strategy chooses the system worth changing, the people worth serving, and the constraints that make the choice coherent.',
+    synthesis:
+      'Seth Godin treats strategy as a persistent theory of change rather than a list of tactics. Status, games, systems, empathy, time, and the smallest viable audience become tools for choosing whom to serve and which conditions can make meaningful change compound.',
+    year: '2024',
+    kindred: [
+      'great-mental-models',
+      'measure-what-matters',
+      'thinking-in-bets',
+      'the-book-of-elon',
+    ],
+  },
+  'founding-sales': {
+    cluster: 'coordination',
+    essence:
+      'Early sales becomes learnable when founders turn scattered conversations into a repeatable operating system.',
+    synthesis:
+      'Peter R. Kazanjy translates founder-led selling into a sequence of customer selection, outreach, discovery, pitching, pipeline management, closing, handoff, and scaling. The handbook makes go-to-market work inspectable while preserving the judgment needed before a repeatable motion actually exists.',
+    year: '2020',
+    kindred: [
+      'getting-more',
+      'market-design',
+      'measure-what-matters',
+      'power-law',
+    ],
+  },
+  'what-is-power': {
+    cluster: 'structures-power',
+    essence:
+      'Power is most durable when it shapes action through continuity and freedom rather than visible coercion.',
+    synthesis:
+      'Byung-Chul Han compares coercion, violence, mediation, communication, continuity, and freedom to ask how one will inhabits another. Power appears not only as prohibition but as a productive capacity to organize meaning and action—an interpretive framework whose neighboring concepts must remain carefully distinct.',
+    year: '2005',
+    kindred: [
+      'square-and-tower',
+      'nexus',
+      'capital-and-ideology',
+      'hegels-world-revolutions',
+    ],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 

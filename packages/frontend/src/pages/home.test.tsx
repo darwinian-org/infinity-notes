@@ -89,6 +89,9 @@ const completeCatalog = (
     ['the-information', 'The Information: A History, a Theory, a Flood'],
     ['complete-conversations-with-god', 'The Complete Conversations with God'],
     ['getting-more', 'Getting More: How to Negotiate to Achieve Your Goals in the Real World'],
+    ['this-is-strategy', 'This Is Strategy'],
+    ['founding-sales', 'Founding Sales: The Early Stage Go-to-Market Handbook'],
+    ['what-is-power', 'What Is Power?'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
   ] as const
@@ -139,6 +142,9 @@ const expectedPresentationTitles = [
   'The Information: A History, a Theory, a Flood',
   'The Complete Conversations with God',
   'Getting More: How to Negotiate to Achieve Your Goals in the Real World',
+  'This Is Strategy',
+  'Founding Sales: The Early Stage Go-to-Market Handbook',
+  'What Is Power?',
 ].sort()
 
 const approvedShelfHeadings = [
@@ -239,8 +245,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(36)
-    expect(new Set(shelfTitles).size).toBe(36)
+    expect(shelfTitles).toHaveLength(39)
+    expect(new Set(shelfTitles).size).toBe(39)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
