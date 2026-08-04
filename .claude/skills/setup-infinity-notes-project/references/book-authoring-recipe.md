@@ -25,6 +25,19 @@ source frozen
 Each transition requires durable evidence. Never begin downstream work because
 a count, upload, build, or spot check looks plausible.
 
+### Repeated books and batch execution
+
+A requested batch is repeated application of this recipe, once for each
+presentation book. Do not replace those executions with a new batch framework,
+custom validator family, or per-book toolchain unless a demonstrated missing
+capability blocks a concrete book and the smallest reusable repair is approved.
+
+Before opening a new intake, compare its canonical candidate identities and
+presentation identity with existing finalized manifests. When the exact source
+candidate set and intended presentation already exist in a complete build,
+verify and reuse that presentation; record the idempotent skip instead of
+creating a duplicate directory, catalog ID, graph, or release.
+
 ## Durable records
 
 Keep these records under the private book workspace's `book-build/` directory.
@@ -288,6 +301,10 @@ unit:
 2. Capture the smallest self-contained quotation or visual that actually
    supports each claim. Preserve the source wording and material
    qualifications; store locators and hashes in build provenance.
+   Mechanical identity is necessary but insufficient: read the evidence in its
+   surrounding source context and record that it semantically supports the
+   rendered claim. An exact substring, locator, or hash cannot rescue irrelevant
+   evidence.
 3. Reconstruct reasoning in logical order rather than copying presentation
    order. A thread needs multiple meaningful steps, not a claim plus decorative
    links.
@@ -307,13 +324,21 @@ Only an independently gap-approved claim ledger may become notes.
 
 - A concept note defines one reusable idea, gives source-backed examples,
   explains why it matters, links only genuine dependencies, and lists its
-  source units.
+  source units. Its boundary review names the nearest concepts and states a
+  substantive positive and negative distinction for each; listing neighboring
+  IDs or saying only that the concept is “not” its neighbors is insufficient.
 - A thread note opens with a distinct claim, reconstructs its reasoning,
   invokes supporting concepts, links approved children, preserves meaningful
-  qualifications, and lists its source units.
+  qualifications, and lists its source units. The explanation must be specific
+  to this claim and include its mechanism or evidence, consequence, and material
+  qualification or counterargument. Repeated generic sentences about making
+  structure explicit, changing comparisons, or keeping conclusions conditional
+  are editorial defects even when links and evidence hashes validate.
 - `Welcome.md` explains the book for a new reader and offers representative
   curated paths, including the root and intellectually different entrances,
-  consistent with the approved `welcome_path_minimum`.
+  consistent with the approved `welcome_path_minimum`. Give every path an
+  individually reasoned purpose and reconcile its exact count with `About.md`;
+  near-duplicate rationales and off-by-one declared counts block advancement.
 - `About.md` identifies the exact source and explains the editorial method and
   complete concept/thread inventory.
 

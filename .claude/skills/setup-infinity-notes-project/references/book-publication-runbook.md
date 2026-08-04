@@ -47,6 +47,15 @@ Never publish private source Markdown or private extraction directories. The
 publisher must include only canonical public notes, `meta.json`, and assets
 explicitly approved by the image manifest.
 
+## Separate curation readiness from public activation
+
+When private authoring completes, prepare a curation-readiness record containing
+the proposed primary shelf, year, essence, synthesis, kindred candidates, and
+any presentation grouping. This makes curation part of finishing the private
+book without representing it as public. Do not add the ID to
+`PUBLISHED_CATALOG_IDS`, an active shelf, or a deployed kindred relationship
+until the corresponding publication rights and release are approved.
+
 ## Prepare editorial curation before R2 apply
 
 Publication curation is product work, not cleanup after upload.
@@ -246,6 +255,10 @@ After rollback, run parity and the complete live verification matrix against
 the restored state. A rollback command exiting zero is not proof of recovery.
 
 ## Release closure
+
+Use `private authoring complete` only when the frozen source, coverage, graph,
+evidence, deterministic render, and curation-readiness records are complete and
+all public-rights states are explicit. This state is not publication.
 
 Only call a book “finished,” “live,” or “published” when the dossier contains:
 

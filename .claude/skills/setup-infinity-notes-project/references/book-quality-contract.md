@@ -92,6 +92,17 @@ Run semantic duplicate review in addition to filename and link checks. A graph
 with a compliant raw count still fails if removing duplicate or weak threads
 pushes its substantive coverage below the justified depth.
 
+### Editorial specificity review
+
+Review rendered bodies, not only ledger fields and counts. Every thread must
+explain its own mechanism or evidence, consequence, and material qualification
+or counterargument. Search across the presentation for repeated sentence
+templates and generic explanatory scaffolding; rewrite any passage that could
+be moved unchanged to another claim. Every concept boundary must name its
+nearest neighbors and express meaningful positive and negative distinctions
+rather than merely repeat identifiers or say “not X.” Mechanical compliance
+with headings, links, or hashes does not satisfy this review.
+
 ## Concept quality
 
 A concept is a reusable term, mechanism, model, institution, or distinction,
@@ -166,6 +177,13 @@ does argumentative work in the source, prose-only extraction is incomplete.
 The visual inventory must account for every candidate and preserve source
 order when order or juxtaposition carries meaning.
 
+Inspect every extracted candidate visually at usable or full resolution and
+with its surrounding source-unit context. Explicitly challenge classifications
+of page images, tables, image-only units, apparatus, and paratext; filenames,
+small thumbnails, extraction order, and nearby generic text are not sufficient
+evidence for exclusion. Record bytes, hash, MIME, dimensions, and an
+individualized disposition for each candidate.
+
 For each selected visual, record and validate:
 
 - original source asset and source unit;
@@ -182,6 +200,9 @@ an original rights-cleared editorial diagram when it can faithfully preserve
 the relevant structure, or document an accessible textual substitute that
 preserves the actual argument. If no lawful substitute preserves an essential
 visual claim, leave the book blocked rather than calling prose sufficient.
+Each textual substitute must preserve the specific information, relationships,
+sequence, or comparison carried by that visual; clipped surrounding prose or a
+generic reusable description is not a substitute.
 
 AI-generated imagery is decoration or editorial illustration, never source
 evidence. Do not use it to impersonate a source artwork, diagram, document, or
@@ -196,6 +217,9 @@ book and central thesis, explain its significance, describe the note graph, and
 offer intellectually distinct reading paths. Paths should collectively cover
 the root, major argumentative regions, important methods or evidence, and
 meaningful alternative entrances. A list of seven near-synonyms fails.
+Every path needs an individually reasoned editorial purpose, and the rendered
+path count must exactly match all declarations in `About.md`, configuration,
+and validation evidence.
 
 `About.md` must identify the exact source edition and describe the method,
 concept model, and thread organization. Its concept and thread inventories are
@@ -230,6 +254,10 @@ their reports. The validation evidence must cover:
   text, placements, and responsive rendering;
 - deterministic regeneration and exact canonical path/content inventory; and
 - all applicable package, frontend, worker, and release tests.
+
+Render the same unchanged canonical inputs twice and compare the complete note
+path, byte-length, and hash inventory. Any difference, warning, stale count, or
+implicit rights state keeps the book below `rendered`.
 
 Inspect the current scripts and their tests before invoking them. Never infer
 that a validator checks a contract merely because its name sounds relevant.
