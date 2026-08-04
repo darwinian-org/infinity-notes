@@ -519,6 +519,11 @@ test("source authorization records fail closed on every missing or invalid field
     ["null approved permitted scope", (record) => { record.permitted_scope = null; }, "permitted_scope"],
     ["blank permitted scope", (record) => { record.permitted_scope = " "; }, "permitted_scope"],
     ["wrong permitted scope", (record) => { record.permitted_scope = "quotation_publication"; }, "permitted_scope"],
+    ["empty permitted scope array", (record) => { record.permitted_scope = []; }, "permitted_scope"],
+    ["wrong permitted scope array", (record) => { record.permitted_scope = ["quotation_publication"]; }, "permitted_scope"],
+    ["overbroad permitted scope array", (record) => { record.permitted_scope = ["private_processing", "quotation_publication"]; }, "permitted_scope"],
+    ["duplicate permitted scope array", (record) => { record.permitted_scope = ["private_processing", "private_processing"]; }, "permitted_scope"],
+    ["arbitrary extra permitted scope", (record) => { record.permitted_scope = ["private_processing", "invented_scope"]; }, "permitted_scope"],
     ["missing constraints", (record) => delete record.constraints, "constraints"],
     ["null approved constraints", (record) => { record.constraints = null; }, "constraints"],
     ["empty constraints", (record) => { record.constraints = []; }, "constraints"],
@@ -574,6 +579,75 @@ test("field-level authorization validation applies to all four scopes", async (t
       assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
     });
   }
+});
+
+test("each authorization record rejects scope bleed before source access", async (t) => {
+  for (let index = 0; index < AUTHORIZATION_SCOPES.length; index += 1) {
+    const scope = AUTHORIZATION_SCOPES[index];
+    const neighboringScope = AUTHORIZATION_SCOPES[(index + 1) % AUTHORIZATION_SCOPES.length];
+    await t.test(scope, () => {
+      const fixture = buildSourceFixture({ sourceExists: false });
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      skeleton.authorization_scopes[scope].permitted_scope = [
+        scope,
+        neighboringScope,
+      ];
+      writeJson(fixture.manifestPath, skeleton);
+      const before = readFileSync(fixture.manifestPath, "utf8");
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, new RegExp(`${scope}.*permitted_scope`, "i"));
+      assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
+      assert.equal(readFileSync(fixture.manifestPath, "utf8"), before);
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("an approved publication record cannot authorize a neighboring scope", (t) => {
+  const fixture = buildSourceFixture({ sourceExists: false });
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const skeleton = sourceManifestSkeleton();
+  skeleton.authorization_scopes.quotation_publication = authorizationRecord(
+    "quotation_publication",
+    "approved",
+  );
+  skeleton.authorization_scopes.quotation_publication.permitted_scope = [
+    "quotation_publication",
+    "source_visual_publication",
+  ];
+  writeJson(fixture.manifestPath, skeleton);
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /quotation_publication.*permitted_scope/i);
+  assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
+});
+
+test("one-element permitted-scope arrays retain compatibility without widening authority", (t) => {
+  const fixture = buildSourceFixture();
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const skeleton = sourceManifestSkeleton();
+  skeleton.authorization_scopes.private_processing.permitted_scope = [
+    "private_processing",
+  ];
+  writeJson(fixture.manifestPath, skeleton);
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const finalized = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
+  assert.deepEqual(
+    finalized.authorization_scopes.private_processing.permitted_scope,
+    ["private_processing"],
+  );
 });
 
 test("approved scopes accept only the four admissible evidence bases", async (t) => {

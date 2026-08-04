@@ -166,11 +166,9 @@ function validateAuthorizationRecord(scope, record) {
       : [record.permitted_scope];
   if (
     permittedScopes !== null &&
-    (permittedScopes.length === 0 ||
-      permittedScopes.some((value) => !nonBlankString(value)) ||
-      !permittedScopes.includes(scope))
+    (permittedScopes.length !== 1 || permittedScopes[0] !== scope)
   ) {
-    authorizationError(scope, "permitted_scope", `must explicitly include ${scope}`);
+    authorizationError(scope, "permitted_scope", `must contain only ${scope}`);
   }
   if (approved && permittedScopes === null) {
     authorizationError(scope, "permitted_scope", "must be non-null when approved");
