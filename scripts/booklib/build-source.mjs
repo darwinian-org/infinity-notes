@@ -19,6 +19,30 @@ const AUTHORIZATION_SCOPES = [
   "derived_diagram_publication",
 ];
 
+const AUTHORIZATION_STATUSES = new Set([
+  "pending",
+  "approved",
+  "denied",
+  "expired",
+]);
+
+const ADMISSIBLE_EVIDENCE_BASES = new Set([
+  "documented_lawful_copy_user_or_organization_attestation",
+  "publisher_or_rightsholder_permission_or_license",
+  "documented_public_domain_or_open_license_basis",
+  "recorded_counsel_legal_or_fair_use_review",
+]);
+
+const EXPIRY_OR_REVIEW_FIELDS = [
+  "expires_at",
+  "expires_on",
+  "expiry_at",
+  "expiry_date",
+  "review_at",
+  "review_by",
+  "review_date",
+];
+
 const GOVERNANCE_FIELDS = [
   "handling",
   "constraints",
@@ -28,6 +52,167 @@ const GOVERNANCE_FIELDS = [
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function hasOwn(value, field) {
+  return Object.prototype.hasOwnProperty.call(value, field);
+}
+
+function authorizationError(scope, field, detail) {
+  throw new Error(`${scope} authorization ${field} ${detail}`);
+}
+
+function nonBlankString(value) {
+  return typeof value === "string" && Boolean(value.trim());
+}
+
+function meaningfulString(value) {
+  return nonBlankString(value) &&
+    !/^(?:unknown|pending|tbd|todo|invented|placeholder|none|n\/?a|not applicable|request(?:ed)?_to_process|file[_ ]possession)$/iu.test(
+      value.trim(),
+    );
+}
+
+function validateAuthorizationRecord(scope, record) {
+  const approved = record.status === "approved";
+  if (!hasOwn(record, "status") || !AUTHORIZATION_STATUSES.has(record.status)) {
+    authorizationError(scope, "status", "must be pending, approved, denied, or expired");
+  }
+
+  if (!hasOwn(record, "evidence_basis")) {
+    authorizationError(scope, "evidence_basis", "is required (explicit null is allowed while pending)");
+  }
+  if (
+    record.evidence_basis !== null &&
+    !ADMISSIBLE_EVIDENCE_BASES.has(record.evidence_basis)
+  ) {
+    authorizationError(scope, "evidence_basis", "is not an admissible evidence basis");
+  }
+  if (approved && record.evidence_basis === null) {
+    authorizationError(scope, "evidence_basis", "must be non-null when approved");
+  }
+
+  if (!hasOwn(record, "evidence_reference")) {
+    authorizationError(scope, "evidence_reference", "is required (explicit null is allowed while pending)");
+  }
+  if (
+    record.evidence_reference !== null &&
+    !meaningfulString(record.evidence_reference)
+  ) {
+    authorizationError(scope, "evidence_reference", "must be a meaningful non-placeholder string or null");
+  }
+  if (approved && record.evidence_reference === null) {
+    authorizationError(scope, "evidence_reference", "must be non-null when approved");
+  }
+
+  const actorField = hasOwn(record, "reviewer")
+    ? "reviewer"
+    : hasOwn(record, "authorizer")
+      ? "authorizer"
+      : null;
+  if (!actorField) {
+    authorizationError(scope, "reviewer_or_authorizer", "is required (explicit null is allowed while pending)");
+  }
+  const actor = actorField ? record[actorField] : null;
+  if (actor !== null && (typeof actor !== "object" || Array.isArray(actor))) {
+    authorizationError(scope, actorField, "must be an identity/role object or null");
+  }
+  if (actor !== null) {
+    if (!hasOwn(actor, "identity")) {
+      authorizationError(scope, `${actorField}_identity`, "is required");
+    }
+    if (actor.identity !== null && !meaningfulString(actor.identity)) {
+      authorizationError(scope, `${actorField}_identity`, "must be a meaningful non-placeholder string or null");
+    }
+    if (!hasOwn(actor, "role")) {
+      authorizationError(scope, `${actorField}_role`, "is required");
+    }
+    if (actor.role !== null && !meaningfulString(actor.role)) {
+      authorizationError(scope, `${actorField}_role`, "must be a meaningful non-placeholder string or null");
+    }
+    if (approved && actor.identity === null) {
+      authorizationError(scope, `${actorField}_identity`, "must be non-null when approved");
+    }
+    if (approved && actor.role === null) {
+      authorizationError(scope, `${actorField}_role`, "must be non-null when approved");
+    }
+  } else if (approved) {
+    authorizationError(scope, actorField, "must be non-null when approved");
+  }
+
+  if (!hasOwn(record, "confirmed_at")) {
+    authorizationError(scope, "confirmed_at", "is required (explicit null is allowed while pending)");
+  }
+  if (
+    record.confirmed_at !== null &&
+    (!nonBlankString(record.confirmed_at) || Number.isNaN(Date.parse(record.confirmed_at)))
+  ) {
+    authorizationError(scope, "confirmed_at", "must be a valid timestamp or null");
+  }
+  if (approved && record.confirmed_at === null) {
+    authorizationError(scope, "confirmed_at", "must be non-null when approved");
+  }
+  if (record.confirmed_at !== null && Date.parse(record.confirmed_at) > Date.now()) {
+    authorizationError(scope, "confirmed_at", "cannot be in the future");
+  }
+
+  if (!hasOwn(record, "permitted_scope")) {
+    authorizationError(scope, "permitted_scope", "is required (explicit null is allowed while pending)");
+  }
+  const permittedScopes = Array.isArray(record.permitted_scope)
+    ? record.permitted_scope
+    : record.permitted_scope === null
+      ? null
+      : [record.permitted_scope];
+  if (
+    permittedScopes !== null &&
+    (permittedScopes.length === 0 ||
+      permittedScopes.some((value) => !nonBlankString(value)) ||
+      !permittedScopes.includes(scope))
+  ) {
+    authorizationError(scope, "permitted_scope", `must explicitly include ${scope}`);
+  }
+  if (approved && permittedScopes === null) {
+    authorizationError(scope, "permitted_scope", "must be non-null when approved");
+  }
+
+  if (!hasOwn(record, "constraints")) {
+    authorizationError(scope, "constraints", "is required (explicit null is allowed while pending)");
+  }
+  if (
+    record.constraints !== null &&
+    !(
+      meaningfulString(record.constraints) ||
+      (Array.isArray(record.constraints) &&
+        record.constraints.length > 0 &&
+        record.constraints.every(meaningfulString))
+    )
+  ) {
+    authorizationError(scope, "constraints", "must contain one or more non-blank constraints or null");
+  }
+  if (approved && record.constraints === null) {
+    authorizationError(scope, "constraints", "must be non-null when approved");
+  }
+
+  const boundaryFields = EXPIRY_OR_REVIEW_FIELDS.filter((field) => hasOwn(record, field));
+  if (boundaryFields.length === 0) {
+    authorizationError(scope, "expiry_or_review_date", "is required (explicit null is allowed while pending)");
+  }
+  let nonNullBoundaryCount = 0;
+  for (const field of boundaryFields) {
+    const value = record[field];
+    if (value === null) continue;
+    nonNullBoundaryCount += 1;
+    if (!nonBlankString(value) || Number.isNaN(Date.parse(value))) {
+      authorizationError(scope, "expiry_or_review_date", `${field} must be a valid timestamp or null`);
+    }
+    if (approved && Date.parse(value) <= Date.now()) {
+      authorizationError(scope, "expiry_or_review_date", `${field} is expired`);
+    }
+  }
+  if (approved && nonNullBoundaryCount === 0) {
+    authorizationError(scope, "expiry_or_review_date", "must be non-null when approved");
+  }
 }
 
 function approvedManifestSkeleton(path) {
@@ -54,6 +239,7 @@ function approvedManifestSkeleton(path) {
     if (!record || typeof record !== "object" || Array.isArray(record)) {
       throw new Error(`authorization scope "${scope}" is missing`);
     }
+    validateAuthorizationRecord(scope, record);
   }
   for (const field of GOVERNANCE_FIELDS) {
     if (!(field in skeleton) || skeleton[field] === null) {
@@ -65,26 +251,6 @@ function approvedManifestSkeleton(path) {
     throw new Error(
       `private_processing authorization is ${String(privateProcessing.status ?? "missing")}; approved is required before source access`,
     );
-  }
-  const expirationField = [
-    "expires_at",
-    "expires_on",
-    "expiry_at",
-    "expiry_date",
-    "review_at",
-    "review_by",
-    "review_date",
-  ].find((field) => privateProcessing[field] !== undefined);
-  if (expirationField && privateProcessing[expirationField] !== null) {
-    const expiration = Date.parse(privateProcessing[expirationField]);
-    if (Number.isNaN(expiration)) {
-      throw new Error(
-        `private_processing authorization has invalid ${expirationField}`,
-      );
-    }
-    if (expiration <= Date.now()) {
-      throw new Error("private_processing authorization is expired");
-    }
   }
   return skeleton;
 }

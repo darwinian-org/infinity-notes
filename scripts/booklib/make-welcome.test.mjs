@@ -37,21 +37,31 @@ const AUTHORIZATION_SCOPES = [
   "derived_diagram_publication",
 ];
 
+const ADMISSIBLE_EVIDENCE_BASES = [
+  "documented_lawful_copy_user_or_organization_attestation",
+  "publisher_or_rightsholder_permission_or_license",
+  "documented_public_domain_or_open_license_basis",
+  "recorded_counsel_legal_or_fair_use_review",
+];
+
 function authorizationRecord(scope, status = "pending") {
+  const approved = status === "approved";
   return {
     status,
-    evidence_basis: status === "approved"
-      ? "documented_user_or_organization_attestation"
-      : "pending_review",
-    evidence_reference: `fixture://authorization/${scope}`,
-    reviewer: {
-      identity: "Synthetic Rights Reviewer",
-      role: "rights reviewer",
-    },
-    confirmed_at: "2026-08-02T00:00:00.000Z",
-    permitted_scope: scope,
-    constraints: [`${scope} remains bound to the reviewed synthetic fixture.`],
-    expires_at: "2999-01-01T00:00:00.000Z",
+    evidence_basis: approved ? ADMISSIBLE_EVIDENCE_BASES[0] : null,
+    evidence_reference: approved ? `fixture://authorization/${scope}` : null,
+    reviewer: approved
+      ? {
+        identity: "Synthetic Rights Reviewer",
+        role: "rights reviewer",
+      }
+      : null,
+    confirmed_at: approved ? "2026-08-02T00:00:00.000Z" : null,
+    permitted_scope: approved ? scope : null,
+    constraints: approved
+      ? [`${scope} remains bound to the reviewed synthetic fixture.`]
+      : null,
+    expires_at: approved ? "2999-01-01T00:00:00.000Z" : null,
   };
 }
 
@@ -479,6 +489,146 @@ test("source build requires every canonical authorization scope", async (t) => {
       assert.equal(existsSync(join(fixture.build, "source-private")), false);
     });
   }
+});
+
+test("source authorization records fail closed on every missing or invalid field", async (t) => {
+  const cases = [
+    ["missing status", (record) => delete record.status, "status"],
+    ["invented status", (record) => { record.status = "granted"; }, "status"],
+    ["missing evidence basis", (record) => delete record.evidence_basis, "evidence_basis"],
+    ["null approved evidence basis", (record) => { record.evidence_basis = null; }, "evidence_basis"],
+    ["blank evidence basis", (record) => { record.evidence_basis = " "; }, "evidence_basis"],
+    ["invented evidence basis", (record) => { record.evidence_basis = "file_possession"; }, "evidence_basis"],
+    ["missing evidence reference", (record) => delete record.evidence_reference, "evidence_reference"],
+    ["null approved evidence reference", (record) => { record.evidence_reference = null; }, "evidence_reference"],
+    ["blank evidence reference", (record) => { record.evidence_reference = "\t"; }, "evidence_reference"],
+    ["invented evidence reference", (record) => { record.evidence_reference = "invented"; }, "evidence_reference"],
+    ["missing reviewer", (record) => delete record.reviewer, "reviewer"],
+    ["null approved reviewer", (record) => { record.reviewer = null; }, "reviewer"],
+    ["missing reviewer identity", (record) => delete record.reviewer.identity, "identity"],
+    ["blank reviewer identity", (record) => { record.reviewer.identity = " "; }, "identity"],
+    ["placeholder reviewer identity", (record) => { record.reviewer.identity = "unknown"; }, "identity"],
+    ["missing reviewer role", (record) => delete record.reviewer.role, "role"],
+    ["blank reviewer role", (record) => { record.reviewer.role = ""; }, "role"],
+    ["placeholder reviewer role", (record) => { record.reviewer.role = "TBD"; }, "role"],
+    ["missing confirmation time", (record) => delete record.confirmed_at, "confirmed_at"],
+    ["null approved confirmation time", (record) => { record.confirmed_at = null; }, "confirmed_at"],
+    ["invalid confirmation time", (record) => { record.confirmed_at = "not-a-time"; }, "confirmed_at"],
+    ["future confirmation time", (record) => { record.confirmed_at = "2999-01-01T00:00:00.000Z"; }, "confirmed_at"],
+    ["missing permitted scope", (record) => delete record.permitted_scope, "permitted_scope"],
+    ["null approved permitted scope", (record) => { record.permitted_scope = null; }, "permitted_scope"],
+    ["blank permitted scope", (record) => { record.permitted_scope = " "; }, "permitted_scope"],
+    ["wrong permitted scope", (record) => { record.permitted_scope = "quotation_publication"; }, "permitted_scope"],
+    ["missing constraints", (record) => delete record.constraints, "constraints"],
+    ["null approved constraints", (record) => { record.constraints = null; }, "constraints"],
+    ["empty constraints", (record) => { record.constraints = []; }, "constraints"],
+    ["blank constraints", (record) => { record.constraints = [" "]; }, "constraints"],
+    ["placeholder constraints", (record) => { record.constraints = ["pending"]; }, "constraints"],
+    ["missing expiry or review date", (record) => delete record.expires_at, "expiry_or_review_date"],
+    ["null approved expiry or review date", (record) => { record.expires_at = null; }, "expiry_or_review_date"],
+    ["invalid expiry or review date", (record) => { record.expires_at = "not-a-time"; }, "expiry_or_review_date"],
+  ];
+
+  for (const [label, update, field] of cases) {
+    await t.test(label, () => {
+      const fixture = buildSourceFixture({ sourceExists: false });
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      update(skeleton.authorization_scopes.private_processing);
+      writeJson(fixture.manifestPath, skeleton);
+      const before = readFileSync(fixture.manifestPath, "utf8");
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(
+        result.stderr,
+        new RegExp(`private_processing.*${field}`, "i"),
+      );
+      assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
+      assert.equal(readFileSync(fixture.manifestPath, "utf8"), before);
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("field-level authorization validation applies to all four scopes", async (t) => {
+  for (const scope of AUTHORIZATION_SCOPES) {
+    await t.test(scope, () => {
+      const fixture = buildSourceFixture({ sourceExists: false });
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      const record = skeleton.authorization_scopes[scope];
+      record.evidence_reference = " ";
+      writeJson(fixture.manifestPath, skeleton);
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(
+        result.stderr,
+        new RegExp(`${scope}.*evidence_reference`, "i"),
+      );
+      assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
+    });
+  }
+});
+
+test("approved scopes accept only the four admissible evidence bases", async (t) => {
+  for (const evidenceBasis of ADMISSIBLE_EVIDENCE_BASES) {
+    await t.test(evidenceBasis, () => {
+      const fixture = buildSourceFixture();
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const skeleton = sourceManifestSkeleton();
+      skeleton.authorization_scopes.private_processing.evidence_basis = evidenceBasis;
+      writeJson(fixture.manifestPath, skeleton);
+
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.equal(result.status, 0, result.stderr);
+    });
+  }
+});
+
+test("pending publication scopes require explicit null fields and stay pending", (t) => {
+  const fixture = buildSourceFixture();
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const skeleton = sourceManifestSkeleton();
+  writeJson(fixture.manifestPath, skeleton);
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const finalized = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
+  for (const scope of AUTHORIZATION_SCOPES.slice(1)) {
+    assert.deepEqual(
+      finalized.authorization_scopes[scope],
+      authorizationRecord(scope, "pending"),
+    );
+  }
+});
+
+test("an approved publication scope also requires complete admissible evidence", (t) => {
+  const fixture = buildSourceFixture({ sourceExists: false });
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const skeleton = sourceManifestSkeleton();
+  skeleton.authorization_scopes.quotation_publication = authorizationRecord(
+    "quotation_publication",
+    "approved",
+  );
+  skeleton.authorization_scopes.quotation_publication.evidence_basis = "request_to_process";
+  writeJson(fixture.manifestPath, skeleton);
+
+  const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /quotation_publication.*evidence_basis/i);
+  assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
 });
 
 test("source build requires reviewed handling and intended-use records", async (t) => {
