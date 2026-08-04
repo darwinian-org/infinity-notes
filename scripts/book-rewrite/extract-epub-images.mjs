@@ -310,6 +310,11 @@ function suspiciousImageSyntax(content, images) {
   const ranges = images.map((image) => [image.index, image.end]);
   for (const match of visible.matchAll(/(^|[^\\])!\[/gm)) {
     const index = match.index + match[0].length - 2;
+    if (
+      /^!\[\d+\]/u.test(visible.slice(index)) &&
+      index > 0 &&
+      /\S/u.test(visible[index - 1])
+    ) continue;
     if (!ranges.some(([start, end]) => index >= start && index < end)) {
       return `malformed image syntax at line ${lineNumber(content, index)}`;
     }

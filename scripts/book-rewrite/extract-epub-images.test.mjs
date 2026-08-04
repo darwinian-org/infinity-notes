@@ -559,6 +559,34 @@ epub_member: chapter.xhtml
   }
 });
 
+test("does not mistake exclamation-mark footnote citations for images", async () => {
+  const f = await fixture({
+    members: { "image.png": png() },
+    sources: {
+      "chapter.md": "# Chapter\n\n![Figure](image.png)\n\nThat is what I call it![13]\n",
+    },
+  });
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(readFileSync(f.output, "utf8"));
+  assert.equal(manifest.asset_count, 1);
+  assert.equal(manifest.occurrence_count, 1);
+});
+
+test("still rejects a standalone numeric image alt without a target", async () => {
+  const f = await fixture({
+    members: { "image.png": png() },
+    sources: {
+      "chapter.md": "# Chapter\n\n![Figure](image.png)\n\n![13]\n",
+    },
+  });
+
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /malformed image syntax/i);
+});
+
 test("rejects prohibited references after URI decoding", async () => {
   for (const [encoded, member, expected] of [
     ["image.png%23figure", "image.png#figure", /fragment|html/i],
