@@ -47,9 +47,16 @@ const ADMISSIBLE_EVIDENCE_BASES = [
   "recorded_counsel_legal_or_fair_use_review",
 ];
 
-function authorizationRecord(scope, status = "pending") {
+function authorizationRecord(
+  scope,
+  status = "pending",
+  { candidateId = "source-v1", candidatePath = "/synthetic/source-v1.epub" } = {},
+) {
   const approved = status === "approved";
   return {
+    authorization_id: `auth-${candidateId}-${scope}`,
+    candidate_id: candidateId,
+    candidate_path: candidatePath,
     status,
     evidence_basis: approved ? ADMISSIBLE_EVIDENCE_BASES[0] : null,
     evidence_reference: approved ? `fixture://authorization/${scope}` : null,
@@ -92,59 +99,120 @@ function sourceIdentity({
   presentationId = "synthetic",
   candidatePath,
   candidateBytes = SYNTHETIC_CANDIDATE_BYTES,
+  candidates,
   sourceRoot,
-  chapters = [{ file: "one.md", bytes: SYNTHETIC_SOURCE_BYTES }],
+  chapters,
 }) {
-  const canonicalCandidatePath = candidatePath
-    ? realpathSync(candidatePath)
-    : candidatePath;
   const canonicalSourceRoot = sourceRoot ? realpathSync(sourceRoot) : sourceRoot;
-  const candidate = {
-    identity: "synthetic-fixture-source",
-    path: canonicalCandidatePath,
-    bytes: Buffer.byteLength(candidateBytes),
-    sha256: sha256(candidateBytes),
-  };
-  const normalizedFiles = chapters.map((chapter) => ({
+  const candidateInputs = candidates ?? [{
+    id: "source-v1",
+    order: 1,
+    volume: "Volume 1",
+    edition: {
+      title: "Synthetic Book",
+      publisher: "Fixture Press",
+      year: 2026,
+      language: "en",
+    },
+    path: candidatePath,
+    bytes: candidateBytes,
+  }];
+  const candidateRecords = candidateInputs.map((candidate, index) => ({
+    id: candidate.id ?? `source-v${index + 1}`,
+    order: candidate.order ?? index + 1,
+    volume: candidate.volume ?? `Volume ${index + 1}`,
+    edition: candidate.edition ?? {
+      title: "Synthetic Book",
+      publisher: "Fixture Press",
+      year: 2026,
+      language: "en",
+    },
+    path: candidate.path ? realpathSync(candidate.path) : candidate.path,
+    bytes: Buffer.byteLength(candidate.bytes),
+    sha256: sha256(candidate.bytes),
+  }));
+  const chapterInputs = chapters ?? candidateRecords.map((candidate, index) => ({
+    source_unit_id: `${candidate.id}-unit-001`,
+    file: candidateRecords.length === 1 ? "one.md" : `v${index + 1}-one.md`,
+    bytes: SYNTHETIC_SOURCE_BYTES.replace("source", `${candidate.volume} source`),
+    candidate_id: candidate.id,
+    volume: candidate.volume,
+  }));
+  const normalizedFiles = chapterInputs.map((chapter, index) => ({
+    source_unit_id: chapter.source_unit_id ?? `source-v1-unit-${String(index + 1).padStart(3, "0")}`,
+    order: index + 1,
     path: chapter.file,
     bytes: Buffer.byteLength(chapter.bytes),
     sha256: sha256(chapter.bytes),
+    candidate_id: chapter.candidate_id ?? candidateRecords[0].id,
+    volume: chapter.volume ?? candidateRecords[0].volume,
+    classification: chapter.classification ?? "substantive",
   }));
   const normalizedSource = {
     root: canonicalSourceRoot,
-    candidate_identity: candidate.identity,
-    candidate_sha256: candidate.sha256,
-    corpus_sha256: corpusSha256(chapters.map((chapter) => ({
+    candidates: structuredClone(candidateRecords),
+    corpus_sha256: corpusSha256(chapterInputs.map((chapter) => ({
       path: chapter.file,
       bytes: Buffer.from(chapter.bytes),
     }))),
-    file_count: chapters.length,
+    file_count: chapterInputs.length,
+    units: normalizedFiles,
   };
   return {
     presentationId,
-    candidate,
+    candidates: candidateRecords,
+    candidate: candidateRecords[0],
+    candidateBindings: structuredClone(candidateRecords),
+    extraction: {
+      status: "validated",
+      tool: {
+        name: "Synthetic Fixture Extractor",
+        version: "1.0.0",
+      },
+      rules: ["Preserve ordered normalized text units without substantive omission."],
+      validation: {
+        outcome: "passed",
+        archive_test: "passed",
+        evidence_reference: "fixture://extraction/validated",
+        reviewer: {
+          identity: "Synthetic Extraction Reviewer",
+          role: "extraction reviewer",
+        },
+        validated_at: "2026-08-03T00:00:00.000Z",
+      },
+      normalized_source: normalizedSource,
+    },
     normalizedSource,
     normalizedFiles,
   };
 }
 
-function sourceManifestSkeleton(identity) {
+function sourceManifest(identity, stage = "extraction_validated") {
+  const preExtraction = stage === "pre-extraction";
   return {
-    schema_version: 1,
-    stage: "pre-extraction",
-    candidate: identity.candidate,
+    schema_version: 2,
+    stage,
+    candidates: identity.candidates.map((candidate) => ({
+      ...structuredClone(candidate),
+      bytes: preExtraction ? null : candidate.bytes,
+      sha256: preExtraction ? null : candidate.sha256,
+      authorization_scopes: Object.fromEntries(
+        AUTHORIZATION_SCOPES.map((scope) => [
+          scope,
+          authorizationRecord(
+            scope,
+            scope === "private_processing" ? "approved" : "pending",
+            { candidateId: candidate.id, candidatePath: candidate.path },
+          ),
+        ]),
+      ),
+    })),
     presentation_id: identity.presentationId,
     edition: {
       title: "Synthetic Book",
       volume: "single volume",
       language: "en",
     },
-    authorization_scopes: Object.fromEntries(
-      AUTHORIZATION_SCOPES.map((scope) => [
-        scope,
-        authorizationRecord(scope, scope === "private_processing" ? "approved" : "pending"),
-      ]),
-    ),
     handling: {
       text_quotations: {
         constraints: ["Preserve exact evidence; publication remains separately gated.\nNo inferred grant."],
@@ -175,7 +243,15 @@ function sourceManifestSkeleton(identity) {
       },
     },
     normalization_target: "book-build/source-private",
-    normalized_source: identity.normalizedSource,
+    extraction: preExtraction
+      ? {
+        status: "pending",
+        tool: null,
+        rules: null,
+        validation: null,
+        normalized_source: null,
+      }
+      : structuredClone(identity.extraction),
     generated_at: null,
     source_root: null,
     corpus_sha256: null,
@@ -185,17 +261,53 @@ function sourceManifestSkeleton(identity) {
   };
 }
 
-function buildSourceFixture({ sourceExists = true } = {}) {
+function extractionValidatedManifest(identity) {
+  return sourceManifest(identity, "extraction_validated");
+}
+
+function preExtractionManifest(identity) {
+  return sourceManifest(identity, "pre-extraction");
+}
+
+function buildSourceFixture({ sourceExists = true, candidateCount = 1 } = {}) {
   const root = mkdtempSync(join(tmpdir(), "booklib-authorized-source-"));
   const book = join(root, "book");
   const build = join(book, "book-build");
   const extracted = join(root, "synthetic-extracted");
-  const candidate = join(root, "synthetic-candidate.bin");
   mkdirSync(build, { recursive: true });
   mkdirSync(extracted);
-  writeFileSync(candidate, SYNTHETIC_CANDIDATE_BYTES);
-  if (sourceExists) writeFileSync(join(extracted, "one.md"), SYNTHETIC_SOURCE_BYTES);
-  const identity = sourceIdentity({ candidatePath: candidate, sourceRoot: extracted });
+  const candidates = Array.from({ length: candidateCount }, (_, index) => {
+    const order = index + 1;
+    const path = join(root, `synthetic-candidate-v${order}.bin`);
+    const bytes = `Synthetic reviewed candidate Volume ${order} bytes.\n`;
+    writeFileSync(path, bytes);
+    return {
+      id: `source-v${order}`,
+      order,
+      volume: `Volume ${order}`,
+      edition: {
+        title: "Synthetic Book",
+        publisher: "Fixture Press",
+        year: 2026,
+        language: "en",
+      },
+      path,
+      bytes,
+    };
+  });
+  const chapterInputs = candidates.map((candidate, index) => ({
+    source_unit_id: `${candidate.id}-unit-001`,
+    file: candidateCount === 1 ? "one.md" : `v${index + 1}-one.md`,
+    bytes: SYNTHETIC_SOURCE_BYTES.replace("source", `${candidate.volume} source`),
+    candidate_id: candidate.id,
+    volume: candidate.volume,
+  }));
+  if (sourceExists) {
+    for (const chapter of chapterInputs) {
+      writeFileSync(join(extracted, chapter.file), chapter.bytes);
+    }
+  }
+  const identity = sourceIdentity({ candidates, sourceRoot: extracted, chapters: chapterInputs });
   writeJson(join(book, "meta.json"), {
     id: identity.presentationId,
     title: "Synthetic Book",
@@ -204,27 +316,33 @@ function buildSourceFixture({ sourceExists = true } = {}) {
   });
   writeJson(join(build, "chapters.json"), {
     presentation_id: identity.presentationId,
-    candidate: identity.candidate,
-    normalized_source: identity.normalizedSource,
+    candidates: identity.candidateBindings,
+    extraction: identity.extraction,
     normalization_target: "book-build/source-private",
     source_root: identity.normalizedSource.root,
     frozen_at: "2026-08-03T00:00:00.000Z",
-    chapters: [{
-      file: "one.md",
-      bytes: identity.normalizedFiles[0].bytes,
-      sha256: identity.normalizedFiles[0].sha256,
-      chapter_index: 1,
-      title: "One",
-      slug: "book_001_one",
-      classification: "substantive",
-    }],
+    chapters: identity.normalizedFiles.map((unit, index) => ({
+      source_unit_id: unit.source_unit_id,
+      file: unit.path,
+      bytes: unit.bytes,
+      sha256: unit.sha256,
+      candidate_id: unit.candidate_id,
+      volume: unit.volume,
+      chapter_index: index + 1,
+      title: candidateCount === 1 ? "One" : `${unit.volume} One`,
+      slug: candidateCount === 1
+        ? "book_001_one"
+        : `book_${String(index + 1).padStart(3, "0")}_v${index + 1}_one`,
+      classification: unit.classification,
+    })),
   });
   return {
     root,
     book,
     build,
     extracted,
-    candidate,
+    candidate: candidates[0].path,
+    candidates: candidates.map((candidate) => candidate.path),
     identity,
     manifestPath: join(build, "source-manifest.json"),
   };
@@ -607,15 +725,18 @@ test("builds a deterministic private source and prepares complete current config
     title: "Synthetic Book",
     author: "Author",
     presentation_id: identity.presentationId,
-    candidate: identity.candidate,
-    normalized_source: identity.normalizedSource,
+    candidates: identity.candidateBindings,
+    extraction: identity.extraction,
     normalization_target: "book-build/source-private",
     source_root: identity.normalizedSource.root,
     frozen_at: "2026-08-03T00:00:00.000Z",
     chapters: [{
+      source_unit_id: identity.normalizedFiles[0].source_unit_id,
       file: "one.md",
       bytes: identity.normalizedFiles[0].bytes,
       sha256: identity.normalizedFiles[0].sha256,
+      candidate_id: identity.normalizedFiles[0].candidate_id,
+      volume: identity.normalizedFiles[0].volume,
       chapter_index: 1,
       title: "One",
       slug: "book_001_one",
@@ -624,7 +745,7 @@ test("builds a deterministic private source and prepares complete current config
   });
   writeJson(
     join(book, "book-build", "source-manifest.json"),
-    sourceManifestSkeleton(identity),
+    extractionValidatedManifest(identity),
   );
 
   const first = spawnSync(process.execPath, [buildSourceScript, book], {
@@ -694,6 +815,169 @@ test("source build requires a pre-extraction manifest skeleton before source acc
   assert.equal(existsSync(join(fixture.build, "source-private")), false);
 });
 
+test("source lifecycle blocks pre-extraction and incomplete validated states before reads", async (t) => {
+  const cases = [
+    ["pre-extraction pending", (fixture) => preExtractionManifest(fixture.identity), /stage.*pre-extraction.*extraction_validated/i],
+    ["pre-extraction foreknowledge", (fixture) => {
+      const manifest = preExtractionManifest(fixture.identity);
+      manifest.candidates[0].bytes = fixture.identity.candidates[0].bytes;
+      manifest.candidates[0].sha256 = fixture.identity.candidates[0].sha256;
+      manifest.extraction = structuredClone(fixture.identity.extraction);
+      return manifest;
+    }, /stage.*pre-extraction.*extraction_validated/i],
+    ["unsupported stage", (fixture) => {
+      const manifest = extractionValidatedManifest(fixture.identity);
+      manifest.stage = "extracting";
+      return manifest;
+    }, /unsupported source manifest stage/i],
+    ["validated without extraction evidence", (fixture) => {
+      const manifest = extractionValidatedManifest(fixture.identity);
+      manifest.extraction.validation = null;
+      return manifest;
+    }, /extraction\.validation/i],
+    ["finalized without frozen inputs", (fixture) => {
+      const manifest = extractionValidatedManifest(fixture.identity);
+      manifest.stage = "finalized";
+      manifest.extraction.normalized_source = null;
+      return manifest;
+    }, /finalized.*normalized_source/i],
+    ["finalized without prior deterministic output", (fixture) => {
+      const manifest = extractionValidatedManifest(fixture.identity);
+      manifest.stage = "finalized";
+      return manifest;
+    }, /finalized.*generated_at/i],
+  ];
+
+  for (const [label, manifestFor, expected] of cases) {
+    await t.test(label, () => {
+      const fixture = buildSourceFixture({ sourceExists: false });
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      writeJson(fixture.manifestPath, manifestFor(fixture));
+      const before = readFileSync(fixture.manifestPath, "utf8");
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, expected);
+      assert.doesNotMatch(result.stderr, /ENOENT|one\.md/i);
+      assert.equal(readFileSync(fixture.manifestPath, "utf8"), before);
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
+test("builds and deterministically reruns one presentation from two ordered volumes", (t) => {
+  const fixture = buildSourceFixture({ candidateCount: 2 });
+  t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+  const reviewed = extractionValidatedManifest(fixture.identity);
+  writeJson(fixture.manifestPath, reviewed);
+
+  const first = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.equal(first.status, 0, first.stderr);
+  const firstBytes = readFileSync(fixture.manifestPath, "utf8");
+  const finalized = JSON.parse(firstBytes);
+  assert.equal(finalized.schema_version, 2);
+  assert.equal(finalized.stage, "finalized");
+  assert.deepEqual(finalized.candidates.map(({ id, order, volume }) => ({ id, order, volume })), [
+    { id: "source-v1", order: 1, volume: "Volume 1" },
+    { id: "source-v2", order: 2, volume: "Volume 2" },
+  ]);
+  assert.deepEqual(finalized.files.map(({ candidate_id, volume }) => ({ candidate_id, volume })), [
+    { candidate_id: "source-v1", volume: "Volume 1" },
+    { candidate_id: "source-v2", volume: "Volume 2" },
+  ]);
+  for (const field of [
+    "candidates",
+    "handling",
+    "constraints",
+    "intended_transformations",
+    "intended_publication",
+    "normalization_target",
+    "extraction",
+  ]) {
+    assert.deepEqual(finalized[field], reviewed[field]);
+  }
+
+  const second = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.equal(second.status, 0, second.stderr);
+  assert.equal(readFileSync(fixture.manifestPath, "utf8"), firstBytes);
+
+  const drifted = JSON.parse(firstBytes);
+  drifted.files[0].sha256 = "0".repeat(64);
+  writeJson(fixture.manifestPath, drifted);
+  const driftedBytes = readFileSync(fixture.manifestPath, "utf8");
+  const rejected = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+    encoding: "utf8",
+  });
+  assert.notEqual(rejected.status, 0);
+  assert.match(rejected.stderr, /finalized.*deterministic rerun output/i);
+  assert.equal(readFileSync(fixture.manifestPath, "utf8"), driftedBytes);
+});
+
+test("multi-source bindings reject candidate, authorization, and unit ambiguity", async (t) => {
+  const cases = [
+    ["duplicate candidate id", ({ manifest }) => { manifest.candidates[1].id = manifest.candidates[0].id; }, /duplicate candidate id/i],
+    ["candidate order mismatch", ({ manifest }) => { manifest.candidates[1].order = 1; }, /candidate order/i],
+    ["candidate volume mismatch", ({ spec }) => { spec.candidates[1].volume = "Volume X"; }, /candidate.*volume.*mismatch/i],
+    ["candidate fingerprint mismatch", ({ spec }) => { spec.candidates[1].sha256 = "0".repeat(64); }, /candidate.*sha256.*mismatch/i],
+    ["reused volume approval", ({ manifest }) => {
+      manifest.candidates[1].authorization_scopes.private_processing = structuredClone(
+        manifest.candidates[0].authorization_scopes.private_processing,
+      );
+    }, /source-v2.*private_processing.*candidate_id|authorization.*reused/i],
+    ["reused authorization id", ({ manifest }) => {
+      manifest.candidates[1].authorization_scopes.private_processing.authorization_id =
+        manifest.candidates[0].authorization_scopes.private_processing.authorization_id;
+    }, /authorization_id.*reused/i],
+    ["pending second-volume approval", ({ manifest }) => {
+      manifest.candidates[1].authorization_scopes.private_processing.status = "pending";
+    }, /source-v2.*private_processing.*pending/i],
+    ["unknown unit candidate", ({ manifest, spec }) => {
+      manifest.extraction.normalized_source.units[1].candidate_id = "source-v3";
+      spec.extraction.normalized_source.units[1].candidate_id = "source-v3";
+      spec.chapters[1].candidate_id = "source-v3";
+    }, /unknown candidate.*source-v3/i],
+    ["unreferenced candidate", ({ manifest, spec }) => {
+      manifest.extraction.normalized_source.units.splice(1, 1);
+      manifest.extraction.normalized_source.file_count = 1;
+      spec.extraction.normalized_source.units.splice(1, 1);
+      spec.extraction.normalized_source.file_count = 1;
+      spec.chapters.splice(1, 1);
+    }, /candidate.*source-v2.*no normalized unit/i],
+    ["ambiguous source unit", ({ manifest, spec }) => {
+      manifest.extraction.normalized_source.units[1].source_unit_id =
+        manifest.extraction.normalized_source.units[0].source_unit_id;
+      spec.extraction.normalized_source.units[1].source_unit_id =
+        spec.extraction.normalized_source.units[0].source_unit_id;
+      spec.chapters[1].source_unit_id = spec.chapters[0].source_unit_id;
+    }, /duplicate source_unit_id/i],
+  ];
+
+  for (const [label, mutate, expected] of cases) {
+    await t.test(label, () => {
+      const fixture = buildSourceFixture({ sourceExists: false, candidateCount: 2 });
+      t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
+      const manifest = extractionValidatedManifest(fixture.identity);
+      const specPath = join(fixture.build, "chapters.json");
+      const spec = JSON.parse(readFileSync(specPath, "utf8"));
+      mutate({ fixture, manifest, spec });
+      writeJson(fixture.manifestPath, manifest);
+      writeJson(specPath, spec);
+      const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
+        encoding: "utf8",
+      });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, expected);
+      assert.doesNotMatch(result.stderr, /ENOENT|v[12]-one\.md/i);
+      assert.equal(existsSync(join(fixture.build, "source-private")), false);
+    });
+  }
+});
+
 test("source build rejects missing, pending, denied, and expired private approval", async (t) => {
   const cases = [
     {
@@ -730,8 +1014,8 @@ test("source build rejects missing, pending, denied, and expired private approva
     await t.test(entry.label, () => {
       const fixture = buildSourceFixture();
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
-      entry.update(skeleton.authorization_scopes);
+      const skeleton = extractionValidatedManifest(fixture.identity);
+      entry.update(skeleton.candidates[0].authorization_scopes);
       writeJson(fixture.manifestPath, skeleton);
       const before = readFileSync(fixture.manifestPath, "utf8");
 
@@ -749,8 +1033,8 @@ test("source build rejects missing, pending, denied, and expired private approva
 test("authorization is checked before attempting to read missing source bytes", (t) => {
   const fixture = buildSourceFixture({ sourceExists: false });
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  const skeleton = sourceManifestSkeleton(fixture.identity);
-  skeleton.authorization_scopes.private_processing.status = "pending";
+  const skeleton = extractionValidatedManifest(fixture.identity);
+  skeleton.candidates[0].authorization_scopes.private_processing.status = "pending";
   writeJson(fixture.manifestPath, skeleton);
 
   const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -766,8 +1050,8 @@ test("source build requires every canonical authorization scope", async (t) => {
     await t.test(missingScope, () => {
       const fixture = buildSourceFixture();
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
-      delete skeleton.authorization_scopes[missingScope];
+      const skeleton = extractionValidatedManifest(fixture.identity);
+      delete skeleton.candidates[0].authorization_scopes[missingScope];
       writeJson(fixture.manifestPath, skeleton);
 
       const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -830,8 +1114,8 @@ test("source authorization records fail closed on every missing or invalid field
     await t.test(label, () => {
       const fixture = buildSourceFixture({ sourceExists: false });
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
-      update(skeleton.authorization_scopes.private_processing);
+      const skeleton = extractionValidatedManifest(fixture.identity);
+      update(skeleton.candidates[0].authorization_scopes.private_processing);
       writeJson(fixture.manifestPath, skeleton);
       const before = readFileSync(fixture.manifestPath, "utf8");
 
@@ -855,8 +1139,8 @@ test("field-level authorization validation applies to all four scopes", async (t
     await t.test(scope, () => {
       const fixture = buildSourceFixture({ sourceExists: false });
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
-      const record = skeleton.authorization_scopes[scope];
+      const skeleton = extractionValidatedManifest(fixture.identity);
+      const record = skeleton.candidates[0].authorization_scopes[scope];
       record.evidence_reference = " ";
       writeJson(fixture.manifestPath, skeleton);
 
@@ -880,8 +1164,8 @@ test("each authorization record rejects scope bleed before source access", async
     await t.test(scope, () => {
       const fixture = buildSourceFixture({ sourceExists: false });
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
-      skeleton.authorization_scopes[scope].permitted_scope = [
+      const skeleton = extractionValidatedManifest(fixture.identity);
+      skeleton.candidates[0].authorization_scopes[scope].permitted_scope = [
         scope,
         neighboringScope,
       ];
@@ -903,12 +1187,16 @@ test("each authorization record rejects scope bleed before source access", async
 test("an approved publication record cannot authorize a neighboring scope", (t) => {
   const fixture = buildSourceFixture({ sourceExists: false });
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  const skeleton = sourceManifestSkeleton(fixture.identity);
-  skeleton.authorization_scopes.quotation_publication = authorizationRecord(
+  const skeleton = extractionValidatedManifest(fixture.identity);
+  skeleton.candidates[0].authorization_scopes.quotation_publication = authorizationRecord(
     "quotation_publication",
     "approved",
+    {
+      candidateId: skeleton.candidates[0].id,
+      candidatePath: skeleton.candidates[0].path,
+    },
   );
-  skeleton.authorization_scopes.quotation_publication.permitted_scope = [
+  skeleton.candidates[0].authorization_scopes.quotation_publication.permitted_scope = [
     "quotation_publication",
     "source_visual_publication",
   ];
@@ -925,8 +1213,8 @@ test("an approved publication record cannot authorize a neighboring scope", (t) 
 test("one-element permitted-scope arrays retain compatibility without widening authority", (t) => {
   const fixture = buildSourceFixture();
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  const skeleton = sourceManifestSkeleton(fixture.identity);
-  skeleton.authorization_scopes.private_processing.permitted_scope = [
+  const skeleton = extractionValidatedManifest(fixture.identity);
+  skeleton.candidates[0].authorization_scopes.private_processing.permitted_scope = [
     "private_processing",
   ];
   writeJson(fixture.manifestPath, skeleton);
@@ -937,7 +1225,7 @@ test("one-element permitted-scope arrays retain compatibility without widening a
   assert.equal(result.status, 0, result.stderr);
   const finalized = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
   assert.deepEqual(
-    finalized.authorization_scopes.private_processing.permitted_scope,
+    finalized.candidates[0].authorization_scopes.private_processing.permitted_scope,
     ["private_processing"],
   );
 });
@@ -947,8 +1235,8 @@ test("approved scopes accept only the four admissible evidence bases", async (t)
     await t.test(evidenceBasis, () => {
       const fixture = buildSourceFixture();
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
-      skeleton.authorization_scopes.private_processing.evidence_basis = evidenceBasis;
+      const skeleton = extractionValidatedManifest(fixture.identity);
+      skeleton.candidates[0].authorization_scopes.private_processing.evidence_basis = evidenceBasis;
       writeJson(fixture.manifestPath, skeleton);
 
       const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -962,7 +1250,7 @@ test("approved scopes accept only the four admissible evidence bases", async (t)
 test("pending publication scopes require explicit null fields and stay pending", (t) => {
   const fixture = buildSourceFixture();
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  const skeleton = sourceManifestSkeleton(fixture.identity);
+  const skeleton = extractionValidatedManifest(fixture.identity);
   writeJson(fixture.manifestPath, skeleton);
 
   const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -972,8 +1260,11 @@ test("pending publication scopes require explicit null fields and stay pending",
   const finalized = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
   for (const scope of AUTHORIZATION_SCOPES.slice(1)) {
     assert.deepEqual(
-      finalized.authorization_scopes[scope],
-      authorizationRecord(scope, "pending"),
+      finalized.candidates[0].authorization_scopes[scope],
+      authorizationRecord(scope, "pending", {
+        candidateId: finalized.candidates[0].id,
+        candidatePath: finalized.candidates[0].path,
+      }),
     );
   }
 });
@@ -981,12 +1272,16 @@ test("pending publication scopes require explicit null fields and stay pending",
 test("an approved publication scope also requires complete admissible evidence", (t) => {
   const fixture = buildSourceFixture({ sourceExists: false });
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  const skeleton = sourceManifestSkeleton(fixture.identity);
-  skeleton.authorization_scopes.quotation_publication = authorizationRecord(
+  const skeleton = extractionValidatedManifest(fixture.identity);
+  skeleton.candidates[0].authorization_scopes.quotation_publication = authorizationRecord(
     "quotation_publication",
     "approved",
+    {
+      candidateId: skeleton.candidates[0].id,
+      candidatePath: skeleton.candidates[0].path,
+    },
   );
-  skeleton.authorization_scopes.quotation_publication.evidence_basis = "request_to_process";
+  skeleton.candidates[0].authorization_scopes.quotation_publication.evidence_basis = "request_to_process";
   writeJson(fixture.manifestPath, skeleton);
 
   const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -1007,7 +1302,7 @@ test("source build requires reviewed handling and intended-use records", async (
     await t.test(missingField, () => {
       const fixture = buildSourceFixture();
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
+      const skeleton = extractionValidatedManifest(fixture.identity);
       delete skeleton[missingField];
       writeJson(fixture.manifestPath, skeleton);
 
@@ -1026,24 +1321,25 @@ test("source build requires reviewed handling and intended-use records", async (
 
 test("source identity records fail closed before any normalized source access", async (t) => {
   const cases = [
-    ["candidate identity", (fixture, skeleton) => { delete skeleton.candidate.identity; }, /candidate\.identity/i],
-    ["candidate path", (fixture, skeleton) => { delete skeleton.candidate.path; }, /candidate\.path/i],
-    ["candidate bytes", (fixture, skeleton) => { skeleton.candidate.bytes = -1; }, /candidate\.bytes/i],
-    ["candidate hash", (fixture, skeleton) => { skeleton.candidate.sha256 = "bad"; }, /candidate\.sha256/i],
+    ["candidate identity", (fixture, skeleton) => { delete skeleton.candidates[0].id; }, /candidates\[0\]\.id/i],
+    ["candidate edition", (fixture, skeleton) => { delete skeleton.candidates[0].edition.publisher; }, /candidates\[0\]\.edition\.publisher/i],
+    ["candidate path", (fixture, skeleton) => { delete skeleton.candidates[0].path; }, /candidates\[0\]\.path/i],
+    ["candidate bytes", (fixture, skeleton) => { skeleton.candidates[0].bytes = -1; }, /candidates\[0\]\.bytes/i],
+    ["candidate hash", (fixture, skeleton) => { skeleton.candidates[0].sha256 = "bad"; }, /candidates\[0\]\.sha256/i],
     ["presentation identity", (fixture, skeleton) => { skeleton.presentation_id = "different"; }, /presentation_id/i],
-    ["missing normalized binding", (fixture, skeleton) => { delete skeleton.normalized_source; }, /normalized_source/i],
-    ["normalized root", (fixture, skeleton) => { skeleton.normalized_source.root = join(fixture.root, "other"); }, /normalized_source\.root/i],
-    ["normalized candidate identity", (fixture, skeleton) => { skeleton.normalized_source.candidate_identity = "different"; }, /candidate_identity/i],
-    ["normalized candidate hash", (fixture, skeleton) => { skeleton.normalized_source.candidate_sha256 = "0".repeat(64); }, /candidate_sha256/i],
-    ["normalized corpus hash", (fixture, skeleton) => { skeleton.normalized_source.corpus_sha256 = "bad"; }, /corpus_sha256/i],
-    ["normalized file count", (fixture, skeleton) => { skeleton.normalized_source.file_count = 0; }, /file_count/i],
+    ["missing normalized binding", (fixture, skeleton) => { delete skeleton.extraction.normalized_source; }, /normalized_source/i],
+    ["normalized root", (fixture, skeleton) => { skeleton.extraction.normalized_source.root = join(fixture.root, "other"); }, /extraction.*reviewed manifest/i],
+    ["normalized candidate identity", (fixture, skeleton) => { skeleton.extraction.normalized_source.candidates[0].id = "different"; }, /candidate id mismatch/i],
+    ["normalized candidate hash", (fixture, skeleton) => { skeleton.extraction.normalized_source.candidates[0].sha256 = "0".repeat(64); }, /candidate sha256 mismatch/i],
+    ["normalized corpus hash", (fixture, skeleton) => { skeleton.extraction.normalized_source.corpus_sha256 = "bad"; }, /corpus_sha256/i],
+    ["normalized file count", (fixture, skeleton) => { skeleton.extraction.normalized_source.file_count = 0; }, /file_count/i],
   ];
 
   for (const [label, update, expected] of cases) {
     await t.test(label, () => {
       const fixture = buildSourceFixture({ sourceExists: false });
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
+      const skeleton = extractionValidatedManifest(fixture.identity);
       update(fixture, skeleton);
       writeJson(fixture.manifestPath, skeleton);
       const before = readFileSync(fixture.manifestPath, "utf8");
@@ -1087,13 +1383,16 @@ test("source identity must agree across meta, chapters, and reviewed manifest", 
       });
       const specPath = join(fixture.build, "chapters.json");
       const spec = JSON.parse(readFileSync(specPath, "utf8"));
-      spec.candidate = other.candidate;
-      spec.normalized_source = other.normalizedSource;
+      spec.candidates = other.candidateBindings;
+      spec.extraction = other.extraction;
       spec.source_root = other.normalizedSource.root;
+      spec.chapters[0].source_unit_id = other.normalizedFiles[0].source_unit_id;
+      spec.chapters[0].candidate_id = other.normalizedFiles[0].candidate_id;
+      spec.chapters[0].volume = other.normalizedFiles[0].volume;
       spec.chapters[0].bytes = other.normalizedFiles[0].bytes;
       spec.chapters[0].sha256 = other.normalizedFiles[0].sha256;
       writeJson(specPath, spec);
-    }, /candidate.*chapters.*reviewed manifest/i],
+    }, /chapters\.json candidates.*candidate.*mismatch/i],
     ["normalized root mismatch", (fixture) => {
       const specPath = join(fixture.build, "chapters.json");
       const spec = JSON.parse(readFileSync(specPath, "utf8"));
@@ -1106,7 +1405,7 @@ test("source identity must agree across meta, chapters, and reviewed manifest", 
     await t.test(label, () => {
       const fixture = buildSourceFixture({ sourceExists: false });
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
+      const skeleton = extractionValidatedManifest(fixture.identity);
       writeJson(fixture.manifestPath, skeleton);
       update(fixture);
       const before = readFileSync(fixture.manifestPath, "utf8");
@@ -1126,15 +1425,23 @@ test("source identity must agree across meta, chapters, and reviewed manifest", 
 test("candidate binding compares reviewed fields without depending on JSON key order", (t) => {
   const fixture = buildSourceFixture();
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  writeJson(fixture.manifestPath, sourceManifestSkeleton(fixture.identity));
+  writeJson(fixture.manifestPath, extractionValidatedManifest(fixture.identity));
   const specPath = join(fixture.build, "chapters.json");
   const spec = JSON.parse(readFileSync(specPath, "utf8"));
-  const candidate = spec.candidate;
-  spec.candidate = {
+  const candidate = spec.candidates[0];
+  spec.candidates[0] = {
     sha256: candidate.sha256,
     bytes: candidate.bytes,
     path: candidate.path,
-    identity: candidate.identity,
+    volume: candidate.volume,
+    edition: {
+      language: candidate.edition.language,
+      year: candidate.edition.year,
+      publisher: candidate.edition.publisher,
+      title: candidate.edition.title,
+    },
+    order: candidate.order,
+    id: candidate.id,
   };
   writeJson(specPath, spec);
 
@@ -1155,17 +1462,8 @@ test("source build rejects duplicate normalized source paths", (t) => {
     title: "Duplicate",
     slug: "book_002_duplicate",
   });
-  const duplicateCorpus = corpusSha256([
-    { path: "one.md", bytes: Buffer.from(SYNTHETIC_SOURCE_BYTES) },
-    { path: "one.md", bytes: Buffer.from(SYNTHETIC_SOURCE_BYTES) },
-  ]);
-  spec.normalized_source.file_count = 2;
-  spec.normalized_source.corpus_sha256 = duplicateCorpus;
   writeJson(specPath, spec);
-  const skeleton = sourceManifestSkeleton(fixture.identity);
-  skeleton.normalized_source.file_count = 2;
-  skeleton.normalized_source.corpus_sha256 = duplicateCorpus;
-  writeJson(fixture.manifestPath, skeleton);
+  writeJson(fixture.manifestPath, extractionValidatedManifest(fixture.identity));
 
   const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
     encoding: "utf8",
@@ -1192,9 +1490,9 @@ test("source fingerprints bind approvals to the exact candidate and normalized b
     ["declared corpus fingerprint mismatch", (fixture) => {
       const specPath = join(fixture.build, "chapters.json");
       const spec = JSON.parse(readFileSync(specPath, "utf8"));
-      spec.normalized_source.corpus_sha256 = "0".repeat(64);
+      spec.extraction.normalized_source.corpus_sha256 = "0".repeat(64);
       const skeleton = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
-      skeleton.normalized_source.corpus_sha256 = "0".repeat(64);
+      skeleton.extraction.normalized_source.corpus_sha256 = "0".repeat(64);
       writeJson(specPath, spec);
       writeJson(fixture.manifestPath, skeleton);
     }, /normalized source corpus_sha256 mismatch/i],
@@ -1204,7 +1502,7 @@ test("source fingerprints bind approvals to the exact candidate and normalized b
     await t.test(label, () => {
       const fixture = buildSourceFixture();
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      writeJson(fixture.manifestPath, sourceManifestSkeleton(fixture.identity));
+      writeJson(fixture.manifestPath, extractionValidatedManifest(fixture.identity));
       update(fixture);
       const before = readFileSync(fixture.manifestPath, "utf8");
       const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -1233,8 +1531,8 @@ test("source paths must be canonical, contained regular files without symlinks",
       const spec = JSON.parse(readFileSync(specPath, "utf8"));
       const skeleton = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
       spec.source_root = linkedRoot;
-      spec.normalized_source.root = linkedRoot;
-      skeleton.normalized_source.root = linkedRoot;
+      spec.extraction.normalized_source.root = linkedRoot;
+      skeleton.extraction.normalized_source.root = linkedRoot;
       writeJson(specPath, spec);
       writeJson(fixture.manifestPath, skeleton);
     }, /source root.*canonical|symlink/i],
@@ -1247,19 +1545,22 @@ test("source paths must be canonical, contained regular files without symlinks",
     ["intermediate directory symlink", (fixture) => {
       const outside = join(fixture.root, "outside-directory");
       mkdirSync(outside);
-      writeFileSync(join(outside, "one.md"), SYNTHETIC_SOURCE_BYTES);
+      const sourceBytes = SYNTHETIC_SOURCE_BYTES.replace("source", "Volume 1 source");
+      writeFileSync(join(outside, "one.md"), sourceBytes);
       symlinkSync(outside, join(fixture.extracted, "nested"), "dir");
       rmSync(join(fixture.extracted, "one.md"));
       const specPath = join(fixture.build, "chapters.json");
       const spec = JSON.parse(readFileSync(specPath, "utf8"));
       const skeleton = JSON.parse(readFileSync(fixture.manifestPath, "utf8"));
       spec.chapters[0].file = "nested/one.md";
+      spec.extraction.normalized_source.units[0].path = "nested/one.md";
+      skeleton.extraction.normalized_source.units[0].path = "nested/one.md";
       const corpus = corpusSha256([{
         path: "nested/one.md",
-        bytes: Buffer.from(SYNTHETIC_SOURCE_BYTES),
+        bytes: Buffer.from(sourceBytes),
       }]);
-      spec.normalized_source.corpus_sha256 = corpus;
-      skeleton.normalized_source.corpus_sha256 = corpus;
+      spec.extraction.normalized_source.corpus_sha256 = corpus;
+      skeleton.extraction.normalized_source.corpus_sha256 = corpus;
       writeJson(specPath, spec);
       writeJson(fixture.manifestPath, skeleton);
     }, /nested\/one\.md.*symlink|canonical|contained/i],
@@ -1269,7 +1570,7 @@ test("source paths must be canonical, contained regular files without symlinks",
     await t.test(label, () => {
       const fixture = buildSourceFixture();
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      writeJson(fixture.manifestPath, sourceManifestSkeleton(fixture.identity));
+      writeJson(fixture.manifestPath, extractionValidatedManifest(fixture.identity));
       update(fixture);
       const before = readFileSync(fixture.manifestPath, "utf8");
       const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -1302,7 +1603,7 @@ test("source governance records require concrete, scope-consistent policy shapes
     await t.test(label, () => {
       const fixture = buildSourceFixture({ sourceExists: false });
       t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-      const skeleton = sourceManifestSkeleton(fixture.identity);
+      const skeleton = extractionValidatedManifest(fixture.identity);
       update(skeleton);
       writeJson(fixture.manifestPath, skeleton);
       const before = readFileSync(fixture.manifestPath, "utf8");
@@ -1321,7 +1622,7 @@ test("source governance records require concrete, scope-consistent policy shapes
 test("source finalization merges hashes and units without rewriting governance", (t) => {
   const fixture = buildSourceFixture();
   t.after(() => rmSync(fixture.root, { recursive: true, force: true }));
-  const skeleton = sourceManifestSkeleton(fixture.identity);
+  const skeleton = extractionValidatedManifest(fixture.identity);
   writeJson(fixture.manifestPath, skeleton);
 
   const result = spawnSync(process.execPath, [buildSourceScript, fixture.book], {
@@ -1369,7 +1670,7 @@ test("source build failure leaves the reviewed manifest and prior output untouch
     classification: "substantive",
   });
   writeJson(chaptersPath, chapters);
-  const skeleton = sourceManifestSkeleton(fixture.identity);
+  const skeleton = extractionValidatedManifest(fixture.identity);
   writeJson(fixture.manifestPath, skeleton);
   const reviewedManifest = readFileSync(fixture.manifestPath, "utf8");
   const output = join(fixture.build, "source-private");

@@ -88,6 +88,14 @@ function record(value) {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
+function canonicalJson(value) {
+  if (Array.isArray(value)) return value.map(canonicalJson);
+  if (!record(value)) return value;
+  return Object.fromEntries(
+    Object.keys(value).sort().map((key) => [key, canonicalJson(value[key])]),
+  );
+}
+
 function requireMeaningfulConstraints(value, field) {
   if (
     !Array.isArray(value) ||
@@ -98,7 +106,17 @@ function requireMeaningfulConstraints(value, field) {
   }
 }
 
-function validateGovernance(skeleton) {
+function aggregateAuthorizationStatus(candidates, scope) {
+  const statuses = candidates.map(
+    (candidate) => candidate.authorization_scopes[scope].status,
+  );
+  if (statuses.every((status) => status === "approved")) return "approved";
+  if (statuses.includes("denied")) return "denied";
+  if (statuses.includes("expired")) return "expired";
+  return "pending";
+}
+
+function validateGovernance(skeleton, candidates) {
   for (const field of GOVERNANCE_FIELDS) {
     if (!(field in skeleton) || skeleton[field] === null) {
       throw new Error(`pre-extraction manifest is missing ${field}`);
@@ -151,9 +169,9 @@ function validateGovernance(skeleton) {
         `intended_publication.${field}.authorization_scope must be ${scope}`,
       );
     }
-    if (entry.status !== skeleton.authorization_scopes[scope].status) {
+    if (entry.status !== aggregateAuthorizationStatus(candidates, scope)) {
       throw new Error(
-        `intended_publication.${field}.status must match ${scope} authorization status`,
+        `intended_publication.${field}.status must match aggregate ${scope} authorization status`,
       );
     }
   }
@@ -165,11 +183,39 @@ function validateGovernance(skeleton) {
   }
 }
 
-function validateCandidate(candidate, field = "candidate") {
-  if (!record(candidate)) throw new Error(`${field} must be an object`);
-  if (!meaningfulString(candidate.identity)) {
-    throw new Error(`${field}.identity must be a meaningful non-placeholder string`);
+function validateEdition(edition, field) {
+  if (!record(edition)) throw new Error(`${field} must be an object`);
+  for (const name of ["title", "publisher", "language"]) {
+    if (!meaningfulString(edition[name])) {
+      throw new Error(`${field}.${name} must be meaningful`);
+    }
   }
+  if (!Number.isSafeInteger(edition.year) || edition.year < 1) {
+    throw new Error(`${field}.year must be a positive integer`);
+  }
+}
+
+const CANDIDATE_FINGERPRINT_FIELDS = [
+  "id",
+  "order",
+  "volume",
+  "path",
+  "bytes",
+  "sha256",
+];
+
+function validateCandidate(candidate, index, field = `candidates[${index}]`) {
+  if (!record(candidate)) throw new Error(`${field} must be an object`);
+  if (!meaningfulString(candidate.id)) {
+    throw new Error(`${field}.id must be a meaningful stable ID`);
+  }
+  if (candidate.order !== index + 1) {
+    throw new Error(`candidate order mismatch for ${candidate.id}: expected ${index + 1}`);
+  }
+  if (!meaningfulString(candidate.volume)) {
+    throw new Error(`${field}.volume must be meaningful`);
+  }
+  validateEdition(candidate.edition, `${field}.edition`);
   if (!nonBlankString(candidate.path) || !isAbsolute(candidate.path)) {
     throw new Error(`${field}.path must be an absolute path`);
   }
@@ -181,16 +227,63 @@ function validateCandidate(candidate, field = "candidate") {
   }
 }
 
-function validateNormalizedSource(binding, field = "normalized_source") {
+function sameEdition(left, right) {
+  return ["title", "publisher", "year", "language"]
+    .every((field) => left?.[field] === right?.[field]);
+}
+
+function assertCandidateFingerprint(expected, actual, label) {
+  for (const field of CANDIDATE_FINGERPRINT_FIELDS) {
+    if (expected[field] !== actual?.[field]) {
+      throw new Error(`${label} candidate ${field} mismatch for ${expected.id}`);
+    }
+  }
+  if (!sameEdition(expected.edition, actual?.edition)) {
+    throw new Error(`${label} candidate edition mismatch for ${expected.id}`);
+  }
+}
+
+function validateExtractionEvidence(extraction, field) {
+  if (!record(extraction)) throw new Error(`${field} must be an object`);
+  if (extraction.status !== "validated") {
+    throw new Error(`${field}.status must be validated`);
+  }
+  if (
+    !record(extraction.tool) ||
+    !meaningfulString(extraction.tool.name) ||
+    !meaningfulString(extraction.tool.version)
+  ) {
+    throw new Error(`${field}.tool must identify the extraction name and version`);
+  }
+  requireMeaningfulConstraints(extraction.rules, `${field}.rules`);
+  const validation = extraction.validation;
+  if (!record(validation)) throw new Error(`${field}.validation must be an object`);
+  if (validation.outcome !== "passed" || validation.archive_test !== "passed") {
+    throw new Error(`${field}.validation outcome and archive_test must be passed`);
+  }
+  if (!meaningfulString(validation.evidence_reference)) {
+    throw new Error(`${field}.validation.evidence_reference must be meaningful`);
+  }
+  if (
+    !record(validation.reviewer) ||
+    !meaningfulString(validation.reviewer.identity) ||
+    !meaningfulString(validation.reviewer.role)
+  ) {
+    throw new Error(`${field}.validation.reviewer must identify a reviewer and role`);
+  }
+  if (
+    !nonBlankString(validation.validated_at) ||
+    Number.isNaN(Date.parse(validation.validated_at)) ||
+    Date.parse(validation.validated_at) > Date.now()
+  ) {
+    throw new Error(`${field}.validation.validated_at must be a valid non-future timestamp`);
+  }
+}
+
+function validateNormalizedSource(binding, candidates, field = "normalized_source") {
   if (!record(binding)) throw new Error(`${field} must be an object`);
   if (!nonBlankString(binding.root) || !isAbsolute(binding.root)) {
     throw new Error(`${field}.root must be an absolute path`);
-  }
-  if (!meaningfulString(binding.candidate_identity)) {
-    throw new Error(`${field}.candidate_identity must be meaningful`);
-  }
-  if (!SHA256_PATTERN.test(binding.candidate_sha256 ?? "")) {
-    throw new Error(`${field}.candidate_sha256 must be a lowercase SHA-256 digest`);
   }
   if (!SHA256_PATTERN.test(binding.corpus_sha256 ?? "")) {
     throw new Error(`${field}.corpus_sha256 must be a lowercase SHA-256 digest`);
@@ -198,11 +291,166 @@ function validateNormalizedSource(binding, field = "normalized_source") {
   if (!Number.isSafeInteger(binding.file_count) || binding.file_count < 1) {
     throw new Error(`${field}.file_count must be a positive safe integer`);
   }
+  if (!Array.isArray(binding.candidates) || binding.candidates.length !== candidates.length) {
+    throw new Error(`${field}.candidates must bind every ordered candidate`);
+  }
+  candidates.forEach((candidate, index) => {
+    assertCandidateFingerprint(
+      candidate,
+      binding.candidates[index],
+      `${field}.candidates[${index}]`,
+    );
+  });
+  if (!Array.isArray(binding.units) || binding.units.length !== binding.file_count) {
+    throw new Error(`${field}.units must match file_count`);
+  }
+
+  const candidateById = new Map(candidates.map((candidate) => [candidate.id, candidate]));
+  const seenUnitIds = new Set();
+  const seenPaths = new Set();
+  const usedCandidates = new Set();
+  for (let index = 0; index < binding.units.length; index += 1) {
+    const unit = binding.units[index];
+    const unitField = `${field}.units[${index}]`;
+    if (!record(unit)) throw new Error(`${unitField} must be an object`);
+    if (!meaningfulString(unit.source_unit_id)) {
+      throw new Error(`${unitField}.source_unit_id must be meaningful`);
+    }
+    if (seenUnitIds.has(unit.source_unit_id)) {
+      throw new Error(`duplicate source_unit_id ${unit.source_unit_id}`);
+    }
+    if (unit.order !== index + 1) {
+      throw new Error(`${unitField}.order must preserve normalized source order`);
+    }
+    assertSourcePath(unit.path);
+    if (seenPaths.has(unit.path)) {
+      throw new Error(`duplicate normalized source path "${unit.path}"`);
+    }
+    const candidate = candidateById.get(unit.candidate_id);
+    if (!candidate) {
+      throw new Error(`normalized unit references unknown candidate ${unit.candidate_id}`);
+    }
+    if (unit.volume !== candidate.volume) {
+      throw new Error(`${unitField}.volume mismatch for candidate ${candidate.id}`);
+    }
+    if (!Number.isSafeInteger(unit.bytes) || unit.bytes < 0) {
+      throw new Error(`${unitField}.bytes must be a non-negative safe integer`);
+    }
+    if (!SHA256_PATTERN.test(unit.sha256 ?? "")) {
+      throw new Error(`${unitField}.sha256 must be a lowercase SHA-256 digest`);
+    }
+    if (!meaningfulString(unit.classification)) {
+      throw new Error(`${unitField}.classification must be meaningful`);
+    }
+    seenUnitIds.add(unit.source_unit_id);
+    seenPaths.add(unit.path);
+    usedCandidates.add(candidate.id);
+  }
+  for (const candidate of candidates) {
+    if (!usedCandidates.has(candidate.id)) {
+      throw new Error(`candidate ${candidate.id} has no normalized unit`);
+    }
+  }
+}
+
+function validateCandidateBindings(candidates, bindings, field) {
+  if (!Array.isArray(bindings) || bindings.length !== candidates.length) {
+    throw new Error(`${field} must bind every ordered candidate`);
+  }
+  candidates.forEach((candidate, index) => {
+    assertCandidateFingerprint(candidate, bindings[index], `${field}[${index}]`);
+  });
+}
+
+const FINALIZED_OUTPUT_FIELDS = [
+  "generated_at",
+  "source_root",
+  "include",
+  "corpus_sha256",
+  "file_count",
+  "word_count",
+  "files",
+];
+
+function validateFinalizedOutput(manifest) {
+  if (
+    !nonBlankString(manifest.generated_at) ||
+    Number.isNaN(Date.parse(manifest.generated_at))
+  ) {
+    throw new Error("finalized source manifest requires a valid generated_at");
+  }
+  if (!nonBlankString(manifest.source_root) || !isAbsolute(manifest.source_root)) {
+    throw new Error("finalized source manifest requires an absolute source_root");
+  }
+  if (manifest.include !== "*.md") {
+    throw new Error("finalized source manifest include must be *.md");
+  }
+  if (!SHA256_PATTERN.test(manifest.corpus_sha256 ?? "")) {
+    throw new Error("finalized source manifest requires corpus_sha256");
+  }
+  if (
+    !Number.isSafeInteger(manifest.file_count) ||
+    manifest.file_count < 1 ||
+    manifest.file_count !== manifest.extraction.normalized_source.file_count
+  ) {
+    throw new Error("finalized source manifest file_count must match normalized units");
+  }
+  if (!Number.isSafeInteger(manifest.word_count) || manifest.word_count < 0) {
+    throw new Error("finalized source manifest requires a non-negative word_count");
+  }
+  if (!Array.isArray(manifest.files) || manifest.files.length !== manifest.file_count) {
+    throw new Error("finalized source manifest files must match file_count");
+  }
+
+  const unitById = new Map(
+    manifest.extraction.normalized_source.units.map((unit) => [unit.source_unit_id, unit]),
+  );
+  const seenUnits = new Set();
+  for (const file of manifest.files) {
+    if (!record(file)) throw new Error("finalized source manifest files must be objects");
+    assertSourcePath(file.path);
+    if (!Number.isSafeInteger(file.bytes) || file.bytes < 0) {
+      throw new Error(`${file.path} finalized bytes must be a non-negative safe integer`);
+    }
+    if (!Number.isSafeInteger(file.words) || file.words < 0) {
+      throw new Error(`${file.path} finalized words must be a non-negative safe integer`);
+    }
+    if (!SHA256_PATTERN.test(file.sha256 ?? "")) {
+      throw new Error(`${file.path} finalized sha256 must be a lowercase SHA-256 digest`);
+    }
+    const unit = unitById.get(file.source_unit_id);
+    if (!unit || seenUnits.has(file.source_unit_id)) {
+      throw new Error(`${file.path} finalized source_unit_id is missing, unknown, or duplicate`);
+    }
+    for (const field of ["candidate_id", "volume", "classification"]) {
+      if (file[field] !== unit[field]) {
+        throw new Error(`${file.path} finalized ${field} must match its normalized unit`);
+      }
+    }
+    seenUnits.add(file.source_unit_id);
+  }
+}
+
+function assertDeterministicFinalizedRerun(manifest, generated) {
+  const previous = Object.fromEntries(
+    FINALIZED_OUTPUT_FIELDS.map((field) => [field, manifest[field]]),
+  );
+  const current = Object.fromEntries(
+    FINALIZED_OUTPUT_FIELDS.map((field) => [field, generated[field]]),
+  );
+  if (
+    JSON.stringify(canonicalJson(previous)) !==
+      JSON.stringify(canonicalJson(current))
+  ) {
+    throw new Error(
+      "finalized source manifest is not bound to this deterministic rerun output",
+    );
+  }
 }
 
 function validateSourceIdentity({ skeleton, spec, meta, chapters }) {
-  validateCandidate(skeleton.candidate);
-  validateNormalizedSource(skeleton.normalized_source);
+  const candidates = skeleton.candidates;
+  const normalizedSource = skeleton.extraction.normalized_source;
   if (!meaningfulString(skeleton.presentation_id)) {
     throw new Error("presentation_id must be a meaningful non-placeholder string");
   }
@@ -213,29 +461,20 @@ function validateSourceIdentity({ skeleton, spec, meta, chapters }) {
     throw new Error("presentation_id does not match chapters.json presentation_id");
   }
 
-  validateCandidate(spec.candidate, "chapters.json candidate");
-  for (const field of ["identity", "path", "bytes", "sha256"]) {
-    if (skeleton.candidate[field] !== spec.candidate[field]) {
-      throw new Error(
-        `candidate.${field} in chapters.json does not match reviewed manifest candidate.${field}`,
-      );
-    }
+  validateCandidateBindings(candidates, spec.candidates, "chapters.json candidates");
+  validateExtractionEvidence(spec.extraction, "chapters.json extraction");
+  validateNormalizedSource(
+    spec.extraction.normalized_source,
+    candidates,
+    "chapters.json extraction.normalized_source",
+  );
+  if (
+    JSON.stringify(canonicalJson(spec.extraction)) !==
+      JSON.stringify(canonicalJson(skeleton.extraction))
+  ) {
+    throw new Error("chapters.json extraction does not match reviewed manifest extraction");
   }
-  validateNormalizedSource(spec.normalized_source, "chapters.json normalized_source");
-  for (const field of [
-    "root",
-    "candidate_identity",
-    "candidate_sha256",
-    "corpus_sha256",
-    "file_count",
-  ]) {
-    if (skeleton.normalized_source[field] !== spec.normalized_source[field]) {
-      throw new Error(
-        `normalized_source.${field} in chapters.json does not match reviewed manifest normalized_source.${field}`,
-      );
-    }
-  }
-  if (spec.source_root !== skeleton.normalized_source.root) {
+  if (spec.source_root !== normalizedSource.root) {
     throw new Error("chapters.json source_root must match normalized_source.root");
   }
   if (spec.normalization_target !== skeleton.normalization_target) {
@@ -243,24 +482,39 @@ function validateSourceIdentity({ skeleton, spec, meta, chapters }) {
       "chapters.json normalization_target must match reviewed manifest normalization_target",
     );
   }
-  if (
-    skeleton.normalized_source.candidate_identity !== skeleton.candidate.identity ||
-    skeleton.normalized_source.candidate_sha256 !== skeleton.candidate.sha256
-  ) {
-    throw new Error(
-      "normalized_source candidate_identity and candidate_sha256 must bind the reviewed candidate",
-    );
-  }
-  if (skeleton.normalized_source.file_count !== chapters.length) {
+  if (normalizedSource.file_count !== chapters.length) {
     throw new Error("normalized_source.file_count must match chapters.json chapters");
   }
+  const unitById = new Map(
+    normalizedSource.units.map((unit) => [unit.source_unit_id, unit]),
+  );
+  const seenUnits = new Set();
   for (const chapter of chapters) {
-    if (!Number.isSafeInteger(chapter.bytes) || chapter.bytes < 0) {
-      throw new Error(`${chapter.file} bytes must be a non-negative safe integer`);
+    if (!meaningfulString(chapter.source_unit_id)) {
+      throw new Error(`${chapter.file} source_unit_id is required`);
     }
-    if (!SHA256_PATTERN.test(chapter.sha256 ?? "")) {
-      throw new Error(`${chapter.file} sha256 must be a lowercase SHA-256 digest`);
+    if (seenUnits.has(chapter.source_unit_id)) {
+      throw new Error(`duplicate source_unit_id ${chapter.source_unit_id} in chapters.json`);
     }
+    const unit = unitById.get(chapter.source_unit_id);
+    if (!unit) {
+      throw new Error(`chapters.json references unknown source_unit_id ${chapter.source_unit_id}`);
+    }
+    for (const [chapterField, unitField] of [
+      ["file", "path"],
+      ["candidate_id", "candidate_id"],
+      ["volume", "volume"],
+      ["bytes", "bytes"],
+      ["sha256", "sha256"],
+      ["classification", "classification"],
+    ]) {
+      if (chapter[chapterField] !== unit[unitField]) {
+        throw new Error(
+          `${chapter.file} ${chapterField} mismatch with normalized source unit ${unit.source_unit_id}`,
+        );
+      }
+    }
+    seenUnits.add(chapter.source_unit_id);
   }
 }
 
@@ -332,179 +586,235 @@ function normalizedCorpusSha256(files) {
   return hash.digest("hex");
 }
 
-function validateAuthorizationRecord(scope, record) {
-  const approved = record.status === "approved";
-  if (!hasOwn(record, "status") || !AUTHORIZATION_STATUSES.has(record.status)) {
-    authorizationError(scope, "status", "must be pending, approved, denied, or expired");
+function validateAuthorizationRecord(candidate, scope, authorization, usedIds) {
+  const label = `${candidate.id} ${scope}`;
+  if (!record(authorization)) {
+    throw new Error(`authorization scope "${scope}" is missing for ${candidate.id}`);
+  }
+  if (!meaningfulString(authorization.authorization_id)) {
+    authorizationError(label, "authorization_id", "must be a meaningful stable ID");
+  }
+  if (usedIds.has(authorization.authorization_id)) {
+    authorizationError(label, "authorization_id", "is reused across candidates or scopes");
+  }
+  usedIds.add(authorization.authorization_id);
+  if (authorization.candidate_id !== candidate.id) {
+    authorizationError(label, "candidate_id", `must equal ${candidate.id}`);
+  }
+  if (authorization.candidate_path !== candidate.path) {
+    authorizationError(label, "candidate_path", "must match the reviewed candidate path");
   }
 
-  if (!hasOwn(record, "evidence_basis")) {
-    authorizationError(scope, "evidence_basis", "is required (explicit null is allowed while pending)");
+  const approved = authorization.status === "approved";
+  if (!hasOwn(authorization, "status") || !AUTHORIZATION_STATUSES.has(authorization.status)) {
+    authorizationError(label, "status", "must be pending, approved, denied, or expired");
+  }
+
+  if (!hasOwn(authorization, "evidence_basis")) {
+    authorizationError(label, "evidence_basis", "is required (explicit null is allowed while pending)");
   }
   if (
-    record.evidence_basis !== null &&
-    !ADMISSIBLE_EVIDENCE_BASES.has(record.evidence_basis)
+    authorization.evidence_basis !== null &&
+    !ADMISSIBLE_EVIDENCE_BASES.has(authorization.evidence_basis)
   ) {
-    authorizationError(scope, "evidence_basis", "is not an admissible evidence basis");
+    authorizationError(label, "evidence_basis", "is not an admissible evidence basis");
   }
-  if (approved && record.evidence_basis === null) {
-    authorizationError(scope, "evidence_basis", "must be non-null when approved");
+  if (approved && authorization.evidence_basis === null) {
+    authorizationError(label, "evidence_basis", "must be non-null when approved");
   }
 
-  if (!hasOwn(record, "evidence_reference")) {
-    authorizationError(scope, "evidence_reference", "is required (explicit null is allowed while pending)");
+  if (!hasOwn(authorization, "evidence_reference")) {
+    authorizationError(label, "evidence_reference", "is required (explicit null is allowed while pending)");
   }
   if (
-    record.evidence_reference !== null &&
-    !meaningfulString(record.evidence_reference)
+    authorization.evidence_reference !== null &&
+    !meaningfulString(authorization.evidence_reference)
   ) {
-    authorizationError(scope, "evidence_reference", "must be a meaningful non-placeholder string or null");
+    authorizationError(label, "evidence_reference", "must be a meaningful non-placeholder string or null");
   }
-  if (approved && record.evidence_reference === null) {
-    authorizationError(scope, "evidence_reference", "must be non-null when approved");
+  if (approved && authorization.evidence_reference === null) {
+    authorizationError(label, "evidence_reference", "must be non-null when approved");
   }
 
-  const actorField = hasOwn(record, "reviewer")
+  const actorField = hasOwn(authorization, "reviewer")
     ? "reviewer"
-    : hasOwn(record, "authorizer")
+    : hasOwn(authorization, "authorizer")
       ? "authorizer"
       : null;
   if (!actorField) {
-    authorizationError(scope, "reviewer_or_authorizer", "is required (explicit null is allowed while pending)");
+    authorizationError(label, "reviewer_or_authorizer", "is required (explicit null is allowed while pending)");
   }
-  const actor = actorField ? record[actorField] : null;
+  const actor = actorField ? authorization[actorField] : null;
   if (actor !== null && (typeof actor !== "object" || Array.isArray(actor))) {
-    authorizationError(scope, actorField, "must be an identity/role object or null");
+    authorizationError(label, actorField, "must be an identity/role object or null");
   }
   if (actor !== null) {
     if (!hasOwn(actor, "identity")) {
-      authorizationError(scope, `${actorField}_identity`, "is required");
+      authorizationError(label, `${actorField}_identity`, "is required");
     }
     if (actor.identity !== null && !meaningfulString(actor.identity)) {
-      authorizationError(scope, `${actorField}_identity`, "must be a meaningful non-placeholder string or null");
+      authorizationError(label, `${actorField}_identity`, "must be a meaningful non-placeholder string or null");
     }
     if (!hasOwn(actor, "role")) {
-      authorizationError(scope, `${actorField}_role`, "is required");
+      authorizationError(label, `${actorField}_role`, "is required");
     }
     if (actor.role !== null && !meaningfulString(actor.role)) {
-      authorizationError(scope, `${actorField}_role`, "must be a meaningful non-placeholder string or null");
+      authorizationError(label, `${actorField}_role`, "must be a meaningful non-placeholder string or null");
     }
     if (approved && actor.identity === null) {
-      authorizationError(scope, `${actorField}_identity`, "must be non-null when approved");
+      authorizationError(label, `${actorField}_identity`, "must be non-null when approved");
     }
     if (approved && actor.role === null) {
-      authorizationError(scope, `${actorField}_role`, "must be non-null when approved");
+      authorizationError(label, `${actorField}_role`, "must be non-null when approved");
     }
   } else if (approved) {
-    authorizationError(scope, actorField, "must be non-null when approved");
+    authorizationError(label, actorField, "must be non-null when approved");
   }
 
-  if (!hasOwn(record, "confirmed_at")) {
-    authorizationError(scope, "confirmed_at", "is required (explicit null is allowed while pending)");
+  if (!hasOwn(authorization, "confirmed_at")) {
+    authorizationError(label, "confirmed_at", "is required (explicit null is allowed while pending)");
   }
   if (
-    record.confirmed_at !== null &&
-    (!nonBlankString(record.confirmed_at) || Number.isNaN(Date.parse(record.confirmed_at)))
+    authorization.confirmed_at !== null &&
+    (!nonBlankString(authorization.confirmed_at) || Number.isNaN(Date.parse(authorization.confirmed_at)))
   ) {
-    authorizationError(scope, "confirmed_at", "must be a valid timestamp or null");
+    authorizationError(label, "confirmed_at", "must be a valid timestamp or null");
   }
-  if (approved && record.confirmed_at === null) {
-    authorizationError(scope, "confirmed_at", "must be non-null when approved");
+  if (approved && authorization.confirmed_at === null) {
+    authorizationError(label, "confirmed_at", "must be non-null when approved");
   }
-  if (record.confirmed_at !== null && Date.parse(record.confirmed_at) > Date.now()) {
-    authorizationError(scope, "confirmed_at", "cannot be in the future");
+  if (authorization.confirmed_at !== null && Date.parse(authorization.confirmed_at) > Date.now()) {
+    authorizationError(label, "confirmed_at", "cannot be in the future");
   }
 
-  if (!hasOwn(record, "permitted_scope")) {
-    authorizationError(scope, "permitted_scope", "is required (explicit null is allowed while pending)");
+  if (!hasOwn(authorization, "permitted_scope")) {
+    authorizationError(label, "permitted_scope", "is required (explicit null is allowed while pending)");
   }
-  const permittedScopes = Array.isArray(record.permitted_scope)
-    ? record.permitted_scope
-    : record.permitted_scope === null
+  const permittedScopes = Array.isArray(authorization.permitted_scope)
+    ? authorization.permitted_scope
+    : authorization.permitted_scope === null
       ? null
-      : [record.permitted_scope];
+      : [authorization.permitted_scope];
   if (
     permittedScopes !== null &&
     (permittedScopes.length !== 1 || permittedScopes[0] !== scope)
   ) {
-    authorizationError(scope, "permitted_scope", `must contain only ${scope}`);
+    authorizationError(label, "permitted_scope", `must contain only ${scope}`);
   }
   if (approved && permittedScopes === null) {
-    authorizationError(scope, "permitted_scope", "must be non-null when approved");
+    authorizationError(label, "permitted_scope", "must be non-null when approved");
   }
 
-  if (!hasOwn(record, "constraints")) {
-    authorizationError(scope, "constraints", "is required (explicit null is allowed while pending)");
+  if (!hasOwn(authorization, "constraints")) {
+    authorizationError(label, "constraints", "is required (explicit null is allowed while pending)");
   }
   if (
-    record.constraints !== null &&
+    authorization.constraints !== null &&
     !(
-      meaningfulString(record.constraints) ||
-      (Array.isArray(record.constraints) &&
-        record.constraints.length > 0 &&
-        record.constraints.every(meaningfulString))
+      meaningfulString(authorization.constraints) ||
+      (Array.isArray(authorization.constraints) &&
+        authorization.constraints.length > 0 &&
+        authorization.constraints.every(meaningfulString))
     )
   ) {
-    authorizationError(scope, "constraints", "must contain one or more non-blank constraints or null");
+    authorizationError(label, "constraints", "must contain one or more non-blank constraints or null");
   }
-  if (approved && record.constraints === null) {
-    authorizationError(scope, "constraints", "must be non-null when approved");
+  if (approved && authorization.constraints === null) {
+    authorizationError(label, "constraints", "must be non-null when approved");
   }
 
-  const boundaryFields = EXPIRY_OR_REVIEW_FIELDS.filter((field) => hasOwn(record, field));
+  const boundaryFields = EXPIRY_OR_REVIEW_FIELDS.filter((field) => hasOwn(authorization, field));
   if (boundaryFields.length === 0) {
-    authorizationError(scope, "expiry_or_review_date", "is required (explicit null is allowed while pending)");
+    authorizationError(label, "expiry_or_review_date", "is required (explicit null is allowed while pending)");
   }
   let nonNullBoundaryCount = 0;
   for (const field of boundaryFields) {
-    const value = record[field];
+    const value = authorization[field];
     if (value === null) continue;
     nonNullBoundaryCount += 1;
     if (!nonBlankString(value) || Number.isNaN(Date.parse(value))) {
-      authorizationError(scope, "expiry_or_review_date", `${field} must be a valid timestamp or null`);
+      authorizationError(label, "expiry_or_review_date", `${field} must be a valid timestamp or null`);
     }
     if (approved && Date.parse(value) <= Date.now()) {
-      authorizationError(scope, "expiry_or_review_date", `${field} is expired`);
+      authorizationError(label, "expiry_or_review_date", `${field} is expired`);
     }
   }
   if (approved && nonNullBoundaryCount === 0) {
-    authorizationError(scope, "expiry_or_review_date", "must be non-null when approved");
+    authorizationError(label, "expiry_or_review_date", "must be non-null when approved");
   }
 }
 
-function approvedManifestSkeleton(path) {
+function validatedManifest(path) {
   if (!existsSync(path)) {
     throw new Error(
       "pre-extraction source-manifest skeleton is required before source access",
     );
   }
   const skeleton = readJson(path);
-  if (
-    !skeleton ||
-    typeof skeleton !== "object" ||
-    Array.isArray(skeleton) ||
-    !skeleton.authorization_scopes ||
-    typeof skeleton.authorization_scopes !== "object" ||
-    Array.isArray(skeleton.authorization_scopes)
-  ) {
+  if (!record(skeleton)) {
+    throw new Error("source manifest must be an object");
+  }
+  if (skeleton.stage === "pre-extraction") {
     throw new Error(
-      "pre-extraction source-manifest skeleton requires authorization_scopes",
+      "source manifest stage pre-extraction cannot build source; extraction_validated is required",
     );
   }
-  for (const scope of AUTHORIZATION_SCOPES) {
-    const record = skeleton.authorization_scopes[scope];
-    if (!record || typeof record !== "object" || Array.isArray(record)) {
-      throw new Error(`authorization scope "${scope}" is missing`);
+  if (!new Set(["extraction_validated", "finalized"]).has(skeleton.stage)) {
+    throw new Error(`unsupported source manifest stage ${String(skeleton.stage ?? "missing")}`);
+  }
+  if (!Array.isArray(skeleton.candidates) || skeleton.candidates.length === 0) {
+    throw new Error("source manifest candidates must be a non-empty ordered array");
+  }
+
+  const seenCandidateIds = new Set();
+  const seenCandidatePaths = new Set();
+  const seenVolumes = new Set();
+  const usedAuthorizationIds = new Set();
+  skeleton.candidates.forEach((candidate, index) => {
+    validateCandidate(candidate, index);
+    if (seenCandidateIds.has(candidate.id)) {
+      throw new Error(`duplicate candidate id ${candidate.id}`);
     }
-    validateAuthorizationRecord(scope, record);
+    if (seenCandidatePaths.has(candidate.path)) {
+      throw new Error(`duplicate candidate path ${candidate.path}`);
+    }
+    if (seenVolumes.has(candidate.volume)) {
+      throw new Error(`duplicate candidate volume ${candidate.volume}`);
+    }
+    seenCandidateIds.add(candidate.id);
+    seenCandidatePaths.add(candidate.path);
+    seenVolumes.add(candidate.volume);
+    if (!record(candidate.authorization_scopes)) {
+      throw new Error(`candidate ${candidate.id} requires authorization_scopes`);
+    }
+    for (const scope of AUTHORIZATION_SCOPES) {
+      validateAuthorizationRecord(
+        candidate,
+        scope,
+        candidate.authorization_scopes[scope],
+        usedAuthorizationIds,
+      );
+    }
+  });
+  for (const candidate of skeleton.candidates) {
+    const privateProcessing = candidate.authorization_scopes.private_processing;
+    if (privateProcessing.status !== "approved") {
+      throw new Error(
+        `${candidate.id} private_processing authorization is ${String(privateProcessing.status ?? "missing")}; approved is required before source access`,
+      );
+    }
   }
-  validateGovernance(skeleton);
-  const privateProcessing = skeleton.authorization_scopes.private_processing;
-  if (privateProcessing.status !== "approved") {
-    throw new Error(
-      `private_processing authorization is ${String(privateProcessing.status ?? "missing")}; approved is required before source access`,
-    );
+  validateGovernance(skeleton, skeleton.candidates);
+  if (skeleton.stage === "finalized" && !record(skeleton.extraction?.normalized_source)) {
+    throw new Error("finalized source manifest requires extraction.normalized_source");
   }
+  validateExtractionEvidence(skeleton.extraction, "extraction");
+  validateNormalizedSource(
+    skeleton.extraction.normalized_source,
+    skeleton.candidates,
+    "extraction.normalized_source",
+  );
+  if (skeleton.stage === "finalized") validateFinalizedOutput(skeleton);
   return skeleton;
 }
 
@@ -598,13 +908,15 @@ export function buildSource(book) {
     seenPortableSlugs.set(portableSlug, chapter.slug);
   }
 
-  const skeleton = approvedManifestSkeleton(manifestPath);
+  const skeleton = validatedManifest(manifestPath);
   const meta = readJson(join(bookDirectory, "meta.json"));
   validateSourceIdentity({ skeleton, spec, meta, chapters });
   const sourceInput = canonicalDirectory(configuredSourceRoot, "source root");
-  const candidatePath = canonicalFile(skeleton.candidate.path, "candidate path");
-  const candidateBytes = readFileSync(candidatePath);
-  verifyBytes(candidateBytes, skeleton.candidate, "candidate");
+  for (const candidate of skeleton.candidates) {
+    const candidatePath = canonicalFile(candidate.path, `${candidate.id} candidate path`);
+    const candidateBytes = readFileSync(candidatePath);
+    verifyBytes(candidateBytes, candidate, `${candidate.id} candidate`);
+  }
 
   const normalizedFiles = chapters.map((chapter) => {
     const path = containedSourceFile(sourceInput, chapter.file);
@@ -613,7 +925,7 @@ export function buildSource(book) {
     return { chapter, path: chapter.file, bytes };
   });
   const normalizedCorpus = normalizedCorpusSha256(normalizedFiles);
-  if (normalizedCorpus !== skeleton.normalized_source.corpus_sha256) {
+  if (normalizedCorpus !== skeleton.extraction.normalized_source.corpus_sha256) {
     throw new Error("normalized source corpus_sha256 mismatch");
   }
 
@@ -632,6 +944,9 @@ export function buildSource(book) {
       const markdown = `---
 title: ${JSON.stringify(chapter.title)}
 chapter_index: ${chapter.chapter_index}
+source_unit_id: ${JSON.stringify(chapter.source_unit_id)}
+candidate_id: ${JSON.stringify(chapter.candidate_id)}
+volume: ${JSON.stringify(chapter.volume)}
 ---
 
 # ${chapter.title}
@@ -654,11 +969,21 @@ ${body}
     generated.source_root = sourceOutput;
     generated.files = generated.files.map((file) => {
       const chapter = chapters.find((candidate) => candidate.output === file.path);
-      return { ...file, classification: chapter.classification };
+      return {
+        ...file,
+        classification: chapter.classification,
+        source_unit_id: chapter.source_unit_id,
+        candidate_id: chapter.candidate_id,
+        volume: chapter.volume,
+      };
     });
+    if (skeleton.stage === "finalized") {
+      assertDeterministicFinalizedRerun(skeleton, generated);
+    }
     const manifest = {
       ...skeleton,
       ...generated,
+      schema_version: skeleton.schema_version,
       stage: "finalized",
       ...(skeleton.edition === undefined && spec.edition
         ? { edition: spec.edition }
