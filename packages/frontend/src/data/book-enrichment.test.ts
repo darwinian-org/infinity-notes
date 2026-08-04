@@ -166,6 +166,18 @@ describe('published catalog curation', () => {
     'great-mental-models',
     'the-infinity-machine',
     'square-and-tower',
+    'ways-of-seeing',
+    'godel-escher-bach',
+    'house-of-rothschild',
+    'mystery-of-capital',
+    'hegels-world-revolutions',
+    'power-of-creative-destruction',
+    'gifts-of-athena',
+    'technological-republic',
+    'addiction-by-design',
+    'on-the-edge',
+    'the-sages',
+    'power-law',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -191,6 +203,18 @@ describe('published catalog curation', () => {
     'the-book-of-elon': 'decisions',
     'great-mental-models': 'decisions',
     'measure-what-matters': 'decisions',
+    'ways-of-seeing': 'understand-communicate',
+    'godel-escher-bach': 'understand-communicate',
+    'house-of-rothschild': 'structures-power',
+    'mystery-of-capital': 'structures-power',
+    'hegels-world-revolutions': 'history',
+    'power-of-creative-destruction': 'future-building',
+    'gifts-of-athena': 'history',
+    'technological-republic': 'future-building',
+    'addiction-by-design': 'structures-power',
+    'on-the-edge': 'decisions',
+    'the-sages': 'decisions',
+    'power-law': 'future-building',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -212,6 +236,18 @@ describe('published catalog curation', () => {
     'great-mental-models',
     'the-infinity-machine',
     'square-and-tower',
+    'ways-of-seeing',
+    'godel-escher-bach',
+    'house-of-rothschild',
+    'mystery-of-capital',
+    'hegels-world-revolutions',
+    'power-of-creative-destruction',
+    'gifts-of-athena',
+    'technological-republic',
+    'addiction-by-design',
+    'on-the-edge',
+    'the-sages',
+    'power-law',
   ]
 
   const reciprocalKindredPairs = [
@@ -222,6 +258,27 @@ describe('published catalog curation', () => {
     ['great-mental-models', 'the-book-of-elon'],
     ['homo-deus', 'the-infinity-machine'],
     ['mastra-guidebook', 'the-infinity-machine'],
+    ['surfaces-and-essences', 'ways-of-seeing'],
+    ['surfaces-and-essences', 'godel-escher-bach'],
+    ['fabric-of-reality', 'godel-escher-bach'],
+    ['great-mental-models', 'godel-escher-bach'],
+    ['great-mental-models', 'on-the-edge'],
+    ['great-mental-models', 'the-sages'],
+    ['nexus', 'ways-of-seeing'],
+    ['nexus', 'addiction-by-design'],
+    ['capital', 'house-of-rothschild'],
+    ['capital', 'mystery-of-capital'],
+    ['square-and-tower', 'house-of-rothschild'],
+    ['square-and-tower', 'hegels-world-revolutions'],
+    ['americana', 'house-of-rothschild'],
+    ['americana', 'gifts-of-athena'],
+    ['americana', 'power-of-creative-destruction'],
+    ['capital-and-ideology', 'mystery-of-capital'],
+    ['capital-and-ideology', 'hegels-world-revolutions'],
+    ['market-design', 'mystery-of-capital'],
+    ['mastra-guidebook', 'technological-republic'],
+    ['the-infinity-machine', 'technological-republic'],
+    ['the-infinity-machine', 'power-law'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -267,13 +324,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(18)
+    expect(presented).toHaveLength(30)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(18)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(30)
   })
 })
 

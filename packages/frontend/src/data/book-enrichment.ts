@@ -82,6 +82,18 @@ export const PUBLISHED_CATALOG_IDS = [
   'great-mental-models',
   'the-infinity-machine',
   'square-and-tower',
+  'ways-of-seeing',
+  'godel-escher-bach',
+  'house-of-rothschild',
+  'mystery-of-capital',
+  'hegels-world-revolutions',
+  'power-of-creative-destruction',
+  'gifts-of-athena',
+  'technological-republic',
+  'addiction-by-design',
+  'on-the-edge',
+  'the-sages',
+  'power-law',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -236,7 +248,13 @@ const ENRICHMENT = {
     synthesis:
       'From oral myth to AI, every leap in how we move information has reshaped political order. Harari traces the cost of mistaking more information for more truth — and what an AI-mediated network does to both.',
     year: '2024',
-    kindred: ['sapiens', 'homo-deus', 'narrative-and-numbers'],
+    kindred: [
+      'sapiens',
+      'homo-deus',
+      'narrative-and-numbers',
+      'ways-of-seeing',
+      'addiction-by-design',
+    ],
   },
   'fabric-of-reality': {
     cluster: 'reality',
@@ -245,7 +263,12 @@ const ENRICHMENT = {
     synthesis:
       'Deutsch braids quantum physics, evolution, computation and epistemology into a single fabric: each is a deeper explanation than any can be on its own, and good explanations are the engine of human progress.',
     year: '1997',
-    kindred: ['surfaces-and-essences', 'great-mental-models', 'homo-deus'],
+    kindred: [
+      'surfaces-and-essences',
+      'great-mental-models',
+      'homo-deus',
+      'godel-escher-bach',
+    ],
   },
   'surfaces-and-essences': {
     cluster: 'understand-communicate',
@@ -253,7 +276,13 @@ const ENRICHMENT = {
     synthesis:
       'Every concept we hold is a category-in-disguise; every new thought is a leap from one analogy to another. Hofstadter and Sander argue that thinking, at every scale, is the constant mapping of essences across surfaces.',
     year: '2013',
-    kindred: ['fabric-of-reality', 'great-mental-models', 'age-of-thinking'],
+    kindred: [
+      'fabric-of-reality',
+      'great-mental-models',
+      'age-of-thinking',
+      'ways-of-seeing',
+      'godel-escher-bach',
+    ],
   },
   'great-mental-models': {
     cluster: 'decisions',
@@ -267,6 +296,9 @@ const ENRICHMENT = {
       'surfaces-and-essences',
       'fabric-of-reality',
       'narrative-and-numbers',
+      'godel-escher-bach',
+      'on-the-edge',
+      'the-sages',
     ],
   },
   'narrative-and-numbers': {
@@ -320,6 +352,8 @@ const ENRICHMENT = {
       'capital-and-ideology',
       'narrative-and-numbers',
       'sapiens',
+      'house-of-rothschild',
+      'mystery-of-capital',
     ],
   },
   'square-and-tower': {
@@ -328,7 +362,13 @@ const ENRICHMENT = {
     synthesis:
       'Niall Ferguson reads history through the tension between informal networks and formal hierarchies. From the Reformation to the internet, neither form wins permanently; power changes as each exploits the weaknesses of the other.',
     year: '2017',
-    kindred: ['nexus', 'sapiens', 'homo-deus'],
+    kindred: [
+      'nexus',
+      'sapiens',
+      'homo-deus',
+      'house-of-rothschild',
+      'hegels-world-revolutions',
+    ],
   },
   'mastra-guidebook': {
     cluster: 'future-building',
@@ -341,6 +381,7 @@ const ENRICHMENT = {
       'great-mental-models',
       'homo-deus',
       'surfaces-and-essences',
+      'technological-republic',
     ],
   },
   americana: {
@@ -349,7 +390,14 @@ const ENRICHMENT = {
     synthesis:
       'Bhu Srinivasan retells four centuries of American history through the industries, inventions, financiers, workers, and public institutions that repeatedly remade the economy. The result is a history of the United States seen through capitalism as both engine and contested social order.',
     year: '2017',
-    kindred: ['capital', 'capital-and-ideology', 'square-and-tower'],
+    kindred: [
+      'capital',
+      'capital-and-ideology',
+      'square-and-tower',
+      'house-of-rothschild',
+      'gifts-of-athena',
+      'power-of-creative-destruction',
+    ],
   },
   'capital-and-ideology': {
     cluster: 'coordination',
@@ -357,7 +405,13 @@ const ENRICHMENT = {
     synthesis:
       'Thomas Piketty compares the ideologies and institutions that have organized property, status, borders, and inequality across centuries. Because these regimes are politically constructed rather than natural, societies can redesign ownership, taxation, education, and transnational cooperation.',
     year: '2020',
-    kindred: ['capital', 'market-design', 'square-and-tower'],
+    kindred: [
+      'capital',
+      'market-design',
+      'square-and-tower',
+      'mystery-of-capital',
+      'hegels-world-revolutions',
+    ],
   },
   'market-design': {
     cluster: 'coordination',
@@ -365,7 +419,12 @@ const ENRICHMENT = {
     synthesis:
       'Guillaume Haeringer explains how auctions and matching mechanisms coordinate choices in settings from online advertising and finance to schools, hospitals, and kidney exchange. Market outcomes are designed: changing rules changes strategies, access, stability, and welfare.',
     year: '2018',
-    kindred: ['narrative-and-numbers', 'capital-and-ideology', 'measure-what-matters'],
+    kindred: [
+      'narrative-and-numbers',
+      'capital-and-ideology',
+      'measure-what-matters',
+      'mystery-of-capital',
+    ],
   },
   'measure-what-matters': {
     cluster: 'decisions',
@@ -389,7 +448,109 @@ const ENRICHMENT = {
     synthesis:
       'Sebastian Mallaby follows Demis Hassabis and DeepMind from an audacious theory of machine intelligence into Google’s AI engine room. The story asks who directs transformative research when discovery, corporate competition, safety, and the prospect of superhuman cognition collide.',
     year: '2026',
-    kindred: ['homo-deus', 'mastra-guidebook', 'the-book-of-elon'],
+    kindred: [
+      'homo-deus',
+      'mastra-guidebook',
+      'the-book-of-elon',
+      'technological-republic',
+      'power-law',
+    ],
+  },
+  'ways-of-seeing': {
+    cluster: 'understand-communicate',
+    essence: 'Seeing is learned, situated, and organized by power before it is ever neutral.',
+    synthesis:
+      'John Berger shows that images do not merely represent the world: reproduction, captions, ownership, gender, and advertising reorganize how a viewer meets it. The book teaches visual literacy by making the social choices inside looking visible.',
+    year: '1972',
+    kindred: ['surfaces-and-essences', 'nexus', 'godel-escher-bach'],
+  },
+  'godel-escher-bach': {
+    cluster: 'understand-communicate',
+    essence: 'Meaning and mind emerge when formal systems become able to refer to themselves.',
+    synthesis:
+      'Douglas Hofstadter braids mathematics, music, art, computation, language, and dialogue into an inquiry about self-reference. Strange loops show how symbols can acquire meaning—and how a self can emerge without appearing as an explicit rule inside the system.',
+    year: '1979',
+    kindred: ['surfaces-and-essences', 'fabric-of-reality', 'great-mental-models'],
+  },
+  'house-of-rothschild': {
+    cluster: 'structures-power',
+    essence: 'Financial power grows from information, family organization, credibility, and access to states.',
+    synthesis:
+      'Across two centuries, Niall Ferguson reconstructs the Rothschild network as an institution rather than a legend. Its influence came from coordinated houses, privileged information, sovereign finance, and the difficult conversion of private wealth into durable political leverage.',
+    year: '1998–2000',
+    kindred: ['square-and-tower', 'capital', 'americana'],
+  },
+  'mystery-of-capital': {
+    cluster: 'structures-power',
+    essence: 'Property systems turn possessions into legible, transferable, and accountable capital.',
+    synthesis:
+      'Hernando de Soto argues that assets become economically generative when institutions represent ownership, obligations, and identity in a common legal system. The provocative claim is that exclusion from formal property is not marginal to capitalism—it determines who can mobilize assets as capital.',
+    year: '2000',
+    kindred: ['capital', 'capital-and-ideology', 'market-design'],
+  },
+  'hegels-world-revolutions': {
+    cluster: 'history',
+    essence: 'Modern freedom emerged through revolutions in philosophy, religion, institutions, and historical judgment.',
+    synthesis:
+      'Richard Bourke reconstructs Hegel as a thinker of successive world revolutions rather than a prophet of automatic progress. Kant, Christianity, France, civil society, constitutional life, and later appropriations each transform what freedom can mean—and expose what it still fails to achieve.',
+    year: '2023',
+    kindred: ['capital-and-ideology', 'square-and-tower', 'sapiens'],
+  },
+  'power-of-creative-destruction': {
+    cluster: 'future-building',
+    essence: 'Innovation creates prosperity by destroying incumbency, and therefore needs institutions that protect both entry and people.',
+    synthesis:
+      'Aghion, Antonin, and Bunel place creative destruction at the center of growth while refusing a laissez-faire conclusion. Competition, research, finance, education, labor protection, climate policy, and the state jointly determine whether innovation renews society or merely concentrates its gains.',
+    year: '2021',
+    kindred: ['gifts-of-athena', 'power-law', 'americana', 'technological-republic'],
+  },
+  'gifts-of-athena': {
+    cluster: 'history',
+    essence: 'Industrial progress accelerated when useful knowledge became easier to discover, access, and apply.',
+    synthesis:
+      'Joel Mokyr explains the Industrial Revolution through the changing relationship between propositional knowledge—what is known—and prescriptive knowledge—how things are done. Institutions, beliefs, experts, and lower access costs made invention cumulative rather than episodic.',
+    year: '2002',
+    kindred: ['power-of-creative-destruction', 'americana', 'power-law'],
+  },
+  'technological-republic': {
+    cluster: 'future-building',
+    essence: 'Technical capacity needs an argued public purpose or it retreats into convenience and private power.',
+    synthesis:
+      'Alexander Karp and Nicholas Zamiska call for a renewed alliance among technologists, democratic states, and ambitious national projects. Their prescription joins engineering capacity to civic confidence while raising hard questions about legitimacy, elite judgment, military power, and who gets to define the public purpose.',
+    year: '2025',
+    kindred: ['the-infinity-machine', 'power-law', 'mastra-guidebook', 'addiction-by-design'],
+  },
+  'addiction-by-design': {
+    cluster: 'structures-power',
+    essence: 'Machine gambling engineers a continuous zone in which choice, attention, and loss are redesigned.',
+    synthesis:
+      'Natasha Dow Schüll follows gamblers, designers, casinos, regulators, and treatment systems to show addiction as an interaction between person and machine. Interfaces, rhythms, data, architecture, and therapeutic categories distribute agency while making extraction feel like escape.',
+    year: '2012',
+    kindred: ['nexus', 'technological-republic', 'on-the-edge'],
+  },
+  'on-the-edge': {
+    cluster: 'decisions',
+    essence: 'Risk becomes intelligent only when belief, incentives, survival, and consequences are judged together.',
+    synthesis:
+      'Nate Silver moves among poker, forecasting, venture capital, cryptocurrency, gambling, and existential risk to study cultures that bet. The useful lesson is not to imitate appetite for danger, but to separate calibration from confidence and private payoff from public consequence.',
+    year: '2024',
+    kindred: ['great-mental-models', 'the-sages', 'power-law', 'addiction-by-design'],
+  },
+  'the-sages': {
+    cluster: 'decisions',
+    essence: 'Judgment survives uncertainty by joining method to character, skepticism, and institutional awareness.',
+    synthesis:
+      'Charles R. Morris compares George Soros, Warren Buffett, and Paul Volcker as practitioners whose methods differ but whose skepticism runs deeper than formulas. Their careers illuminate how conviction can remain corrigible—and why exceptional outcomes are evidence to examine, not recipes to copy.',
+    year: '2011',
+    kindred: ['on-the-edge', 'great-mental-models', 'narrative-and-numbers'],
+  },
+  'power-law': {
+    cluster: 'future-building',
+    essence: 'Venture capital organizes extreme uncertainty through portfolios, networks, governance, and concentrated bets.',
+    synthesis:
+      'Sebastian Mallaby traces how venture institutions learned to search for outliers, compound privileged access, and intervene in company-building. The same machinery that funds improbable futures also concentrates control, magnifies selection effects, and makes private returns an incomplete measure of public value.',
+    year: '2022',
+    kindred: ['technological-republic', 'the-infinity-machine', 'on-the-edge', 'power-of-creative-destruction'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 
