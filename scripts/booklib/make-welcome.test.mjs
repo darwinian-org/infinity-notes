@@ -83,6 +83,18 @@ function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+function canonicalJson(value) {
+  if (Array.isArray(value)) return value.map(canonicalJson);
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.keys(value).sort().map((key) => [key, canonicalJson(value[key])]),
+  );
+}
+
+function objectHash(value) {
+  return sha256(JSON.stringify(canonicalJson(value)));
+}
+
 function corpusSha256(files) {
   const hash = createHash("sha256");
   for (const file of [...files].sort((left, right) =>
@@ -436,6 +448,95 @@ test("preserves explicitly curated reading paths as canonical generator input", 
   assert.equal(existsSync(join(book, "notes", "Welcome.md")), false);
 });
 
+function installApprovedWelcome(book) {
+  const build = join(book, "book-build");
+  const inventory = JSON.parse(readFileSync(join(build, "inventory.clean.json"), "utf8"));
+  inventory.threads[0].claim_id = "claim-root";
+  inventory.threads[0].approval_status = "approved";
+  inventory.threads[1].claim_id = "claim-branch";
+  inventory.threads[1].approval_status = "approved";
+  writeJson(join(build, "inventory.clean.json"), inventory);
+  const config = JSON.parse(readFileSync(join(build, "book-config.json"), "utf8"));
+  const paths = Array.from({ length: 7 }, (_, index) => ({
+    path_id: `path-${index + 1}`,
+    label: index === 0 ? "Central thesis" : `Distinct path ${index + 1}`,
+    status: "approved",
+    rationale: `A human reviewer approved argumentative entrance ${index + 1}.`,
+    representative_claim_ids: [index === 0 ? "claim-root" : "claim-branch"],
+    items: [{
+      thread: index === 0 ? "Root" : "Branch",
+      description: index === 0
+        ? "The central claim establishes the complete frame."
+        : `The branch supplies independently reviewed entrance ${index + 1}.`,
+    }],
+  }));
+  const fingerprint = objectHash(paths);
+  config.welcome = {
+    summary: ["A deliberately approved navigation model."],
+    reading_paths: paths,
+    paths_fingerprint: fingerprint,
+    semantic_distinctness_review: {
+      status: "approved",
+      reviewer: {
+        identity: "Independent Navigation Reviewer",
+        role: "independent editorial reviewer",
+      },
+      reviewed_at: "2026-08-03T12:00:00.000Z",
+      rationale: "The seven entrances were reviewed as intellectually distinct reading purposes.",
+      method: "human_editorial_review",
+      reviewed_paths_sha256: fingerprint,
+    },
+  };
+  writeJson(join(build, "book-config.json"), config);
+  return config;
+}
+
+test("release mode refuses to invent Welcome paths from thread order", (t) => {
+  const book = fixture();
+  t.after(() => rmSync(book, { recursive: true, force: true }));
+  const path = join(book, "book-build", "book-config.json");
+  const before = readFileSync(path, "utf8");
+  const result = spawnSync(process.execPath, [script, book, "--release"], { encoding: "utf8" });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /at least 7 explicitly approved Welcome paths.*thread order.*prohibited/i);
+  assert.equal(readFileSync(path, "utf8"), before);
+});
+
+test("release mode consumes only exact approved claim-bound Welcome paths", (t) => {
+  const book = fixture();
+  t.after(() => rmSync(book, { recursive: true, force: true }));
+  const approved = installApprovedWelcome(book);
+  const result = spawnSync(process.execPath, [script, book, "--release"], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  const updated = JSON.parse(
+    readFileSync(join(book, "book-build", "book-config.json"), "utf8"),
+  );
+  assert.deepEqual(updated.welcome, approved.welcome);
+  assert.equal(existsSync(join(book, "notes", "Welcome.md")), false);
+});
+
+test("release Welcome rejects unknown claims and unsigned semantic distinctness", async (t) => {
+  for (const [label, mutate, expected] of [
+    ["unknown claim", (config) => {
+      config.welcome.reading_paths[0].representative_claim_ids = ["claim-missing"];
+    }, /unknown or unapproved claim ID.*claim-missing/i],
+    ["string heuristic", (config) => {
+      config.welcome.semantic_distinctness_review.method = "string_similarity";
+    }, /signed human review/i],
+  ]) {
+    await t.test(label, () => {
+      const book = fixture();
+      t.after(() => rmSync(book, { recursive: true, force: true }));
+      const config = installApprovedWelcome(book);
+      mutate(config);
+      writeJson(join(book, "book-build", "book-config.json"), config);
+      const result = spawnSync(process.execPath, [script, book, "--release"], { encoding: "utf8" });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, expected);
+    });
+  }
+});
+
 test("generated workflow executes a source-grounded mapping and synthesis contract", async (t) => {
   const book = fixture();
   t.after(() => rmSync(book, { recursive: true, force: true }));
@@ -479,6 +580,18 @@ test("generated workflow executes a source-grounded mapping and synthesis contra
     async (prompt, options) => {
       prompts.push(prompt);
       if (options.label === "synthesize") {
+        for (const name of [
+          "source-unit-map.json",
+          "coverage-ledger.json",
+          "claim-ledger.json",
+          "visual-inventory.json",
+        ]) {
+          assert.equal(
+            existsSync(join(book, "book-build", name)),
+            true,
+            `${name} must exist before Synthesize begins`,
+          );
+        }
         writeJson(join(book, "book-build", "inventory.json"), {
           root_thread: "Root",
           concept_inventory: [],
@@ -517,14 +630,29 @@ test("generated workflow executes a source-grounded mapping and synthesis contra
   assert.equal(outcome.root_thread, "Root");
   assert.deepEqual(Object.keys(outcome.artifact_hashes).sort(), [
     "chapter-map.md",
+    "claim-ledger.json",
     "concept-inventory.md",
+    "coverage-ledger.json",
     "inventory.json",
+    "source-unit-map.json",
     "thread-skeleton.md",
+    "visual-inventory.json",
   ]);
   assert.ok(Object.values(outcome.artifact_hashes).every((hash) =>
     /^[a-f0-9]{64}$/u.test(hash)
   ));
   assert.ok(prompts.every((prompt) => prompt.includes("source-private")));
+  const candidateMap = JSON.parse(
+    readFileSync(join(book, "book-build", "source-unit-map.json"), "utf8"),
+  );
+  assert.equal(candidateMap.stage, "candidate");
+  assert.deepEqual(candidateMap.units.map((unit) => unit.path), ["chapter.md"]);
+  assert.match(candidateMap.source_manifest_sha256, /^[a-f0-9]{64}$/u);
+  assert.equal(
+    JSON.parse(readFileSync(join(book, "book-build", "coverage-ledger.json"), "utf8"))
+      .units[0].review_status,
+    "candidate",
+  );
 
   const conceptsWorkflow = join(book, "book-build", "concepts-workflow.mjs");
   const conceptsResult = spawnSync(
