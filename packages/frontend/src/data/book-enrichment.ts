@@ -94,6 +94,9 @@ export const PUBLISHED_CATALOG_IDS = [
   'on-the-edge',
   'the-sages',
   'power-law',
+  'shape',
+  'uncountable',
+  'thinking-in-bets',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -268,6 +271,7 @@ const ENRICHMENT = {
       'great-mental-models',
       'homo-deus',
       'godel-escher-bach',
+      'uncountable',
     ],
   },
   'surfaces-and-essences': {
@@ -282,6 +286,8 @@ const ENRICHMENT = {
       'age-of-thinking',
       'ways-of-seeing',
       'godel-escher-bach',
+      'shape',
+      'uncountable',
     ],
   },
   'great-mental-models': {
@@ -299,6 +305,8 @@ const ENRICHMENT = {
       'godel-escher-bach',
       'on-the-edge',
       'the-sages',
+      'thinking-in-bets',
+      'shape',
     ],
   },
   'narrative-and-numbers': {
@@ -432,7 +440,12 @@ const ENRICHMENT = {
     synthesis:
       'John Doerr presents Objectives and Key Results as a discipline for choosing what matters, measuring progress, aligning teams, and learning in public. The method joins aspiration to accountable execution without confusing metrics with the mission itself.',
     year: '2018',
-    kindred: ['great-mental-models', 'the-book-of-elon', 'mastra-guidebook'],
+    kindred: [
+      'great-mental-models',
+      'the-book-of-elon',
+      'mastra-guidebook',
+      'thinking-in-bets',
+    ],
   },
   'the-book-of-elon': {
     cluster: 'decisions',
@@ -462,7 +475,12 @@ const ENRICHMENT = {
     synthesis:
       'John Berger shows that images do not merely represent the world: reproduction, captions, ownership, gender, and advertising reorganize how a viewer meets it. The book teaches visual literacy by making the social choices inside looking visible.',
     year: '1972',
-    kindred: ['surfaces-and-essences', 'nexus', 'godel-escher-bach'],
+    kindred: [
+      'surfaces-and-essences',
+      'nexus',
+      'godel-escher-bach',
+      'shape',
+    ],
   },
   'godel-escher-bach': {
     cluster: 'understand-communicate',
@@ -470,7 +488,13 @@ const ENRICHMENT = {
     synthesis:
       'Douglas Hofstadter braids mathematics, music, art, computation, language, and dialogue into an inquiry about self-reference. Strange loops show how symbols can acquire meaning—and how a self can emerge without appearing as an explicit rule inside the system.',
     year: '1979',
-    kindred: ['surfaces-and-essences', 'fabric-of-reality', 'great-mental-models'],
+    kindred: [
+      'surfaces-and-essences',
+      'fabric-of-reality',
+      'great-mental-models',
+      'shape',
+      'uncountable',
+    ],
   },
   'house-of-rothschild': {
     cluster: 'structures-power',
@@ -534,7 +558,13 @@ const ENRICHMENT = {
     synthesis:
       'Nate Silver moves among poker, forecasting, venture capital, cryptocurrency, gambling, and existential risk to study cultures that bet. The useful lesson is not to imitate appetite for danger, but to separate calibration from confidence and private payoff from public consequence.',
     year: '2024',
-    kindred: ['great-mental-models', 'the-sages', 'power-law', 'addiction-by-design'],
+    kindred: [
+      'great-mental-models',
+      'the-sages',
+      'power-law',
+      'addiction-by-design',
+      'thinking-in-bets',
+    ],
   },
   'the-sages': {
     cluster: 'decisions',
@@ -542,7 +572,12 @@ const ENRICHMENT = {
     synthesis:
       'Charles R. Morris compares George Soros, Warren Buffett, and Paul Volcker as practitioners whose methods differ but whose skepticism runs deeper than formulas. Their careers illuminate how conviction can remain corrigible—and why exceptional outcomes are evidence to examine, not recipes to copy.',
     year: '2011',
-    kindred: ['on-the-edge', 'great-mental-models', 'narrative-and-numbers'],
+    kindred: [
+      'on-the-edge',
+      'great-mental-models',
+      'narrative-and-numbers',
+      'thinking-in-bets',
+    ],
   },
   'power-law': {
     cluster: 'future-building',
@@ -551,6 +586,46 @@ const ENRICHMENT = {
       'Sebastian Mallaby traces how venture institutions learned to search for outliers, compound privileged access, and intervene in company-building. The same machinery that funds improbable futures also concentrates control, magnifies selection effects, and makes private returns an incomplete measure of public value.',
     year: '2022',
     kindred: ['technological-republic', 'the-infinity-machine', 'on-the-edge', 'power-of-creative-destruction'],
+  },
+  shape: {
+    cluster: 'understand-communicate',
+    essence: 'Geometry begins when we decide which relations must remain unchanged.',
+    synthesis:
+      'Jordan Ellenberg treats geometry as a discipline of chosen invariants. Proof, topology, random walks, optimization, semantic maps, epidemics, networks, and districting become related ways to preserve the right structure—while staying honest about what each representation leaves out.',
+    year: '2021',
+    kindred: [
+      'surfaces-and-essences',
+      'godel-escher-bach',
+      'uncountable',
+      'great-mental-models',
+      'ways-of-seeing',
+    ],
+  },
+  uncountable: {
+    cluster: 'understand-communicate',
+    essence: 'Every act of counting first decides what may be treated as the same.',
+    synthesis:
+      'David and Ricardo Nirenberg trace number through philosophy, theology, physics, economics, and literature to expose the choices hidden inside identity and equivalence. Their challenge is not to abandon mathematics, but to ask what each abstraction reveals, suppresses, and makes possible.',
+    year: '2021',
+    kindred: [
+      'surfaces-and-essences',
+      'godel-escher-bach',
+      'shape',
+      'fabric-of-reality',
+    ],
+  },
+  'thinking-in-bets': {
+    cluster: 'decisions',
+    essence: 'Judge a decision by the quality of the bet, not the luck of its result.',
+    synthesis:
+      'Annie Duke builds a practice for choosing under uncertainty: express beliefs probabilistically, separate process from outcome, invite organized dissent, and rehearse possible futures before they arrive. Better judgment comes from making uncertainty visible and learning without letting one result rewrite the decision.',
+    year: '2018',
+    kindred: [
+      'great-mental-models',
+      'on-the-edge',
+      'the-sages',
+      'measure-what-matters',
+    ],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 

@@ -178,6 +178,9 @@ describe('published catalog curation', () => {
     'on-the-edge',
     'the-sages',
     'power-law',
+    'shape',
+    'uncountable',
+    'thinking-in-bets',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -215,6 +218,9 @@ describe('published catalog curation', () => {
     'on-the-edge': 'decisions',
     'the-sages': 'decisions',
     'power-law': 'future-building',
+    shape: 'understand-communicate',
+    uncountable: 'understand-communicate',
+    'thinking-in-bets': 'decisions',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -248,6 +254,9 @@ describe('published catalog curation', () => {
     'on-the-edge',
     'the-sages',
     'power-law',
+    'shape',
+    'uncountable',
+    'thinking-in-bets',
   ]
 
   const reciprocalKindredPairs = [
@@ -279,6 +288,17 @@ describe('published catalog curation', () => {
     ['mastra-guidebook', 'technological-republic'],
     ['the-infinity-machine', 'technological-republic'],
     ['the-infinity-machine', 'power-law'],
+    ['surfaces-and-essences', 'shape'],
+    ['surfaces-and-essences', 'uncountable'],
+    ['godel-escher-bach', 'shape'],
+    ['godel-escher-bach', 'uncountable'],
+    ['great-mental-models', 'shape'],
+    ['ways-of-seeing', 'shape'],
+    ['fabric-of-reality', 'uncountable'],
+    ['great-mental-models', 'thinking-in-bets'],
+    ['on-the-edge', 'thinking-in-bets'],
+    ['the-sages', 'thinking-in-bets'],
+    ['measure-what-matters', 'thinking-in-bets'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -324,13 +344,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(30)
+    expect(presented).toHaveLength(33)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(30)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(33)
   })
 })
 

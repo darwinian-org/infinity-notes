@@ -71,6 +71,21 @@ const completeCatalog = (
     ['great-mental-models', 'The Great Mental Models'],
     ['the-infinity-machine', 'The Infinity Machine'],
     ['square-and-tower', 'The Square and the Tower: Networks, Hierarchies and the Struggle for Global Power'],
+    ['ways-of-seeing', 'Ways of Seeing'],
+    ['godel-escher-bach', 'Gödel, Escher, Bach: An Eternal Golden Braid'],
+    ['house-of-rothschild', 'The House of Rothschild'],
+    ['mystery-of-capital', 'The Mystery of Capital'],
+    ['hegels-world-revolutions', 'Hegel’s World Revolutions'],
+    ['power-of-creative-destruction', 'The Power of Creative Destruction'],
+    ['gifts-of-athena', 'The Gifts of Athena'],
+    ['technological-republic', 'The Technological Republic'],
+    ['addiction-by-design', 'Addiction by Design'],
+    ['on-the-edge', 'On the Edge'],
+    ['the-sages', 'The Sages'],
+    ['power-law', 'The Power Law'],
+    ['shape', 'Shape: The Hidden Geometry of Information, Biology, Strategy, Democracy, and Everything Else'],
+    ['uncountable', 'Uncountable: A Philosophical History of Number and Humanity'],
+    ['thinking-in-bets', 'Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
   ] as const
@@ -103,6 +118,21 @@ const expectedPresentationTitles = [
   'The Great Mental Models',
   'The Infinity Machine',
   'The Square and the Tower: Networks, Hierarchies and the Struggle for Global Power',
+  'Ways of Seeing',
+  'Gödel, Escher, Bach: An Eternal Golden Braid',
+  'The House of Rothschild',
+  'The Mystery of Capital',
+  'Hegel’s World Revolutions',
+  'The Power of Creative Destruction',
+  'The Gifts of Athena',
+  'The Technological Republic',
+  'Addiction by Design',
+  'On the Edge',
+  'The Sages',
+  'The Power Law',
+  'Shape: The Hidden Geometry of Information, Biology, Strategy, Democracy, and Everything Else',
+  'Uncountable: A Philosophical History of Number and Humanity',
+  'Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts',
 ].sort()
 
 const approvedShelfHeadings = [
@@ -203,8 +233,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(18)
-    expect(new Set(shelfTitles).size).toBe(18)
+    expect(shelfTitles).toHaveLength(33)
+    expect(new Set(shelfTitles).size).toBe(33)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
