@@ -4,13 +4,14 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   readdirSync,
   renameSync,
   rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isSafeAssetPath } from "./image-utils.mjs";
 
@@ -479,20 +480,70 @@ function writeGeneratedTree(root, config, concepts, threads) {
 export function commitGeneratedTree(
   bookDirectory,
   stagingRoot,
-  { rename = renameSync, remove = rmSync } = {},
+  { rename = renameSync, remove = rmSync, additionalMoves = [] } = {},
 ) {
   const parent = dirname(bookDirectory);
   const staged = [
     { name: "notes", source: join(stagingRoot, "notes"), target: join(bookDirectory, "notes") },
     { name: "meta.json", source: join(stagingRoot, "meta.json"), target: join(bookDirectory, "meta.json") },
+    ...additionalMoves,
   ];
+  const seenNames = new Set();
+  const seenTargets = new Set();
+  const canonicalBookDirectory = realpathSync(bookDirectory);
   for (const move of staged) {
+    if (
+      !move ||
+      typeof move.name !== "string" ||
+      !/^[A-Za-z0-9._-]+$/u.test(move.name) ||
+      seenNames.has(move.name)
+    ) {
+      throw new Error("generated preflight failed: additional move names must be unique safe basenames");
+    }
+    seenNames.add(move.name);
+    const stagedRelative = relative(resolve(stagingRoot), resolve(move.source));
+    if (
+      !stagedRelative ||
+      stagedRelative === ".." ||
+      stagedRelative.startsWith(`..${sep}`) ||
+      isAbsolute(stagedRelative)
+    ) {
+      throw new Error(`generated preflight failed: source must be within staging root: ${move.source}`);
+    }
     if (!existsSync(move.source)) {
       throw new Error(`generated preflight failed: missing ${move.source}`);
     }
+    if (!existsSync(dirname(move.target))) {
+      throw new Error(`generated preflight failed: missing target directory ${dirname(move.target)}`);
+    }
+    const canonicalTarget = join(
+      realpathSync(dirname(move.target)),
+      basename(move.target),
+    );
+    const targetRelative = relative(canonicalBookDirectory, canonicalTarget);
+    if (
+      !targetRelative ||
+      targetRelative === ".." ||
+      targetRelative.startsWith(`..${sep}`) ||
+      isAbsolute(targetRelative) ||
+      seenTargets.has(canonicalTarget)
+    ) {
+      throw new Error(
+        "generated preflight failed: targets must be unique paths within the book directory",
+      );
+    }
+    seenTargets.add(canonicalTarget);
   }
   if (statSync(stagingRoot).dev !== statSync(parent).dev) {
     throw new Error("generated preflight failed: staging and book are on different filesystems");
+  }
+  for (const move of staged) {
+    if (
+      statSync(move.source).dev !== statSync(parent).dev ||
+      statSync(dirname(move.target)).dev !== statSync(parent).dev
+    ) {
+      throw new Error("generated preflight failed: staged output and targets must share a filesystem");
+    }
   }
 
   const backupRoot = mkdtempSync(

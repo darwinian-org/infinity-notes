@@ -243,13 +243,11 @@ export const meta = ${JSON.stringify({
         root_thread: { type: "string" },
         concept_inventory: { type: "array", items: { type: "object" } },
         thread_skeleton: { type: "array", items: { type: "object" } },
-        wrote_files: { type: "boolean" },
       },
       required: [
         "root_thread",
         "concept_inventory",
         "thread_skeleton",
-        "wrote_files",
       ],
     };
     generated = `${header}
@@ -257,8 +255,86 @@ export const meta = ${JSON.stringify({
 const SOURCE_ROOT = ${JSON.stringify(sourceManifest.source_root)};
 const BUILD_ROOT = ${JSON.stringify(buildDirectory)};
 const groups = ${JSON.stringify(groups, null, 2)};
+const expectedSourcePaths = ${JSON.stringify(records.map((record) => record.path), null, 2)};
+const requiredArtifacts = [
+  "inventory.json",
+  "chapter-map.md",
+  "concept-inventory.md",
+  "thread-skeleton.md",
+];
 const schema = ${JSON.stringify(schema, null, 2)};
 const synthesisSchema = ${JSON.stringify(synthesisSchema, null, 2)};
+const { readFile } = await import("node:fs/promises");
+const { createHash } = await import("node:crypto");
+
+function reconcileExactPaths(values, label) {
+  const expected = new Set(expectedSourcePaths);
+  const seen = new Set();
+  for (const path of values) {
+    if (typeof path !== "string" || !expected.has(path)) {
+      throw new Error("unknown " + label + ": " + String(path));
+    }
+    if (seen.has(path)) throw new Error("duplicate " + label + ": " + path);
+    seen.add(path);
+  }
+  for (const path of expectedSourcePaths) {
+    if (!seen.has(path)) throw new Error("missing " + label + ": " + path);
+  }
+}
+
+function artifactHash(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+async function verifyArtifacts() {
+  const hashes = {};
+  for (const name of requiredArtifacts) {
+    let bytes;
+    try {
+      bytes = await readFile(BUILD_ROOT + "/" + name);
+    } catch (error) {
+      throw new Error(
+        "required artifact is missing or unreadable: " + name + " (" + error.message + ")",
+      );
+    }
+    const text = bytes.toString("utf8");
+    if (bytes.length === 0 || !text.trim()) {
+      throw new Error("required artifact is empty: " + name);
+    }
+    hashes[name] = artifactHash(bytes);
+    if (name === "inventory.json") {
+      let inventory;
+      try {
+        inventory = JSON.parse(text);
+      } catch {
+        throw new Error("inventory.json must contain valid JSON");
+      }
+      if (
+        !inventory ||
+        typeof inventory !== "object" ||
+        Array.isArray(inventory) ||
+        typeof inventory.root_thread !== "string" ||
+        !inventory.root_thread.trim() ||
+        !Array.isArray(inventory.concept_inventory) ||
+        !Array.isArray(inventory.thread_skeleton) ||
+        !Array.isArray(inventory.source_units)
+      ) {
+        throw new Error(
+          "inventory.json must contain root_thread, concept_inventory, thread_skeleton, and source_units",
+        );
+      }
+      reconcileExactPaths(
+        inventory.source_units,
+        "source unit in inventory.json",
+      );
+      continue;
+    }
+    const markers = [...text.matchAll(/<!--\\s*source-unit:\\s*([^\\r\\n]+?)\\s*-->/gu)]
+      .map((match) => match[1].trim());
+    reconcileExactPaths(markers, "source unit in " + name);
+  }
+  return hashes;
+}
 const instruction = "Read every assigned source file in full from " + SOURCE_ROOT +
   ". Return one source-unit map per assigned file with concepts, claim-shaped arguments, and visual candidates.";
 
@@ -267,12 +343,25 @@ const mapped = await parallel(groups.map((group, index) => () => agent(
   instruction + "\\n\\nSource root: " + SOURCE_ROOT + "\\nAssigned source units:\\n" + JSON.stringify(group, null, 2),
   { label: "mapping:" + index, phase: "Map", schema, agentType: "general-purpose" },
 )));
+const mappedUnits = [];
+for (const result of mapped) {
+  if (!result || !Array.isArray(result.source_units)) {
+    throw new Error("mapping result is missing source_units");
+  }
+  mappedUnits.push(...result.source_units);
+}
+reconcileExactPaths(
+  mappedUnits.map((unit) => unit && unit.path),
+  "mapped source unit",
+);
 phase("Synthesize");
 const synthesisInstruction = "Read every assigned source file in full before synthesis. Reconcile the mapped results into one root, a deduplicated concept inventory, and a claim-shaped thread hierarchy. " +
   "Using the Write tool, persist " + BUILD_ROOT + "/inventory.json, " + BUILD_ROOT +
   "/chapter-map.md, " + BUILD_ROOT + "/concept-inventory.md, and " + BUILD_ROOT +
-  "/thread-skeleton.md. Source root: " + SOURCE_ROOT + "\\n\\nMapped results:\\n" +
-  JSON.stringify(mapped.filter(Boolean), null, 2);
+  "/thread-skeleton.md. inventory.json must include source_units as the exact list of mapped source paths. " +
+  "Each Markdown artifact must contain exactly one <!-- source-unit: PATH --> marker for every mapped source path and no others. " +
+  "Source root: " + SOURCE_ROOT + "\\n\\nMapped results:\\n" +
+  JSON.stringify(mappedUnits, null, 2);
 const synthesis = await agent(synthesisInstruction, {
   label: "synthesize",
   phase: "Synthesize",
@@ -280,8 +369,9 @@ const synthesis = await agent(synthesisInstruction, {
   agentType: "general-purpose",
   effort: "high",
 });
-if (!synthesis || synthesis.wrote_files !== true) throw new Error("mapping synthesis did not persist required artifacts");
-return synthesis;
+if (!synthesis) throw new Error("mapping synthesis returned no result");
+const artifactHashes = await verifyArtifacts();
+return { ...synthesis, artifact_hashes: artifactHashes };
 `;
   } else {
     generated = `${header}

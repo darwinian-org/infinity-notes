@@ -3,14 +3,16 @@
 import {
   cpSync,
   existsSync,
+  lstatSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   commitGeneratedTree,
@@ -103,6 +105,51 @@ function rendererSections(sections) {
   });
 }
 
+function safeValidationReportPath(buildDirectory, configuredPath) {
+  const lexicalBuild = resolve(buildDirectory);
+  const lexicalReport = resolve(configuredPath);
+  const reportRelative = relative(lexicalBuild, lexicalReport);
+  if (
+    !reportRelative ||
+    reportRelative === ".." ||
+    reportRelative.startsWith(`..${sep}`) ||
+    isAbsolute(reportRelative)
+  ) {
+    throw new Error("validation_report must be a file within book-build");
+  }
+
+  const canonicalBuild = realpathSync(lexicalBuild);
+  const segments = reportRelative.split("/");
+  let current = canonicalBuild;
+  for (let index = 0; index < segments.length; index += 1) {
+    current = join(current, segments[index]);
+    if (!existsSync(current)) {
+      if (index < segments.length - 1) {
+        throw new Error(
+          `validation_report parent directory must already exist: ${dirname(current)}`,
+        );
+      }
+      continue;
+    }
+    const status = lstatSync(current);
+    if (status.isSymbolicLink()) {
+      throw new Error("validation_report path must not contain symlinks");
+    }
+    if (index < segments.length - 1 && !status.isDirectory()) {
+      throw new Error("validation_report parent path must contain only directories");
+    }
+    if (index === segments.length - 1 && !status.isFile()) {
+      throw new Error("validation_report target must be a regular file when it exists");
+    }
+  }
+  if (reportRelative !== "validation-report.json") {
+    throw new Error(
+      "validation_report must use the dedicated book-build/validation-report.json target",
+    );
+  }
+  return current;
+}
+
 function configPaths(bookDirectory, config) {
   const buildDirectory = join(bookDirectory, "book-build");
   return {
@@ -110,7 +157,8 @@ function configPaths(bookDirectory, config) {
     imageManifest: resolve(
       config.image_manifest ?? join(bookDirectory, "image-manifest.json"),
     ),
-    report: resolve(
+    report: safeValidationReportPath(
+      buildDirectory,
       config.validation_report ?? join(buildDirectory, "validation-report.json"),
     ),
     sections: resolve(config.sectionsDir ?? join(buildDirectory, "sections")),
@@ -120,7 +168,11 @@ function configPaths(bookDirectory, config) {
   };
 }
 
-export function renderNotes(book) {
+export function renderNotes(book, {
+  rename,
+  remove,
+  writeReport = writeFileSync,
+} = {}) {
   const bookDirectory = resolve(book);
   const configPath = join(bookDirectory, "book-build", "book-config.json");
   const config = readJson(configPath);
@@ -208,9 +260,17 @@ export function renderNotes(book) {
       );
     }
 
-    const committed = commitGeneratedTree(bookDirectory, stagingBook);
-    mkdirSync(dirname(paths.report), { recursive: true });
-    writeFileSync(paths.report, `${JSON.stringify(report, null, 2)}\n`);
+    const stagedReport = join(stagingBook, "staged-validation-report.json");
+    writeReport(stagedReport, `${JSON.stringify(report, null, 2)}\n`);
+    const committed = commitGeneratedTree(bookDirectory, stagingBook, {
+      rename,
+      remove,
+      additionalMoves: [{
+        name: "validation-report.json",
+        source: stagedReport,
+        target: paths.report,
+      }],
+    });
     return {
       concepts: generated.concepts,
       threads: generated.threads,

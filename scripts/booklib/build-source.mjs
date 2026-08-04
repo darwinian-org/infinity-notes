@@ -1,14 +1,17 @@
 // Build deterministic private Markdown source units from an explicit chapter specification.
 // Usage: node build-source.mjs <bookDir>
+import { createHash } from "node:crypto";
 import {
   existsSync,
+  lstatSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateManifest } from "../book-rewrite/source-manifest.mjs";
 
@@ -50,6 +53,14 @@ const GOVERNANCE_FIELDS = [
   "intended_publication",
 ];
 
+const PUBLICATION_BINDINGS = {
+  quotations: "quotation_publication",
+  source_visuals: "source_visual_publication",
+  derived_diagrams: "derived_diagram_publication",
+};
+
+const SHA256_PATTERN = /^[a-f0-9]{64}$/u;
+
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
@@ -71,6 +82,254 @@ function meaningfulString(value) {
     !/^(?:unknown|pending|tbd|todo|invented|placeholder|none|n\/?a|not applicable|request(?:ed)?_to_process|file[_ ]possession)$/iu.test(
       value.trim(),
     );
+}
+
+function record(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function requireMeaningfulConstraints(value, field) {
+  if (
+    !Array.isArray(value) ||
+    value.length === 0 ||
+    !value.every(meaningfulString)
+  ) {
+    throw new Error(`${field} must be a non-empty list of meaningful constraints`);
+  }
+}
+
+function validateGovernance(skeleton) {
+  for (const field of GOVERNANCE_FIELDS) {
+    if (!(field in skeleton) || skeleton[field] === null) {
+      throw new Error(`pre-extraction manifest is missing ${field}`);
+    }
+  }
+
+  if (!record(skeleton.handling)) {
+    throw new Error("handling must be an object");
+  }
+  for (const field of ["text_quotations", "source_visuals"]) {
+    if (!record(skeleton.handling[field])) {
+      throw new Error(`handling.${field} must be an object`);
+    }
+    requireMeaningfulConstraints(
+      skeleton.handling[field].constraints,
+      `handling.${field}.constraints`,
+    );
+  }
+
+  if (!record(skeleton.constraints)) {
+    throw new Error("constraints must be an object");
+  }
+  if (!meaningfulString(skeleton.constraints.storage)) {
+    throw new Error("constraints.storage must be a meaningful non-placeholder string");
+  }
+  if (typeof skeleton.constraints.redistribution !== "boolean") {
+    throw new Error("constraints.redistribution must be an explicit boolean");
+  }
+
+  if (
+    !Array.isArray(skeleton.intended_transformations) ||
+    skeleton.intended_transformations.length === 0 ||
+    !skeleton.intended_transformations.every(meaningfulString)
+  ) {
+    throw new Error(
+      "intended_transformations must be a non-empty list of meaningful transformations",
+    );
+  }
+
+  if (!record(skeleton.intended_publication)) {
+    throw new Error("intended_publication must be an object");
+  }
+  for (const [field, scope] of Object.entries(PUBLICATION_BINDINGS)) {
+    const entry = skeleton.intended_publication[field];
+    if (!record(entry)) {
+      throw new Error(`intended_publication.${field} must be an object`);
+    }
+    if (entry.authorization_scope !== scope) {
+      throw new Error(
+        `intended_publication.${field}.authorization_scope must be ${scope}`,
+      );
+    }
+    if (entry.status !== skeleton.authorization_scopes[scope].status) {
+      throw new Error(
+        `intended_publication.${field}.status must match ${scope} authorization status`,
+      );
+    }
+  }
+
+  if (skeleton.normalization_target !== "book-build/source-private") {
+    throw new Error(
+      "normalization_target must be the safe explicit path book-build/source-private",
+    );
+  }
+}
+
+function validateCandidate(candidate, field = "candidate") {
+  if (!record(candidate)) throw new Error(`${field} must be an object`);
+  if (!meaningfulString(candidate.identity)) {
+    throw new Error(`${field}.identity must be a meaningful non-placeholder string`);
+  }
+  if (!nonBlankString(candidate.path) || !isAbsolute(candidate.path)) {
+    throw new Error(`${field}.path must be an absolute path`);
+  }
+  if (!Number.isSafeInteger(candidate.bytes) || candidate.bytes < 0) {
+    throw new Error(`${field}.bytes must be a non-negative safe integer`);
+  }
+  if (!nonBlankString(candidate.sha256) || !SHA256_PATTERN.test(candidate.sha256)) {
+    throw new Error(`${field}.sha256 must be a lowercase SHA-256 digest`);
+  }
+}
+
+function validateNormalizedSource(binding, field = "normalized_source") {
+  if (!record(binding)) throw new Error(`${field} must be an object`);
+  if (!nonBlankString(binding.root) || !isAbsolute(binding.root)) {
+    throw new Error(`${field}.root must be an absolute path`);
+  }
+  if (!meaningfulString(binding.candidate_identity)) {
+    throw new Error(`${field}.candidate_identity must be meaningful`);
+  }
+  if (!SHA256_PATTERN.test(binding.candidate_sha256 ?? "")) {
+    throw new Error(`${field}.candidate_sha256 must be a lowercase SHA-256 digest`);
+  }
+  if (!SHA256_PATTERN.test(binding.corpus_sha256 ?? "")) {
+    throw new Error(`${field}.corpus_sha256 must be a lowercase SHA-256 digest`);
+  }
+  if (!Number.isSafeInteger(binding.file_count) || binding.file_count < 1) {
+    throw new Error(`${field}.file_count must be a positive safe integer`);
+  }
+}
+
+function validateSourceIdentity({ skeleton, spec, meta, chapters }) {
+  validateCandidate(skeleton.candidate);
+  validateNormalizedSource(skeleton.normalized_source);
+  if (!meaningfulString(skeleton.presentation_id)) {
+    throw new Error("presentation_id must be a meaningful non-placeholder string");
+  }
+  if (skeleton.presentation_id !== meta.id) {
+    throw new Error("presentation_id does not match meta.id");
+  }
+  if (skeleton.presentation_id !== spec.presentation_id) {
+    throw new Error("presentation_id does not match chapters.json presentation_id");
+  }
+
+  validateCandidate(spec.candidate, "chapters.json candidate");
+  for (const field of ["identity", "path", "bytes", "sha256"]) {
+    if (skeleton.candidate[field] !== spec.candidate[field]) {
+      throw new Error(
+        `candidate.${field} in chapters.json does not match reviewed manifest candidate.${field}`,
+      );
+    }
+  }
+  validateNormalizedSource(spec.normalized_source, "chapters.json normalized_source");
+  for (const field of [
+    "root",
+    "candidate_identity",
+    "candidate_sha256",
+    "corpus_sha256",
+    "file_count",
+  ]) {
+    if (skeleton.normalized_source[field] !== spec.normalized_source[field]) {
+      throw new Error(
+        `normalized_source.${field} in chapters.json does not match reviewed manifest normalized_source.${field}`,
+      );
+    }
+  }
+  if (spec.source_root !== skeleton.normalized_source.root) {
+    throw new Error("chapters.json source_root must match normalized_source.root");
+  }
+  if (spec.normalization_target !== skeleton.normalization_target) {
+    throw new Error(
+      "chapters.json normalization_target must match reviewed manifest normalization_target",
+    );
+  }
+  if (
+    skeleton.normalized_source.candidate_identity !== skeleton.candidate.identity ||
+    skeleton.normalized_source.candidate_sha256 !== skeleton.candidate.sha256
+  ) {
+    throw new Error(
+      "normalized_source candidate_identity and candidate_sha256 must bind the reviewed candidate",
+    );
+  }
+  if (skeleton.normalized_source.file_count !== chapters.length) {
+    throw new Error("normalized_source.file_count must match chapters.json chapters");
+  }
+  for (const chapter of chapters) {
+    if (!Number.isSafeInteger(chapter.bytes) || chapter.bytes < 0) {
+      throw new Error(`${chapter.file} bytes must be a non-negative safe integer`);
+    }
+    if (!SHA256_PATTERN.test(chapter.sha256 ?? "")) {
+      throw new Error(`${chapter.file} sha256 must be a lowercase SHA-256 digest`);
+    }
+  }
+}
+
+function canonicalDirectory(path, label) {
+  if (!isAbsolute(path)) throw new Error(`${label} must be an absolute path`);
+  const lexical = resolve(path);
+  const canonical = realpathSync(path);
+  if (lexical !== canonical) {
+    throw new Error(`${label} must be canonical and contain no symlink components`);
+  }
+  if (!lstatSync(path).isDirectory()) throw new Error(`${label} must be a directory`);
+  return canonical;
+}
+
+function canonicalFile(path, label) {
+  if (!isAbsolute(path)) throw new Error(`${label} must be an absolute path`);
+  const lexical = resolve(path);
+  const canonical = realpathSync(path);
+  if (lexical !== canonical) {
+    throw new Error(`${label} must be canonical and contain no symlink components`);
+  }
+  if (!lstatSync(path).isFile()) throw new Error(`${label} must be a regular file`);
+  return canonical;
+}
+
+function containedSourceFile(sourceRoot, sourcePath) {
+  const lexical = resolve(sourceRoot, sourcePath);
+  const fromRoot = relative(sourceRoot, lexical);
+  if (!fromRoot || fromRoot.startsWith("..") || isAbsolute(fromRoot)) {
+    throw new Error(`${sourcePath} must be contained in normalized source root`);
+  }
+  const canonical = realpathSync(lexical);
+  if (canonical !== lexical) {
+    throw new Error(`${sourcePath} must be canonical and contain no symlink components`);
+  }
+  if (!lstatSync(lexical).isFile()) {
+    throw new Error(`${sourcePath} must be a regular source file`);
+  }
+  const canonicalRelative = relative(sourceRoot, canonical);
+  if (canonicalRelative.startsWith("..") || isAbsolute(canonicalRelative)) {
+    throw new Error(`${sourcePath} must be contained in normalized source root`);
+  }
+  return canonical;
+}
+
+function digest(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+function verifyBytes(bytes, expected, label) {
+  if (bytes.byteLength !== expected.bytes) {
+    throw new Error(`${label} bytes mismatch`);
+  }
+  if (digest(bytes) !== expected.sha256) {
+    throw new Error(`${label} sha256 mismatch`);
+  }
+}
+
+function normalizedCorpusSha256(files) {
+  const hash = createHash("sha256");
+  for (const file of [...files].sort((left, right) =>
+    left.path.localeCompare(right.path, "en")
+  )) {
+    hash.update(file.path);
+    hash.update("\0");
+    hash.update(file.bytes);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
 }
 
 function validateAuthorizationRecord(scope, record) {
@@ -239,11 +498,7 @@ function approvedManifestSkeleton(path) {
     }
     validateAuthorizationRecord(scope, record);
   }
-  for (const field of GOVERNANCE_FIELDS) {
-    if (!(field in skeleton) || skeleton[field] === null) {
-      throw new Error(`pre-extraction manifest is missing ${field}`);
-    }
-  }
+  validateGovernance(skeleton);
   const privateProcessing = skeleton.authorization_scopes.private_processing;
   if (privateProcessing.status !== "approved") {
     throw new Error(
@@ -304,7 +559,6 @@ export function buildSource(book) {
   const spec = readJson(join(buildDirectory, "chapters.json"));
   const configuredSourceRoot = spec.source_root ?? spec.plibContent;
   if (!configuredSourceRoot) throw new Error("chapters.json requires source_root");
-  const sourceInput = resolve(configuredSourceRoot);
   if (!spec.frozen_at || Number.isNaN(Date.parse(spec.frozen_at))) {
     throw new Error("chapters.json requires deterministic frozen_at");
   }
@@ -313,6 +567,7 @@ export function buildSource(book) {
   }
   const chapters = spec.chapters.map(chapterRecord);
   const seenIndexes = new Set();
+  const seenSourcePaths = new Set();
   const seenSlugs = new Set();
   const seenPortableSlugs = new Map();
   for (const chapter of chapters) {
@@ -323,6 +578,9 @@ export function buildSource(book) {
     }
     if (seenIndexes.has(chapter.chapter_index)) {
       throw new Error(`duplicate chapter_index ${chapter.chapter_index}`);
+    }
+    if (seenSourcePaths.has(chapter.file)) {
+      throw new Error(`duplicate chapter source path "${chapter.file}"`);
     }
     if (seenSlugs.has(chapter.slug)) {
       throw new Error(`duplicate source slug "${chapter.slug}"`);
@@ -335,11 +593,29 @@ export function buildSource(book) {
       );
     }
     seenIndexes.add(chapter.chapter_index);
+    seenSourcePaths.add(chapter.file);
     seenSlugs.add(chapter.slug);
     seenPortableSlugs.set(portableSlug, chapter.slug);
   }
 
   const skeleton = approvedManifestSkeleton(manifestPath);
+  const meta = readJson(join(bookDirectory, "meta.json"));
+  validateSourceIdentity({ skeleton, spec, meta, chapters });
+  const sourceInput = canonicalDirectory(configuredSourceRoot, "source root");
+  const candidatePath = canonicalFile(skeleton.candidate.path, "candidate path");
+  const candidateBytes = readFileSync(candidatePath);
+  verifyBytes(candidateBytes, skeleton.candidate, "candidate");
+
+  const normalizedFiles = chapters.map((chapter) => {
+    const path = containedSourceFile(sourceInput, chapter.file);
+    const bytes = readFileSync(path);
+    verifyBytes(bytes, chapter, chapter.file);
+    return { chapter, path: chapter.file, bytes };
+  });
+  const normalizedCorpus = normalizedCorpusSha256(normalizedFiles);
+  if (normalizedCorpus !== skeleton.normalized_source.corpus_sha256) {
+    throw new Error("normalized source corpus_sha256 mismatch");
+  }
 
   const sourceOutput = join(buildDirectory, "source-private");
   const staging = mkdtempSync(join(buildDirectory, ".source-private-stage-"));
@@ -348,9 +624,9 @@ export function buildSource(book) {
   const stagedManifest = join(transaction, "source-manifest.json");
   let preserveTransaction = false;
   try {
-    for (const chapter of chapters) {
-      const inputPath = join(sourceInput, chapter.file);
-      const body = readFileSync(inputPath, "utf8").trim();
+    for (const sourceFile of normalizedFiles) {
+      const { chapter } = sourceFile;
+      const body = sourceFile.bytes.toString("utf8").trim();
       if (!body) throw new Error(`empty chapter source: ${chapter.file}`);
       const outputName = `${chapter.slug}.md`;
       const markdown = `---

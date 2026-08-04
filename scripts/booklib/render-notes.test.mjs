@@ -7,7 +7,9 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  renameSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -18,6 +20,7 @@ import test from "node:test";
 const booklibDirectory = dirname(fileURLToPath(import.meta.url));
 const script = join(booklibDirectory, "render-notes.mjs");
 const linkCheckScript = join(booklibDirectory, "link-check.mjs");
+const { renderNotes } = await import("./render-notes.mjs");
 
 function quoteHash(value) {
   return createHash("sha256")
@@ -297,6 +300,138 @@ test("rejects navigation names and portable note-name collisions before renderin
     assert.match(result.stderr, /reserved|portable.*collision/i);
     assert.equal(existsSync(join(f.book, "notes")), false);
   }
+});
+
+test("rejects traversal and symlinked validation-report targets before rendering", async (t) => {
+  const cases = [
+    ["outside book-build", (f, config) => {
+      config.validation_report = join(f.book, "outside-report.json");
+    }, /validation_report.*within book-build/i],
+    ["report symlink", (f, config) => {
+      const outside = join(f.root, "outside-report.json");
+      writeFileSync(outside, "outside\n");
+      symlinkSync(outside, f.report);
+      config.validation_report = f.report;
+    }, /validation_report.*symlink/i],
+    ["intermediate symlink", (f, config) => {
+      const outside = join(f.root, "outside-directory");
+      mkdirSync(outside);
+      const linked = join(f.book, "book-build", "linked");
+      symlinkSync(outside, linked, "dir");
+      config.validation_report = join(linked, "validation-report.json");
+    }, /validation_report.*symlink/i],
+    ["control-artifact collision", (_f, config) => {
+      config.validation_report = config.source_manifest;
+    }, /validation_report.*dedicated.*validation-report\.json/i],
+  ];
+
+  for (const [label, update, expected] of cases) {
+    await t.test(label, () => {
+      const f = fixture();
+      t.after(() => rmSync(f.root, { recursive: true, force: true }));
+      const config = JSON.parse(readFileSync(f.configPath, "utf8"));
+      update(f, config);
+      writeJson(f.configPath, config);
+
+      const result = run(f.book);
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, expected);
+      assert.equal(existsSync(join(f.book, "notes")), false);
+    });
+  }
+});
+
+function installOldGeneration(f) {
+  mkdirSync(join(f.book, "notes"), { recursive: true });
+  writeFileSync(join(f.book, "notes", "Welcome.md"), "old notes\n");
+  writeFileSync(join(f.book, "meta.json"), "old meta\n");
+  writeFileSync(f.report, "old report\n");
+}
+
+function assertOldGeneration(f) {
+  assert.equal(readFileSync(join(f.book, "notes", "Welcome.md"), "utf8"), "old notes\n");
+  assert.equal(readFileSync(join(f.book, "meta.json"), "utf8"), "old meta\n");
+  assert.equal(readFileSync(f.report, "utf8"), "old report\n");
+}
+
+function temporaryResidue(f) {
+  return readdirSync(f.root).filter((entry) =>
+    entry.startsWith(".book-booklib-") || entry.startsWith(".book-rewrite-backup-")
+  );
+}
+
+test("report staging failure leaves the prior generation untouched without residue", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  installOldGeneration(f);
+
+  assert.throws(
+    () => renderNotes(f.book, {
+      writeReport() {
+        throw new Error("injected report staging failure");
+      },
+    }),
+    /injected report staging failure/i,
+  );
+  assertOldGeneration(f);
+  assert.deepEqual(temporaryResidue(f), []);
+});
+
+test("report install failure rolls notes, meta, and report back as one generation", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  installOldGeneration(f);
+
+  assert.throws(
+    () => renderNotes(f.book, {
+      rename(source, target) {
+        if (source.endsWith("staged-validation-report.json")) {
+          throw new Error("injected report install failure");
+        }
+        renameSync(source, target);
+      },
+    }),
+    /injected report install failure/i,
+  );
+  assertOldGeneration(f);
+  assert.deepEqual(temporaryResidue(f), []);
+});
+
+test("report rollback failure preserves the recovery backup and reports its path", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  installOldGeneration(f);
+
+  assert.throws(
+    () => renderNotes(f.book, {
+      rename(source, target) {
+        if (source.endsWith("staged-validation-report.json")) {
+          throw new Error("injected report install failure");
+        }
+        if (
+          source.includes("-rewrite-backup-") &&
+          source.endsWith("validation-report.json")
+        ) {
+          throw new Error("injected report rollback failure");
+        }
+        renameSync(source, target);
+      },
+    }),
+    (error) => {
+      assert.ok(error instanceof AggregateError);
+      assert.match(error.message, /backup preserved at:/i);
+      return true;
+    },
+  );
+
+  const backups = temporaryResidue(f).filter((entry) =>
+    entry.startsWith(".book-rewrite-backup-")
+  );
+  assert.equal(backups.length, 1);
+  assert.equal(
+    readFileSync(join(f.root, backups[0], "validation-report.json"), "utf8"),
+    "old report\n",
+  );
 });
 
 test("does not restore the obsolete quote-audit runner or its missing dependency", () => {
