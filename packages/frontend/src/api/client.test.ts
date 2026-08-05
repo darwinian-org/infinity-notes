@@ -19,7 +19,7 @@ describe('api client', () => {
     )
 
     await expect(fetchBooks()).resolves.toEqual([{id: 'book'}])
-    expect(fetch).toHaveBeenCalledWith('/api/books', {cache: 'no-store'})
+    expect(fetch).toHaveBeenCalledWith('/api/books?catalog=2')
   })
 
   it('should use the remote Worker API by default in production', () => {

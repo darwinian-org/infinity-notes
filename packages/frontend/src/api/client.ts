@@ -21,7 +21,7 @@ const requireOk = async (response: Response): Promise<Response> => {
 
 export const fetchBooks = async (): Promise<BookMeta[]> => {
   const response = await requireOk(
-    await fetch(`${API_BASE}/books`, {cache: 'no-store'}),
+    await fetch(`${API_BASE}/books?catalog=2`),
   )
   const data = (await response.json()) as {books: BookMeta[]}
   return data.books
