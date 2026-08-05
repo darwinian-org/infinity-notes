@@ -122,6 +122,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'two-paths-to-prosperity',
   'sparks-of-genius',
   'from-signal-to-symbol',
+  'hooked',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -292,6 +293,7 @@ const ENRICHMENT = {
       'the-information',
       'what-is-power',
       'genesis-ai-hope-and-the-human-spirit',
+      'hooked',
     ],
   },
   'fabric-of-reality': {
@@ -661,7 +663,16 @@ const ENRICHMENT = {
     synthesis:
       'Natasha Dow Schüll follows gamblers, designers, casinos, regulators, and treatment systems to show addiction as an interaction between person and machine. Interfaces, rhythms, data, architecture, and therapeutic categories distribute agency while making extraction feel like escape.',
     year: '2012',
-    kindred: ['nexus', 'technological-republic', 'on-the-edge'],
+    kindred: ['nexus', 'technological-republic', 'on-the-edge', 'hooked'],
+  },
+  hooked: {
+    cluster: 'structures-power',
+    essence:
+      'Habit-forming products organize attention by turning recurring needs into cycles of cue, action, reward, and investment.',
+    synthesis:
+      'Nir Eyal and Ryan Hoover present the Hook Model as a practical account of repeated engagement: triggers invite action, variable rewards sustain attention, and investment changes the next return. The map keeps the framework’s strategic use, empirical testing, and ethical limits together, rather than treating retention as an unqualified good.',
+    year: '2014',
+    kindred: ['addiction-by-design', 'nexus', 'this-is-strategy'],
   },
   'on-the-edge': {
     cluster: 'decisions',
@@ -832,6 +843,7 @@ const ENRICHMENT = {
       'high-growth-handbook',
       'trump-the-art-of-the-deal',
       'story',
+      'hooked',
     ],
   },
   'founding-sales': {
