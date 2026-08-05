@@ -201,6 +201,10 @@ describe('published catalog curation', () => {
     'story',
     'the-rockefellers',
     'the-land-trap',
+    'the-order-of-time',
+    'basic-writings-of-john-stuart-mill',
+    'two-paths-to-prosperity',
+    'sparks-of-genius',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -261,6 +265,10 @@ describe('published catalog curation', () => {
     story: 'understand-communicate',
     'the-rockefellers': 'history',
     'the-land-trap': 'structures-power',
+    'the-order-of-time': 'reality',
+    'basic-writings-of-john-stuart-mill': 'structures-power',
+    'two-paths-to-prosperity': 'coordination',
+    'sparks-of-genius': 'understand-communicate',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -317,6 +325,10 @@ describe('published catalog curation', () => {
     'story',
     'the-rockefellers',
     'the-land-trap',
+    'the-order-of-time',
+    'basic-writings-of-john-stuart-mill',
+    'two-paths-to-prosperity',
+    'sparks-of-genius',
   ]
 
   const reciprocalKindredPairs = [
@@ -431,6 +443,15 @@ describe('published catalog curation', () => {
     ['mystery-of-capital', 'the-land-trap'],
     ['capital-and-ideology', 'the-land-trap'],
     ['debt-the-first-5000-years', 'the-land-trap'],
+    ['fabric-of-reality', 'the-order-of-time'],
+    ['uncountable', 'the-order-of-time'],
+    ['capital-and-ideology', 'basic-writings-of-john-stuart-mill'],
+    ['what-is-power', 'basic-writings-of-john-stuart-mill'],
+    ['gifts-of-athena', 'two-paths-to-prosperity'],
+    ['hegels-world-revolutions', 'two-paths-to-prosperity'],
+    ['surfaces-and-essences', 'sparks-of-genius'],
+    ['great-mental-models', 'sparks-of-genius'],
+    ['godel-escher-bach', 'sparks-of-genius'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -476,13 +497,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(53)
+    expect(presented).toHaveLength(57)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(53)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(57)
   })
 })
 

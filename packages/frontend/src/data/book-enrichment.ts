@@ -117,6 +117,10 @@ export const PUBLISHED_CATALOG_IDS = [
   'story',
   'the-rockefellers',
   'the-land-trap',
+  'the-order-of-time',
+  'basic-writings-of-john-stuart-mill',
+  'two-paths-to-prosperity',
+  'sparks-of-genius',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -304,6 +308,7 @@ const ENRICHMENT = {
       'uncountable',
       'complete-conversations-with-god',
       'we-who-wrestle-with-god',
+      'the-order-of-time',
     ],
   },
   'surfaces-and-essences': {
@@ -322,6 +327,7 @@ const ENRICHMENT = {
       'this-is-strategy',
       'uncountable',
       'the-information',
+      'sparks-of-genius',
     ],
   },
   'great-mental-models': {
@@ -344,6 +350,7 @@ const ENRICHMENT = {
       'this-is-strategy',
       'poor-charlies-almanack',
       'noise',
+      'sparks-of-genius',
     ],
   },
   'narrative-and-numbers': {
@@ -468,6 +475,7 @@ const ENRICHMENT = {
       'mystery-of-capital',
       'the-land-trap',
       'hegels-world-revolutions',
+      'basic-writings-of-john-stuart-mill',
       'what-is-power',
       'debt-the-first-5000-years',
     ],
@@ -561,6 +569,7 @@ const ENRICHMENT = {
       'shape',
       'uncountable',
       'the-information',
+      'sparks-of-genius',
     ],
   },
   'house-of-rothschild': {
@@ -597,6 +606,7 @@ const ENRICHMENT = {
       'square-and-tower',
       'sapiens',
       'what-is-power',
+      'two-paths-to-prosperity',
     ],
   },
   'power-of-creative-destruction': {
@@ -625,6 +635,7 @@ const ENRICHMENT = {
       'power-law',
       'power-and-progress',
       'the-pleistocene-social-contract',
+      'two-paths-to-prosperity',
     ],
   },
   'technological-republic': {
@@ -724,6 +735,7 @@ const ENRICHMENT = {
       'godel-escher-bach',
       'shape',
       'fabric-of-reality',
+      'the-order-of-time',
     ],
   },
   'thinking-in-bets': {
@@ -835,6 +847,7 @@ const ENRICHMENT = {
       'capital-and-ideology',
       'hegels-world-revolutions',
       'how-to-win-friends-and-influence-people',
+      'basic-writings-of-john-stuart-mill',
       'the-pleistocene-social-contract',
     ],
   },
@@ -1010,6 +1023,42 @@ const ENRICHMENT = {
       'Mike Bird traces how land’s scarcity, immobility, socially produced location value, and collateral power shape credit, housing, reform, and political order. The book connects colonial expansion, Georgism, land reform, property bubbles, and today’s superstar cities while holding open the tradeoffs among ownership, affordability, public finance, and democratic power.',
     year: '2025',
     kindred: ['mystery-of-capital', 'capital-and-ideology', 'debt-the-first-5000-years'],
+  },
+  'the-order-of-time': {
+    cluster: 'reality',
+    essence:
+      'Time is not a single universal flow but a layered set of physical, thermodynamic, and human ways of ordering change.',
+    synthesis:
+      'Carlo Rovelli moves from relativity and quantum gravity through entropy, memory, language, and the felt present. The map keeps distinct the book’s physical claim that time is relational and local, its account of why the past feels different, and its invitation to meet human experience without turning either physics or feeling into the whole story.',
+    year: '2018',
+    kindred: ['fabric-of-reality', 'uncountable'],
+  },
+  'basic-writings-of-john-stuart-mill': {
+    cluster: 'structures-power',
+    essence:
+      'Freedom and social improvement require institutions that limit coercion, protect dissent, and treat each person’s development as politically consequential.',
+    synthesis:
+      'This anthology connects Mill’s arguments about liberty, women’s equality, representative government, and utility into a theory of fallible collective power. Its notes trace how free discussion, individuality, public justification, and equal civic standing constrain both state coercion and social conformity without pretending that private conduct has no social consequences.',
+    year: '2002',
+    kindred: ['capital-and-ideology', 'what-is-power'],
+  },
+  'two-paths-to-prosperity': {
+    cluster: 'coordination',
+    essence:
+      'Prosperity follows different historical paths when cultures, organizations, and states reinforce distinct ways of extending cooperation and knowledge.',
+    synthesis:
+      'Avner Greif, Joel Mokyr, and Guido Tabellini explain Europe’s rise comparatively rather than as an automatic story of superiority. The book models feedback among moral scope, organizational form, state capacity, and knowledge institutions, using the Great Reversal to show how persistent arrangements can still remain contingent, contested, and changeable.',
+    year: '2025',
+    kindred: ['gifts-of-athena', 'hegels-world-revolutions'],
+  },
+  'sparks-of-genius': {
+    cluster: 'understand-communicate',
+    essence:
+      'Creative insight becomes durable understanding when people practice, combine, and translate multiple ways of thinking.',
+    synthesis:
+      'Robert and Michele Root-Bernstein identify a working ecology of imaginative tools: observing, imaging, abstracting, patterning, analogizing, embodying, modeling, playing, transforming, and synthesizing. The map follows their claim that creativity is neither a mysterious trait nor a formula, but a disciplined movement among sensory, symbolic, and practical forms.',
+    year: '2000',
+    kindred: ['surfaces-and-essences', 'great-mental-models', 'godel-escher-bach'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 
