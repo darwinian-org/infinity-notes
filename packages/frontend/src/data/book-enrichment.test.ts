@@ -193,6 +193,7 @@ describe('published catalog curation', () => {
     'from-tulips-to-bitcoins',
     'power-and-progress',
     'debt-the-first-5000-years',
+    'the-pleistocene-social-contract',
     'high-growth-handbook',
     'we-who-wrestle-with-god',
     'age-of-thinking-ko',
@@ -247,6 +248,7 @@ describe('published catalog curation', () => {
     'from-tulips-to-bitcoins': 'decisions',
     'power-and-progress': 'future-building',
     'debt-the-first-5000-years': 'structures-power',
+    'the-pleistocene-social-contract': 'history',
     'high-growth-handbook': 'coordination',
     'we-who-wrestle-with-god': 'reality',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
@@ -297,6 +299,7 @@ describe('published catalog curation', () => {
     'from-tulips-to-bitcoins',
     'power-and-progress',
     'debt-the-first-5000-years',
+    'the-pleistocene-social-contract',
     'high-growth-handbook',
     'we-who-wrestle-with-god',
   ]
@@ -387,6 +390,10 @@ describe('published catalog curation', () => {
     ['capital-and-ideology', 'debt-the-first-5000-years'],
     ['mystery-of-capital', 'debt-the-first-5000-years'],
     ['square-and-tower', 'debt-the-first-5000-years'],
+    ['sapiens', 'the-pleistocene-social-contract'],
+    ['gifts-of-athena', 'the-pleistocene-social-contract'],
+    ['what-is-power', 'the-pleistocene-social-contract'],
+    ['debt-the-first-5000-years', 'the-pleistocene-social-contract'],
     ['founding-sales', 'high-growth-handbook'],
     ['this-is-strategy', 'high-growth-handbook'],
     ['measure-what-matters', 'high-growth-handbook'],
@@ -440,13 +447,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(47)
+    expect(presented).toHaveLength(48)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(47)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(48)
   })
 })
 

@@ -109,6 +109,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'from-tulips-to-bitcoins',
   'power-and-progress',
   'debt-the-first-5000-years',
+  'the-pleistocene-social-contract',
   'high-growth-handbook',
   'we-who-wrestle-with-god',
   'age-of-thinking-ko',
@@ -255,6 +256,7 @@ const ENRICHMENT = {
       'great-mental-models',
       'complete-conversations-with-god',
       'we-who-wrestle-with-god',
+      'the-pleistocene-social-contract',
     ],
   },
   'homo-deus': {
@@ -610,6 +612,7 @@ const ENRICHMENT = {
       'americana',
       'power-law',
       'power-and-progress',
+      'the-pleistocene-social-contract',
     ],
   },
   'technological-republic': {
@@ -815,6 +818,7 @@ const ENRICHMENT = {
       'capital-and-ideology',
       'hegels-world-revolutions',
       'how-to-win-friends-and-influence-people',
+      'the-pleistocene-social-contract',
     ],
   },
   'genesis-ai-hope-and-the-human-spirit': {
@@ -899,6 +903,21 @@ const ENRICHMENT = {
       'capital-and-ideology',
       'mystery-of-capital',
       'square-and-tower',
+      'the-pleistocene-social-contract',
+    ],
+  },
+  'the-pleistocene-social-contract': {
+    cluster: 'history',
+    essence:
+      'Human cooperation became durable when cultural learning, ecological risk, and social enforcement began building one another.',
+    synthesis:
+      'This deep history reconstructs cooperation as an evolving social achievement rather than a single adaptation. Foraging risk, cumulative learning, reputation, norms, wider networks, dominance suppression, farming, property, ritual, and hierarchy form a sequence in which culture reshapes both the returns to cooperation and the problems it must solve.',
+    year: '2021',
+    kindred: [
+      'sapiens',
+      'gifts-of-athena',
+      'what-is-power',
+      'debt-the-first-5000-years',
     ],
   },
   'high-growth-handbook': {

@@ -98,7 +98,9 @@ const completeCatalog = (
     ['from-tulips-to-bitcoins', 'From Tulips to Bitcoins'],
     ['power-and-progress', 'Power and Progress: Our Thousand-Year Struggle Over Technology and Prosperity'],
     ['debt-the-first-5000-years', 'Debt: The First 5,000 Years'],
+    ['the-pleistocene-social-contract', 'The Pleistocene Social Contract: Culture and Cooperation in Human Evolution'],
     ['high-growth-handbook', 'High Growth Handbook'],
+    ['we-who-wrestle-with-god', 'We Who Wrestle with God: Perceptions of the Divine'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
   ] as const
@@ -158,7 +160,9 @@ const expectedPresentationTitles = [
   'From Tulips to Bitcoins',
   'Power and Progress: Our Thousand-Year Struggle Over Technology and Prosperity',
   'Debt: The First 5,000 Years',
+  'The Pleistocene Social Contract: Culture and Cooperation in Human Evolution',
   'High Growth Handbook',
+  'We Who Wrestle with God: Perceptions of the Divine',
 ].sort()
 
 const approvedShelfHeadings = [
@@ -259,8 +263,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(46)
-    expect(new Set(shelfTitles).size).toBe(46)
+    expect(shelfTitles).toHaveLength(48)
+    expect(new Set(shelfTitles).size).toBe(48)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
