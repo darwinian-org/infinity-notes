@@ -20,10 +20,12 @@ These rows are the normative release contract.
 | BOOK-SOURCE-01 | BLOCKING | MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement. |
 | BOOK-MAP-01 | BLOCKING | MUST complete two-pass mapping before authoring; missing pass-one structure mapping or pass-two deep extraction blocks advancement. |
 | BOOK-LEDGER-01 | BLOCKING | MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement. |
+| BOOK-LEDGER-SCHEMA-01 | BLOCKING | MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before independent Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute. |
 | BOOK-DEPTH-01 | BLOCKING | MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement. |
 | BOOK-VISUAL-01 | BLOCKING | MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement. |
 | BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
-| BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; unresolved material gaps block advancement. |
+| BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement. |
+| BOOK-FAST-TRACK-01 | BLOCKING | MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated independent-review signature. |
 | BOOK-WELCOME-01 | BLOCKING | MUST provide at least seven substantive Welcome reading paths unless a written source-specific exception passes independent review; missing coverage blocks advancement. |
 | BOOK-CURATION-01 | BLOCKING | MUST complete editorial homepage curation before publication; a direct URL alone never advances the book. |
 | BOOK-PARITY-01 | BLOCKING | MUST prove exact local/public parity for every reviewed public artifact; missing or mismatched parity blocks release closure. |
@@ -102,6 +104,12 @@ be moved unchanged to another claim. Every concept boundary must name its
 nearest neighbors and express meaningful positive and negative distinctions
 rather than merely repeat identifiers or say “not X.” Mechanical compliance
 with headings, links, or hashes does not satisfy this review.
+
+In project-authorized batch fast track, this review blocks only where a
+repeated frame obscures or changes a claim's source support, mechanism,
+qualification, or distinction. Non-deceptive repetition, optional reciprocal
+topology, title case, and similar polish are advisory after objective graph and
+evidence gates pass.
 
 ## Concept quality
 
@@ -230,6 +238,11 @@ generated or exhaustively reconciled, never manually stale.
 Before a graph or render advances, run current repository validators and retain
 their reports. The validation evidence must cover:
 
+- the canonical closed-schema command
+  `node scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` before
+  independent Pass 1 approval, and its exact `--release` form before a
+  production plan;
+
 - ordered candidate completeness for every edition and volume, four scoped
   authorization records per exact candidate, and the all-candidate
   private-processing gate before source-byte access;
@@ -262,7 +275,10 @@ implicit rights state keeps the book below `rendered`.
 Inspect the current scripts and their tests before invoking them. Never infer
 that a validator checks a contract merely because its name sounds relevant.
 Where automation does not yet enforce a requirement, perform and record the
-equivalent independent review; missing tooling is not a waiver.
+equivalent proportionate review; missing tooling is not a waiver. The default
+path uses independent review. Project-authorized batch fast track uses its
+bounded acceptance sample plus full deterministic and public-safety checks;
+it never treats a missing mechanical check as advisory.
 
 ## Red flags: stop and repair
 
@@ -274,6 +290,8 @@ equivalent independent review; missing tooling is not a waiver.
 - “The source is short, so mapping can wait.”
 - “The count is high enough even though some threads repeat.”
 - “The chapter titles already provide the structure.”
+- “Our book-local audit passed, so the repository's canonical ledger validator
+  can wait until release.”
 - “The quote is exact, so context cannot be wrong.”
 - “Licensing is unclear, so the visual argument can become prose.”
 - “The direct URL works, therefore the book is published.”

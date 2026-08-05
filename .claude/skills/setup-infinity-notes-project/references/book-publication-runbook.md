@@ -28,24 +28,35 @@ use them for the current platform.
 Do not begin a production mutation until the release dossier proves:
 
 1. the frozen source fingerprint matches all authoring evidence;
-2. `book-profile.json` is bound to that fingerprint and its editorial and
-   independent approvals cover the final planning band or exception, Welcome
-   minimum, evidence obligations, and shelf proposal;
-3. mapping, ledgers, independent gap review, and graph approval are complete;
-4. canonical inputs regenerate deterministically;
-5. note, link, hierarchy, quote, image, accessibility, and rendered-output
+2. the current canonical command
+   `node scripts/booklib/validate-ledgers.mjs --book examples/<book-id> --release`
+   passes against the final durable artifact set; a book-local or legacy audit
+   is not equivalent;
+3. `book-profile.json` is bound to that fingerprint and its editorial and
+   appropriate independent or project-authorized fast-track approval covers the
+   final planning band or exception, Welcome minimum, evidence obligations, and
+   shelf proposal;
+4. mapping, ledgers, appropriate gap acceptance, and graph approval are
+   complete;
+5. canonical inputs regenerate deterministically;
+6. note, link, hierarchy, quote, image, accessibility, and rendered-output
    validation pass with every warning resolved individually;
-6. `Welcome.md`, `About.md`, metadata, the canonical local note inventory, and
+7. `Welcome.md`, `About.md`, metadata, the canonical local note inventory, and
    the publishable asset inventory have been reviewed;
-7. the source manifest, image manifest, validation report, and exact local
+8. the source manifest, image manifest, validation report, and exact local
    artifact hashes are retained;
-8. repository tests and a production-mode frontend build pass; and
-9. deployment credentials, bucket, prefix, Worker URL, Pages project, rollback
+9. repository tests and a production-mode frontend build pass; and
+10. deployment credentials, bucket, prefix, Worker URL, Pages project, rollback
    owner, and release window are explicit.
 
 Never publish private source Markdown or private extraction directories. The
 publisher must include only canonical public notes, `meta.json`, and assets
 explicitly approved by the image manifest.
+
+Signer, owner, and reviewer identities are private review evidence. Do not
+publish them in note Markdown (including `About.md` or `Welcome.md`), metadata,
+or public assets. Before an apply, scan the candidate public notes against the
+identities in the current signature records; any match blocks the release.
 
 ## Separate curation readiness from public activation
 
@@ -55,6 +66,21 @@ any presentation grouping. This makes curation part of finishing the private
 book without representing it as public. Do not add the ID to
 `PUBLISHED_CATALOG_IDS`, an active shelf, or a deployed kindred relationship
 until the corresponding publication rights and release are approved.
+
+## Project-authorized batch fast-track release
+
+An explicitly authorized batch may use the bounded acceptance rule in the
+authoring recipe. It does not bypass any release prerequisite, remote-state
+observation, rollback snapshot, synchronized apply, parity comparison,
+curation, Pages deployment, or specific-book live verification.
+
+For a first publication with a clean remote prefix and no recovery marker, the
+private project-authorized acceptance may approve the exact persisted
+remote-aware plan after deterministic validation of its local inventory,
+metadata hash, remote observation, and rollback evidence. A second independent
+plan review is not required in this mode. Any unknown remote state, unsafe
+path, asset-rights issue, stale-key ambiguity, recovery marker, or plan/input
+drift remains blocking and requires a newly validated plan.
 
 ## Prepare editorial curation before R2 apply
 
@@ -88,6 +114,14 @@ Use the current tested publisher under `scripts/book-rewrite/`. Inspect the
 script and tests before every release because flags and safety behavior may
 change.
 
+Before preparing a remote-aware plan, run and retain the exact successful
+canonical release-ledger command. A failing result blocks planning, reviewer
+approval, `--apply`, bootstrap, and Pages deployment:
+
+```bash
+node scripts/booklib/validate-ledgers.mjs --book examples/<book-id> --release
+```
+
 ### Current tooling limitation — blocking
 
 The current `publish-book.sh --dry-run` is local-only. It initializes remote
@@ -98,20 +132,22 @@ object calculates one. Therefore its dry-run output is useful for local note
 and asset review but is insufficient as the reviewed publication plan required
 by this runbook.
 
-Until later tooling provides a non-mutating remote-aware plan mode, independently
-read the actual remote previews and pending recovery marker, reconcile them
+Until later tooling provides a non-mutating remote-aware plan mode, read the
+actual remote previews and pending recovery marker, reconcile them
 against the canonical local inventory, calculate and record the metadata hash,
 and persist the complete plan before invoking `--apply`. An independent
-reviewer must approve that persisted plan. The fact that `--apply` reads some
-remote state immediately before mutation is not a review opportunity because
-the script proceeds without a human approval boundary.
+reviewer must approve that persisted plan in the default path. Under explicit
+project-authorized batch fast track, the private project authorization may
+approve the exact validated plan. The fact that `--apply` reads some remote
+state immediately before mutation is not an approval opportunity because the
+script proceeds without a durable authorization boundary.
 
 `--bootstrap` is never a workaround for a missing remote-aware plan. Even for a
-confirmed first publication, independently verify and record the absence of
-remote previews, stale keys, and recovery state. For an existing book,
-bootstrap is prohibited. Do not invoke `--apply` while current previews, stale
-raw or derived keys, the recovery marker, or the metadata hash are unknown or
-unreviewed.
+confirmed first publication, observe and record the absence of remote previews,
+stale keys, and recovery state through a non-mutating remote read. For an
+existing book, bootstrap is prohibited. Do not invoke `--apply` while current
+previews, stale raw or derived keys, the recovery marker, or the metadata hash
+are unknown or unreviewed.
 
 The independently generated, persisted remote-aware plan must list:
 
@@ -139,7 +175,7 @@ plan.
 Run one book at a time through this order:
 
 1. Reconfirm local inputs and hashes match both the reviewed local-only dry run
-   and the independently approved remote-aware plan.
+   and the appropriately approved remote-aware plan.
 2. Write the pending-prune recovery marker before changing book objects.
 3. Upload approved assets without activating unreviewed files.
 4. Upload the complete canonical raw note set and `meta.json`.
@@ -209,6 +245,12 @@ If Pages deployment fails or serves an older catalog, the book is not complete
 even when its API routes work. Roll forward with the reviewed build or execute
 the recorded rollback plan.
 
+For a new catalog ID, prove book-local content parity immediately after the R2
+apply. Then deploy the matching committed curation and prove global catalog-ID
+parity against the live Pages release. The brief interval before that Pages
+deployment is an in-progress release, never completion; do not compare a new
+Worker catalog to an intentionally previous frontend inventory as a final gate.
+
 ## Live verification matrix
 
 Use fresh requests and a real browser at desktop and mobile widths. Record URLs,
@@ -262,8 +304,8 @@ all public-rights states are explicit. This state is not publication.
 
 Only call a book “finished,” “live,” or “published” when the dossier contains:
 
-- source, mapping, ledger, graph, evidence, render, and independent-review
-  approvals;
+- source, mapping, ledger, graph, evidence, render, and appropriate
+  independent or project-authorized fast-track approvals;
 - current deterministic validator and full repository test results;
 - reviewed R2 plan and successful synchronized apply evidence;
 - exact local/public note, metadata, asset, derived-index, and catalog parity;

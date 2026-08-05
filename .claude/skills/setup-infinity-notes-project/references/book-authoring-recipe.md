@@ -38,6 +38,55 @@ candidate set and intended presentation already exist in a complete build,
 verify and reuse that presentation; record the idempotent skip instead of
 creating a duplicate directory, catalog ID, graph, or release.
 
+### Project-authorized batch fast track
+
+When the project owner explicitly authorizes a time-bounded batch fast track,
+record its batch ID, effective start and end, revocation state, and the exact
+presentations it covers. Apply the same source-grounded recipe with a bounded editorial acceptance
+instead of recursive whole-book re-review. This mode never weakens source
+identity, authorization, rights, source coverage, evidence semantics, quote
+integrity, essential-visual fidelity, privacy, canonical validation,
+determinism, curation, remote-state planning, rollback, exact public parity,
+or live-release verification.
+
+The pre-authoring gap gate in this mode is the current canonical ledger
+validation plus the private project authorization; it does not require a
+separate iterative editorial review. Use one focused post-authoring acceptance
+pass. It must inspect
+the root, every top-level branch, a representative deep thread and concept per
+branch, Welcome and About, every public asset, and all changed acceptance
+artifacts. For a first authoring run, the required public sample is the root,
+top-level branch notes, representative deep notes, concepts, Welcome, About,
+metadata, and every public asset—not every generated note.
+For a finding to block, bind it to a contract requirement, the affected
+artifact hash, and a material consequence: unsupported evidence, altered source
+meaning, missing substantive coverage, invalid graph/navigation, rights or
+privacy exposure, or an unsafe public release. Styling, optional topology
+refinement, title casing, and other feedback that does not meet that threshold
+are private advisory backlog items.
+
+Allow one focused repair pass. In the existing `validation-report.json`, record
+the before/after hashes, changed paths and fields, affected source units,
+claims, concepts, notes, direct graph-link closure, and unexpected differences.
+An unexpected semantic, public-output, or transitive graph difference escalates
+to material. Revalidate the recorded impact set, then rerun canonical
+validation, deterministic rendering, privacy checks, and all release-safety
+gates. Do not reopen unchanged dossier artifacts. A remaining material failure
+pauses only that book; a remaining advisory item does not. Record the explicit
+project authorization and acceptance privately in `book-build/`; never place an
+owner, reviewer, signer, or approval-role identity in public Markdown,
+metadata, or assets.
+
+Project-owner authorization is a private governance authorization, not a
+fabricated independent-editorial signature. Where the current executable schema
+requires a distinct human reviewer, the project owner must designate a real
+private reviewer with a truthful, schema-valid record; fast track removes
+repeated review rounds, not that schema requirement. If the owner also led the
+authoring and no distinct reviewer is available, the book stays at the current
+approval boundary. The private acceptance record must also list the literal
+names and role labels that the public identity scan must exclude from notes,
+metadata, and assets.
+
 ## Durable records
 
 Keep these records under the private book workspace's `book-build/` directory.
@@ -63,6 +112,37 @@ the tracked public repository.
 
 Do not manufacture a record after the fact merely to justify work that already
 advanced. Update it at the stage where the evidence is discovered.
+
+### Canonical ledger schema gate
+
+`scripts/booklib/validate-ledgers.mjs` is the executable schema authority for
+the durable mapping artifacts. Before creating or migrating a book's mapping,
+inspect that script and its tests, then generate its current closed schema
+directly; a bespoke, legacy, or merely similarly named ledger family is not an
+acceptable substitute. Do not defer this check until publication:
+
+```bash
+node scripts/booklib/validate-ledgers.mjs --book examples/<book-id>
+```
+
+This command must pass before the Pass 1 packet can receive independent
+approval. After final approvals, deterministic authoring, and reader-facing
+metadata are in place, the release form must also pass before a remote-aware
+publication plan is prepared:
+
+```bash
+node scripts/booklib/validate-ledgers.mjs --book examples/<book-id> --release
+```
+
+Treat every diagnostic as a schema, evidence, or approval defect. Do not
+silence it, invent a parallel validator, or treat a custom audit as an
+equivalent release gate. A migration that changes approved mapping artifacts
+returns the book to the affected mapping and independent-review gates.
+
+Where the canonical schema requires `method: human_editorial_review`, record
+that only after an identified human has reviewed the exact hash-bound dossier.
+An AI review, a generic project authorization, or a later publication result
+cannot be represented as that human signature.
 
 `book-profile.json` is the reusable, source-responsive planning contract. Its
 approval objects record status, reviewer, timestamp, rationale, and frozen
@@ -285,12 +365,23 @@ The reviewer must challenge:
 - underrepresented perspectives, periods, volumes, dialogues, or formal work;
 - proposed exclusions and any below-normal depth or Welcome-path exception.
 
-Record findings and dispositions. Repair the ledgers and repeat review until no
-material gap is unresolved. The lead author cannot self-approve this gate.
+Record findings and dispositions. In the default path, repair the ledgers and
+repeat review until no material gap is unresolved. Under an explicit
+project-authorized batch fast track, use the bounded acceptance rule above:
+one focused repair pass, dependency-scoped revalidation, and an advisory
+backlog for non-material polish. The lead author cannot self-approve this gate;
+the project owner's explicit private batch acceptance may authorize an exact
+hash-bound dossier.
 Write the outcome for every claim to `independent_review_outcome`. Record the
 lead editor's decision in `book-profile.json.editorial_approval` and the
 non-lead review decision in `book-profile.json.independent_approval`; both must
-name the reviewed artifact hashes and any approved exception.
+name the reviewed artifact hashes and any approved exception. Existing schemas
+that require a human-review field must record the project-authorized private
+acceptance accurately; they must not invent an AI or public reviewer identity.
+
+Run the canonical ledger-schema gate after each repair. A Pass 1 packet is not
+eligible for authoring if its current `validate-ledgers.mjs` result fails, even
+when a book-local generator reports a clean audit.
 
 ## Pass 2: Deep extraction and authoring records
 
@@ -315,12 +406,16 @@ unit:
 6. Produce deterministic section records. Validate each section against the
    source manifest before generation.
 
-When deep extraction contradicts the approved graph, return to mapping and gap
-review. Approval is not a reason to preserve a wrong model.
+When deep extraction reveals a material contradiction in the approved graph,
+return to the affected mapping and acceptance boundary. Approval is not a reason
+to preserve a wrong model. A cosmetic or optional refinement remains advisory
+in project-authorized batch fast track.
 
 ## Graph approval and note generation
 
-Only an independently gap-approved claim ledger may become notes.
+Only an appropriately gap-accepted claim ledger may become notes: independently
+approved in the default path, or accepted through the explicitly authorized
+fast-track boundary.
 
 - A concept note defines one reusable idea, gives source-backed examples,
   explains why it matters, links only genuine dependencies, and lists its
@@ -341,6 +436,16 @@ Only an independently gap-approved claim ledger may become notes.
   near-duplicate rationales and off-by-one declared counts block advancement.
 - `About.md` identifies the exact source and explains the editorial method and
   complete concept/thread inventory.
+
+### Public-note privacy
+
+Approval and review identities are private build evidence, not editorial
+content. Do not place a project owner, reviewer, signer, or approval-role name
+in `notes/**/*.md`, including `About.md` and `Welcome.md`. Keep any such
+identity only in non-published `book-build/` records. Before publication, scan
+the public note tree for every identity recorded in signature artifacts; a
+match blocks release until it is removed from the generated public copy and
+the underlying canonical record is corrected.
 
 Generate into a staging tree, validate it, and replace the public note tree
 atomically. Never hand-fix generated Markdown without updating its canonical
@@ -378,7 +483,8 @@ Repair an existing book without discarding sound work:
    keeping approvals pending until the new review completes.
 4. Preserve valid claims, wording, evidence, identifiers, and links unless a
    recorded defect requires change.
-5. Run the whole-book mapping and independent gap review against the source.
+5. Run the whole-book mapping and the appropriate independent or fast-track
+   bounded acceptance against the source.
 6. Add only distinct missing coverage; remove or merge duplication and padding.
 7. Reconcile changed Welcome paths, About inventories, editorial metadata,
    stale R2 objects, and exact local/public parity.
