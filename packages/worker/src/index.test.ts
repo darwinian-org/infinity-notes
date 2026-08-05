@@ -213,18 +213,25 @@ describe('worker API', () => {
     expect(response.status).toBe(404)
   })
 
-  it('should set cache and CORS headers on GET responses', async () => {
+  it('should revalidate the mutable catalog while caching immutable book content', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('_catalog.json', JSON.stringify({books: []}))
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
 
     const response = await request('/api/books', bucket, {
       headers: {Origin: 'https://example.com'},
     })
 
     expect(response.headers.get('cache-control')).toBe(
-      'public, max-age=3600, s-maxage=86400',
+      'public, max-age=0, must-revalidate',
     )
     expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com')
+
+    const previews = await request('/api/books/hofstadter/previews', bucket)
+    expect(previews.headers.get('cache-control')).toBe(
+      'public, max-age=3600, s-maxage=86400',
+    )
   })
 
   it('should allow exact and wildcard-subdomain origins when ALLOWED_ORIGINS is set', async () => {

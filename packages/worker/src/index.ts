@@ -13,6 +13,10 @@ const cacheHeaders = {
   'Cache-Control': 'public, max-age=3600, s-maxage=86400',
 }
 
+const catalogCacheHeaders = {
+  'Cache-Control': 'public, max-age=0, must-revalidate',
+}
+
 const app = new Hono<{Bindings: Env}>()
 
 const isAllowedOrigin = (origin: string, allowed: string[]): boolean =>
@@ -40,9 +44,9 @@ app.get('/api/health', (c) =>
 
 app.get('/api/books', async (c) => {
   const catalog = await readJson(c.env.NOTES_BUCKET, r2Key(c.env, '_catalog.json'))
-  if (!catalog) return c.json({books: []}, 200, cacheHeaders)
+  if (!catalog) return c.json({books: []}, 200, catalogCacheHeaders)
 
-  return c.json(catalog, 200, cacheHeaders)
+  return c.json(catalog, 200, catalogCacheHeaders)
 })
 
 app.get('/api/books/:bookId/previews', async (c) => {
