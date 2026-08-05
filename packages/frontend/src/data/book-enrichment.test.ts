@@ -205,6 +205,7 @@ describe('published catalog curation', () => {
     'basic-writings-of-john-stuart-mill',
     'two-paths-to-prosperity',
     'sparks-of-genius',
+    'from-signal-to-symbol',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -269,6 +270,7 @@ describe('published catalog curation', () => {
     'basic-writings-of-john-stuart-mill': 'structures-power',
     'two-paths-to-prosperity': 'coordination',
     'sparks-of-genius': 'understand-communicate',
+    'from-signal-to-symbol': 'understand-communicate',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -329,6 +331,7 @@ describe('published catalog curation', () => {
     'basic-writings-of-john-stuart-mill',
     'two-paths-to-prosperity',
     'sparks-of-genius',
+    'from-signal-to-symbol',
   ]
 
   const reciprocalKindredPairs = [
@@ -452,6 +455,9 @@ describe('published catalog curation', () => {
     ['surfaces-and-essences', 'sparks-of-genius'],
     ['great-mental-models', 'sparks-of-genius'],
     ['godel-escher-bach', 'sparks-of-genius'],
+    ['the-information', 'from-signal-to-symbol'],
+    ['godel-escher-bach', 'from-signal-to-symbol'],
+    ['the-pleistocene-social-contract', 'from-signal-to-symbol'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -497,13 +503,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(57)
+    expect(presented).toHaveLength(58)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(57)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(58)
   })
 })
 

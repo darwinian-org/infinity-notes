@@ -121,6 +121,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'basic-writings-of-john-stuart-mill',
   'two-paths-to-prosperity',
   'sparks-of-genius',
+  'from-signal-to-symbol',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -570,6 +571,7 @@ const ENRICHMENT = {
       'uncountable',
       'the-information',
       'sparks-of-genius',
+      'from-signal-to-symbol',
     ],
   },
   'house-of-rothschild': {
@@ -769,6 +771,20 @@ const ENRICHMENT = {
       'godel-escher-bach',
       'shape',
       'surfaces-and-essences',
+      'from-signal-to-symbol',
+    ],
+  },
+  'from-signal-to-symbol': {
+    cluster: 'understand-communicate',
+    essence:
+      'Language became possible through a long feedback between cooperative life, bodily capacities, cultural learning, and increasingly structured signs.',
+    synthesis:
+      'Ronald Planer and Kim Sterelny reconstruct language evolution without a single breakthrough. Their account follows how gesture, toolmaking, vocal control, hierarchy, and widening cooperation could create and stabilize richer expression, while keeping the patchy evidence and unresolved causal gaps in view.',
+    year: '2021',
+    kindred: [
+      'the-information',
+      'godel-escher-bach',
+      'the-pleistocene-social-contract',
     ],
   },
   'complete-conversations-with-god': {
@@ -949,6 +965,7 @@ const ENRICHMENT = {
       'gifts-of-athena',
       'what-is-power',
       'debt-the-first-5000-years',
+      'from-signal-to-symbol',
     ],
   },
   'high-growth-handbook': {
