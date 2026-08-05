@@ -264,6 +264,14 @@ describe('backlinkNames', () => {
       'concepts/Zeugma',
     ])
   })
+
+  it('should resolve only the target portion of aliased wiki-style links', () => {
+    expect(
+      backlinkNames(
+        'Read [[threads/Analogy|the central argument]] and [[concepts/Zeugma|this concept]].',
+      ),
+    ).toEqual(['threads/Analogy', 'concepts/Zeugma'])
+  })
 })
 
 describe('hydration', () => {
@@ -376,6 +384,24 @@ Use [[Zeugma]].
       'concepts/Zeugma': [],
       'threads/Words': ['concepts/Zeugma'],
     })
+  })
+
+  it('should use aliased backlink targets in graph and hydration indexes', () => {
+    const notes = [
+      parseNote('Welcome', '# Welcome\n\nStart with [[threads/Root|the argument]].'),
+      parseNote('threads/Root', '# Root\n\nUse [[concepts/Zeugma|this concept]].'),
+      parseNote('concepts/Zeugma', '# Zeugma'),
+    ]
+
+    const index = buildBookIndex(notes)
+
+    expect(index.graph).toMatchObject({
+      Welcome: ['threads/Root'],
+      'threads/Root': ['concepts/Zeugma'],
+    })
+    expect(index.notes['concepts/Zeugma'].linkedFromNotes).toEqual([
+      expect.objectContaining({path: 'threads/Root'}),
+    ])
   })
 
   it('should include optional navigation metadata in book previews', () => {

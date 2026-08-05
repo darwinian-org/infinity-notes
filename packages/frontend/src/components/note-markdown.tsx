@@ -80,6 +80,7 @@ const tokenToElement = (token: MarkdownToken, options: MarkdownOptions) => {
         <NoteBacklink
           bookId={options.bookId}
           path={token.path}
+          label={token.label}
           onClick={(event) => options.onClickBacklink?.(event, token.path)}
         />
       )

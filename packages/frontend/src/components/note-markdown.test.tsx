@@ -41,6 +41,14 @@ describe('NoteMarkdown', () => {
     )
   })
 
+  it('should render a backlink alias as the label without changing its target', () => {
+    renderMarkdown('Start at [[threads/Root|Begin with the argument]].')
+
+    expect(
+      screen.getByRole('link', {name: 'Begin with the argument'}),
+    ).toHaveAttribute('href', 'threads/Root')
+  })
+
   it('should render images through the book asset route', () => {
     const {container} = renderMarkdown('![A diagram](assets/fig.png)')
     const img = container.querySelector('img')

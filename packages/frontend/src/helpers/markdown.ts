@@ -13,10 +13,15 @@ const BacklinkTokenizerExtension = {
 
     if (!match) return undefined
 
+    const [pathPart, ...labelParts] = match[1].split('|')
+    const path = pathPart.trim()
+    const label = labelParts.join('|').trim() || undefined
+
     return {
       type: 'backlink',
       raw: match[0],
-      path: match[1],
+      path,
+      label,
       tokens: [{type: 'text', raw: match[0], text: match[0]}],
     }
   },
@@ -24,7 +29,8 @@ const BacklinkTokenizerExtension = {
 
 const BacklinkRendererExtension = {
   name: 'backlink',
-  renderer: (token: {path: string}) => `<a href="${token.path}">${token.path}</a>`,
+  renderer: (token: {path: string; label?: string}) =>
+    `<a href="${token.path}">${token.label || token.path}</a>`,
 }
 
 const MathInlineTokenizerExtension = {
