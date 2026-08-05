@@ -115,6 +115,8 @@ export const PUBLISHED_CATALOG_IDS = [
   'noise',
   'trump-the-art-of-the-deal',
   'story',
+  'the-rockefellers',
+  'the-land-trap',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -419,6 +421,7 @@ const ENRICHMENT = {
       'house-of-rothschild',
       'hegels-world-revolutions',
       'what-is-power',
+      'the-rockefellers',
       'debt-the-first-5000-years',
     ],
   },
@@ -448,6 +451,7 @@ const ENRICHMENT = {
       'square-and-tower',
       'house-of-rothschild',
       'gifts-of-athena',
+      'the-rockefellers',
       'power-of-creative-destruction',
     ],
   },
@@ -462,6 +466,7 @@ const ENRICHMENT = {
       'market-design',
       'square-and-tower',
       'mystery-of-capital',
+      'the-land-trap',
       'hegels-world-revolutions',
       'what-is-power',
       'debt-the-first-5000-years',
@@ -564,7 +569,7 @@ const ENRICHMENT = {
     synthesis:
       'Across two centuries, Niall Ferguson reconstructs the Rothschild network as an institution rather than a legend. Its influence came from coordinated houses, privileged information, sovereign finance, and the difficult conversion of private wealth into durable political leverage.',
     year: '1998–2000',
-    kindred: ['square-and-tower', 'capital', 'americana'],
+    kindred: ['square-and-tower', 'capital', 'americana', 'the-rockefellers'],
   },
   'mystery-of-capital': {
     cluster: 'structures-power',
@@ -578,6 +583,7 @@ const ENRICHMENT = {
       'market-design',
       'power-and-progress',
       'debt-the-first-5000-years',
+      'the-land-trap',
     ],
   },
   'hegels-world-revolutions': {
@@ -915,6 +921,7 @@ const ENRICHMENT = {
       'mystery-of-capital',
       'square-and-tower',
       'the-pleistocene-social-contract',
+      'the-land-trap',
     ],
   },
   'the-pleistocene-social-contract': {
@@ -985,6 +992,24 @@ const ENRICHMENT = {
       'Robert McKee treats story as the disciplined design of conflict, turning points, character choice, genre expectation, and value change. The map follows how form gives an audience a way to infer meaning while keeping the method’s screenwriting focus and its resistance to formulaic imitation in view.',
     year: '1997',
     kindred: ['ways-of-seeing', 'the-information', 'this-is-strategy'],
+  },
+  'the-rockefellers': {
+    cluster: 'history',
+    essence:
+      'Dynastic power survives by changing industrial wealth into institutions, reputation, specialist careers, and systems of succession.',
+    synthesis:
+      'Peter Collier and David Horowitz follow the Rockefeller fortune through industrial concentration, philanthropy, electoral ambition, family management, and generational fracture. The map treats influence as a changing institutional system—neither a unitary conspiracy nor a private achievement detached from the democratic scrutiny, public costs, and personal burdens that constrained it.',
+    year: '1976',
+    kindred: ['house-of-rothschild', 'americana', 'square-and-tower'],
+  },
+  'the-land-trap': {
+    cluster: 'structures-power',
+    essence:
+      'When land functions as home, collateral, tax base, and political stake at once, its price can organize both prosperity and crisis.',
+    synthesis:
+      'Mike Bird traces how land’s scarcity, immobility, socially produced location value, and collateral power shape credit, housing, reform, and political order. The book connects colonial expansion, Georgism, land reform, property bubbles, and today’s superstar cities while holding open the tradeoffs among ownership, affordability, public finance, and democratic power.',
+    year: '2025',
+    kindred: ['mystery-of-capital', 'capital-and-ideology', 'debt-the-first-5000-years'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 

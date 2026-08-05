@@ -199,6 +199,8 @@ describe('published catalog curation', () => {
     'noise',
     'trump-the-art-of-the-deal',
     'story',
+    'the-rockefellers',
+    'the-land-trap',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -257,6 +259,8 @@ describe('published catalog curation', () => {
     noise: 'decisions',
     'trump-the-art-of-the-deal': 'decisions',
     story: 'understand-communicate',
+    'the-rockefellers': 'history',
+    'the-land-trap': 'structures-power',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -311,6 +315,8 @@ describe('published catalog curation', () => {
     'noise',
     'trump-the-art-of-the-deal',
     'story',
+    'the-rockefellers',
+    'the-land-trap',
   ]
 
   const reciprocalKindredPairs = [
@@ -419,6 +425,12 @@ describe('published catalog curation', () => {
     ['ways-of-seeing', 'story'],
     ['the-information', 'story'],
     ['this-is-strategy', 'story'],
+    ['house-of-rothschild', 'the-rockefellers'],
+    ['americana', 'the-rockefellers'],
+    ['square-and-tower', 'the-rockefellers'],
+    ['mystery-of-capital', 'the-land-trap'],
+    ['capital-and-ideology', 'the-land-trap'],
+    ['debt-the-first-5000-years', 'the-land-trap'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -464,13 +476,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(51)
+    expect(presented).toHaveLength(53)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(51)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(53)
   })
 })
 
