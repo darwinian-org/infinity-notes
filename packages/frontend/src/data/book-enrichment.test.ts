@@ -194,6 +194,7 @@ describe('published catalog curation', () => {
     'power-and-progress',
     'debt-the-first-5000-years',
     'high-growth-handbook',
+    'we-who-wrestle-with-god',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -247,6 +248,7 @@ describe('published catalog curation', () => {
     'power-and-progress': 'future-building',
     'debt-the-first-5000-years': 'structures-power',
     'high-growth-handbook': 'coordination',
+    'we-who-wrestle-with-god': 'reality',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -296,6 +298,7 @@ describe('published catalog curation', () => {
     'power-and-progress',
     'debt-the-first-5000-years',
     'high-growth-handbook',
+    'we-who-wrestle-with-god',
   ]
 
   const reciprocalKindredPairs = [
@@ -388,6 +391,10 @@ describe('published catalog curation', () => {
     ['this-is-strategy', 'high-growth-handbook'],
     ['measure-what-matters', 'high-growth-handbook'],
     ['power-law', 'high-growth-handbook'],
+    ['complete-conversations-with-god', 'we-who-wrestle-with-god'],
+    ['a-world-appears', 'we-who-wrestle-with-god'],
+    ['fabric-of-reality', 'we-who-wrestle-with-god'],
+    ['sapiens', 'we-who-wrestle-with-god'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -433,13 +440,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(46)
+    expect(presented).toHaveLength(47)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(46)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(47)
   })
 })
 

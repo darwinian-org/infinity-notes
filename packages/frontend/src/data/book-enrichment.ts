@@ -110,6 +110,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'power-and-progress',
   'debt-the-first-5000-years',
   'high-growth-handbook',
+  'we-who-wrestle-with-god',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -253,6 +254,7 @@ const ENRICHMENT = {
       'nexus',
       'great-mental-models',
       'complete-conversations-with-god',
+      'we-who-wrestle-with-god',
     ],
   },
   'homo-deus': {
@@ -294,6 +296,7 @@ const ENRICHMENT = {
       'godel-escher-bach',
       'uncountable',
       'complete-conversations-with-god',
+      'we-who-wrestle-with-god',
     ],
   },
   'surfaces-and-essences': {
@@ -378,6 +381,7 @@ const ENRICHMENT = {
       'surfaces-and-essences',
       'fabric-of-reality',
       'complete-conversations-with-god',
+      'we-who-wrestle-with-god',
     ],
   },
   capital: {
@@ -745,7 +749,12 @@ const ENRICHMENT = {
     synthesis:
       'Neale Donald Walsch presents a dialogic spiritual system in which divinity, freedom, relationship, purpose, and social life are reconsidered through an asserted inner conversation. These notes map the work’s claims and tensions as a worldview—not as established theology, science, medicine, or personal advice.',
     year: '2005',
-    kindred: ['a-world-appears', 'fabric-of-reality', 'sapiens'],
+    kindred: [
+      'a-world-appears',
+      'fabric-of-reality',
+      'sapiens',
+      'we-who-wrestle-with-god',
+    ],
   },
   'getting-more': {
     cluster: 'coordination',
@@ -904,6 +913,20 @@ const ENRICHMENT = {
       'this-is-strategy',
       'measure-what-matters',
       'power-law',
+    ],
+  },
+  'we-who-wrestle-with-god': {
+    cluster: 'reality',
+    essence:
+      'Sacred stories become practical maps when their symbols reveal recurring problems of attention, sacrifice, responsibility, and renewal.',
+    synthesis:
+      'Jordan B. Peterson reads biblical narratives as layered accounts of human perception, moral development, social order, failure, and transformation. The notes reconstruct those interpretations as arguments—tracking where myth organizes experience, where ideals judge conduct, and where restoration requires renewed attention and practice—without presenting the readings as settled history or theology.',
+    year: '2024',
+    kindred: [
+      'complete-conversations-with-god',
+      'sapiens',
+      'a-world-appears',
+      'fabric-of-reality',
     ],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
