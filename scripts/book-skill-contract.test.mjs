@@ -78,11 +78,11 @@ const blockingRequirements = [
   ],
   [
     'BOOK-GAP-01',
-    'MUST pass an independent gap review after mapping and before authoring; unresolved material gaps block advancement.',
+    'MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement.',
   ],
   [
     'BOOK-WELCOME-01',
-    'MUST provide at least seven substantive Welcome reading paths unless a written source-specific exception passes independent review; missing coverage blocks advancement.',
+    "MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not.",
   ],
   [
     'BOOK-CURATION-01',
