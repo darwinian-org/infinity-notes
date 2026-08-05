@@ -196,6 +196,9 @@ describe('published catalog curation', () => {
     'the-pleistocene-social-contract',
     'high-growth-handbook',
     'we-who-wrestle-with-god',
+    'noise',
+    'trump-the-art-of-the-deal',
+    'story',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -251,6 +254,9 @@ describe('published catalog curation', () => {
     'the-pleistocene-social-contract': 'history',
     'high-growth-handbook': 'coordination',
     'we-who-wrestle-with-god': 'reality',
+    noise: 'decisions',
+    'trump-the-art-of-the-deal': 'decisions',
+    story: 'understand-communicate',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -302,6 +308,9 @@ describe('published catalog curation', () => {
     'the-pleistocene-social-contract',
     'high-growth-handbook',
     'we-who-wrestle-with-god',
+    'noise',
+    'trump-the-art-of-the-deal',
+    'story',
   ]
 
   const reciprocalKindredPairs = [
@@ -402,6 +411,14 @@ describe('published catalog curation', () => {
     ['a-world-appears', 'we-who-wrestle-with-god'],
     ['fabric-of-reality', 'we-who-wrestle-with-god'],
     ['sapiens', 'we-who-wrestle-with-god'],
+    ['thinking-in-bets', 'noise'],
+    ['great-mental-models', 'noise'],
+    ['getting-more', 'trump-the-art-of-the-deal'],
+    ['this-is-strategy', 'trump-the-art-of-the-deal'],
+    ['the-book-of-elon', 'trump-the-art-of-the-deal'],
+    ['ways-of-seeing', 'story'],
+    ['the-information', 'story'],
+    ['this-is-strategy', 'story'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -447,13 +464,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(48)
+    expect(presented).toHaveLength(51)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(48)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(51)
   })
 })
 

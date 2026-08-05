@@ -112,6 +112,9 @@ export const PUBLISHED_CATALOG_IDS = [
   'the-pleistocene-social-contract',
   'high-growth-handbook',
   'we-who-wrestle-with-god',
+  'noise',
+  'trump-the-art-of-the-deal',
+  'story',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -338,6 +341,7 @@ const ENRICHMENT = {
       'shape',
       'this-is-strategy',
       'poor-charlies-almanack',
+      'noise',
     ],
   },
   'narrative-and-numbers': {
@@ -507,6 +511,7 @@ const ENRICHMENT = {
       'the-infinity-machine',
       'this-is-strategy',
       'genesis-ai-hope-and-the-human-spirit',
+      'trump-the-art-of-the-deal',
     ],
   },
   'the-infinity-machine': {
@@ -535,6 +540,7 @@ const ENRICHMENT = {
       'nexus',
       'godel-escher-bach',
       'shape',
+      'story',
     ],
   },
   'godel-escher-bach': {
@@ -727,6 +733,7 @@ const ENRICHMENT = {
       'measure-what-matters',
       'getting-more',
       'this-is-strategy',
+      'noise',
       'poor-charlies-almanack',
       'from-tulips-to-bitcoins',
     ],
@@ -740,6 +747,7 @@ const ENRICHMENT = {
     year: '2011',
     kindred: [
       'nexus',
+      'story',
       'godel-escher-bach',
       'shape',
       'surfaces-and-essences',
@@ -772,6 +780,7 @@ const ENRICHMENT = {
       'thinking-in-bets',
       'founding-sales',
       'how-to-win-friends-and-influence-people',
+      'trump-the-art-of-the-deal',
     ],
   },
   'this-is-strategy': {
@@ -787,6 +796,8 @@ const ENRICHMENT = {
       'thinking-in-bets',
       'the-book-of-elon',
       'high-growth-handbook',
+      'trump-the-art-of-the-deal',
+      'story',
     ],
   },
   'founding-sales': {
@@ -947,6 +958,33 @@ const ENRICHMENT = {
       'a-world-appears',
       'fabric-of-reality',
     ],
+  },
+  noise: {
+    cluster: 'decisions',
+    essence:
+      'Noise is unwanted variability that makes equally capable people reach different judgments on the same case.',
+    synthesis:
+      'Kahneman, Sibony, and Sunstein distinguish noise from bias and show how occasion noise, patterned variation, and system design make judgment less reliable. Their remedy is decision hygiene: structure the process before the outcome tempts hindsight, while recognizing that rules cannot remove every human tradeoff.',
+    year: '2021',
+    kindred: ['thinking-in-bets', 'great-mental-models'],
+  },
+  'trump-the-art-of-the-deal': {
+    cluster: 'decisions',
+    essence:
+      'A deal becomes possible when attention, leverage, timing, and the story around the bargain are deliberately shaped.',
+    synthesis:
+      'Donald Trump and Tony Schwartz present a personal operating theory of dealmaking built from visibility, leverage, persistence, selective risk, and negotiation. The notes preserve the work’s case-based claims as a particular business worldview, including its self-promotional incentives and limits, rather than as a universal guide.',
+    year: '1987',
+    kindred: ['getting-more', 'this-is-strategy', 'the-book-of-elon'],
+  },
+  story: {
+    cluster: 'understand-communicate',
+    essence:
+      'Stories create meaning by arranging value-changing actions into an audience’s experience of cause, choice, and consequence.',
+    synthesis:
+      'Robert McKee treats story as the disciplined design of conflict, turning points, character choice, genre expectation, and value change. The map follows how form gives an audience a way to infer meaning while keeping the method’s screenwriting focus and its resistance to formulaic imitation in view.',
+    year: '1997',
+    kindred: ['ways-of-seeing', 'the-information', 'this-is-strategy'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 
