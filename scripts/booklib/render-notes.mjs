@@ -169,12 +169,15 @@ function configPaths(bookDirectory, config) {
 }
 
 export function renderNotes(book, {
+  configPath: configuredConfigPath,
   rename,
   remove,
   writeReport = writeFileSync,
 } = {}) {
   const bookDirectory = resolve(book);
-  const configPath = join(bookDirectory, "book-build", "book-config.json");
+  const configPath = configuredConfigPath
+    ? resolve(configuredConfigPath)
+    : join(bookDirectory, "book-build", "book-config.json");
   const config = readJson(configPath);
   const paths = configPaths(bookDirectory, config);
   if (!existsSync(paths.sourceManifest)) {
@@ -287,10 +290,16 @@ export function renderNotes(book, {
 export function main(argv = process.argv.slice(2)) {
   try {
     const [book, ...extra] = argv;
-    if (!book || extra.length > 0) {
-      throw new Error("usage: node render-notes.mjs <bookDir>");
+    let configPath;
+    if (extra.length === 2 && extra[0] === "--config") {
+      configPath = extra[1];
+    } else if (extra.length > 0) {
+      throw new Error("usage: node render-notes.mjs <bookDir> [--config <render-config.json>]");
     }
-    const result = renderNotes(book);
+    if (!book) {
+      throw new Error("usage: node render-notes.mjs <bookDir> [--config <render-config.json>]");
+    }
+    const result = renderNotes(book, { configPath });
     if (result.warning) console.warn(`render-notes: ${result.warning}`);
     console.log(
       `Rendered and validated ${result.concepts} concepts and ${result.threads} threads.`,
