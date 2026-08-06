@@ -410,6 +410,18 @@ test('tracked multilingual metadata and storage examples are clearly planned-onl
   );
 });
 
+test('book authoring guidance exposes KaTeX syntax and mathematical fidelity', () => {
+  const skill = read(skillPath);
+  const recipe = read(resolve(skillRoot, 'references/book-authoring-recipe.md'));
+  const quality = read(resolve(skillRoot, 'references/book-quality-contract.md'));
+
+  assert.match(skill, /KaTeX/);
+  assert.match(skill, /inline math[\s\S]{0,80}`\$[^`]+\$`/i);
+  assert.match(skill, /display math[\s\S]{0,80}`\$\$[^`]+\$\$`/i);
+  assert.match(recipe, /formal[^.]*KaTeX/i);
+  assert.match(quality, /equations?[^.]*assumptions?[^.]*notation/i);
+});
+
 test('the routed skill bundle marks every canonical requirement as blocking', () => {
   const rows = tableRows(bundleText());
   const contractErrors = [];

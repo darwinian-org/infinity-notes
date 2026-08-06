@@ -473,6 +473,16 @@ book with all notes in the root works fine.
 
 ## Note Format
 
+### KaTeX mathematics
+
+Infinity Notes renders KaTeX across full notes, stacked/mobile reading,
+previews, link snippets, and the concept dictionary. Write inline math as
+`$x^2$` and display math as `$$…$$` on its own lines. Use KaTeX whenever an
+equation, formal relationship, or mathematical definition carries meaning;
+preserve the source's variables, notation, assumptions, domains, constraints,
+and qualifications. Prefer semantic KaTeX to screenshots or lossy prose, and
+explain the formula's argumentative role in ordinary language nearby.
+
 ### Basic note (flat or in any subdirectory)
 
 ```markdown

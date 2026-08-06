@@ -218,6 +218,12 @@ historical artifact. For formulas, use semantic Markdown or KaTeX when that
 preserves meaning; use a sourced figure when spatial or graphical structure is
 essential, always with a textual explanation.
 
+Equations must preserve their material assumptions, notation, variables,
+domains, constraints, and qualifications. KaTeX expressions must render without
+errors and be accompanied by prose explaining their role in the argument.
+Rasterized formulas and formula-shaped decoration do not satisfy formal-content
+coverage when semantic mathematics is available.
+
 ## Welcome and About quality
 
 `Welcome.md` is the book's elastic latent-information layer. It must orient a

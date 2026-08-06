@@ -417,6 +417,13 @@ unit:
 6. Produce deterministic section records. Validate each section against the
    source manifest before generation.
 
+For formal books, preserve argument-bearing mathematics as semantic KaTeX in
+the generated Markdown: `$…$` for inline expressions and `$$…$$` on their own
+lines for display expressions. Do not replace equations with screenshots or
+vague prose when the notation, variables, assumptions, domain, constraints, or
+derivation carry the claim. Explain what each retained expression establishes
+and connect it to the relevant thread or concept.
+
 When deep extraction reveals a material contradiction in the approved graph,
 return to the affected mapping and acceptance boundary. Approval is not a reason
 to preserve a wrong model. A cosmetic or optional refinement remains advisory
