@@ -18,11 +18,38 @@ import { parseMarkdownImages } from "./markdown-images.mjs";
 const LANGUAGE_RULES = {
   en: {
     headings: {
-      concept: ["Key Examples", "Why It Matters", "Source References"],
-      thread: ["The Argument", "Source References"],
+      concept: [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References",
+      ],
+      thread: [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References",
+      ],
       Welcome: ["Reading Paths"],
       About: ["Source", "Method", "Concepts", "Thread Organization"],
     },
+    decoderSections: {
+      concept: [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+      ],
+      thread: [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+      ],
+    },
+    optionalDecoderSections: { concept: ["Failure Modes"], thread: [] },
     inventories: {
       concepts: "Concepts",
       threads: "Thread Organization",
@@ -34,11 +61,29 @@ const LANGUAGE_RULES = {
   },
   ko: {
     headings: {
-      concept: ["핵심 사례", "왜 중요한가", "출처"],
-      thread: ["논증", "출처"],
+      concept: ["책 속 사례", "경계와 흔한 혼동", "책에서의 역할", "출처"],
+      thread: [
+        "논증의 작동 방식",
+        "근거와 사례",
+        "한계와 반대 압력",
+        "따라오는 결과",
+        "연결",
+        "출처",
+      ],
       Welcome: ["읽기 경로"],
       About: ["출처", "집필 방법", "개념", "논증 구조"],
     },
+    decoderSections: {
+      concept: ["책 속 사례", "경계와 흔한 혼동", "책에서의 역할"],
+      thread: [
+        "논증의 작동 방식",
+        "근거와 사례",
+        "한계와 반대 압력",
+        "따라오는 결과",
+        "연결",
+      ],
+    },
+    optionalDecoderSections: { concept: ["오용 양상"], thread: [] },
     inventories: {
       concepts: "개념",
       threads: "논증 구조",
@@ -153,6 +198,23 @@ function section(content, heading) {
   return nextHeading === -1 ? remainder : remainder.slice(0, nextHeading);
 }
 
+function hasExplanatoryProse(content) {
+  const withoutFences = content.replace(/```[\s\S]*?```/g, "");
+  return withoutFences.split(/\r?\n/).some((line) => {
+    if (/^\s*>/u.test(line)) return false;
+    const prose = line
+      .replace(/<!--.*?-->/gu, "")
+      .replace(/!\[[^\]]*\]\([^)]*\)/gu, "")
+      .replace(/\[\[[^\]\n]+\]\]/gu, "")
+      .replace(/\[[^\]]+\]\([^)]*\)/gu, "")
+      .replace(/\*\*[^*]+\*\*/gu, "")
+      .replace(/^\s*(?:[-+*]|\d+[.)])\s*/u, "")
+      .replace(/^\s*\([^)]*\)\s*(?:—|-)?\s*/u, "")
+      .replace(/[\s—–:;,.!?()[\]{}_*`#>-]+/gu, "");
+    return /[\p{L}\p{N}]/u.test(prose);
+  });
+}
+
 function makeNote(notesRoot, path) {
   const content = readFileSync(path, "utf8");
   const metadata = frontmatter(content);
@@ -187,6 +249,9 @@ function makeNote(notesRoot, path) {
     type: metadata.type,
     directoryType,
     parent: metadata.parent,
+    conceptId: metadata.concept_id,
+    claimId: metadata.claim_id,
+    decoderRole: metadata.decoder_role,
     sourceChapters,
     content,
     headings: headings(content),
@@ -210,7 +275,7 @@ function inventoryLinks(note, heading) {
 }
 
 function sourceId(file) {
-  return file.chapter_index ?? file.path;
+  return file.chapter_index ?? file.order ?? file.path;
 }
 
 function isSubstantive(file) {
@@ -557,6 +622,66 @@ export function validateBook({
         ));
       }
     }
+    if (note.directoryType) {
+      const identityField = note.directoryType === "concept"
+        ? "concept_id"
+        : "claim_id";
+      const identity = note.directoryType === "concept"
+        ? note.conceptId
+        : note.claimId;
+      const allowedRoles = note.directoryType === "concept"
+        ? new Set(["central", "supporting"])
+        : new Set(["root", "major", "supporting", "leaf"]);
+      for (const [field, value] of [
+        [identityField, identity],
+        ["decoder_role", note.decoderRole],
+      ]) {
+        if (typeof value !== "string" || !value.trim()) {
+          errors.push(issue(
+            "missing-decoder-metadata",
+            `${note.path} is missing frontmatter ${field}`,
+            { note: note.path, field },
+          ));
+        }
+      }
+      if (
+        typeof identity === "string" &&
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(identity)
+      ) {
+        errors.push(issue(
+          "invalid-decoder-metadata",
+          `${note.path} has invalid ${identityField} "${identity}"`,
+          { note: note.path, field: identityField, value: identity },
+        ));
+      }
+      if (
+        typeof note.decoderRole === "string" &&
+        !allowedRoles.has(note.decoderRole)
+      ) {
+        errors.push(issue(
+          "invalid-decoder-metadata",
+          `${note.path} has invalid decoder_role "${note.decoderRole}"`,
+          { note: note.path, field: "decoder_role", value: note.decoderRole },
+        ));
+      }
+      const decoderSections = [
+        ...(languageRules.decoderSections[note.directoryType] ?? []),
+        ...(languageRules.optionalDecoderSections[note.directoryType] ?? [])
+          .filter((heading) => note.headings.includes(heading)),
+      ];
+      for (const heading of decoderSections) {
+        if (
+          note.headings.includes(heading) &&
+          !hasExplanatoryProse(section(note.content, heading))
+        ) {
+          errors.push(issue(
+            "empty-decoder-section",
+            `${note.path} has no explanatory prose in "## ${heading}"`,
+            { note: note.path, heading },
+          ));
+        }
+      }
+    }
     const lowerContent = note.content.toLowerCase();
     for (const phrase of LEGACY_BOILERPLATE) {
       if (lowerContent.includes(phrase)) {
@@ -677,12 +802,16 @@ export function validateBook({
   for (const file of manifestFiles) {
     const canonical = sourceId(file);
     sourceAliases.set(file.path, canonical);
-    if (file.chapter_index !== null && file.chapter_index !== undefined) {
-      sourceAliases.set(file.chapter_index, canonical);
+    const numericSourceIndex = file.chapter_index ?? file.order;
+    if (numericSourceIndex !== null && numericSourceIndex !== undefined) {
+      sourceAliases.set(numericSourceIndex, canonical);
     }
   }
   const referencedSources = new Set();
-  for (const note of [...concepts, ...threads]) {
+  // About is the canonical place to account for legal, apparatus, and other
+  // non-argument source units that should not be forced into a concept or
+  // thread merely to satisfy whole-corpus coverage.
+  for (const note of [...concepts, ...threads, ...(about ? [about] : [])]) {
     for (const chapter of note.sourceChapters) {
       if (!sourceAliases.has(chapter)) {
         errors.push(issue(
