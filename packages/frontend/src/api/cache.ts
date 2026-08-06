@@ -1,8 +1,25 @@
-import {Note, NotePreview} from '@infinity-notes/note-processor'
-import {fetchNote, fetchPreviews} from './client'
+import {BookMeta, Note, NotePreview} from '@infinity-notes/note-processor'
+import {fetchBooks, fetchNote, fetchPreviews} from './client'
 
+let booksPromise: Promise<BookMeta[]> | undefined
 const previewsCache: Record<string, NotePreview[]> = {}
 const notesCache: Record<string, Record<string, Note>> = {}
+
+const getCachedBooks = (): Promise<BookMeta[]> => {
+  if (!booksPromise) {
+    booksPromise = fetchBooks().catch((error) => {
+      booksPromise = undefined
+      throw error
+    })
+  }
+
+  return booksPromise
+}
+
+export const getCachedBookMeta = async (
+  bookId: string,
+): Promise<BookMeta | null> =>
+  (await getCachedBooks()).find((book) => book.id === bookId) ?? null
 
 export const getCachedPreviews = async (bookId: string): Promise<NotePreview[]> => {
   if (!previewsCache[bookId]) {
@@ -36,6 +53,7 @@ export const populateNoteCache = (bookId: string, notes: Note[]) => {
 }
 
 export const clearCaches = () => {
+  booksPromise = undefined
   for (const key of Object.keys(previewsCache)) delete previewsCache[key]
   for (const key of Object.keys(notesCache)) delete notesCache[key]
 }
