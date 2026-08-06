@@ -65,6 +65,17 @@ privacy exposure, or an unsafe public release. Styling, optional topology
 refinement, title casing, and other feedback that does not meet that threshold
 are private advisory backlog items.
 
+### Fast-track review budget
+
+Treat the focused acceptance as one bounded decision, not an invitation to
+launch parallel editorial investigations. Do not reopen pre-authoring mapping,
+commission a second whole-book critique, or iterate on advisory polish after
+the required sample and deterministic gates pass. A follow-up is allowed only
+for the one recorded material finding; it must be limited to that finding's
+artifact and its direct dependency closure. If no material finding is recorded,
+publish after the required release checks. Record deferred polish in the
+private backlog without making it a release condition.
+
 Allow one focused repair pass. In the existing `validation-report.json`, record
 the before/after hashes, changed paths and fields, affected source units,
 claims, concepts, notes, direct graph-link closure, and unexpected differences.
@@ -406,6 +417,13 @@ unit:
 6. Produce deterministic section records. Validate each section against the
    source manifest before generation.
 
+For formal books, preserve argument-bearing mathematics as semantic KaTeX in
+the generated Markdown: `$…$` for inline expressions and `$$…$$` on their own
+lines for display expressions. Do not replace equations with screenshots or
+vague prose when the notation, variables, assumptions, domain, constraints, or
+derivation carry the claim. Explain what each retained expression establishes
+and connect it to the relevant thread or concept.
+
 When deep extraction reveals a material contradiction in the approved graph,
 return to the affected mapping and acceptance boundary. Approval is not a reason
 to preserve a wrong model. A cosmetic or optional refinement remains advisory
@@ -429,13 +447,43 @@ fast-track boundary.
   qualification or counterargument. Repeated generic sentences about making
   structure explicit, changing comparisons, or keeping conclusions conditional
   are editorial defects even when links and evidence hashes validate.
-- `Welcome.md` explains the book for a new reader and offers representative
-  curated paths, including the root and intellectually different entrances,
-  consistent with the approved `welcome_path_minimum`. Give every path an
-  individually reasoned purpose and reconcile its exact count with `About.md`;
-  near-duplicate rationales and off-by-one declared counts block advancement.
+- `Welcome.md` is an elastic, multi-resolution latent map of the book. It must
+  be independently intelligible before a reader follows a link: compact the
+  central problem and answer, the major arguments and their relationships,
+  the mechanisms connecting them, the stories, case studies, examples, or
+  evidence that carry explanatory weight, and the material tensions or
+  qualifications. Use a structured map in prose as the baseline and add a
+  concise editorial narrative when the source is best understood through a
+  causal, historical, biographical, or dramatic arc.
+- Give each major Welcome item enough compressed explanation to convey its
+  claim or story, mechanism, consequence, and relationship to the larger map.
+  Then link it to the thread or concept that decodes it in greater detail. A
+  bare link, teaser, or restated title is not a curated path. Place case studies
+  beside the arguments they illuminate unless comparison among cases is itself
+  the source's organizing method.
+- Let the source determine the Welcome's length and shape. Do not impose a
+  universal word target, section count, path count, or case quota. Include the
+  root and intellectually different entrances consistent with the approved
+  source-specific `welcome_path_minimum`, and reconcile exact declared counts
+  with `About.md`. Welcome may cross the formal thread hierarchy when doing so
+  produces a truer compressed model of the whole book.
 - `About.md` identifies the exact source and explains the editorial method and
   complete concept/thread inventory.
+
+### Welcome drafting ceiling
+
+Draft Welcome in no more than two editorial iterations. Iteration one creates
+the complete source-shaped latent map. Iteration two is one focused revision
+for material omissions, misleading compression, incoherent relationships, or
+weak decode paths. After iteration two, stylistic refinement and optional
+optimization are advisory and cannot block publication.
+
+Objective release failures still require correction: broken links, stale
+counts, unsupported claims, privacy leakage, rights failures, or other
+mechanical and safety violations. Correct only the failed item and its direct
+dependencies, then rerun the applicable deterministic gates. Such a repair is
+not a third whole-page editorial iteration and must not reopen unchanged
+Welcome content.
 
 ### Public-note privacy
 

@@ -123,6 +123,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'sparks-of-genius',
   'from-signal-to-symbol',
   'hooked',
+  'bayesians-versus-frequentists',
   'age-of-thinking-ko',
   'age-of-thinking',
 ] as const
@@ -354,6 +355,7 @@ const ENRICHMENT = {
       'poor-charlies-almanack',
       'noise',
       'sparks-of-genius',
+      'bayesians-versus-frequentists',
     ],
   },
   'narrative-and-numbers': {
@@ -767,7 +769,17 @@ const ENRICHMENT = {
       'noise',
       'poor-charlies-almanack',
       'from-tulips-to-bitcoins',
+      'bayesians-versus-frequentists',
     ],
+  },
+  'bayesians-versus-frequentists': {
+    cluster: 'decisions',
+    essence:
+      'Probability is not merely a calculation: it is a choice about what evidence can justify believing and doing.',
+    synthesis:
+      'This philosophical history puts Bayesian updating and frequentist calibration in productive tension. It follows how different accounts of chance, causation, model assumptions, and learning make the same data support different inferences—then argues that better judgment requires knowing which commitment a method carries, not treating a formula as self-interpreting.',
+    year: '2016',
+    kindred: ['great-mental-models', 'thinking-in-bets', 'noise'],
   },
   'the-information': {
     cluster: 'understand-communicate',
@@ -1015,7 +1027,7 @@ const ENRICHMENT = {
     synthesis:
       'Kahneman, Sibony, and Sunstein distinguish noise from bias and show how occasion noise, patterned variation, and system design make judgment less reliable. Their remedy is decision hygiene: structure the process before the outcome tempts hindsight, while recognizing that rules cannot remove every human tradeoff.',
     year: '2021',
-    kindred: ['thinking-in-bets', 'great-mental-models'],
+    kindred: ['thinking-in-bets', 'great-mental-models', 'bayesians-versus-frequentists'],
   },
   'trump-the-art-of-the-deal': {
     cluster: 'decisions',

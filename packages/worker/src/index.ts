@@ -6,7 +6,17 @@ import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
 import {rebuildBook, rebuildCatalog} from './indexer'
-import {getObject, r2Key, readJson} from './storage/r2'
+import {
+  basePrefixFor,
+  contentEnvForBook,
+  hasReleaseToken,
+  mergedCatalog,
+  parseReleasePointer,
+  releasePointerKey,
+  releaseTargetPrefix,
+  withR2Prefix,
+} from './releases'
+import {getObject, listAllKeys, r2Key, readJson, writeJson} from './storage/r2'
 import {Env} from './types'
 
 const cacheHeaders = {
@@ -15,6 +25,23 @@ const cacheHeaders = {
 
 const catalogCacheHeaders = {
   'Cache-Control': 'public, max-age=0, must-revalidate',
+}
+
+const releaseUnauthorized = (c: Context<{Bindings: Env}>) => {
+  if (!c.env.RELEASE_PUBLISH_TOKEN) {
+    return c.json({error: {message: 'release publishing is not configured'}}, 503)
+  }
+  if (!hasReleaseToken(c.env, c.req.header('x-infinity-notes-release-token'))) {
+    return c.json({error: {message: 'release token is invalid'}}, 401)
+  }
+  return null
+}
+
+const sha256 = async (bytes: ArrayBuffer): Promise<string> => {
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('')
 }
 
 const app = new Hono<{Bindings: Env}>()
@@ -43,17 +70,15 @@ app.get('/api/health', (c) =>
 )
 
 app.get('/api/books', async (c) => {
-  const catalog = await readJson(c.env.NOTES_BUCKET, r2Key(c.env, '_catalog.json'))
-  if (!catalog) return c.json({books: []}, 200, catalogCacheHeaders)
-
-  return c.json(catalog, 200, catalogCacheHeaders)
+  return c.json(await mergedCatalog(c.env), 200, catalogCacheHeaders)
 })
 
 app.get('/api/books/:bookId/previews', async (c) => {
   const bookId = c.req.param('bookId')
+  const bookEnv = await contentEnvForBook(c.env, bookId)
   const previews = await readJson(
-    c.env.NOTES_BUCKET,
-    r2Key(c.env, bookId, '_previews.json'),
+    bookEnv.NOTES_BUCKET,
+    r2Key(bookEnv, bookId, '_previews.json'),
   )
   if (!previews) return c.json({error: {message: 'unknown book'}}, 404)
 
@@ -62,9 +87,10 @@ app.get('/api/books/:bookId/previews', async (c) => {
 
 app.get('/api/books/:bookId/concepts', async (c) => {
   const bookId = c.req.param('bookId')
+  const bookEnv = await contentEnvForBook(c.env, bookId)
   const previews = await readJson<NotePreview[]>(
-    c.env.NOTES_BUCKET,
-    r2Key(c.env, bookId, '_previews.json'),
+    bookEnv.NOTES_BUCKET,
+    r2Key(bookEnv, bookId, '_previews.json'),
   )
   if (!previews) return c.json({error: {message: 'unknown book'}}, 404)
 
@@ -77,24 +103,25 @@ app.get('/api/books/:bookId/concepts', async (c) => {
 
 app.get('/api/books/:bookId/note/*', async (c) => {
   const bookId = c.req.param('bookId')
+  const bookEnv = await contentEnvForBook(c.env, bookId)
   const prefix = `/api/books/${bookId}/note/`
   const notePath = decodeURIComponent(new URL(c.req.url).pathname.slice(prefix.length))
   const exactNote = await readJson(
-    c.env.NOTES_BUCKET,
-    r2Key(c.env, bookId, '_notes', `${notePath}.json`),
+    bookEnv.NOTES_BUCKET,
+    r2Key(bookEnv, bookId, '_notes', `${notePath}.json`),
   )
 
   if (exactNote) return c.json(exactNote, 200, cacheHeaders)
 
   const previews = await readJson<NotePreview[]>(
-    c.env.NOTES_BUCKET,
-    r2Key(c.env, bookId, '_previews.json'),
+    bookEnv.NOTES_BUCKET,
+    r2Key(bookEnv, bookId, '_previews.json'),
   )
   const resolvedPath = previews ? resolveNotePath(notePath, previews) : null
   const resolvedNote = resolvedPath
     ? await readJson(
-        c.env.NOTES_BUCKET,
-        r2Key(c.env, bookId, '_notes', `${resolvedPath}.json`),
+        bookEnv.NOTES_BUCKET,
+        r2Key(bookEnv, bookId, '_notes', `${resolvedPath}.json`),
       )
     : null
 
@@ -169,15 +196,9 @@ const activeAssets = async (
   }
 }
 
-const sha256 = async (bytes: ArrayBuffer): Promise<string> => {
-  const digest = await crypto.subtle.digest('SHA-256', bytes)
-  return [...new Uint8Array(digest)]
-    .map((byte) => byte.toString(16).padStart(2, '0'))
-    .join('')
-}
-
 app.get('/api/books/:bookId/assets/*', async (c) => {
   const bookId = c.req.param('bookId')
+  const bookEnv = await contentEnvForBook(c.env, bookId)
   const prefix = `/api/books/${bookId}/assets/`
   let assetPath: string
   try {
@@ -187,15 +208,15 @@ app.get('/api/books/:bookId/assets/*', async (c) => {
   }
   if (!safeAssetPath(assetPath)) return unknownAsset(c)
   const manifest = await activeAssets(
-    c.env.NOTES_BUCKET,
-    r2Key(c.env, bookId, '_asset-manifest.json'),
+    bookEnv.NOTES_BUCKET,
+    r2Key(bookEnv, bookId, '_asset-manifest.json'),
   )
   const approved = manifest?.get(assetPath)
   if (!approved) return unknownAsset(c)
 
   const object = await getObject(
-    c.env.NOTES_BUCKET,
-    r2Key(c.env, bookId, 'assets', assetPath),
+    bookEnv.NOTES_BUCKET,
+    r2Key(bookEnv, bookId, 'assets', assetPath),
   )
 
   if (!object) return unknownAsset(c)
@@ -213,6 +234,64 @@ app.get('/api/books/:bookId/assets/*', async (c) => {
 })
 
 app.post('/api/books/:bookId/chat', chatRoute)
+
+app.post('/api/releases/rebuild/:bookId', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+
+  const body = await c.req.json().catch(() => null)
+  const targetPrefix = releaseTargetPrefix(
+    c.env,
+    body && typeof body === 'object' ? (body as {prefix?: unknown}).prefix : undefined,
+  )
+  if (!targetPrefix) return c.json({error: {message: 'release prefix is invalid'}}, 400)
+
+  const started = Date.now()
+  const targetEnv = withR2Prefix(c.env, targetPrefix)
+  const {noteCount} = await rebuildBook(targetEnv, c.req.param('bookId'))
+  clearContextCache()
+  return c.json({success: true, noteCount, duration: `${Date.now() - started}ms`})
+})
+
+app.get('/api/releases/active', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const pointerKey = releasePointerKey(c.env)
+  if (!pointerKey || !parseReleasePointer(c.env, await readJson(c.env.NOTES_BUCKET, pointerKey))) {
+    return c.json({error: {message: 'active release pointer is missing or invalid'}}, 503)
+  }
+  return c.json(await readJson(c.env.NOTES_BUCKET, pointerKey))
+})
+
+app.get('/api/releases/inventory', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const prefix = releaseTargetPrefix(c.env, c.req.query('prefix'))
+  if (!prefix) return c.json({error: {message: 'release prefix is invalid'}}, 400)
+
+  const keys = await listAllKeys(c.env.NOTES_BUCKET, `${prefix}/`)
+  const entries = await Promise.all(keys.map(async (key) => {
+    const object = await getObject(c.env.NOTES_BUCKET, key)
+    if (!object) throw new Error('release inventory changed while reading')
+    const bytes = await object.arrayBuffer()
+    return {key, bytes: bytes.byteLength, sha256: await sha256(bytes)}
+  }))
+  return c.json({prefix, entries})
+})
+
+app.post('/api/releases/activate', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const pointerKey = releasePointerKey(c.env)
+  const pointer = await c.req.json().catch(() => null)
+  const view = parseReleasePointer(c.env, pointer)
+  if (!pointerKey || !view || view.basePrefix !== basePrefixFor(c.env)) {
+    return c.json({error: {message: 'release pointer is invalid'}}, 400)
+  }
+  await writeJson(c.env.NOTES_BUCKET, pointerKey, pointer)
+  clearContextCache()
+  return c.json({success: true, layers: view.layers.length})
+})
 
 app.post('/api/books/:bookId/rebuild', async (c) => {
   const started = Date.now()

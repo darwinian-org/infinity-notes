@@ -185,6 +185,7 @@ if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; the
   printf '\\033[31mThe specified key does not exist.\\033[0m\\n' >&2
   exit 1
 fi
+printf 'WRANGLER MUTATION OUTPUT\\n'
 `);
   writeFileSync(curl, "#!/usr/bin/env bash\nexit 0\n");
   chmodSync(wrangler, 0o755);
@@ -206,4 +207,91 @@ fi
   });
   assert.equal(result.status, 0, result.stderr);
   assert.match(readFileSync(log, "utf8"), /put --remote bucket\/books\/fixture\/_upload-pending-prune\.json/);
+  assert.doesNotMatch(result.stdout, /UPLOAD /, "apply output must stay bounded");
+  assert.doesNotMatch(result.stdout, /WRANGLER MUTATION OUTPUT/, "apply must suppress per-object success output");
 });
+
+test('apply rebuilds an inactive release through the authenticated release endpoint', () => {
+  const root = mkdtempSync(join(tmpdir(), 'safe-book-release-upload-'))
+  mkdirSync(join(root, 'notes'), {recursive: true})
+  writeFileSync(join(root, 'notes', 'Welcome.md'), '# Welcome\n')
+  writeFileSync(join(root, 'meta.json'), '{"id":"fixture"}\n')
+  const manifest = join(root, 'source-manifest.json')
+  writeFileSync(manifest, '{}\n')
+  const releasePlan = join(root, 'release-plan.json')
+  writeFileSync(releasePlan, JSON.stringify({
+    schema_version: 1,
+    status: 'planned',
+    targetPrefix: 'infinity-notes/releases/pilot/books',
+    bookIds: ['fixture'],
+  }))
+  const calls = join(root, 'calls.log')
+  const wrangler = join(root, 'wrangler')
+  const curl = join(root, 'curl')
+  writeFileSync(wrangler, `#!/usr/bin/env bash
+if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then printf '[]\\n'; exit 0; fi
+if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then
+  printf 'The specified key does not exist.\\n' >&2
+  exit 1
+fi
+exit 0
+`)
+  writeFileSync(curl, '#!/usr/bin/env bash\nprintf "%s\\n" "$*" >> "$CALL_LOG"\nexit 0\n')
+  chmodSync(wrangler, 0o755)
+  chmodSync(curl, 0o755)
+
+  const result = spawnSync('bash', [uploader, 'fixture', '--apply'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      CALL_LOG: calls,
+      WRANGLER_BIN: wrangler,
+      CURL_BIN: curl,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: 'bucket',
+      INFINITY_NOTES_R2_PREFIX: 'infinity-notes/releases/pilot/books',
+      INFINITY_NOTES_WORKER_URL: 'https://worker.invalid',
+      INFINITY_NOTES_RELEASE_TOKEN: 'release-token',
+      INFINITY_NOTES_RELEASE_PLAN: releasePlan,
+    },
+  })
+
+  assert.equal(result.status, 0, result.stderr)
+  const curlCall = readFileSync(calls, 'utf8')
+  assert.match(curlCall, /\/api\/releases\/rebuild\/fixture/)
+  assert.match(curlCall, /x-infinity-notes-release-token: release-token/)
+  assert.match(curlCall, /\{"prefix":"infinity-notes\/releases\/pilot\/books"\}/)
+})
+
+test('apply refuses an authenticated release rebuild without its persisted matching plan', () => {
+  const root = mkdtempSync(join(tmpdir(), 'safe-book-release-plan-'))
+  mkdirSync(join(root, 'notes'), {recursive: true})
+  writeFileSync(join(root, 'notes', 'Welcome.md'), '# Welcome\n')
+  writeFileSync(join(root, 'meta.json'), '{"id":"fixture"}\n')
+  const manifest = join(root, 'source-manifest.json')
+  writeFileSync(manifest, '{}\n')
+  const remoteProbe = join(root, 'remote-probe')
+  writeFileSync(remoteProbe, '#!/usr/bin/env bash\nexit 97\n')
+  chmodSync(remoteProbe, 0o755)
+
+  const result = spawnSync('bash', [uploader, 'fixture', '--apply'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      WRANGLER_BIN: remoteProbe,
+      CURL_BIN: remoteProbe,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: 'bucket',
+      INFINITY_NOTES_R2_PREFIX: 'infinity-notes/releases/pilot/books',
+      INFINITY_NOTES_WORKER_URL: 'https://worker.invalid',
+      INFINITY_NOTES_RELEASE_TOKEN: 'release-token',
+    },
+  })
+
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /requires INFINITY_NOTES_RELEASE_PLAN/)
+})

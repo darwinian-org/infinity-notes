@@ -78,11 +78,11 @@ const blockingRequirements = [
   ],
   [
     'BOOK-GAP-01',
-    'MUST pass an independent gap review after mapping and before authoring; unresolved material gaps block advancement.',
+    'MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement.',
   ],
   [
     'BOOK-WELCOME-01',
-    'MUST provide at least seven substantive Welcome reading paths unless a written source-specific exception passes independent review; missing coverage blocks advancement.',
+    "MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not.",
   ],
   [
     'BOOK-CURATION-01',
@@ -103,6 +103,10 @@ const blockingRequirements = [
   [
     'BOOK-PLAN-01',
     'MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation.',
+  ],
+  [
+    'BOOK-WAVE-01',
+    'When versioned release support is configured, MUST publish through an immutable inactive release prefix and a persisted release manifest. The manifest book IDs, curated catalog additions, local inventory, remote plan, exact post-write inventory, active-pointer delta, and rollback pointer MUST be set-equal and hash-bound. Direct application to the active content prefix is prohibited for a planned wave.',
   ],
 ];
 
@@ -408,6 +412,18 @@ test('tracked multilingual metadata and storage examples are clearly planned-onl
     [],
     `SKILL.md is missing planned-only multilingual warnings: ${missingWarnings.join(' | ')}`,
   );
+});
+
+test('book authoring guidance exposes KaTeX syntax and mathematical fidelity', () => {
+  const skill = read(skillPath);
+  const recipe = read(resolve(skillRoot, 'references/book-authoring-recipe.md'));
+  const quality = read(resolve(skillRoot, 'references/book-quality-contract.md'));
+
+  assert.match(skill, /KaTeX/);
+  assert.match(skill, /inline math[\s\S]{0,80}`\$[^`]+\$`/i);
+  assert.match(skill, /display math[\s\S]{0,80}`\$\$[^`]+\$\$`/i);
+  assert.match(recipe, /formal[^.]*KaTeX/i);
+  assert.match(quality, /equations?[^.]*assumptions?[^.]*notation/i);
 });
 
 test('the routed skill bundle marks every canonical requirement as blocking', () => {

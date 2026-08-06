@@ -26,12 +26,13 @@ These rows are the normative release contract.
 | BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
 | BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement. |
 | BOOK-FAST-TRACK-01 | BLOCKING | MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated independent-review signature. |
-| BOOK-WELCOME-01 | BLOCKING | MUST provide at least seven substantive Welcome reading paths unless a written source-specific exception passes independent review; missing coverage blocks advancement. |
+| BOOK-WELCOME-01 | BLOCKING | MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not. |
 | BOOK-CURATION-01 | BLOCKING | MUST complete editorial homepage curation before publication; a direct URL alone never advances the book. |
 | BOOK-PARITY-01 | BLOCKING | MUST prove exact local/public parity for every reviewed public artifact; missing or mismatched parity blocks release closure. |
 | BOOK-PAGES-01 | BLOCKING | MUST deploy the reviewed frontend through Cloudflare Pages after content publication; an undeployed catalog blocks completion. |
 | BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
 | BOOK-PLAN-01 | BLOCKING | MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
+| BOOK-WAVE-01 | BLOCKING | When versioned release support is configured, MUST publish through an immutable inactive release prefix and a persisted release manifest. The manifest book IDs, curated catalog additions, local inventory, remote plan, exact post-write inventory, active-pointer delta, and rollback pointer MUST be set-equal and hash-bound. Direct application to the active content prefix is prohibited for a planned wave. |
 
 ## Canonical staged-intake pressure decisions
 
@@ -59,8 +60,8 @@ Depth responds to the source rather than to a quota:
   written source-specific justification and independent gap approval.
 - Use one central root, normally 6–9 top-level arguments, and a meaningful
   hierarchy two to four levels deep.
-- `Welcome.md` normally contains at least seven intellectually representative
-  paths, not seven promotional phrasings of the same route.
+- `Welcome.md` uses a source-specific path minimum sufficient to decode its
+  material regions; path count is diagnostic rather than a universal quota.
 
 These are diagnostic bands, not targets to hit mechanically. If the source
 supports more distinct reasoning, include it. If it supports less, explain and
@@ -218,16 +219,42 @@ historical artifact. For formulas, use semantic Markdown or KaTeX when that
 preserves meaning; use a sourced figure when spatial or graphical structure is
 essential, always with a textual explanation.
 
+Equations must preserve their material assumptions, notation, variables,
+domains, constraints, and qualifications. KaTeX expressions must render without
+errors and be accompanied by prose explaining their role in the argument.
+Rasterized formulas and formula-shaped decoration do not satisfy formal-content
+coverage when semantic mathematics is available.
+
 ## Welcome and About quality
 
-`Welcome.md` must orient a reader who has not read the source: identify the
-book and central thesis, explain its significance, describe the note graph, and
-offer intellectually distinct reading paths. Paths should collectively cover
-the root, major argumentative regions, important methods or evidence, and
-meaningful alternative entrances. A list of seven near-synonyms fails.
-Every path needs an individually reasoned editorial purpose, and the rendered
-path count must exactly match all declarations in `About.md`, configuration,
-and validation evidence.
+`Welcome.md` is the book's elastic latent-information layer. It must orient a
+reader who has not read the source and provide a compact but decodable model of
+the central problem and answer, major argumentative regions, relationships and
+mechanisms, diagnostic stories or cases, important evidence, and material
+tensions or qualifications. A structured map in prose is the baseline; use a
+short editorial narrative when the source's natural architecture calls for it.
+
+Each major item must give a compressed explanation before linking deeper. When
+applicable, it should convey the claim or story, mechanism, consequence, and
+relationship to the larger map. Cases demonstrate arguments rather than serve
+as decoration. Curated paths should cover the root and intellectually distinct
+regions, methods, evidence, or alternative entrances; a list of bare links or
+near-synonymous teasers fails.
+
+Do not enforce a universal word target, section count, path count, or case
+quota. The source-specific `welcome_path_minimum` records the planned shape,
+and rendered counts must match `About.md`, configuration, and validation
+evidence. The stopping test is reconstructive: after reading Welcome, a reader
+should be able to explain the overall model, relate its major parts, recall its
+most diagnostic evidence, and know where to descend for detail.
+
+Welcome receives at most two editorial iterations: the complete initial draft
+and one focused revision for material omissions, misleading compression,
+incoherent relationships, or weak decode paths. After that, stylistic and
+optional optimization is advisory. Objective link, inventory, source-support,
+privacy, rights, or release-safety failures still require dependency-scoped
+correction and deterministic revalidation, but they do not reopen a third
+whole-page editorial review.
 
 `About.md` must identify the exact source edition and describe the method,
 concept model, and thread organization. Its concept and thread inventories are
