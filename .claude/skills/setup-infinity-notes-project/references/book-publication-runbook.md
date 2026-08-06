@@ -132,15 +132,17 @@ object calculates one. Therefore its dry-run output is useful for local note
 and asset review but is insufficient as the reviewed publication plan required
 by this runbook.
 
-Until later tooling provides a non-mutating remote-aware plan mode, read the
-actual remote previews and pending recovery marker, reconcile them
-against the canonical local inventory, calculate and record the metadata hash,
-and persist the complete plan before invoking `--apply`. An independent
-reviewer must approve that persisted plan in the default path. Under explicit
-project-authorized batch fast track, the private project authorization may
-approve the exact validated plan. The fact that `--apply` reads some remote
-state immediately before mutation is not an approval opportunity because the
-script proceeds without a durable authorization boundary.
+Use `scripts/book-rewrite/release-wave.mjs plan` when versioned-release
+support is configured; it is the non-mutating remote-aware planning boundary.
+For legacy direct publication, read the actual remote previews and pending
+recovery marker, reconcile them against the canonical local inventory,
+calculate and record the metadata hash, and persist the complete plan before
+invoking `--apply`. An independent reviewer must approve that persisted plan
+in the default path. Under explicit project-authorized batch fast track, the
+private project authorization may approve the exact validated plan. The fact
+that `--apply` reads some remote state immediately before mutation is not an
+approval opportunity because the script proceeds without a durable
+authorization boundary.
 
 `--bootstrap` is never a workaround for a missing remote-aware plan. Even for a
 confirmed first publication, observe and record the absence of remote previews,
@@ -163,6 +165,28 @@ Refuse an apply when remote state is unknown, the remote-aware plan is missing
 or unreviewed, an asset lacks explicit rights classification, an asset hash
 drifts, the source manifest is absent, a path is unsafe, or the local-only
 dry-run inventory differs from the persisted plan.
+
+### Immutable release waves
+
+When the Worker is configured with an active-release pointer and a releases
+root, publish a planned wave only to a new inactive prefix of the form
+`<RELEASES_ROOT>/<release-id>/books`. Never overwrite that prefix after its
+inventory has been verified. Persist a private release manifest that binds the
+release ID, target prefix, reviewed frontend commit, book IDs, and curated
+catalog additions; those ID sets must be identical.
+
+Use the repository's remote-aware wave tool to create and retain a plan before
+mutation. Apply each book only with that plan and its release token, rebuild
+derived artifacts inside the inactive prefix, then require exact remote
+inventory parity before activation. Activation is a single active-pointer write
+that adds the verified layer; the inactive layer is not published by itself.
+Only after the active pointer matches the verified plan may the matching
+frontend commit be deployed through Pages and live endpoints be checked.
+
+Record the pre-activation pointer and the prior Pages deployment as the
+rollback snapshot. If post-activation checks fail, restore that pointer and
+redeploy the matching Pages deployment; do not mutate or reuse the failed
+immutable layer.
 
 Before mutation, retain recoverable copies or exports of the affected current
 raw content, metadata, asset activation manifest, derived inventory, catalog,

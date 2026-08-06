@@ -32,6 +32,7 @@ These rows are the normative release contract.
 | BOOK-PAGES-01 | BLOCKING | MUST deploy the reviewed frontend through Cloudflare Pages after content publication; an undeployed catalog blocks completion. |
 | BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
 | BOOK-PLAN-01 | BLOCKING | MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
+| BOOK-WAVE-01 | BLOCKING | When versioned release support is configured, MUST publish through an immutable inactive release prefix and a persisted release manifest. The manifest book IDs, curated catalog additions, local inventory, remote plan, exact post-write inventory, active-pointer delta, and rollback pointer MUST be set-equal and hash-bound. Direct application to the active content prefix is prohibited for a planned wave. |
 
 ## Canonical staged-intake pressure decisions
 
