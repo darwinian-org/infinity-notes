@@ -321,4 +321,159 @@ describe('worker API', () => {
       books: [expect.objectContaining({title: 'Production'})],
     })
   })
+
+  it('merges an active release layer into the catalog and resolves layered reading routes', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(
+      `${releasePrefix}/bayesians/meta.json`,
+      JSON.stringify({
+        id: 'bayesians',
+        title: 'Bayesian Inference',
+        authors: [],
+        description: 'A formal pilot release',
+      }),
+    )
+    await bucket.put(
+      `${releasePrefix}/bayesians/notes/Welcome.md`,
+      '# Welcome\n\nThe posterior is $P(H\\mid D)$.\n',
+    )
+    await request('/api/books/bayesians/rebuild', bucket, {method: 'POST'}, {
+      R2_PREFIX: releasePrefix,
+    })
+    await bucket.put(
+      'infinity-notes/active-release.json',
+      JSON.stringify({
+        schema_version: 1,
+        base_prefix: 'books',
+        layers: [
+          {
+            release_id: '2026-08-05-bayes',
+            prefix: releasePrefix,
+            manifest_sha256: 'a'.repeat(64),
+          },
+        ],
+      }),
+    )
+
+    const env = {
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+    }
+    const catalog = await request('/api/books', bucket, undefined, env)
+    await expect(catalog.json()).resolves.toMatchObject({
+      books: expect.arrayContaining([
+        expect.objectContaining({id: 'hofstadter'}),
+        expect.objectContaining({id: 'bayesians'}),
+      ]),
+    })
+
+    const previews = await request('/api/books/bayesians/previews', bucket, undefined, env)
+    expect(previews.status).toBe(200)
+    await expect(previews.json()).resolves.toEqual([
+      expect.objectContaining({path: 'Welcome'}),
+    ])
+  })
+
+  it('requires a release token before rebuilding an inactive release prefix', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(
+      `${releasePrefix}/bayesians/meta.json`,
+      JSON.stringify({
+        id: 'bayesians',
+        title: 'Bayesian Inference',
+        authors: [],
+        description: 'A formal pilot release',
+      }),
+    )
+    await bucket.put(`${releasePrefix}/bayesians/notes/Welcome.md`, '# Welcome\n')
+    const env = {
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const body = JSON.stringify({prefix: releasePrefix})
+
+    const rejected = await request('/api/releases/rebuild/bayesians', bucket, {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body,
+    }, env)
+    expect(rejected.status).toBe(401)
+
+    const rebuilt = await request('/api/releases/rebuild/bayesians', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body,
+    }, env)
+    expect(rebuilt.status).toBe(200)
+    expect(bucket.objects.has(`${releasePrefix}/bayesians/_previews.json`)).toBe(true)
+    expect(bucket.objects.has('books/bayesians/_previews.json')).toBe(false)
+  })
+
+  it('exposes exact inactive-release inventory and validates a single pointer activation', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(`${releasePrefix}/bayesians/notes/Welcome.md`, '# Welcome\n')
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+
+    const denied = await request('/api/releases/inventory?prefix=' + encodeURIComponent(releasePrefix), bucket, undefined, env)
+    expect(denied.status).toBe(401)
+
+    const inventory = await request('/api/releases/inventory?prefix=' + encodeURIComponent(releasePrefix), bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    expect(inventory.status).toBe(200)
+    await expect(inventory.json()).resolves.toMatchObject({
+      prefix: releasePrefix,
+      entries: [
+        expect.objectContaining({
+          key: `${releasePrefix}/bayesians/notes/Welcome.md`,
+          bytes: 10,
+          sha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+        }),
+      ],
+    })
+
+    const pointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [{
+        release_id: '2026-08-05-bayes',
+        prefix: releasePrefix,
+        manifest_sha256: 'a'.repeat(64),
+      }],
+    }
+    const rejected = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({...pointer, base_prefix: 'outside'}),
+    }, env)
+    expect(rejected.status).toBe(400)
+
+    const activated = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(pointer),
+    }, env)
+    expect(activated.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(pointer)
+  })
 })

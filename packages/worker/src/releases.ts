@@ -1,3 +1,4 @@
+import {BookMeta} from '@infinity-notes/note-processor'
 import {getObject, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
@@ -10,6 +11,10 @@ export interface ReleaseLayer {
 export interface ReleaseView {
   basePrefix: string
   layers: ReleaseLayer[]
+}
+
+interface CatalogRecord {
+  books: BookMeta[]
 }
 
 interface StoredReleasePointer {
@@ -72,20 +77,42 @@ export const withR2Prefix = (env: Env, prefix: string): Env => ({
   R2_PREFIX: prefix,
 })
 
-export const resolveReleaseView = async (env: Env): Promise<ReleaseView> => {
+export const basePrefixFor = (env: Env): string => {
   const basePrefix = safePrefix(env.R2_PREFIX ?? 'books')
   if (!basePrefix) throw new Error('configured R2 prefix is invalid')
+  return basePrefix
+}
+
+export const releasePointerKey = (env: Env): string | null =>
+  safePrefix(env.ACTIVE_RELEASE_POINTER_KEY)
+
+export const releaseTargetPrefix = (env: Env, value: unknown): string | null => {
+  const prefix = safePrefix(value)
+  const releasesRoot = safePrefix(env.RELEASES_ROOT)
+  if (!prefix || !releasesRoot || !prefix.startsWith(`${releasesRoot}/`)) return null
+  return prefix
+}
+
+export const hasReleaseToken = (env: Env, value: string | undefined): boolean =>
+  Boolean(env.RELEASE_PUBLISH_TOKEN && value && env.RELEASE_PUBLISH_TOKEN === value)
+
+export const parseReleasePointer = (env: Env, value: unknown): ReleaseView | null => {
+  const releasesRoot = safePrefix(env.RELEASES_ROOT)
+  return releasesRoot ? parsePointer(value, releasesRoot) : null
+}
+
+export const resolveReleaseView = async (env: Env): Promise<ReleaseView> => {
+  const basePrefix = basePrefixFor(env)
 
   if (!env.ACTIVE_RELEASE_POINTER_KEY) return {basePrefix, layers: []}
 
-  const pointerKey = safePrefix(env.ACTIVE_RELEASE_POINTER_KEY)
-  const releasesRoot = safePrefix(env.RELEASES_ROOT)
-  if (!pointerKey || !releasesRoot) {
+  const pointerKey = releasePointerKey(env)
+  if (!pointerKey) {
     throw new Error('active release pointer is missing or invalid')
   }
 
   const pointer = await readJson<unknown>(env.NOTES_BUCKET, pointerKey)
-  const view = parsePointer(pointer, releasesRoot)
+  const view = parseReleasePointer(env, pointer)
   if (!view) throw new Error('active release pointer is missing or invalid')
   return view
 }
@@ -99,4 +126,37 @@ export const prefixForBook = async (env: Env, bookId: string): Promise<string> =
     }
   }
   return view.basePrefix
+}
+
+export const contentEnvForBook = async (env: Env, bookId: string): Promise<Env> =>
+  withR2Prefix(env, await prefixForBook(env, bookId))
+
+const catalogAtPrefix = async (env: Env, prefix: string): Promise<BookMeta[] | null> => {
+  const catalog = await readJson<unknown>(
+    env.NOTES_BUCKET,
+    r2Key(withR2Prefix(env, prefix), '_catalog.json'),
+  )
+  if (!catalog) return null
+  if (
+    typeof catalog !== 'object' ||
+    !Array.isArray((catalog as Partial<CatalogRecord>).books)
+  ) throw new Error('active release catalog is invalid')
+  return (catalog as CatalogRecord).books
+}
+
+export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
+  const view = await resolveReleaseView(env)
+  const prefixes = [view.basePrefix, ...view.layers.map((layer) => layer.prefix)]
+  const books = new Map<string, BookMeta>()
+
+  for (const [index, prefix] of prefixes.entries()) {
+    const catalog = await catalogAtPrefix(env, prefix)
+    if (!catalog) {
+      if (index === 0) continue
+      throw new Error('active release catalog is missing')
+    }
+    for (const book of catalog) books.set(book.id, book)
+  }
+
+  return {books: [...books.values()].sort((a, b) => a.title.localeCompare(b.title))}
 }
