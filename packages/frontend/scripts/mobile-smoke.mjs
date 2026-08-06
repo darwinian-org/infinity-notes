@@ -140,6 +140,31 @@ const inspect = async (route, width, height = 844) => {
         boxShadow: getComputedStyle(edge).boxShadow,
       }
     }),
+    bookHeader: (() => {
+      const header = document.querySelector('[data-book-page-header]')
+      if (!header) return null
+      const rect = header.getBoundingClientRect()
+      const home = header.querySelector('[data-header-home]')
+      const title = header.querySelector('[data-header-title]')
+      const about = header.querySelector('[data-header-about]')
+      const homeRect = home?.getBoundingClientRect()
+      const aboutRect = about?.getBoundingClientRect()
+      const titleStyle = title ? getComputedStyle(title) : null
+      return {
+        top: rect.top,
+        bottom: rect.bottom,
+        height: rect.height,
+        boxShadow: getComputedStyle(header).boxShadow,
+        homeSize: homeRect ? Math.min(homeRect.width, homeRect.height) : 0,
+        aboutSize: aboutRect ? Math.min(aboutRect.width, aboutRect.height) : 0,
+        homeHref: home?.getAttribute('href') ?? null,
+        aboutHref: about?.getAttribute('href') ?? null,
+        title: title?.textContent?.trim() ?? null,
+        whiteSpace: titleStyle?.whiteSpace ?? null,
+        overflow: titleStyle?.overflow ?? null,
+        textOverflow: titleStyle?.textOverflow ?? null,
+      }
+    })(),
     activeNote: (() => {
       const note = document.querySelector('.mobile-active-note')
       const rect = note?.getBoundingClientRect()
@@ -218,6 +243,29 @@ try {
     )
   }
   console.log('ok mobile stack edge is a compact horizontal title strip')
+
+  const header = compactStack.bookHeader
+  if (
+    !header ||
+    header.height < 59 ||
+    header.height > 61 ||
+    header.boxShadow !== 'none' ||
+    header.homeSize < 40 ||
+    header.aboutSize < 40 ||
+    header.homeHref !== '/' ||
+    header.aboutHref !== '/books/complete-conversations-with-god/About' ||
+    header.title !== 'The Complete Conversations with God' ||
+    header.whiteSpace !== 'nowrap' ||
+    header.overflow !== 'hidden' ||
+    header.textOverflow !== 'ellipsis' ||
+    compactStack.readerTop === null ||
+    Math.abs(header.bottom - compactStack.readerTop) > 1
+  ) {
+    throw new Error(
+      `book header contract regressed: ${JSON.stringify(compactStack)}`,
+    )
+  }
+  console.log('ok book header preserves compact identity and stack alignment')
 
   for (const width of [320, 390, 430]) {
     for (const route of routes) {
