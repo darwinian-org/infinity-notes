@@ -26,6 +26,8 @@ R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-dry-run/books}"
 WORKER_URL="${INFINITY_NOTES_WORKER_URL:-https://dry-run.invalid}"
 WRANGLER_BIN="${WRANGLER_BIN:-wrangler}"
 CURL_BIN="${CURL_BIN:-curl}"
+UPLOAD_CONCURRENCY="${INFINITY_NOTES_UPLOAD_CONCURRENCY:-6}"
+[[ "$UPLOAD_CONCURRENCY" =~ ^[1-9][0-9]*$ ]] || { echo "INFINITY_NOTES_UPLOAD_CONCURRENCY must be a positive integer" >&2; exit 2; }
 
 if [[ "$MODE" == apply ]]; then
   for required in INFINITY_NOTES_BUCKET INFINITY_NOTES_R2_PREFIX INFINITY_NOTES_WORKER_URL; do
@@ -148,12 +150,36 @@ NODE
 node - "$PLAN" "$ACTIVATION" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,files:p.assets.map(x=>({path:x.path,sha256:x.sha256,mime:x.mime}))})+'\n');
 NODE
-node - "$PLAN" <<'NODE' | while IFS=$'\t' read -r local key mime; do "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null; done
+(
+  pids=()
+  while IFS=$'\t' read -r local key mime; do
+    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null &
+    pids+=("$!")
+    if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
+      for pid in "${pids[@]}"; do wait "$pid"; done
+      pids=()
+    fi
+  done
+  for pid in "${pids[@]}"; do wait "$pid"; done
+) < <(node - "$PLAN" <<'NODE'
 const p=require(process.argv[2]); for(const x of p.assets) console.log([x.local_path,x.key,x.mime].join('\t'));
 NODE
-node - "$PLAN" <<'NODE' | while IFS=$'\t' read -r local key; do "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" > /dev/null; done
+)
+(
+  pids=()
+  while IFS=$'\t' read -r local key; do
+    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" > /dev/null &
+    pids+=("$!")
+    if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
+      for pid in "${pids[@]}"; do wait "$pid"; done
+      pids=()
+    fi
+  done
+  for pid in "${pids[@]}"; do wait "$pid"; done
+) < <(node - "$PLAN" <<'NODE'
 const p=require(process.argv[2]); for(const x of p.uploads) console.log([x.local_path,x.key].join('\t'));
 NODE
+)
 "$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json > /dev/null
 node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_raw) console.log(x);
