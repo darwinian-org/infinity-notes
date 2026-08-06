@@ -34,6 +34,29 @@ if [[ "$MODE" == apply ]]; then
   [[ -f "$SOURCE_MANIFEST" ]] || { echo "--apply requires source manifest: $SOURCE_MANIFEST" >&2; exit 1; }
   node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$SOURCE_MANIFEST" \
     || { echo "source manifest is not valid JSON: $SOURCE_MANIFEST" >&2; exit 1; }
+  if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+    RELEASE_PLAN_PATH="${INFINITY_NOTES_RELEASE_PLAN:-}"
+    [[ -n "$RELEASE_PLAN_PATH" ]] || { echo "authenticated release apply requires INFINITY_NOTES_RELEASE_PLAN" >&2; exit 2; }
+    node - "$RELEASE_PLAN_PATH" "$BOOK_ID" "$R2_PREFIX" <<'NODE'
+const fs = require('node:fs')
+const [planPath, bookId, targetPrefix] = process.argv.slice(2)
+let plan
+try {
+  plan = JSON.parse(fs.readFileSync(planPath, 'utf8'))
+} catch {
+  throw new Error(`release plan is not valid JSON: ${planPath}`)
+}
+if (plan?.schema_version !== 1 || plan.status !== 'planned') {
+  throw new Error('release plan must be a freshly planned schema-version-1 wave')
+}
+if (plan.targetPrefix !== targetPrefix) {
+  throw new Error('release plan target prefix does not match the apply target')
+}
+if (!Array.isArray(plan.bookIds) || plan.bookIds.length !== 1 || plan.bookIds[0] !== bookId) {
+  throw new Error('release plan must bind exactly the book being applied')
+}
+NODE
+  fi
 fi
 [[ -d "$BOOK_DIR/notes" ]] || { echo "notes directory is missing: $BOOK_DIR/notes" >&2; exit 1; }
 [[ -f "$META_PATH" ]] || { echo "metadata is missing: $META_PATH" >&2; exit 1; }

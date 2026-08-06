@@ -215,6 +215,13 @@ test('apply rebuilds an inactive release through the authenticated release endpo
   writeFileSync(join(root, 'meta.json'), '{"id":"fixture"}\n')
   const manifest = join(root, 'source-manifest.json')
   writeFileSync(manifest, '{}\n')
+  const releasePlan = join(root, 'release-plan.json')
+  writeFileSync(releasePlan, JSON.stringify({
+    schema_version: 1,
+    status: 'planned',
+    targetPrefix: 'infinity-notes/releases/pilot/books',
+    bookIds: ['fixture'],
+  }))
   const calls = join(root, 'calls.log')
   const wrangler = join(root, 'wrangler')
   const curl = join(root, 'curl')
@@ -244,6 +251,7 @@ exit 0
       INFINITY_NOTES_R2_PREFIX: 'infinity-notes/releases/pilot/books',
       INFINITY_NOTES_WORKER_URL: 'https://worker.invalid',
       INFINITY_NOTES_RELEASE_TOKEN: 'release-token',
+      INFINITY_NOTES_RELEASE_PLAN: releasePlan,
     },
   })
 
@@ -252,4 +260,35 @@ exit 0
   assert.match(curlCall, /\/api\/releases\/rebuild\/fixture/)
   assert.match(curlCall, /x-infinity-notes-release-token: release-token/)
   assert.match(curlCall, /\{"prefix":"infinity-notes\/releases\/pilot\/books"\}/)
+})
+
+test('apply refuses an authenticated release rebuild without its persisted matching plan', () => {
+  const root = mkdtempSync(join(tmpdir(), 'safe-book-release-plan-'))
+  mkdirSync(join(root, 'notes'), {recursive: true})
+  writeFileSync(join(root, 'notes', 'Welcome.md'), '# Welcome\n')
+  writeFileSync(join(root, 'meta.json'), '{"id":"fixture"}\n')
+  const manifest = join(root, 'source-manifest.json')
+  writeFileSync(manifest, '{}\n')
+  const remoteProbe = join(root, 'remote-probe')
+  writeFileSync(remoteProbe, '#!/usr/bin/env bash\nexit 97\n')
+  chmodSync(remoteProbe, 0o755)
+
+  const result = spawnSync('bash', [uploader, 'fixture', '--apply'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      WRANGLER_BIN: remoteProbe,
+      CURL_BIN: remoteProbe,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: 'bucket',
+      INFINITY_NOTES_R2_PREFIX: 'infinity-notes/releases/pilot/books',
+      INFINITY_NOTES_WORKER_URL: 'https://worker.invalid',
+      INFINITY_NOTES_RELEASE_TOKEN: 'release-token',
+    },
+  })
+
+  assert.notEqual(result.status, 0)
+  assert.match(result.stderr, /requires INFINITY_NOTES_RELEASE_PLAN/)
 })
