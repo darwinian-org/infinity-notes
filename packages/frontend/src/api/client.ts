@@ -19,16 +19,21 @@ const requireOk = async (response: Response): Promise<Response> => {
   return response
 }
 
+const fetchReleaseContent = (url: string): Promise<Response> =>
+  fetch(url, {cache: 'no-store'})
+
 export const fetchBooks = async (): Promise<BookMeta[]> => {
   const response = await requireOk(
-    await fetch(`${API_BASE}/books?catalog=2`),
+    await fetchReleaseContent(`${API_BASE}/books?catalog=2`),
   )
   const data = (await response.json()) as {books: BookMeta[]}
   return data.books
 }
 
 export const fetchPreviews = async (bookId: string): Promise<NotePreview[]> => {
-  const response = await requireOk(await fetch(`${API_BASE}/books/${bookId}/previews`))
+  const response = await requireOk(
+    await fetchReleaseContent(`${API_BASE}/books/${bookId}/previews`),
+  )
   return (await response.json()) as NotePreview[]
 }
 
@@ -36,7 +41,7 @@ export const fetchNote = async (
   bookId: string,
   notePath: string,
 ): Promise<Note | null> => {
-  const response = await fetch(
+  const response = await fetchReleaseContent(
     `${API_BASE}/books/${bookId}/note/${encodeURIComponent(notePath)}`,
   )
 
@@ -46,6 +51,8 @@ export const fetchNote = async (
 }
 
 export const fetchConcepts = async (bookId: string): Promise<NotePreview[]> => {
-  const response = await requireOk(await fetch(`${API_BASE}/books/${bookId}/concepts`))
+  const response = await requireOk(
+    await fetchReleaseContent(`${API_BASE}/books/${bookId}/concepts`),
+  )
   return (await response.json()) as NotePreview[]
 }

@@ -213,7 +213,7 @@ describe('worker API', () => {
     expect(response.status).toBe(404)
   })
 
-  it('should revalidate the mutable catalog while caching immutable book content', async () => {
+  it('should prevent client caching of content that can change with the active release', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('_catalog.json', JSON.stringify({books: []}))
     await seedBook(bucket)
@@ -229,9 +229,7 @@ describe('worker API', () => {
     expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com')
 
     const previews = await request('/api/books/hofstadter/previews', bucket)
-    expect(previews.headers.get('cache-control')).toBe(
-      'public, max-age=3600, s-maxage=86400',
-    )
+    expect(previews.headers.get('cache-control')).toBe('no-store')
   })
 
   it('should allow exact and wildcard-subdomain origins when ALLOWED_ORIGINS is set', async () => {
