@@ -207,6 +207,7 @@ describe('published catalog curation', () => {
     'sparks-of-genius',
     'from-signal-to-symbol',
     'hooked',
+    'bayesians-versus-frequentists',
     'age-of-thinking-ko',
     'age-of-thinking',
   ] as const
@@ -273,6 +274,7 @@ describe('published catalog curation', () => {
     'sparks-of-genius': 'understand-communicate',
     'from-signal-to-symbol': 'understand-communicate',
     hooked: 'structures-power',
+    'bayesians-versus-frequentists': 'decisions',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -335,6 +337,7 @@ describe('published catalog curation', () => {
     'sparks-of-genius',
     'from-signal-to-symbol',
     'hooked',
+    'bayesians-versus-frequentists',
   ]
 
   const reciprocalKindredPairs = [
@@ -464,6 +467,9 @@ describe('published catalog curation', () => {
     ['addiction-by-design', 'hooked'],
     ['nexus', 'hooked'],
     ['this-is-strategy', 'hooked'],
+    ['great-mental-models', 'bayesians-versus-frequentists'],
+    ['thinking-in-bets', 'bayesians-versus-frequentists'],
+    ['noise', 'bayesians-versus-frequentists'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -509,13 +515,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(59)
+    expect(presented).toHaveLength(60)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(59)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(60)
   })
 })
 
