@@ -20,11 +20,26 @@ function write(path, content) {
   writeFileSync(path, content);
 }
 
-function frontmatter({ title, type, parent, chapters = [1] }) {
+function stableId(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function frontmatter({
+  title,
+  type,
+  parent,
+  chapters = [1],
+  decoderRole,
+}) {
+  const decoderFields = type === "concept"
+    ? `concept_id: "concept-${stableId(title)}"\ndecoder_role: "${decoderRole ?? "supporting"}"\n`
+    : type === "thread"
+      ? `claim_id: "claim-${stableId(title)}"\ndecoder_role: "${decoderRole ?? "root"}"\n`
+      : "";
   return `---
 title: "${title}"
 snippet: "A source-grounded note."
-${type ? `type: "${type}"\n` : ""}${parent ? `parent: "${parent}"\n` : ""}source_chapter: [${chapters.join(", ")}]
+${type ? `type: "${type}"\n` : ""}${decoderFields}${parent ? `parent: "${parent}"\n` : ""}source_chapter: [${chapters.join(", ")}]
 ---
 `;
 }
@@ -35,13 +50,23 @@ function concept(title, chapters = [1]) {
 
 Developed synthesis for ${title}.
 
-## Key Examples
+The concept names a distinction and explains how it changes interpretation.
+
+## Examples in the Book
 
 **A grounded example**
 
 The example explains the mechanism.
 
-## Why It Matters
+## Boundaries and Common Confusions
+
+- **Neighbor:** This concept explains a specific relation; the neighboring idea explains a different failure.
+
+## Failure Modes
+
+- Treating the concept as a label without applying its mechanism.
+
+## Why the Book Needs It
 
 This concept clarifies the larger argument.
 
@@ -61,10 +86,30 @@ function thread(title, {
 
 The argument connects evidence to consequences.
 
-## The Argument
+**Question:** How does the evidence support the claim?
 
-1. **First step**
+## How the Argument Works
+
+1. **Premise — First step**
    ${links.map((link) => `[[${link}]]`).join(", ")} — source-grounded reasoning.
+
+## Evidence and Cases
+
+**A grounded case**
+
+The case shows the mechanism operating under concrete conditions.
+
+## Limits and Counterpressure
+
+The claim applies within the conditions established by the evidence.
+
+## What Follows
+
+The reader can use the mechanism to distinguish prediction from explanation.
+
+## Connections
+
+The concepts above supply the argument's prerequisite distinctions.
 
 ## Source References
 
@@ -553,11 +598,56 @@ test("reports concepts that no thread uses", () => {
 test("reports missing type-specific headings", () => {
   const f = fixture();
   const path = join(f.book, "notes", "concepts", "Concept One.md");
-  write(path, readFileSync(path, "utf8").replace("## Why It Matters", "## Consequences"));
+  write(path, readFileSync(path, "utf8").replace("## Why the Book Needs It", "## Consequences"));
 
   assert.notEqual(run(f).status, 0);
   const error = reportFor(f).errors.find((item) => item.code === "missing-heading");
-  assert.equal(error.heading, "Why It Matters");
+  assert.equal(error.heading, "Why the Book Needs It");
+});
+
+test("rejects decoder sections that contain links but no explanatory prose", () => {
+  for (const [relativePath, start, end] of [
+    [
+      ["concepts", "Concept One.md"],
+      "## Boundaries and Common Confusions",
+      "## Failure Modes",
+    ],
+    [
+      ["threads", "Root Argument.md"],
+      "## How the Argument Works",
+      "## Evidence and Cases",
+    ],
+  ]) {
+    const f = fixture();
+    const path = join(f.book, "notes", ...relativePath);
+    const content = readFileSync(path, "utf8");
+    const replacement = `${start}\n\n- [[Concept One]]\n\n${end}`;
+    write(path, content.replace(
+      new RegExp(`${start}[\\s\\S]*?${end}`),
+      replacement,
+    ));
+
+    assert.notEqual(run(f).status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("empty-decoder-section"));
+  }
+});
+
+test("requires stable decoder identity and role metadata", () => {
+  for (const [relativePath, field] of [
+    [["concepts", "Concept One.md"], "concept_id"],
+    [["threads", "Root Argument.md"], "claim_id"],
+    [["threads", "Root Argument.md"], "decoder_role"],
+  ]) {
+    const f = fixture();
+    const path = join(f.book, "notes", ...relativePath);
+    write(
+      path,
+      readFileSync(path, "utf8").replace(new RegExp(`^${field}:.*\\n`, "m"), ""),
+    );
+
+    assert.notEqual(run(f).status, 0);
+    assert.ok(codes(reportFor(f).errors).includes("missing-decoder-metadata"));
+  }
 });
 
 test("allows a localized display title to differ from the stable filename slug", () => {
@@ -594,21 +684,29 @@ test("resolves localized titles, links, parents, and inventories by stable slug"
   write(conceptOne, readFileSync(conceptOne, "utf8")
     .replace('title: "Concept One"', 'title: "Core Concept"\nslug: "핵심 개념"\ncanonical_slug: "concepts/핵심 개념"')
     .replace("# Concept One", "# Core Concept")
-    .replace("## Key Examples", "## 핵심 사례")
-    .replace("## Why It Matters", "## 왜 중요한가")
+    .replace("## Examples in the Book", "## 책 속 사례")
+    .replace("## Boundaries and Common Confusions", "## 경계와 흔한 혼동")
+    .replace("## Failure Modes", "## 오용 양상")
+    .replace("## Why the Book Needs It", "## 책에서의 역할")
     .replace("## Source References", "## 출처"));
   write(conceptTwo, readFileSync(conceptTwo, "utf8")
     .replace('title: "Concept Two"', 'title: "Supporting Concept"\nslug: "보조 개념"\ncanonical_slug: "concepts/보조 개념"')
     .replace("# Concept Two", "# Supporting Concept")
-    .replace("## Key Examples", "## 핵심 사례")
-    .replace("## Why It Matters", "## 왜 중요한가")
+    .replace("## Examples in the Book", "## 책 속 사례")
+    .replace("## Boundaries and Common Confusions", "## 경계와 흔한 혼동")
+    .replace("## Failure Modes", "## 오용 양상")
+    .replace("## Why the Book Needs It", "## 책에서의 역할")
     .replace("## Source References", "## 출처"));
   write(rootThread, readFileSync(rootThread, "utf8")
     .replace('title: "Root Argument"', 'title: "Central Argument"\nslug: "핵심 논증"\ncanonical_slug: "threads/핵심 논증"')
     .replace("# Root Argument", "# Central Argument")
     .replaceAll("[[Concept One]]", "[[핵심 개념]]")
     .replaceAll("[[Concept Two]]", "[[보조 개념]]")
-    .replace("## The Argument", "## 논증")
+    .replace("## How the Argument Works", "## 논증의 작동 방식")
+    .replace("## Evidence and Cases", "## 근거와 사례")
+    .replace("## Limits and Counterpressure", "## 한계와 반대 압력")
+    .replace("## What Follows", "## 따라오는 결과")
+    .replace("## Connections", "## 연결")
     .replace("## Source References", "## 출처"));
   const welcomePath = join(f.book, "notes", "Welcome.md");
   write(welcomePath, readFileSync(welcomePath, "utf8")
@@ -807,14 +905,14 @@ test("validates concept structure from its directory when type is missing", () =
     path,
     readFileSync(path, "utf8")
       .replace('type: "concept"\n', "")
-      .replace("## Why It Matters", "## Consequences"),
+      .replace("## Why the Book Needs It", "## Consequences"),
   );
 
   assert.notEqual(run(f).status, 0);
   const errors = reportFor(f).errors;
   assert.ok(codes(errors).includes("missing-note-type"));
   assert.ok(errors.some(
-    (item) => item.code === "missing-heading" && item.heading === "Why It Matters",
+    (item) => item.code === "missing-heading" && item.heading === "Why the Book Needs It",
   ));
 });
 
@@ -839,13 +937,13 @@ test("rejects invalid and directory-inconsistent note types", () => {
     inconsistentPath,
     readFileSync(inconsistentPath, "utf8")
       .replace('type: "concept"', 'type: "thread"')
-      .replace("## Why It Matters", "## Consequences"),
+      .replace("## Why the Book Needs It", "## Consequences"),
   );
   assert.notEqual(run(inconsistent).status, 0);
   const inconsistentErrors = reportFor(inconsistent).errors;
   assert.ok(codes(inconsistentErrors).includes("directory-type-mismatch"));
   assert.ok(inconsistentErrors.some(
-    (item) => item.code === "missing-heading" && item.heading === "Why It Matters",
+    (item) => item.code === "missing-heading" && item.heading === "Why the Book Needs It",
   ));
 });
 
@@ -1021,6 +1119,26 @@ test("reports note source chapters that are absent from the manifest", () => {
   assert.ok(codes(reportFor(f).errors).includes("unknown-source-chapter"));
 });
 
+test("accepts finalized source manifests that use canonical unit order", () => {
+  const f = fixture();
+  const manifest = JSON.parse(readFileSync(f.manifest, "utf8"));
+  for (const file of manifest.files) {
+    file.order = file.chapter_index;
+    delete file.chapter_index;
+  }
+  write(f.manifest, `${JSON.stringify(manifest, null, 2)}\n`);
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(reportFor(f).source_coverage, {
+    substantive_count: 2,
+    covered_count: 2,
+    covered: [1, 2],
+    uncovered: [],
+    percent: 100,
+  });
+});
+
 test("reports substantive manifest chapters missing from note coverage", () => {
   const f = fixture();
   const manifest = JSON.parse(readFileSync(f.manifest, "utf8"));
@@ -1036,6 +1154,31 @@ test("reports substantive manifest chapters missing from note coverage", () => {
   const report = reportFor(f);
   assert.ok(codes(report.errors).includes("uncovered-source-chapter"));
   assert.deepEqual(report.source_coverage.uncovered, [3]);
+});
+
+test("credits About source accounting for a substantive legal or apparatus unit", () => {
+  const f = fixture();
+  const manifest = JSON.parse(readFileSync(f.manifest, "utf8"));
+  manifest.files.find((file) => file.chapter_index === 99).classification = "substantive";
+  write(f.manifest, `${JSON.stringify(manifest, null, 2)}\n`);
+  const aboutPath = join(f.book, "notes", "About.md");
+  write(
+    aboutPath,
+    readFileSync(aboutPath, "utf8").replace(
+      "source_chapter: []",
+      "source_chapter: [99]",
+    ),
+  );
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(reportFor(f).source_coverage, {
+    substantive_count: 3,
+    covered_count: 3,
+    covered: [1, 2, 99],
+    uncovered: [],
+    percent: 100,
+  });
 });
 
 test("credits a manifest path reference to its numeric chapter coverage", () => {
