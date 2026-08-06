@@ -114,10 +114,17 @@ function fixture() {
     rights: imageRights,
   };
   const concept = {
+    concept_id: "concept-guardrail-design",
+    decoder_role: "supporting",
     name: "Guardrail Design",
     snippet: "Guardrails preserve what a metric would otherwise sacrifice.",
-    synthesis:
-      "[[Guardrail Design|A guardrail]] makes [[Guardrail Design|trade-offs]] explicit.",
+    definition: "A guardrail is an explicit constraint placed beside an optimizing goal.",
+    operation: "It makes [[Guardrail Design|trade-offs]] visible before optimization hides them.",
+    boundaries: [{
+      neighbor: "Goal Setting",
+      positive_distinction: "Guardrail design specifies what optimization must preserve or stop doing.",
+      negative_distinction: "Goal setting specifies the target to pursue, not the constraint on pursuit.",
+    }],
     key_examples: [{
       label: "Two practical guardrails",
       setup: "The source presents the alternatives as an actionable list.",
@@ -125,24 +132,77 @@ function fixture() {
       chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
       source: structuredClone(evidence),
     }],
-    why_it_matters:
-      "[[Guardrail Design|Constraints]] keep [[Guardrail Design|measurement]] corrigible.",
+    book_role: "[[Guardrail Design|Constraints]] explain why [[Goals Need Explicit Guardrails]] before measurement begins.",
+    failure_modes: ["Naming a value without defining a counter-metric or stopping rule."],
     source_chapters: [1],
     images: [imageRecord],
   };
   const thread = {
+    claim_id: "claim-goals-need-explicit-guardrails",
+    decoder_role: "root",
     name: "Goals Need Explicit Guardrails",
     snippet: "A goal becomes safer when its non-goals are made explicit.",
+    question: "Why should guardrails be selected before optimization begins?",
     claim: "Choose guardrails before a metric begins to optimize behavior.",
     parent: null,
     children: [],
-    points: [{
-      label: "Choose the constraint in advance",
-      concept_links: ["Guardrail Design"],
-      text: "[[Guardrail Design|Explicit constraints]] bound optimization.",
+    points: [
+      {
+        kind: "premise",
+        label: "Choose the constraint in advance",
+        concept_links: ["Guardrail Design"],
+        text: "[[Guardrail Design|Explicit constraints]] bound optimization.",
+        quote,
+        chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
+        source: structuredClone(evidence),
+      },
+      {
+        kind: "mechanism",
+        label: "Counter-metrics expose sacrifice",
+        concept_links: ["Guardrail Design"],
+        text: "[[Guardrail Design|A counter-metric]] reveals the value that an optimizing target would otherwise consume.",
+        quote,
+        chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
+        source: structuredClone(evidence),
+      },
+      {
+        kind: "evidence",
+        label: "Two forms cover value and cost",
+        concept_links: ["Guardrail Design"],
+        text: "The paired [[Guardrail Design|examples]] constrain optimization through a protected outcome or a stopping cost.",
+        quote,
+        chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
+        source: structuredClone(evidence),
+      },
+      {
+        kind: "inference",
+        label: "Prior commitment preserves correction",
+        concept_links: ["Guardrail Design"],
+        text: "Selecting [[Guardrail Design|the constraint]] first prevents the optimized metric from redefining success after harm appears.",
+        quote,
+        chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
+        source: structuredClone(evidence),
+      },
+    ],
+    concrete_anchors: [{
+      label: "Counter-metric",
+      explanation: "The first alternative preserves a competing value while the primary metric improves.",
       quote,
       chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
       source: structuredClone(evidence),
+    }, {
+      label: "Stopping rule",
+      explanation: "The second alternative turns excess cost into an explicit reason to stop optimizing.",
+      quote,
+      chapter_ref: "Chapter 1: Guardrails, on counter-metrics and stopping rules",
+      source: structuredClone(evidence),
+    }],
+    qualification: "A guardrail cannot anticipate every cost, so it complements rather than replaces ongoing observation.",
+    consequence: "Teams must select protected values and stopping conditions before the target metric begins steering behavior.",
+    link_roles: [{
+      target: "Guardrail Design",
+      role: "prerequisite",
+      explanation: "The concept supplies the constraint mechanism used by the argument.",
     }],
     source_chapters: [1],
   };
@@ -216,11 +276,13 @@ test("renders current rich records only after section and note validation", (t) 
     join(f.book, "notes", "threads", "Goals Need Explicit Guardrails.md"),
     "utf8",
   );
-  assert.match(concept, /\[\[Guardrail Design\|A guardrail\]\]/);
+  assert.match(concept, /A guardrail is an explicit constraint/);
   assert.match(concept, /<!-- infinity-image-meta:[A-Za-z0-9_-]+ -->/);
   assert.match(concept, /assets\/guardrails\.png/);
-  assert.match(concept, /## Key Examples/);
-  assert.match(thread, /## The Argument/);
+  assert.match(concept, /## Examples in the Book/);
+  assert.match(concept, /## Boundaries and Common Confusions/);
+  assert.match(thread, /## How the Argument Works/);
+  assert.match(thread, /## Evidence and Cases/);
   assert.match(thread, /\[\[Guardrail Design\|Explicit constraints\]\]/);
   assert.match(
     thread,
@@ -244,6 +306,22 @@ test("renders current rich records only after section and note validation", (t) 
   );
   assert.equal(linkCheck.status, 0, linkCheck.stderr);
   assert.match(linkCheck.stdout, /resolved.*unresolved:0/i);
+});
+
+test("accepts a separate derived render config without modifying canonical book-config", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  const derivedConfig = join(f.book, "book-build", "authoring-config.json");
+  writeJson(derivedConfig, f.config);
+  writeJson(f.configPath, { canonical: true });
+
+  const result = spawnSync(
+    process.execPath,
+    [script, f.book, "--config", derivedConfig],
+    { encoding: "utf8" },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(readFileSync(f.configPath, "utf8")), { canonical: true });
 });
 
 test("fails closed on rich evidence drift before replacing existing notes", (t) => {
