@@ -46,6 +46,12 @@ function same(left, right) {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
+function mergeUnique(existing, incoming, identity) {
+  return [...(existing ?? []), ...(incoming ?? [])].filter((item, index, all) =>
+    all.findIndex((candidate) => identity(candidate) === identity(item)) === index
+  );
+}
+
 function mergeImages(existing, incoming, noteType, noteName) {
   const images = [...(existing ?? [])];
   for (const image of incoming ?? []) {
@@ -74,20 +80,36 @@ function mergeConcepts(sections) {
         concepts.set(concept.name, structuredClone(concept));
         continue;
       }
-      for (const field of ["snippet", "synthesis", "why_it_matters"]) {
-        if (existing[field] !== concept[field]) {
+      for (const field of [
+        "concept_id",
+        "decoder_role",
+        "snippet",
+        "definition",
+        "operation",
+        "book_role",
+      ]) {
+        if (!same(existing[field], concept[field])) {
           throw new Error(`conflicting ${field} for concept "${concept.name}"`);
         }
       }
-      existing.key_examples = [
-        ...(existing.key_examples ?? []),
-        ...(concept.key_examples ?? []),
-      ].filter((example, index, all) =>
-        all.findIndex((candidate) =>
-          candidate.label === example.label &&
-          candidate.source?.file === example.source?.file &&
-          candidate.source?.section === example.source?.section
-        ) === index
+      existing.boundaries = mergeUnique(
+        existing.boundaries,
+        concept.boundaries,
+        (boundary) => boundary.neighbor,
+      );
+      existing.key_examples = mergeUnique(
+        existing.key_examples,
+        concept.key_examples,
+        (example) => [
+          example.label,
+          example.source?.file,
+          example.source?.section,
+        ].join("\u0000"),
+      );
+      existing.failure_modes = mergeUnique(
+        existing.failure_modes,
+        concept.failure_modes,
+        (failureMode) => failureMode,
       );
       existing.source_chapters = [
         ...new Set([
@@ -123,20 +145,43 @@ function mergeThreads(sections) {
         threads.set(thread.name, structuredClone(thread));
         continue;
       }
-      for (const field of ["snippet", "claim", "parent"]) {
+      for (const field of [
+        "claim_id",
+        "decoder_role",
+        "snippet",
+        "question",
+        "claim",
+        "parent",
+        "qualification",
+        "consequence",
+      ]) {
         if (!same(existing[field] ?? null, thread[field] ?? null)) {
           throw new Error(`conflicting ${field} for thread "${thread.name}"`);
         }
       }
-      existing.points = [
-        ...existing.points,
-        ...thread.points,
-      ].filter((point, index, all) =>
-        all.findIndex((candidate) =>
-          candidate.label === point.label &&
-          candidate.source?.file === point.source?.file &&
-          candidate.source?.section === point.source?.section
-        ) === index
+      existing.points = mergeUnique(
+        existing.points,
+        thread.points,
+        (point) => [
+          point.kind,
+          point.label,
+          point.source?.file,
+          point.source?.section,
+        ].join("\u0000"),
+      );
+      existing.concrete_anchors = mergeUnique(
+        existing.concrete_anchors,
+        thread.concrete_anchors,
+        (anchor) => [
+          anchor.label,
+          anchor.source?.file,
+          anchor.source?.section,
+        ].join("\u0000"),
+      );
+      existing.link_roles = mergeUnique(
+        existing.link_roles,
+        thread.link_roles,
+        (link) => `${link.target}\u0000${link.role}`,
       );
       existing.children = [
         ...new Set([...(existing.children ?? []), ...(thread.children ?? [])]),
@@ -231,32 +276,53 @@ export function renderConcept(concept, language = "en") {
 title: "${escapeYaml(concept.name)}"
 snippet: "${escapeYaml(concept.snippet)}"
 type: "concept"
+concept_id: "${escapeYaml(concept.concept_id)}"
+decoder_role: "${escapeYaml(concept.decoder_role)}"
 source_chapter: ${frontmatterArray(concept.source_chapters)}
 ---
 
 # ${concept.name}
 
-${concept.synthesis}
+${concept.definition}
+
+${concept.operation}
 ${renderFigures(concept.images, "after-synthesis", language)}
 
-## Key Examples
+## Examples in the Book
 `;
   for (const example of concept.key_examples ?? []) {
     markdown += `
 **${example.label}**
 
 ${example.setup}
-
+`;
+    if (example.quote) {
+      markdown += `
 > ${example.quote}
 >
 > — ${example.chapter_ref}
 `;
+    }
   }
   markdown += renderFigures(concept.images, "after-key-examples", language);
   markdown += `
-## Why It Matters
+## Boundaries and Common Confusions
 
-${concept.why_it_matters}
+${(concept.boundaries ?? []).map((boundary) =>
+    `- **${boundary.neighbor}:** ${boundary.positive_distinction} ${boundary.negative_distinction}`
+  ).join("\n")}
+`;
+  if (concept.failure_modes?.length) {
+    markdown += `
+## Failure Modes
+
+${concept.failure_modes.map((failureMode) => `- ${failureMode}`).join("\n")}
+`;
+  }
+  markdown += `
+## Why the Book Needs It
+
+${concept.book_role}
 `;
   markdown += renderFigures(concept.images, "after-why-it-matters", language);
   markdown += sourceReferences(concept.key_examples ?? []);
@@ -268,6 +334,8 @@ export function renderThread(thread, language = "en") {
 title: "${escapeYaml(thread.name)}"
 snippet: "${escapeYaml(thread.snippet)}"
 type: "thread"
+claim_id: "${escapeYaml(thread.claim_id)}"
+decoder_role: "${escapeYaml(thread.decoder_role)}"
 `;
   if (thread.strands) {
     markdown += `strands: ${frontmatterStringArray(thread.strands)}\n`;
@@ -278,10 +346,12 @@ type: "thread"
 
 # ${thread.name}
 
+**Question:** ${thread.question}
+
 ${thread.claim}
 ${renderFigures(thread.images, "after-claim", language)}
 
-## The Argument
+## How the Argument Works
 
 `;
   for (let index = 0; index < thread.points.length; index += 1) {
@@ -289,7 +359,8 @@ ${renderFigures(thread.images, "after-claim", language)}
     const links = [...new Set(point.concept_links ?? [])]
       .map((name) => `[[${name}]]`)
       .join(", ");
-    markdown += `${index + 1}. **${point.label}**
+    const kind = point.kind.charAt(0).toUpperCase() + point.kind.slice(1);
+    markdown += `${index + 1}. **${kind} — ${point.label}**
 `;
     markdown += links
       ? `   ${links} — ${point.text}\n`
@@ -304,6 +375,38 @@ ${renderFigures(thread.images, "after-claim", language)}
     markdown += "\n";
   }
   markdown += renderFigures(thread.images, "after-argument", language);
+  markdown += `## Evidence and Cases
+
+`;
+  for (const anchor of thread.concrete_anchors ?? []) {
+    markdown += `**${anchor.label}**
+
+${anchor.explanation}
+`;
+    if (anchor.quote) {
+      markdown += `
+> ${anchor.quote}
+>
+> — ${anchor.chapter_ref}
+`;
+    }
+    markdown += "\n";
+  }
+  markdown += `## Limits and Counterpressure
+
+${thread.qualification}
+
+## What Follows
+
+${thread.consequence}
+
+## Connections
+
+${(thread.link_roles ?? []).map((link) =>
+    `- [[${link.target}]] (${link.role}) — ${link.explanation}`
+  ).join("\n")}
+
+`;
   if (thread.children?.length) {
     markdown += `## Sub-threads
 
@@ -312,7 +415,10 @@ ${thread.children.map((child) => `- [[${child}]]`).join("\n")}
 `;
   }
   markdown += renderFigures(thread.images, "after-sub-threads", language);
-  markdown += sourceReferences(thread.points);
+  markdown += sourceReferences([
+    ...(thread.points ?? []),
+    ...(thread.concrete_anchors ?? []),
+  ]);
   return markdown;
 }
 

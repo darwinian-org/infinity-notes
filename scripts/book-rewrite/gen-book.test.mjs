@@ -15,7 +15,38 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const CLI = new URL("./gen-book.mjs", import.meta.url);
-const { commitGeneratedTree } = await import("./gen-book.mjs");
+const { commitGeneratedTree, renderConcept } = await import("./gen-book.mjs");
+
+test("renders a source-referenced concept example without a public quotation", () => {
+  const markdown = renderConcept({
+    concept_id: "concept-paraphrase",
+    decoder_role: "supporting",
+    name: "Paraphrase",
+    snippet: "Evidence can remain private while its argument is paraphrased.",
+    definition: "A paraphrase restates sourced meaning without reproducing its wording.",
+    operation: "It keeps the public explanation inspectable while private evidence supports it.",
+    boundaries: [{
+      neighbor: "Quotation",
+      positive_distinction: "Paraphrase preserves meaning in newly written language.",
+      negative_distinction: "Quotation reproduces the source's exact words.",
+    }],
+    key_examples: [{
+      label: "Private evidence",
+      setup: "The source develops the distinction without a reader-facing excerpt.",
+      quote: "",
+      chapter_ref: "Chapter 1: Evidence, on the distinction",
+      source: { file: "chapter.md", chapter_index: 1, section: "Evidence", quote: "" },
+    }],
+    book_role: "[[Paraphrase]] lets [[Evidence]] support the public decoder without exposing source text.",
+    failure_modes: ["Replacing the source's meaning with an unsupported generalization."],
+    source_chapters: [1],
+  });
+  assert.match(markdown, /The source develops the distinction/);
+  assert.match(markdown, /## Boundaries and Common Confusions/);
+  assert.match(markdown, /## Why the Book Needs It/);
+  assert.doesNotMatch(markdown, /^> /m);
+  assert.match(markdown, /Chapter 1: Evidence — on the distinction/);
+});
 
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), "gen-book-"));
@@ -26,9 +57,17 @@ function fixture() {
   writeFileSync(join(bookDir, "notes", "source", "chapter.md"), "private source");
 
   const concept = {
+    concept_id: "concept-map-and-territory",
+    decoder_role: "central",
     name: "Map and Territory",
     snippet: "Representations simplify reality.",
-    synthesis: "[[Map]] is useful because it differs from [[Territory]].",
+    definition: "A map is a selective representation of a more detailed territory.",
+    operation: "Selection makes reasoning tractable while creating omissions that must remain visible.",
+    boundaries: [{
+      neighbor: "Model Error",
+      positive_distinction: "Map and Territory names the relation between a representation and what it represents.",
+      negative_distinction: "Model Error is a failure within that relation, not the relation itself.",
+    }],
     key_examples: [{
       label: "The map warning",
       setup: "A concise warning against confusing models with reality.",
@@ -54,20 +93,85 @@ function fixture() {
         quote_sha256: "b".repeat(64),
       },
     }],
-    why_it_matters: "[[Model]] users need [[Error Correction]].",
+    book_role: "The distinction lets [[Models Must Remain Correctable]] use [[Map and Territory]] without treating a model as reality.",
+    failure_modes: ["Treating a useful representation as an exhaustive duplicate."],
     source_chapters: [1],
   };
   const rootThread = {
+    claim_id: "claim-models-must-remain-correctable",
+    decoder_role: "root",
     name: "Models Must Remain Correctable",
     snippet: "Useful models remain open to correction.",
+    question: "Why must a useful model remain open to correction?",
     claim: "Models help only while people remember their limits.",
     strands: ["quantum physics", "Popperian epistemology"],
     parent: null,
     children: [],
-    points: [{
-      label: "Representations remain partial",
-      concept_links: ["Map and Territory"],
-      text: "[[Map and Territory]] explains why every model omits detail.",
+    points: [
+      {
+        kind: "premise",
+        label: "Representations remain partial",
+        concept_links: ["Map and Territory"],
+        text: "[[Map and Territory]] explains why every model omits detail.",
+        quote: "The map is not the territory.",
+        chapter_ref: "Chapter 1: Representation, on the central distinction",
+        source: {
+          file: "book_001.md",
+          chapter_index: 1,
+          section: "Representation",
+          quote: "The map is not the territory.",
+          quote_sha256: "a".repeat(64),
+        },
+      },
+      {
+        kind: "mechanism",
+        label: "Selection creates blind spots",
+        concept_links: ["Map and Territory"],
+        text: "Selective representation helps reasoning by excluding detail, which also creates blind spots.",
+        quote: "Every useful model leaves something out.",
+        chapter_ref: "Chapter 1: Representation, on necessary omission",
+        source: {
+          file: "book_001.md",
+          chapter_index: 1,
+          section: "Omission",
+          quote: "Every useful model leaves something out.",
+          quote_sha256: "b".repeat(64),
+        },
+      },
+      {
+        kind: "evidence",
+        label: "The warning exposes category error",
+        concept_links: ["Map and Territory"],
+        text: "The warning shows how a partial representation can be mistaken for reality.",
+        quote: "The map is not the territory.",
+        chapter_ref: "Chapter 1: Representation, on the central distinction",
+        source: {
+          file: "book_001.md",
+          chapter_index: 1,
+          section: "Representation",
+          quote: "The map is not the territory.",
+          quote_sha256: "a".repeat(64),
+        },
+      },
+      {
+        kind: "inference",
+        label: "Partiality requires correction",
+        concept_links: ["Map and Territory"],
+        text: "Because omissions can become material, model use must preserve a route for correction.",
+        quote: "Every useful model leaves something out.",
+        chapter_ref: "Chapter 1: Representation, on necessary omission",
+        source: {
+          file: "book_001.md",
+          chapter_index: 1,
+          section: "Omission",
+          quote: "Every useful model leaves something out.",
+          quote_sha256: "b".repeat(64),
+        },
+      },
+    ],
+    concrete_anchors: [{
+      label: "The map warning",
+      explanation: "The aphorism isolates the category error that makes a representation appear complete.",
       quote: "The map is not the territory.",
       chapter_ref: "Chapter 1: Representation, on the central distinction",
       source: {
@@ -77,6 +181,25 @@ function fixture() {
         quote: "The map is not the territory.",
         quote_sha256: "a".repeat(64),
       },
+    }, {
+      label: "Necessary omission",
+      explanation: "The example identifies omission as both the source of usefulness and the reason correction remains necessary.",
+      quote: "Every useful model leaves something out.",
+      chapter_ref: "Chapter 1: Representation, on necessary omission",
+      source: {
+        file: "book_001.md",
+        chapter_index: 1,
+        section: "Omission",
+        quote: "Every useful model leaves something out.",
+        quote_sha256: "b".repeat(64),
+      },
+    }],
+    qualification: "Correction does not make a model useless; it preserves usefulness by limiting what the model claims.",
+    consequence: "Model users must compare predictions with reality and revise the representation when omitted structure matters.",
+    link_roles: [{
+      target: "Map and Territory",
+      role: "prerequisite",
+      explanation: "The concept supplies the distinction on which the corrective argument depends.",
     }],
     source_chapters: [1],
   };
@@ -133,10 +256,15 @@ test("generates rich concepts, root threads, navigation, and descriptive sources
     join(f.bookDir, "notes", "concepts", "Map and Territory.md"),
     "utf8",
   );
-  assert.match(concept, /## Key Examples/);
+  assert.match(concept, /concept_id: "concept-map-and-territory"/);
+  assert.match(concept, /decoder_role: "central"/);
+  assert.match(concept, /## Examples in the Book/);
   assert.match(concept, /\*\*The map warning\*\*/);
   assert.match(concept, /> The map is not the territory\./);
-  assert.match(concept, /## Why It Matters/);
+  assert.match(concept, /## Boundaries and Common Confusions/);
+  assert.match(concept, /Model Error/);
+  assert.match(concept, /## Failure Modes/);
+  assert.match(concept, /## Why the Book Needs It/);
   assert.match(concept, /on the central distinction/);
   assert.match(concept, /on necessary omission/);
 
@@ -144,13 +272,23 @@ test("generates rich concepts, root threads, navigation, and descriptive sources
     join(f.bookDir, "notes", "threads", "Models Must Remain Correctable.md"),
     "utf8",
   );
-  assert.match(thread, /1\. \*\*Representations remain partial\*\*/);
+  assert.match(thread, /claim_id: "claim-models-must-remain-correctable"/);
+  assert.match(thread, /decoder_role: "root"/);
+  assert.match(thread, /\*\*Question:\*\* Why must a useful model remain open to correction\?/);
+  assert.match(thread, /## How the Argument Works/);
+  assert.match(thread, /1\. \*\*Premise — Representations remain partial\*\*/);
   assert.match(
     thread,
     /strands: \["quantum physics", "Popperian epistemology"\]/,
   );
   assert.match(thread, /\[\[Map and Territory\]\] —/);
   assert.match(thread, /> The map is not the territory\./);
+  assert.match(thread, /## Evidence and Cases/);
+  assert.match(thread, /The aphorism isolates the category error/);
+  assert.match(thread, /## Limits and Counterpressure/);
+  assert.match(thread, /## What Follows/);
+  assert.match(thread, /## Connections/);
+  assert.match(thread, /\[\[Map and Territory\]\] \(prerequisite\)/);
   assert.doesNotMatch(thread, /1\. Models help/);
 
   const welcome = readFileSync(join(f.bookDir, "notes", "Welcome.md"), "utf8");
@@ -271,11 +409,11 @@ test("emits localized image figures at stable concept and thread placements", ()
   const synthesisFigure = concept.indexOf(
     '![A model omits details found in the territory](assets/chapter%2001/model%20%28detail%29.png "A visual comparison of representation and reality.")',
   );
-  assert.ok(synthesisFigure > concept.indexOf("[[Map]] is useful"));
-  assert.ok(synthesisFigure < concept.indexOf("## Key Examples"));
+  assert.ok(synthesisFigure > concept.indexOf("A map is a selective representation"));
+  assert.ok(synthesisFigure < concept.indexOf("## Examples in the Book"));
   const sourceFigure = concept.indexOf("assets/chapter-01/source.png");
   assert.ok(sourceFigure > concept.indexOf("**Models omit detail**"));
-  assert.ok(sourceFigure < concept.indexOf("## Why It Matters"));
+  assert.ok(sourceFigure < concept.indexOf("## Boundaries and Common Confusions"));
   assert.match(concept, /Editorial diagram — A visual comparison/);
   assert.match(concept, /Provenance: Created for this Infinity Notes edition/);
   assert.match(concept, /Rights: Copyright the edition author/);
