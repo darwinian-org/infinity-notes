@@ -1,7 +1,8 @@
 # Book Quality Contract
 
 This contract defines when an Infinity Notes book may advance. Read it with
-`book-authoring-recipe.md` and `book-publication-runbook.md`. “Blocking” means
+`book-authoring-recipe.md`, `note-decoder-contract.md`, and
+`book-publication-runbook.md`. “Blocking” means
 stop at the current state, repair the evidence or artifact, and rerun the gate;
 schedule pressure, sunk effort, a passing count, and a successful upload do not
 weaken the requirement.
@@ -22,6 +23,7 @@ These rows are the normative release contract.
 | BOOK-LEDGER-01 | BLOCKING | MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement. |
 | BOOK-LEDGER-SCHEMA-01 | BLOCKING | MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before independent Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute. |
 | BOOK-DEPTH-01 | BLOCKING | MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement. |
+| BOOK-DECODER-01 | BLOCKING | MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound semantic acceptance per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes. |
 | BOOK-VISUAL-01 | BLOCKING | MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement. |
 | BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
 | BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement. |
@@ -111,6 +113,28 @@ repeated frame obscures or changes a claim's source support, mechanism,
 qualification, or distinction. Non-deceptive repetition, optional reciprocal
 topology, title case, and similar polish are advisory after objective graph and
 evidence gates pass.
+
+### Decoder realization test
+
+Apply `note-decoder-contract.md` after graph approval and before release. Source
+records must contain the complete explanatory state; deterministic rendering
+must expose that state; mechanical validation must reject missing metadata,
+missing sections, or sections containing only labels, links, quotations, or
+images; and semantic acceptance must grade the exact rendered hashes.
+
+Concepts require score 2 for definition, operation, source grounding,
+boundaries, and book role. Threads require score 2 for claim, reasoning, source
+grounding, qualification, consequence, and connections. Scores 0 and 1 identify
+the exact repair scope. Word counts, link counts, embeddings, file counts, and
+generic prose cannot raise a score.
+
+Use the role floors only as anti-emptiness constraints: root threads need at
+least four typed reasoning moves and two concrete anchors; major threads three
+and one; supporting and leaf threads two and one; central concepts at least two
+source-backed examples; supporting concepts at least one. Add more whenever the
+source needs more state to decode faithfully. Complete the first draft, one
+focused semantic acceptance, and at most one repair iteration; defer
+non-material polish after the second iteration.
 
 ## Concept quality
 

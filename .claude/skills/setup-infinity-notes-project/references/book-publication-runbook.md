@@ -1,7 +1,7 @@
 # Book Publication Runbook
 
-Use this runbook only after reading `book-authoring-recipe.md` and
-`book-quality-contract.md`. Publication is a synchronized release across the
+Use this runbook only after reading `book-authoring-recipe.md`,
+`note-decoder-contract.md`, and `book-quality-contract.md`. Publication is a synchronized release across the
 book's R2 content, Cloudflare Worker-derived artifacts, committed Vite frontend
 curation, Cloudflare Pages deployment, and live user experience. A direct URL,
 HTTP 200, successful upload, or passing local render is not publication.
@@ -38,15 +38,20 @@ Do not begin a production mutation until the release dossier proves:
    shelf proposal;
 4. mapping, ledgers, appropriate gap acceptance, and graph approval are
    complete;
-5. canonical inputs regenerate deterministically;
-6. note, link, hierarchy, quote, image, accessibility, and rendered-output
+5. every covered concept and accepted claim reconciles to exactly one canonical
+   decoder; `validation-report.json.decoder_acceptance` binds the current sorted
+   section-record hash and exact rendered note hashes, and every required
+   concept or thread dimension has a meaningful score-2 rationale;
+6. canonical inputs regenerate deterministically;
+7. note, link, hierarchy, quote, image, accessibility, and rendered-output
    validation pass with every warning resolved individually;
-7. `Welcome.md`, `About.md`, metadata, the canonical local note inventory, and
+8. `Welcome.md`, `About.md`, the root, major branches, representative deep
+   decoders, metadata, the canonical local note inventory, and
    the publishable asset inventory have been reviewed;
-8. the source manifest, image manifest, validation report, and exact local
+9. the source manifest, image manifest, validation report, and exact local
    artifact hashes are retained;
-9. repository tests and a production-mode frontend build pass; and
-10. deployment credentials, bucket, prefix, Worker URL, Pages project, rollback
+10. repository tests and a production-mode frontend build pass; and
+11. deployment credentials, bucket, prefix, Worker URL, Pages project, rollback
    owner, and release window are explicit.
 
 Never publish private source Markdown or private extraction directories. The

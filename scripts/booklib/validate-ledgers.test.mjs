@@ -46,6 +46,28 @@ function writeJson(path, value) {
   return sha256(bytes);
 }
 
+function sectionRecordsHash(files) {
+  const hash = createHash("sha256");
+  for (const [name, bytes] of [...files].sort(([left], [right]) => left.localeCompare(right, "en"))) {
+    hash.update(name);
+    hash.update("\0");
+    hash.update(bytes);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function acceptedDimensions(kind) {
+  const names = kind === "concept"
+    ? ["definition", "operation", "source_grounding", "boundaries", "book_role"]
+    : ["claim", "reasoning", "source_grounding", "qualification", "consequence", "connections"];
+  return names.map((dimension) => ({
+    dimension,
+    score: 2,
+    rationale: `The rendered ${kind} fulfills the ${dimension} function with source-specific explanatory prose.`,
+  }));
+}
+
 function reviewer(identity, role, extra = {}) {
   return {
     status: "approved",
@@ -288,8 +310,100 @@ function fixture() {
   };
   writeJson(join(build, "book-config.json"), bookConfig);
 
+  const sectionsDirectory = join(build, "sections");
+  const notesDirectory = join(book, "notes");
+  mkdirSync(sectionsDirectory, { recursive: true });
+  mkdirSync(join(notesDirectory, "concepts"), { recursive: true });
+  mkdirSync(join(notesDirectory, "threads"), { recursive: true });
+  const conceptRecord = {
+    concept_id: "concept-synthetic-mechanism",
+    decoder_role: "central",
+    name: "Synthetic mechanism",
+    key_examples: sourceManifest.files.map((unit) => ({
+      label: `Mechanism in ${unit.source_unit_id}`,
+      source: { file: unit.path, source_unit_id: unit.source_unit_id },
+    })),
+  };
+  const threadRecords = claims.map((claim, index) => ({
+    claim_id: claim.claim_id,
+    decoder_role: index === 0 ? "root" : index < 9 ? "major" : "supporting",
+    name: threads[index].thread_name,
+    ...(threads[index].parent_thread_id
+      ? {
+        parent: threads.find(
+          (candidate) => candidate.thread_id === threads[index].parent_thread_id,
+        ).thread_name,
+      }
+      : {}),
+    points: claim.evidence.map((entry) => ({
+      label: `Reasoning for ${claim.claim_id}`,
+      source: {
+        file: sourceManifest.files.find((unit) => unit.source_unit_id === entry.source_unit_id).path,
+        source_unit_id: entry.source_unit_id,
+      },
+    })),
+    concrete_anchors: claim.evidence.map((entry) => ({
+      label: `Anchor for ${claim.claim_id}`,
+      source: {
+        file: sourceManifest.files.find((unit) => unit.source_unit_id === entry.source_unit_id).path,
+        source_unit_id: entry.source_unit_id,
+      },
+    })),
+  }));
+  const sectionPath = join(sectionsDirectory, "01-decoder-records.json");
+  const writeSectionRecords = (records = threadRecords) => {
+    const bytes = json({ concepts: [conceptRecord], threads: records });
+    writeFileSync(sectionPath, bytes);
+    return sectionRecordsHash([["01-decoder-records.json", bytes]]);
+  };
+  writeSectionRecords();
+
+  const conceptNotePath = join(notesDirectory, "concepts", "Synthetic mechanism.md");
+  writeFileSync(conceptNotePath, "# Synthetic mechanism\n\nA complete source-grounded concept decoder.\n");
+  for (const record of threadRecords) {
+    writeFileSync(
+      join(notesDirectory, "threads", `${record.name}.md`),
+      `# ${record.name}\n\nA complete source-grounded argument decoder for ${record.claim_id}.\n`,
+    );
+  }
+  const validationReportPath = join(build, "validation-report.json");
+  const writeDecoderAcceptance = (records = threadRecords) => {
+    const acceptedNotes = [{
+      kind: "concept",
+      id: conceptRecord.concept_id,
+      path: "concepts/Synthetic mechanism.md",
+      note_sha256: sha256(readFileSync(conceptNotePath)),
+      disposition: "accepted",
+      dimensions: acceptedDimensions("concept"),
+    }, ...records.map((record) => {
+      const path = `threads/${record.name}.md`;
+      return {
+        kind: "thread",
+        id: record.claim_id,
+        path,
+        note_sha256: sha256(readFileSync(join(notesDirectory, path))),
+        disposition: "accepted",
+        dimensions: acceptedDimensions("thread"),
+      };
+    })];
+    writeJson(validationReportPath, {
+      schema_version: 1,
+      status: "passed",
+      decoder_acceptance: {
+        rubric_version: 1,
+        status: "passed",
+        section_records_sha256: sectionRecordsHash([[
+          "01-decoder-records.json",
+          readFileSync(sectionPath),
+        ]]),
+        notes: acceptedNotes,
+      },
+    });
+  };
+  writeDecoderAcceptance();
+
   const result = {
-    root, book, build,
+    root, book, build, conceptRecord, sectionPath, threadRecords, validationReportPath,
     read(name) { return JSON.parse(readFileSync(join(build, name), "utf8")); },
     write(name, value) { return writeJson(join(build, name), value); }
   };
@@ -321,6 +435,11 @@ function fixture() {
     }
     result.write("book-profile.json", profile);
   };
+  result.trimDecoders = (count) => {
+    const retained = threadRecords.slice(0, count);
+    writeSectionRecords(retained);
+    writeDecoderAcceptance(retained);
+  };
   return result;
 }
 
@@ -348,6 +467,52 @@ test("accepts a complete large-book release fixture", (t) => {
   assert.equal(report.status, "passed");
   assert.equal(report.mode, "release");
   assert.match(report.fingerprints.source_manifest_sha256, HASH);
+});
+
+test("release requires complete, source-bound decoder records", (t) => {
+  const cases = [
+    ["missing section records", (f) => {
+      rmSync(join(f.build, "sections"), { recursive: true, force: true });
+    }, /decoder sections.*required/i],
+    ["missing accepted claim decoder", (f) => {
+      const section = JSON.parse(readFileSync(f.sectionPath, "utf8"));
+      section.threads = section.threads.filter((thread) => thread.claim_id !== "claim-33");
+      writeJson(f.sectionPath, section);
+    }, /accepted claim claim-33.*decoder record/i],
+    ["claim source mismatch", (f) => {
+      const section = JSON.parse(readFileSync(f.sectionPath, "utf8"));
+      section.threads[0].points[0].source.file = "unit-2.md";
+      section.threads[0].concrete_anchors[0].source.file = "unit-2.md";
+      writeJson(f.sectionPath, section);
+    }, /claim-1.*source binding.*claim-ledger/i],
+  ];
+  for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
+});
+
+test("release requires hash-bound decoder acceptance with all dimensions passing", (t) => {
+  const cases = [
+    ["missing validation report", (f) => {
+      rmSync(f.validationReportPath);
+    }, /validation-report\.json.*required/i],
+    ["stale note hash", (f) => {
+      const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
+      report.decoder_acceptance.notes[0].note_sha256 = "0".repeat(64);
+      writeJson(f.validationReportPath, report);
+    }, /concept-synthetic-mechanism.*note hash mismatch/i],
+    ["repair-needed rubric dimension", (f) => {
+      const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
+      report.decoder_acceptance.notes[1].dimensions[1].score = 1;
+      writeJson(f.validationReportPath, report);
+    }, /claim-1.*reasoning.*score 2/i],
+    ["duplicate rubric dimension", (f) => {
+      const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
+      report.decoder_acceptance.notes[1].dimensions.push(
+        structuredClone(report.decoder_acceptance.notes[1].dimensions[0]),
+      );
+      writeJson(f.validationReportPath, report);
+    }, /claim-1.*duplicate decoder dimension.*claim/i],
+  ];
+  for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
 });
 
 test("ledger schema documents every closed artifact contract", () => {
@@ -477,7 +642,15 @@ test("claim ledgers reject identity, evidence, placeholder, and exact-canonical 
       const value = f.read("claim-ledger.json");
       value.semantic_distinctness_review.method = "string_similarity";
       f.write("claim-ledger.json", value);
-    }, /human_editorial_review/i]
+    }, /human_editorial_review/i],
+    ["line locator outside the private source", (f) => {
+      const privateSource = join(f.build, "source-private");
+      mkdirSync(privateSource, { recursive: true });
+      writeFileSync(join(privateSource, "unit-1.md"), "first line\nsecond line\n");
+      const value = f.read("claim-ledger.json");
+      value.claims[0].evidence[0].locator = "unit-1.md:1-3";
+      f.write("claim-ledger.json", value);
+    }, /claim-1.*locator.*outside.*unit-1\.md.*2 lines/i]
   ];
   for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
 });
@@ -548,6 +721,7 @@ test("below-thirty graphs require source-specific non-author hash-bound approval
   const graph = f.read("thread-skeleton.json");
   graph.threads = graph.threads.slice(0, 8);
   f.write("thread-skeleton.json", graph);
+  f.trimDecoders(8);
   const profile = f.read("book-profile.json");
   profile.thread_planning_band = null;
   profile.thread_exception = {

@@ -1,7 +1,7 @@
 // Validate source mapping, editorial ledgers, adaptive graph depth, visuals, and Welcome paths.
 // Usage: node validate-ledgers.mjs --book <bookDir> [--release] [--report <path>]
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -78,6 +78,34 @@ function duplicateValues(values) {
     seen.add(value);
   }
   return [...duplicates].sort();
+}
+
+function validateLineLocator({ evidence, sourceUnit, sourceDirectory, label, errors }) {
+  const match = evidence.locator.match(/^([^:]+):\s*(?:(complete unit)|(\d+)-(\d+|end))(?:\s*\([^)]*\))?$/u);
+  if (!match) return;
+  if (match[1] !== sourceUnit.path) {
+    errors.push(`claim-ledger.json: ${label} locator names ${match[1]} but ${evidence.source_unit_id} maps to ${sourceUnit.path}`);
+    return;
+  }
+  const sourcePath = join(sourceDirectory, sourceUnit.path);
+  if (!existsSync(sourcePath)) {
+    errors.push(`claim-ledger.json: ${label} locator source is missing (${sourceUnit.path})`);
+    return;
+  }
+  if (match[2]) return;
+  let lines;
+  try {
+    lines = readFileSync(sourcePath, "utf8").split(/\r?\n/u);
+  } catch (error) {
+    errors.push(`claim-ledger.json: ${label} locator source is unreadable (${sourceUnit.path}: ${error.message})`);
+    return;
+  }
+  if (lines.at(-1) === "") lines.pop();
+  const start = Number(match[3]);
+  const end = match[4] === "end" ? lines.length : Number(match[4]);
+  if (start < 1 || start > lines.length || end < start || end > lines.length) {
+    errors.push(`claim-ledger.json: ${label} locator is outside ${sourceUnit.path} (${lines.length} lines): ${evidence.locator}`);
+  }
 }
 
 function approvalTime(value) {
@@ -256,10 +284,10 @@ function validateSourceUnits({ sourceManifest, sourceUnitMap, coverageLedger, er
       errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be independently_reviewed`);
     }
   }
-  return { manifestIds, mappedIds, coverage };
+  return { manifestIds, manifestById, mappedIds, coverage };
 }
 
-function validateClaims({ claimLedger, coverage, manifestIds, release, errors }) {
+function validateClaims({ claimLedger, coverage, manifestById, manifestIds, sourceDirectory, release, errors }) {
   requireSchemaOne(claimLedger, "claim-ledger.json", errors);
   const claims = Array.isArray(claimLedger?.claims) ? claimLedger.claims : [];
   const claimIds = claims.map((claim) => claim?.claim_id);
@@ -282,6 +310,14 @@ function validateClaims({ claimLedger, coverage, manifestIds, release, errors })
     for (const evidence of claim?.evidence ?? []) {
       if (!manifestIds.includes(evidence?.source_unit_id) || !meaningful(evidence?.locator)) {
         errors.push(`claim-ledger.json: ${label} has invalid evidence source unit or locator`);
+      } else {
+        validateLineLocator({
+          evidence,
+          sourceUnit: manifestById.get(evidence.source_unit_id),
+          sourceDirectory,
+          label,
+          errors,
+        });
       }
     }
     for (const field of ["qualifications", "reasoning_steps", "concepts"]) {
@@ -537,6 +573,279 @@ function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentit
   return { paths, approved, pathsFingerprint };
 }
 
+function sameStringSet(left, right) {
+  if (left.size !== right.size) return false;
+  return [...left].every((value) => right.has(value));
+}
+
+function decoderSourceFiles(record, kind) {
+  const evidence = kind === "concept"
+    ? record?.key_examples ?? []
+    : [...(record?.points ?? []), ...(record?.concrete_anchors ?? [])];
+  return new Set(evidence.map((item) => item?.source?.file).filter(nonBlank));
+}
+
+function sectionRecordsHash(files) {
+  const hash = createHash("sha256");
+  for (const file of files) {
+    hash.update(file.name);
+    hash.update("\0");
+    hash.update(file.bytes);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function canonicalDecoderRecords(records, {
+  idField,
+  kind,
+  errors,
+}) {
+  const byId = new Map();
+  const idsByName = new Map();
+  for (const record of records) {
+    const id = record?.[idField];
+    const name = record?.name;
+    if (!meaningful(id) || !meaningful(name)) {
+      errors.push(`decoder sections: every ${kind} record requires ${idField} and name`);
+      continue;
+    }
+    const existing = byId.get(id);
+    if (existing && existing.name !== name) {
+      errors.push(`decoder sections: ${idField} ${id} has conflicting names ${existing.name} and ${name}`);
+    } else if (!existing) {
+      byId.set(id, { id, name, records: [] });
+    }
+    byId.get(id)?.records.push(record);
+    const nameIds = idsByName.get(name) ?? new Set();
+    nameIds.add(id);
+    idsByName.set(name, nameIds);
+  }
+  for (const [name, ids] of idsByName) {
+    if (ids.size > 1) {
+      errors.push(`decoder sections: ${kind} ${name} has multiple stable IDs (${[...ids].sort().join(", ")})`);
+    }
+  }
+  return byId;
+}
+
+function validateDecoderAcceptance({
+  bookDirectory,
+  buildDirectory,
+  acceptedClaims,
+  claimLedger,
+  coverage,
+  graph,
+  manifestById,
+  release,
+  errors,
+}) {
+  if (!release) return { concepts: 0, threads: 0, sectionHash: null };
+  const sectionsDirectory = join(buildDirectory, "sections");
+  if (!existsSync(sectionsDirectory)) {
+    errors.push("decoder sections are required for release (book-build/sections)");
+    return { concepts: 0, threads: 0, sectionHash: null };
+  }
+  const sectionFiles = readdirSync(sectionsDirectory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .sort((left, right) => left.name.localeCompare(right.name, "en"))
+    .map((entry) => {
+      const path = join(sectionsDirectory, entry.name);
+      const bytes = readFileSync(path);
+      let value;
+      try {
+        value = JSON.parse(bytes.toString("utf8"));
+      } catch (error) {
+        errors.push(`decoder sections: ${entry.name} is invalid JSON (${error.message})`);
+        value = {};
+      }
+      return { name: entry.name, bytes, value };
+    });
+  if (sectionFiles.length === 0) {
+    errors.push("decoder sections are required for release (no section JSON found)");
+  }
+  const sectionHash = sectionRecordsHash(sectionFiles);
+  const conceptRecords = canonicalDecoderRecords(
+    sectionFiles.flatMap((file) => file.value?.concepts ?? []),
+    { idField: "concept_id", kind: "concept", errors },
+  );
+  const threadRecords = canonicalDecoderRecords(
+    sectionFiles.flatMap((file) => file.value?.threads ?? []),
+    { idField: "claim_id", kind: "thread", errors },
+  );
+
+  const acceptedClaimIds = new Set(acceptedClaims.map((claim) => claim.claim_id));
+  const claimById = new Map((claimLedger?.claims ?? []).map((claim) => [claim.claim_id, claim]));
+  const graphByClaim = new Map(graph.threads.map((thread) => [thread.claim_id, thread]));
+  const graphByThreadId = new Map(graph.threads.map((thread) => [thread.thread_id, thread]));
+  for (const claim of acceptedClaims) {
+    const canonicalRecord = threadRecords.get(claim.claim_id);
+    if (!canonicalRecord) {
+      errors.push(`accepted claim ${claim.claim_id} requires exactly one canonical decoder record`);
+      continue;
+    }
+    const graphThread = graphByClaim.get(claim.claim_id);
+    if (graphThread && canonicalRecord.name !== graphThread.thread_name) {
+      errors.push(`accepted claim ${claim.claim_id} decoder name must match thread-skeleton.json (${graphThread.thread_name})`);
+    }
+    const expectedParent = graphThread?.parent_thread_id
+      ? graphByThreadId.get(graphThread.parent_thread_id)?.thread_name
+      : null;
+    for (const record of canonicalRecord.records) {
+      const actualParent = record.parent ?? null;
+      if (actualParent !== expectedParent) {
+        errors.push(`accepted claim ${claim.claim_id} decoder parent must match thread-skeleton.json (${expectedParent ?? "root"})`);
+      }
+      const expectedRole = graphThread?.depth === 1
+        ? new Set(["root"])
+        : graphThread?.depth === 2
+          ? new Set(["major"])
+          : new Set(["supporting", "leaf"]);
+      if (!expectedRole.has(record.decoder_role)) {
+        errors.push(`accepted claim ${claim.claim_id} decoder_role is inconsistent with thread-skeleton.json depth`);
+      }
+    }
+    const expectedSources = new Set(
+      (claimById.get(claim.claim_id)?.evidence ?? [])
+        .map((entry) => manifestById.get(entry.source_unit_id)?.path)
+        .filter(nonBlank),
+    );
+    const actualSources = new Set(
+      canonicalRecord.records.flatMap((record) => [...decoderSourceFiles(record, "thread")]),
+    );
+    if (!sameStringSet(actualSources, expectedSources)) {
+      errors.push(`accepted claim ${claim.claim_id} decoder source binding does not match claim-ledger.json`);
+    }
+  }
+  for (const id of threadRecords.keys()) {
+    if (!acceptedClaimIds.has(id)) {
+      errors.push(`decoder sections: thread ${id} is not an accepted claim in claim-ledger.json`);
+    }
+  }
+
+  const expectedConceptSources = new Map();
+  for (const unit of coverage) {
+    const path = manifestById.get(unit?.source_unit_id)?.path;
+    for (const name of unit?.concepts ?? []) {
+      if (!meaningful(name) || !path) continue;
+      const sources = expectedConceptSources.get(name) ?? new Set();
+      sources.add(path);
+      expectedConceptSources.set(name, sources);
+    }
+  }
+  const conceptByName = new Map([...conceptRecords.values()].map((record) => [record.name, record]));
+  for (const [name, expectedSources] of expectedConceptSources) {
+    const canonicalRecord = conceptByName.get(name);
+    if (!canonicalRecord) {
+      errors.push(`covered concept ${name} requires exactly one canonical decoder record`);
+      continue;
+    }
+    const actualSources = new Set(
+      canonicalRecord.records.flatMap((record) => [...decoderSourceFiles(record, "concept")]),
+    );
+    if (!sameStringSet(actualSources, expectedSources)) {
+      errors.push(`concept ${name} decoder source binding does not match coverage-ledger.json`);
+    }
+  }
+  for (const record of conceptRecords.values()) {
+    if (!expectedConceptSources.has(record.name)) {
+      errors.push(`decoder sections: concept ${record.name} is absent from coverage-ledger.json`);
+    }
+  }
+
+  const validationReport = loadJson(
+    join(buildDirectory, "validation-report.json"),
+    "validation-report.json",
+    errors,
+  ).value;
+  const acceptance = validationReport?.decoder_acceptance;
+  if (validationReport?.status !== "passed") {
+    errors.push("validation-report.json: mechanical validation status must be passed");
+  }
+  if (!record(acceptance) || acceptance.rubric_version !== 1 || acceptance.status !== "passed") {
+    errors.push("validation-report.json: passed decoder_acceptance rubric version 1 is required");
+  }
+  if (acceptance?.section_records_sha256 !== sectionHash) {
+    errors.push("validation-report.json: decoder acceptance section-record hash mismatch");
+  }
+  const acceptanceNotes = Array.isArray(acceptance?.notes) ? acceptance.notes : [];
+  const acceptanceByKey = new Map();
+  for (const note of acceptanceNotes) {
+    const key = `${note?.kind}:${note?.id}`;
+    if (acceptanceByKey.has(key)) {
+      errors.push(`validation-report.json: duplicate decoder acceptance for ${note?.id}`);
+    } else {
+      acceptanceByKey.set(key, note);
+    }
+  }
+  const expectedAcceptance = [
+    ...[...conceptRecords.values()].map((record) => ({
+      kind: "concept",
+      id: record.id,
+      name: record.name,
+      dimensions: ["definition", "operation", "source_grounding", "boundaries", "book_role"],
+    })),
+    ...[...threadRecords.values()].map((record) => ({
+      kind: "thread",
+      id: record.id,
+      name: record.name,
+      dimensions: ["claim", "reasoning", "source_grounding", "qualification", "consequence", "connections"],
+    })),
+  ];
+  const expectedKeys = new Set(expectedAcceptance.map((item) => `${item.kind}:${item.id}`));
+  const notesRoot = join(bookDirectory, "notes");
+  for (const expected of expectedAcceptance) {
+    const key = `${expected.kind}:${expected.id}`;
+    const note = acceptanceByKey.get(key);
+    if (!note) {
+      errors.push(`validation-report.json: ${expected.id} requires exactly one decoder acceptance record`);
+      continue;
+    }
+    const expectedPath = `${expected.kind === "concept" ? "concepts" : "threads"}/${expected.name}.md`;
+    if (note.path !== expectedPath) {
+      errors.push(`validation-report.json: ${expected.id} acceptance path must be ${expectedPath}`);
+      continue;
+    }
+    const notePath = resolve(notesRoot, note.path);
+    if (!notePath.startsWith(`${notesRoot}/`) || !existsSync(notePath)) {
+      errors.push(`validation-report.json: ${expected.id} accepted note is missing or unsafe`);
+    } else if (note.note_sha256 !== sha256(readFileSync(notePath))) {
+      errors.push(`validation-report.json: ${expected.id} note hash mismatch`);
+    }
+    if (note.disposition !== "accepted") {
+      errors.push(`validation-report.json: ${expected.id} decoder disposition must be accepted`);
+    }
+    const dimensions = Array.isArray(note.dimensions) ? note.dimensions : [];
+    for (const duplicate of duplicateValues(
+      dimensions.map((entry) => entry?.dimension),
+    )) {
+      errors.push(`validation-report.json: ${expected.id} has duplicate decoder dimension ${duplicate}`);
+    }
+    const byDimension = new Map(dimensions.map((entry) => [entry?.dimension, entry]));
+    for (const dimension of expected.dimensions) {
+      const score = byDimension.get(dimension);
+      if (score?.score !== 2 || !meaningful(score?.rationale)) {
+        errors.push(`validation-report.json: ${expected.id} ${dimension} requires score 2 with a meaningful rationale`);
+      }
+    }
+    for (const dimension of byDimension.keys()) {
+      if (!expected.dimensions.includes(dimension)) {
+        errors.push(`validation-report.json: ${expected.id} has unknown decoder dimension ${dimension}`);
+      }
+    }
+  }
+  for (const [key, note] of acceptanceByKey) {
+    if (!expectedKeys.has(key)) {
+      errors.push(`validation-report.json: unexpected decoder acceptance ${note?.id}`);
+    }
+  }
+  return {
+    concepts: conceptRecords.size,
+    threads: threadRecords.size,
+    sectionHash,
+  };
+}
+
 export function validateLedgers({ book, release = false }) {
   const bookDirectory = resolve(book);
   const buildDirectory = join(bookDirectory, "book-build");
@@ -573,7 +882,9 @@ export function validateLedgers({ book, release = false }) {
   const claim = validateClaims({
     claimLedger: values.claimLedger,
     coverage: source.coverage,
+    manifestById: source.manifestById,
     manifestIds: source.manifestIds,
+    sourceDirectory: join(buildDirectory, "source-private"),
     release,
     errors,
   });
@@ -649,6 +960,17 @@ export function validateLedgers({ book, release = false }) {
     release,
     errors,
   });
+  const decoder = validateDecoderAcceptance({
+    bookDirectory,
+    buildDirectory,
+    acceptedClaims: claim.acceptedClaims,
+    claimLedger: values.claimLedger,
+    coverage: source.coverage,
+    graph,
+    manifestById: source.manifestById,
+    release,
+    errors,
+  });
 
   errors.sort((left, right) => left.localeCompare(right, "en"));
   return {
@@ -668,6 +990,8 @@ export function validateLedgers({ book, release = false }) {
       selected_visuals: visual.selected.length,
       welcome_paths: welcome.paths.length,
       approved_welcome_paths: welcome.approved.length,
+      decoder_concepts: decoder.concepts,
+      decoder_threads: decoder.threads,
     },
     fingerprints: {
       source_manifest_sha256: sourceHash,
@@ -675,6 +999,7 @@ export function validateLedgers({ book, release = false }) {
       source_fingerprint: fingerprint,
       profile_fingerprint: profileFingerprint,
       welcome_paths_sha256: welcome.pathsFingerprint,
+      decoder_sections_sha256: decoder.sectionHash,
     },
   };
 }
