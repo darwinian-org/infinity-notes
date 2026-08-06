@@ -18,6 +18,10 @@
 - Follow strict red-green-refactor order. Run each failing test before its production change.
 - Use explicit path staging so unrelated work never enters a commit.
 - Deployment is not part of this plan. Verify locally and request deployment separately.
+- Run browser smoke checks through Vite's development server with a local Worker
+  proxy. A Vite production preview on `127.0.0.1` cannot fetch the production
+  Worker directly because the production CORS allowlist intentionally excludes
+  localhost.
 
 ### Task 1: Cache and select book metadata
 
@@ -440,16 +444,23 @@ pnpm --filter @infinity-notes/frontend test -- src/components/header.test.tsx
 Expected: FAIL because the old visible wordmark and About text remain and the
 new accessible names do not exist.
 
-**Step 4: Build and run the smoke test against the old header to verify RED**
+**Step 4: Build, serve local API data, and run the smoke test against the old header to verify RED**
 
 Terminal A:
 
 ```bash
-pnpm --filter @infinity-notes/frontend build
-pnpm --filter @infinity-notes/frontend exec vite preview --host 127.0.0.1 --port 4174
+pnpm --filter @infinity-notes/note-processor build
+pnpm --filter @infinity-notes/worker exec wrangler dev --remote --port 8787
 ```
 
 Terminal B:
+
+```bash
+pnpm --filter @infinity-notes/frontend build
+pnpm --filter @infinity-notes/frontend exec vite --host 127.0.0.1 --port 4174
+```
+
+Terminal C:
 
 ```bash
 pnpm --filter @infinity-notes/frontend smoke:mobile -- http://127.0.0.1:4174
@@ -569,7 +580,8 @@ Expected: PASS with the new accessible navigation and editorial title.
 
 **Step 8: Build and run the mobile smoke test and verify GREEN**
 
-Rebuild in Terminal A, restart preview if needed, then run in Terminal B:
+Rebuild the frontend, leave the remote-binding Worker and Vite development
+server running, then run in Terminal C:
 
 ```bash
 pnpm --filter @infinity-notes/frontend build
@@ -611,9 +623,9 @@ pnpm --filter @infinity-notes/frontend build
 
 Expected: TypeScript exits cleanly and Vite produces `packages/frontend/dist`.
 
-**Step 3: Run the mobile browser contract against the production build**
+**Step 3: Run the mobile browser contract through the local Worker proxy**
 
-With Vite preview still serving the fresh build:
+With the remote-binding Worker and Vite development server still running:
 
 ```bash
 pnpm --filter @infinity-notes/frontend smoke:mobile -- http://127.0.0.1:4174
