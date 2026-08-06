@@ -128,9 +128,15 @@ function walkAssets(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap
 fs.writeFileSync(output,JSON.stringify({uploads,assets,stale_raw:[...new Set(stale_raw)].sort(),stale_derived,meta:{local_path:metaPath,...digest(metaPath)}},null,2)+'\n');
 NODE
 
-node - "$PLAN" <<'NODE'
-const p=require(process.argv[2]); console.log(`Deploy inventory: ${p.uploads.length} notes, ${p.assets.length} approved assets, ${p.stale_raw.length} stale raw notes, ${p.stale_derived.length} stale derived notes.`);
-for(const x of p.uploads) console.log(`UPLOAD ${x.key} sha256=${x.sha256}`); for(const x of p.assets) console.log(`ASSET ${x.key} sha256=${x.sha256} mime=${x.mime}`); for(const x of p.stale_raw) console.log(`PRUNE RAW ${x}`); for(const x of p.stale_derived) console.log(`PRUNE DERIVED ${x}`);
+node - "$PLAN" "$MODE" <<'NODE'
+const [planPath, mode]=process.argv.slice(2), p=require(planPath);
+console.log(`Deploy inventory: ${p.uploads.length} notes, ${p.assets.length} approved assets, ${p.stale_raw.length} stale raw notes, ${p.stale_derived.length} stale derived notes.`);
+if (mode === 'dry-run') {
+  for(const x of p.uploads) console.log(`UPLOAD ${x.key} sha256=${x.sha256}`);
+  for(const x of p.assets) console.log(`ASSET ${x.key} sha256=${x.sha256} mime=${x.mime}`);
+  for(const x of p.stale_raw) console.log(`PRUNE RAW ${x}`);
+  for(const x of p.stale_derived) console.log(`PRUNE DERIVED ${x}`);
+}
 NODE
 echo "ASSET ACTIVATION: $(node -e 'console.log(require(process.argv[1]).assets.length)' "$PLAN") approved assets."
 [[ "$MODE" == apply ]] || { echo "Dry run only. Re-run with --apply and explicit deployment environment after reviewing the inventory."; exit 0; }

@@ -206,6 +206,7 @@ fi
   });
   assert.equal(result.status, 0, result.stderr);
   assert.match(readFileSync(log, "utf8"), /put --remote bucket\/books\/fixture\/_upload-pending-prune\.json/);
+  assert.doesNotMatch(result.stdout, /UPLOAD /, "apply output must stay bounded");
 });
 
 test('apply rebuilds an inactive release through the authenticated release endpoint', () => {
