@@ -185,6 +185,7 @@ if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; the
   printf '\\033[31mThe specified key does not exist.\\033[0m\\n' >&2
   exit 1
 fi
+printf 'WRANGLER MUTATION OUTPUT\\n'
 `);
   writeFileSync(curl, "#!/usr/bin/env bash\nexit 0\n");
   chmodSync(wrangler, 0o755);
@@ -207,6 +208,7 @@ fi
   assert.equal(result.status, 0, result.stderr);
   assert.match(readFileSync(log, "utf8"), /put --remote bucket\/books\/fixture\/_upload-pending-prune\.json/);
   assert.doesNotMatch(result.stdout, /UPLOAD /, "apply output must stay bounded");
+  assert.doesNotMatch(result.stdout, /WRANGLER MUTATION OUTPUT/, "apply must suppress per-object success output");
 });
 
 test('apply rebuilds an inactive release through the authenticated release endpoint', () => {
