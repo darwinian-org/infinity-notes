@@ -1,59 +1,306 @@
-// ABOUTME: Generic: renders sections/{concepts,threads}.json into notes/concepts + notes/threads
-// ABOUTME: Usage: node render-notes.mjs <bookDir>
-import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from "node:fs";
-import path from "node:path";
+// Render canonical section records through the hardened book generator and validators.
+// Usage: node render-notes.mjs <bookDir>
+import {
+  cpSync,
+  existsSync,
+  lstatSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  commitGeneratedTree,
+  generateBook,
+} from "../book-rewrite/gen-book.mjs";
+import { validateBook } from "../book-rewrite/validate-notes.mjs";
+import { validateSections } from "../book-rewrite/validate-sections.mjs";
 
-const BOOK = process.argv[2];
-if (!BOOK) { console.error("usage: render-notes.mjs <bookDir>"); process.exit(2); }
-const BUILD = path.join(BOOK, "book-build");
-const cfg = JSON.parse(readFileSync(path.join(BUILD, "book-config.json"), "utf8"));
-const labels = cfg.labels;
+const RESERVED_NAMES = new Set(["about", "welcome"]);
 
-const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : []);
-const asArray = (x) => (Array.isArray(x) ? x : x.concepts || x.threads || []);
-const concepts = asArray(readJson(path.join(BUILD, "sections", "concepts.json")));
-const threads = asArray(readJson(path.join(BUILD, "sections", "threads.json")));
-
-const safeFile = (name) => name.replace(/\s*\/\s*/g, " and ").replace(/[:*?"<>|#\[\]%\\]/g, "").replace(/\s{2,}/g, " ").trim();
-const yaml = (s) => JSON.stringify(s);
-const label = (ci) => labels[ci] || labels[String(ci)] || `Chapter ${ci}`;
-const chapterRef = (ci, section) => { const s = String(section || "").replace(/:/g, " -").replace(/\s+/g, " ").trim(); return s ? `${label(ci)}, on ${s}` : label(ci); };
-const itemQuote = (x) => (x.source && x.source.quote) || x.quote || "";
-const itemRef = (x) => x.chapter_ref || chapterRef(x.chapter_index ?? x.source?.chapter_index, x.section ?? x.source?.section);
-const blockquote = (quote, ref) => { const q = String(quote || "").replace(/\s*\n\s*/g, " ").trim(); return q ? `> ${q}\n>\n> — ${ref}\n` : ""; };
-const sourceRefs = (chapters) => [...new Set(chapters)].sort((a, b) => a - b).map((ci) => `- ${label(ci)}`).join("\n");
-
-function renderConcept(c) {
-  const fm = ["---", `title: ${yaml(c.name)}`, `snippet: ${yaml(c.snippet)}`, "type: concept", `source_chapter: [${[...new Set(c.source_chapters)].sort((a, b) => a - b).join(", ")}]`, "---", ""].join("\n");
-  const parts = [fm, `# ${c.name}`, "", c.synthesis.trim(), ""];
-  const ex = (c.key_examples || []).filter((e) => e && itemQuote(e).trim());
-  if (ex.length) { parts.push("## Key Examples", ""); for (const e of ex) { parts.push(`**${e.label.trim()}**`, ""); if (e.setup && e.setup.trim()) parts.push(e.setup.trim(), ""); parts.push(blockquote(itemQuote(e), itemRef(e))); } }
-  parts.push("## Why It Matters", "", c.why_it_matters.trim(), "");
-  parts.push("## Source References", "", sourceRefs(c.source_chapters), "");
-  return parts.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
 }
-function renderThread(t, kids) {
-  const fm = ["---", `title: ${yaml(t.name)}`, `snippet: ${yaml(t.snippet)}`, "type: thread"];
-  if (t.parent) fm.push(`parent: ${yaml(t.parent)}`);
-  fm.push(`source_chapter: [${[...new Set(t.source_chapters)].sort((a, b) => a - b).join(", ")}]`, "---", "");
-  const parts = [fm.join("\n"), `# ${t.name}`, "", t.claim.trim(), "", "## The Argument", ""];
-  (t.points || []).forEach((p, i) => {
-    const links = (p.concept_links || []).map((n) => `[[${n}]]`).join(", ");
-    parts.push(`${i + 1}. **${p.label.trim()}**`, `   ${links ? `${links} — ${p.text.trim()}` : p.text.trim()}`, "");
-    const bq = blockquote(itemQuote(p), itemRef(p));
-    if (bq) parts.push(bq.split("\n").map((l) => (l ? `   ${l}` : l)).join("\n"));
+
+function portableName(value) {
+  return String(value).normalize("NFC").toLocaleLowerCase("und");
+}
+
+function canonicalSections(sectionDirectory) {
+  return readdirSync(sectionDirectory)
+    .filter((file) => file.endsWith(".json"))
+    .sort()
+    .map((file) => {
+      const value = readJson(join(sectionDirectory, file));
+      if (!Array.isArray(value)) return { file, value };
+      if (file === "concepts.json") {
+        return { file, value: { concepts: value, threads: [] } };
+      }
+      if (file === "threads.json") {
+        return { file, value: { concepts: [], threads: value } };
+      }
+      throw new Error(
+        `legacy array section "${file}" must be named concepts.json or threads.json`,
+      );
+    });
+}
+
+function assertSafeNames(sections) {
+  const seen = new Map();
+  for (const section of sections) {
+    for (const [type, records] of [
+      ["concept", section.value.concepts ?? []],
+      ["thread", section.value.threads ?? []],
+    ]) {
+      for (const record of records) {
+        const name = String(record?.name ?? "").trim();
+        const key = portableName(name);
+        if (RESERVED_NAMES.has(key)) {
+          throw new Error(`note name "${name}" is reserved for navigation`);
+        }
+        const previous = seen.get(key);
+        if (previous && (previous.name !== name || previous.type !== type)) {
+          throw new Error(
+            `portable note-name collision between "${previous.name}" and "${name}"`,
+          );
+        }
+        seen.set(key, { name, type });
+      }
+    }
+  }
+}
+
+function blockquoteValue(value, continuationPrefix) {
+  const lines = String(value ?? "").replace(/\r\n?/g, "\n").split("\n");
+  while (lines.length > 0 && !lines[0].trim()) lines.shift();
+  while (lines.length > 0 && !lines.at(-1).trim()) lines.pop();
+  if (lines.length === 0) return "";
+  return lines
+    .map((line, index) => {
+      if (index === 0) return line;
+      return `${continuationPrefix}${line}`.trimEnd();
+    })
+    .join("\n");
+}
+
+function rendererSections(sections) {
+  return sections.map(({ file, value }) => {
+    const rendered = structuredClone(value);
+    for (const concept of rendered.concepts ?? []) {
+      for (const example of concept.key_examples ?? []) {
+        example.quote = blockquoteValue(example.quote, "> ");
+      }
+    }
+    for (const thread of rendered.threads ?? []) {
+      for (const point of thread.points ?? []) {
+        point.quote = blockquoteValue(point.quote, "   > ");
+      }
+    }
+    return { file, value: rendered };
   });
-  const k = kids.get(t.name) || [];
-  if (k.length) { parts.push("## Sub-threads", ""); for (const n of k.sort()) parts.push(`- [[${n}]]`); parts.push(""); }
-  parts.push("## Source References", "", sourceRefs(t.source_chapters), "");
-  return parts.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 }
 
-const cDir = path.join(BOOK, "notes", "concepts"), tDir = path.join(BOOK, "notes", "threads");
-for (const d of [cDir, tDir]) { if (existsSync(d)) for (const f of readdirSync(d)) if (f.endsWith(".md")) rmSync(path.join(d, f)); mkdirSync(d, { recursive: true }); }
-const kids = new Map();
-for (const t of threads) if (t.parent) kids.set(t.parent, [...(kids.get(t.parent) || []), t.name]);
-let nc = 0, nt = 0;
-for (const c of concepts) { writeFileSync(path.join(cDir, `${safeFile(c.name)}.md`), renderConcept(c)); nc++; }
-for (const t of threads) { writeFileSync(path.join(tDir, `${safeFile(t.name)}.md`), renderThread(t, kids)); nt++; }
-console.log(`Rendered ${nc} concept notes, ${nt} thread notes.`);
+function safeValidationReportPath(buildDirectory, configuredPath) {
+  const lexicalBuild = resolve(buildDirectory);
+  const lexicalReport = resolve(configuredPath);
+  const reportRelative = relative(lexicalBuild, lexicalReport);
+  if (
+    !reportRelative ||
+    reportRelative === ".." ||
+    reportRelative.startsWith(`..${sep}`) ||
+    isAbsolute(reportRelative)
+  ) {
+    throw new Error("validation_report must be a file within book-build");
+  }
+
+  const canonicalBuild = realpathSync(lexicalBuild);
+  const segments = reportRelative.split("/");
+  let current = canonicalBuild;
+  for (let index = 0; index < segments.length; index += 1) {
+    current = join(current, segments[index]);
+    if (!existsSync(current)) {
+      if (index < segments.length - 1) {
+        throw new Error(
+          `validation_report parent directory must already exist: ${dirname(current)}`,
+        );
+      }
+      continue;
+    }
+    const status = lstatSync(current);
+    if (status.isSymbolicLink()) {
+      throw new Error("validation_report path must not contain symlinks");
+    }
+    if (index < segments.length - 1 && !status.isDirectory()) {
+      throw new Error("validation_report parent path must contain only directories");
+    }
+    if (index === segments.length - 1 && !status.isFile()) {
+      throw new Error("validation_report target must be a regular file when it exists");
+    }
+  }
+  if (reportRelative !== "validation-report.json") {
+    throw new Error(
+      "validation_report must use the dedicated book-build/validation-report.json target",
+    );
+  }
+  return current;
+}
+
+function configPaths(bookDirectory, config) {
+  const buildDirectory = join(bookDirectory, "book-build");
+  return {
+    buildDirectory,
+    imageManifest: resolve(
+      config.image_manifest ?? join(bookDirectory, "image-manifest.json"),
+    ),
+    report: safeValidationReportPath(
+      buildDirectory,
+      config.validation_report ?? join(buildDirectory, "validation-report.json"),
+    ),
+    sections: resolve(config.sectionsDir ?? join(buildDirectory, "sections")),
+    sourceManifest: resolve(
+      config.source_manifest ?? join(buildDirectory, "source-manifest.json"),
+    ),
+  };
+}
+
+export function renderNotes(book, {
+  rename,
+  remove,
+  writeReport = writeFileSync,
+} = {}) {
+  const bookDirectory = resolve(book);
+  const configPath = join(bookDirectory, "book-build", "book-config.json");
+  const config = readJson(configPath);
+  const paths = configPaths(bookDirectory, config);
+  if (!existsSync(paths.sourceManifest)) {
+    throw new Error(`source manifest is required: ${paths.sourceManifest}`);
+  }
+  const sections = canonicalSections(paths.sections);
+  if (sections.length === 0) throw new Error("no section JSON files found");
+  assertSafeNames(sections);
+
+  const usesImages = sections.some(({ value }) =>
+    [...(value.concepts ?? []), ...(value.threads ?? [])]
+      .some((record) => (record.images ?? []).length > 0)
+  );
+  const imageManifest = existsSync(paths.imageManifest)
+    ? paths.imageManifest
+    : undefined;
+  if (usesImages && !imageManifest) {
+    throw new Error(`image manifest is required: ${paths.imageManifest}`);
+  }
+
+  const parent = dirname(bookDirectory);
+  const stagingBook = mkdtempSync(
+    join(parent, `.${basename(bookDirectory)}-booklib-stage-`),
+  );
+  const rendererInput = mkdtempSync(
+    join(parent, `.${basename(bookDirectory)}-booklib-sections-`),
+  );
+  try {
+    for (const { file, value } of sections) {
+      writeFileSync(
+        join(rendererInput, file),
+        `${JSON.stringify(value, null, 2)}\n`,
+      );
+    }
+    const sectionValidation = validateSections({
+      manifestPath: paths.sourceManifest,
+      sectionDirectory: rendererInput,
+      imageManifestPath: imageManifest,
+      language: config.meta?.language ?? "en",
+    });
+    if (sectionValidation.errors.length > 0) {
+      throw new Error(
+        `section validation failed (${sectionValidation.errors.length} errors):\n- ${
+          sectionValidation.errors.join("\n- ")
+        }`,
+      );
+    }
+    for (const { file, value } of rendererSections(sections)) {
+      writeFileSync(
+        join(rendererInput, file),
+        `${JSON.stringify(value, null, 2)}\n`,
+      );
+    }
+    if (existsSync(join(bookDirectory, "assets"))) {
+      cpSync(join(bookDirectory, "assets"), join(stagingBook, "assets"), {
+        recursive: true,
+      });
+    } else {
+      mkdirSync(join(stagingBook, "assets"), { recursive: true });
+    }
+    const stagedConfig = {
+      ...config,
+      bookDir: stagingBook,
+      sectionsDir: rendererInput,
+    };
+    const stagedConfigPath = join(rendererInput, "book-config.json");
+    writeFileSync(
+      stagedConfigPath,
+      `${JSON.stringify(stagedConfig, null, 2)}\n`,
+    );
+    const generated = generateBook(stagedConfigPath);
+    const report = validateBook({
+      book: stagingBook,
+      manifest: paths.sourceManifest,
+      ...(imageManifest ? { "image-manifest": imageManifest } : {}),
+      language: config.meta?.language ?? "en",
+    });
+    if (report.errors.length > 0) {
+      throw new Error(
+        `note validation failed (${report.errors.length} errors):\n- ${
+          report.errors.map((error) => `${error.code}: ${error.message}`).join("\n- ")
+        }`,
+      );
+    }
+
+    const stagedReport = join(stagingBook, "staged-validation-report.json");
+    writeReport(stagedReport, `${JSON.stringify(report, null, 2)}\n`);
+    const committed = commitGeneratedTree(bookDirectory, stagingBook, {
+      rename,
+      remove,
+      additionalMoves: [{
+        name: "validation-report.json",
+        source: stagedReport,
+        target: paths.report,
+      }],
+    });
+    return {
+      concepts: generated.concepts,
+      threads: generated.threads,
+      report: paths.report,
+      commit_status: committed.status,
+      warning: committed.warning,
+    };
+  } finally {
+    rmSync(stagingBook, { recursive: true, force: true });
+    rmSync(rendererInput, { recursive: true, force: true });
+  }
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    if (!book || extra.length > 0) {
+      throw new Error("usage: node render-notes.mjs <bookDir>");
+    }
+    const result = renderNotes(book);
+    if (result.warning) console.warn(`render-notes: ${result.warning}`);
+    console.log(
+      `Rendered and validated ${result.concepts} concepts and ${result.threads} threads.`,
+    );
+  } catch (error) {
+    console.error(`render-notes: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

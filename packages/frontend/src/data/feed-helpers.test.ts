@@ -2,8 +2,18 @@
 // ABOUTME: Pinned dates and seeded book sets verify deterministic browse behaviour.
 
 import {describe, expect, it} from 'vitest'
-import {dailyBook, feedRelated, matchScore, yearNum} from './feed-helpers'
-import type {EnrichedBook} from './book-enrichment'
+import {
+  dailyBook,
+  feedRelated,
+  matchScore,
+  selectEditorialRecommendation,
+  yearNum,
+} from './feed-helpers'
+import {
+  enrichBooks,
+  toPresentationBooks,
+  type EnrichedBook,
+} from './book-enrichment'
 
 const mkBook = (over: Partial<EnrichedBook>): EnrichedBook => ({
   id: 'x',
@@ -68,6 +78,54 @@ describe('matchScore', () => {
     expect(matchScore(book, '')).toBe(false)
     expect(matchScore(book, '   ')).toBe(false)
   })
+
+  it('matches either Age edition while returning one presentation result', () => {
+    const presented = toPresentationBooks(
+      enrichBooks([
+        {
+          id: 'age-of-thinking',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'The retained legacy edition route.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-en',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'Five Greek tools for clear thought.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-ko',
+          title: '생각의 시대',
+          authors: ['김용규'],
+          description: '은유와 원리로 생각하는 법.',
+          noteCount: 33,
+        },
+        {
+          id: 'sapiens',
+          title: 'Sapiens',
+          authors: ['Yuval Noah Harari'],
+          description: 'A history of humankind.',
+          noteCount: 88,
+        },
+      ]),
+    )
+
+    expect(
+      presented.filter((candidate) => matchScore(candidate, 'Thinking')),
+    ).toHaveLength(1)
+    expect(
+      presented.filter((candidate) => matchScore(candidate, '생각의 시대')),
+    ).toHaveLength(1)
+    expect(
+      presented.filter((candidate) => matchScore(candidate, '은유')),
+    ).toHaveLength(1)
+    expect(
+      presented.filter((candidate) => matchScore(candidate, 'Sapiens')),
+    ).toHaveLength(1)
+  })
 })
 
 describe('dailyBook', () => {
@@ -91,6 +149,165 @@ describe('dailyBook', () => {
 
   it('returns null when no books are available', () => {
     expect(dailyBook([], new Date())).toBeNull()
+  })
+})
+
+describe('selectEditorialRecommendation', () => {
+  const books = [
+    mkBook({id: 'sapiens'}),
+    mkBook({id: 'nexus'}),
+    mkBook({id: 'great-mental-models'}),
+  ]
+  const schedule = [
+    {
+      startsOn: '2026-07-01',
+      endsOn: '2026-07-14',
+      bookId: 'sapiens',
+      reason: 'See how shared stories scale cooperation.',
+    },
+    {
+      startsOn: '2026-07-15',
+      endsOn: '2026-07-28',
+      bookId: 'nexus',
+      reason: 'Examine the information networks shaping truth.',
+    },
+  ]
+
+  it('selects the ordered entry for its explicit calendar window', () => {
+    expect(
+      selectEditorialRecommendation(
+        books,
+        schedule,
+        new Date('2026-07-14T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'sapiens'}, reason: schedule[0].reason})
+    expect(
+      selectEditorialRecommendation(
+        books,
+        schedule,
+        new Date('2026-07-15T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}, reason: schedule[1].reason})
+  })
+
+  it('repeats the editorial windows in later calendar years', () => {
+    expect(
+      selectEditorialRecommendation(
+        books,
+        schedule,
+        new Date('2027-07-20T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}, reason: schedule[1].reason})
+  })
+
+  it('matches a calendar window that wraps from December into January', () => {
+    const wrappingSchedule = [
+      {
+        startsOn: '2026-12-29',
+        endsOn: '2027-01-03',
+        bookId: 'nexus',
+        reason: 'Follow the signal across the turn of the year.',
+      },
+      {
+        startsOn: '2026-01-04',
+        endsOn: '2026-12-28',
+        bookId: 'sapiens',
+        reason: 'Return to the human story for the rest of the year.',
+      },
+    ]
+
+    expect(
+      selectEditorialRecommendation(
+        books,
+        wrappingSchedule,
+        new Date('2026-12-30T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}})
+    expect(
+      selectEditorialRecommendation(
+        books,
+        wrappingSchedule,
+        new Date('2027-01-02T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'nexus'}})
+    expect(
+      selectEditorialRecommendation(
+        books,
+        wrappingSchedule,
+        new Date('2027-01-06T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'sapiens'}})
+  })
+
+  it('falls back to the first available scheduled book when the active book is absent', () => {
+    expect(
+      selectEditorialRecommendation(
+        books.filter((book) => book.id !== 'nexus'),
+        schedule,
+        new Date('2026-07-20T12:00:00Z'),
+      ),
+    ).toMatchObject({book: {id: 'sapiens'}, reason: schedule[0].reason})
+  })
+
+  it('preserves the editorial reason attached to the selected entry', () => {
+    const recommendation = selectEditorialRecommendation(
+      books,
+      schedule,
+      new Date('2026-07-20T12:00:00Z'),
+    )
+    expect(recommendation?.reason).toBe(
+      'Examine the information networks shaping truth.',
+    )
+  })
+
+  it('resolves a presentation group schedule entry to its English-primary book', () => {
+    const presented = toPresentationBooks(
+      enrichBooks([
+        {
+          id: 'age-of-thinking',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'The retained legacy edition route.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-en',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'Five Greek tools for clear thought.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-ko',
+          title: '생각의 시대',
+          authors: ['김용규'],
+          description: '은유와 원리로 생각하는 법.',
+          noteCount: 33,
+        },
+      ]),
+    )
+    const ageSchedule = [
+      {
+        startsOn: '2026-07-28',
+        endsOn: '2026-08-10',
+        bookId: 'age-of-thinking',
+        reason: 'Return to five Greek tools that still shape how we reason.',
+      },
+    ]
+
+    expect(
+      selectEditorialRecommendation(
+        presented,
+        ageSchedule,
+        new Date('2026-08-01T12:00:00Z'),
+      ),
+    ).toMatchObject({
+      book: {
+        id: 'age-of-thinking-en',
+        presentationGroupId: 'age-of-thinking',
+      },
+      reason: ageSchedule[0].reason,
+    })
   })
 })
 
@@ -135,5 +352,38 @@ describe('feedRelated', () => {
     const orphan = mkBook({id: 'o', cluster: 'stoic', kindred: ['ghost']})
     const related = feedRelated(orphan, [orphan, ...all])
     expect(related.find((b) => b.id === 'ghost')).toBeUndefined()
+  })
+
+  it('resolves a kindred presentation-group alias to its primary book', () => {
+    const presented = toPresentationBooks(
+      enrichBooks([
+        {
+          id: 'age-of-thinking-en',
+          title: 'The Age of Thinking',
+          authors: ['Kim Yong-kyu'],
+          description: 'Five Greek tools for clear thought.',
+          noteCount: 33,
+        },
+        {
+          id: 'age-of-thinking-ko',
+          title: '생각의 시대',
+          authors: ['김용규'],
+          description: '은유와 원리로 생각하는 법.',
+          noteCount: 33,
+        },
+      ]),
+    )
+    const target = mkBook({
+      id: 'surfaces-and-essences',
+      cluster: 'science-reality',
+      kindred: ['age-of-thinking'],
+    })
+
+    expect(feedRelated(target, [target, ...presented])).toMatchObject([
+      {
+        id: 'age-of-thinking-en',
+        presentationGroupId: 'age-of-thinking',
+      },
+    ])
   })
 })

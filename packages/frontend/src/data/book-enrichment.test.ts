@@ -5,10 +5,12 @@ import {describe, expect, it} from 'vitest'
 import type {BookMeta} from '@infinity-notes/note-processor'
 import {
   CLUSTERS,
+  PUBLISHED_CATALOG_IDS,
   UNCATEGORIZED_CLUSTER_ID,
   enrichBook,
   enrichBooks,
   getCluster,
+  toPresentationBooks,
 } from './book-enrichment'
 
 const sapiens: BookMeta = {
@@ -68,9 +70,475 @@ describe('enrichBooks', () => {
   })
 })
 
+describe('toPresentationBooks', () => {
+  const ageEnglish: BookMeta = {
+    id: 'age-of-thinking-en',
+    title: 'The Age of Thinking',
+    authors: ['Kim Yong-kyu'],
+    description: 'Five Greek tools for thinking clearly.',
+    noteCount: 33,
+  }
+  const ageKorean: BookMeta = {
+    id: 'age-of-thinking-ko',
+    title: '생각의 시대',
+    authors: ['김용규'],
+    description: '은유와 원리, 문법으로 생각하는 법.',
+    noteCount: 33,
+  }
+
+  it('represents the Age language editions as one English-primary card', () => {
+    const unrelated = enrichBook(sapiens)
+    const raw = [unrelated, enrichBook(ageKorean), enrichBook(ageEnglish)]
+
+    const presented = toPresentationBooks(raw)
+
+    expect(presented.map((book) => book.id)).toEqual([
+      'sapiens',
+      'age-of-thinking-en',
+    ])
+    expect(presented[1]).toMatchObject({
+      id: 'age-of-thinking-en',
+      title: 'The Age of Thinking',
+      editions: [
+        {label: 'EN', bookId: 'age-of-thinking-en'},
+        {label: '한국어', bookId: 'age-of-thinking-ko'},
+      ],
+    })
+    expect(presented[0]).toBe(unrelated)
+  })
+
+  it('does not mutate either raw edition', () => {
+    const raw = [enrichBook(ageEnglish), enrichBook(ageKorean)]
+    const snapshot = structuredClone(raw)
+
+    toPresentationBooks(raw)
+
+    expect(raw).toEqual(snapshot)
+  })
+
+  it('suppresses the legacy Age record when both language editions are available', () => {
+    const legacyAge: BookMeta = {
+      id: 'age-of-thinking',
+      title: 'The Age of Thinking',
+      authors: ['Kim Yong-kyu'],
+      description: 'The retained legacy edition route.',
+      noteCount: 33,
+    }
+    const raw = enrichBooks([legacyAge, ageKorean, ageEnglish])
+
+    const presented = toPresentationBooks(raw)
+
+    expect(presented).toHaveLength(1)
+    expect(presented[0]).toMatchObject({
+      id: 'age-of-thinking-en',
+      presentationGroupId: 'age-of-thinking',
+      editions: [
+        {label: 'EN', bookId: 'age-of-thinking-en'},
+        {label: '한국어', bookId: 'age-of-thinking-ko'},
+      ],
+    })
+    expect(
+      presented[0].editions?.some(
+        (edition) => edition.bookId === 'age-of-thinking',
+      ),
+    ).toBe(false)
+    expect(raw.map((book) => book.id)).toContain('age-of-thinking')
+  })
+})
+
+describe('published catalog curation', () => {
+  const expectedPublishedCatalogIds = [
+    'a-world-appears',
+    'americana',
+    'capital-and-ideology',
+    'capital',
+    'homo-deus',
+    'market-design',
+    'mastra-guidebook',
+    'measure-what-matters',
+    'narrative-and-numbers',
+    'nexus',
+    'sapiens',
+    'surfaces-and-essences',
+    'age-of-thinking-en',
+    'the-book-of-elon',
+    'fabric-of-reality',
+    'great-mental-models',
+    'the-infinity-machine',
+    'square-and-tower',
+    'ways-of-seeing',
+    'godel-escher-bach',
+    'house-of-rothschild',
+    'mystery-of-capital',
+    'hegels-world-revolutions',
+    'power-of-creative-destruction',
+    'gifts-of-athena',
+    'technological-republic',
+    'addiction-by-design',
+    'on-the-edge',
+    'the-sages',
+    'power-law',
+    'shape',
+    'uncountable',
+    'thinking-in-bets',
+    'the-information',
+    'complete-conversations-with-god',
+    'getting-more',
+    'this-is-strategy',
+    'founding-sales',
+    'what-is-power',
+    'genesis-ai-hope-and-the-human-spirit',
+    'how-to-win-friends-and-influence-people',
+    'poor-charlies-almanack',
+    'from-tulips-to-bitcoins',
+    'power-and-progress',
+    'debt-the-first-5000-years',
+    'the-pleistocene-social-contract',
+    'high-growth-handbook',
+    'we-who-wrestle-with-god',
+    'noise',
+    'trump-the-art-of-the-deal',
+    'story',
+    'the-rockefellers',
+    'the-land-trap',
+    'the-order-of-time',
+    'basic-writings-of-john-stuart-mill',
+    'two-paths-to-prosperity',
+    'sparks-of-genius',
+    'from-signal-to-symbol',
+    'hooked',
+    'bayesians-versus-frequentists',
+    'age-of-thinking-ko',
+    'age-of-thinking',
+  ] as const
+
+  const expectedShelfByCatalogId = {
+    'surfaces-and-essences': 'understand-communicate',
+    'age-of-thinking': 'understand-communicate',
+    'age-of-thinking-en': 'understand-communicate',
+    'age-of-thinking-ko': 'understand-communicate',
+    'fabric-of-reality': 'reality',
+    'a-world-appears': 'reality',
+    sapiens: 'history',
+    americana: 'history',
+    'square-and-tower': 'structures-power',
+    capital: 'structures-power',
+    nexus: 'structures-power',
+    'narrative-and-numbers': 'coordination',
+    'market-design': 'coordination',
+    'capital-and-ideology': 'coordination',
+    'homo-deus': 'future-building',
+    'the-infinity-machine': 'future-building',
+    'mastra-guidebook': 'future-building',
+    'the-book-of-elon': 'decisions',
+    'great-mental-models': 'decisions',
+    'measure-what-matters': 'decisions',
+    'ways-of-seeing': 'understand-communicate',
+    'godel-escher-bach': 'understand-communicate',
+    'house-of-rothschild': 'structures-power',
+    'mystery-of-capital': 'structures-power',
+    'hegels-world-revolutions': 'history',
+    'power-of-creative-destruction': 'future-building',
+    'gifts-of-athena': 'history',
+    'technological-republic': 'future-building',
+    'addiction-by-design': 'structures-power',
+    'on-the-edge': 'decisions',
+    'the-sages': 'decisions',
+    'power-law': 'future-building',
+    shape: 'understand-communicate',
+    uncountable: 'understand-communicate',
+    'thinking-in-bets': 'decisions',
+    'the-information': 'understand-communicate',
+    'complete-conversations-with-god': 'reality',
+    'getting-more': 'coordination',
+    'this-is-strategy': 'decisions',
+    'founding-sales': 'coordination',
+    'what-is-power': 'structures-power',
+    'genesis-ai-hope-and-the-human-spirit': 'future-building',
+    'how-to-win-friends-and-influence-people': 'coordination',
+    'poor-charlies-almanack': 'decisions',
+    'from-tulips-to-bitcoins': 'decisions',
+    'power-and-progress': 'future-building',
+    'debt-the-first-5000-years': 'structures-power',
+    'the-pleistocene-social-contract': 'history',
+    'high-growth-handbook': 'coordination',
+    'we-who-wrestle-with-god': 'reality',
+    noise: 'decisions',
+    'trump-the-art-of-the-deal': 'decisions',
+    story: 'understand-communicate',
+    'the-rockefellers': 'history',
+    'the-land-trap': 'structures-power',
+    'the-order-of-time': 'reality',
+    'basic-writings-of-john-stuart-mill': 'structures-power',
+    'two-paths-to-prosperity': 'coordination',
+    'sparks-of-genius': 'understand-communicate',
+    'from-signal-to-symbol': 'understand-communicate',
+    hooked: 'structures-power',
+    'bayesians-versus-frequentists': 'decisions',
+  } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
+
+  const expectedPresentationIds = [
+    'a-world-appears',
+    'americana',
+    'capital-and-ideology',
+    'capital',
+    'homo-deus',
+    'market-design',
+    'mastra-guidebook',
+    'measure-what-matters',
+    'narrative-and-numbers',
+    'nexus',
+    'sapiens',
+    'surfaces-and-essences',
+    'age-of-thinking-en',
+    'the-book-of-elon',
+    'fabric-of-reality',
+    'great-mental-models',
+    'the-infinity-machine',
+    'square-and-tower',
+    'ways-of-seeing',
+    'godel-escher-bach',
+    'house-of-rothschild',
+    'mystery-of-capital',
+    'hegels-world-revolutions',
+    'power-of-creative-destruction',
+    'gifts-of-athena',
+    'technological-republic',
+    'addiction-by-design',
+    'on-the-edge',
+    'the-sages',
+    'power-law',
+    'shape',
+    'uncountable',
+    'thinking-in-bets',
+    'the-information',
+    'complete-conversations-with-god',
+    'getting-more',
+    'this-is-strategy',
+    'founding-sales',
+    'what-is-power',
+    'genesis-ai-hope-and-the-human-spirit',
+    'how-to-win-friends-and-influence-people',
+    'poor-charlies-almanack',
+    'from-tulips-to-bitcoins',
+    'power-and-progress',
+    'debt-the-first-5000-years',
+    'the-pleistocene-social-contract',
+    'high-growth-handbook',
+    'we-who-wrestle-with-god',
+    'noise',
+    'trump-the-art-of-the-deal',
+    'story',
+    'the-rockefellers',
+    'the-land-trap',
+    'the-order-of-time',
+    'basic-writings-of-john-stuart-mill',
+    'two-paths-to-prosperity',
+    'sparks-of-genius',
+    'from-signal-to-symbol',
+    'hooked',
+    'bayesians-versus-frequentists',
+  ]
+
+  const reciprocalKindredPairs = [
+    ['capital', 'americana'],
+    ['capital', 'capital-and-ideology'],
+    ['narrative-and-numbers', 'market-design'],
+    ['great-mental-models', 'measure-what-matters'],
+    ['great-mental-models', 'the-book-of-elon'],
+    ['homo-deus', 'the-infinity-machine'],
+    ['mastra-guidebook', 'the-infinity-machine'],
+    ['surfaces-and-essences', 'ways-of-seeing'],
+    ['surfaces-and-essences', 'godel-escher-bach'],
+    ['fabric-of-reality', 'godel-escher-bach'],
+    ['great-mental-models', 'godel-escher-bach'],
+    ['great-mental-models', 'on-the-edge'],
+    ['great-mental-models', 'the-sages'],
+    ['nexus', 'ways-of-seeing'],
+    ['nexus', 'addiction-by-design'],
+    ['capital', 'house-of-rothschild'],
+    ['capital', 'mystery-of-capital'],
+    ['square-and-tower', 'house-of-rothschild'],
+    ['square-and-tower', 'hegels-world-revolutions'],
+    ['americana', 'house-of-rothschild'],
+    ['americana', 'gifts-of-athena'],
+    ['americana', 'power-of-creative-destruction'],
+    ['capital-and-ideology', 'mystery-of-capital'],
+    ['capital-and-ideology', 'hegels-world-revolutions'],
+    ['market-design', 'mystery-of-capital'],
+    ['mastra-guidebook', 'technological-republic'],
+    ['the-infinity-machine', 'technological-republic'],
+    ['the-infinity-machine', 'power-law'],
+    ['surfaces-and-essences', 'shape'],
+    ['surfaces-and-essences', 'uncountable'],
+    ['godel-escher-bach', 'shape'],
+    ['godel-escher-bach', 'uncountable'],
+    ['great-mental-models', 'shape'],
+    ['ways-of-seeing', 'shape'],
+    ['fabric-of-reality', 'uncountable'],
+    ['great-mental-models', 'thinking-in-bets'],
+    ['on-the-edge', 'thinking-in-bets'],
+    ['the-sages', 'thinking-in-bets'],
+    ['measure-what-matters', 'thinking-in-bets'],
+    ['nexus', 'the-information'],
+    ['godel-escher-bach', 'the-information'],
+    ['shape', 'the-information'],
+    ['surfaces-and-essences', 'the-information'],
+    ['a-world-appears', 'complete-conversations-with-god'],
+    ['fabric-of-reality', 'complete-conversations-with-god'],
+    ['sapiens', 'complete-conversations-with-god'],
+    ['market-design', 'getting-more'],
+    ['measure-what-matters', 'getting-more'],
+    ['thinking-in-bets', 'getting-more'],
+    ['great-mental-models', 'this-is-strategy'],
+    ['measure-what-matters', 'this-is-strategy'],
+    ['thinking-in-bets', 'this-is-strategy'],
+    ['the-book-of-elon', 'this-is-strategy'],
+    ['getting-more', 'founding-sales'],
+    ['market-design', 'founding-sales'],
+    ['measure-what-matters', 'founding-sales'],
+    ['power-law', 'founding-sales'],
+    ['square-and-tower', 'what-is-power'],
+    ['nexus', 'what-is-power'],
+    ['capital-and-ideology', 'what-is-power'],
+    ['hegels-world-revolutions', 'what-is-power'],
+    ['technological-republic', 'genesis-ai-hope-and-the-human-spirit'],
+    ['nexus', 'genesis-ai-hope-and-the-human-spirit'],
+    ['the-book-of-elon', 'genesis-ai-hope-and-the-human-spirit'],
+    ['the-infinity-machine', 'genesis-ai-hope-and-the-human-spirit'],
+    ['getting-more', 'how-to-win-friends-and-influence-people'],
+    ['founding-sales', 'how-to-win-friends-and-influence-people'],
+    ['what-is-power', 'how-to-win-friends-and-influence-people'],
+    ['the-sages', 'how-to-win-friends-and-influence-people'],
+    ['great-mental-models', 'poor-charlies-almanack'],
+    ['thinking-in-bets', 'poor-charlies-almanack'],
+    ['the-sages', 'poor-charlies-almanack'],
+    ['on-the-edge', 'poor-charlies-almanack'],
+    ['power-law', 'from-tulips-to-bitcoins'],
+    ['on-the-edge', 'from-tulips-to-bitcoins'],
+    ['the-sages', 'from-tulips-to-bitcoins'],
+    ['thinking-in-bets', 'from-tulips-to-bitcoins'],
+    ['power-of-creative-destruction', 'power-and-progress'],
+    ['technological-republic', 'power-and-progress'],
+    ['gifts-of-athena', 'power-and-progress'],
+    ['mystery-of-capital', 'power-and-progress'],
+    ['capital', 'debt-the-first-5000-years'],
+    ['capital-and-ideology', 'debt-the-first-5000-years'],
+    ['mystery-of-capital', 'debt-the-first-5000-years'],
+    ['square-and-tower', 'debt-the-first-5000-years'],
+    ['sapiens', 'the-pleistocene-social-contract'],
+    ['gifts-of-athena', 'the-pleistocene-social-contract'],
+    ['what-is-power', 'the-pleistocene-social-contract'],
+    ['debt-the-first-5000-years', 'the-pleistocene-social-contract'],
+    ['founding-sales', 'high-growth-handbook'],
+    ['this-is-strategy', 'high-growth-handbook'],
+    ['measure-what-matters', 'high-growth-handbook'],
+    ['power-law', 'high-growth-handbook'],
+    ['complete-conversations-with-god', 'we-who-wrestle-with-god'],
+    ['a-world-appears', 'we-who-wrestle-with-god'],
+    ['fabric-of-reality', 'we-who-wrestle-with-god'],
+    ['sapiens', 'we-who-wrestle-with-god'],
+    ['thinking-in-bets', 'noise'],
+    ['great-mental-models', 'noise'],
+    ['getting-more', 'trump-the-art-of-the-deal'],
+    ['this-is-strategy', 'trump-the-art-of-the-deal'],
+    ['the-book-of-elon', 'trump-the-art-of-the-deal'],
+    ['ways-of-seeing', 'story'],
+    ['the-information', 'story'],
+    ['this-is-strategy', 'story'],
+    ['house-of-rothschild', 'the-rockefellers'],
+    ['americana', 'the-rockefellers'],
+    ['square-and-tower', 'the-rockefellers'],
+    ['mystery-of-capital', 'the-land-trap'],
+    ['capital-and-ideology', 'the-land-trap'],
+    ['debt-the-first-5000-years', 'the-land-trap'],
+    ['fabric-of-reality', 'the-order-of-time'],
+    ['uncountable', 'the-order-of-time'],
+    ['capital-and-ideology', 'basic-writings-of-john-stuart-mill'],
+    ['what-is-power', 'basic-writings-of-john-stuart-mill'],
+    ['gifts-of-athena', 'two-paths-to-prosperity'],
+    ['hegels-world-revolutions', 'two-paths-to-prosperity'],
+    ['surfaces-and-essences', 'sparks-of-genius'],
+    ['great-mental-models', 'sparks-of-genius'],
+    ['godel-escher-bach', 'sparks-of-genius'],
+    ['the-information', 'from-signal-to-symbol'],
+    ['godel-escher-bach', 'from-signal-to-symbol'],
+    ['the-pleistocene-social-contract', 'from-signal-to-symbol'],
+    ['addiction-by-design', 'hooked'],
+    ['nexus', 'hooked'],
+    ['this-is-strategy', 'hooked'],
+    ['great-mental-models', 'bayesians-versus-frequentists'],
+    ['thinking-in-bets', 'bayesians-versus-frequentists'],
+    ['noise', 'bayesians-versus-frequentists'],
+  ] as const
+
+  it('records the complete currently-published catalog explicitly', () => {
+    expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
+  })
+
+  it('assigns every production catalog record to its approved primary shelf', () => {
+    for (const id of expectedPublishedCatalogIds) {
+      expect(enrichBook({...sapiens, id}).cluster).toBe(
+        expectedShelfByCatalogId[id],
+      )
+    }
+  })
+
+  it('resolves every curated kindred ID to a published catalog record', () => {
+    const publishedIds = new Set<string>(expectedPublishedCatalogIds)
+
+    for (const id of expectedPublishedCatalogIds) {
+      for (const kindredId of enrichBook({...sapiens, id}).kindred) {
+        expect(publishedIds.has(kindredId), `${id} -> ${kindredId}`).toBe(true)
+      }
+    }
+  })
+
+  it('connects newly curated books reciprocally to established books', () => {
+    for (const [establishedId, newId] of reciprocalKindredPairs) {
+      expect(enrichBook({...sapiens, id: establishedId}).kindred).toContain(newId)
+      expect(enrichBook({...sapiens, id: newId}).kindred).toContain(establishedId)
+    }
+  })
+
+  it('presents every catalog book exactly once after edition grouping', () => {
+    const catalog = expectedPublishedCatalogIds.map((id) => ({
+      id,
+      title: id,
+      authors: ['Catalog Author'],
+      description: `Catalog description for ${id}.`,
+      noteCount: 1,
+    })) satisfies BookMeta[]
+
+    const presented = toPresentationBooks(enrichBooks(catalog))
+
+    expect(presented.map((book) => book.id)).toEqual(
+      expectedPresentationIds,
+    )
+    expect(presented).toHaveLength(60)
+    expect(
+      presented.every(
+        (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
+      ),
+    ).toBe(true)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(60)
+  })
+})
+
 describe('CLUSTERS', () => {
-  it('always includes the uncategorized cluster', () => {
-    expect(CLUSTERS.some((c) => c.id === UNCATEGORIZED_CLUSTER_ID)).toBe(true)
+  it('contains exactly the seven approved question-led shelves', () => {
+    expect(CLUSTERS.map((cluster) => [cluster.id, cluster.name])).toEqual([
+      ['understand-communicate', 'How Do We Understand and Communicate?'],
+      ['reality', 'What Is Real?'],
+      ['history', 'How Did We Get Here?'],
+      [
+        'structures-power',
+        'How Do Structures Encode and Enable Power?',
+      ],
+      ['coordination', 'How Do We Coordinate?'],
+      ['future-building', 'Which Future Are We Building?'],
+      ['decisions', 'How Do We Make Better Decisions?'],
+    ])
   })
 
   it('every cluster has a unique id and a hue', () => {
@@ -85,8 +553,8 @@ describe('CLUSTERS', () => {
 
 describe('getCluster', () => {
   it('returns the cluster definition for known ids', () => {
-    const stoic = getCluster('stoic')
-    expect(stoic?.short).toBe('Stoicism')
+    const understanding = getCluster('understand-communicate')
+    expect(understanding?.short).toBe('Understanding')
   })
 
   it('returns null for unknown ids', () => {

@@ -36,6 +36,27 @@ export const PLATFORM_CONFIG: ConfigKey[] = [
     description: 'Key prefix under the bucket',
   },
   {
+    name: 'ACTIVE_RELEASE_POINTER_KEY',
+    scope: 'core',
+    requirement: 'optional',
+    kind: 'var',
+    description: 'R2 key containing the active versioned content-release pointer',
+  },
+  {
+    name: 'RELEASES_ROOT',
+    scope: 'core',
+    requirement: 'optional',
+    kind: 'var',
+    description: 'R2 prefix root reserved for immutable content-release layers',
+  },
+  {
+    name: 'RELEASE_PUBLISH_TOKEN',
+    scope: 'core',
+    requirement: 'optional',
+    kind: 'secret',
+    description: 'Token required for non-reader release operations',
+  },
+  {
     name: 'ALLOWED_ORIGINS',
     scope: 'core',
     requirement: 'production',

@@ -19,6 +19,10 @@ export class FakeR2Object {
     return this.value
   }
 
+  async arrayBuffer() {
+    return new TextEncoder().encode(this.value).buffer
+  }
+
   async json<T>() {
     return JSON.parse(this.value) as T
   }

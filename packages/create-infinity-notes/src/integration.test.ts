@@ -3,12 +3,16 @@
 import {describe, it, expect, afterAll} from 'vitest'
 import path from 'path'
 import fs from 'fs'
+import {spawnSync} from 'child_process'
+import {createHash} from 'crypto'
 import {copyTemplate} from './copy-template'
 
 const OUTPUT_DIR = '/tmp/scaffold-test-integration'
+const UPLOAD_OUTPUT_DIR = '/tmp/scaffold-test-upload-integration'
 
 afterAll(() => {
   fs.rmSync(OUTPUT_DIR, {recursive: true, force: true})
+  fs.rmSync(UPLOAD_OUTPUT_DIR, {recursive: true, force: true})
 })
 
 describe('integration: copyTemplate with real template', () => {
@@ -53,8 +57,10 @@ describe('integration: copyTemplate with real template', () => {
     expect(upload).toContain('R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-content/books}"')
     expect(upload).toContain('wrangler r2 object put --remote')
     expect(upload).toContain('$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json')
+    expect(upload).toContain("find notes -type f -name '*.md' ! -path 'notes/source/*'")
     expect(upload).toContain("find assets -type f ! -name '.gitkeep'")
-    expect(upload).toContain('--content-type "$content_type"')
+    expect(upload).toContain('book-build/image-manifest.json')
+    expect(upload).toContain('"--content-type", file.mime')
     expect(fs.statSync(path.join(OUTPUT_DIR, 'upload.sh')).mode & 0o111).toBeTruthy()
 
     // No leftover placeholders anywhere
@@ -65,6 +71,244 @@ describe('integration: copyTemplate with real template', () => {
         /__BOOK_ID__|__BOOK_TITLE__|__BOOK_AUTHORS_JSON__|__BOOK_AUTHORS_TEXT__|__BOOK_DESCRIPTION__|__R2_PREFIX__/,
       )
     }
+  })
+
+  it('uploads content Markdown while excluding notes/source', async () => {
+    await copyTemplate(
+      path.join(__dirname, '..', 'template'),
+      UPLOAD_OUTPUT_DIR,
+      {
+        __BOOK_ID__: 'upload-test',
+        __BOOK_TITLE__: 'Upload Test',
+        __BOOK_AUTHORS_JSON__: '["Test Author"]',
+        __BOOK_AUTHORS_TEXT__: 'Test Author',
+        __BOOK_DESCRIPTION__: 'Upload inventory test',
+        __R2_PREFIX__: 'content/books',
+      },
+    )
+
+    const publicNote = path.join(UPLOAD_OUTPUT_DIR, 'notes/concepts/Published.md')
+    const privateSource = path.join(UPLOAD_OUTPUT_DIR, 'notes/source/Private.md')
+    const uppercasePng = path.join(UPLOAD_OUTPUT_DIR, 'assets/chapter-01/FIGURE.PNG')
+    const mixedCaseJpeg = path.join(UPLOAD_OUTPUT_DIR, 'assets/chapter-02/photo.JpEg')
+    fs.mkdirSync(path.dirname(publicNote), {recursive: true})
+    fs.mkdirSync(path.dirname(privateSource), {recursive: true})
+    fs.mkdirSync(path.dirname(uppercasePng), {recursive: true})
+    fs.mkdirSync(path.dirname(mixedCaseJpeg), {recursive: true})
+    fs.writeFileSync(publicNote, '# Published\n')
+    fs.writeFileSync(privateSource, '# Private source\n')
+    fs.writeFileSync(uppercasePng, 'png fixture')
+    fs.writeFileSync(mixedCaseJpeg, 'jpeg fixture')
+    const privateAsset = path.join(
+      UPLOAD_OUTPUT_DIR,
+      'book-build/private-assets/private.png',
+    )
+    fs.mkdirSync(path.dirname(privateAsset), {recursive: true})
+    fs.writeFileSync(privateAsset, 'private fixture')
+    const hash = (value: string) =>
+      createHash('sha256').update(value).digest('hex')
+    const imageManifestPath = path.join(
+      UPLOAD_OUTPUT_DIR,
+      'book-build/image-manifest.json',
+    )
+    const imageManifest = {
+      schema_version: 1,
+      asset_root: path.join(UPLOAD_OUTPUT_DIR, 'book-build/private-assets'),
+      files: [
+        {
+          path: 'chapter-01/FIGURE.PNG',
+          sha256: hash('png fixture'),
+          bytes: 'png fixture'.length,
+          mime: 'image/png',
+          provenance: 'Approved test fixture',
+          rights: 'Test publication permission',
+          publishable: true,
+        },
+        {
+          path: 'chapter-02/photo.JpEg',
+          sha256: hash('jpeg fixture'),
+          bytes: 'jpeg fixture'.length,
+          mime: 'image/jpeg',
+          provenance: 'Approved test fixture',
+          rights: 'Test publication permission',
+          publishable: true,
+        },
+        {
+          path: 'private.png',
+          sha256: hash('private fixture'),
+          bytes: 'private fixture'.length,
+          mime: 'image/png',
+          provenance: 'Private inventory fixture',
+          rights: 'Not licensed for publication',
+          publishable: false,
+        },
+      ],
+    }
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+
+    const fakeBin = path.join(UPLOAD_OUTPUT_DIR, 'fake-bin')
+    const uploadLog = path.join(UPLOAD_OUTPUT_DIR, 'uploads.log')
+    const activationLog = path.join(UPLOAD_OUTPUT_DIR, 'activation.json')
+    fs.mkdirSync(fakeBin)
+    for (const command of ['wrangler', 'curl']) {
+      const commandPath = path.join(fakeBin, command)
+      fs.writeFileSync(
+        commandPath,
+        `#!/bin/sh
+printf '%s\\n' "$*" >> "$UPLOAD_LOG"
+case "$*" in
+  *"_asset-manifest.json"*)
+    while [ "$#" -gt 0 ]; do
+      if [ "$1" = "--file" ]; then
+        shift
+        cp "$1" "$ACTIVATION_LOG"
+        break
+      fi
+      shift
+    done
+    ;;
+esac
+`,
+        {mode: 0o755},
+      )
+    }
+
+    const result = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
+      },
+    })
+
+    expect(result.status, result.stderr).toBe(0)
+    const uploads = fs.readFileSync(uploadLog, 'utf8')
+    expect(uploads).toContain('notes/concepts/Published.md')
+    expect(uploads).not.toContain('notes/source/Private.md')
+    expect(uploads).toMatch(
+      /assets\/chapter-01\/FIGURE\.PNG.*--content-type image\/png/,
+    )
+    expect(uploads).toMatch(
+      /assets\/chapter-02\/photo\.JpEg.*--content-type image\/jpeg/,
+    )
+    expect(uploads).not.toContain('private.png')
+    const uploadLines = uploads.trim().split('\n')
+    const activationIndex = uploadLines.findIndex(line =>
+      line.includes('_asset-manifest.json'),
+    )
+    expect(activationIndex).toBeGreaterThan(
+      uploadLines.findIndex(line => line.includes('assets/chapter-01/FIGURE.PNG')),
+    )
+    expect(activationIndex).toBeGreaterThan(
+      uploadLines.findIndex(line => line.includes('assets/chapter-02/photo.JpEg')),
+    )
+    expect(uploadLines[activationIndex]).toMatch(
+      /_asset-manifest\.json.*--content-type application\/json/,
+    )
+    expect(JSON.parse(fs.readFileSync(activationLog, 'utf8'))).toEqual({
+      schema_version: 1,
+      files: [
+        {
+          path: 'chapter-01/FIGURE.PNG',
+          sha256: hash('png fixture'),
+          mime: 'image/png',
+        },
+        {
+          path: 'chapter-02/photo.JpEg',
+          sha256: hash('jpeg fixture'),
+          mime: 'image/jpeg',
+        },
+      ],
+    })
+
+    for (const invalidMime of [
+      'image/svg+xml',
+      'image/heic',
+      'text/plain',
+      'image/jpeg',
+    ]) {
+      imageManifest.files[0].mime = invalidMime
+      fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+      const invalidManifest = spawnSync('bash', ['upload.sh'], {
+        cwd: UPLOAD_OUTPUT_DIR,
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          PATH: `${fakeBin}:${process.env.PATH}`,
+          UPLOAD_LOG: uploadLog,
+          ACTIVATION_LOG: activationLog,
+        },
+      })
+      expect(invalidManifest.status, invalidMime).not.toBe(0)
+      expect(invalidManifest.stderr).toMatch(/image manifest MIME is invalid/i)
+    }
+    imageManifest.files[0].mime = 'image/png'
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+
+    fs.rmSync(imageManifestPath)
+    const missingManifest = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
+      },
+    })
+    expect(missingManifest.status).not.toBe(0)
+    expect(missingManifest.stderr).toMatch(/image manifest.*required/i)
+
+    imageManifest.files[0].sha256 = '0'.repeat(64)
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+    const staleManifest = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
+      },
+    })
+    expect(staleManifest.status).not.toBe(0)
+    expect(staleManifest.stderr).toMatch(/hash mismatch/i)
+
+    imageManifest.files[0].sha256 = hash('png fixture')
+    fs.writeFileSync(imageManifestPath, JSON.stringify(imageManifest))
+    fs.rmSync(path.join(UPLOAD_OUTPUT_DIR, 'assets'), {recursive: true})
+    const missingProjection = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
+      },
+    })
+    expect(missingProjection.status).not.toBe(0)
+    expect(missingProjection.stderr).toMatch(/stale image publish allowlist/i)
+
+    fs.rmSync(imageManifestPath)
+    const revokeAll = spawnSync('bash', ['upload.sh'], {
+      cwd: UPLOAD_OUTPUT_DIR,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${fakeBin}:${process.env.PATH}`,
+        UPLOAD_LOG: uploadLog,
+        ACTIVATION_LOG: activationLog,
+      },
+    })
+    expect(revokeAll.status, revokeAll.stderr).toBe(0)
+    expect(JSON.parse(fs.readFileSync(activationLog, 'utf8'))).toEqual({
+      schema_version: 1,
+      files: [],
+    })
   })
 })
 

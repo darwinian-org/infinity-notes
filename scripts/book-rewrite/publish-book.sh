@@ -26,6 +26,8 @@ R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-dry-run/books}"
 WORKER_URL="${INFINITY_NOTES_WORKER_URL:-https://dry-run.invalid}"
 WRANGLER_BIN="${WRANGLER_BIN:-wrangler}"
 CURL_BIN="${CURL_BIN:-curl}"
+UPLOAD_CONCURRENCY="${INFINITY_NOTES_UPLOAD_CONCURRENCY:-6}"
+[[ "$UPLOAD_CONCURRENCY" =~ ^[1-9][0-9]*$ ]] || { echo "INFINITY_NOTES_UPLOAD_CONCURRENCY must be a positive integer" >&2; exit 2; }
 
 if [[ "$MODE" == apply ]]; then
   for required in INFINITY_NOTES_BUCKET INFINITY_NOTES_R2_PREFIX INFINITY_NOTES_WORKER_URL; do
@@ -34,6 +36,29 @@ if [[ "$MODE" == apply ]]; then
   [[ -f "$SOURCE_MANIFEST" ]] || { echo "--apply requires source manifest: $SOURCE_MANIFEST" >&2; exit 1; }
   node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$SOURCE_MANIFEST" \
     || { echo "source manifest is not valid JSON: $SOURCE_MANIFEST" >&2; exit 1; }
+  if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+    RELEASE_PLAN_PATH="${INFINITY_NOTES_RELEASE_PLAN:-}"
+    [[ -n "$RELEASE_PLAN_PATH" ]] || { echo "authenticated release apply requires INFINITY_NOTES_RELEASE_PLAN" >&2; exit 2; }
+    node - "$RELEASE_PLAN_PATH" "$BOOK_ID" "$R2_PREFIX" <<'NODE'
+const fs = require('node:fs')
+const [planPath, bookId, targetPrefix] = process.argv.slice(2)
+let plan
+try {
+  plan = JSON.parse(fs.readFileSync(planPath, 'utf8'))
+} catch {
+  throw new Error(`release plan is not valid JSON: ${planPath}`)
+}
+if (plan?.schema_version !== 1 || plan.status !== 'planned') {
+  throw new Error('release plan must be a freshly planned schema-version-1 wave')
+}
+if (plan.targetPrefix !== targetPrefix) {
+  throw new Error('release plan target prefix does not match the apply target')
+}
+if (!Array.isArray(plan.bookIds) || plan.bookIds.length !== 1 || plan.bookIds[0] !== bookId) {
+  throw new Error('release plan must bind exactly the book being applied')
+}
+NODE
+  fi
 fi
 [[ -d "$BOOK_DIR/notes" ]] || { echo "notes directory is missing: $BOOK_DIR/notes" >&2; exit 1; }
 [[ -f "$META_PATH" ]] || { echo "metadata is missing: $META_PATH" >&2; exit 1; }
@@ -105,9 +130,15 @@ function walkAssets(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap
 fs.writeFileSync(output,JSON.stringify({uploads,assets,stale_raw:[...new Set(stale_raw)].sort(),stale_derived,meta:{local_path:metaPath,...digest(metaPath)}},null,2)+'\n');
 NODE
 
-node - "$PLAN" <<'NODE'
-const p=require(process.argv[2]); console.log(`Deploy inventory: ${p.uploads.length} notes, ${p.assets.length} approved assets, ${p.stale_raw.length} stale raw notes, ${p.stale_derived.length} stale derived notes.`);
-for(const x of p.uploads) console.log(`UPLOAD ${x.key} sha256=${x.sha256}`); for(const x of p.assets) console.log(`ASSET ${x.key} sha256=${x.sha256} mime=${x.mime}`); for(const x of p.stale_raw) console.log(`PRUNE RAW ${x}`); for(const x of p.stale_derived) console.log(`PRUNE DERIVED ${x}`);
+node - "$PLAN" "$MODE" <<'NODE'
+const [planPath, mode]=process.argv.slice(2), p=require(planPath);
+console.log(`Deploy inventory: ${p.uploads.length} notes, ${p.assets.length} approved assets, ${p.stale_raw.length} stale raw notes, ${p.stale_derived.length} stale derived notes.`);
+if (mode === 'dry-run') {
+  for(const x of p.uploads) console.log(`UPLOAD ${x.key} sha256=${x.sha256}`);
+  for(const x of p.assets) console.log(`ASSET ${x.key} sha256=${x.sha256} mime=${x.mime}`);
+  for(const x of p.stale_raw) console.log(`PRUNE RAW ${x}`);
+  for(const x of p.stale_derived) console.log(`PRUNE DERIVED ${x}`);
+}
 NODE
 echo "ASSET ACTIVATION: $(node -e 'console.log(require(process.argv[1]).assets.length)' "$PLAN") approved assets."
 [[ "$MODE" == apply ]] || { echo "Dry run only. Re-run with --apply and explicit deployment environment after reviewing the inventory."; exit 0; }
@@ -115,25 +146,58 @@ echo "ASSET ACTIVATION: $(node -e 'console.log(require(process.argv[1]).assets.l
 node - "$PLAN" "$MARKER" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,attempted_raw:p.uploads.map(x=>x.key),stale_derived:p.stale_derived},null,2)+'\n');
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
 node - "$PLAN" "$ACTIVATION" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,files:p.assets.map(x=>({path:x.path,sha256:x.sha256,mime:x.mime}))})+'\n');
 NODE
-node - "$PLAN" <<'NODE' | while IFS=$'\t' read -r local key mime; do "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime"; done
+(
+  pids=()
+  while IFS=$'\t' read -r local key mime; do
+    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null &
+    pids+=("$!")
+    if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
+      for pid in "${pids[@]}"; do wait "$pid"; done
+      pids=()
+    fi
+  done
+  for pid in "${pids[@]}"; do wait "$pid"; done
+) < <(node - "$PLAN" <<'NODE'
 const p=require(process.argv[2]); for(const x of p.assets) console.log([x.local_path,x.key,x.mime].join('\t'));
 NODE
-node - "$PLAN" <<'NODE' | while IFS=$'\t' read -r local key; do "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local"; done
+)
+(
+  pids=()
+  while IFS=$'\t' read -r local key; do
+    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" > /dev/null &
+    pids+=("$!")
+    if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
+      for pid in "${pids[@]}"; do wait "$pid"; done
+      pids=()
+    fi
+  done
+  for pid in "${pids[@]}"; do wait "$pid"; done
+) < <(node - "$PLAN" <<'NODE'
 const p=require(process.argv[2]); for(const x of p.uploads) console.log([x.local_path,x.key].join('\t'));
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json
-node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key"; done
+)
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json > /dev/null
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_raw) console.log(x);
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json
-"$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
-node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key"; done
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json > /dev/null
+if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+  RELEASE_BODY="$(node -e 'process.stdout.write(JSON.stringify({prefix:process.argv[1]}))' "$R2_PREFIX")"
+  "$CURL_BIN" --fail-with-body --silent --show-error -X POST \
+    -H "x-infinity-notes-release-token: $INFINITY_NOTES_RELEASE_TOKEN" \
+    -H "content-type: application/json" \
+    --data "$RELEASE_BODY" \
+    "$WORKER_URL/api/releases/rebuild/$BOOK_ID"
+else
+  "$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
+fi
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_derived) console.log(x);
 NODE
 printf '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n' > "$MARKER"
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json
+"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
 echo "Done."

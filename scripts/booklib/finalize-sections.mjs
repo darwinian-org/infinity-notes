@@ -1,57 +1,131 @@
-// ABOUTME: Strips wiki-reserved chars from note names and resolves every [[link]] to a real note
-// ABOUTME: Usage: node finalize-sections.mjs <bookDir>  (rewrites sections/{concepts,threads}.json)
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import path from "node:path";
+// Resolve every canonical wikilink and relationship without silently dropping targets.
+// Usage: node finalize-sections.mjs <bookDir>
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const BOOK = process.argv[2];
-if (!BOOK) { console.error("usage: finalize-sections.mjs <bookDir>"); process.exit(2); }
-const BUILD = path.join(BOOK, "book-build");
-const strip = (s) => String(s).replace(/[#\[\]|%\\]/g, "").replace(/\s{2,}/g, " ").trim();
-
-const concepts = existsSync(path.join(BUILD, "sections", "concepts.json")) ? JSON.parse(readFileSync(path.join(BUILD, "sections", "concepts.json"), "utf8")) : [];
-const threads = existsSync(path.join(BUILD, "sections", "threads.json")) ? JSON.parse(readFileSync(path.join(BUILD, "sections", "threads.json"), "utf8")) : [];
-
-// canonical note-name set (names after stripping reserved chars)
-const names = new Set(["Welcome", "About"]);
-for (const c of concepts) names.add(strip(c.name));
-for (const t of threads) names.add(strip(t.name));
-const byLower = new Map([...names].map((n) => [n.toLowerCase(), n]));
-
-let dropped = 0, rewritten = 0;
-function resolve(target) {
-  const t = strip(target);
-  if (names.has(t)) return t;
-  const ci = byLower.get(t.toLowerCase());
-  if (ci) { if (ci !== t) rewritten++; return ci; }
-  const base = t.toLowerCase().replace(/['’]s$/, "").replace(/s$/, "");
-  const pm = byLower.get(base) || [...byLower.keys()].map((k) => [k, k.replace(/['’]s$/, "").replace(/s$/, "")]).find(([, b]) => b === base)?.[0];
-  if (pm) { rewritten++; return byLower.get(pm); }
-  return null;
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
 }
-// rewrite [[target|alias]] in free text: resolve target, else drop to plain text
-const fixText = (s) => String(s || "").replace(/\[\[([^\]]+)\]\]/g, (_, inner) => {
-  const [rawT, ...rest] = inner.split("|");
-  const alias = rest.join("|").trim();
-  const r = resolve(rawT);
-  if (r) return alias && alias.toLowerCase() !== r.toLowerCase() ? `[[${r}|${alias}]]` : `[[${r}]]`;
-  dropped++; return alias || strip(rawT);
-});
 
-for (const c of concepts) {
-  c.name = strip(c.name);
-  c.synthesis = fixText(c.synthesis);
-  c.why_it_matters = fixText(c.why_it_matters);
-  for (const e of (c.key_examples || [])) { e.label = strip(e.label); if (e.setup) e.setup = fixText(e.setup); }
+function sectionObject(value, file) {
+  if (!Array.isArray(value)) return value;
+  return file === "concepts.json"
+    ? { concepts: value, threads: [] }
+    : { concepts: [], threads: value };
 }
-for (const t of threads) {
-  t.name = strip(t.name);
-  if (t.parent) t.parent = resolve(t.parent) || strip(t.parent);
-  for (const p of (t.points || [])) {
-    p.label = strip(p.label);
-    p.text = fixText(p.text);
-    p.concept_links = (p.concept_links || []).map(resolve).filter(Boolean);
+
+export function finalizeSections(book) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const sectionsDirectory = join(buildDirectory, "sections");
+  const sections = [];
+  for (const file of ["concepts.json", "threads.json"]) {
+    const path = join(sectionsDirectory, file);
+    if (existsSync(path)) {
+      sections.push({ path, value: sectionObject(readJson(path), file) });
+    }
+  }
+  const inventoryPath = join(buildDirectory, "inventory.clean.json");
+  const inventory = existsSync(inventoryPath)
+    ? readJson(inventoryPath)
+    : { concepts: [], threads: [] };
+  const conceptNames = new Set((inventory.concepts ?? []).map((record) => record.name));
+  const threadNames = new Set((inventory.threads ?? []).map((record) => record.name));
+  for (const { value } of sections) {
+    for (const record of value.concepts ?? []) conceptNames.add(record.name);
+    for (const record of value.threads ?? []) threadNames.add(record.name);
+  }
+  const names = new Set(["Welcome", "About", ...conceptNames, ...threadNames]);
+  const byPortableName = new Map();
+  for (const name of names) {
+    const key = name.normalize("NFC").toLocaleLowerCase("und");
+    const previous = byPortableName.get(key);
+    if (previous && previous !== name) {
+      throw new Error(
+        `portable canonical-name collision between "${previous}" and "${name}"`,
+      );
+    }
+    byPortableName.set(key, name);
+  }
+  const unresolved = [];
+  const resolveName = (target, location, allowed = names, relationship = "link") => {
+    const trimmed = String(target ?? "").trim();
+    if (allowed.has(trimmed)) return trimmed;
+    const resolved = byPortableName.get(
+      trimmed.normalize("NFC").toLocaleLowerCase("und"),
+    );
+    if (resolved && allowed.has(resolved)) return resolved;
+    unresolved.push(`${location}: invalid ${relationship} [[${trimmed}]]`);
+    return trimmed;
+  };
+  const resolveLinks = (value, location) =>
+    String(value ?? "").replace(/\[\[([^\]\n]+)\]\]/gu, (_, inner) => {
+      const [target, ...aliasParts] = inner.split("|");
+      const resolved = resolveName(target, location);
+      const alias = aliasParts.join("|").trim();
+      return alias ? `[[${resolved}|${alias}]]` : `[[${resolved}]]`;
+    });
+
+  for (const { value } of sections) {
+    for (const concept of value.concepts ?? []) {
+      concept.synthesis = resolveLinks(concept.synthesis, concept.name);
+      concept.why_it_matters = resolveLinks(concept.why_it_matters, concept.name);
+      for (const example of concept.key_examples ?? []) {
+        example.setup = resolveLinks(example.setup, `${concept.name}/${example.label}`);
+      }
+    }
+    for (const thread of value.threads ?? []) {
+      if (thread.parent) {
+        thread.parent = resolveName(
+          thread.parent,
+          thread.name,
+          threadNames,
+          "thread parent",
+        );
+      }
+      if (thread.children) {
+        thread.children = thread.children.map((child) =>
+          resolveName(child, thread.name, threadNames, "thread child")
+        );
+      }
+      thread.claim = resolveLinks(thread.claim, thread.name);
+      for (const point of thread.points ?? []) {
+        point.text = resolveLinks(point.text, `${thread.name}/${point.label}`);
+        point.concept_links = (point.concept_links ?? []).map((target) =>
+          resolveName(
+            target,
+            `${thread.name}/${point.label}`,
+            conceptNames,
+            "concept link",
+          )
+        );
+      }
+    }
+  }
+  if (unresolved.length > 0) {
+    throw new Error(`unresolved canonical links:\n- ${unresolved.join("\n- ")}`);
+  }
+  for (const { path, value } of sections) {
+    writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+  }
+  return { files: sections.length, names: names.size };
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    if (!book || extra.length > 0) {
+      throw new Error("usage: node finalize-sections.mjs <bookDir>");
+    }
+    const result = finalizeSections(book);
+    console.log(`Finalized ${result.files} section files against ${result.names} names.`);
+  } catch (error) {
+    console.error(`finalize-sections: ${error.message}`);
+    process.exitCode = 1;
   }
 }
-writeFileSync(path.join(BUILD, "sections", "concepts.json"), JSON.stringify(concepts, null, 2) + "\n");
-writeFileSync(path.join(BUILD, "sections", "threads.json"), JSON.stringify(threads, null, 2) + "\n");
-console.log(`finalized: ${concepts.length} concepts, ${threads.length} threads; links rewritten:${rewritten} dropped-to-text:${dropped}`);
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

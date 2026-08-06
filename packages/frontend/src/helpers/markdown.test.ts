@@ -86,4 +86,16 @@ describe('markdownToTokens', () => {
       expect.objectContaining({type: 'text', text: '.'}),
     ])
   })
+
+  it('should separate a backlink target from its reader-facing alias', () => {
+    expect(inlineTokens('See [[threads/Root|Begin with the argument]].')).toEqual([
+      expect.objectContaining({type: 'text', text: 'See '}),
+      expect.objectContaining({
+        type: 'backlink',
+        path: 'threads/Root',
+        label: 'Begin with the argument',
+      }),
+      expect.objectContaining({type: 'text', text: '.'}),
+    ])
+  })
 })

@@ -1,60 +1,152 @@
-// ABOUTME: Generic: canonicalizes concept/thread names + writes book-config.json + inventory.clean.json
-// ABOUTME: Usage: node prepare-config.mjs <bookDir>  (reads book-build/inventory.json + source-manifest + meta.json)
-import { readFileSync, writeFileSync } from "node:fs";
-import path from "node:path";
+// Canonicalize approved inventory records into the current book generator config.
+// Usage: node prepare-config.mjs <bookDir>
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const BOOK = process.argv[2];
-if (!BOOK) { console.error("usage: prepare-config.mjs <bookDir>"); process.exit(2); }
-const BUILD = path.join(BOOK, "book-build");
-const inv = JSON.parse(readFileSync(path.join(BUILD, "inventory.json"), "utf8"));
-const manifest = JSON.parse(readFileSync(path.join(BUILD, "source-manifest.json"), "utf8"));
-const meta = JSON.parse(readFileSync(path.join(BOOK, "meta.json"), "utf8"));
+const RESERVED = new Set(["about", "welcome"]);
 
-const toAscii = (s) => s.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-");
-function clean(name) {
-  let n = toAscii(name);
-  n = n.replace(/\s*\([^)]*\)/g, "");     // drop parentheticals
-  n = n.replace(/\s*\/\s*/g, " and ");    // slashes illegal in paths
-  n = n.replace(/[:]/g, " -");            // colons awkward in URLs/keys
-  n = n.replace(/[*?"<>|#\[\]%\\]/g, ""); // # [ ] | % \ are reserved by wiki-link parser / R2 keys
-  n = n.replace(/\s+/g, " ").trim();
-  return n;
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
 }
 
-const flag = [];
-const UNSAFE = /[\/:*?"<>|]/;
-const concepts = inv.concept_inventory.map((c) => {
-  const name = clean(c.name);
-  if (UNSAFE.test(name)) flag.push(`CONCEPT unsafe: ${name}`);
-  return { name, description: c.description, chapters: c.chapters, notes: c.notes ?? "" };
-});
-const threads = inv.thread_skeleton.map((t) => {
-  const name = clean(t.name);
-  if (UNSAFE.test(name)) flag.push(`THREAD unsafe: ${name}`);
-  return { name, claim: t.claim, parent: t.parent ? clean(t.parent) : null, chapters: t.chapters };
-});
-
-const seen = new Map();
-for (const x of [...concepts, ...threads]) {
-  const k = x.name.toLowerCase();
-  if (seen.has(k)) flag.push(`DUPLICATE: ${x.name} <-> ${seen.get(k)}`);
-  else seen.set(k, x.name);
+function cleanName(value) {
+  return String(value ?? "")
+    .replace(/[‘’ʼ]/gu, "'")
+    .replace(/[“”]/gu, '"')
+    .replace(/[–—]/gu, "-")
+    .replace(/\s*\/\s*/gu, " and ")
+    .replace(/:/gu, " -")
+    .replace(/[*?"<>|#\[\]%\\]/gu, "")
+    .replace(/\s+/gu, " ")
+    .trim();
 }
-const threadNames = new Set(threads.map((t) => t.name));
-for (const t of threads) if (t.parent && !threadNames.has(t.parent)) flag.push(`parent missing: ${t.name} -> ${t.parent}`);
-const roots = threads.filter((t) => !t.parent);
-if (roots.length !== 1) flag.push(`expected 1 root thread, found ${roots.length}: ${roots.map((r) => r.name).join(" | ")}`);
 
-const labels = {}, sourceFiles = {};
-for (const f of manifest.files) { labels[f.chapter_index] = f.title; sourceFiles[f.chapter_index] = f.path; }
+function chapters(record) {
+  return record.source_chapters ?? record.chapters ?? [];
+}
 
-const config = {
-  meta: { ...meta, language: "en" },
-  root_thread: roots.length ? roots[0].name : clean(inv.root_thread || ""),
-  labels, sourceFiles,
-  bookDir: BOOK, sectionsDir: path.join(BUILD, "sections"), sourceRoot: manifest.source_root,
-};
-writeFileSync(path.join(BUILD, "inventory.clean.json"), JSON.stringify({ root_thread: config.root_thread, concepts, threads }, null, 2) + "\n");
-writeFileSync(path.join(BUILD, "book-config.json"), JSON.stringify(config, null, 2) + "\n");
-console.log(`concepts:${concepts.length} threads:${threads.length} root:"${config.root_thread}"`);
-console.log(flag.length ? "FLAGS:\n" + flag.join("\n") : "clean — link/filename safe, tree valid");
+export function prepareConfig(book) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const inventory = readJson(join(buildDirectory, "inventory.json"));
+  const manifestPath = join(buildDirectory, "source-manifest.json");
+  const manifest = readJson(manifestPath);
+  const meta = readJson(join(bookDirectory, "meta.json"));
+
+  const concepts = (inventory.concept_inventory ?? []).map((record) => ({
+    ...record,
+    name: cleanName(record.name),
+    chapters: chapters(record),
+    source_chapters: chapters(record),
+  }));
+  const threads = (inventory.thread_skeleton ?? []).map((record) => ({
+    ...record,
+    name: cleanName(record.name),
+    parent: record.parent ? cleanName(record.parent) : null,
+    chapters: chapters(record),
+    source_chapters: chapters(record),
+  }));
+
+  const names = new Map();
+  for (const record of [...concepts, ...threads]) {
+    if (!record.name) throw new Error("inventory contains an empty note name");
+    const key = record.name.normalize("NFC").toLocaleLowerCase("und");
+    if (RESERVED.has(key)) {
+      throw new Error(`inventory note name "${record.name}" is reserved`);
+    }
+    const previous = names.get(key);
+    if (previous) {
+      throw new Error(
+        `portable inventory collision between "${previous}" and "${record.name}"`,
+      );
+    }
+    names.set(key, record.name);
+  }
+  const threadNames = new Set(threads.map((thread) => thread.name));
+  for (const thread of threads) {
+    if (thread.parent && !threadNames.has(thread.parent)) {
+      throw new Error(`missing parent for "${thread.name}": ${thread.parent}`);
+    }
+  }
+  const roots = threads.filter((thread) => !thread.parent);
+  if (roots.length !== 1) {
+    throw new Error(`expected exactly one root thread, found ${roots.length}`);
+  }
+
+  const labels = {};
+  const sourceFiles = {};
+  for (const file of manifest.files ?? []) {
+    labels[file.chapter_index] = file.title;
+    sourceFiles[file.chapter_index] = file.path;
+  }
+  const root = roots[0];
+  const topThreads = threads.filter((thread) => thread.parent === root.name);
+  const pathThreads = [root, ...topThreads];
+  const config = {
+    meta: { ...meta, language: meta.language ?? "en" },
+    root_thread: root.name,
+    labels,
+    sourceFiles,
+    bookDir: bookDirectory,
+    sectionsDir: join(buildDirectory, "sections"),
+    sourceRoot: manifest.source_root,
+    source_manifest: manifestPath,
+    ...(existsSync(join(bookDirectory, "image-manifest.json"))
+      ? { image_manifest: join(bookDirectory, "image-manifest.json") }
+      : {}),
+    validation_report: join(buildDirectory, "validation-report.json"),
+    welcome: {
+      summary: [
+        meta.description,
+        "These notes reconstruct the source as an interconnected graph of concepts and arguments.",
+      ].filter(Boolean),
+      reading_paths: pathThreads.map((thread, index) => ({
+        label: index === 0 ? "Central thesis" : thread.name,
+        items: [{
+          thread: thread.name,
+          description: String(thread.claim ?? "").trim(),
+        }],
+      })),
+    },
+    about: {
+      source_citation: `*${meta.title}* by ${(meta.authors ?? []).join(", ")}.`,
+      method:
+        "Mapped in two passes from a frozen source; generated records retain exact evidence and validation provenance.",
+    },
+  };
+  const cleanInventory = {
+    root_thread: root.name,
+    concepts,
+    threads,
+  };
+  writeFileSync(
+    join(buildDirectory, "inventory.clean.json"),
+    `${JSON.stringify(cleanInventory, null, 2)}\n`,
+  );
+  writeFileSync(
+    join(buildDirectory, "book-config.json"),
+    `${JSON.stringify(config, null, 2)}\n`,
+  );
+  return { config, inventory: cleanInventory };
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    if (!book || extra.length > 0) {
+      throw new Error("usage: node prepare-config.mjs <bookDir>");
+    }
+    const result = prepareConfig(book);
+    console.log(
+      `Prepared ${result.inventory.concepts.length} concepts and ${result.inventory.threads.length} threads with root "${result.config.root_thread}".`,
+    );
+  } catch (error) {
+    console.error(`prepare-config: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

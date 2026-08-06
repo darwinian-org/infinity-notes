@@ -1,19 +1,24 @@
 // ABOUTME: Typographic book cover and horizontally-scrollable themed row (drag + arrows).
 // ABOUTME: Suppresses click-after-drag so dragging a row never accidentally opens a book.
 
-import {useCallback, useRef} from 'react'
-import type {EnrichedBook} from '../../data/book-enrichment'
+import {useCallback, useRef, useState} from 'react'
+import type {
+  EnrichedBook,
+  PresentationBook,
+} from '../../data/book-enrichment'
+import {assetUrl} from '../../helpers/asset-url'
 
 export const coverFaceColor = (hue: number): string =>
   `oklch(0.5 0.135 ${hue})`
 
 interface CoverProps {
-  book: EnrichedBook
+  book: PresentationBook
   hue: number
   clusterShort: string
   width?: number
   height?: number
   onOpen: (book: EnrichedBook) => void
+  onSelectEdition?: (bookId: string) => void
 }
 
 export const BookCover: React.FC<CoverProps> = ({
@@ -23,51 +28,103 @@ export const BookCover: React.FC<CoverProps> = ({
   width = 172,
   height = 250,
   onOpen,
+  onSelectEdition,
 }) => {
   const titleSize = Math.round(width * 0.155)
   const authorSize = Math.round(width * 0.083)
+  const [coverFailed, setCoverFailed] = useState(false)
+  const showCoverImage = Boolean(book.coverImage) && !coverFailed
   return (
-    <button
-      className="feed-cover"
-      style={{width}}
-      onClick={() => onOpen(book)}
-      aria-label={`Open ${book.title}`}
-    >
-      <div
-        className="feed-cover-face"
-        style={{width, height, background: coverFaceColor(hue)}}
+    <div className="feed-cover-card" style={{width}}>
+      <button
+        className="feed-cover"
+        style={{width}}
+        onClick={() => onOpen(book)}
+        aria-label={`Open ${book.title}`}
       >
-        <div className="feed-cover-frame" />
-        <div className="feed-cover-inner">
-          <div className="feed-cover-tag">{clusterShort}</div>
-          <div className="feed-cover-title" style={{fontSize: titleSize}}>
-            {book.title}
-          </div>
-          <div className="feed-cover-author" style={{fontSize: authorSize}}>
-            {book.authors.join(', ')}
-          </div>
-          {book.year ? <div className="feed-cover-year">{book.year}</div> : null}
-        </div>
-        {book.essence ? (
-          <div className="feed-cover-essence">
-            <div>
-              <p>&ldquo;{book.essence}&rdquo;</p>
-              <span className="feed-cover-open">Open the belief →</span>
+        <div
+          className="feed-cover-face"
+          style={{width, height, background: coverFaceColor(hue)}}
+        >
+          {showCoverImage ? (
+            <>
+              <img
+                className="feed-cover-image"
+                src={assetUrl(book.id, book.coverImage!)}
+                alt={`Cover of ${book.title}`}
+                onError={() => setCoverFailed(true)}
+              />
+              <div className="feed-cover-image-lockup">
+                <div className="feed-cover-image-title">{book.title}</div>
+                <div className="feed-cover-image-author">
+                  {book.authors.join(', ')}
+                </div>
+                {book.year ? (
+                  <div className="feed-cover-image-year">{book.year}</div>
+                ) : null}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="feed-cover-frame" />
+              <div className="feed-cover-inner">
+                <div className="feed-cover-tag">{clusterShort}</div>
+                <div className="feed-cover-title" style={{fontSize: titleSize}}>
+                  {book.title}
+                </div>
+                <div className="feed-cover-author" style={{fontSize: authorSize}}>
+                  {book.authors.join(', ')}
+                </div>
+                {book.year ? (
+                  <div className="feed-cover-year">{book.year}</div>
+                ) : null}
+              </div>
+            </>
+          )}
+          {book.essence ? (
+            <div className="feed-cover-essence">
+              <div>
+                <p>&ldquo;{book.essence}&rdquo;</p>
+                <span className="feed-cover-open">Open the belief →</span>
+              </div>
             </div>
-          </div>
-        ) : null}
-      </div>
-    </button>
+          ) : null}
+        </div>
+      </button>
+      {book.editions?.length && onSelectEdition ? (
+        <div
+          className="feed-edition-pills"
+          aria-label={`${book.title} languages`}
+        >
+          {book.editions.map((edition) => (
+            <button
+              key={edition.bookId}
+              className="feed-edition-pill"
+              aria-label={`${edition.label} edition`}
+              aria-pressed={edition.bookId === book.id}
+              onClick={(event) => {
+                event.stopPropagation()
+                onSelectEdition(edition.bookId)
+              }}
+              type="button"
+            >
+              {edition.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
   )
 }
 
 interface RowProps {
   label: string
   blurb?: string
-  books: EnrichedBook[]
+  books: PresentationBook[]
   hueOf: (book: EnrichedBook) => number
   shortOf: (book: EnrichedBook) => string
   onOpen: (book: EnrichedBook) => void
+  onSelectEdition?: (bookId: string) => void
 }
 
 export const ClusterRow: React.FC<RowProps> = ({
@@ -77,6 +134,7 @@ export const ClusterRow: React.FC<RowProps> = ({
   hueOf,
   shortOf,
   onOpen,
+  onSelectEdition,
 }) => {
   const scRef = useRef<HTMLDivElement>(null)
   const movedRef = useRef(false)
@@ -156,6 +214,7 @@ export const ClusterRow: React.FC<RowProps> = ({
               hue={hueOf(b)}
               clusterShort={shortOf(b)}
               onOpen={onOpen}
+              onSelectEdition={onSelectEdition}
             />
           ))}
         </div>

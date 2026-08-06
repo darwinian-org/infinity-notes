@@ -1,29 +1,58 @@
-// ABOUTME: Generic: checks [[wiki-link]] resolution + reachability from Welcome
-// ABOUTME: Usage: node link-check.mjs <bookDir>
-import { readdirSync, readFileSync, existsSync } from "node:fs";
-import path from "node:path";
+// Characterize the generated graph through the current hardened note validator.
+// Usage: node link-check.mjs <bookDir>
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { validateBook } from "../book-rewrite/validate-notes.mjs";
 
-const BOOK = process.argv[2];
-if (!BOOK) { console.error("usage: link-check.mjs <bookDir>"); process.exit(2); }
-const NOTES = path.join(BOOK, "notes");
-function walk(dir, skip = new Set()) {
-  const out = [];
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory()) { if (!skip.has(e.name)) out.push(...walk(path.join(dir, e.name), skip)); }
-    else if (e.name.endsWith(".md")) out.push(path.join(dir, e.name));
-  }
-  return out;
+export function checkLinks(book) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const config = JSON.parse(
+    readFileSync(join(buildDirectory, "book-config.json"), "utf8"),
+  );
+  const sourceManifest = resolve(
+    config.source_manifest ?? join(buildDirectory, "source-manifest.json"),
+  );
+  const imageManifestPath = resolve(
+    config.image_manifest ?? join(bookDirectory, "image-manifest.json"),
+  );
+  const report = validateBook({
+    book: bookDirectory,
+    manifest: sourceManifest,
+    ...(existsSync(imageManifestPath)
+      ? { "image-manifest": imageManifestPath }
+      : {}),
+    language: config.meta?.language ?? "en",
+  });
+  const reportPath = join(buildDirectory, "link-check-report.json");
+  mkdirSync(dirname(reportPath), { recursive: true });
+  writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+  return { report, reportPath };
 }
-const base = (f) => path.basename(f, ".md");
-const files = walk(NOTES, new Set(["source"]));
-const names = new Set(files.map(base));
-if (existsSync(path.join(NOTES, "source"))) for (const f of walk(path.join(NOTES, "source"))) names.add(base(f));
-const linksOf = (t) => [...t.matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => m[1].split(/[|#]/)[0].trim());
-const broken = [], graph = new Map();
-for (const f of files) { const t = readFileSync(f, "utf8"); const tg = linksOf(t); graph.set(base(f), tg); for (const x of tg) if (!names.has(x)) broken.push(`${path.relative(BOOK, f)} -> [[${x}]]`); }
-const seen = new Set(["Welcome"]); const q = ["Welcome"];
-while (q.length) { const n = q.shift(); for (const t of graph.get(n) || []) if (names.has(t) && !seen.has(t)) { seen.add(t); q.push(t); } }
-const orphans = [...names].filter((n) => !seen.has(n) && !/^\d/.test(n));
-console.log(`notes:${files.length} names:${names.size} broken:${broken.length} orphans:${orphans.length}`);
-for (const b of broken.slice(0, 40)) console.log("  BROKEN " + b);
-for (const o of orphans.slice(0, 60)) console.log("  ORPHAN " + o);
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    if (!book || extra.length > 0) {
+      throw new Error("usage: node link-check.mjs <bookDir>");
+    }
+    const { report } = checkLinks(book);
+    console.log(
+      `Graph links resolved:${report.link_counts.resolved} unresolved:${report.link_counts.unresolved}; errors:${report.errors.length}.`,
+    );
+    if (report.errors.length > 0) {
+      for (const error of report.errors) {
+        console.error(`- ${error.code}: ${error.message}`);
+      }
+      process.exitCode = 1;
+    }
+  } catch (error) {
+    console.error(`link-check: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

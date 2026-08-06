@@ -1,30 +1,104 @@
-// ABOUTME: Strips wiki-link-reserved chars (# [ ] |) from note names + inline [[links]] in sections
-// ABOUTME: Usage: node normalize-sections.mjs <bookDir>  (rewrites sections/{concepts,threads}.json)
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import path from "node:path";
+// Normalize path/wiki-reserved characters without discarding evidence or link aliases.
+// Usage: node normalize-sections.mjs <bookDir>
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const BOOK = process.argv[2];
-if (!BOOK) { console.error("usage: normalize-sections.mjs <bookDir>"); process.exit(2); }
-const BUILD = path.join(BOOK, "book-build");
-const norm = (s) => String(s).replace(/[#\[\]|]/g, "").replace(/\s{2,}/g, " ").trim();
-const fixLinks = (s) => String(s || "").replace(/\[\[([^\]]+)\]\]/g, (_, inner) => `[[${norm(inner)}]]`);
+const RESERVED = new Set(["about", "welcome"]);
 
-let changed = 0;
-for (const kind of ["concepts", "threads"]) {
-  const f = path.join(BUILD, "sections", `${kind}.json`);
-  if (!existsSync(f)) continue;
-  const data = JSON.parse(readFileSync(f, "utf8"));
-  for (const item of data) {
-    if (item.name !== norm(item.name)) changed++;
-    item.name = norm(item.name);
-    if (item.parent) item.parent = norm(item.parent);
-    if (Array.isArray(item.concept_links)) item.concept_links = item.concept_links.map(norm);
-    if (typeof item.synthesis === "string") item.synthesis = fixLinks(item.synthesis);
-    if (typeof item.why_it_matters === "string") item.why_it_matters = fixLinks(item.why_it_matters);
-    if (Array.isArray(item.points)) for (const p of item.points) { p.label = norm(p.label); p.text = fixLinks(p.text); if (Array.isArray(p.concept_links)) p.concept_links = p.concept_links.map(norm); }
-    if (Array.isArray(item.key_examples)) for (const e of item.key_examples) { e.label = norm(e.label); if (e.setup) e.setup = fixLinks(e.setup); }
-  }
-  writeFileSync(f, JSON.stringify(data, null, 2) + "\n");
-  console.log(`${kind}: normalized (${data.length} items)`);
+function normalizeName(value) {
+  return String(value ?? "")
+    .replace(/\s*\/\s*/gu, " and ")
+    .replace(/[:*?"<>|#\[\]%\\]/gu, "")
+    .replace(/\s+/gu, " ")
+    .trim();
 }
-console.log(`names changed: ${changed}`);
+
+function normalizeLinks(value) {
+  return String(value ?? "").replace(/\[\[([^\]\n]+)\]\]/gu, (_, inner) => {
+    const [target, ...aliasParts] = inner.split("|");
+    const canonicalTarget = normalizeName(target);
+    const alias = aliasParts.join("|").trim();
+    return alias
+      ? `[[${canonicalTarget}|${alias}]]`
+      : `[[${canonicalTarget}]]`;
+  });
+}
+
+function sectionObject(value, file) {
+  if (!Array.isArray(value)) return value;
+  if (file === "concepts.json") return { concepts: value, threads: [] };
+  if (file === "threads.json") return { concepts: [], threads: value };
+  throw new Error(`legacy array section "${file}" has no declared record kind`);
+}
+
+export function normalizeSections(book) {
+  const sectionsDirectory = join(resolve(book), "book-build", "sections");
+  const pending = [];
+  const seen = new Map();
+  for (const file of ["concepts.json", "threads.json"]) {
+    const path = join(sectionsDirectory, file);
+    if (!existsSync(path)) continue;
+    const section = sectionObject(JSON.parse(readFileSync(path, "utf8")), file);
+    for (const concept of section.concepts ?? []) {
+      concept.name = normalizeName(concept.name);
+      concept.synthesis = normalizeLinks(concept.synthesis);
+      concept.why_it_matters = normalizeLinks(concept.why_it_matters);
+      for (const example of concept.key_examples ?? []) {
+        example.label = normalizeName(example.label);
+        example.setup = normalizeLinks(example.setup);
+      }
+    }
+    for (const thread of section.threads ?? []) {
+      thread.name = normalizeName(thread.name);
+      if (thread.parent) thread.parent = normalizeName(thread.parent);
+      if (thread.children) thread.children = thread.children.map(normalizeName);
+      thread.claim = normalizeLinks(thread.claim);
+      for (const point of thread.points ?? []) {
+        point.label = normalizeName(point.label);
+        point.text = normalizeLinks(point.text);
+        point.concept_links = (point.concept_links ?? []).map(normalizeName);
+      }
+    }
+    for (const record of [
+      ...(section.concepts ?? []),
+      ...(section.threads ?? []),
+    ]) {
+      if (!record.name) throw new Error(`${file} contains an empty note name`);
+      const key = record.name.normalize("NFC").toLocaleLowerCase("und");
+      if (RESERVED.has(key)) {
+        throw new Error(`note name "${record.name}" is reserved`);
+      }
+      const previous = seen.get(key);
+      if (previous) {
+        throw new Error(
+          `portable note-name collision between "${previous}" and "${record.name}"`,
+        );
+      }
+      seen.set(key, record.name);
+    }
+    pending.push({ path, section });
+  }
+  for (const { path, section } of pending) {
+    writeFileSync(path, `${JSON.stringify(section, null, 2)}\n`);
+  }
+  return { files: pending.length, notes: seen.size };
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    if (!book || extra.length > 0) {
+      throw new Error("usage: node normalize-sections.mjs <bookDir>");
+    }
+    const result = normalizeSections(book);
+    console.log(`Normalized ${result.notes} note records across ${result.files} files.`);
+  } catch (error) {
+    console.error(`normalize-sections: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

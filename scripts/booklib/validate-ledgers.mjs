@@ -1,0 +1,705 @@
+// Validate source mapping, editorial ledgers, adaptive graph depth, visuals, and Welcome paths.
+// Usage: node validate-ledgers.mjs --book <bookDir> [--release] [--report <path>]
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { isAbsolute, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SHA256 = /^[a-f0-9]{64}$/u;
+const REQUIRED_FILES = {
+  sourceManifest: "source-manifest.json",
+  sourceUnitMap: "source-unit-map.json",
+  coverageLedger: "coverage-ledger.json",
+  claimLedger: "claim-ledger.json",
+  threadSkeleton: "thread-skeleton.json",
+  visualInventory: "visual-inventory.json",
+  bookProfile: "book-profile.json",
+  bookConfig: "book-config.json",
+};
+const REVIEW_HASH_KEYS = [
+  "source_manifest",
+  "source_unit_map",
+  "coverage_ledger",
+  "claim_ledger",
+  "thread_skeleton",
+  "visual_inventory",
+  "image_manifest",
+  "profile_fingerprint",
+];
+const PUBLICATION_SCOPE = {
+  source_visual: "source_visual_publication",
+  derived_diagram: "derived_diagram_publication",
+};
+
+function record(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function nonBlank(value) {
+  return typeof value === "string" && Boolean(value.trim());
+}
+
+function meaningful(value) {
+  return nonBlank(value) && !/^(?:unknown|pending|tbd|todo|placeholder|none|n\/?a)$/iu.test(value.trim());
+}
+
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!record(value)) return value;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]));
+}
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function hashObject(value) {
+  return sha256(JSON.stringify(canonical(value)));
+}
+
+function planningCore(profile) {
+  if (!record(profile)) return {};
+  const core = Object.fromEntries(Object.entries(profile).filter(([key]) =>
+    !["profile_fingerprint", "editorial_approval", "independent_approval"].includes(key)
+  ));
+  if (record(core.thread_exception)) {
+    core.thread_exception = Object.fromEntries(
+      Object.entries(core.thread_exception).filter(([key]) => key !== "independent_approval"),
+    );
+  }
+  return core;
+}
+
+function duplicateValues(values) {
+  const seen = new Set();
+  const duplicates = new Set();
+  for (const value of values) {
+    if (seen.has(value)) duplicates.add(value);
+    seen.add(value);
+  }
+  return [...duplicates].sort();
+}
+
+function approvalTime(value) {
+  if (!nonBlank(value)) return null;
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? time : null;
+}
+
+function parseArgs(argv) {
+  const options = { release: false };
+  const seen = new Set();
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (token === "--release") {
+      if (seen.has(token)) throw new Error("duplicate --release flag");
+      seen.add(token);
+      options.release = true;
+      continue;
+    }
+    if (token === "--book" || token === "--report") {
+      if (seen.has(token)) throw new Error(`duplicate ${token} option`);
+      const value = argv[index + 1];
+      if (!value || value.startsWith("--")) throw new Error(`${token} requires a value`);
+      seen.add(token);
+      options[token.slice(2)] = value;
+      index += 1;
+      continue;
+    }
+    throw new Error(`unknown option ${token}`);
+  }
+  if (!options.book) {
+    throw new Error("usage: node validate-ledgers.mjs --book <bookDir> [--release] [--report <path>]");
+  }
+  return options;
+}
+
+function loadJson(path, label, errors) {
+  if (!existsSync(path)) {
+    errors.push(`${label}: required artifact is missing (${path})`);
+    return { value: null, bytes: null, sha256: null };
+  }
+  let bytes;
+  try {
+    bytes = readFileSync(path);
+  } catch (error) {
+    errors.push(`${label}: artifact is unreadable (${error.message})`);
+    return { value: null, bytes: null, sha256: null };
+  }
+  let value;
+  try {
+    value = JSON.parse(bytes.toString("utf8"));
+  } catch (error) {
+    errors.push(`${label}: artifact is not valid JSON (${error.message})`);
+    return { value: null, bytes, sha256: sha256(bytes) };
+  }
+  if (!record(value)) errors.push(`${label}: artifact must be a JSON object`);
+  return { value: record(value) ? value : null, bytes, sha256: sha256(bytes) };
+}
+
+function requireSchemaOne(value, label, errors) {
+  if (value?.schema_version !== 1) errors.push(`${label}: schema_version must be exact numeric 1`);
+}
+
+function requireHashBinding(value, label, sourceHash, fingerprint, errors) {
+  if (value?.source_manifest_sha256 !== sourceHash) {
+    errors.push(`${label}: source manifest hash drift; expected ${sourceHash}`);
+  }
+  if (value?.source_fingerprint !== fingerprint) {
+    errors.push(`${label}: source fingerprint mismatch; expected ${fingerprint}`);
+  }
+}
+
+function validateApproval(approval, label, {
+  errors,
+  release,
+  differentFrom,
+  notBefore,
+  expectedHashes,
+  requireMethod,
+}) {
+  if (!release && (approval === null || approval === undefined || approval?.status === "pending")) return;
+  if (!record(approval)) {
+    errors.push(`${label}: approval object is required`);
+    return;
+  }
+  if (approval.status !== "approved") errors.push(`${label}: status must be approved`);
+  if (!record(approval.reviewer) || !meaningful(approval.reviewer.identity) || !meaningful(approval.reviewer.role)) {
+    errors.push(`${label}: reviewer identity and role are required`);
+  }
+  if (differentFrom && approval.reviewer?.identity === differentFrom) {
+    errors.push(`${label}: independent reviewer must be different from the lead/editorial author`);
+  }
+  const reviewedAt = approvalTime(approval.reviewed_at);
+  if (reviewedAt === null || reviewedAt > Date.now()) {
+    errors.push(`${label}: reviewed_at must be a valid non-future timestamp`);
+  } else if (notBefore && reviewedAt < notBefore) {
+    errors.push(`${label}: approval is stale relative to the reviewed artifacts`);
+  }
+  if (!meaningful(approval.rationale)) errors.push(`${label}: a meaningful rationale is required`);
+  if (requireMethod && approval.method !== "human_editorial_review") {
+    errors.push(`${label}: semantic distinctness must be reviewed by signed human_editorial_review evidence`);
+  }
+  if (expectedHashes) {
+    if (!record(approval.reviewed_artifact_hashes)) {
+      errors.push(`${label}: reviewed_artifact_hashes are required`);
+    } else {
+      for (const key of REVIEW_HASH_KEYS) {
+        if (approval.reviewed_artifact_hashes[key] !== expectedHashes[key]) {
+          errors.push(`${label}: ${key.replaceAll("_", " ")} hash mismatch`);
+        }
+      }
+      for (const key of Object.keys(approval.reviewed_artifact_hashes)) {
+        if (!REVIEW_HASH_KEYS.includes(key)) errors.push(`${label}: unknown reviewed artifact hash ${key}`);
+      }
+    }
+  }
+}
+
+function validateSourceUnits({ sourceManifest, sourceUnitMap, coverageLedger, errors }) {
+  const manifestUnits = Array.isArray(sourceManifest?.files) ? sourceManifest.files : [];
+  if (sourceManifest?.schema_version !== 2 || sourceManifest?.stage !== "finalized") {
+    errors.push("source manifest: exact schema v2 finalized source is required");
+  }
+  if (!SHA256.test(sourceManifest?.corpus_sha256 ?? "")) {
+    errors.push("source manifest: corpus_sha256 must be a lowercase SHA-256 digest");
+  }
+  const manifestIds = manifestUnits.map((unit) => unit?.source_unit_id);
+  for (const duplicate of duplicateValues(manifestIds)) errors.push(`source manifest: duplicate source unit ${duplicate}`);
+
+  requireSchemaOne(sourceUnitMap, "source-unit-map.json", errors);
+  const mapped = Array.isArray(sourceUnitMap?.units) ? sourceUnitMap.units : [];
+  const mappedIds = mapped.map((unit) => unit?.source_unit_id);
+  for (const duplicate of duplicateValues(mappedIds)) errors.push(`source-unit-map.json: duplicate source unit ${duplicate}`);
+  for (const id of manifestIds) {
+    if (!mappedIds.includes(id)) errors.push(`source-unit-map.json: missing source unit ${id}`);
+  }
+  for (const id of mappedIds) {
+    if (!manifestIds.includes(id)) errors.push(`source-unit-map.json: unknown source unit ${id}`);
+  }
+  const manifestById = new Map(manifestUnits.map((unit) => [unit.source_unit_id, unit]));
+  for (const unit of mapped) {
+    const expected = manifestById.get(unit?.source_unit_id);
+    if (!expected) continue;
+    if (unit.path !== expected.path || unit.order !== expected.order || unit.classification !== expected.classification) {
+      errors.push(`source-unit-map.json: identity drift for source unit ${unit.source_unit_id}`);
+    }
+    for (const field of ["heading", "synopsis", "role"]) {
+      if (!meaningful(unit[field])) errors.push(`source-unit-map.json: ${unit.source_unit_id} requires meaningful ${field}`);
+    }
+    if (!Array.isArray(unit.visual_references) || !Array.isArray(unit.cross_unit_relationships)) {
+      errors.push(`source-unit-map.json: ${unit.source_unit_id} requires visual_references and cross_unit_relationships arrays`);
+    }
+    if (!meaningful(unit.mapping_status)) errors.push(`source-unit-map.json: ${unit.source_unit_id} requires mapping_status`);
+  }
+
+  requireSchemaOne(coverageLedger, "coverage-ledger.json", errors);
+  const coverage = Array.isArray(coverageLedger?.units) ? coverageLedger.units : [];
+  const coverageIds = coverage.map((unit) => unit?.source_unit_id);
+  for (const duplicate of duplicateValues(coverageIds)) errors.push(`coverage-ledger.json: duplicate source unit ${duplicate}`);
+  for (const id of manifestIds) {
+    if (!coverageIds.includes(id)) errors.push(`coverage-ledger.json: missing source unit ${id}`);
+  }
+  for (const id of coverageIds) {
+    if (!manifestIds.includes(id)) errors.push(`coverage-ledger.json: unknown source unit ${id}`);
+  }
+  for (const unit of coverage) {
+    for (const field of ["concepts", "claim_ids", "reasoning", "qualifications", "objections", "examples", "evidence", "note_coverage", "exclusions", "gaps"]) {
+      if (!Array.isArray(unit?.[field])) errors.push(`coverage-ledger.json: ${unit?.source_unit_id} ${field} must be an array`);
+    }
+    for (const exclusion of unit?.exclusions ?? []) {
+      if (!record(exclusion) || !meaningful(exclusion.reason) || !meaningful(exclusion.disposition)) {
+        errors.push(`coverage-ledger.json: ${unit.source_unit_id} has an unreasoned exclusion`);
+      }
+    }
+    if (unit.review_status !== "independently_reviewed") {
+      errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be independently_reviewed`);
+    }
+  }
+  return { manifestIds, mappedIds, coverage };
+}
+
+function validateClaims({ claimLedger, coverage, manifestIds, release, errors }) {
+  requireSchemaOne(claimLedger, "claim-ledger.json", errors);
+  const claims = Array.isArray(claimLedger?.claims) ? claimLedger.claims : [];
+  const claimIds = claims.map((claim) => claim?.claim_id);
+  for (const duplicate of duplicateValues(claimIds)) errors.push(`claim-ledger.json: duplicate claim ID ${duplicate}`);
+  const normalizedClaims = new Map();
+  for (const claim of claims) {
+    const label = claim?.claim_id || "unnamed claim";
+    if (!meaningful(claim?.claim_id)) errors.push("claim-ledger.json: missing claim ID");
+    if (!meaningful(claim?.canonical_claim)) {
+      errors.push(`claim-ledger.json: ${label} requires a canonical claim`);
+    } else {
+      const key = claim.canonical_claim.normalize("NFC").toLocaleLowerCase("und").replace(/\s+/gu, " ").trim();
+      const previous = normalizedClaims.get(key);
+      if (previous) errors.push(`claim-ledger.json: duplicate canonical claim ${label} duplicates ${previous}`);
+      normalizedClaims.set(key, label);
+    }
+    if (!Array.isArray(claim?.evidence) || claim.evidence.length === 0) {
+      errors.push(`claim-ledger.json: ${label} requires valid source evidence`);
+    }
+    for (const evidence of claim?.evidence ?? []) {
+      if (!manifestIds.includes(evidence?.source_unit_id) || !meaningful(evidence?.locator)) {
+        errors.push(`claim-ledger.json: ${label} has invalid evidence source unit or locator`);
+      }
+    }
+    for (const field of ["qualifications", "reasoning_steps", "concepts"]) {
+      if (!Array.isArray(claim?.[field])) errors.push(`claim-ledger.json: ${label} ${field} must be an array`);
+    }
+    if (!Array.isArray(claim?.reasoning_steps) || claim.reasoning_steps.length < 2) {
+      errors.push(`claim-ledger.json: ${label} needs at least two reasoning steps`);
+    }
+    if (!meaningful(claim?.distinction_from_neighbors)) errors.push(`claim-ledger.json: ${label} requires reviewed distinction from neighbors`);
+    if (!["accepted", "merged", "rejected", "deferred"].includes(claim?.disposition)) {
+      errors.push(`claim-ledger.json: ${label} has invalid disposition`);
+    }
+    const form = claim?.editorial_form_review;
+    if (!record(form) || !["claim", "topic_or_chapter_placeholder"].includes(form.candidate_shape) || !meaningful(form.rationale)) {
+      errors.push(`claim-ledger.json: ${label} needs explicit editorial form disposition`);
+    } else if (form.candidate_shape === "topic_or_chapter_placeholder" && !["merged", "rejected", "deferred"].includes(form.disposition)) {
+      errors.push(`claim-ledger.json: ${label} topic/chapter-shaped placeholder needs an explicit non-accepted editorial disposition`);
+    } else if (form.disposition !== claim.disposition) {
+      errors.push(`claim-ledger.json: ${label} editorial form disposition must match claim disposition`);
+    }
+    validateApproval(claim?.independent_review_outcome, `claim-ledger.json: ${label} independent review`, {
+      errors, release, differentFrom: null, notBefore: null,
+    });
+  }
+
+  const known = new Set(claimIds);
+  const covered = [];
+  for (const unit of coverage) {
+    for (const id of unit?.claim_ids ?? []) {
+      if (!known.has(id)) errors.push(`coverage-ledger.json: ${unit.source_unit_id} references unknown claim ID ${id}`);
+      covered.push(id);
+    }
+    for (const duplicate of duplicateValues(unit?.claim_ids ?? [])) {
+      errors.push(`coverage-ledger.json: ${unit.source_unit_id} has duplicate claim ID ${duplicate}`);
+    }
+  }
+  for (const claim of claims.filter((entry) => entry.disposition === "accepted")) {
+    if (!covered.includes(claim.claim_id)) errors.push(`coverage-ledger.json: missing accepted claim ID ${claim.claim_id}`);
+  }
+  return { claims, claimIds, acceptedClaims: claims.filter((claim) => claim.disposition === "accepted") };
+}
+
+function validThreadException(profile, expectedHashes, leadIdentity, release, errors, reason) {
+  const exception = profile?.thread_exception;
+  if (!record(exception) || !meaningful(exception.rationale) || !meaningful(exception.source_scale_rationale)) {
+    errors.push(`book-profile.json: ${reason} requires a written source-specific thread_exception`);
+    return false;
+  }
+  validateApproval(exception.independent_approval, "book-profile.json: thread exception independent approval", {
+    errors,
+    release,
+    differentFrom: leadIdentity,
+    notBefore: approvalTime(profile.generated_at),
+    expectedHashes,
+  });
+  return true;
+}
+
+function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes, release, errors }) {
+  requireSchemaOne(threadSkeleton, "thread-skeleton.json", errors);
+  const threads = Array.isArray(threadSkeleton?.threads) ? threadSkeleton.threads : [];
+  const threadIds = threads.map((thread) => thread?.thread_id);
+  const threadNames = threads.map((thread) => thread?.thread_name);
+  const graphClaimIds = threads.map((thread) => thread?.claim_id);
+  for (const duplicate of duplicateValues(threadIds)) errors.push(`thread-skeleton.json: duplicate thread ID ${duplicate}`);
+  for (const duplicate of duplicateValues(threadNames)) errors.push(`thread-skeleton.json: duplicate thread name ${duplicate}`);
+  for (const duplicate of duplicateValues(graphClaimIds)) errors.push(`thread-skeleton.json: duplicate claim ID ${duplicate}`);
+  const acceptedIds = acceptedClaims.map((claim) => claim.claim_id);
+  for (const id of acceptedIds) if (!graphClaimIds.includes(id)) errors.push(`thread-skeleton.json: missing accepted claim ID ${id}`);
+  for (const id of graphClaimIds) if (!acceptedIds.includes(id)) errors.push(`thread-skeleton.json: unknown or unapproved claim ID ${id}`);
+
+  const byId = new Map(threads.map((thread) => [thread.thread_id, thread]));
+  const roots = threads.filter((thread) => thread?.parent_thread_id === null);
+  if (roots.length !== 1) errors.push(`thread-skeleton.json: expected exactly one root thread, found ${roots.length}`);
+  for (const thread of threads) {
+    if (!meaningful(thread?.thread_id) || !meaningful(thread?.thread_name)) errors.push("thread-skeleton.json: every thread needs stable ID and name");
+    if (thread.parent_thread_id !== null && !byId.has(thread.parent_thread_id)) errors.push(`thread-skeleton.json: ${thread.thread_id} has unknown parent ${thread.parent_thread_id}`);
+    if (thread.parent_thread_id !== null && !meaningful(thread.relationship)) errors.push(`thread-skeleton.json: ${thread.thread_id} requires a logical parent relationship`);
+    if (thread.approval_status !== "approved") errors.push(`thread-skeleton.json: ${thread.thread_id} is not approved`);
+  }
+
+  const visiting = new Set();
+  const visited = new Set();
+  const computedDepth = new Map();
+  function visit(id) {
+    if (visiting.has(id)) {
+      errors.push(`thread-skeleton.json: parent cycle includes ${id}`);
+      return null;
+    }
+    if (visited.has(id)) return computedDepth.get(id);
+    const thread = byId.get(id);
+    if (!thread) return null;
+    visiting.add(id);
+    const depth = thread.parent_thread_id === null ? 1 : (() => {
+      const parentDepth = visit(thread.parent_thread_id);
+      return parentDepth === null ? null : parentDepth + 1;
+    })();
+    visiting.delete(id);
+    visited.add(id);
+    computedDepth.set(id, depth);
+    if (depth !== null && thread.depth !== depth) errors.push(`thread-skeleton.json: ${id} declared depth ${thread.depth} does not match computed depth ${depth}`);
+    return depth;
+  }
+  for (const id of threadIds) visit(id);
+  if (roots.length === 1) {
+    const reachable = new Set([roots[0].thread_id]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const thread of threads) {
+        if (reachable.has(thread.parent_thread_id) && !reachable.has(thread.thread_id)) {
+          reachable.add(thread.thread_id);
+          changed = true;
+        }
+      }
+    }
+    for (const id of threadIds) if (!reachable.has(id)) errors.push(`thread-skeleton.json: unreachable thread ${id}`);
+  }
+  const maxDepth = Math.max(0, ...[...computedDepth.values()].filter(Number.isFinite));
+  if (maxDepth < 2 || maxDepth > 4) errors.push(`thread-skeleton.json: hierarchy depth ${maxDepth} must be within 2–4 levels`);
+  const topLevelCount = roots.length === 1 ? threads.filter((thread) => thread.parent_thread_id === roots[0].thread_id).length : 0;
+  const leadIdentity = profile?.editorial_approval?.reviewer?.identity;
+  if (topLevelCount < 6 || topLevelCount > 9) {
+    validThreadException(profile, expectedHashes, leadIdentity, release, errors, `top-level count ${topLevelCount} outside 6–9`);
+  }
+  if (threads.length < 30) {
+    validThreadException(profile, expectedHashes, leadIdentity, release, errors, `below-30 graph (${threads.length} threads)`);
+  }
+  const band = profile?.thread_planning_band;
+  if (band !== null) {
+    if (
+      !record(band) || !Number.isSafeInteger(band.minimum) ||
+      !Number.isSafeInteger(band.maximum) || band.minimum < 1 || band.maximum < band.minimum
+    ) {
+      errors.push("book-profile.json: thread_planning_band requires positive ordered minimum and maximum integers");
+    } else if (threads.length < band.minimum || threads.length > band.maximum) {
+      validThreadException(
+        profile,
+        expectedHashes,
+        leadIdentity,
+        release,
+        errors,
+        `thread count ${threads.length} outside approved planning band ${band.minimum}–${band.maximum}`,
+      );
+    }
+  }
+  return { threads, threadIds, threadNames, roots, maxDepth, topLevelCount };
+}
+
+function validateVisuals({ visualInventory, sourceManifest, imageManifest, imageHash, manifestIds, claimIds, release, errors }) {
+  requireSchemaOne(visualInventory, "visual-inventory.json", errors);
+  if (visualInventory?.image_manifest_sha256 !== imageHash) errors.push("visual-inventory.json: image manifest hash drift");
+  const units = Array.isArray(visualInventory?.units) ? visualInventory.units : [];
+  const unitIds = units.map((unit) => unit?.source_unit_id);
+  for (const duplicate of duplicateValues(unitIds)) errors.push(`visual-inventory.json: duplicate source unit ${duplicate}`);
+  for (const id of manifestIds) if (!unitIds.includes(id)) errors.push(`visual-inventory.json: missing source unit ${id}`);
+  for (const id of unitIds) if (!manifestIds.includes(id)) errors.push(`visual-inventory.json: unknown source unit ${id}`);
+
+  const candidates = Array.isArray(visualInventory?.candidates) ? visualInventory.candidates : [];
+  const candidateIds = candidates.map((candidate) => candidate?.visual_id);
+  for (const duplicate of duplicateValues(candidateIds)) errors.push(`visual-inventory.json: duplicate visual candidate ${duplicate}`);
+  const candidateById = new Map(candidates.map((candidate) => [candidate.visual_id, candidate]));
+  const sourceCandidateById = new Map((sourceManifest?.candidates ?? []).map((candidate) => [candidate.id, candidate]));
+  const imagesByPath = new Map((imageManifest?.files ?? []).map((file) => [file.path, file]));
+
+  for (const unit of units) {
+    if (!Array.isArray(unit?.candidate_ids)) errors.push(`visual-inventory.json: ${unit?.source_unit_id} candidate_ids must be an array`);
+    for (const duplicate of duplicateValues(unit?.candidate_ids ?? [])) errors.push(`visual-inventory.json: ${unit.source_unit_id} has duplicate candidate ${duplicate}`);
+    for (const id of unit?.candidate_ids ?? []) {
+      const candidate = candidateById.get(id);
+      if (!candidate) errors.push(`visual-inventory.json: ${unit.source_unit_id} references unknown visual candidate ${id}`);
+      else if (candidate.source_unit_id !== unit.source_unit_id) errors.push(`visual-inventory.json: ${id} source unit mismatch`);
+    }
+    if (unit.visually_essential === true && (unit.candidate_ids ?? []).length === 0) {
+      errors.push(`visual-inventory.json: visually essential source unit ${unit.source_unit_id} has neither a selected visual nor explicit reasoned exclusion`);
+    }
+    if (typeof unit?.visually_essential !== "boolean" || !meaningful(unit?.rationale)) {
+      errors.push(`visual-inventory.json: ${unit?.source_unit_id} needs an essentiality decision and rationale`);
+    }
+  }
+
+  for (const candidate of candidates) {
+    const label = candidate?.visual_id || "unnamed visual";
+    if (!manifestIds.includes(candidate?.source_unit_id)) errors.push(`visual-inventory.json: ${label} has unknown source unit`);
+    if (!Number.isSafeInteger(candidate?.source_order) || candidate.source_order < 1) errors.push(`visual-inventory.json: ${label} requires positive source_order`);
+    if (!meaningful(candidate?.argumentative_role)) errors.push(`visual-inventory.json: ${label} requires an argumentative role`);
+    for (const id of candidate?.target_claim_ids ?? []) if (!claimIds.includes(id)) errors.push(`visual-inventory.json: ${label} references unknown claim ID ${id}`);
+    if (candidate.disposition === "excluded") {
+      if (!meaningful(candidate.exclusion_reason)) errors.push(`visual-inventory.json: ${label} exclusion requires a specific reason`);
+      continue;
+    }
+    if (candidate.disposition !== "selected") {
+      errors.push(`visual-inventory.json: ${label} must be selected or have an explicit reasoned exclusion`);
+      continue;
+    }
+    if (!meaningful(candidate.selected_asset) || !imagesByPath.has(candidate.selected_asset)) {
+      errors.push(`visual-inventory.json: ${label} selected asset is absent from the image manifest`);
+    } else if (imagesByPath.get(candidate.selected_asset).publishable !== true) {
+      errors.push(`visual-inventory.json: ${label} selected asset is not publishable`);
+    }
+    if (candidate.rights_decision?.status !== "approved" || !meaningful(candidate.rights_decision?.basis)) {
+      errors.push(`visual-inventory.json: ${label} selected public material requires approved rights evidence`);
+    }
+    const expectedScope = PUBLICATION_SCOPE[candidate.publication_kind];
+    if (!expectedScope || candidate.authorization_scope !== expectedScope) {
+      errors.push(`visual-inventory.json: ${label} authorization scope does not match publication kind`);
+    } else {
+      const sourceCandidate = sourceCandidateById.get(candidate.candidate_id);
+      if (!sourceCandidate) errors.push(`visual-inventory.json: ${label} references unknown source candidate ${candidate.candidate_id}`);
+      else if (release && sourceCandidate.authorization_scopes?.[expectedScope]?.status !== "approved") {
+        errors.push(`visual-inventory.json: ${label} ${expectedScope} authorization is not approved`);
+      }
+    }
+  }
+  return { candidates, selected: candidates.filter((candidate) => candidate.disposition === "selected") };
+}
+
+function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentity, release, errors }) {
+  const paths = Array.isArray(config?.welcome?.reading_paths) ? config.welcome.reading_paths : [];
+  const approved = paths.filter((path) => path?.status === "approved");
+  const minimum = Math.max(7, Number.isSafeInteger(profile?.welcome_path_minimum) ? profile.welcome_path_minimum : 7);
+  if (approved.length < minimum) errors.push(`book-config.json: at least ${minimum} approved Welcome paths are required`);
+  const pathIds = paths.map((path) => path?.path_id);
+  for (const duplicate of duplicateValues(pathIds)) errors.push(`book-config.json: duplicate Welcome path ${duplicate}`);
+  const knownThreads = new Set(graph.threads.filter((thread) => thread.approval_status === "approved").map((thread) => thread.thread_name));
+  for (const path of paths) {
+    const label = path?.path_id || "unnamed Welcome path";
+    if (path.status !== "approved") errors.push(`book-config.json: ${label} is an unapproved Welcome path`);
+    if (!meaningful(path.rationale)) errors.push(`book-config.json: ${label} requires a rationale`);
+    if (!Array.isArray(path.representative_claim_ids) || path.representative_claim_ids.length === 0) {
+      errors.push(`book-config.json: ${label} requires representative claim IDs`);
+    }
+    for (const duplicate of duplicateValues(path.representative_claim_ids ?? [])) errors.push(`book-config.json: ${label} has duplicate claim ID ${duplicate}`);
+    for (const id of path.representative_claim_ids ?? []) if (!acceptedClaimIds.includes(id)) errors.push(`book-config.json: ${label} references unknown or unapproved claim ID ${id}`);
+    if (!Array.isArray(path.items) || path.items.length === 0) errors.push(`book-config.json: ${label} requires reading-path items`);
+    for (const item of path.items ?? []) {
+      if (!knownThreads.has(item?.thread)) errors.push(`book-config.json: ${label} references invalid or unapproved thread ${item?.thread}`);
+      if (!meaningful(item?.description)) errors.push(`book-config.json: ${label} item requires a description`);
+    }
+  }
+  if (config?.root_thread !== graph.roots[0]?.thread_name || !paths.some((path) => path?.items?.some((item) => item.thread === graph.roots[0]?.thread_name))) {
+    errors.push("book-config.json: approved Welcome paths must include the exact root thread");
+  }
+  const pathsFingerprint = hashObject(paths);
+  if (config?.welcome?.paths_fingerprint !== pathsFingerprint) errors.push("book-config.json: Welcome paths fingerprint mismatch");
+  const distinctness = config?.welcome?.semantic_distinctness_review;
+  validateApproval(distinctness, "book-config.json: Welcome semantic distinctness review", {
+    errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
+  });
+  if ((release || distinctness?.status === "approved") && distinctness?.reviewed_paths_sha256 !== pathsFingerprint) {
+    errors.push("book-config.json: Welcome semantic distinctness review hash mismatch");
+  }
+  return { paths, approved, pathsFingerprint };
+}
+
+export function validateLedgers({ book, release = false }) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const errors = [];
+  const loaded = {};
+  for (const [key, filename] of Object.entries(REQUIRED_FILES)) {
+    loaded[key] = loadJson(join(buildDirectory, filename), filename, errors);
+  }
+  const imageManifestPath = join(bookDirectory, "image-manifest.json");
+  const imageManifest = loadJson(imageManifestPath, "image-manifest.json", errors);
+  const values = Object.fromEntries(Object.entries(loaded).map(([key, entry]) => [key, entry.value]));
+  const sourceHash = loaded.sourceManifest.sha256;
+  const imageHash = imageManifest.sha256;
+  const fingerprint = values.sourceManifest?.corpus_sha256;
+
+  for (const [key, label] of [
+    ["sourceUnitMap", "source-unit-map.json"],
+    ["coverageLedger", "coverage-ledger.json"],
+    ["claimLedger", "claim-ledger.json"],
+    ["threadSkeleton", "thread-skeleton.json"],
+    ["visualInventory", "visual-inventory.json"],
+    ["bookProfile", "book-profile.json"],
+  ]) {
+    requireHashBinding(values[key], label, sourceHash, fingerprint, errors);
+  }
+  if (values.bookProfile?.image_manifest_sha256 !== imageHash) errors.push("book-profile.json: image manifest hash drift");
+
+  const source = validateSourceUnits({
+    sourceManifest: values.sourceManifest,
+    sourceUnitMap: values.sourceUnitMap,
+    coverageLedger: values.coverageLedger,
+    errors,
+  });
+  const claim = validateClaims({
+    claimLedger: values.claimLedger,
+    coverage: source.coverage,
+    manifestIds: source.manifestIds,
+    release,
+    errors,
+  });
+
+  const profileFingerprint = hashObject(planningCore(values.bookProfile));
+  if (values.bookProfile?.profile_fingerprint !== profileFingerprint) errors.push("book-profile.json: planning profile fingerprint mismatch");
+  if (values.bookProfile?.thread_planning_band === null && values.bookProfile?.thread_exception === null) {
+    errors.push("book-profile.json: thread_planning_band or thread_exception is required");
+  }
+  if (!meaningful(values.bookProfile?.adaptive_depth_rationale)) errors.push("book-profile.json: adaptive_depth_rationale is required");
+  if (!record(values.bookProfile?.source_scale) || !meaningful(values.bookProfile?.source_scale?.classification)) errors.push("book-profile.json: source_scale is required");
+  const substantiveUnitCount = (values.sourceManifest?.files ?? [])
+    .filter((unit) => unit?.classification === "substantive").length;
+  if (values.bookProfile?.source_scale?.substantive_unit_count !== substantiveUnitCount) {
+    errors.push(`book-profile.json: source_scale substantive_unit_count must match manifest (${substantiveUnitCount})`);
+  }
+  if (
+    Number.isSafeInteger(values.sourceManifest?.word_count) &&
+    values.bookProfile?.source_scale?.word_count !== values.sourceManifest.word_count
+  ) {
+    errors.push("book-profile.json: source_scale word_count must match the finalized source manifest");
+  }
+
+  const expectedHashes = {
+    source_manifest: sourceHash,
+    source_unit_map: loaded.sourceUnitMap.sha256,
+    coverage_ledger: loaded.coverageLedger.sha256,
+    claim_ledger: loaded.claimLedger.sha256,
+    thread_skeleton: loaded.threadSkeleton.sha256,
+    visual_inventory: loaded.visualInventory.sha256,
+    image_manifest: imageHash,
+    profile_fingerprint: profileFingerprint,
+  };
+  const generatedAt = approvalTime(values.bookProfile?.generated_at);
+  const leadIdentity = values.bookProfile?.editorial_approval?.reviewer?.identity;
+  validateApproval(values.bookProfile?.editorial_approval, "book-profile.json: editorial approval", {
+    errors, release, notBefore: generatedAt, expectedHashes,
+  });
+  validateApproval(values.bookProfile?.independent_approval, "book-profile.json: independent approval", {
+    errors, release, differentFrom: leadIdentity, notBefore: generatedAt, expectedHashes,
+  });
+  validateApproval(values.coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
+    errors, release, differentFrom: leadIdentity, notBefore: null,
+  });
+  validateApproval(values.claimLedger?.semantic_distinctness_review, "claim-ledger.json: semantic distinctness review", {
+    errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
+  });
+
+  const graph = validateGraph({
+    threadSkeleton: values.threadSkeleton,
+    acceptedClaims: claim.acceptedClaims,
+    profile: values.bookProfile,
+    expectedHashes,
+    release,
+    errors,
+  });
+  const visual = validateVisuals({
+    visualInventory: values.visualInventory,
+    sourceManifest: values.sourceManifest,
+    imageManifest: imageManifest.value,
+    imageHash,
+    manifestIds: source.manifestIds,
+    claimIds: claim.claimIds,
+    release,
+    errors,
+  });
+  const welcome = validateWelcome({
+    config: values.bookConfig,
+    profile: values.bookProfile,
+    graph,
+    acceptedClaimIds: claim.acceptedClaims.map((entry) => entry.claim_id),
+    leadIdentity,
+    release,
+    errors,
+  });
+
+  errors.sort((left, right) => left.localeCompare(right, "en"));
+  return {
+    schema_version: 1,
+    book: bookDirectory,
+    mode: release ? "release" : "draft",
+    status: errors.length === 0 ? "passed" : "failed",
+    errors,
+    counts: {
+      source_units: source.manifestIds.length,
+      claims: claim.claims.length,
+      accepted_claims: claim.acceptedClaims.length,
+      threads: graph.threads.length,
+      top_level_threads: graph.topLevelCount,
+      hierarchy_depth: graph.maxDepth,
+      visual_candidates: visual.candidates.length,
+      selected_visuals: visual.selected.length,
+      welcome_paths: welcome.paths.length,
+      approved_welcome_paths: welcome.approved.length,
+    },
+    fingerprints: {
+      source_manifest_sha256: sourceHash,
+      image_manifest_sha256: imageHash,
+      source_fingerprint: fingerprint,
+      profile_fingerprint: profileFingerprint,
+      welcome_paths_sha256: welcome.pathsFingerprint,
+    },
+  };
+}
+
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const options = parseArgs(argv);
+    const report = validateLedgers({ book: options.book, release: options.release });
+    const output = `${JSON.stringify(report, null, 2)}\n`;
+    if (options.report) {
+      const reportPath = resolve(options.report);
+      if (!isAbsolute(reportPath)) throw new Error("--report must resolve to an absolute path");
+      writeFileSync(reportPath, output);
+    }
+    process.stdout.write(output);
+    if (report.errors.length > 0) {
+      for (const error of report.errors) console.error(`- ${error}`);
+      process.exitCode = 1;
+    }
+  } catch (error) {
+    console.error(`validate-ledgers: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}

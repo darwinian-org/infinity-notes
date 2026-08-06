@@ -9,9 +9,14 @@ import {Note, NotePreview} from '../interfaces/note'
 interface Props {
   bookId: string
   notePaths: string[]
+  initiallyOpenChat?: boolean
 }
 
-export const BookNotesPage: React.FC<Props> = ({bookId, notePaths}) => {
+export const BookNotesPage: React.FC<Props> = ({
+  bookId,
+  notePaths,
+  initiallyOpenChat = false,
+}) => {
   const [notes, setNotes] = useState<Note[]>([])
   const [previews, setPreviews] = useState<NotePreview[]>([])
   const [loading, setLoading] = useState(true)
@@ -54,6 +59,7 @@ export const BookNotesPage: React.FC<Props> = ({bookId, notePaths}) => {
       )}
       <BookChat
         bookId={bookId}
+        initiallyOpen={initiallyOpenChat}
         starterQuestions={previews
           .filter((preview) => preview.type === 'thread')
           .slice(0, 3)

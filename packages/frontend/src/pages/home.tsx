@@ -4,38 +4,32 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {fetchBooks} from '../api/client'
 import {
+  EDITORIAL_ROTATION,
   enrichBooks,
   getCluster,
-  UNCATEGORIZED_CLUSTER_ID,
   type EnrichedBook,
+  type PresentationBook,
+  toPresentationBooks,
 } from '../data/book-enrichment'
 import {
-  dailyBook,
   feedRelated,
   matchScore,
-  yearNum,
+  selectEditorialRecommendation,
 } from '../data/feed-helpers'
 import {FeedTopBar} from '../components/feed/feed-topbar'
 import {FeedHero} from '../components/feed/feed-hero'
 import {ClusterRow, BookCover} from '../components/feed/feed-cover-row'
 import {FeedDrawer} from '../components/feed/feed-drawer'
 
-const ROW_ORDER: ReadonlyArray<string | '__ancient' | '__contemporary'> = [
-  'stoic',
-  'exist',
-  'east',
-  '__ancient',
-  'mind',
-  'cosmos',
-  'power',
-  '__contemporary',
-  'living',
-  'just',
-  UNCATEGORIZED_CLUSTER_ID,
+const ROW_ORDER: ReadonlyArray<string> = [
+  'understand-communicate',
+  'reality',
+  'history',
+  'structures-power',
+  'coordination',
+  'future-building',
+  'decisions',
 ]
-
-const ANCIENT_CUTOFF = 1600
-const CONTEMPORARY_CUTOFF = 2000
 
 const hueOf = (book: EnrichedBook): number =>
   getCluster(book.cluster)?.hue ?? 24
@@ -43,7 +37,7 @@ const shortOf = (book: EnrichedBook): string =>
   getCluster(book.cluster)?.short ?? 'Unsorted'
 
 export const HomePage: React.FC = () => {
-  const [books, setBooks] = useState<EnrichedBook[]>([])
+  const [rawBooks, setRawBooks] = useState<EnrichedBook[]>([])
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -51,17 +45,32 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     fetchBooks()
-      .then((raw) => setBooks(enrichBooks(raw)))
+      .then((raw) => setRawBooks(enrichBooks(raw)))
       .finally(() => setLoading(false))
   }, [])
 
   const byId = useMemo(() => {
     const m = new Map<string, EnrichedBook>()
-    books.forEach((b) => m.set(b.id, b))
+    rawBooks.forEach((b) => m.set(b.id, b))
     return m
-  }, [books])
+  }, [rawBooks])
 
-  const featured = useMemo(() => dailyBook(books), [books])
+  const books = useMemo(() => toPresentationBooks(rawBooks), [rawBooks])
+
+  const presentationOf = useCallback(
+    (book: EnrichedBook): PresentationBook =>
+      books.find(
+        (candidate) =>
+          candidate.id === book.id ||
+          candidate.editions?.some((edition) => edition.bookId === book.id),
+      ) ?? book,
+    [books],
+  )
+
+  const recommendation = useMemo(
+    () => selectEditorialRecommendation(books, EDITORIAL_ROTATION),
+    [books],
+  )
   const selBook = selectedId ? byId.get(selectedId) ?? null : null
 
   const openBook = useCallback(
@@ -77,6 +86,14 @@ export const HomePage: React.FC = () => {
     [],
   )
 
+  const openEdition = useCallback(
+    (bookId: string) => {
+      const edition = byId.get(bookId)
+      if (edition) openBook(edition)
+    },
+    [byId, openBook],
+  )
+
   const surprise = useCallback(() => {
     if (!books.length) return
     const pick = books[Math.floor(Math.random() * books.length)]
@@ -85,9 +102,9 @@ export const HomePage: React.FC = () => {
 
   const stumble = useCallback(
     (from: EnrichedBook) => {
-      const rel = feedRelated(from, books)
+      const rel = feedRelated(presentationOf(from), books)
       if (!rel.length && !books.length) return
-      const visited = new Set(trail.map((t) => t.id))
+      const visited = new Set(trail.map((t) => presentationOf(t).id))
       const fresh = rel.filter((r) => !visited.has(r.id))
       const pool = fresh.length ? fresh : rel
       const next = pool.length
@@ -95,7 +112,7 @@ export const HomePage: React.FC = () => {
         : books[Math.floor(Math.random() * books.length)]
       openBook(next)
     },
-    [books, openBook, trail],
+    [books, openBook, presentationOf, trail],
   )
 
   const close = useCallback(() => setSelectedId(null), [])
@@ -107,41 +124,7 @@ export const HomePage: React.FC = () => {
   )
 
   const rows = useMemo(() => {
-    const ancient = books
-      .filter((b) => {
-        const n = yearNum(b.year)
-        return n !== 0 && n < ANCIENT_CUTOFF
-      })
-      .sort((a, z) => yearNum(a.year) - yearNum(z.year))
-    const contemporary = books
-      .filter((b) => yearNum(b.year) >= CONTEMPORARY_CUTOFF)
-      .sort((a, z) => yearNum(z.year) - yearNum(a.year))
-
     return ROW_ORDER.flatMap((id) => {
-      if (id === '__ancient') {
-        return ancient.length
-          ? [
-              {
-                key: 'ancient',
-                label: 'Ancient roots',
-                blurb: 'the oldest still-living ideas',
-                books: ancient,
-              },
-            ]
-          : []
-      }
-      if (id === '__contemporary') {
-        return contemporary.length
-          ? [
-              {
-                key: 'contemporary',
-                label: 'The contemporary shelf',
-                blurb: 'minds of our own century',
-                books: contemporary,
-              },
-            ]
-          : []
-      }
       const cluster = getCluster(id)
       if (!cluster) return []
       const bucket = books.filter((b) => b.cluster === id)
@@ -159,9 +142,12 @@ export const HomePage: React.FC = () => {
 
   const lastOpened = trail[trail.length - 1]
   const becauseRow = lastOpened
-    ? feedRelated(lastOpened, books)
+    ? feedRelated(presentationOf(lastOpened), books)
     : []
-  const drawerRelated = selBook ? feedRelated(selBook, books) : []
+  const selectedPresentation = selBook ? presentationOf(selBook) : null
+  const drawerRelated = selectedPresentation
+    ? feedRelated(selectedPresentation, books)
+    : []
 
   return (
     <div className="feed-shell">
@@ -184,6 +170,7 @@ export const HomePage: React.FC = () => {
                   hue={hueOf(b)}
                   clusterShort={shortOf(b)}
                   onOpen={openBook}
+                  onSelectEdition={openEdition}
                 />
               ))}
             </div>
@@ -194,14 +181,14 @@ export const HomePage: React.FC = () => {
             </div>
           )}
         </div>
-      ) : featured ? (
+      ) : recommendation ? (
         <>
           <FeedHero
-            book={featured}
-            hue={hueOf(featured)}
-            clusterShort={shortOf(featured)}
+            book={recommendation.book}
+            hue={hueOf(recommendation.book)}
+            clusterShort={shortOf(recommendation.book)}
+            editorialReason={recommendation.reason}
             onOpen={openBook}
-            onSurprise={surprise}
           />
           <div className="feed-rows">
             {becauseRow.length > 0 && lastOpened ? (
@@ -213,6 +200,7 @@ export const HomePage: React.FC = () => {
                 hueOf={hueOf}
                 shortOf={shortOf}
                 onOpen={openBook}
+                onSelectEdition={openEdition}
               />
             ) : null}
             {rows.map((r) => (
@@ -224,6 +212,7 @@ export const HomePage: React.FC = () => {
                 hueOf={hueOf}
                 shortOf={shortOf}
                 onOpen={openBook}
+                onSelectEdition={openEdition}
               />
             ))}
           </div>
@@ -246,12 +235,13 @@ export const HomePage: React.FC = () => {
 
       <FeedDrawer
         book={selBook}
-        trail={trail}
         related={drawerRelated}
         hueOf={hueOf}
         onClose={close}
         onPick={openBook}
         onStumble={stumble}
+        editions={selectedPresentation?.editions}
+        onSelectEdition={openEdition}
       />
     </div>
   )

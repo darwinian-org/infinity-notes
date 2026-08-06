@@ -6,6 +6,7 @@ import {
   getBreadcrumbChain,
   getConceptPreviews,
   hydrateNote,
+  isCoverImagePath,
   loadSearchIndex,
   parseNote,
   resolveNotePath,
@@ -88,6 +89,69 @@ The concept body.
     })
   })
 
+  it('should preserve valid navigation metadata on parsed notes', () => {
+    const note = parseNote(
+      'concepts/Systems',
+      `---
+title: Systems
+type: concept
+volume: 3
+status: alias
+cross_volume: true
+---
+
+# Systems
+`,
+    )
+
+    expect(note).toMatchObject({
+      volume: 3,
+      status: 'alias',
+      crossVolume: true,
+    })
+    expect(hydrateNote(note, [note])).toMatchObject({
+      volume: 3,
+      status: 'alias',
+      crossVolume: true,
+    })
+  })
+
+  it('should ignore unsupported values while preserving an explicit false flag', () => {
+    const note = parseNote(
+      'concepts/Systems',
+      `---
+title: Systems
+type: concept
+volume: 5
+status: retired
+cross_volume: false
+---
+
+# Systems
+`,
+    )
+
+    expect(note).not.toHaveProperty('volume')
+    expect(note).not.toHaveProperty('status')
+    expect(note).toHaveProperty('crossVolume', false)
+  })
+
+  it('should reject a quoted cross-volume boolean', () => {
+    const note = parseNote(
+      'concepts/Systems',
+      `---
+title: Systems
+type: concept
+cross_volume: "false"
+---
+
+# Systems
+`,
+    )
+
+    expect(note).not.toHaveProperty('crossVolume')
+  })
+
   it('should generate a snippet from non-heading body text when frontmatter omits it', () => {
     const note = parseNote(
       'threads/Root',
@@ -148,6 +212,22 @@ A second sentence.
   })
 })
 
+describe('book cover metadata', () => {
+  it('accepts only a safe assets-relative cover path', () => {
+    expect(isCoverImagePath('assets/cover.jpg')).toBe(true)
+    expect(isCoverImagePath('assets/covers/edition-1.webp')).toBe(true)
+
+    expect(isCoverImagePath('../cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/../cover.jpg')).toBe(false)
+    expect(isCoverImagePath('https://example.com/cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets\\cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/%2e%2e/cover.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/cover%2Falternate.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/cover%5Calternate.jpg')).toBe(false)
+    expect(isCoverImagePath('assets/cover%')).toBe(false)
+  })
+})
+
 describe('link resolution', () => {
   const notes = [
     parseNote('Welcome', '# Welcome'),
@@ -183,6 +263,14 @@ describe('backlinkNames', () => {
       'Analogy',
       'concepts/Zeugma',
     ])
+  })
+
+  it('should resolve only the target portion of aliased wiki-style links', () => {
+    expect(
+      backlinkNames(
+        'Read [[threads/Analogy|the central argument]] and [[concepts/Zeugma|this concept]].',
+      ),
+    ).toEqual(['threads/Analogy', 'concepts/Zeugma'])
   })
 })
 
@@ -282,6 +370,9 @@ Use [[Zeugma]].
       expect.objectContaining({path: 'threads/Words', type: 'thread'}),
     ])
     expect(index.previews[0]).not.toHaveProperty('markdown')
+    expect(index.previews[0]).not.toHaveProperty('volume')
+    expect(index.previews[0]).not.toHaveProperty('status')
+    expect(index.previews[0]).not.toHaveProperty('crossVolume')
     expect(index.concepts).toEqual([
       expect.objectContaining({path: 'concepts/Zeugma', type: 'concept'}),
     ])
@@ -293,5 +384,75 @@ Use [[Zeugma]].
       'concepts/Zeugma': [],
       'threads/Words': ['concepts/Zeugma'],
     })
+  })
+
+  it('should use aliased backlink targets in graph and hydration indexes', () => {
+    const notes = [
+      parseNote('Welcome', '# Welcome\n\nStart with [[threads/Root|the argument]].'),
+      parseNote('threads/Root', '# Root\n\nUse [[concepts/Zeugma|this concept]].'),
+      parseNote('concepts/Zeugma', '# Zeugma'),
+    ]
+
+    const index = buildBookIndex(notes)
+
+    expect(index.graph).toMatchObject({
+      Welcome: ['threads/Root'],
+      'threads/Root': ['concepts/Zeugma'],
+    })
+    expect(index.notes['concepts/Zeugma'].linkedFromNotes).toEqual([
+      expect.objectContaining({path: 'threads/Root'}),
+    ])
+  })
+
+  it('should include optional navigation metadata in book previews', () => {
+    const index = buildBookIndex([
+      parseNote(
+        'concepts/Systems',
+        `---
+title: Systems
+type: concept
+volume: 3
+status: merged
+cross_volume: true
+---
+
+# Systems
+`,
+      ),
+    ])
+
+    expect(index.previews).toEqual([
+      expect.objectContaining({
+        path: 'concepts/Systems',
+        volume: 3,
+        status: 'merged',
+        crossVolume: true,
+      }),
+    ])
+  })
+
+  it('should preserve an explicit false cross-volume flag in book previews', () => {
+    const index = buildBookIndex([
+      parseNote(
+        'concepts/Systems',
+        `---
+title: Systems
+type: concept
+volume: 3
+cross_volume: false
+---
+
+# Systems
+`,
+      ),
+    ])
+
+    expect(index.previews).toEqual([
+      expect.objectContaining({
+        path: 'concepts/Systems',
+        volume: 3,
+        crossVolume: false,
+      }),
+    ])
   })
 })

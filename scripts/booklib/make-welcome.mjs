@@ -1,74 +1,158 @@
-// ABOUTME: Generic: writes notes/Welcome.md (themed reading paths) + notes/About.md from the skeleton
-// ABOUTME: Usage: node make-welcome.mjs <bookDir>
-import { readFileSync, writeFileSync } from "node:fs";
-import path from "node:path";
+// Prepare canonical Welcome and About generator inputs without writing public notes.
+// Usage: node make-welcome.mjs <bookDir> [--release]
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const BOOK = process.argv[2];
-if (!BOOK) { console.error("usage: make-welcome.mjs <bookDir>"); process.exit(2); }
-const BUILD = path.join(BOOK, "book-build");
-const cfg = JSON.parse(readFileSync(path.join(BUILD, "book-config.json"), "utf8"));
-const inv = JSON.parse(readFileSync(path.join(BUILD, "inventory.clean.json"), "utf8"));
-const meta = cfg.meta;
-const authors = (meta.authors || []).join(", ");
-const root = inv.threads.find((t) => t.name === cfg.root_thread) || inv.threads.find((t) => !t.parent);
-const tops = inv.threads.filter((t) => t.parent === (root && root.name));
-const topConcepts = inv.concepts.slice().sort((a, b) => (b.chapters?.length || 0) - (a.chapters?.length || 0)).slice(0, 10);
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
 
-const y = (s) => JSON.stringify(s);
-const paths = [
-  `**Start here — the central thesis**`,
-  `- [[${root.name}]] — ${(root.claim || "").split(". ")[0]}.`,
-  ``,
-  `**Major throughlines**`,
-  ...tops.map((t) => `- [[${t.name}]] — ${(t.claim || "").split(". ")[0]}.`),
-];
-const conceptLinks = topConcepts.map((c) => `[[${c.name}]]`).join(", ");
+function record(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
 
-const welcome = `---
-title: Welcome
-snippet: ${y(meta.description || `${meta.title} as interconnected notes`)}
----
+function meaningful(value) {
+  return typeof value === "string" && Boolean(value.trim());
+}
 
-# ${meta.title}
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!record(value)) return value;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]));
+}
 
-*By ${authors}*
+function hashObject(value) {
+  return createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
+}
 
-${meta.description || ""} These notes reorganize the book into an interconnected graph: **${inv.concepts.length} concept notes** defining its ideas, people, and mechanisms, and **${inv.threads.length} argument threads** reconstructing its reasoning. Every quotation is verbatim from the source text.
+function validateApprovedPaths(config, inventory, buildDirectory) {
+  const paths = config.welcome?.reading_paths;
+  if (!Array.isArray(paths) || paths.length < 7) {
+    throw new Error("release mode requires at least 7 explicitly approved Welcome paths; generation from thread order is prohibited");
+  }
+  const threadByName = new Map((inventory.threads ?? []).map((thread) => [thread.name, thread]));
+  const approvedClaims = new Set((inventory.threads ?? [])
+    .filter((thread) => thread.approval_status === "approved")
+    .map((thread) => thread.claim_id)
+    .filter(meaningful));
+  const pathIds = new Set();
+  for (const path of paths) {
+    if (!meaningful(path?.path_id) || pathIds.has(path.path_id)) {
+      throw new Error("release Welcome paths require unique non-empty path_id values");
+    }
+    pathIds.add(path.path_id);
+    if (path.status !== "approved") throw new Error(`Welcome path ${path.path_id} is not approved`);
+    if (!meaningful(path.rationale)) throw new Error(`Welcome path ${path.path_id} requires a rationale`);
+    if (!Array.isArray(path.representative_claim_ids) || path.representative_claim_ids.length === 0) {
+      throw new Error(`Welcome path ${path.path_id} requires representative claim IDs`);
+    }
+    if (new Set(path.representative_claim_ids).size !== path.representative_claim_ids.length) {
+      throw new Error(`Welcome path ${path.path_id} has duplicate representative claim IDs`);
+    }
+    for (const claimId of path.representative_claim_ids) {
+      if (!approvedClaims.has(claimId)) {
+        throw new Error(`Welcome path ${path.path_id} references unknown or unapproved claim ID ${claimId}`);
+      }
+    }
+    if (!Array.isArray(path.items) || path.items.length === 0) {
+      throw new Error(`Welcome path ${path.path_id} requires at least one item`);
+    }
+    for (const item of path.items) {
+      const thread = threadByName.get(item?.thread);
+      if (!thread || thread.approval_status !== "approved") {
+        throw new Error(`Welcome path ${path.path_id} references invalid or unapproved thread ${item?.thread}`);
+      }
+      if (!meaningful(item.description)) throw new Error(`Welcome path ${path.path_id} item requires a description`);
+    }
+  }
+  if (!paths.some((path) => path.items.some((item) => item.thread === config.root_thread))) {
+    throw new Error("approved Welcome paths must include the configured root thread");
+  }
+  const fingerprint = hashObject(paths);
+  if (config.welcome.paths_fingerprint !== fingerprint) {
+    throw new Error("Welcome paths fingerprint mismatch");
+  }
+  const review = config.welcome.semantic_distinctness_review;
+  if (
+    review?.status !== "approved" || review.method !== "human_editorial_review" ||
+    !meaningful(review.reviewer?.identity) || !meaningful(review.reviewer?.role) ||
+    !meaningful(review.rationale) || !meaningful(review.reviewed_at) ||
+    Number.isNaN(Date.parse(review.reviewed_at)) || Date.parse(review.reviewed_at) > Date.now() ||
+    review.reviewed_paths_sha256 !== fingerprint
+  ) {
+    throw new Error("Welcome path semantic distinctness requires current signed human review bound to the exact paths fingerprint");
+  }
+  const profilePath = join(buildDirectory, "book-profile.json");
+  if (existsSync(profilePath)) {
+    const profile = readJson(profilePath);
+    if (review.reviewer.identity === profile.editorial_approval?.reviewer?.identity) {
+      throw new Error("Welcome path semantic distinctness reviewer must be independent from the lead editor");
+    }
+  }
+}
 
-## Reading Paths
+export function makeWelcome(book, { release = false } = {}) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const configPath = join(buildDirectory, "book-config.json");
+  const config = readJson(configPath);
+  const inventory = readJson(join(buildDirectory, "inventory.clean.json"));
+  const meta = config.meta;
+  const authors = (meta.authors ?? []).join(", ");
+  const root = inventory.threads.find((thread) =>
+    thread.name === config.root_thread
+  ) ?? inventory.threads.find((thread) => !thread.parent);
+  if (!root) throw new Error("inventory has no root thread");
+  const topThreads = inventory.threads.filter((thread) =>
+    thread.parent === root.name
+  );
+  if (release) {
+    validateApprovedPaths(config, inventory, buildDirectory);
+  } else if (!config.welcome?.reading_paths?.length) {
+    config.welcome = {
+      summary: [
+        meta.description,
+        `These notes reorganize the book into ${inventory.concepts.length} concept notes defining its principles, mechanisms, and operating practices, and ${inventory.threads.length} argument threads reconstructing its reasoning.`,
+      ].filter(Boolean),
+      reading_paths: [root, ...topThreads].map((thread, index) => {
+        const description = String(thread.claim ?? "").trim();
+        if (!description) throw new Error(`thread "${thread.name}" has no reading-path claim`);
+        return {
+          label: index === 0 ? "Central thesis" : thread.name,
+          items: [{ thread: thread.name, description }],
+        };
+      }),
+    };
+  }
+  config.about = {
+    source_citation: config.about?.source_citation ??
+      `*${meta.title}* by ${authors}.`,
+    method: config.about?.method ??
+      "Mapped in two passes from a frozen source. Concepts define principles, mechanisms, and operating practices; threads reconstruct the source's claims and reasoning.",
+  };
+  writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`);
+  return { concepts: inventory.concepts.length, threads: inventory.threads.length };
+}
 
-${paths.join("\n")}
+export function main(argv = process.argv.slice(2)) {
+  try {
+    const [book, ...extra] = argv;
+    const release = extra.includes("--release");
+    if (!book || extra.some((value) => value !== "--release") || extra.filter((value) => value === "--release").length > 1) {
+      throw new Error("usage: node make-welcome.mjs <bookDir> [--release]");
+    }
+    const result = makeWelcome(book, { release });
+    console.log(
+      `Prepared canonical Welcome and About inputs for ${result.concepts} concepts and ${result.threads} threads.`,
+    );
+  } catch (error) {
+    console.error(`make-welcome: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
 
-## Key concepts
-
-${conceptLinks}
-
-Browse every idea with the **Concept Dictionary** at the bottom of any page, or read [[About]] for how these notes were made and their source.
-`;
-
-const about = `---
-title: About These Notes
-snippet: How this site works and where the content comes from
----
-
-# About These Notes
-
-## Source
-
-These notes are derived from **${meta.title}** by ${authors}. Every blockquote is a verbatim excerpt from the book, attributed to its chapter.
-
-## How to Navigate
-
-- **Concepts** — atomic entries defining the people, ideas, and mechanisms the book relies on. Browse them A–Z in the Concept Dictionary at the bottom of any page.
-- **Threads** — hierarchical notes reconstructing the book's arguments, starting from the root, [[${root.name}]]. Follow the breadcrumb trail at the top of a thread to see where it sits.
-
-Wiki-style links open a referenced note alongside the current one. Start from [[Welcome]] for curated reading paths.
-
-## Method
-
-The book was segmented into chapters, its concepts and argument structure were mapped, and each note was written with verbatim supporting quotations checked against the source.
-`;
-
-writeFileSync(path.join(BOOK, "notes", "Welcome.md"), welcome);
-writeFileSync(path.join(BOOK, "notes", "About.md"), about);
-console.log(`wrote Welcome (${tops.length} throughlines) + About for ${meta.title}`);
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  main();
+}
