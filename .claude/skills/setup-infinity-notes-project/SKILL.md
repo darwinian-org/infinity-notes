@@ -20,15 +20,16 @@ monorepo provides the Worker and frontend platform.
 
 ## Mandatory routing for book work
 
-For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all three references completely before acting:
+For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all four references completely before acting:
 
 1. `references/book-authoring-recipe.md`
-2. `references/book-quality-contract.md`
-3. `references/book-publication-runbook.md`
+2. `references/note-decoder-contract.md`
+3. `references/book-quality-contract.md`
+4. `references/book-publication-runbook.md`
 
 This is a blocking prerequisite. Do not inspect or transform a source, draft
 notes, approve a graph, remediate an existing book, upload content, or describe
-a book as finished until the applicable gates in all three references are
+a book as finished until the applicable gates in all four references are
 understood. Their requirements supersede abbreviated examples and checklists
 later in this file when book work is in scope.
 
@@ -503,22 +504,31 @@ Body content. Link to other notes with [[Note Name]].
 title: Concept Name
 snippet: One-line description for hover previews and the concept dictionary
 type: concept
+concept_id: concept-name       # required by the source-grounded decoder contract
+decoder_role: central          # central or supporting
 source_chapter: [1, 3]      # optional — chapter indices in source material
 ---
 
 # Concept Name
 
-Synthesis paragraph explaining the concept in 2-4 self-contained sentences.
+Self-contained definition followed by how the concept operates in the book.
 
-## Key Examples
+## Examples in the Book
 
-> Quoted passage from the source
->
-> — Chapter 1, "Section Name"
+Source-specific explanation of what the example demonstrates. A quotation is
+optional; private evidence and a public source reference are not.
 
-## Why It Matters
+## Boundaries and Common Confusions
 
-How this connects to other ideas. [[Other Concept]] and [[Some Thread]].
+- **Neighboring Concept:** State the positive distinction and what this concept is not.
+
+## Failure Modes
+
+- A plausible misuse or breakdown, when material.
+
+## Why the Book Needs It
+
+Explain which argument depends on the concept and why. [[Some Thread]].
 
 ## Source References
 
@@ -533,18 +543,38 @@ How this connects to other ideas. [[Other Concept]] and [[Some Thread]].
 title: Thread Name
 snippet: One-line summary of the argument
 type: thread
+claim_id: claim-thread-name    # required by the source-grounded decoder contract
+decoder_role: major            # root, major, supporting, or leaf
 parent: Parent Thread Name   # optional — omit for root threads
 source_chapter: [2]          # optional — chapter indices in source material
 ---
 
 # Thread Name
 
-Opening claim: one sentence stating the argument.
+**Question:** The problem this thread resolves.
 
-## The Argument
+Opening claim: one sentence stating the argument and its scope.
 
-1. First supporting point. Illustrated by [[Some Concept]]...
-2. Second point...
+## How the Argument Works
+
+1. **Premise — First step.** Explain the step and its dependency on [[Some Concept]].
+2. **Mechanism — Second step.** Explain how the result follows.
+
+## Evidence and Cases
+
+Explain what a source-specific case establishes; do not leave a quote alone.
+
+## Limits and Counterpressure
+
+State a material boundary, objection, trade-off, or rival mechanism.
+
+## What Follows
+
+Explain the consequence for action, prediction, interpretation, or the next claim.
+
+## Connections
+
+- [[Some Concept]] (prerequisite) — Explain why the argument depends on it.
 
 ## Sub-threads
 
@@ -563,6 +593,9 @@ Opening claim: one sentence stating the argument.
 | `title` | all | no | Display title. Defaults to filename. |
 | `snippet` | all | no | One-line preview for hover tooltips and dictionary. Auto-generated if omitted. |
 | `type` | concept, thread | no | `'concept'` or `'thread'`. Enables type-specific UI (dictionary, breadcrumbs, badge). |
+| `concept_id` | concept | yes for generated books | Stable lowercase hyphenated decoder identity. |
+| `claim_id` | thread | yes for generated books | Stable lowercase hyphenated claim identity. |
+| `decoder_role` | concept, thread | yes for generated books | Source-responsive depth role defined by the mandatory decoder contract. |
 | `parent` | thread | no | Name of the parent thread. Omit for root-level threads. Renders as a breadcrumb trail. |
 | `source_chapter` | concept, thread | no | Array of chapter indices referencing the source material. |
 

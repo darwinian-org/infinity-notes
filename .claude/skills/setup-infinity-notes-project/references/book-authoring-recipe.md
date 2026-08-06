@@ -2,7 +2,8 @@
 
 Use this recipe for every new book and for any audit, repair, or remediation
 that changes a book's intellectual graph. Read it together with
-`book-quality-contract.md` and `book-publication-runbook.md` before acting.
+`note-decoder-contract.md`, `book-quality-contract.md`, and
+`book-publication-runbook.md` before acting.
 
 ## Core rule and state machine
 
@@ -116,10 +117,10 @@ the tracked public repository.
 | BOOK-ARTIFACT-THREAD-SKELETON | `thread-skeleton.json` | REQUIRED | Stable claim IDs in a one-root argument tree with source support, explicit parent-edge relationships, depth, and approval status. |
 | BOOK-ARTIFACT-BOOK-PROFILE | `book-profile.json` | REQUIRED | source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, and independent_approval. |
 | BOOK-ARTIFACT-BOOK-CONFIG | `book-config.json` | REQUIRED | Publication metadata, language, root thread, approved Welcome paths, About context, generator inputs, and book-profile reference. |
-| BOOK-ARTIFACT-SECTIONS | `sections/` | REQUIRED | Deterministic source-backed concept and thread authoring records with evidence locators and stable IDs. |
+| BOOK-ARTIFACT-SECTIONS | `sections/` | REQUIRED | Deterministic source-backed decoder records with stable IDs, roles, definitions or claims, typed reasoning, boundaries, anchors, qualifications, consequences, relationship roles, evidence locators, and source bindings. |
 | BOOK-ARTIFACT-QUOTE-REVIEW | `quote-review.json` | REQUIRED | Specific quote-integrity warning resolutions, reviewer, rationale, and disposition; no blanket waivers. |
 | BOOK-ARTIFACT-IMAGE-MANIFEST | `image-manifest.json` | REQUIRED | Publishable asset hashes, bytes, MIME, dimensions, provenance, rights, accessibility text, placement, and explicit publication decisions. |
-| BOOK-ARTIFACT-VALIDATION-REPORT | `validation-report.json` | REQUIRED | Deterministic validation results, artifact hashes, counts, warnings, reviews, state-transition evidence, and final disposition. |
+| BOOK-ARTIFACT-VALIDATION-REPORT | `validation-report.json` | REQUIRED | Deterministic validation results plus private hash-bound decoder acceptance: rubric version, section-record hash, one exact note hash per stable decoder, required 0/1/2 dimension scores, rationales, and final dispositions. |
 
 Do not manufacture a record after the fact merely to justify work that already
 advanced. Update it at the stage where the evidence is discovered.
@@ -415,7 +416,9 @@ unit:
 5. Update cross-unit coverage, concept boundaries, visual roles, exclusions,
    and unresolved items as the deeper read changes the map.
 6. Produce deterministic section records. Validate each section against the
-   source manifest before generation.
+   source manifest before generation. Apply every canonical record field and
+   role floor in `note-decoder-contract.md`; do not leave missing explanation
+   for the renderer or a later Markdown pass to invent.
 
 For formal books, preserve argument-bearing mathematics as semantic KaTeX in
 the generated Markdown: `$…$` for inline expressions and `$$…$$` on their own
@@ -447,6 +450,10 @@ fast-track boundary.
   qualification or counterargument. Repeated generic sentences about making
   structure explicit, changing comparisons, or keeping conclusions conditional
   are editorial defects even when links and evidence hashes validate.
+- Every concept and thread is a decoder, not a transit page. Apply the exact
+  canonical fields, elastic role floors, reader-facing section functions, and
+  semantic scoring rubric in `note-decoder-contract.md`. A generated heading,
+  quotation, or link list cannot substitute for explanatory prose.
 - `Welcome.md` is an elastic, multi-resolution latent map of the book. It must
   be independently intelligible before a reader follows a link: compact the
   central problem and answer, the major arguments and their relationships,
@@ -485,6 +492,17 @@ dependencies, then rerun the applicable deterministic gates. Such a repair is
 not a third whole-page editorial iteration and must not reopen unchanged
 Welcome content.
 
+### Decoder drafting ceiling
+
+Draft the complete concept and thread decoder set in no more than two editorial
+iterations. Iteration one authors complete canonical section records and
+renders them deterministically. Perform one hash-bound semantic acceptance pass
+using the required 0/1/2 dimensions in `note-decoder-contract.md`; iteration two
+repairs only score-0 or score-1 functions and their direct dependencies. After
+iteration two, defer non-material polish instead of reopening a whole-book
+review. Objective source, integrity, rights, privacy, and release failures still
+receive dependency-scoped correction and deterministic revalidation.
+
 ### Public-note privacy
 
 Approval and review identities are private build evidence, not editorial
@@ -515,9 +533,13 @@ Before publication, audit the complete generated graph:
    are useful, and prove every concept is used by an argument.
 5. **Evidence:** rerun source, quotation, citation, visual, and rendered-output
    checks; resolve every warning individually.
-6. **Navigation:** make `Welcome.md` representative and `About.md` inventories
+6. **Decoder acceptance:** require one exact hash-bound acceptance record per
+   stable concept and accepted claim, every required rubric dimension at score
+   2, and exact reconciliation among section sources, ledgers, graph roles, and
+   rendered note hashes.
+7. **Navigation:** make `Welcome.md` representative and `About.md` inventories
    exact; remove stale counts, names, paths, and generated artifacts.
-7. **Determinism:** regenerate from unchanged canonical inputs and compare the
+8. **Determinism:** regenerate from unchanged canonical inputs and compare the
    resulting path set and bytes or normalized content.
 
 ## Existing-book remediation
