@@ -183,6 +183,12 @@ that adds the verified layer; the inactive layer is not published by itself.
 Only after the active pointer matches the verified plan may the matching
 frontend commit be deployed through Pages and live endpoints be checked.
 
+An active-pointer change can alter the content behind an unchanged book URL.
+The Worker and frontend therefore MUST use `no-store` (or a release-addressed
+equivalent) for catalog, preview, note, concept, and chat-context reads. A
+cacheable response from the preceding release is a failed post-activation
+check, even if the new R2 layer itself passed parity.
+
 Record the pre-activation pointer and the prior Pages deployment as the
 rollback snapshot. If post-activation checks fail, restore that pointer and
 redeploy the matching Pages deployment; do not mutate or reuse the failed
