@@ -6,6 +6,32 @@ import { isSafeAssetPath } from "./image-utils.mjs";
 
 const INLINE_LINK_RE = /\[\[([^\]]+)\]\]/g;
 const ATTRIBUTION_RE = /^.+,\s+on\s+.+$/;
+const STABLE_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+const CONCEPT_ROLES = new Set(["central", "supporting"]);
+const THREAD_ROLES = new Set(["root", "major", "supporting", "leaf"]);
+const REASONING_KINDS = new Set([
+  "premise",
+  "mechanism",
+  "evidence",
+  "inference",
+  "objection",
+  "reply",
+  "implication",
+]);
+const LINK_ROLES = new Set([
+  "prerequisite",
+  "evidence",
+  "elaboration",
+  "qualification",
+  "counterpoint",
+  "application",
+]);
+const THREAD_DEPTH = {
+  root: { moves: 4, anchors: 2 },
+  major: { moves: 3, anchors: 1 },
+  supporting: { moves: 2, anchors: 1 },
+  leaf: { moves: 2, anchors: 1 },
+};
 
 function parseArgs(argv) {
   const values = {};
@@ -35,6 +61,22 @@ function nonEmptyString(value) {
 
 function countLinks(value) {
   return [...String(value ?? "").matchAll(INLINE_LINK_RE)].length;
+}
+
+function validateStableId(value, field, location, errors) {
+  if (!STABLE_ID_RE.test(String(value ?? ""))) {
+    errors.push(`${location}: ${field} must be a stable lowercase hyphenated ID`);
+  }
+}
+
+function validateMeaningfulArray(value, field, location, errors) {
+  if (!Array.isArray(value)) {
+    errors.push(`${location}: ${field} must be an array`);
+    return;
+  }
+  for (const item of value) {
+    if (!nonEmptyString(item)) errors.push(`${location}: ${field} contains an empty item`);
+  }
 }
 
 export function normalizeQuote(value) {
@@ -169,9 +211,10 @@ function validateEvidence({
     errors.push(`${location}: unknown source file "${evidence.file}"`);
     return;
   }
-  if (evidence.chapter_index !== manifestFile.chapter_index) {
+  const manifestChapterIndex = manifestFile.chapter_index ?? manifestFile.order;
+  if (evidence.chapter_index !== manifestChapterIndex) {
     errors.push(
-      `${location}: chapter_index ${evidence.chapter_index} does not match manifest chapter_index ${manifestFile.chapter_index}`,
+      `${location}: chapter_index ${evidence.chapter_index} does not match manifest chapter_index ${manifestChapterIndex}`,
     );
   }
   if (!nonEmptyString(evidence.section)) {
@@ -211,12 +254,39 @@ function validateEvidence({
 function validateConcept(concept, context) {
   const { errors } = context;
   const location = `concept "${concept?.name ?? "<unnamed>"}"`;
+  validateStableId(concept?.concept_id, "concept_id", location, errors);
+  if (!CONCEPT_ROLES.has(concept?.decoder_role)) {
+    errors.push(`${location}: decoder_role must be central or supporting`);
+  }
   if (!nonEmptyString(concept?.name)) errors.push(`${location}: missing name`);
   if (!nonEmptyString(concept?.snippet)) errors.push(`${location}: missing snippet`);
-  if (!nonEmptyString(concept?.synthesis)) {
-    errors.push(`${location}: missing synthesis`);
-  } else if (countLinks(concept.synthesis) < 2) {
-    errors.push(`${location}: synthesis has fewer than 2 inline links`);
+  if (!nonEmptyString(concept?.definition)) {
+    errors.push(`${location}: missing definition`);
+  }
+  if (!nonEmptyString(concept?.operation)) {
+    errors.push(`${location}: missing operation`);
+  }
+  if (!Array.isArray(concept?.boundaries) || concept.boundaries.length === 0) {
+    errors.push(`${location}: boundaries must be a non-empty array`);
+  } else {
+    for (const boundary of concept.boundaries) {
+      const neighbor = boundary?.neighbor ?? "<unnamed>";
+      if (!nonEmptyString(boundary?.neighbor)) {
+        errors.push(`${location}: boundary is missing neighbor`);
+      }
+      if (!nonEmptyString(boundary?.positive_distinction)) {
+        errors.push(`${location}: boundary "${neighbor}" is missing positive_distinction`);
+      }
+      if (!nonEmptyString(boundary?.negative_distinction)) {
+        errors.push(`${location}: boundary "${neighbor}" is missing negative_distinction`);
+      }
+      if (
+        nonEmptyString(boundary?.positive_distinction) &&
+        boundary.positive_distinction.trim() === boundary?.negative_distinction?.trim()
+      ) {
+        errors.push(`${location}: boundary "${neighbor}" needs distinct positive and negative explanations`);
+      }
+    }
   }
   if (!Array.isArray(concept?.key_examples) || concept.key_examples.length === 0) {
     errors.push(`${location}: key_examples must be a non-empty array`);
@@ -229,7 +299,9 @@ function validateConcept(concept, context) {
       );
       if (!nonEmptyString(example?.label)) errors.push(`${exampleLocation}: missing label`);
       if (!nonEmptyString(example?.setup)) errors.push(`${exampleLocation}: missing setup`);
-      if (!nonEmptyString(example?.quote)) errors.push(`${exampleLocation}: missing quote`);
+      if (example?.quote === undefined || example?.quote === null) {
+        errors.push(`${exampleLocation}: quote must be present`);
+      }
       if (!ATTRIBUTION_RE.test(example?.chapter_ref ?? "")) {
         errors.push(`${exampleLocation}: chapter_ref must include ", on description"`);
       }
@@ -241,10 +313,18 @@ function validateConcept(concept, context) {
       });
     }
   }
-  if (!nonEmptyString(concept?.why_it_matters)) {
-    errors.push(`${location}: missing why_it_matters`);
-  } else if (countLinks(concept.why_it_matters) < 2) {
-    errors.push(`${location}: why_it_matters has fewer than 2 inline links`);
+  if (!nonEmptyString(concept?.book_role)) {
+    errors.push(`${location}: missing book_role`);
+  } else if (countLinks(concept.book_role) < 1) {
+    errors.push(`${location}: book_role must link the concept to a substantive note`);
+  }
+  if (concept?.failure_modes !== undefined) {
+    validateMeaningfulArray(
+      concept.failure_modes,
+      "failure_modes",
+      location,
+      errors,
+    );
   }
   if (!Array.isArray(concept?.source_chapters) || concept.source_chapters.length === 0) {
     errors.push(`${location}: source_chapters must be a non-empty array`);
@@ -261,8 +341,13 @@ function validateThread(thread, context) {
     "universal computation",
     "Darwinian evolution",
   ]);
+  validateStableId(thread?.claim_id, "claim_id", location, errors);
+  if (!THREAD_ROLES.has(thread?.decoder_role)) {
+    errors.push(`${location}: decoder_role must be root, major, supporting, or leaf`);
+  }
   if (!nonEmptyString(thread?.name)) errors.push(`${location}: missing name`);
   if (!nonEmptyString(thread?.snippet)) errors.push(`${location}: missing snippet`);
+  if (!nonEmptyString(thread?.question)) errors.push(`${location}: missing question`);
   if (!nonEmptyString(thread?.claim)) errors.push(`${location}: missing claim`);
   if (thread?.strands !== undefined) {
     if (
@@ -289,6 +374,9 @@ function validateThread(thread, context) {
         thread.name,
         point?.label ?? "<unnamed>",
       );
+      if (!REASONING_KINDS.has(point?.kind)) {
+        errors.push(`${pointLocation}: invalid or missing reasoning kind`);
+      }
       if (!nonEmptyString(point?.label)) errors.push(`${pointLocation}: missing label`);
       if (!Array.isArray(point?.concept_links)) {
         errors.push(`${pointLocation}: concept_links must be an array`);
@@ -312,10 +400,149 @@ function validateThread(thread, context) {
       });
     }
   }
+  if (!Array.isArray(thread?.concrete_anchors) || thread.concrete_anchors.length === 0) {
+    errors.push(`${location}: concrete_anchors must be a non-empty array`);
+  } else {
+    for (const anchor of thread.concrete_anchors) {
+      const anchorLocation = evidenceLocation(
+        "thread",
+        thread.name,
+        anchor?.label ?? "<unnamed anchor>",
+      );
+      if (!nonEmptyString(anchor?.label)) errors.push(`${anchorLocation}: missing label`);
+      if (!nonEmptyString(anchor?.explanation)) {
+        errors.push(`${anchorLocation}: missing anchor explanation`);
+      }
+      if (anchor?.quote === undefined || anchor?.quote === null) {
+        errors.push(`${anchorLocation}: quote must be present`);
+      }
+      if (!ATTRIBUTION_RE.test(anchor?.chapter_ref ?? "")) {
+        errors.push(`${anchorLocation}: chapter_ref must include ", on description"`);
+      }
+      validateEvidence({
+        evidence: anchor?.source,
+        renderedQuote: anchor?.quote,
+        location: anchorLocation,
+        ...context,
+      });
+    }
+  }
+  if (!nonEmptyString(thread?.qualification)) {
+    errors.push(`${location}: missing qualification`);
+  }
+  if (!nonEmptyString(thread?.consequence)) {
+    errors.push(`${location}: missing consequence`);
+  }
+  if (!Array.isArray(thread?.link_roles) || thread.link_roles.length === 0) {
+    errors.push(`${location}: link_roles must be a non-empty array`);
+  } else {
+    for (const link of thread.link_roles) {
+      const target = link?.target ?? "<unnamed>";
+      if (!nonEmptyString(link?.target)) errors.push(`${location}: link_roles target is missing`);
+      if (!LINK_ROLES.has(link?.role)) {
+        errors.push(`${location}: link_roles target "${target}" has invalid role`);
+      }
+      if (!nonEmptyString(link?.explanation)) {
+        errors.push(`${location}: link_roles target "${target}" is missing explanation`);
+      }
+    }
+  }
   if (!Array.isArray(thread?.source_chapters) || thread.source_chapters.length === 0) {
     errors.push(`${location}: source_chapters must be a non-empty array`);
   }
   validateImages(thread?.images, "thread", thread?.name, context);
+}
+
+function consistentField(records, field, location, errors) {
+  const values = [...new Set(records.map((record) => record?.[field] ?? null))];
+  if (values.length > 1) {
+    errors.push(`${location}: ${field} must be consistent across section records`);
+  }
+  return values[0];
+}
+
+function recordsById(records, field, label, errors) {
+  const grouped = new Map();
+  for (const record of records) {
+    const id = record?.[field];
+    if (!STABLE_ID_RE.test(String(id ?? ""))) continue;
+    const current = grouped.get(id) ?? [];
+    current.push(record);
+    grouped.set(id, current);
+  }
+  for (const [id, matches] of grouped) {
+    consistentField(matches, "name", `${label} "${id}"`, errors);
+    consistentField(matches, "decoder_role", `${label} "${id}"`, errors);
+  }
+  return grouped;
+}
+
+function validateDecoderCollections(concepts, threads, errors) {
+  const conceptsById = recordsById(concepts, "concept_id", "concept", errors);
+  for (const [id, records] of conceptsById) {
+    const role = records[0].decoder_role;
+    const exampleCount = records.reduce(
+      (count, record) => count + (record.key_examples?.length ?? 0),
+      0,
+    );
+    const minimum = role === "central" ? 2 : 1;
+    if (exampleCount < minimum) {
+      errors.push(`concept "${id}" with ${role} decoder_role needs at least ${minimum} source-backed examples`);
+    }
+  }
+
+  const threadsById = recordsById(threads, "claim_id", "thread", errors);
+  const canonicalThreads = [];
+  for (const [id, records] of threadsById) {
+    const location = `thread "${id}"`;
+    const role = records[0].decoder_role;
+    const parent = consistentField(records, "parent", location, errors);
+    const moves = records.reduce(
+      (count, record) => count + (record.points?.length ?? 0),
+      0,
+    );
+    const anchors = records.reduce(
+      (count, record) => count + (record.concrete_anchors?.length ?? 0),
+      0,
+    );
+    const expected = THREAD_DEPTH[role];
+    if (expected && moves < expected.moves) {
+      errors.push(`${location} with ${role} decoder_role needs at least ${expected.moves} reasoning moves`);
+    }
+    if (expected && anchors < expected.anchors) {
+      errors.push(`${location} with ${role} decoder_role needs at least ${expected.anchors} concrete anchors`);
+    }
+    canonicalThreads.push({ id, name: records[0].name, parent, role });
+  }
+
+  const threadByName = new Map(canonicalThreads.map((thread) => [thread.name, thread]));
+  const childCounts = new Map();
+  for (const thread of canonicalThreads) {
+    if (thread.parent) {
+      childCounts.set(thread.parent, (childCounts.get(thread.parent) ?? 0) + 1);
+    }
+  }
+  for (const thread of canonicalThreads) {
+    if (!thread.parent && thread.role !== "root") {
+      errors.push(`root thread "${thread.name}" must use decoder_role root`);
+    }
+    if (thread.role === "root" && thread.parent) {
+      errors.push(`thread "${thread.name}" uses decoder_role root but has parent "${thread.parent}"`);
+    }
+    if (thread.role !== "root" && !thread.parent) continue;
+    if (thread.role === "major") {
+      const parent = threadByName.get(thread.parent);
+      if (!parent || parent.role !== "root") {
+        errors.push(`major thread "${thread.name}" must have a root decoder parent`);
+      }
+    }
+    if (["supporting", "leaf"].includes(thread.role) && !thread.parent) {
+      errors.push(`${thread.role} thread "${thread.name}" requires a parent`);
+    }
+    if (thread.role === "leaf" && (childCounts.get(thread.name) ?? 0) > 0) {
+      errors.push(`leaf thread "${thread.name}" cannot have child threads`);
+    }
+  }
 }
 
 export function validateSections({
@@ -349,6 +576,9 @@ export function validateSections({
     return { files, errors };
   }
 
+  const concepts = [];
+  const threads = [];
+
   for (const file of files) {
     const filePath = join(sectionDirectory, file);
     const section = loadJson(filePath, errors);
@@ -360,9 +590,16 @@ export function validateSections({
       imageManifestFiles,
       language,
     };
-    for (const concept of section.concepts ?? []) validateConcept(concept, context);
-    for (const thread of section.threads ?? []) validateThread(thread, context);
+    for (const concept of section.concepts ?? []) {
+      concepts.push(concept);
+      validateConcept(concept, context);
+    }
+    for (const thread of section.threads ?? []) {
+      threads.push(thread);
+      validateThread(thread, context);
+    }
   }
+  validateDecoderCollections(concepts, threads, errors);
   return { files, errors };
 }
 
