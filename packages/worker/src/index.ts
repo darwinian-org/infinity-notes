@@ -20,7 +20,7 @@ import {getObject, listAllKeys, r2Key, readJson, writeJson} from './storage/r2'
 import {Env} from './types'
 
 const cacheHeaders = {
-  'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+  'Cache-Control': 'no-store',
 }
 
 const catalogCacheHeaders = {
