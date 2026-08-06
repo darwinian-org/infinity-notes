@@ -15,16 +15,17 @@ const activeReferenceRoot =
 
 const references = [
   'references/book-authoring-recipe.md',
+  'references/note-decoder-contract.md',
   'references/book-quality-contract.md',
   'references/book-publication-runbook.md',
 ];
 
 // Active SKILL.md may contain machine-local routing material. Byte parity is
-// intentionally limited to the three mandatory, canonical book references.
+// intentionally limited to the four mandatory, canonical book references.
 const activeParityScope = [...references];
 
 const canonicalRoutingStatement =
-  'For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all three references completely before acting:';
+  'For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all four references completely before acting:';
 
 const multilingualPlannedWarnings = [
   'The current CLI, Worker, and frontend support monolingual books only. Do not use this schema against the deployed platform.',
@@ -67,6 +68,10 @@ const blockingRequirements = [
   [
     'BOOK-DEPTH-01',
     'MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement.',
+  ],
+  [
+    'BOOK-DECODER-01',
+    'MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound semantic acceptance per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes.',
   ],
   [
     'BOOK-VISUAL-01',
@@ -164,7 +169,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-SECTIONS',
     '`sections/`',
-    'Deterministic source-backed concept and thread authoring records with evidence locators and stable IDs.',
+    'Deterministic source-backed decoder records with stable IDs, roles, definitions or claims, typed reasoning, boundaries, anchors, qualifications, consequences, relationship roles, evidence locators, and source bindings.',
   ],
   [
     'BOOK-ARTIFACT-QUOTE-REVIEW',
@@ -179,7 +184,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-VALIDATION-REPORT',
     '`validation-report.json`',
-    'Deterministic validation results, artifact hashes, counts, warnings, reviews, state-transition evidence, and final disposition.',
+    'Deterministic validation results plus private hash-bound decoder acceptance: rubric version, section-record hash, one exact note hash per stable decoder, required 0/1/2 dimension scores, rationales, and final dispositions.',
   ],
 ];
 
@@ -368,7 +373,7 @@ function renderPressureDecisionFixture() {
   ].join('\n');
 }
 
-test('all book work routes through all three references before action', () => {
+test('all book work routes through all four references before action', () => {
   const skill = read(skillPath);
   const missingRoutingParts = [];
 
@@ -424,6 +429,19 @@ test('book authoring guidance exposes KaTeX syntax and mathematical fidelity', (
   assert.match(skill, /display math[\s\S]{0,80}`\$\$[^`]+\$\$`/i);
   assert.match(recipe, /formal[^.]*KaTeX/i);
   assert.match(quality, /equations?[^.]*assumptions?[^.]*notation/i);
+});
+
+test('the decoder reference defines elastic source-grounded decompression and bounded acceptance', () => {
+  const decoder = read(resolve(skillRoot, 'references/note-decoder-contract.md'));
+
+  assert.match(decoder, /Root thread \| Four typed reasoning moves and two concrete anchors/);
+  assert.match(decoder, /Central concept \| Definition, operation, boundaries, book role, and at least two source-backed examples/);
+  assert.match(decoder, /Score \| Meaning \| Disposition/);
+  assert.match(decoder, /definition.*operation.*source_grounding.*boundaries.*book_role/s);
+  assert.match(decoder, /claim.*reasoning.*source_grounding.*qualification.*consequence.*connections/s);
+  assert.match(decoder, /Every required dimension\s+must score 2 before release/);
+  assert.match(decoder, /Cap editorial drafting at two iterations/);
+  assert.match(decoder, /A strong Welcome never excuses thin threads or concepts/);
 });
 
 test('the routed skill bundle marks every canonical requirement as blocking', () => {
@@ -582,11 +600,11 @@ test('the staged multi-source intake guidance covers every decision rationale', 
 });
 
 test(
-  'active parity intentionally covers the three mandatory references, not machine-local SKILL.md',
+  'active parity intentionally covers the four mandatory references, not machine-local SKILL.md',
   {skip: !existsSync(activeReferenceRoot)},
   () => {
     assert.deepEqual(activeParityScope, references);
-    assert.equal(activeParityScope.length, 3);
+    assert.equal(activeParityScope.length, 4);
     assert.equal(activeParityScope.includes('SKILL.md'), false);
 
     const mismatches = activeParityScope
