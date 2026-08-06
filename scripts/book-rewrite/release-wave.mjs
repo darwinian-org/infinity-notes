@@ -17,6 +17,7 @@ const safePath = (value) =>
   value.split('/').every((part) => part && part !== '.' && part !== '..')
 
 const stable = (value) => JSON.stringify(value)
+const r2KeyOrder = (left, right) => (left === right ? 0 : left < right ? -1 : 1)
 const inventoryEntry = (key, value) => {
   const bytes = Buffer.isBuffer(value) ? value : Buffer.from(value)
   return {key, bytes: bytes.length, sha256: sha256(bytes)}
@@ -44,7 +45,7 @@ const plannedBookInventory = (book, targetPrefix) => {
   const meta = JSON.parse(readFileSync(metaPath, 'utf8'))
   if (meta.id !== book.id) throw new Error(`release manifest ID does not match metadata: ${book.id}`)
   const notes = walkMarkdown(notesRoot).sort((left, right) =>
-    left.relativePath.localeCompare(right.relativePath),
+    r2KeyOrder(left.relativePath, right.relativePath),
   )
   const rawNotes = notes.map(({local, relativePath}) => ({
     path: relativePath.replace(/\.md$/, ''),
@@ -52,6 +53,7 @@ const plannedBookInventory = (book, targetPrefix) => {
     key: `${targetPrefix}/${book.id}/notes/${relativePath}`,
   }))
   const index = buildBookIndex(rawNotes.map((note) => parseNote(note.path, note.content)))
+  const assetManifestFiles = []
   const entries = [
     ...rawNotes.map((note) => inventoryEntry(note.key, note.content)),
     inventoryEntry(
@@ -77,9 +79,25 @@ const plannedBookInventory = (book, targetPrefix) => {
       if (!safePath(file.path)) throw new Error(`unsafe image path: ${book.id}`)
       const assetPath = join(book.directory, 'assets', ...file.path.split('/'))
       if (!existsSync(assetPath)) throw new Error(`missing approved asset: ${book.id}`)
+      assetManifestFiles.push({
+        path: file.path,
+        sha256: file.sha256,
+        mime: file.mime,
+      })
       entries.push(inventoryEntry(`${targetPrefix}/${book.id}/assets/${file.path}`, readFileSync(assetPath)))
     }
   }
+
+  entries.push(
+    inventoryEntry(
+      `${targetPrefix}/${book.id}/_asset-manifest.json`,
+      `${stable({schema_version: 1, files: assetManifestFiles})}\n`,
+    ),
+    inventoryEntry(
+      `${targetPrefix}/${book.id}/_upload-pending-prune.json`,
+      '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n',
+    ),
+  )
 
   return {
     entries,
