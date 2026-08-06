@@ -53,9 +53,9 @@ const waitForDebugger = async () => {
 
 let commandId = 0
 
-const openPage = async (url) => {
+const openPage = async () => {
   const target = await fetch(
-    `http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`,
+    `http://127.0.0.1:${port}/json/new?${encodeURIComponent('about:blank')}`,
     {method: 'PUT'},
   ).then((response) => response.json())
   const ws = new WebSocket(target.webSocketDebuggerUrl)
@@ -107,7 +107,7 @@ const routes = [
 ]
 
 const inspect = async (route, width, height = 844) => {
-  const page = await openPage(routeUrl(route))
+  const page = await openPage()
   await page.send('Emulation.setDeviceMetricsOverride', {
     width,
     height,
@@ -252,9 +252,7 @@ try {
   }
   console.log('ok mobile three-page stack renders two edges')
 
-  const clickPage = await openPage(
-    routeUrl('/books/complete-conversations-with-god/Welcome?stacked=threads%2FFrom+personal+choice+to+shared+worlds'),
-  )
+  const clickPage = await openPage()
   await clickPage.send('Emulation.setDeviceMetricsOverride', {
     width: 390,
     height: 844,
@@ -287,9 +285,7 @@ try {
   }
   console.log('ok mobile backlink appends to stack')
 
-  const desktopPage = await openPage(
-    routeUrl('/books/surfaces-and-essences/Welcome?stacked=About'),
-  )
+  const desktopPage = await openPage()
   await desktopPage.send('Emulation.setDeviceMetricsOverride', {
     width: 1400,
     height: 900,
@@ -309,9 +305,7 @@ try {
   }
   console.log('ok desktop keeps browser mode')
 
-  const dictionaryPage = await openPage(
-    routeUrl('/books/surfaces-and-essences/threads/Analogy%20as%20the%20Core%20of%20Cognition'),
-  )
+  const dictionaryPage = await openPage()
   await dictionaryPage.send('Emulation.setDeviceMetricsOverride', {
     width: 390,
     height: 844,
