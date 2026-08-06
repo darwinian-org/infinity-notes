@@ -130,7 +130,16 @@ node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object d
 const p=require(process.argv[2]); for(const x of p.stale_raw) console.log(x);
 NODE
 "$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json
-"$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
+if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+  RELEASE_BODY="$(node -e 'process.stdout.write(JSON.stringify({prefix:process.argv[1]}))' "$R2_PREFIX")"
+  "$CURL_BIN" --fail-with-body --silent --show-error -X POST \
+    -H "x-infinity-notes-release-token: $INFINITY_NOTES_RELEASE_TOKEN" \
+    -H "content-type: application/json" \
+    --data "$RELEASE_BODY" \
+    "$WORKER_URL/api/releases/rebuild/$BOOK_ID"
+else
+  "$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
+fi
 node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key"; done
 const p=require(process.argv[2]); for(const x of p.stale_derived) console.log(x);
 NODE

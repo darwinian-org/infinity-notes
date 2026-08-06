@@ -207,3 +207,49 @@ fi
   assert.equal(result.status, 0, result.stderr);
   assert.match(readFileSync(log, "utf8"), /put --remote bucket\/books\/fixture\/_upload-pending-prune\.json/);
 });
+
+test('apply rebuilds an inactive release through the authenticated release endpoint', () => {
+  const root = mkdtempSync(join(tmpdir(), 'safe-book-release-upload-'))
+  mkdirSync(join(root, 'notes'), {recursive: true})
+  writeFileSync(join(root, 'notes', 'Welcome.md'), '# Welcome\n')
+  writeFileSync(join(root, 'meta.json'), '{"id":"fixture"}\n')
+  const manifest = join(root, 'source-manifest.json')
+  writeFileSync(manifest, '{}\n')
+  const calls = join(root, 'calls.log')
+  const wrangler = join(root, 'wrangler')
+  const curl = join(root, 'curl')
+  writeFileSync(wrangler, `#!/usr/bin/env bash
+if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then printf '[]\\n'; exit 0; fi
+if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then
+  printf 'The specified key does not exist.\\n' >&2
+  exit 1
+fi
+exit 0
+`)
+  writeFileSync(curl, '#!/usr/bin/env bash\nprintf "%s\\n" "$*" >> "$CALL_LOG"\nexit 0\n')
+  chmodSync(wrangler, 0o755)
+  chmodSync(curl, 0o755)
+
+  const result = spawnSync('bash', [uploader, 'fixture', '--apply'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      CALL_LOG: calls,
+      WRANGLER_BIN: wrangler,
+      CURL_BIN: curl,
+      INFINITY_NOTES_BOOK_DIR: root,
+      INFINITY_NOTES_SOURCE_MANIFEST: manifest,
+      INFINITY_NOTES_BUCKET: 'bucket',
+      INFINITY_NOTES_R2_PREFIX: 'infinity-notes/releases/pilot/books',
+      INFINITY_NOTES_WORKER_URL: 'https://worker.invalid',
+      INFINITY_NOTES_RELEASE_TOKEN: 'release-token',
+    },
+  })
+
+  assert.equal(result.status, 0, result.stderr)
+  const curlCall = readFileSync(calls, 'utf8')
+  assert.match(curlCall, /\/api\/releases\/rebuild\/fixture/)
+  assert.match(curlCall, /x-infinity-notes-release-token: release-token/)
+  assert.match(curlCall, /\{"prefix":"infinity-notes\/releases\/pilot\/books"\}/)
+})
