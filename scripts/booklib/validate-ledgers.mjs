@@ -867,6 +867,19 @@ export function validateLedgers({ book, release = false }) {
   validateLegacyHandoff(buildDirectory, release, errors);
   const imageManifestPath = join(bookDirectory, "image-manifest.json");
   const imageManifest = loadJson(imageManifestPath, "image-manifest.json", errors);
+  if (release) {
+    const canonicalImageManifest = loadJson(
+      join(buildDirectory, "image-manifest.json"),
+      "book-build/image-manifest.json",
+      errors,
+    ).value;
+    if (
+      canonicalImageManifest &&
+      (canonicalImageManifest.schema_version !== 1 || !Array.isArray(canonicalImageManifest.files))
+    ) {
+      errors.push("book-build/image-manifest.json: must be a schema-version-1 manifest with files");
+    }
+  }
   const values = Object.fromEntries(Object.entries(loaded).map(([key, entry]) => [key, entry.value]));
   const sourceHash = loaded.sourceManifest.sha256;
   const imageHash = imageManifest.sha256;

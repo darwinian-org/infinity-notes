@@ -124,6 +124,7 @@ function fixture() {
   };
   const imageManifestPath = join(book, "image-manifest.json");
   const imageManifestSha256 = writeJson(imageManifestPath, imageManifest);
+  writeJson(join(build, "image-manifest.json"), imageManifest);
 
   const claims = Array.from({ length: 33 }, (_, index) => {
     const number = index + 1;
@@ -476,6 +477,15 @@ test("release requires completed legacy handoff state when a handoff record exis
   const result = run(f.book);
   assert.notEqual(result.status, 0, result.stdout);
   assert.match(result.stderr, /handoff\.json: legacy release requires status private-authoring-complete/i);
+});
+
+test("release requires the canonical image manifest used by the immutable publisher", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  rmSync(join(f.build, "image-manifest.json"));
+  const result = run(f.book);
+  assert.notEqual(result.status, 0, result.stdout);
+  assert.match(result.stderr, /book-build\/image-manifest\.json: required/i);
 });
 
 test("release requires complete, source-bound decoder records", (t) => {
