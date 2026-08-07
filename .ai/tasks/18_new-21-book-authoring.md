@@ -360,6 +360,14 @@ After repair, all 13 books report 0 non-approval errors on the release validator
   unsafe-slug thread name, uncovered chapters 25/26/28); final acceptance +
   gates completed after the prior subagent was rate-limited. Blocked only on
   renewed current human approvals.
+- [x] **the-beginning-of-infinity** — `private-authoring-complete` (2026-08-07).
+  20 concepts, 37 threads, 59 notes. Frozen corpus `19f750ec…`. Section
+  `1dbcf0f2…`. Deterministic inventory `bf345e4…`. 0 unresolved links (512
+  resolved), 0 quote-audit failures, release validator 0 non-approval errors.
+  Authored 37 thread records (T00–T36) plus a 10th Welcome path; reconciled 4
+  concepts whose source-file sets had diverged from coverage-ledger. 5 KaTeX
+  formulas (Infinity Hotel, error-correction, quantum superposition). Blocked
+  only on renewed current human approvals.
 
 ### KaTeX enhancement COMPLETE for mathematical-finance (2026-08-07)
 
@@ -375,20 +383,18 @@ self-financing/Vasicek short-rate/bond-price/hazard-rate/Sharpe/ES expressions.
 Source bindings unchanged; section hash rebound to `d5cf782f…`; release
 validator 0 non-approval errors.
 
-### Remaining (5 books) — all at Stage 1+ with ledgers done
+### Remaining (4 books) — all at Stage 1+ with ledgers done
 
 - **material-world** — Stage 4 → 6 IN PROGRESS (subagent running; ledgers done,
   config has placeholder Welcome paths; needs sections + Welcome paths +
   render + accept + gates). Corpus `0d7856a7…`.
-- **the-beginning-of-infinity** — Stage 4 (threads) → 6 IN PROGRESS (subagent
-  running; concepts done, needs 37 threads + Welcome paths + render + accept +
-  gates). Corpus `19f750ec…`.
 - **the-price-of-time** — Stage 4 → 6 IN PROGRESS (subagent running; ledgers
   fixed in-session — thread-skeleton depths recomputed root=1 convention,
   visual-inventory hash set, profile fingerprint rebound; needs sections +
   Welcome paths + render + accept + gates). Corpus `57895b7d…`.
-- **the-intelligent-investor** — Stage 1 done (corpus `5cf916ae…`, 41 units);
-  Stage 2–6 queued for next batch. Math-heavy (Graham/Buffett value investing).
+- **the-intelligent-investor** — Stage 2 → 6 IN PROGRESS (subagent running;
+  full pipeline from Stage 1). Corpus `5cf916ae…`. Math-heavy (Graham number,
+  intrinsic value, margin of safety).
 - **from-mathematics-to-generic-programming** — Stage 1 done (corpus
   `0169f1a9…`, 146 units); Stage 2–6 queued. Math-heavy (number theory,
   abstract algebra, generic programming). Use KaTeX extensively.
