@@ -27,6 +27,7 @@ WORKER_URL="${INFINITY_NOTES_WORKER_URL:-https://dry-run.invalid}"
 WRANGLER_BIN="${WRANGLER_BIN:-wrangler}"
 CURL_BIN="${CURL_BIN:-curl}"
 UPLOAD_CONCURRENCY="${INFINITY_NOTES_UPLOAD_CONCURRENCY:-6}"
+RELEASE_PLAN_PATH="${INFINITY_NOTES_RELEASE_PLAN:-}"
 [[ "$UPLOAD_CONCURRENCY" =~ ^[1-9][0-9]*$ ]] || { echo "INFINITY_NOTES_UPLOAD_CONCURRENCY must be a positive integer" >&2; exit 2; }
 
 if [[ "$MODE" == apply ]]; then
@@ -37,7 +38,6 @@ if [[ "$MODE" == apply ]]; then
   node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$SOURCE_MANIFEST" \
     || { echo "source manifest is not valid JSON: $SOURCE_MANIFEST" >&2; exit 1; }
   if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
-    RELEASE_PLAN_PATH="${INFINITY_NOTES_RELEASE_PLAN:-}"
     [[ -n "$RELEASE_PLAN_PATH" ]] || { echo "authenticated release apply requires INFINITY_NOTES_RELEASE_PLAN" >&2; exit 2; }
     node - "$RELEASE_PLAN_PATH" "$BOOK_ID" "$R2_PREFIX" <<'NODE'
 const fs = require('node:fs')
@@ -63,6 +63,27 @@ fi
 [[ -d "$BOOK_DIR/notes" ]] || { echo "notes directory is missing: $BOOK_DIR/notes" >&2; exit 1; }
 [[ -f "$META_PATH" ]] || { echo "metadata is missing: $META_PATH" >&2; exit 1; }
 
+if [[ "$MODE" == apply && -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+  if ! node - "$META_PATH" "$BOOK_DIR/meta.json" "$IMAGE_MANIFEST" "$BOOK_DIR/book-build/image-manifest.json" <<'NODE'
+const fs = require('node:fs')
+const [metaPath, canonicalMetaPath, imageManifestPath, canonicalImageManifestPath] = process.argv.slice(2)
+try {
+  process.exit(
+    fs.realpathSync(metaPath) === fs.realpathSync(canonicalMetaPath) &&
+    fs.realpathSync(imageManifestPath) === fs.realpathSync(canonicalImageManifestPath)
+      ? 0
+      : 1,
+  )
+} catch {
+  process.exit(1)
+}
+NODE
+  then
+    echo "authenticated release applies require canonical release input paths" >&2
+    exit 1
+  fi
+fi
+
 TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/infinity-book-upload.XXXXXX")"
 trap 'rm -rf -- "$TEMP_DIR"' EXIT
 PREVIEWS="$TEMP_DIR/previews.json"
@@ -73,16 +94,33 @@ PLAN="$TEMP_DIR/plan.json"
 MARKER="$TEMP_DIR/pending-prune.json"
 ACTIVATION="$TEMP_DIR/_asset-manifest.json"
 REMOTE_ROOT="$BUCKET/$R2_PREFIX/$BOOK_ID"
+RELEASE_CURL_CONFIG=""
+
+if [[ "$MODE" == apply && -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+  RELEASE_CURL_CONFIG="$TEMP_DIR/release-auth.curl"
+  node - "$RELEASE_CURL_CONFIG" <<'NODE'
+const fs = require('node:fs')
+const [path] = process.argv.slice(2)
+const token = process.env.INFINITY_NOTES_RELEASE_TOKEN
+if (!token || /[\r\n]/.test(token)) throw new Error('release token contains an unsafe line break')
+fs.writeFileSync(path, `header = ${JSON.stringify(`x-infinity-notes-release-token: ${token}`)}\n`, {mode: 0o600})
+NODE
+  chmod 600 "$RELEASE_CURL_CONFIG"
+fi
+
+release_curl() {
+  env -u INFINITY_NOTES_RELEASE_TOKEN "$CURL_BIN" --config "$RELEASE_CURL_CONFIG" "$@"
+}
 
 if [[ "$MODE" == dry-run ]]; then
   printf '[]\n' > "$PREVIEWS"
   printf '{"attempted_raw":[],"stale_derived":[]}\n' > "$PENDING"
 else
-  if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_previews.json" --pipe > "$PREVIEWS"; then
+  if ! "$WRANGLER_BIN" r2 object get "$REMOTE_ROOT/_previews.json" --pipe > "$PREVIEWS"; then
     [[ "$BOOTSTRAP" == 1 ]] || { echo "Cannot read remote previews; refusing to guess stale-note state (use --bootstrap only for a confirmed first publish)." >&2; exit 1; }
     printf '[]\n' > "$PREVIEWS"
   fi
-  if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_upload-pending-prune.json" --pipe > "$PENDING" 2> "$PENDING_ERROR"; then
+  if ! "$WRANGLER_BIN" r2 object get "$REMOTE_ROOT/_upload-pending-prune.json" --pipe > "$PENDING" 2> "$PENDING_ERROR"; then
     node -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[2],fs.readFileSync(process.argv[1],"utf8").replace(/\x1B\[[0-?]*[ -/]*[@-~]/g,""))' "$PENDING_ERROR" "$PENDING_ERROR_NORMALIZED"
     if grep -Fq 'The specified key does not exist.' "$PENDING_ERROR_NORMALIZED"; then
       # The recovery marker is optional before the first interrupted publish.
@@ -94,6 +132,81 @@ else
       exit 1
     fi
   fi
+fi
+
+if [[ "$MODE" == apply && -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+  node --input-type=module - "$RELEASE_PLAN_PATH" "$BOOK_DIR" "$BOOK_ID" "$R2_PREFIX" "$SCRIPT_DIR/release-wave.mjs" <<'NODE'
+import fs from 'node:fs'
+import {pathToFileURL} from 'node:url'
+
+const [planPath, directory, id, targetPrefix, releaseWavePath] = process.argv.slice(2)
+let plan
+try {
+  plan = JSON.parse(fs.readFileSync(planPath, 'utf8'))
+} catch {
+  throw new Error(`release plan is not valid JSON: ${planPath}`)
+}
+if (!Array.isArray(plan.expectedInventory)) {
+  throw new Error('release plan must bind an exact expected inventory')
+}
+const {buildBookReleaseInventory} = await import(pathToFileURL(releaseWavePath).href)
+const actualBook = buildBookReleaseInventory({id, directory, targetPrefix})
+const actual = actualBook.entries
+if (plan.imageManifestSha256 !== actualBook.imageManifestSha256) {
+  throw new Error('release plan image manifest does not match current canonical input')
+}
+const catalogKey = `${targetPrefix}/_catalog.json`
+const expectedCatalogEntries = plan.expectedInventory.filter((entry) => entry?.key === catalogKey)
+if (expectedCatalogEntries.length !== 1) {
+  throw new Error('release plan must bind exactly one layer catalog')
+}
+const expected = plan.expectedInventory.filter((entry) => entry?.key !== catalogKey)
+const normalize = (entries) => JSON.stringify([...entries].sort((left, right) => left.key.localeCompare(right.key)))
+if (normalize(expected) !== normalize(actual)) {
+  throw new Error('release plan inventory does not match current local inputs')
+}
+NODE
+fi
+
+RELEASE_LOCK_BODY=""
+if [[ "$MODE" == apply && -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
+  RELEASE_LOCK_BODY="$(node - "$RELEASE_PLAN_PATH" <<'NODE'
+const fs = require('node:fs')
+const [planPath] = process.argv.slice(2)
+let plan
+try {
+  plan = JSON.parse(fs.readFileSync(planPath, 'utf8'))
+} catch {
+  throw new Error(`release plan is not valid JSON: ${planPath}`)
+}
+const lock = {
+  schema_version: 1,
+  release_id: plan.releaseId,
+  target_prefix: plan.targetPrefix,
+  manifest_sha256: plan.manifestSha256,
+  pointer_before_sha256: plan.pointerBeforeSha256,
+  pointer_before_etag: plan.pointerBeforeEtag,
+  plan_sha256: plan.planSha256,
+}
+const {status, planSha256, ...immutablePlan} = plan
+const actualPlanSha256 = require('node:crypto')
+  .createHash('sha256')
+  .update(JSON.stringify(immutablePlan))
+  .digest('hex')
+if (
+  !Object.values(lock).every((value) => typeof value === 'string' || value === 1) ||
+  !/^[a-f0-9]{64}$/.test(lock.manifest_sha256) ||
+  !/^[a-f0-9]{64}$/.test(lock.pointer_before_sha256) ||
+  !/^[a-f0-9]{64}$/.test(lock.plan_sha256) ||
+  lock.plan_sha256 !== actualPlanSha256
+) throw new Error('release plan is missing its immutable lock binding')
+process.stdout.write(JSON.stringify(lock))
+NODE
+)"
+  release_curl --fail-with-body --silent --show-error -X POST \
+    -H "content-type: application/json" \
+    --data "$RELEASE_LOCK_BODY" \
+    "$WORKER_URL/api/releases/lock/assert" > /dev/null
 fi
 
 node - "$BOOK_DIR" "$META_PATH" "$BOOK_ID" "$R2_PREFIX" "$PREVIEWS" "$PENDING" "$IMAGE_MANIFEST" "$PLAN" <<'NODE'
@@ -146,14 +259,14 @@ echo "ASSET ACTIVATION: $(node -e 'console.log(require(process.argv[1]).assets.l
 node - "$PLAN" "$MARKER" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,attempted_raw:p.uploads.map(x=>x.key),stale_derived:p.stale_derived},null,2)+'\n');
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
 node - "$PLAN" "$ACTIVATION" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,files:p.assets.map(x=>({path:x.path,sha256:x.sha256,mime:x.mime}))})+'\n');
 NODE
 (
   pids=()
   while IFS=$'\t' read -r local key mime; do
-    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null &
+    "$WRANGLER_BIN" r2 object put "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null &
     pids+=("$!")
     if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
       for pid in "${pids[@]}"; do wait "$pid"; done
@@ -168,7 +281,7 @@ NODE
 (
   pids=()
   while IFS=$'\t' read -r local key; do
-    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" > /dev/null &
+    "$WRANGLER_BIN" r2 object put "$BUCKET/$key" --file "$local" > /dev/null &
     pids+=("$!")
     if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
       for pid in "${pids[@]}"; do wait "$pid"; done
@@ -180,24 +293,27 @@ NODE
 const p=require(process.argv[2]); for(const x of p.uploads) console.log([x.local_path,x.key].join('\t'));
 NODE
 )
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json > /dev/null
-node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json > /dev/null
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_raw) console.log(x);
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json > /dev/null
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json > /dev/null
 if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
-  RELEASE_BODY="$(node -e 'process.stdout.write(JSON.stringify({prefix:process.argv[1]}))' "$R2_PREFIX")"
-  "$CURL_BIN" --fail-with-body --silent --show-error -X POST \
-    -H "x-infinity-notes-release-token: $INFINITY_NOTES_RELEASE_TOKEN" \
+  RELEASE_BODY="$(node - "$R2_PREFIX" "$RELEASE_LOCK_BODY" <<'NODE'
+const [prefix, lockBody] = process.argv.slice(2)
+process.stdout.write(JSON.stringify({prefix, lock: JSON.parse(lockBody)}))
+NODE
+)"
+  release_curl --fail-with-body --silent --show-error -X POST \
     -H "content-type: application/json" \
     --data "$RELEASE_BODY" \
     "$WORKER_URL/api/releases/rebuild/$BOOK_ID"
 else
   "$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
 fi
-node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_derived) console.log(x);
 NODE
 printf '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n' > "$MARKER"
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
 echo "Done."
