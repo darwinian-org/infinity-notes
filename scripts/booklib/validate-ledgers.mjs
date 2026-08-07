@@ -165,6 +165,16 @@ function loadJson(path, label, errors) {
   return { value: record(value) ? value : null, bytes, sha256: sha256(bytes) };
 }
 
+function validateLegacyHandoff(buildDirectory, release, errors) {
+  if (!release) return;
+  const handoffPath = join(buildDirectory, "handoff.json");
+  if (!existsSync(handoffPath)) return;
+  const handoff = loadJson(handoffPath, "handoff.json", errors).value;
+  if (handoff?.status !== "private-authoring-complete") {
+    errors.push("handoff.json: legacy release requires status private-authoring-complete");
+  }
+}
+
 function requireSchemaOne(value, label, errors) {
   if (value?.schema_version !== 1) errors.push(`${label}: schema_version must be exact numeric 1`);
 }
@@ -854,6 +864,7 @@ export function validateLedgers({ book, release = false }) {
   for (const [key, filename] of Object.entries(REQUIRED_FILES)) {
     loaded[key] = loadJson(join(buildDirectory, filename), filename, errors);
   }
+  validateLegacyHandoff(buildDirectory, release, errors);
   const imageManifestPath = join(bookDirectory, "image-manifest.json");
   const imageManifest = loadJson(imageManifestPath, "image-manifest.json", errors);
   const values = Object.fromEntries(Object.entries(loaded).map(([key, entry]) => [key, entry.value]));

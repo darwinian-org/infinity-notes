@@ -469,6 +469,15 @@ test("accepts a complete large-book release fixture", (t) => {
   assert.match(report.fingerprints.source_manifest_sha256, HASH);
 });
 
+test("release requires completed legacy handoff state when a handoff record exists", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  writeJson(join(f.build, "handoff.json"), {schema_version: 1, status: "handoff-verified"});
+  const result = run(f.book);
+  assert.notEqual(result.status, 0, result.stdout);
+  assert.match(result.stderr, /handoff\.json: legacy release requires status private-authoring-complete/i);
+});
+
 test("release requires complete, source-bound decoder records", (t) => {
   const cases = [
     ["missing section records", (f) => {
