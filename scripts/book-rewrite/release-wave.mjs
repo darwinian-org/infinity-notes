@@ -23,6 +23,13 @@ const inventoryEntry = (key, value) => {
   return {key, bytes: bytes.length, sha256: sha256(bytes)}
 }
 
+const immutablePlanPayload = (plan) => {
+  const {status, planSha256, ...immutable} = plan
+  return immutable
+}
+
+export const releasePlanSha256 = (plan) => sha256(stable(immutablePlanPayload(plan)))
+
 const walkMarkdown = (directory, relativeDirectory = '') =>
   readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
     if (entry.name === 'source') return []
@@ -32,17 +39,20 @@ const walkMarkdown = (directory, relativeDirectory = '') =>
     return entry.isFile() && entry.name.endsWith('.md') ? [{local, relativePath}] : []
   })
 
-const plannedBookInventory = (book, targetPrefix) => {
+export const buildBookReleaseInventory = (book) => {
   if (!book || typeof book !== 'object' || !safePath(book.id) || typeof book.directory !== 'string') {
     throw new Error('release manifest contains an invalid book')
   }
+  const {targetPrefix} = book
+  if (!safePath(targetPrefix)) throw new Error(`release manifest has an invalid target prefix: ${book.id}`)
   const notesRoot = join(book.directory, 'notes')
   const metaPath = join(book.directory, 'meta.json')
   if (!existsSync(notesRoot) || !existsSync(metaPath)) {
     throw new Error(`release book is missing public inputs: ${book.id}`)
   }
 
-  const meta = JSON.parse(readFileSync(metaPath, 'utf8'))
+  const metaBytes = readFileSync(metaPath)
+  const meta = JSON.parse(metaBytes.toString('utf8'))
   if (meta.id !== book.id) throw new Error(`release manifest ID does not match metadata: ${book.id}`)
   const notes = walkMarkdown(notesRoot).sort((left, right) =>
     r2KeyOrder(left.relativePath, right.relativePath),
@@ -52,14 +62,12 @@ const plannedBookInventory = (book, targetPrefix) => {
     content: readFileSync(local, 'utf8'),
     key: `${targetPrefix}/${book.id}/notes/${relativePath}`,
   }))
+  const rebuiltMeta = stable({...meta, noteCount: rawNotes.length})
   const index = buildBookIndex(rawNotes.map((note) => parseNote(note.path, note.content)))
   const assetManifestFiles = []
   const entries = [
     ...rawNotes.map((note) => inventoryEntry(note.key, note.content)),
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/meta.json`,
-      stable({...meta, noteCount: rawNotes.length}),
-    ),
+    inventoryEntry(`${targetPrefix}/${book.id}/meta.json`, rebuiltMeta),
     inventoryEntry(`${targetPrefix}/${book.id}/_previews.json`, stable(index.previews)),
     inventoryEntry(
       `${targetPrefix}/${book.id}/_search_index.json`,
@@ -70,22 +78,24 @@ const plannedBookInventory = (book, targetPrefix) => {
     ),
   ]
 
-  const imageManifestPath = join(book.directory, 'image-manifest.json')
-  if (existsSync(imageManifestPath)) {
-    const imageManifest = JSON.parse(readFileSync(imageManifestPath, 'utf8'))
-    if (!Array.isArray(imageManifest.files)) throw new Error(`invalid image manifest: ${book.id}`)
-    for (const file of imageManifest.files) {
-      if (!file.publishable) continue
-      if (!safePath(file.path)) throw new Error(`unsafe image path: ${book.id}`)
-      const assetPath = join(book.directory, 'assets', ...file.path.split('/'))
-      if (!existsSync(assetPath)) throw new Error(`missing approved asset: ${book.id}`)
-      assetManifestFiles.push({
-        path: file.path,
-        sha256: file.sha256,
-        mime: file.mime,
-      })
-      entries.push(inventoryEntry(`${targetPrefix}/${book.id}/assets/${file.path}`, readFileSync(assetPath)))
-    }
+  const imageManifestPath = join(book.directory, 'book-build', 'image-manifest.json')
+  if (!existsSync(imageManifestPath)) {
+    throw new Error(`release book is missing canonical image manifest: ${book.id}`)
+  }
+  const imageManifestBytes = readFileSync(imageManifestPath)
+  const imageManifest = JSON.parse(imageManifestBytes.toString('utf8'))
+  if (!Array.isArray(imageManifest.files)) throw new Error(`invalid image manifest: ${book.id}`)
+  for (const file of imageManifest.files) {
+    if (!file.publishable) continue
+    if (!safePath(file.path)) throw new Error(`unsafe image path: ${book.id}`)
+    const assetPath = join(book.directory, 'assets', ...file.path.split('/'))
+    if (!existsSync(assetPath)) throw new Error(`missing approved asset: ${book.id}`)
+    assetManifestFiles.push({
+      path: file.path,
+      sha256: file.sha256,
+      mime: file.mime,
+    })
+    entries.push(inventoryEntry(`${targetPrefix}/${book.id}/assets/${file.path}`, readFileSync(assetPath)))
   }
 
   entries.push(
@@ -102,6 +112,7 @@ const plannedBookInventory = (book, targetPrefix) => {
   return {
     entries,
     meta: {...meta, noteCount: rawNotes.length},
+    imageManifestSha256: sha256(imageManifestBytes),
   }
 }
 
@@ -121,8 +132,8 @@ export const buildReleasePlan = (manifest, remote) => {
   if (!/^[a-f0-9]{40}$/.test(manifest.frontend_commit ?? '')) {
     throw new Error('release manifest must bind a full frontend commit')
   }
-  if (!Array.isArray(manifest.books) || manifest.books.length === 0) {
-    throw new Error('release manifest must contain at least one book')
+  if (!Array.isArray(manifest.books) || manifest.books.length !== 1) {
+    throw new Error('release manifest must contain exactly one book')
   }
   const bookIds = manifest.books.map((book) => book?.id)
   if (new Set(bookIds).size !== bookIds.length || !bookIds.every(safePath)) {
@@ -131,17 +142,27 @@ export const buildReleasePlan = (manifest, remote) => {
   if (!Array.isArray(manifest.curated_catalog_ids) || !equalSets(bookIds, manifest.curated_catalog_ids)) {
     throw new Error('curated catalog IDs must equal manifest book IDs')
   }
+  if (!['addition', 'replacement'].includes(manifest.release_type)) {
+    throw new Error('release manifest must declare release type: addition or replacement')
+  }
   if (!remote || !Array.isArray(remote.targetInventory) || remote.targetInventory.length !== 0) {
     throw new Error('immutable target prefix is not empty')
   }
   if (!remote.activePointer || !Array.isArray(remote.activeCatalogIds)) {
     throw new Error('release planning requires current active pointer and catalog evidence')
   }
-  if (bookIds.some((id) => remote.activeCatalogIds.includes(id))) {
-    throw new Error('release manifest includes a book that is already active')
+  const [bookId] = bookIds
+  const active = remote.activeCatalogIds.includes(bookId)
+  if (manifest.release_type === 'addition' && active) {
+    throw new Error('addition release type cannot include an already active catalog ID')
+  }
+  if (manifest.release_type === 'replacement' && !active) {
+    throw new Error('replacement release type requires an already active catalog ID')
   }
 
-  const plannedBooks = manifest.books.map((book) => plannedBookInventory(book, manifest.target_prefix))
+  const plannedBooks = manifest.books.map((book) =>
+    buildBookReleaseInventory({...book, targetPrefix: manifest.target_prefix}),
+  )
   const finalCatalog = plannedBooks.map((book) => book.meta).sort((left, right) =>
     left.title.localeCompare(right.title),
   )
@@ -150,20 +171,55 @@ export const buildReleasePlan = (manifest, remote) => {
     inventoryEntry(`${manifest.target_prefix}/_catalog.json`, stable({books: finalCatalog})),
   ].sort((left, right) => left.key.localeCompare(right.key))
 
-  return {
+  const plan = {
     schema_version: 1,
     status: 'planned',
     releaseId: manifest.release_id,
     targetPrefix: manifest.target_prefix,
     frontendCommit: manifest.frontend_commit,
+    releaseType: manifest.release_type,
     books: bookIds,
     bookIds,
     curatedCatalogIds: [...manifest.curated_catalog_ids].sort(),
     manifestSha256: sha256(stable(manifest)),
     pointerBefore: remote.activePointer,
     pointerBeforeSha256: sha256(stable(remote.activePointer)),
+    pointerBeforeEtag: typeof remote.activePointerEtag === 'string'
+      ? remote.activePointerEtag
+      : null,
     activeCatalogIds: [...remote.activeCatalogIds].sort(),
+    imageManifestSha256: plannedBooks[0].imageManifestSha256,
     expectedInventory,
+  }
+  return {...plan, planSha256: releasePlanSha256(plan)}
+}
+
+export const releaseLockForPlan = (plan) => {
+  if (
+    !plan ||
+    plan.schema_version !== 1 ||
+    typeof plan.releaseId !== 'string' ||
+    typeof plan.targetPrefix !== 'string' ||
+    typeof plan.manifestSha256 !== 'string' ||
+    typeof plan.pointerBeforeSha256 !== 'string' ||
+    typeof plan.pointerBeforeEtag !== 'string' ||
+    typeof plan.imageManifestSha256 !== 'string' ||
+    typeof plan.planSha256 !== 'string' ||
+    !/^[a-f0-9]{64}$/.test(plan.manifestSha256) ||
+    !/^[a-f0-9]{64}$/.test(plan.pointerBeforeSha256) ||
+    !/^[a-f0-9]{64}$/.test(plan.planSha256) ||
+    !/^[a-f0-9]{64}$/.test(plan.imageManifestSha256) ||
+    plan.planSha256 !== releasePlanSha256(plan)
+  ) throw new Error('release plan is missing its immutable lock binding')
+
+  return {
+    schema_version: 1,
+    release_id: plan.releaseId,
+    target_prefix: plan.targetPrefix,
+    manifest_sha256: plan.manifestSha256,
+    pointer_before_sha256: plan.pointerBeforeSha256,
+    pointer_before_etag: plan.pointerBeforeEtag,
+    plan_sha256: plan.planSha256,
   }
 }
 
@@ -179,6 +235,19 @@ const required = (args, name) => {
   return args[index + 1]
 }
 
+const assertKnownArguments = (args) => {
+  const known = new Set(['--manifest', '--output', '--worker', '--disposition'])
+  for (let index = 0; index < args.length; index += 1) {
+    const argument = args[index]
+    if (!argument.startsWith('--')) throw new Error(`unexpected argument: ${argument}`)
+    if (!known.has(argument)) throw new Error(`unknown argument: ${argument}`)
+    if (!args[index + 1] || args[index + 1].startsWith('--')) {
+      throw new Error(`missing ${argument}`)
+    }
+    index += 1
+  }
+}
+
 const requestJson = async (url, token, options = {}) => {
   const response = await fetch(url, {
     ...options,
@@ -191,17 +260,34 @@ const requestJson = async (url, token, options = {}) => {
   return response.json()
 }
 
+const requestJsonWithHeaders = async (url, token, options = {}) => {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      ...(options.headers ?? {}),
+      'x-infinity-notes-release-token': token,
+    },
+  })
+  if (!response.ok) throw new Error(`release endpoint failed: ${response.status} ${await response.text()}`)
+  return {value: await response.json(), headers: response.headers}
+}
+
 const main = async () => {
   const [command, ...args] = process.argv.slice(2)
+  if (!['plan', 'verify', 'activate', 'release'].includes(command)) {
+    throw new Error('command must be plan, verify, activate, or release')
+  }
+  assertKnownArguments(args)
   const manifestPath = required(args, '--manifest')
   const outputPath = required(args, '--output')
   const worker = required(args, '--worker').replace(/\/$/, '')
-  const token = required(args, '--token')
+  const token = process.env.INFINITY_NOTES_RELEASE_TOKEN
+  if (!token) throw new Error('missing protected INFINITY_NOTES_RELEASE_TOKEN environment variable')
 
   if (command === 'plan') {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-    const [activePointer, catalog, targetInventory] = await Promise.all([
-      requestJson(`${worker}/api/releases/active`, token),
+    const [active, catalog, targetInventory] = await Promise.all([
+      requestJsonWithHeaders(`${worker}/api/releases/active`, token),
       fetch(`${worker}/api/books`).then(async (response) => {
         if (!response.ok) throw new Error(`catalog endpoint failed: ${response.status}`)
         return response.json()
@@ -212,16 +298,28 @@ const main = async () => {
       ),
     ])
     const plan = buildReleasePlan(manifest, {
-      activePointer,
+      activePointer: active.value,
+      activePointerEtag: active.headers.get('x-infinity-notes-release-pointer-etag'),
       activeCatalogIds: catalog.books.map((book) => book.id),
       targetInventory: targetInventory.entries,
     })
     writeFileSync(outputPath, `${JSON.stringify(plan, null, 2)}\n`)
+    await requestJson(`${worker}/api/releases/lock/acquire`, token, {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body: JSON.stringify(releaseLockForPlan(plan)),
+    })
     return
   }
 
   const plan = JSON.parse(readFileSync(manifestPath, 'utf8'))
+  const lock = releaseLockForPlan(plan)
   if (command === 'verify') {
+    await requestJson(`${worker}/api/releases/lock/assert`, token, {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body: JSON.stringify(lock),
+    })
     const inventory = await requestJson(
       `${worker}/api/releases/inventory?prefix=${encodeURIComponent(plan.targetPrefix)}`,
       token,
@@ -234,14 +332,10 @@ const main = async () => {
 
   if (command === 'activate') {
     if (plan.status !== 'verified') throw new Error('release plan must pass exact parity before activation')
-    const currentPointer = await requestJson(`${worker}/api/releases/active`, token)
-    if (sha256(stable(currentPointer)) !== plan.pointerBeforeSha256) {
-      throw new Error('active release pointer changed after planning')
-    }
     const pointer = {
-      ...currentPointer,
+      ...plan.pointerBefore,
       layers: [
-        ...currentPointer.layers,
+        ...plan.pointerBefore.layers,
         {
           release_id: plan.releaseId,
           prefix: plan.targetPrefix,
@@ -252,12 +346,28 @@ const main = async () => {
     await requestJson(`${worker}/api/releases/activate`, token, {
       method: 'POST',
       headers: {'content-type': 'application/json'},
-      body: JSON.stringify(pointer),
+      body: JSON.stringify({pointer, lock}),
     })
     return
   }
 
-  throw new Error('command must be plan, verify, or activate')
+  if (plan.status !== 'verified' && plan.status !== 'rollback-verified') {
+    throw new Error('release plan requires a verified closure disposition')
+  }
+  const disposition = required(args, '--disposition')
+  if (
+    (disposition === 'live-verified' && plan.status !== 'verified') ||
+    (disposition === 'rollback-verified' && plan.status !== 'rollback-verified') ||
+    !['live-verified', 'rollback-verified'].includes(disposition)
+  ) throw new Error('release plan closure disposition does not match its verified state')
+  await requestJson(`${worker}/api/releases/lock/release`, token, {
+    method: 'POST',
+    headers: {'content-type': 'application/json'},
+    body: JSON.stringify({
+      lock,
+      closure: {disposition, plan_sha256: lock.plan_sha256},
+    }),
+  })
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
