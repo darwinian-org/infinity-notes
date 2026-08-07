@@ -343,29 +343,54 @@ fixed in the same pass:
 
 After repair, all 13 books report 0 non-approval errors on the release validator.
 
-### Remaining (8 books)
+- [x] **stabilizing-an-unstable-economy** — `private-authoring-complete` (2026-08-07).
+  18 concepts, 42 threads, 62 notes. Frozen corpus `2b93c97f…`. Section
+  `f14e7775…`. Deterministic inventory `14483396…`. 0 unresolved links (511
+  resolved), 0 quote-audit failures, release validator 0 non-approval errors.
+  Repaired 13 render errors: fixed a wikilink target, materialized `assets/`,
+  added source-grounded anchors for 11 uncovered units (foreword + footnote
+  chapters), then reconciled 30/42 claims and 16/18 concepts whose section
+  source-bindings had diverged from the claim/coverage ledgers to exact
+  equality. Blocked only on renewed current human approvals.
+- [x] **21st-century-monetary-policy** — `private-authoring-complete` (2026-08-07).
+  19 concepts, 32 threads, 53 notes. Frozen corpus `863c98c0…`. Section
+  `ca2204e0…`. Deterministic inventory `e83e69ab…`. 0 unresolved links (544
+  resolved), 0 quote-audit failures, release validator 0 non-approval errors.
+  Repaired section defects (concept-name asterisk mismatch `u`/`u*` and `R`/`r*`,
+  unsafe-slug thread name, uncovered chapters 25/26/28); final acceptance +
+  gates completed after the prior subagent was rate-limited. Blocked only on
+  renewed current human approvals.
 
-- **21st-century-monetary-policy** — Stage 3 complete (ledgers + config pass
-  `validate-ledgers`); needs Stages 4–6 (sections → render → accept → gates).
-- **stabilizing-an-unstable-economy** — Stage 3 complete (ledgers + config
-  pass); needs Stages 4–6.
-- **material-world** — Stage 1 only (frozen source present, no ledgers); prior
-  source-read subagent hit a content-safety filter and needs a different intake
-  approach.
-- **the-beginning-of-infinity** — not started (185k words; origin verified).
-- **the-price-of-time** — not started (186k words; origin verified).
-- **the-intelligent-investor** — not started (195k words; origin verified).
-- **from-mathematics-to-generic-programming** — not started (86k words, 146
-  units; origin verified).
-- **a-history-of-religious-ideas** — not started (565k words; outlier; origin
-  verified).
+### KaTeX enhancement COMPLETE for mathematical-finance (2026-08-07)
 
-### KaTeX enhancement (pending)
+Re-worked the section records to embed source-grounded KaTeX inline math
+(`$...$`). Coverage went from 2→15 concepts (15/18; the 3 without are
+non-quantitative: Dutch Book, Fractional-Reserve Banking, Market
+Microstructure) and 0→22 threads (22/40). 258 balanced `$` across 37 rendered
+notes, 0 unbalanced, 0 `$$` display math. Formulas include $q=(R-d)/(u-d)$,
+$V_0=e^{-rT}\mathbb{E}^Q[h(S_T)]$, GBM $dS_t=\mu S_t\,dt+\sigma S_t\,dB_t$, the
+BS call $C=S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2)$, the FTAP martingale condition
+$\mathbb{E}^Q[e^{-rt}S_t\mid\mathcal{F}_s]=e^{-rs}S_s$, Ito's lemma, the
+self-financing/Vasicek short-rate/bond-price/hazard-rate/Sharpe/ES expressions.
+Source bindings unchanged; section hash rebound to `d5cf782f…`; release
+validator 0 non-approval errors.
 
-mathematical-finance currently renders with zero KaTeX formulas despite being a
-derivatives-pricing book. The canonical sections need semantic inline/display
-math (risk-neutral measure change $q=(R-d)/(u-d)$, discounted expectation
-$V_0=e^{-rT}\mathbb{E}^Q[h(S_T)]$, GBM $S_t=S_0 e^{mt+\sigma B_t}$, the BS call
-formula, the FTAP martingale condition). Math-heavy books still in the queue
-(trades-quotes, stabilizing, the-price-of-time, the-intelligent-investor) should
-use KaTeX from first authoring.
+### Remaining (5 books) — all at Stage 1+ with ledgers done
+
+- **material-world** — Stage 4 → 6 IN PROGRESS (subagent running; ledgers done,
+  config has placeholder Welcome paths; needs sections + Welcome paths +
+  render + accept + gates). Corpus `0d7856a7…`.
+- **the-beginning-of-infinity** — Stage 4 (threads) → 6 IN PROGRESS (subagent
+  running; concepts done, needs 37 threads + Welcome paths + render + accept +
+  gates). Corpus `19f750ec…`.
+- **the-price-of-time** — Stage 4 → 6 IN PROGRESS (subagent running; ledgers
+  fixed in-session — thread-skeleton depths recomputed root=1 convention,
+  visual-inventory hash set, profile fingerprint rebound; needs sections +
+  Welcome paths + render + accept + gates). Corpus `57895b7d…`.
+- **the-intelligent-investor** — Stage 1 done (corpus `5cf916ae…`, 41 units);
+  Stage 2–6 queued for next batch. Math-heavy (Graham/Buffett value investing).
+- **from-mathematics-to-generic-programming** — Stage 1 done (corpus
+  `0169f1a9…`, 146 units); Stage 2–6 queued. Math-heavy (number theory,
+  abstract algebra, generic programming). Use KaTeX extensively.
+- **a-history-of-religious-ideas** — Stage 1 done (corpus `5c921748…`, 99 units,
+  565k-word outlier); Stage 2–6 queued for last.
