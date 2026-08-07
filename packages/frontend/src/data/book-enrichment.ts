@@ -126,6 +126,7 @@ export const PUBLISHED_CATALOG_IDS = [
   'bayesians-versus-frequentists',
   'age-of-thinking-ko',
   'age-of-thinking',
+  'thinking-in-systems',
 ] as const
 
 type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number]
@@ -349,6 +350,7 @@ const ENRICHMENT = {
       'godel-escher-bach',
       'on-the-edge',
       'the-sages',
+      'thinking-in-systems',
       'thinking-in-bets',
       'shape',
       'this-is-strategy',
@@ -1100,6 +1102,15 @@ const ENRICHMENT = {
       'Robert and Michele Root-Bernstein identify a working ecology of imaginative tools: observing, imaging, abstracting, patterning, analogizing, embodying, modeling, playing, transforming, and synthesizing. The map follows their claim that creativity is neither a mysterious trait nor a formula, but a disciplined movement among sensory, symbolic, and practical forms.',
     year: '2000',
     kindred: ['surfaces-and-essences', 'great-mental-models', 'godel-escher-bach'],
+  },
+  'thinking-in-systems': {
+    cluster: 'decisions',
+    essence:
+      'Systems produce their own behavior through feedback, delays, and the goals their structures make persistent.',
+    synthesis:
+      'Donella Meadows gives readers a working language for seeing how stocks, flows, feedback loops, delays, and bounded information generate outcomes no participant intends. The practical question is where an intervention changes the system’s purpose or structure rather than merely pushing harder on a visible symptom.',
+    year: '2008',
+    kindred: ['great-mental-models', 'thinking-in-bets', 'noise'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 
