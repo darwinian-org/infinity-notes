@@ -127,6 +127,14 @@ export const PUBLISHED_CATALOG_IDS = [
   'age-of-thinking-ko',
   'age-of-thinking',
   'thinking-in-systems',
+  'the-contrarian',
+  'structures',
+  'the-end-of-the-free-market',
+  'the-future-of-money',
+  'the-art-of-thinking-clearly',
+  'the-man-who-solved-the-market',
+  'big-debt-crises',
+  'analysing-and-interpreting-the-yield-curve',
 ] as const
 
 type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number]
@@ -296,7 +304,7 @@ const ENRICHMENT = {
       'what-is-power',
       'genesis-ai-hope-and-the-human-spirit',
       'hooked',
-    ],
+      'the-contrarian'],
   },
   'fabric-of-reality': {
     cluster: 'reality',
@@ -333,7 +341,7 @@ const ENRICHMENT = {
       'uncountable',
       'the-information',
       'sparks-of-genius',
-    ],
+      'structures'],
   },
   'great-mental-models': {
     cluster: 'decisions',
@@ -420,7 +428,8 @@ const ENRICHMENT = {
       'house-of-rothschild',
       'mystery-of-capital',
       'debt-the-first-5000-years',
-    ],
+      'the-end-of-the-free-market',
+      'big-debt-crises'],
   },
   'square-and-tower': {
     cluster: 'structures-power',
@@ -547,7 +556,7 @@ const ENRICHMENT = {
       'technological-republic',
       'power-law',
       'genesis-ai-hope-and-the-human-spirit',
-    ],
+      'the-contrarian'],
   },
   'ways-of-seeing': {
     cluster: 'understand-communicate',
@@ -578,7 +587,7 @@ const ENRICHMENT = {
       'the-information',
       'sparks-of-genius',
       'from-signal-to-symbol',
-    ],
+      'structures'],
   },
   'house-of-rothschild': {
     cluster: 'structures-power',
@@ -692,7 +701,7 @@ const ENRICHMENT = {
       'thinking-in-bets',
       'poor-charlies-almanack',
       'from-tulips-to-bitcoins',
-    ],
+      'the-man-who-solved-the-market'],
   },
   'the-sages': {
     cluster: 'decisions',
@@ -739,7 +748,7 @@ const ENRICHMENT = {
       'great-mental-models',
       'ways-of-seeing',
       'the-information',
-    ],
+      'structures'],
   },
   uncountable: {
     cluster: 'understand-communicate',
@@ -772,7 +781,7 @@ const ENRICHMENT = {
       'poor-charlies-almanack',
       'from-tulips-to-bitcoins',
       'bayesians-versus-frequentists',
-    ],
+      'the-art-of-thinking-clearly'],
   },
   'bayesians-versus-frequentists': {
     cluster: 'decisions',
@@ -1029,7 +1038,8 @@ const ENRICHMENT = {
     synthesis:
       'Kahneman, Sibony, and Sunstein distinguish noise from bias and show how occasion noise, patterned variation, and system design make judgment less reliable. Their remedy is decision hygiene: structure the process before the outcome tempts hindsight, while recognizing that rules cannot remove every human tradeoff.',
     year: '2021',
-    kindred: ['thinking-in-bets', 'great-mental-models', 'bayesians-versus-frequentists'],
+    kindred: ['thinking-in-bets', 'great-mental-models', 'bayesians-versus-frequentists',
+      'the-art-of-thinking-clearly'],
   },
   'trump-the-art-of-the-deal': {
     cluster: 'decisions',
@@ -1111,6 +1121,78 @@ const ENRICHMENT = {
       'Donella Meadows gives readers a working language for seeing how stocks, flows, feedback loops, delays, and bounded information generate outcomes no participant intends. The practical question is where an intervention changes the system’s purpose or structure rather than merely pushing harder on a visible symptom.',
     year: '2008',
     kindred: ['great-mental-models', 'thinking-in-bets', 'noise'],
+  },
+  'the-contrarian': {
+    cluster: 'structures-power',
+    essence:
+      'Venture capital, data infrastructure, media strategy, and political brokerage can become mutually reinforcing sources of power.',
+    synthesis:
+      'Max Chafkin traces how a contrarian posture travels from campus dispute to startup to investment thesis to government access, converting provocative ideas, venture wealth, and technical systems into durable political influence rather than mere opinion.',
+    year: '2021',
+    kindred: ['the-infinity-machine', 'nexus', 'square-and-tower', 'on-the-edge', 'the-end-of-the-free-market', 'the-man-who-solved-the-market'],
+  },
+  structures: {
+    cluster: 'reality',
+    essence:
+      'Structures stand or fall by how loads travel through materials and geometry, not by how solid they appear.',
+    synthesis:
+      'J. E. Gordon explains how tension, compression, bending, torsion, and material toughness govern every structure from bridges to bones, and why efficiency, safety, and visible form all follow from the path that loads take through a design.',
+    year: '1978',
+    kindred: ['shape', 'godel-escher-bach', 'surfaces-and-essences'],
+  },
+  'the-end-of-the-free-market': {
+    cluster: 'structures-power',
+    essence:
+      'States can use market activity, firms, capital, and strategic resources to accumulate political power.',
+    synthesis:
+      'Ian Bremmer argues that state capitalism is a toolkit rather than a creed: sovereign wealth funds, national champions, and resource control let states direct economic activity for political ends, changing the terms of global competition and governance.',
+    year: '2010',
+    kindred: ['the-contrarian', 'capital', 'debt-the-first-5000-years', 'nexus'],
+  },
+  'the-future-of-money': {
+    cluster: 'decisions',
+    essence:
+      'Digital payments, private money, and central-bank digital currencies could reshape access, privacy, and monetary power.',
+    synthesis:
+      'Eswar S. Prasad maps how financial innovation lowers barriers and raises new exposures: mobile money broadens access, stablecoins and CBDCs redraw the boundary between public and private claims, and cross-border friction shifts the geography of monetary influence.',
+    year: '2021',
+    kindred: ['big-debt-crises', 'thinking-in-bets', 'the-end-of-the-free-market'],
+  },
+  'the-art-of-thinking-clearly': {
+    cluster: 'decisions',
+    essence:
+      'Recurrent cognitive errors turn quick judgment into systematic mistake when biased evidence, causal stories, and incentives go unexamined.',
+    synthesis:
+      'Rolf Dobelli catalogues the decision traps that repeat across evidence gathering, causal reasoning, probability intuition, identity defense, and attention allocation, showing how each error becomes durable when the conditions that produce it go unnamed.',
+    year: '2013',
+    kindred: ['noise', 'thinking-in-bets', 'thinking-in-systems', 'great-mental-models'],
+  },
+  'the-man-who-solved-the-market': {
+    cluster: 'decisions',
+    essence:
+      'A model-driven trading operation turns probabilistic insight into durable institutional capability.',
+    synthesis:
+      'Gregory Zuckerman follows how Jim Simons built Renaissance Technologies by treating markets as a data problem: rules replace intuition, patterns require algorithms, capacity constrains scale, secrecy protects and isolates, and incentives shape what the organization can discover.',
+    year: '2019',
+    kindred: ['the-contrarian', 'on-the-edge', 'the-future-of-money', 'the-art-of-thinking-clearly'],
+  },
+  'big-debt-crises': {
+    cluster: 'decisions',
+    essence:
+      'Credit-led expansion becomes a debt crisis when policy and currency constraints shape how losses are distributed.',
+    synthesis:
+      'Ray Dalio reconstructs the template of debt cycles: how productive credit turns speculative, how balance-sheet recession differs from ordinary slowdown, how deflationary and inflationary deleveraging depend on currency denomination and policy mix, and why the politics of loss distribution determines recovery.',
+    year: '2018',
+    kindred: ['the-future-of-money', 'capital', 'debt-the-first-5000-years', 'the-end-of-the-free-market', 'analysing-and-interpreting-the-yield-curve'],
+  },
+  'analysing-and-interpreting-the-yield-curve': {
+    cluster: 'decisions',
+    essence:
+      'A yield curve turns market prices into discount rates, forward rates, and macroeconomic signals—provided its construction respects liquidity and convention.',
+    synthesis:
+      'Moorad Choudhry explains how spot rates, forward rates, and curve fitting convert bond prices into a term structure of interest rates, how the curve’s shape signals growth and inflation expectations, and how relative-value and risk measures depend on careful construction rather than naive yield readings.',
+    year: '2019',
+    kindred: ['big-debt-crises', 'the-future-of-money', 'on-the-edge'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 

@@ -211,6 +211,14 @@ describe('published catalog curation', () => {
     'age-of-thinking-ko',
     'age-of-thinking',
     'thinking-in-systems',
+    'the-contrarian',
+    'structures',
+    'the-end-of-the-free-market',
+    'the-future-of-money',
+    'the-art-of-thinking-clearly',
+    'the-man-who-solved-the-market',
+    'big-debt-crises',
+    'analysing-and-interpreting-the-yield-curve',
   ] as const
 
   const expectedShelfByCatalogId = {
@@ -277,6 +285,14 @@ describe('published catalog curation', () => {
     hooked: 'structures-power',
     'bayesians-versus-frequentists': 'decisions',
     'thinking-in-systems': 'decisions',
+    'the-contrarian': 'structures-power',
+    'structures': 'reality',
+    'the-end-of-the-free-market': 'structures-power',
+    'the-future-of-money': 'decisions',
+    'the-art-of-thinking-clearly': 'decisions',
+    'the-man-who-solved-the-market': 'decisions',
+    'big-debt-crises': 'decisions',
+    'analysing-and-interpreting-the-yield-curve': 'decisions',
   } satisfies Record<(typeof expectedPublishedCatalogIds)[number], string>
 
   const expectedPresentationIds = [
@@ -341,6 +357,14 @@ describe('published catalog curation', () => {
     'hooked',
     'bayesians-versus-frequentists',
     'thinking-in-systems',
+    'the-contrarian',
+    'structures',
+    'the-end-of-the-free-market',
+    'the-future-of-money',
+    'the-art-of-thinking-clearly',
+    'the-man-who-solved-the-market',
+    'big-debt-crises',
+    'analysing-and-interpreting-the-yield-curve',
   ]
 
   const reciprocalKindredPairs = [
@@ -474,6 +498,21 @@ describe('published catalog curation', () => {
     ['thinking-in-bets', 'bayesians-versus-frequentists'],
     ['noise', 'bayesians-versus-frequentists'],
     ['great-mental-models', 'thinking-in-systems'],
+    ['the-infinity-machine', 'the-contrarian'],
+    ['nexus', 'the-contrarian'],
+    ['shape', 'structures'],
+    ['godel-escher-bach', 'structures'],
+    ['surfaces-and-essences', 'structures'],
+    ['the-contrarian', 'the-end-of-the-free-market'],
+    ['capital', 'the-end-of-the-free-market'],
+    ['big-debt-crises', 'the-future-of-money'],
+    ['noise', 'the-art-of-thinking-clearly'],
+    ['thinking-in-bets', 'the-art-of-thinking-clearly'],
+    ['the-contrarian', 'the-man-who-solved-the-market'],
+    ['on-the-edge', 'the-man-who-solved-the-market'],
+    ['capital', 'big-debt-crises'],
+    ['the-future-of-money', 'big-debt-crises'],
+    ['big-debt-crises', 'analysing-and-interpreting-the-yield-curve'],
   ] as const
 
   it('records the complete currently-published catalog explicitly', () => {
@@ -519,13 +558,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-    expect(presented).toHaveLength(61)
+    expect(presented).toHaveLength(69)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(61)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(69)
   })
 })
 
