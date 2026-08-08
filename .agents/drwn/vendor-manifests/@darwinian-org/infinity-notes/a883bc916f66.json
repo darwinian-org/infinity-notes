@@ -1,0 +1,59 @@
+{
+  "card": "@darwinian-org/infinity-notes",
+  "treeSha": "a883bc916f6696021235711fc0c805fa5004ea79",
+  "integrity": "sha256-46c7ce0c5795cfd33ad28a8f7a4afa316098f40e2c35c2648d0cff7230793f1d",
+  "manifest": {
+    "files": [
+      {
+        "path": "card.json",
+        "exec": false,
+        "hash": "a44236951cc390ba048b16bcdb130e7dc374be332370fc1b9b83f1d040d8201f"
+      },
+      {
+        "path": "README.md",
+        "exec": false,
+        "hash": "df26b3ffde3e83dedb9f6b0d0c5ce11e232f233d8c1ce0d50f68e8574dd2d914"
+      },
+      {
+        "path": "skills/audit-infinity-notes-book/references/book-quality-contract.md",
+        "exec": false,
+        "hash": "5b136c2bac56a6e72c1db8d8324f0b24c423ddfe02b43cf65bbe848ffb0011e4"
+      },
+      {
+        "path": "skills/audit-infinity-notes-book/SKILL.md",
+        "exec": false,
+        "hash": "703a690b87d64a1e2598669fd8c7a1a525e9eba2b84c5b2227250f2218218492"
+      },
+      {
+        "path": "skills/author-infinity-notes-book/references/book-authoring-recipe.md",
+        "exec": false,
+        "hash": "e464b65b1e1244d4901b7ba2a9cd325a12dcb33982bd8dd5465f9f5827230324"
+      },
+      {
+        "path": "skills/author-infinity-notes-book/references/note-decoder-contract.md",
+        "exec": false,
+        "hash": "14efc819285d7f3f3d48769f001928cb8182930775e2871b7cb9f062e7555313"
+      },
+      {
+        "path": "skills/author-infinity-notes-book/SKILL.md",
+        "exec": false,
+        "hash": "7161c518b09f33c895fd432ed6d4abef19a0fe44e192dbc15330c5aba7c41944"
+      },
+      {
+        "path": "skills/publish-infinity-notes-book/references/book-publication-runbook.md",
+        "exec": false,
+        "hash": "987b9da1154d4595dfbc3ac412713045373f5e47b2f06752fa8c958cf08e41ef"
+      },
+      {
+        "path": "skills/publish-infinity-notes-book/SKILL.md",
+        "exec": false,
+        "hash": "ef18b4c4c08ff6bd0fed351b1ed21076de9db2da28b367b3a4962b607acf93c6"
+      },
+      {
+        "path": "skills/setup-infinity-notes-project/SKILL.md",
+        "exec": false,
+        "hash": "2600d7b78ef15a658603764672611fe68113af16d74a5d2e2ff561f97ea6619b"
+      }
+    ]
+  }
+}

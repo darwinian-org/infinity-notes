@@ -37,3 +37,18 @@ examples/age-of-thinking/ko/*
 
 .dev.vars
 **/.dev.vars
+# drwn
+.agents/drwn/config.local.json
+.agents/drwn/card.lock.local
+.agents/drwn/write-record.json
+.agents/drwn/org-worker-materialization.json
+.agents/drwn/.org-worker-materialization-journal.json
+.agents/drwn/receipts/
+.agents/drwn/generated/
+.claude/skills/
+.codex/skills/
+.agents/drwn/opencode-skills/
+.cursor/
+.mcp.json
+.cursor/mcp.json
+.opencode/plugins/drwn-hooks.js

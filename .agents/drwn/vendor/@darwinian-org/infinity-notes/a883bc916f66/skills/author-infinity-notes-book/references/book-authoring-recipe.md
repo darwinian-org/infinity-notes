@@ -164,6 +164,23 @@ infer approval from a count or later publication. `coverage-ledger.json` uses
 a stable `claim_id`, an explicit `disposition` such as accepted, merged,
 rejected, or deferred, and an `independent_review_outcome` tied to the reviewer.
 
+### Legacy remediation and workspace handoff
+
+Repair legacy books without discarding sound work. First baseline the frozen
+source, existing public artifacts, graph, and durable records; preserve valid
+identifiers, claims, evidence, links, and prose unless a recorded defect
+requires change. Mark the workspace with the applicable legacy readiness state
+from `book-publication-runbook.md` before it crosses a publication boundary.
+
+Private book workspaces may be ignored or untracked. They do not move through
+Git merges. Hand them off by a canonical-path and hash-reconciled private
+transfer that records the source manifest, normalized private source root,
+durable build artifacts, public artifact inventory, and their hashes. Moving a
+normalized private source root invalidates the old path binding and requires
+the current staged intake and finalization boundary to be rerun before any
+release plan. A repository merge may carry committed platform code and
+curation only; it never proves private workspace provenance.
+
 ## Phase 0: Intake and source freeze
 
 One presentation book always has one ordered, non-empty `candidates[]` array.
@@ -421,8 +438,18 @@ unit:
    for the renderer or a later Markdown pass to invent.
 
 For formal books, preserve argument-bearing mathematics as semantic KaTeX in
-the generated Markdown: `$…$` for inline expressions and `$$…$$` on their own
-lines for display expressions. Do not replace equations with screenshots or
+the generated Markdown:
+
+```markdown
+Inline relation: $x^2$.
+
+$$
+E = mc^2
+$$
+```
+
+Do not wrap mathematics in an inline code span; code takes precedence and
+prevents KaTeX from rendering. Do not replace equations with screenshots or
 vague prose when the notation, variables, assumptions, domain, constraints, or
 derivation carry the claim. Explain what each retained expression establishes
 and connect it to the relevant thread or concept.

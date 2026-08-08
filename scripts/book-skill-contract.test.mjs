@@ -5,27 +5,50 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const skillRoot = resolve(
-  projectRoot,
-  '.claude/skills/setup-infinity-notes-project',
+const cardLock = JSON.parse(
+  readFileSync(resolve(projectRoot, '.agents/drwn/card.lock'), 'utf8'),
 );
-const skillPath = resolve(skillRoot, 'SKILL.md');
-const activeReferenceRoot =
-  '/Users/pureicis/dev/infinity-notes/.agents/skills/setup-infinity-notes-project/references';
+const infinityNotesCard = cardLock.cards.find(
+  (card) => card.name === '@darwinian-org/infinity-notes',
+);
+if (!infinityNotesCard?.treeSha) {
+  throw new Error('Pinned @darwinian-org/infinity-notes card is missing from card.lock');
+}
+const pinnedSkillRoot = resolve(
+  projectRoot,
+  '.agents/drwn/vendor/@darwinian-org/infinity-notes',
+  infinityNotesCard.treeSha.slice(0, 12),
+  'skills',
+);
+const skillRoots = {
+  setup: resolve(pinnedSkillRoot, 'setup-infinity-notes-project'),
+  author: resolve(pinnedSkillRoot, 'author-infinity-notes-book'),
+  audit: resolve(pinnedSkillRoot, 'audit-infinity-notes-book'),
+  publish: resolve(pinnedSkillRoot, 'publish-infinity-notes-book'),
+};
+const claudeSkillRoots = {
+  setup: resolve(projectRoot, '.claude/skills/setup-infinity-notes-project'),
+  author: resolve(projectRoot, '.claude/skills/author-infinity-notes-book'),
+  audit: resolve(projectRoot, '.claude/skills/audit-infinity-notes-book'),
+  publish: resolve(projectRoot, '.claude/skills/publish-infinity-notes-book'),
+};
+const codexSkillRoots = {
+  setup: resolve(projectRoot, '.codex/skills/setup-infinity-notes-project'),
+  author: resolve(projectRoot, '.codex/skills/author-infinity-notes-book'),
+  audit: resolve(projectRoot, '.codex/skills/audit-infinity-notes-book'),
+  publish: resolve(projectRoot, '.codex/skills/publish-infinity-notes-book'),
+};
 
 const references = [
-  'references/book-authoring-recipe.md',
-  'references/note-decoder-contract.md',
-  'references/book-quality-contract.md',
-  'references/book-publication-runbook.md',
+  { skill: 'author', path: 'references/book-authoring-recipe.md' },
+  { skill: 'author', path: 'references/note-decoder-contract.md' },
+  { skill: 'audit', path: 'references/book-quality-contract.md' },
+  { skill: 'publish', path: 'references/book-publication-runbook.md' },
 ];
 
-// Active SKILL.md may contain machine-local routing material. Byte parity is
-// intentionally limited to the four mandatory, canonical book references.
+// Skill instructions may differ by target adapter. Byte parity is intentionally
+// limited to the four canonical reference files materialized from the card.
 const activeParityScope = [...references];
-
-const canonicalRoutingStatement =
-  'For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all four references completely before acting:';
 
 const multilingualPlannedWarnings = [
   'The current CLI, Worker, and frontend support monolingual books only. Do not use this schema against the deployed platform.',
@@ -112,6 +135,76 @@ const blockingRequirements = [
   [
     'BOOK-WAVE-01',
     'When versioned release support is configured, MUST publish through an immutable inactive release prefix and a persisted release manifest. The manifest book IDs, curated catalog additions, local inventory, remote plan, exact post-write inventory, active-pointer delta, and rollback pointer MUST be set-equal and hash-bound. Public content endpoints MUST not cache a response across an active-pointer change. Direct application to the active content prefix is prohibited for a planned wave.',
+  ],
+  [
+    'BOOK-WORKSPACE-01',
+    'MUST hand off an ignored or untracked private book workspace through a canonical-path and hash-reconciled private transfer, never a Git merge; moving its normalized private source root invalidates the previous binding and requires the staged intake and finalization boundary to be rerun before any release plan.',
+  ],
+  [
+    'BOOK-ROLLING-01',
+    'MUST serialize production release as one book, one immutable target, one remote-aware plan, one rollback boundary, and one verified live closure at a time; no subsequent book may cross the production boundary until the current release is closed or rolled back and verified.',
+  ],
+];
+
+const legacyPublicationGuidanceContracts = [
+  [
+    'existing remediation preserves sound work',
+    'references/book-authoring-recipe.md',
+    /Repair an existing book without discarding sound work/iu,
+  ],
+  [
+    'legacy public state is explicitly unverified',
+    'references/book-publication-runbook.md',
+    /legacy-live-unverified/iu,
+  ],
+  [
+    'ignored workspaces do not cross through Git merges',
+    'references/book-publication-runbook.md',
+    /ignored or untracked private book workspace[^.]*never[^.]*Git merge/iu,
+  ],
+  [
+    'handoff reconciles canonical paths and hashes',
+    'references/book-publication-runbook.md',
+    /canonical-path and hash-reconciled private transfer/iu,
+  ],
+  [
+    'source-root moves rerun staged intake and finalization',
+    'references/book-publication-runbook.md',
+    /moving[^.]*normalized private source root[^.]*invalidates[^.]*staged intake and finalization/iu,
+  ],
+  [
+    'release ledger validation precedes a remote plan',
+    'references/book-publication-runbook.md',
+    /validate-ledgers\.mjs --book examples\/<book-id> --release[^.]*before[^.]*remote-aware plan/iu,
+  ],
+  [
+    'immutable releases distinguish additions and replacements',
+    'references/book-publication-runbook.md',
+    /additions and replacements[^.]*legitimate immutable-layer releases/iu,
+  ],
+  [
+    'already-live legacy content is not withdrawn without a material defect',
+    'references/book-publication-runbook.md',
+    /already-live legacy book[^.]*not automatically withdrawn[^.]*material integrity, rights, privacy, safety, or misleading-content defect/iu,
+  ],
+];
+
+const rollingReleaseSafetyContracts = [
+  [
+    'release plans bind canonical raw metadata and complete image-manifest bytes',
+    /exact raw bytes of canonical `meta\.json`[^.]*complete\s+canonical `book-build\/image-manifest\.json`/isu,
+  ],
+  [
+    'authenticated applies reject noncanonical path overrides',
+    /authenticated apply[^.]*rejects[^.]*path override[^.]*exact canonical path/iu,
+  ],
+  [
+    'release tokens stay out of command-line headers',
+    /mode-0600 temporary curl configuration file[^.]*never place the token in a command-line header/iu,
+  ],
+  [
+    'lock closure is hash-bound and only admits verified dispositions',
+    /hash-bound `live-verified` or `rollback-verified`\s+closure\.\s+A planned or otherwise incomplete release cannot unlock/isu,
   ],
 ];
 
@@ -283,12 +376,21 @@ function read(path) {
   return readFileSync(path, 'utf8');
 }
 
+function referencePath(relativePath) {
+  const reference = references.find((entry) => entry.path === relativePath);
+  if (!reference) throw new Error(`Unknown Infinity Notes reference: ${relativePath}`);
+  return resolve(skillRoots[reference.skill], reference.path);
+}
+
 function bundleText() {
   const existingReferenceText = references
-    .map((relativePath) => resolve(skillRoot, relativePath))
+    .map((reference) => resolve(skillRoots[reference.skill], reference.path))
     .filter(existsSync)
     .map(read);
-  return [read(skillPath), ...existingReferenceText].join('\n');
+  return [
+    ...Object.values(skillRoots).map((root) => read(resolve(root, 'SKILL.md'))),
+    ...existingReferenceText,
+  ].join('\n');
 }
 
 function tableRows(text) {
@@ -373,41 +475,25 @@ function renderPressureDecisionFixture() {
   ].join('\n');
 }
 
-test('all book work routes through all four references before action', () => {
-  const skill = read(skillPath);
-  const missingRoutingParts = [];
-
-  if (!skill.includes(canonicalRoutingStatement)) {
-    missingRoutingParts.push('canonical all-work routing statement');
-  }
-
-  for (const relativePath of references) {
-    if (!skill.includes(relativePath)) {
-      missingRoutingParts.push(relativePath);
-    }
-  }
-
-  assert.deepEqual(
-    missingRoutingParts,
-    [],
-    `SKILL.md is missing required book-work routing parts: ${missingRoutingParts.join(', ')}`,
-  );
-});
-
-test('all routed book-authoring references exist', () => {
-  const missingReferences = references.filter(
-    (relativePath) => !existsSync(resolve(skillRoot, relativePath)),
-  );
+test('all split Infinity Notes skills route work to their canonical references', () => {
+  const missingReferences = references
+    .filter((reference) => !existsSync(resolve(skillRoots[reference.skill], reference.path)))
+    .map(({ skill, path }) => `${skill}/${path}`);
 
   assert.deepEqual(
     missingReferences,
     [],
-    `Missing required book-authoring references: ${missingReferences.join(', ')}`,
+    `Missing required Infinity Notes references: ${missingReferences.join(', ')}`,
   );
+
+  assert.match(read(resolve(skillRoots.author, 'SKILL.md')), /book-authoring-recipe\.md/);
+  assert.match(read(resolve(skillRoots.author, 'SKILL.md')), /note-decoder-contract\.md/);
+  assert.match(read(resolve(skillRoots.audit, 'SKILL.md')), /book-quality-contract\.md/);
+  assert.match(read(resolve(skillRoots.publish, 'SKILL.md')), /book-publication-runbook\.md/);
 });
 
 test('tracked multilingual metadata and storage examples are clearly planned-only', () => {
-  const skill = read(skillPath).replace(/^>\s?/gm, '').replace(/\s+/g, ' ');
+  const skill = read(resolve(skillRoots.setup, 'SKILL.md')).replace(/^>\s?/gm, '').replace(/\s+/g, ' ');
   const missingWarnings = multilingualPlannedWarnings.filter(
     (warning) => !skill.includes(warning),
   );
@@ -420,19 +506,22 @@ test('tracked multilingual metadata and storage examples are clearly planned-onl
 });
 
 test('book authoring guidance exposes KaTeX syntax and mathematical fidelity', () => {
-  const skill = read(skillPath);
-  const recipe = read(resolve(skillRoot, 'references/book-authoring-recipe.md'));
-  const quality = read(resolve(skillRoot, 'references/book-quality-contract.md'));
+  const skill = read(resolve(skillRoots.author, 'SKILL.md'));
+  const recipe = read(referencePath('references/book-authoring-recipe.md'));
+  const quality = read(referencePath('references/book-quality-contract.md'));
 
   assert.match(skill, /KaTeX/);
-  assert.match(skill, /inline math[\s\S]{0,80}`\$[^`]+\$`/i);
-  assert.match(skill, /display math[\s\S]{0,80}`\$\$[^`]+\$\$`/i);
+  assert.match(skill, /Inline relation: \$x\^2\$/);
+  assert.match(skill, /math-in-code-span/);
+  assert.match(skill, /latex-in-code-span/);
+  assert.match(skill, /inline code span/);
+  assert.match(skill, /wiki-link alias/);
   assert.match(recipe, /formal[^.]*KaTeX/i);
   assert.match(quality, /equations?[^.]*assumptions?[^.]*notation/i);
 });
 
 test('the decoder reference defines elastic source-grounded decompression and bounded acceptance', () => {
-  const decoder = read(resolve(skillRoot, 'references/note-decoder-contract.md'));
+  const decoder = read(referencePath('references/note-decoder-contract.md'));
 
   assert.match(decoder, /Root thread \| Four typed reasoning moves and two concrete anchors/);
   assert.match(decoder, /Central concept \| Definition, operation, boundaries, book role, and at least two source-backed examples/);
@@ -472,6 +561,30 @@ test('the routed skill bundle marks every canonical requirement as blocking', ()
   );
 });
 
+test('legacy remediation and rolling release guidance preserve provenance and isolation', () => {
+  const missingGuidance = legacyPublicationGuidanceContracts
+    .filter(([, relativePath, requirement]) => !requirement.test(
+      read(referencePath(relativePath)),
+    ))
+    .map(([id]) => id);
+
+  assert.deepEqual(
+    missingGuidance,
+    [],
+    `Book-authoring skill bundle is missing legacy remediation or rolling release guidance:\n${missingGuidance.join('\n')}`,
+  );
+});
+
+test('rolling release guidance matches the canonical planner, publisher, and closure controls', () => {
+  const publicationRunbook = readFileSync(
+    referencePath('references/book-publication-runbook.md'),
+    'utf8',
+  );
+  for (const [description, expression] of rollingReleaseSafetyContracts) {
+    assert.match(publicationRunbook, expression, description);
+  }
+});
+
 test('the book-build artifact contract is complete and reusable', () => {
   const rows = tableRows(bundleText());
   const contractErrors = [];
@@ -504,7 +617,7 @@ test('the book-build artifact contract is complete and reusable', () => {
 
 test('the canonical staged-intake table binds every scenario to one exact decision', () => {
   const qualityContract = read(resolve(
-    skillRoot,
+    skillRoots.audit,
     'references/book-quality-contract.md',
   ));
   assert.deepEqual(
@@ -599,26 +712,30 @@ test('the staged multi-source intake guidance covers every decision rationale', 
   );
 });
 
-test(
-  'active parity intentionally covers the four mandatory references, not machine-local SKILL.md',
-  {skip: !existsSync(activeReferenceRoot)},
-  () => {
-    assert.deepEqual(activeParityScope, references);
-    assert.equal(activeParityScope.length, 4);
-    assert.equal(activeParityScope.includes('SKILL.md'), false);
+test('materialized Claude and Codex projections match the pinned card references', {
+  skip: ![
+    ...Object.values(claudeSkillRoots),
+    ...Object.values(codexSkillRoots),
+  ].every(existsSync),
+}, () => {
+  assert.equal(activeParityScope.length, 4);
 
-    const mismatches = activeParityScope
-      .map((relativePath) => relativePath.replace(/^references\//, ''))
-      .filter((name) => {
-        const tracked = readFileSync(resolve(skillRoot, 'references', name));
-        const active = readFileSync(resolve(activeReferenceRoot, name));
-        return !tracked.equals(active);
-      });
+  const mismatches = [];
+  for (const {skill, path} of activeParityScope) {
+    const pinned = readFileSync(resolve(skillRoots[skill], path));
+    for (const [adapter, roots] of [
+      ['Claude', claudeSkillRoots],
+      ['Codex', codexSkillRoots],
+    ]) {
+      if (!pinned.equals(readFileSync(resolve(roots[skill], path)))) {
+        mismatches.push(`${adapter}/${skill}/${path}`);
+      }
+    }
+  }
 
-    assert.deepEqual(
-      mismatches,
-      [],
-      `Active Codex references differ from tracked references: ${mismatches.join(', ')}`,
-    );
-  },
-);
+  assert.deepEqual(
+    mismatches,
+    [],
+    `Materialized card references differ from the pin: ${mismatches.join(', ')}`,
+  );
+});

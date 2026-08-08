@@ -1,0 +1,56 @@
+{
+  "schema": "drwn.project-lock",
+  "schemaVersion": 1,
+  "store": {
+    "minDrwnVersion": "0.9.0"
+  },
+  "workerRoots": [
+    {
+      "name": "@darwinian-org/infinity-notes",
+      "requested": "@darwinian-org/infinity-notes@0.1.2",
+      "kind": "card",
+      "members": []
+    }
+  ],
+  "cards": [
+    {
+      "name": "@darwinian-org/infinity-notes",
+      "requested": "@darwinian-org/infinity-notes@0.1.2",
+      "version": "0.1.2",
+      "path": "/Users/pureicis/.agents/drwn/extracted/a883bc916f6696021235711fc0c805fa5004ea79",
+      "integrity": "sha256-46c7ce0c5795cfd33ad28a8f7a4afa316098f40e2c35c2648d0cff7230793f1d",
+      "treeSha": "a883bc916f6696021235711fc0c805fa5004ea79",
+      "manifest": {
+        "name": "@darwinian-org/infinity-notes",
+        "version": "0.1.2",
+        "description": "Infinity Notes project operations: scaffolding, book authoring, publication, and quality auditing for source-grounded book notes on Cloudflare.",
+        "skills": {
+          "include": [
+            "setup-infinity-notes-project",
+            "author-infinity-notes-book",
+            "publish-infinity-notes-book",
+            "audit-infinity-notes-book"
+          ]
+        },
+        "harness": {
+          "minVersion": "0.9.0"
+        },
+        "stability": "experimental",
+        "lastValidatedWith": "1.1.0",
+        "license": "MIT"
+      },
+      "skills": [
+        "setup-infinity-notes-project",
+        "author-infinity-notes-book",
+        "publish-infinity-notes-book",
+        "audit-infinity-notes-book"
+      ],
+      "hooks": [],
+      "registry": null,
+      "origin": "store",
+      "git": {
+        "commit": "824fff76c6a733b89ccd60453fbc24b62614cc47"
+      }
+    }
+  ]
+}

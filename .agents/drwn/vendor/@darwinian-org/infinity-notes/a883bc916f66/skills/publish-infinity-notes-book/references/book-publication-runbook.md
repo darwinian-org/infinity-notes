@@ -43,8 +43,8 @@ Do not begin a production mutation until the release dossier proves:
    section-record hash and exact rendered note hashes, and every required
    concept or thread dimension has a meaningful score-2 rationale;
 6. canonical inputs regenerate deterministically;
-7. note, link, hierarchy, quote, image, accessibility, and rendered-output
-   validation pass with every warning resolved individually;
+7. note, link, hierarchy, quote, image, accessibility, KaTeX-integrity, and
+   rendered-output validation pass with every warning resolved individually;
 8. `Welcome.md`, `About.md`, the root, major branches, representative deep
    decoders, metadata, the canonical local note inventory, and
    the publishable asset inventory have been reviewed;
@@ -57,6 +57,13 @@ Do not begin a production mutation until the release dossier proves:
 Never publish private source Markdown or private extraction directories. The
 publisher must include only canonical public notes, `meta.json`, and assets
 explicitly approved by the image manifest.
+
+KaTeX integrity is part of rendered-output validation. Before a remote-aware
+plan or any Wrangler mutation, retain evidence that the final canonical inputs
+have no `math-in-code-span` or `latex-in-code-span` errors and that formulas
+render in full notes, snippets, the dictionary, and math-bearing wiki-link
+aliases. A locally successful formula render cannot waive a failed validator,
+broken graph edge, or incomplete repository verification.
 
 Signer, owner, and reviewer identities are private review evidence. Do not
 publish them in note Markdown (including `About.md` or `Welcome.md`), metadata,
@@ -71,6 +78,40 @@ any presentation grouping. This makes curation part of finishing the private
 book without representing it as public. Do not add the ID to
 `PUBLISHED_CATALOG_IDS`, an active shelf, or a deployed kindred relationship
 until the corresponding publication rights and release are approved.
+
+## Legacy remediation readiness and private workspace handoff
+
+Use these exact readiness states for a legacy presentation book:
+
+- `legacy-private-remediation`: local public artifacts or durable records need
+  current-contract repair. It cannot enter a remote plan.
+- `legacy-live-unverified`: an older public presentation remains reachable, but
+  its current source, decoder, curation, parity, or live evidence has not been
+  verified against this contract. It is not automatically current or release
+  ready.
+- `legacy-release-ready`: the remediated private workspace has passed the
+  current release prerequisites and has a reviewed remote-aware plan, but has
+  not activated it.
+- `legacy-live-verified`: the planned release has activated and completed exact
+  parity, Pages, and the live verification matrix.
+
+An already-live legacy book is not automatically withdrawn unless a recorded
+material integrity, rights, privacy, safety, or misleading-content defect is
+found. Its `legacy-live-unverified` state alone is not such a defect. When a
+defect is found, follow the rollback and verification procedure below;
+otherwise remediate through a replacement release while accurately reporting
+its current state.
+
+An ignored or untracked private book workspace never moves through a Git merge.
+Before a workspace is handed onto the current integration branch, make a
+canonical-path and hash-reconciled private transfer. Reconcile the finalized
+source manifest, canonical candidate paths, normalized private source root,
+all durable `book-build/` artifacts, public note and approved-asset inventory,
+and their hashes; record every mismatch and resolution privately. Moving a
+normalized private source root invalidates its old path binding and requires
+the current staged intake and finalization boundary to be rerun before any
+release plan. A Git merge may deliver committed platform code and curation, but
+never proves a private source binding or authoring workspace handoff.
 
 ## Project-authorized batch fast-track release
 
@@ -126,6 +167,9 @@ approval, `--apply`, bootstrap, and Pages deployment:
 ```bash
 node scripts/booklib/validate-ledgers.mjs --book examples/<book-id> --release
 ```
+
+`validate-ledgers.mjs --book examples/<book-id> --release` must pass before
+any remote-aware plan is created, reviewed, or applied.
 
 ### Current tooling limitation — blocking
 
@@ -205,6 +249,37 @@ and frontend release. Record their hashes and restore procedure in the release
 dossier. Do not rely on an unrecorded Cloudflare history as the sole rollback
 plan.
 
+### Rolling single-book publication and release lock
+
+Production publication is a rolling operation: one book, one immutable target,
+one remote-aware plan, one rollback boundary, and one verified live closure at
+a time. The remote-aware planner first observes the active pointer and then
+atomically acquires a durable release lock before any production mutation; the
+lock identifies the single book, immutable target prefix, immutable plan hash,
+rollback snapshot, and observed pointer version. Release the lock only after
+the Worker persists a hash-bound `live-verified` or `rollback-verified`
+closure. A planned or otherwise incomplete release cannot unlock itself.
+
+The plan binds the exact raw bytes of canonical `meta.json` and the complete
+canonical `book-build/image-manifest.json`, including rights or provenance
+fields that do not change an asset upload. In an authenticated apply, the
+publisher rejects a metadata or image-manifest path override unless it resolves
+to that exact canonical path. It sends the release token only from a
+mode-0600 temporary curl configuration file and clears the token from the curl
+child environment; never place the token in a command-line header or log.
+
+Both additions and replacements are legitimate immutable-layer releases. An
+addition publishes a new catalog ID; a replacement publishes a verified newer
+layer for an existing catalog ID without mutating the prior immutable target.
+In either case, the plan, catalog inventory, exact parity report, pointer
+change, Pages deployment, and live closure describe the one intended
+presentation.
+
+No next book may cross the production boundary while the current release is
+incomplete or rolled back without verification. A failed or ambiguous release
+retains the lock, pauses the sequence, and is resolved through the recorded
+rollback and verification procedure before another book is planned or applied.
+
 ## Apply sequence
 
 Run one book at a time through this order:
@@ -226,6 +301,12 @@ Run one book at a time through this order:
 11. Deploy the already-reviewed production Vite build to Cloudflare Pages.
 12. Run live homepage, search, reading, assets, mobile, backlinks, and chat
     verification through the public domains.
+13. Close the matching lock only with a verified disposition. A
+    `live-verified` closure requires the active pointer's final layer to match
+    the lock; a `rollback-verified` closure requires the restored pointer to
+    match the lock's pre-activation pointer hash. The latter requires the
+    persisted plan to be explicitly marked `rollback-verified` after the
+    complete rollback and parity evidence is retained.
 
 Do not partially publish wave peers because one book succeeded. Each book owns
 its state, dossier, and rollback boundary; a failed book pauses itself without
@@ -238,7 +319,9 @@ between reviewed canonical local artifacts and public artifacts.
 
 Build a sorted canonical local inventory containing:
 
-- `meta.json` normalized content and hash;
+- exact raw `meta.json` bytes and hash;
+- exact raw canonical `book-build/image-manifest.json` bytes and hash,
+  including every approval, provenance, rights, and accessibility field;
 - every publishable note path and normalized Markdown or deterministic content
   hash;
 - every approved asset path, bytes, SHA-256, and MIME;

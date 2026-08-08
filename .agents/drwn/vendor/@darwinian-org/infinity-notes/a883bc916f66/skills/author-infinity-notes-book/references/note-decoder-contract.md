@@ -149,10 +149,21 @@ reader-facing source reference remain required.
 For every anchor, verify the exact source unit and locator, then explain its
 evidentiary role. A fact, anecdote, or quotation is not self-interpreting.
 
-Infinity Notes supports KaTeX. Preserve argument-bearing mathematics as `$…$`
-or display `$$…$$`, including notation, assumptions, domains, constraints, and
-material steps. Follow each retained expression with prose explaining what it
-establishes in the argument.
+Infinity Notes supports KaTeX. Preserve argument-bearing mathematics using
+this Markdown:
+
+```markdown
+The formal relation is $x^2$.
+
+$$
+E = mc^2
+$$
+```
+
+Do not wrap a mathematical expression in an inline code span; code takes
+precedence and prevents KaTeX from rendering. Preserve notation, assumptions,
+domains, constraints, and material steps. Follow each retained expression with
+prose explaining what it establishes in the argument.
 
 Insert approved source figures or editorial diagrams where spatial structure,
 sequence, comparison, geometry, or data materially improves decompression.

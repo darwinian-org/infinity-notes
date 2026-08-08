@@ -35,6 +35,8 @@ These rows are the normative release contract.
 | BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
 | BOOK-PLAN-01 | BLOCKING | MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
 | BOOK-WAVE-01 | BLOCKING | When versioned release support is configured, MUST publish through an immutable inactive release prefix and a persisted release manifest. The manifest book IDs, curated catalog additions, local inventory, remote plan, exact post-write inventory, active-pointer delta, and rollback pointer MUST be set-equal and hash-bound. Public content endpoints MUST not cache a response across an active-pointer change. Direct application to the active content prefix is prohibited for a planned wave. |
+| BOOK-WORKSPACE-01 | BLOCKING | MUST hand off an ignored or untracked private book workspace through a canonical-path and hash-reconciled private transfer, never a Git merge; moving its normalized private source root invalidates the previous binding and requires the staged intake and finalization boundary to be rerun before any release plan. |
+| BOOK-ROLLING-01 | BLOCKING | MUST serialize production release as one book, one immutable target, one remote-aware plan, one rollback boundary, and one verified live closure at a time; no subsequent book may cross the production boundary until the current release is closed or rolled back and verified. |
 
 ## Canonical staged-intake pressure decisions
 
@@ -248,6 +250,13 @@ domains, constraints, and qualifications. KaTeX expressions must render without
 errors and be accompanied by prose explaining their role in the argument.
 Rasterized formulas and formula-shaped decoration do not satisfy formal-content
 coverage when semantic mathematics is available.
+
+`math-in-code-span` and `latex-in-code-span` are blocking rendered-output
+failures. Inline code takes precedence over KaTeX, so a formula written as
+`` `$x^2$` `` remains literal code rather than semantic mathematics. Validate
+canonical source fields before generation, regenerate deterministically, and
+inspect the rendered note, preview, dictionary, and any math-bearing wiki-link
+alias. A passing full-note render does not waive a broken snippet or graph edge.
 
 ## Welcome and About quality
 

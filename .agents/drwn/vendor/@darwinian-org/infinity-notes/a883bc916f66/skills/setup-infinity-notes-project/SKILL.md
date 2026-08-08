@@ -1,6 +1,6 @@
 ---
 name: setup-infinity-notes-project
-description: Use when creating, authoring, auditing, repairing, or deploying an Infinity Notes project, especially source-grounded book notes, translations, and Cloudflare publications.
+description: Use when creating, scaffolding, configuring, or deploying an Infinity Notes project — platform/book scaffolding, R2 storage layout, content upload, API endpoints, and local development.
 ---
 
 # Setting Up an Infinity Notes Project
@@ -18,20 +18,31 @@ The current CLI (`create-infinity-notes`) scaffolds a **book**: a content
 directory with metadata, starter notes, and an upload script. The shared
 monorepo provides the Worker and frontend platform.
 
-## Mandatory routing for book work
+## Related skills
 
-For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read all four references completely before acting:
+Book work follows a gated sequence. This skill handles project setup and content upload. For the other phases:
 
-1. `references/book-authoring-recipe.md`
-2. `references/note-decoder-contract.md`
-3. `references/book-quality-contract.md`
-4. `references/book-publication-runbook.md`
+- **`author-infinity-notes-book`** — note format, source-grounded quotations, linking, authoring checklist (with authoring recipe + decoder contract references)
+- **`audit-infinity-notes-book`** — quality contract, release gates, remediation (with quality contract reference)
+- **`publish-infinity-notes-book`** — editorial curation, deployment, publication runbook (with publication runbook reference)
 
-This is a blocking prerequisite. Do not inspect or transform a source, draft
-notes, approve a graph, remediate an existing book, upload content, or describe
-a book as finished until the applicable gates in all four references are
-understood. Their requirements supersede abbreviated examples and checklists
-later in this file when book work is in scope.
+For book creation, authoring, auditing, repairing, remediating, or publishing, you MUST read the reference files in the relevant skills completely before acting. Their requirements supersede abbreviated examples and checklists.
+
+## Immutable skill materialization
+
+The Infinity Notes workflow is owned by an immutable Drwn card, not by copied
+or hand-edited `.claude/`, `.codex/`, or vendor skill directories. After a
+canonical card-source release is validated and the project has a clean state
+acceptable to Drwn, materialize the exact version with:
+
+```sh
+drwn use @darwinian-org/infinity-notes@<version>
+```
+
+Confirm `.agents/drwn/config.json` and `.agents/drwn/card.lock` name that
+version, then use the materialized skill files. If `drwn use` blocks because the
+project is dirty, resolve that state through the project's normal review flow;
+never bypass the guard or patch generated vendor copies.
 
 ## Chat runtime configuration
 
@@ -120,7 +131,7 @@ my-infinity-notes/
         note-links.tsx
         thread-breadcrumb.tsx
         concept-dictionary.tsx
-        concept-dictionary-helpers.ts
+        concept-dictionary-helpers.tsx
         portal-body.tsx
         book-selector.tsx
         book-home.tsx
@@ -286,7 +297,7 @@ Replace the starter notes (`Welcome.md`, `About.md`) with real content. The
 homepage is always `Welcome.md` (resolved as `NOTE_INDEX_NAME = 'Welcome'`).
 
 The `concepts/` and `threads/` directories are already created. Write notes
-there following the format below, then upload:
+there following the format in `author-infinity-notes-book`, then upload:
 
 ```bash
 INFINITY_NOTES_BUCKET=<bucket> \
@@ -355,6 +366,7 @@ All keys are prefixed with `R2_PREFIX` (default: `"books"`).
 {prefix}/{bookId}/_previews.json
 {prefix}/{bookId}/_notes/Welcome.json
 {prefix}/{bookId}/_notes/concepts/Analogy.json
+{prefix}/{bookId}/_search_index.json
 {prefix}/_catalog.json
 ```
 
@@ -409,6 +421,23 @@ wrangler r2 object get --remote \
 curl -fsS "$INFINITY_NOTES_WORKER_URL/api/books/$BOOK_ID/previews" > /dev/null
 curl -fsS "$INFINITY_NOTES_WORKER_URL/api/health"
 ```
+
+Readiness is not publication parity. After every applied upload, compare the
+canonical local publishable notes with the public API:
+
+1. The production preview path set exactly equals the local path set.
+2. Every shared production note body matches the normalized local Markdown or
+   a deterministic content hash.
+3. Removed raw and derived notes are absent after rebuild.
+4. Preview, search-index, catalog, and canonical note counts agree.
+5. Representative direct routes, backlinks, homepage entry, and chat work
+   through the public domain.
+
+Do not declare success because upload/rebuild exited zero or the homepage
+loads. A rewrite that shrinks or renames the graph is incomplete until stale
+Cloudflare objects are pruned and exact public parity is proven. The automated
+parity gate is tracked in `.ai/tasks/11_quote-integrity-and-publication-parity.md`;
+perform and record the equivalent comparison until it ships.
 
 ### API endpoints (write, auth required)
 
@@ -472,154 +501,6 @@ book with all notes in the root works fine.
 
 ---
 
-## Note Format
-
-### KaTeX mathematics
-
-Infinity Notes renders KaTeX across full notes, stacked/mobile reading,
-previews, link snippets, and the concept dictionary. Write inline math as
-`$x^2$` and display math as `$$…$$` on its own lines. Use KaTeX whenever an
-equation, formal relationship, or mathematical definition carries meaning;
-preserve the source's variables, notation, assumptions, domains, constraints,
-and qualifications. Prefer semantic KaTeX to screenshots or lossy prose, and
-explain the formula's argumentative role in ordinary language nearby.
-
-### Basic note (flat or in any subdirectory)
-
-```markdown
----
-title: Display Title        # optional — defaults to filename
-snippet: One-line preview   # optional — auto-generated if omitted
----
-
-# Heading
-
-Body content. Link to other notes with [[Note Name]].
-```
-
-### Concept note (`notes/concepts/`)
-
-```markdown
----
-title: Concept Name
-snippet: One-line description for hover previews and the concept dictionary
-type: concept
-concept_id: concept-name       # required by the source-grounded decoder contract
-decoder_role: central          # central or supporting
-source_chapter: [1, 3]      # optional — chapter indices in source material
----
-
-# Concept Name
-
-Self-contained definition followed by how the concept operates in the book.
-
-## Examples in the Book
-
-Source-specific explanation of what the example demonstrates. A quotation is
-optional; private evidence and a public source reference are not.
-
-## Boundaries and Common Confusions
-
-- **Neighboring Concept:** State the positive distinction and what this concept is not.
-
-## Failure Modes
-
-- A plausible misuse or breakdown, when material.
-
-## Why the Book Needs It
-
-Explain which argument depends on the concept and why. [[Some Thread]].
-
-## Source References
-
-- Chapter 1: "Section" — primary discussion
-- Chapter 3: "Section" — extended examples
-```
-
-### Thread note (`notes/threads/`)
-
-```markdown
----
-title: Thread Name
-snippet: One-line summary of the argument
-type: thread
-claim_id: claim-thread-name    # required by the source-grounded decoder contract
-decoder_role: major            # root, major, supporting, or leaf
-parent: Parent Thread Name   # optional — omit for root threads
-source_chapter: [2]          # optional — chapter indices in source material
----
-
-# Thread Name
-
-**Question:** The problem this thread resolves.
-
-Opening claim: one sentence stating the argument and its scope.
-
-## How the Argument Works
-
-1. **Premise — First step.** Explain the step and its dependency on [[Some Concept]].
-2. **Mechanism — Second step.** Explain how the result follows.
-
-## Evidence and Cases
-
-Explain what a source-specific case establishes; do not leave a quote alone.
-
-## Limits and Counterpressure
-
-State a material boundary, objection, trade-off, or rival mechanism.
-
-## What Follows
-
-Explain the consequence for action, prediction, interpretation, or the next claim.
-
-## Connections
-
-- [[Some Concept]] (prerequisite) — Explain why the argument depends on it.
-
-## Sub-threads
-
-- [[Child Thread A]]
-- [[Child Thread B]]
-
-## Source References
-
-- Chapter 2: "Section" — primary
-```
-
-### Frontmatter Field Reference
-
-| Field | Applies to | Required | Description |
-|---|---|---|---|
-| `title` | all | no | Display title. Defaults to filename. |
-| `snippet` | all | no | One-line preview for hover tooltips and dictionary. Auto-generated if omitted. |
-| `type` | concept, thread | no | `'concept'` or `'thread'`. Enables type-specific UI (dictionary, breadcrumbs, badge). |
-| `concept_id` | concept | yes for generated books | Stable lowercase hyphenated decoder identity. |
-| `claim_id` | thread | yes for generated books | Stable lowercase hyphenated claim identity. |
-| `decoder_role` | concept, thread | yes for generated books | Source-responsive depth role defined by the mandatory decoder contract. |
-| `parent` | thread | no | Name of the parent thread. Omit for root-level threads. Renders as a breadcrumb trail. |
-| `source_chapter` | concept, thread | no | Array of chapter indices referencing the source material. |
-
-**Snippet auto-generation:** strips all heading lines, takes first 2 non-empty lines. Put your most descriptive content first if you skip the `snippet` field.
-
----
-
-## Linking
-
-**Backlink syntax:** `[[Note Name]]` — case-sensitive, must match the `.md` filename exactly (without extension or subdirectory path).
-
-**Flat resolution:** Authors write `[[Zeugma]]`, not `[[concepts/Zeugma]]`. The framework resolves short names to the correct file across all subdirectories. Note names must be unique across the entire `notes/` tree.
-
-A note automatically appears in the "Links to this note" section of every note it references.
-
-### When to link
-
-- **Concept → concept:** when understanding one requires understanding the other
-- **Thread → concept:** when the argument invokes that concept as a key part of its reasoning
-- **Thread → child thread:** in the "Sub-threads" section, to encode the argument hierarchy
-- **Do not link** for passing mentions or loose thematic association — links should earn their place
-
----
-
 ## UI Features
 
 ### Concept Dictionary
@@ -643,46 +524,6 @@ The frontend home page lists all available books. Each book card shows title, au
 
 ---
 
-## Frontend URL Structure
-
-> **Status: Planned — not yet implemented for multilingual paths.** The
-> current frontend supports the non-language book and note paths below; ignore
-> `?lang=` examples until multilingual support ships.
-
-```
-/                                              # Book selector
-/books/surfaces-and-essences                   # Welcome note (default language)
-/books/surfaces-and-essences?lang=ko           # Welcome note (Korean)
-/books/surfaces-and-essences/concepts/Zeugma   # Specific note
-/books/surfaces-and-essences/concepts/Zeugma?stacked=threads/Words  # Stacked
-```
-
----
-
-## Editorial homepage curation — required for every finished book
-
-R2 and Worker publication does not make a book fully published. Before calling
-a new or rewritten production book finished, live, or published:
-
-1. Add or update its committed frontend editorial record: primary shelf, year,
-   essence, synthesis, and kindred book IDs.
-2. Assign exactly one approved primary shelf; update edition grouping when the
-   catalog record is an alternate edition rather than a new presentation book.
-3. Update the explicit curated production catalog inventory.
-4. Compare the live `/api/books` ID set with that inventory. Every live ID must
-   be curated or explicitly registered as an edition alias.
-5. Run catalog-completeness, exact shelf-mapping, homepage-rendering, and full
-   repository tests.
-6. Build and deploy the production Cloudflare Pages frontend after the R2 and
-   Worker publication.
-7. Verify on the live homepage that the title appears under its intended shelf;
-   also verify homepage search, direct reading, and chat.
-
-An uncategorized fallback is resilience for unexpected data, not an acceptable
-release state. A direct book URL returning 200 is necessary but insufficient.
-
----
-
 ## Local Development
 
 ```bash
@@ -699,29 +540,3 @@ cd my-book && \
   INFINITY_NOTES_WORKER_URL=http://localhost:8787 \
   bash upload.sh
 ```
-
----
-
-## Note Authoring Checklist
-
-- [ ] `Welcome.md` exists (homepage) and links into the rest of the content
-- [ ] `meta.json` contains correct id, title, authors, description
-- [ ] Every note links to at least one other note with `[[Name]]`
-- [ ] Filenames are human-readable (they become URL paths)
-- [ ] Note names are unique across all subdirectories
-- [ ] No leftover placeholder tokens (`__BOOK_TITLE__` etc.) anywhere in `notes/`
-- [ ] Every concept note has `type: concept` in frontmatter
-- [ ] Every thread note has `type: thread` in frontmatter
-- [ ] Every non-root thread note has a valid `parent` field pointing to an existing thread
-- [ ] Thread hierarchy has a single root (a thread with no parent)
-- [ ] All `[[links]]` resolve to existing notes (no broken links)
-- [ ] All snippets read well as standalone tooltip text
-- [ ] No orphan notes — every note is reachable from Welcome through some chain of links
-- [ ] For multilingual books: `meta.json` has `languages` and `defaultLanguage` fields
-- [ ] The committed frontend editorial record includes primary shelf, year, essence, synthesis, and kindred book IDs
-- [ ] The book has exactly one approved primary shelf, or its catalog ID is explicitly registered as an edition alias
-- [ ] The explicit curated production catalog inventory matches the live `/api/books` ID set
-- [ ] Catalog-completeness, exact shelf-mapping, homepage-rendering, and full repository tests pass
-- [ ] The production Cloudflare Pages frontend is built and deployed after R2 and Worker publication
-- [ ] The live homepage shows the title under its intended shelf and homepage search finds it
-- [ ] Direct reading and chat work in production
