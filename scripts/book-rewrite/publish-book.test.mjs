@@ -72,7 +72,14 @@ const applyWithReleasePlan = (root, releasePlan, overrides = {}) => {
     wrangler,
     `#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$CALL_LOG"
-if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then printf '[]\\n'; exit 0; fi
+if [[ "$*" == *" object get "* && "$*" == *"_previews.json"* ]]; then
+  if [[ "\${PREVIEWS_MISSING:-}" == 1 ]]; then
+    printf 'The specified key does not exist.\\n' >&2
+    exit 1
+  fi
+  printf '[]\\n'
+  exit 0
+fi
 if [[ "$*" == *" object get "* && "$*" == *"_upload-pending-prune.json"* ]]; then
   printf 'The specified key does not exist.\\n' >&2
   exit 1
@@ -392,6 +399,27 @@ test("authenticated apply accepts an exact unchanged immutable inventory", () =>
   const { result } = applyWithReleasePlan(root, immutablePlanFor(root));
 
   assert.equal(result.status, 0, result.stderr);
+});
+
+test("authenticated immutable apply accepts a plan-confirmed empty target", () => {
+  const root = writeAuthenticatedReleaseFixture();
+  const { result } = applyWithReleasePlan(root, immutablePlanFor(root), {
+    PREVIEWS_MISSING: "1",
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("apply sends every Wrangler R2 operation to remote storage", () => {
+  const root = writeAuthenticatedReleaseFixture();
+  const { calls, result } = applyWithReleasePlan(root, immutablePlanFor(root));
+
+  assert.equal(result.status, 0, result.stderr);
+  const r2Calls = readFileSync(calls, "utf8")
+    .split("\n")
+    .filter((line) => line.startsWith("r2 object "));
+  assert.ok(r2Calls.length > 0);
+  assert.ok(r2Calls.every((line) => line.includes(" --remote")), r2Calls.join("\n"));
 });
 
 test("authenticated apply rejects canonical image-manifest provenance drift before its first remote write", () => {
