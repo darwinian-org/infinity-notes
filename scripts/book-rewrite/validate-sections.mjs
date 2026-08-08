@@ -3,10 +3,15 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isSafeAssetPath } from "./image-utils.mjs";
+import { trappedMathSpans } from "./math-validation.mjs";
 
 const INLINE_LINK_RE = /\[\[([^\]]+)\]\]/g;
 const ATTRIBUTION_RE = /^.+,\s+on\s+.+$/;
-const STABLE_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+const CONCEPT_ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+// Hierarchical claim_ids (e.g. "T01.1") are canonical in the frozen claim-ledger
+// and thread-skeleton for books with nested depth-3 threads, so the decoder
+// section claim_id must permit the same dotted notation used there.
+const CLAIM_ID_RE = /^[A-Za-z0-9]+(?:[-.][A-Za-z0-9]+)*$/u;
 const CONCEPT_ROLES = new Set(["central", "supporting"]);
 const THREAD_ROLES = new Set(["root", "major", "supporting", "leaf"]);
 const REASONING_KINDS = new Set([
@@ -63,9 +68,9 @@ function countLinks(value) {
   return [...String(value ?? "").matchAll(INLINE_LINK_RE)].length;
 }
 
-function validateStableId(value, field, location, errors) {
-  if (!STABLE_ID_RE.test(String(value ?? ""))) {
-    errors.push(`${location}: ${field} must be a stable lowercase hyphenated ID`);
+function validateStableId(value, field, location, errors, expression) {
+  if (!expression.test(String(value ?? ""))) {
+    errors.push(`${location}: ${field} must be a stable hyphenated ID`);
   }
 }
 
@@ -76,6 +81,14 @@ function validateMeaningfulArray(value, field, location, errors) {
   }
   for (const item of value) {
     if (!nonEmptyString(item)) errors.push(`${location}: ${field} contains an empty item`);
+  }
+}
+
+function validateNoTrappedMath(value, location, errors) {
+  for (const span of trappedMathSpans(value)) {
+    errors.push(
+      `${location}: wraps math in a code span; use $…$ so KaTeX renders it`,
+    );
   }
 }
 
@@ -254,7 +267,7 @@ function validateEvidence({
 function validateConcept(concept, context) {
   const { errors } = context;
   const location = `concept "${concept?.name ?? "<unnamed>"}"`;
-  validateStableId(concept?.concept_id, "concept_id", location, errors);
+  validateStableId(concept?.concept_id, "concept_id", location, errors, CONCEPT_ID_RE);
   if (!CONCEPT_ROLES.has(concept?.decoder_role)) {
     errors.push(`${location}: decoder_role must be central or supporting`);
   }
@@ -262,9 +275,13 @@ function validateConcept(concept, context) {
   if (!nonEmptyString(concept?.snippet)) errors.push(`${location}: missing snippet`);
   if (!nonEmptyString(concept?.definition)) {
     errors.push(`${location}: missing definition`);
+  } else {
+    validateNoTrappedMath(concept.definition, `${location}: definition`, errors);
   }
   if (!nonEmptyString(concept?.operation)) {
     errors.push(`${location}: missing operation`);
+  } else {
+    validateNoTrappedMath(concept.operation, `${location}: operation`, errors);
   }
   if (!Array.isArray(concept?.boundaries) || concept.boundaries.length === 0) {
     errors.push(`${location}: boundaries must be a non-empty array`);
@@ -341,14 +358,18 @@ function validateThread(thread, context) {
     "universal computation",
     "Darwinian evolution",
   ]);
-  validateStableId(thread?.claim_id, "claim_id", location, errors);
+  validateStableId(thread?.claim_id, "claim_id", location, errors, CLAIM_ID_RE);
   if (!THREAD_ROLES.has(thread?.decoder_role)) {
     errors.push(`${location}: decoder_role must be root, major, supporting, or leaf`);
   }
   if (!nonEmptyString(thread?.name)) errors.push(`${location}: missing name`);
   if (!nonEmptyString(thread?.snippet)) errors.push(`${location}: missing snippet`);
   if (!nonEmptyString(thread?.question)) errors.push(`${location}: missing question`);
-  if (!nonEmptyString(thread?.claim)) errors.push(`${location}: missing claim`);
+  if (!nonEmptyString(thread?.claim)) {
+    errors.push(`${location}: missing claim`);
+  } else {
+    validateNoTrappedMath(thread.claim, `${location}: claim`, errors);
+  }
   if (thread?.strands !== undefined) {
     if (
       !Array.isArray(thread.strands) ||
@@ -386,6 +407,9 @@ function validateThread(thread, context) {
       } else if (countLinks(point.text) < 1) {
         errors.push(`${pointLocation}: text has no inline links`);
       }
+      if (nonEmptyString(point?.text)) {
+        validateNoTrappedMath(point.text, `${pointLocation}: text`, errors);
+      }
       if (point?.quote === undefined || point?.quote === null) {
         errors.push(`${pointLocation}: quote must be present`);
       }
@@ -412,6 +436,12 @@ function validateThread(thread, context) {
       if (!nonEmptyString(anchor?.label)) errors.push(`${anchorLocation}: missing label`);
       if (!nonEmptyString(anchor?.explanation)) {
         errors.push(`${anchorLocation}: missing anchor explanation`);
+      } else {
+        validateNoTrappedMath(
+          anchor.explanation,
+          `${anchorLocation}: explanation`,
+          errors,
+        );
       }
       if (anchor?.quote === undefined || anchor?.quote === null) {
         errors.push(`${anchorLocation}: quote must be present`);
@@ -465,7 +495,7 @@ function recordsById(records, field, label, errors) {
   const grouped = new Map();
   for (const record of records) {
     const id = record?.[field];
-    if (!STABLE_ID_RE.test(String(id ?? ""))) continue;
+    if (!CLAIM_ID_RE.test(String(id ?? ""))) continue;
     const current = grouped.get(id) ?? [];
     current.push(record);
     grouped.set(id, current);

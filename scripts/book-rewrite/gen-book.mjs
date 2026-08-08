@@ -453,6 +453,7 @@ function renderAbout(config, concepts, threads) {
   return `---
 title: "About"
 snippet: "Source, method, and coverage for ${escapeYaml(config.meta.title)}"
+source_chapter: ${frontmatterArray(config.about.source_chapters ?? [])}
 ---
 
 # About These Notes

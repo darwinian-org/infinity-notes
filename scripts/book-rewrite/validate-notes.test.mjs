@@ -650,6 +650,22 @@ test("requires stable decoder identity and role metadata", () => {
   }
 });
 
+test("accepts an uppercase canonical claim ID from an imported ledger", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "threads", "Root Argument.md");
+  write(
+    path,
+    readFileSync(path, "utf8").replace(
+      'claim_id: "claim-root-argument"',
+      'claim_id: "B00"',
+    ),
+  );
+
+  const result = run(f);
+
+  assert.equal(result.status, 0, result.stderr);
+});
+
 test("allows a localized display title to differ from the stable filename slug", () => {
   const f = fixture();
   const path = join(f.book, "notes", "concepts", "Concept One.md");
@@ -1217,6 +1233,43 @@ This concept functions as a reusable lens for reading the book's larger argument
 
   assert.notEqual(run(f).status, 0);
   assert.ok(codes(reportFor(f).errors).includes("legacy-boilerplate"));
+});
+
+test("rejects KaTeX and raw LaTeX trapped in inline code spans", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(
+    path,
+    `${readFileSync(path, "utf8")}
+The relation \`$x^2$\` is meaningful, as is the conditional \`P(D\\mid H)\`.
+`,
+  );
+
+  const result = run(f);
+  assert.notEqual(result.status, 0);
+  assert.deepEqual(
+    codes(reportFor(f).errors).filter((code) => code.includes("code-span")),
+    ["math-in-code-span", "latex-in-code-span"],
+  );
+});
+
+test("does not mistake fenced examples, currency, or bare KaTeX for trapped math", () => {
+  const f = fixture();
+  const path = join(f.book, "notes", "concepts", "Concept One.md");
+  write(
+    path,
+    `${readFileSync(path, "utf8")}
+The price is \`$5\`, and the relation $x^2$ is rendered as mathematics.
+
+\`\`\`markdown
+Example code: \`$x^2$\`
+\`\`\`
+`,
+  );
+
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(!codes(reportFor(f).errors).includes("math-in-code-span"));
 });
 
 test("warns when private source Markdown exists under notes/source", () => {

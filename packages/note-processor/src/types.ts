@@ -60,3 +60,9 @@ export interface BookIndex {
   concepts: NotePreview[]
   graph: Record<string, string[]>
 }
+
+export interface ParsedNoteWithAnalysis {
+  note: Note
+  analysis: MarkdownAnalysis
+}
+import type {MarkdownAnalysis} from '@infinity-notes/markdown'

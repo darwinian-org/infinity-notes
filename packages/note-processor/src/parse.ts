@@ -1,17 +1,15 @@
 import parseFrontMatter from 'front-matter'
-import {Note} from './types'
+import {analyzeMarkdown} from '@infinity-notes/markdown'
+import {Note, ParsedNoteWithAnalysis} from './types'
 
 export const markdownToSnippet = (markdown: string): string => {
-  return markdown
-    .replace(/^#.+$/gm, '')
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .split('\n')
-    .filter((line) => line.trim())
-    .slice(0, 2)
-    .join(' ')
+  return analyzeMarkdown(markdown).snippetText
 }
 
-export const parseNote = (notePath: string, content: string): Note => {
+export const parseNoteWithAnalysis = (
+  notePath: string,
+  content: string,
+): ParsedNoteWithAnalysis => {
   const {attributes, body} = parseFrontMatter<{
     title?: string
     snippet?: string
@@ -23,10 +21,11 @@ export const parseNote = (notePath: string, content: string): Note => {
     cross_volume?: unknown
   }>(content)
 
+  const analysis = analyzeMarkdown(body)
   const note: Note = {
     path: notePath,
     title: attributes.title || notePath,
-    snippet: attributes.snippet || markdownToSnippet(body),
+    snippet: attributes.snippet || analysis.snippetText,
     markdown: body,
     linkedFromNotes: [],
   }
@@ -44,5 +43,8 @@ export const parseNote = (notePath: string, content: string): Note => {
     note.crossVolume = attributes.cross_volume
   }
 
-  return note
+  return {note, analysis}
 }
+
+export const parseNote = (notePath: string, content: string): Note =>
+  parseNoteWithAnalysis(notePath, content).note

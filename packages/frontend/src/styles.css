@@ -954,13 +954,11 @@ body,
   }
 }
 
-.katex-error {
-  color: var(--accent);
-}
-
 .prose .katex-display {
   margin: 1em 0;
+  max-width: 100%;
   overflow-x: auto;
+  padding: 0.25em 0;
 }
 
 .prose-sm .katex {
@@ -1044,4 +1042,13 @@ body,
   .mobile-stack-trail {
     display: none;
   }
+}
+
+.markdown-table-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-table-container table {
+  width: 100%;
 }

@@ -1,6 +1,7 @@
 import {backlinkNames} from './markdown'
 import {resolveNotePath} from './resolve'
 import {Note, NotePreview} from './types'
+import type {MarkdownAnalysis} from '@infinity-notes/markdown'
 
 const NOTE_INDEX_NAME = 'Welcome'
 
@@ -40,11 +41,16 @@ export const getBreadcrumbChain = (note: Note, allNotes: Note[]): NotePreview[] 
   return chain
 }
 
-export const hydrateNote = (note: Note, allNotes: Note[]): Note => {
+export const hydrateNote = (
+  note: Note,
+  allNotes: Note[],
+  analyses?: ReadonlyMap<string, MarkdownAnalysis>,
+): Note => {
   const linkedFromNotes = allNotes
     .filter((candidate) => candidate !== note && candidate.path !== NOTE_INDEX_NAME)
     .filter((candidate) =>
-      backlinkNames(candidate.markdown).some(
+      (analyses?.get(candidate.path)?.links.map(({target}) => target) ??
+        backlinkNames(candidate.markdown)).some(
         (linkName) => resolveNotePath(linkName, allNotes) === note.path,
       ),
     )

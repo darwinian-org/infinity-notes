@@ -244,7 +244,7 @@
       "properties": {
         "claim_id": {
           "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "pattern": "^[A-Za-z0-9]+(?:[-.][A-Za-z0-9]+)*$"
         },
         "decoder_role": {
           "enum": ["root", "major", "supporting", "leaf"]

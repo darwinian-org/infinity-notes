@@ -35,13 +35,14 @@ const messages: UIMessage[] = [
 describe('ChatMessages', () => {
   it('should render user text and assistant markdown with a clickable citation', async () => {
     const onNavigate = vi.fn()
-    render(
+    const {container} = render(
       <MemoryRouter>
         <ChatMessages bookId="hofstadter" messages={messages} onNavigate={onNavigate} />
       </MemoryRouter>,
     )
 
     expect(screen.getByText('What is zeugma?')).toBeInTheDocument()
+    expect(container.querySelector('[data-markdown-mode="chat"]')).toBeInTheDocument()
     await userEvent.click(screen.getByText('Zeugma'))
     expect(onNavigate).toHaveBeenCalledWith('concepts/Zeugma')
   })

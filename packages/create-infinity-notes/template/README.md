@@ -42,6 +42,38 @@ fails closed when this manifest is missing or malformed, rejects paths or bytes
 that do not match it, and serves approved images with `private, no-store` so a
 rights removal cannot be defeated by browser or edge caching.
 
+## Supported Markdown
+
+| Feature | Syntax |
+|---|---|
+| GFM table | `| Column | Value |` plus a separator row |
+| Note link | `[[Target]]` |
+| Note link with label | `[[Target|Readable label]]` |
+| Inline math | `$E = mc^2$` |
+| Block math | `$$` on delimiter lines around the expression |
+| Book image | `![A diagram](assets/diagram.png)` |
+| Source quote | A blockquote whose final paragraph begins `— Chapter 2, on evidence` |
+
+Single-dollar math requires a closing delimiter. Ordinary currency such as
+`$5` or `$5 and $10` remains text. Give every image meaningful alternative
+text; rebuild diagnostics report empty alt text and missing local assets.
+
+The backticks in the table only format the syntax for this README. In notes,
+write the dollar delimiters directly and never place a mathematical expression
+inside an inline code span: code takes precedence and displays it literally.
+
+Raw HTML, wiki fragments, and embeds are not supported. In particular,
+`[[Target#Heading]]` and `![[asset.png]]` remain literal text.
+
+A source quotation keeps the attribution inside the Markdown blockquote but
+renders it as a separate caption:
+
+```markdown
+> Quoted evidence that is complete enough to understand.
+>
+> — Chapter 2, on evidence
+```
+
 ## Upload
 
 ```bash

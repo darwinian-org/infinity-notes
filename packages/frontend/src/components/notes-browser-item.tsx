@@ -90,10 +90,15 @@ export const NotesBrowserItem: React.FC<Props> = ({
           <NoteMarkdown
             bookId={bookId}
             markdown={note.markdown}
+            mode="document"
             onClickBacklink={onClickBacklink}
           />
           <NoteLinks bookId={bookId} note={note} onClickBacklink={onClickBacklink} />
-          <ConceptDictionary concepts={concepts} onClickBacklink={onClickBacklink} />
+          <ConceptDictionary
+            bookId={bookId}
+            concepts={concepts}
+            onClickBacklink={onClickBacklink}
+          />
         </div>
       </Transition>
     </div>

@@ -52,6 +52,14 @@ describe('integration: copyTemplate with real template', () => {
     const welcome = fs.readFileSync(path.join(OUTPUT_DIR, 'notes/Welcome.md'), 'utf8')
     expect(welcome).toContain('Test Book')
 
+    const readme = fs.readFileSync(path.join(OUTPUT_DIR, 'README.md'), 'utf8')
+    expect(readme).toContain('| Feature | Syntax |')
+    expect(readme).toContain('[[Target|Readable label]]')
+    expect(readme).toContain('$E = mc^2$')
+    expect(readme).toContain('![A diagram](assets/diagram.png)')
+    expect(readme).toContain('— Chapter 2, on evidence')
+    expect(readme).toContain('Raw HTML, wiki fragments, and embeds are not supported')
+
     const upload = fs.readFileSync(path.join(OUTPUT_DIR, 'upload.sh'), 'utf8')
     expect(upload).toContain('BOOK_ID="${1:-test-book}"')
     expect(upload).toContain('R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-content/books}"')

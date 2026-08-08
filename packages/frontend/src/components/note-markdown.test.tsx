@@ -25,6 +25,23 @@ describe('NoteMarkdown', () => {
     expect(screen.getByText('Cost: $5 today')).toBeInTheDocument()
   })
 
+  it('should keep paired currency amounts from rendering as math', () => {
+    const {container} = renderMarkdown('Prices: $5 and $10')
+
+    expect(container.querySelectorAll('.katex')).toHaveLength(0)
+    expect(container).toHaveTextContent('Prices: $5 and $10')
+  })
+
+  it('renders a GFM table with inline extensions', () => {
+    const {container} = renderMarkdown(
+      '| Link | Value |\n| --- | --- |\n| [[Welcome\\|Home]] | `$x$` |',
+    )
+
+    expect(container.querySelector('.markdown-table-container table')).toBeInTheDocument()
+    expect(screen.getByRole('link', {name: 'Home'})).toHaveAttribute('href', 'Welcome')
+    expect(container.querySelector('code')).toHaveTextContent('$x$')
+  })
+
   it('should render escaped dollars as literal text', () => {
     const {container} = renderMarkdown('Backslash escape: \\$50.')
 
@@ -86,5 +103,32 @@ describe('NoteMarkdown', () => {
     expect(container.querySelector('.katex')).toBeInTheDocument()
     expect(screen.getByRole('link', {name: 'Welcome'})).toBeInTheDocument()
     expect(container.querySelector('img')).toBeInTheDocument()
+  })
+
+  it('renders an em-dash attribution outside the source quotation', () => {
+    const {container} = renderMarkdown(
+      '> Such myths give Sapiens the unprecedented ability to cooperate flexibly in large numbers.\n>\n> — Chapter 2: The Tree of Knowledge, on shared myths and cooperation',
+    )
+
+    const figure = container.querySelector('figure.source-quote')
+    expect(figure).toBeInTheDocument()
+    expect(figure?.querySelector('blockquote')).toHaveTextContent(
+      'Such myths give Sapiens the unprecedented ability to cooperate flexibly in large numbers.',
+    )
+    expect(figure?.querySelector('figcaption')).toHaveTextContent(
+      '— Chapter 2: The Tree of Knowledge, on shared myths and cooperation',
+    )
+    expect(figure?.querySelector('blockquote')).not.toHaveTextContent(
+      'Chapter 2: The Tree of Knowledge',
+    )
+  })
+
+  it('keeps ordinary blockquotes as blockquotes', () => {
+    const {container} = renderMarkdown('> An ordinary quotation without a citation.')
+
+    expect(container.querySelector('figure.source-quote')).not.toBeInTheDocument()
+    expect(container.querySelector('blockquote')).toHaveTextContent(
+      'An ordinary quotation without a citation.',
+    )
   })
 })

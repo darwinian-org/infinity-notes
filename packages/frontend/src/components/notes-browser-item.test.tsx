@@ -57,5 +57,6 @@ describe('NotesBrowserItem', () => {
     )
 
     expect(container.querySelector('.katex')).toBeInTheDocument()
+    expect(container.querySelector('[data-markdown-mode="document"]')).toBeInTheDocument()
   })
 })

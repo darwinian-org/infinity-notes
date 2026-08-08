@@ -8,11 +8,17 @@ interface Props {
   onClick?: (event: MouseEvent) => void
 }
 
-export const NoteBacklink: React.FC<Props> = ({bookId, path, label, onClick}) => {
+export const NoteBacklink: React.FC<React.PropsWithChildren<Props>> = ({
+  bookId,
+  path,
+  label,
+  onClick,
+  children,
+}) => {
   return (
     <NotePreview bookId={bookId} path={path}>
       <a className="text-blue-500" href={path} onClick={onClick}>
-        {label || path.split('/').pop()}
+        {children ?? label ?? path.split('/').pop()}
       </a>
     </NotePreview>
   )

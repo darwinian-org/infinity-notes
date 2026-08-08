@@ -14,6 +14,7 @@ import {
   isSafeAssetPath,
 } from "./image-utils.mjs";
 import { parseMarkdownImages } from "./markdown-images.mjs";
+import { trappedMathSpans } from "./math-validation.mjs";
 
 const LANGUAGE_RULES = {
   en: {
@@ -646,7 +647,11 @@ export function validateBook({
       }
       if (
         typeof identity === "string" &&
-        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(identity)
+        !(
+          note.directoryType === "concept"
+            ? /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(identity)
+            : /^[A-Za-z0-9]+(?:[-.][A-Za-z0-9]+)*$/.test(identity)
+        )
       ) {
         errors.push(issue(
           "invalid-decoder-metadata",
@@ -691,6 +696,13 @@ export function validateBook({
           { note: note.path, phrase },
         ));
       }
+    }
+    for (const span of trappedMathSpans(note.content)) {
+      errors.push(issue(
+        span.code,
+        `${note.path}:${span.line} wraps math in a code span; use $…$ so KaTeX renders it`,
+        { note: note.path, line: span.line, span: span.text },
+      ));
     }
   }
 

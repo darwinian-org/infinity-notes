@@ -306,6 +306,20 @@ test("generates rich concepts, root threads, navigation, and descriptive sources
   );
 });
 
+test("renders configured About source coverage in navigation frontmatter", () => {
+  const f = fixture();
+  f.config.about.source_chapters = [1, 2];
+  writeFileSync(f.configPath, `${JSON.stringify(f.config, null, 2)}\n`);
+
+  const result = run(f.configPath);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(
+    readFileSync(join(f.bookDir, "notes", "About.md"), "utf8"),
+    /source_chapter: \[1, 2\]/,
+  );
+});
+
 test("merges canonical strands when a thread spans section records", () => {
   const f = fixture();
   const secondSection = {

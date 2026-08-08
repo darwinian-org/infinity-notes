@@ -20,11 +20,26 @@ const volumeConcept = (
 })
 
 describe('ConceptDictionary', () => {
+  it('renders KaTeX in expanded concept snippets', async () => {
+    const user = userEvent.setup()
+    const {container} = render(
+      <ConceptDictionary
+        bookId="test-book"
+        concepts={[{...concept('Entropy'), snippet: 'Relation: $dS/dt = I - O$.'}]}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', {name: 'Concept Dictionary (1 concepts)'}))
+
+    expect(container.querySelector('.katex')).toBeInTheDocument()
+  })
+
   it('should show Korean concepts after expanding the dictionary', async () => {
     const user = userEvent.setup()
 
     render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[
           concept('개념적 혼성'),
           concept('레토리케'),
@@ -50,6 +65,7 @@ describe('ConceptDictionary', () => {
 
     render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[concept('개념적 혼성'), concept('레토리케'), concept('로고스')]}
       />,
     )
@@ -68,6 +84,7 @@ describe('ConceptDictionary', () => {
 
     render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[concept('개념적 혼성')]}
         onClickBacklink={onClickBacklink}
       />,
@@ -87,6 +104,7 @@ describe('ConceptDictionary', () => {
 
     render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[
           volumeConcept('Latticework', 1),
           volumeConcept('Relativity', 2),
@@ -128,6 +146,7 @@ describe('ConceptDictionary', () => {
 
     render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[
           volumeConcept('Latticework', 1),
           volumeConcept('System', 3),
@@ -165,6 +184,7 @@ describe('ConceptDictionary', () => {
 
     render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[
           volumeConcept('Latticework', 1),
           volumeConcept('Distribution', 3),
@@ -199,6 +219,7 @@ describe('ConceptDictionary', () => {
     const user = userEvent.setup()
     const {rerender} = render(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[
           volumeConcept('System', 3),
           {
@@ -215,6 +236,7 @@ describe('ConceptDictionary', () => {
 
     rerender(
       <ConceptDictionary
+        bookId="test-book"
         concepts={[volumeConcept('Scarcity', 4), volumeConcept('Trade-offs', 4)]}
       />,
     )
@@ -230,7 +252,12 @@ describe('ConceptDictionary', () => {
   it('should retain the alphabetic dictionary for books without volume metadata', async () => {
     const user = userEvent.setup()
 
-    render(<ConceptDictionary concepts={[concept('Analogy'), concept('Metaphor')]} />)
+    render(
+      <ConceptDictionary
+        bookId="test-book"
+        concepts={[concept('Analogy'), concept('Metaphor')]}
+      />,
+    )
 
     await user.click(screen.getByRole('button', {name: 'Concept Dictionary (2 concepts)'}))
 

@@ -228,6 +228,17 @@ test("accepts rich section records whose evidence matches the source", () => {
   assert.match(result.stdout, /1 section file.*validated/i);
 });
 
+test("accepts an uppercase canonical claim ID from a legacy or imported ledger", () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].claim_id = "B00";
+  });
+
+  const result = run(f);
+
+  assert.equal(result.status, 0, result.stderr);
+});
+
 test("accepts paraphrase-only evidence with an explicitly empty public quote", () => {
   const f = fixture();
   writeSection(f, (section) => {
@@ -245,6 +256,24 @@ test("accepts paraphrase-only evidence with an explicitly empty public quote", (
   });
   const result = run(f);
   assert.equal(result.status, 0, result.stderr);
+});
+
+test("rejects math trapped in code spans across prose-bearing decoder fields", () => {
+  const mutations = [
+    ["concept definition", (section) => { section.concepts[0].definition = "The relation \`$x^2$\` is formal."; }],
+    ["concept operation", (section) => { section.concepts[0].operation = "The mechanism is \`P(D\\mid H)\`."; }],
+    ["thread claim", (section) => { section.threads[0].claim = "The relation \`$x^2$\` explains the claim."; }],
+    ["thread point", (section) => { section.threads[0].points[0].text = "[[Map and Territory]] uses \`$x^2$\`."; }],
+    ["thread anchor", (section) => { section.threads[0].concrete_anchors[0].explanation = "The case shows \`$x^2$\`."; }],
+  ];
+
+  for (const [label, mutate] of mutations) {
+    const f = fixture();
+    writeSection(f, mutate);
+    const result = run(f);
+    assert.notEqual(result.status, 0, label);
+    assert.match(result.stderr, /math in a code span/i, label);
+  }
 });
 
 test("rejects decoder records with missing required explanatory functions", () => {

@@ -76,6 +76,7 @@ export const NotesFallback: React.FC<Props> = ({
           <NoteMarkdown
             bookId={bookId}
             markdown={activeNote.markdown}
+            mode="document"
             onClickBacklink={onClickBacklink}
           />
           <NoteLinks
@@ -85,6 +86,7 @@ export const NotesFallback: React.FC<Props> = ({
           />
         </section>
         <ConceptDictionary
+          bookId={bookId}
           concepts={concepts}
           onClickBacklink={onClickBacklink}
         />

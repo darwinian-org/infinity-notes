@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@infinity-notes/markdown": "workspace:*",
     "front-matter": "^4.0.2",
     "minisearch": "^7.2.0"
   },

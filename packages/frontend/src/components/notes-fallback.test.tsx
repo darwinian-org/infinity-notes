@@ -192,5 +192,6 @@ describe('NotesFallback', () => {
     )
 
     expect(container.querySelector('.katex')).toBeInTheDocument()
+    expect(container.querySelector('[data-markdown-mode="document"]')).toBeInTheDocument()
   })
 })

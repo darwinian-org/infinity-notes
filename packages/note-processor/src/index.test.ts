@@ -9,7 +9,9 @@ import {
   isCoverImagePath,
   loadSearchIndex,
   parseNote,
+  parseNoteWithAnalysis,
   resolveNotePath,
+  resolveNotePathResult,
   searchIndex,
 } from './index'
 import {describe, expect, it, vi} from 'vitest'
@@ -58,6 +60,21 @@ describe('search index', () => {
     const index = loadSearchIndex(buildSearchIndex(notes))
 
     expect(searchIndex(index, 'zeugma', 1)).toHaveLength(1)
+  })
+
+  it('indexes visible aliases and image alt text but not raw URLs', () => {
+    const searchable = [
+      parseNote(
+        'Visible',
+        '# Visible\n\n[[Target|Friendly label]] ![Flow diagram](assets/secret-file.png) [Site](https://hidden.example)',
+      ),
+    ]
+    const index = loadSearchIndex(buildSearchIndex(searchable))
+
+    expect(searchIndex(index, 'Friendly')).toHaveLength(1)
+    expect(searchIndex(index, 'diagram')).toHaveLength(1)
+    expect(searchIndex(index, 'hidden.example')).toHaveLength(0)
+    expect(searchIndex(index, 'secret-file')).toHaveLength(0)
   })
 })
 
@@ -210,6 +227,22 @@ A second sentence.
       '{"path":"Welcome","title":"Welcome","snippet":"Start here.","markdown":"# Welcome\\n\\nStart here.","linkedFromNotes":[]}',
     )
   })
+
+  it('returns shared analysis without changing the public Note shape', () => {
+    const parsed = parseNoteWithAnalysis(
+      'Alias',
+      '# Alias\n\n[[Target|Readable label]] ![Diagram](assets/diagram.png)',
+    )
+
+    expect(parsed.note).toEqual(parseNote(
+      'Alias',
+      '# Alias\n\n[[Target|Readable label]] ![Diagram](assets/diagram.png)',
+    ))
+    expect(parsed.note.snippet).toBe('Readable label Diagram')
+    expect(parsed.analysis.links).toEqual([
+      expect.objectContaining({target: 'Target', label: 'Readable label'}),
+    ])
+  })
 })
 
 describe('book cover metadata', () => {
@@ -255,6 +288,20 @@ describe('link resolution', () => {
   it('should return null for missing links', () => {
     expect(resolveNotePath('Missing', notes)).toBeNull()
   })
+
+  it('distinguishes resolved, ambiguous, and unresolved links', () => {
+    expect(resolveNotePathResult('Welcome', notes)).toEqual({
+      status: 'resolved',
+      path: 'Welcome',
+    })
+    expect(resolveNotePathResult('Zeugma', notes)).toEqual({
+      status: 'ambiguous',
+      paths: ['concepts/Zeugma', 'threads/Zeugma'],
+    })
+    expect(resolveNotePathResult('Missing', notes)).toEqual({
+      status: 'unresolved',
+    })
+  })
 })
 
 describe('backlinkNames', () => {
@@ -271,6 +318,14 @@ describe('backlinkNames', () => {
         'Read [[threads/Analogy|the central argument]] and [[concepts/Zeugma|this concept]].',
       ),
     ).toEqual(['threads/Analogy', 'concepts/Zeugma'])
+  })
+
+  it('extracts alias targets while ignoring code and ordinary link labels', () => {
+    expect(
+      backlinkNames(
+        '[[Target|Alias]] `[[Inline]]` [ordinary [[label]]](https://example.com)',
+      ),
+    ).toEqual(['Target'])
   })
 })
 
@@ -453,6 +508,25 @@ cross_volume: false
         volume: 3,
         crossVolume: false,
       }),
+    ])
+  })
+
+  it('uses supplied analyses as the graph source of truth', () => {
+    const source = parseNote('Source', 'No Markdown links here.')
+    const target = parseNote('Target', '# Target')
+    const parsed = parseNoteWithAnalysis('Synthetic', '[[Target]]').analysis
+
+    const index = buildBookIndex(
+      [source, target],
+      new Map([
+        ['Source', parsed],
+        ['Target', parseNoteWithAnalysis('Target', '# Target').analysis],
+      ]),
+    )
+
+    expect(index.graph.Source).toEqual(['Target'])
+    expect(index.notes.Target.linkedFromNotes).toEqual([
+      expect.objectContaining({path: 'Source'}),
     ])
   })
 })

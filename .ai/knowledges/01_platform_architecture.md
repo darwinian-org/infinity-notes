@@ -7,7 +7,7 @@
 **Status**: Active
 **Category**: Reference
 **Tags**: architecture, packages, worker, pages, r2, cli
-**Last Updated**: 2026-07-18
+**Last Updated**: 2026-08-01
 **References**: [.ai/knowledges/02_chat_runtime_configuration.md, .ai/knowledges/03_deployment_book_operations.md, packages/create-infinity-notes/src/index.ts, packages/create-infinity-notes/template/upload.sh, packages/note-processor/src/index.ts, packages/note-processor/src/types.ts, packages/worker/src/index.ts, packages/worker/src/indexer.ts, packages/worker/src/config.ts, packages/worker/src/storage/r2.ts, packages/frontend/src/api/client.ts, packages/frontend/src/main.tsx]
 
 ---
@@ -30,7 +30,8 @@ create-infinity-notes
   -> book directory (meta.json + notes/**/*.md + assets/** + upload.sh)
   -> direct upload to the configured R2 prefix
   -> POST /api/books/:bookId/rebuild
-  -> note-processor parses and links the Markdown
+  -> shared Markdown package parses semantics and derives facts once per note
+  -> note-processor links notes and builds visible-text search data
   -> Worker writes derived JSON and search artifacts to R2
   -> Worker read and chat routes serve those artifacts
   -> React frontend, deployed separately on Pages, renders the experience
@@ -51,6 +52,7 @@ rewrite book objects in R2.
 | Package | Current responsibility | Does not own |
 |---|---|---|
 | `create-infinity-notes` | Interactive, book-only scaffolding of `meta.json`, starter Markdown, and `upload.sh` | Shared platform scaffolding, Worker configuration, or frontend code |
+| `@infinity-notes/markdown` | Shared Markdown profiles, GFM/math/wiki/source-quote semantics, visible text, headings, image/link facts, diagnostics, and the render pipeline | Note resolution, R2 access, HTTP routing, React navigation, or runtime-loaded plugins |
 | `@infinity-notes/note-processor` | Pure parsing, Markdown/link analysis, path resolution, backlinks, breadcrumbs, previews, graph construction, and search-index serialization | Network access, R2 access, HTTP routing, or UI state |
 | `@infinity-notes/worker` | Hono API, R2 key construction, catalog and book rebuilds, read endpoints, CORS, health reporting, and chat orchestration | Static frontend hosting or book authoring |
 | `@infinity-notes/frontend` | React/Vite routes, data fetching, note navigation and rendering, concept browsing, and chat UI | R2 credentials, indexing, or server-side provider calls |
@@ -114,7 +116,8 @@ paths or book IDs.
   and updates `noteCount` from the Markdown files it discovers.
 - `<book-id>/assets/**` is author-owned binary content — images referenced from
   notes as `![alt](assets/<path>)`. Assets are served verbatim through the
-  Worker asset route and are invisible to rebuilds, which only read `notes/`.
+  Worker asset route. Rebuild lists the asset prefix once to report missing
+  local-image diagnostics without copying asset bytes into derived data.
 
 ### Derived outputs
 
@@ -146,10 +149,14 @@ source upload is not sufficient evidence that the API is serving a fresh index.
 ### Rebuild flow
 
 1. The Worker lists `<book-id>/notes/` under the active R2 prefix.
-2. The note processor parses all Markdown and builds the linked book index.
-3. The Worker replaces previews, the search index, and hydrated-note objects,
+2. The shared Markdown package analyzes each note once. The note processor uses
+   those facts to build the linked graph, snippets, and visible-text search data.
+3. The Worker validates note-set links and local assets, then replaces previews,
+   the search index, and hydrated-note objects,
    updates `meta.json` with `noteCount`, and rebuilds the shared catalog.
-4. The Worker clears its in-memory chat-context cache so subsequent chat turns
+4. The rebuild response includes deterministic, non-blocking Markdown
+   diagnostics for author correction.
+5. The Worker clears its in-memory chat-context cache so subsequent chat turns
    load the rebuilt artifacts.
 
 The current rebuild route has no application-level authentication. CORS is a
@@ -208,7 +215,8 @@ the public Pages origin and approved preview origins.
 | HTTP routes | `packages/worker/src/index.ts` and `packages/worker/src/chat/route.ts` |
 | R2 key normalization and generated object layout | `packages/worker/src/storage/r2.ts` and `packages/worker/src/indexer.ts` |
 | Note and book data contracts | `packages/note-processor/src/types.ts` |
-| Parsing, linking, path resolution, and search behavior | `packages/note-processor/src/` |
+| Markdown syntax, semantic facts, visible text, diagnostics, and render profiles | `packages/markdown/src/` |
+| Linking, path resolution, graph construction, and search serialization | `packages/note-processor/src/` |
 | Generated book shape and upload contract | `packages/create-infinity-notes/template/` |
 | Browser routes and Worker API selection | `packages/frontend/src/main.tsx` and `packages/frontend/src/api/client.ts` |
 

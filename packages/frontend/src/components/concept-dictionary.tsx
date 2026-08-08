@@ -2,15 +2,17 @@ import {NotePreview} from '../interfaces/note'
 import clsx from 'clsx'
 import React, {useEffect, useMemo, useState} from 'react'
 import {buildConceptIndex} from './concept-dictionary-helpers'
+import {NoteMarkdown} from './note-markdown'
 
 interface Props {
+  bookId: string
   concepts: NotePreview[]
   onClickBacklink?: (event: React.MouseEvent, path: string) => void
 }
 
 type AtlasScope = 'all' | '1' | '2' | '3' | '4' | 'aliases'
 
-export const ConceptDictionary: React.FC<Props> = ({concepts, onClickBacklink}) => {
+export const ConceptDictionary: React.FC<Props> = ({bookId, concepts, onClickBacklink}) => {
   const [expanded, setExpanded] = useState(false)
   const [activeScope, setActiveScope] = useState<AtlasScope>('all')
   const [activeBucket, setActiveBucket] = useState('all')
@@ -153,7 +155,13 @@ export const ConceptDictionary: React.FC<Props> = ({concepts, onClickBacklink}) 
                 className="min-h-11 text-left bg-white rounded-md px-4 py-3 text-gray-600 hover:bg-blue-50"
               >
                 <h4 className="text-sm font-medium">{concept.title}</h4>
-                <p className="text-sm text-gray-500 truncate mt-1">{concept.snippet}</p>
+                <NoteMarkdown
+                  bookId={bookId}
+                  markdown={concept.snippet}
+                  mode="preview"
+                  size="sm"
+                  onClickBacklink={onClickBacklink}
+                />
               </button>
             ))}
           </div>

@@ -26,6 +26,7 @@ export const NoteLinks: React.FC<Props> = ({bookId, note, onClickBacklink}) => {
               bookId={bookId}
               onClickBacklink={onClickBacklink}
               markdown={linkedNote.snippet}
+              mode="preview"
               size="sm"
               style={{
                 display: '-webkit-box',
