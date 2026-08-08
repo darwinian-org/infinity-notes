@@ -23,10 +23,6 @@ const cacheHeaders = {
   'Cache-Control': 'no-store',
 }
 
-const catalogCacheHeaders = {
-  'Cache-Control': 'public, max-age=0, must-revalidate',
-}
-
 const releaseUnauthorized = (c: Context<{Bindings: Env}>) => {
   if (!c.env.RELEASE_PUBLISH_TOKEN) {
     return c.json({error: {message: 'release publishing is not configured'}}, 503)
@@ -196,7 +192,7 @@ app.get('/api/health', (c) =>
 )
 
 app.get('/api/books', async (c) => {
-  return c.json(await mergedCatalog(c.env), 200, catalogCacheHeaders)
+  return c.json(await mergedCatalog(c.env), 200, cacheHeaders)
 })
 
 app.get('/api/books/:bookId/previews', async (c) => {

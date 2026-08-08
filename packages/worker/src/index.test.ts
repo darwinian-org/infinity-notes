@@ -321,9 +321,7 @@ describe('worker API', () => {
       headers: {Origin: 'https://example.com'},
     })
 
-    expect(response.headers.get('cache-control')).toBe(
-      'public, max-age=0, must-revalidate',
-    )
+    expect(response.headers.get('cache-control')).toBe('no-store')
     expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com')
 
     const previews = await request('/api/books/hofstadter/previews', bucket)
