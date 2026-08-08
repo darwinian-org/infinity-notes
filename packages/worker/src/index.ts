@@ -16,7 +16,7 @@ import {
   releaseTargetPrefix,
   withR2Prefix,
 } from './releases'
-import {getObject, listAllKeys, r2Key, readJson, writeJson} from './storage/r2'
+import {getObject, listAllKeys, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
 const cacheHeaders = {
@@ -42,6 +42,132 @@ const sha256 = async (bytes: ArrayBuffer): Promise<string> => {
   return [...new Uint8Array(digest)]
     .map((byte) => byte.toString(16).padStart(2, '0'))
     .join('')
+}
+
+const sha256Json = async (value: unknown): Promise<string> =>
+  sha256(new TextEncoder().encode(JSON.stringify(value)).buffer as ArrayBuffer)
+
+type ReleaseLock = {
+  schema_version: 1
+  release_id: string
+  target_prefix: string
+  manifest_sha256: string
+  pointer_before_sha256: string
+  pointer_before_etag: string
+  plan_sha256: string
+}
+
+type ReleaseClosure = {
+  disposition: 'live-verified' | 'rollback-verified'
+  plan_sha256: string
+}
+
+type ReleaseLockRecord = ReleaseLock & (
+  | {state: 'held'}
+  | {state: 'released'; closure: ReleaseClosure}
+)
+
+const sha256Pattern = /^[a-f0-9]{64}$/
+const releaseIdPattern = /^[a-z0-9][a-z0-9-]{0,127}$/
+
+const releaseLockKey = (env: Env): string | null => {
+  const root = env.RELEASES_ROOT?.replace(/^\/+|\/+$/g, '')
+  return root && root.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
+    ? `${root}/_private/active-release.lock.json`
+    : null
+}
+
+const parseReleaseLock = (env: Env, value: unknown): ReleaseLock | null => {
+  if (!value || typeof value !== 'object') return null
+  const lock = value as Partial<ReleaseLock>
+  if (
+    lock.schema_version !== 1 ||
+    typeof lock.release_id !== 'string' ||
+    !releaseIdPattern.test(lock.release_id) ||
+    typeof lock.target_prefix !== 'string' ||
+    !releaseTargetPrefix(env, lock.target_prefix) ||
+    typeof lock.manifest_sha256 !== 'string' ||
+    !sha256Pattern.test(lock.manifest_sha256) ||
+    typeof lock.pointer_before_sha256 !== 'string' ||
+    !sha256Pattern.test(lock.pointer_before_sha256) ||
+    typeof lock.pointer_before_etag !== 'string' ||
+    lock.pointer_before_etag.length === 0 ||
+    typeof lock.plan_sha256 !== 'string' ||
+    !sha256Pattern.test(lock.plan_sha256)
+  ) return null
+  return lock as ReleaseLock
+}
+
+const parseReleaseClosure = (lock: ReleaseLock, value: unknown): ReleaseClosure | null => {
+  if (!value || typeof value !== 'object') return null
+  const closure = value as Partial<ReleaseClosure>
+  return (
+    (closure.disposition === 'live-verified' || closure.disposition === 'rollback-verified') &&
+    closure.plan_sha256 === lock.plan_sha256
+  ) ? closure as ReleaseClosure : null
+}
+
+const parseReleaseLockRecord = (env: Env, value: unknown): ReleaseLockRecord | null => {
+  const lock = parseReleaseLock(env, value)
+  if (!lock || !value || typeof value !== 'object') return null
+  const state = (value as {state?: unknown}).state
+  if (state === 'held') return {...lock, state}
+  const closure = parseReleaseClosure(lock, (value as {closure?: unknown}).closure)
+  return state === 'released' && closure ? {...lock, state, closure} : null
+}
+
+const sameReleaseLock = (left: ReleaseLock, right: ReleaseLock): boolean =>
+  left.schema_version === right.schema_version &&
+  left.release_id === right.release_id &&
+  left.target_prefix === right.target_prefix &&
+  left.manifest_sha256 === right.manifest_sha256 &&
+  left.pointer_before_sha256 === right.pointer_before_sha256 &&
+  left.pointer_before_etag === right.pointer_before_etag &&
+  left.plan_sha256 === right.plan_sha256
+
+const activeRelease = async (env: Env) => {
+  const pointerKey = releasePointerKey(env)
+  if (!pointerKey) return null
+  const object = await env.NOTES_BUCKET.get(pointerKey)
+  if (!object) return null
+  let pointer: unknown
+  try {
+    pointer = JSON.parse(await object.text())
+  } catch {
+    return null
+  }
+  if (!parseReleasePointer(env, pointer)) return null
+  return {pointerKey, pointer, etag: object.etag, httpEtag: object.httpEtag}
+}
+
+const lockBindsActivePointer = async (
+  lock: ReleaseLock,
+  active: NonNullable<Awaited<ReturnType<typeof activeRelease>>>,
+): Promise<boolean> =>
+  lock.pointer_before_etag === active.etag &&
+  lock.pointer_before_sha256 === await sha256Json(active.pointer)
+
+const heldReleaseLock = async (env: Env, expected: ReleaseLock) => {
+  const key = releaseLockKey(env)
+  if (!key) return null
+  const object = await env.NOTES_BUCKET.get(key)
+  if (!object) return null
+  let record: ReleaseLockRecord | null = null
+  try {
+    record = parseReleaseLockRecord(env, JSON.parse(await object.text()))
+  } catch {
+    return null
+  }
+  return record?.state === 'held' && sameReleaseLock(record, expected)
+    ? {key, object, record}
+    : null
+}
+
+const assertHeldReleaseLock = async (env: Env, expected: ReleaseLock): Promise<boolean> => {
+  const held = await heldReleaseLock(env, expected)
+  if (!held) return false
+  const active = await activeRelease(env)
+  return active ? lockBindsActivePointer(expected, active) : false
 }
 
 const app = new Hono<{Bindings: Env}>()
@@ -235,6 +361,91 @@ app.get('/api/books/:bookId/assets/*', async (c) => {
 
 app.post('/api/books/:bookId/chat', chatRoute)
 
+app.post('/api/releases/lock/acquire', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const lock = parseReleaseLock(c.env, await c.req.json().catch(() => null))
+  const lockKey = releaseLockKey(c.env)
+  if (!lock || !lockKey) return c.json({error: {message: 'release lock is invalid'}}, 400)
+
+  const active = await activeRelease(c.env)
+  if (!active) return c.json({error: {message: 'active release pointer is missing or invalid'}}, 503)
+  if (!await lockBindsActivePointer(lock, active)) {
+    return c.json({error: {message: 'active release pointer changed after planning'}}, 409)
+  }
+
+  const existing = await c.env.NOTES_BUCKET.get(lockKey)
+  if (existing) {
+    let record: ReleaseLockRecord | null = null
+    try {
+      record = parseReleaseLockRecord(c.env, JSON.parse(await existing.text()))
+    } catch {
+      return c.json({error: {message: 'release lock is invalid'}}, 409)
+    }
+    if (!record || record.state === 'held') {
+      if (record && sameReleaseLock(record, lock)) return c.json({success: true, held: true})
+      return c.json({error: {message: 'another release plan holds the publication lock'}}, 409)
+    }
+    const restored = await c.env.NOTES_BUCKET.put(
+      lockKey,
+      JSON.stringify({...lock, state: 'held'}),
+      {onlyIf: {etagMatches: existing.etag}},
+    )
+    if (!restored) return c.json({error: {message: 'release lock changed while acquiring'}}, 409)
+    return c.json({success: true, held: true})
+  }
+
+  const acquired = await c.env.NOTES_BUCKET.put(
+    lockKey,
+    JSON.stringify({...lock, state: 'held'}),
+    {onlyIf: {etagDoesNotMatch: '*'}},
+  )
+  if (!acquired) return c.json({error: {message: 'release lock changed while acquiring'}}, 409)
+  return c.json({success: true, held: true})
+})
+
+app.post('/api/releases/lock/assert', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const lock = parseReleaseLock(c.env, await c.req.json().catch(() => null))
+  if (!lock) return c.json({error: {message: 'release lock is invalid'}}, 400)
+  if (!await assertHeldReleaseLock(c.env, lock)) {
+    return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+  }
+  return c.json({success: true, held: true})
+})
+
+app.post('/api/releases/lock/release', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const body = await c.req.json().catch(() => null)
+  const lock = parseReleaseLock(c.env, body && typeof body === 'object' ? (body as {lock?: unknown}).lock : null)
+  const closure = lock && body && typeof body === 'object'
+    ? parseReleaseClosure(lock, (body as {closure?: unknown}).closure)
+    : null
+  if (!lock || !closure) return c.json({error: {message: 'release lock closure is invalid'}}, 400)
+  const held = await heldReleaseLock(c.env, lock)
+  if (!held) return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+  const active = await activeRelease(c.env)
+  const activeView = active && parseReleasePointer(c.env, active.pointer)
+  const lastLayer = activeView?.layers.at(-1)
+  const closureMatchesPublication = closure.disposition === 'live-verified'
+    ? lastLayer?.releaseId === lock.release_id &&
+      lastLayer.prefix === lock.target_prefix &&
+      lastLayer.manifestSha256 === lock.manifest_sha256
+    : active && await sha256Json(active.pointer) === lock.pointer_before_sha256
+  if (!closureMatchesPublication) {
+    return c.json({error: {message: 'release lock closure does not match the verified publication state'}}, 409)
+  }
+  const released = await c.env.NOTES_BUCKET.put(
+    held.key,
+    JSON.stringify({...lock, state: 'released', closure}),
+    {onlyIf: {etagMatches: held.object.etag}},
+  )
+  if (!released) return c.json({error: {message: 'release lock changed while releasing'}}, 409)
+  return c.json({success: true, released: true})
+})
+
 app.post('/api/releases/rebuild/:bookId', async (c) => {
   const unauthorized = releaseUnauthorized(c)
   if (unauthorized) return unauthorized
@@ -245,6 +456,13 @@ app.post('/api/releases/rebuild/:bookId', async (c) => {
     body && typeof body === 'object' ? (body as {prefix?: unknown}).prefix : undefined,
   )
   if (!targetPrefix) return c.json({error: {message: 'release prefix is invalid'}}, 400)
+  const lock = parseReleaseLock(
+    c.env,
+    body && typeof body === 'object' ? (body as {lock?: unknown}).lock : undefined,
+  )
+  if (!lock || lock.target_prefix !== targetPrefix || !await assertHeldReleaseLock(c.env, lock)) {
+    return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+  }
 
   const started = Date.now()
   const targetEnv = withR2Prefix(c.env, targetPrefix)
@@ -256,11 +474,14 @@ app.post('/api/releases/rebuild/:bookId', async (c) => {
 app.get('/api/releases/active', async (c) => {
   const unauthorized = releaseUnauthorized(c)
   if (unauthorized) return unauthorized
-  const pointerKey = releasePointerKey(c.env)
-  if (!pointerKey || !parseReleasePointer(c.env, await readJson(c.env.NOTES_BUCKET, pointerKey))) {
+  const active = await activeRelease(c.env)
+  if (!active) {
     return c.json({error: {message: 'active release pointer is missing or invalid'}}, 503)
   }
-  return c.json(await readJson(c.env.NOTES_BUCKET, pointerKey))
+  return c.json(active.pointer, 200, {
+    ETag: active.httpEtag,
+    'X-Infinity-Notes-Release-Pointer-Etag': active.etag,
+  })
 })
 
 app.get('/api/releases/inventory', async (c) => {
@@ -282,22 +503,43 @@ app.get('/api/releases/inventory', async (c) => {
 app.post('/api/releases/activate', async (c) => {
   const unauthorized = releaseUnauthorized(c)
   if (unauthorized) return unauthorized
+  const body = await c.req.json().catch(() => null)
+  const pointer = body && typeof body === 'object' ? (body as {pointer?: unknown}).pointer : null
+  const lock = parseReleaseLock(c.env, body && typeof body === 'object' ? (body as {lock?: unknown}).lock : null)
   const pointerKey = releasePointerKey(c.env)
-  const pointer = await c.req.json().catch(() => null)
   const view = parseReleasePointer(c.env, pointer)
-  if (!pointerKey || !view || view.basePrefix !== basePrefixFor(c.env)) {
+  if (!pointerKey || !view || !lock || view.basePrefix !== basePrefixFor(c.env)) {
     return c.json({error: {message: 'release pointer is invalid'}}, 400)
   }
-  await writeJson(c.env.NOTES_BUCKET, pointerKey, pointer)
+  const lastLayer = view.layers.at(-1)
+  const expectedPreviousPointer = pointer && typeof pointer === 'object'
+    ? {...pointer as Record<string, unknown>, layers: (pointer as {layers: unknown[]}).layers.slice(0, -1)}
+    : null
+  if (
+    !lastLayer ||
+    lastLayer.releaseId !== lock.release_id ||
+    lastLayer.prefix !== lock.target_prefix ||
+    lastLayer.manifestSha256 !== lock.manifest_sha256 ||
+    !expectedPreviousPointer ||
+    await sha256Json(expectedPreviousPointer) !== lock.pointer_before_sha256 ||
+    !await assertHeldReleaseLock(c.env, lock)
+  ) return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+
+  const activated = await c.env.NOTES_BUCKET.put(
+    pointerKey,
+    JSON.stringify(pointer),
+    {onlyIf: {etagMatches: lock.pointer_before_etag}},
+  )
+  if (!activated) return c.json({error: {message: 'active release pointer changed after planning'}}, 409)
   clearContextCache()
   return c.json({success: true, layers: view.layers.length})
 })
 
 app.post('/api/books/:bookId/rebuild', async (c) => {
   const started = Date.now()
-  let noteCount: number
+  let result: Awaited<ReturnType<typeof rebuildBook>>
   try {
-    ({noteCount} = await rebuildBook(c.env, c.req.param('bookId')))
+    result = await rebuildBook(c.env, c.req.param('bookId'))
   } catch (error) {
     if (error instanceof Error && error.message === 'invalid cover image') {
       await rebuildCatalog(c.env)
@@ -305,11 +547,14 @@ app.post('/api/books/:bookId/rebuild', async (c) => {
     }
     throw error
   }
+  const {noteCount, diagnosticCount, diagnostics} = result
   clearContextCache()
 
   return c.json({
     success: true,
     noteCount,
+    diagnosticCount,
+    diagnostics,
     duration: `${Date.now() - started}ms`,
   })
 })

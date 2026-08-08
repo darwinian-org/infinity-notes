@@ -4,6 +4,7 @@
 export class FakeR2Object {
   constructor(
     private readonly value: string,
+    readonly etag: string,
     readonly httpMetadata?: {contentType?: string},
   ) {}
 
@@ -32,24 +33,39 @@ export class FakeR2Bucket {
   readonly objects = new Map<string, string>()
   readonly httpMetadata = new Map<string, {contentType?: string} | undefined>()
   readonly getCalls: string[] = []
+  private readonly etags = new Map<string, string>()
+  private nextVersion = 1
 
   async get(key: string) {
     this.getCalls.push(key)
     const value = this.objects.get(key)
     return value === undefined
       ? null
-      : new FakeR2Object(value, this.httpMetadata.get(key))
+      : new FakeR2Object(value, this.etags.get(key)!, this.httpMetadata.get(key))
   }
 
   async put(
     key: string,
     value: string | ReadableStream | ArrayBuffer,
-    options?: {httpMetadata?: {contentType?: string}},
+    options?: {
+      httpMetadata?: {contentType?: string}
+      onlyIf?: {etagMatches?: string; etagDoesNotMatch?: string}
+    },
   ) {
     if (typeof value !== 'string') throw new Error('FakeR2Bucket only supports strings')
+    const existingEtag = this.etags.get(key)
+    if (options?.onlyIf?.etagMatches && options.onlyIf.etagMatches !== existingEtag) return null
+    if (options?.onlyIf?.etagDoesNotMatch === '*' && existingEtag) return null
+    if (
+      options?.onlyIf?.etagDoesNotMatch &&
+      options.onlyIf.etagDoesNotMatch !== '*' &&
+      options.onlyIf.etagDoesNotMatch === existingEtag
+    ) return null
+    const etag = `fake-${this.nextVersion++}`
     this.objects.set(key, value)
+    this.etags.set(key, etag)
     this.httpMetadata.set(key, options?.httpMetadata)
-    return null
+    return new FakeR2Object(value, etag, options?.httpMetadata)
   }
 
   async list(options?: {prefix?: string; cursor?: string}) {

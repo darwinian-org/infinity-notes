@@ -293,6 +293,7 @@ printf 'WRANGLER MUTATION OUTPUT\\n'
       INFINITY_NOTES_BUCKET: "bucket",
       INFINITY_NOTES_R2_PREFIX: "books",
       INFINITY_NOTES_WORKER_URL: "https://worker.invalid",
+      INFINITY_NOTES_RELEASE_TOKEN: "",
     },
   });
   assert.equal(result.status, 0, result.stderr);
