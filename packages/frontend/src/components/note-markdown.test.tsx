@@ -38,7 +38,10 @@ describe('NoteMarkdown', () => {
     )
 
     expect(container.querySelector('.markdown-table-container table')).toBeInTheDocument()
-    expect(screen.getByRole('link', {name: 'Home'})).toHaveAttribute('href', 'Welcome')
+    expect(screen.getByRole('link', {name: 'Home'})).toHaveAttribute(
+      'href',
+      '/books/test-book/Welcome',
+    )
     expect(container.querySelector('code')).toHaveTextContent('$x$')
   })
 
@@ -54,7 +57,7 @@ describe('NoteMarkdown', () => {
     expect(container.querySelector('.katex')).toBeInTheDocument()
     expect(screen.getByRole('link', {name: 'Welcome'})).toHaveAttribute(
       'href',
-      'Welcome',
+      '/books/test-book/Welcome',
     )
   })
 
@@ -63,7 +66,7 @@ describe('NoteMarkdown', () => {
 
     expect(
       screen.getByRole('link', {name: 'Begin with the argument'}),
-    ).toHaveAttribute('href', 'threads/Root')
+    ).toHaveAttribute('href', '/books/test-book/threads/Root')
   })
 
   it('should render images through the book asset route', () => {

@@ -1,4 +1,5 @@
 import React, {MouseEvent} from 'react'
+import {singleNoteUrl} from '../helpers/note-url'
 import {NotePreview} from './note-preview'
 
 interface Props {
@@ -17,7 +18,7 @@ export const NoteBacklink: React.FC<React.PropsWithChildren<Props>> = ({
 }) => {
   return (
     <NotePreview bookId={bookId} path={path}>
-      <a className="text-blue-500" href={path} onClick={onClick}>
+      <a className="text-blue-500" href={singleNoteUrl(bookId, path)} onClick={onClick}>
         {children ?? label ?? path.split('/').pop()}
       </a>
     </NotePreview>

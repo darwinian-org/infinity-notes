@@ -29,7 +29,7 @@ describe('MarkdownDocument', () => {
 
     expect(screen.getByRole('link', {name: 'Readable label'})).toHaveAttribute(
       'href',
-      'concepts/Target',
+      '/books/test-book/concepts/Target',
     )
   })
 
