@@ -400,6 +400,36 @@ After repair, all 13 books report 0 non-approval errors on the release validator
   KaTeX belongs in rendered notes, not ledger JSON). 3 KaTeX formulas (Graham
   number, blended rule, growth formula). Blocked only on renewed current human
   approvals.
+- [x] **from-mathematics-to-generic-programming** — `private-authoring-complete`
+  (2026-08-11). 18 concepts, 32 threads, 52 notes. Frozen corpus `0169f1a9…`
+  (unchanged after reclassifying 3 apparatus units substantive→non-substantive;
+  manifest hash rebound across all 6 durable records). Section `38626362…`.
+  Deterministic inventory `54f9f027…`. 0 unresolved links (560 resolved), 0
+  quote-audit failures, release validator **0 total errors**. 237 inline KaTeX
+  formulas (Euclidean algorithm, Bézout, Fermat/Euler, RSA, group axioms,
+  complexity). Blocked only on renewed current human approvals.
+
+### ALL 21 BOOKS AT private-authoring-complete (2026-08-11)
+
+Every book in the 21-book greenfield cohort is now verified:
+- 0 non-approval errors on `validate-ledgers.mjs --release`
+- 0 unresolved links on `link-check.mjs`
+- 0 hard failures on `audit-quote-integrity.mjs --release`
+- deterministic renders (byte-identical across two passes)
+- `decoder_acceptance` bound to current section-records hash, every dimension
+  scored 2
+- `book-build/image-manifest.json` materialized alongside book-root copy
+- `book-build/handoff.json` at `status: private-authoring-complete`
+
+The cohort totals: ~399 concepts, ~861 threads, ~1,290 notes, ~10,576 resolved
+links. Every book is blocked only on renewed hash-bound editorial and
+independent approvals — the approval boundary, not a defect.
+
+Skill documentation was updated with the operational learnings from this
+cohort (see "Deterministic toolchain constraints" in `book-authoring-recipe.md`,
+new red flags in `book-quality-contract.md`, the render-overwrites-acceptance
+warning in `note-decoder-contract.md`, and the canonicalized
+`scripts/booklib/build-acceptance.mjs`).
 
 ### KaTeX enhancement COMPLETE for mathematical-finance (2026-08-07)
 
@@ -415,9 +445,7 @@ self-financing/Vasicek short-rate/bond-price/hazard-rate/Sharpe/ES expressions.
 Source bindings unchanged; section hash rebound to `d5cf782f…`; release
 validator 0 non-approval errors.
 
-### Remaining (1 book)
+### Remaining (0 books)
 
-- **from-mathematics-to-generic-programming** — Stage 2 → 6 IN PROGRESS
-  (subagent running; full pipeline from Stage 1). Corpus `0169f1a9…`, 146
-  fine-grained units, 86k words. Math-heavy (Euclidean algorithm, abstract
-  algebra, generic programming). Use KaTeX extensively.
+All 21 books are at `private-authoring-complete`. No books remain in the
+greenfield authoring queue.
