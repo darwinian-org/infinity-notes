@@ -377,6 +377,29 @@ After repair, all 13 books report 0 non-approval errors on the release validator
   from substantive→non-substantive, rebinding the manifest hash across all 6
   durable records while preserving the frozen corpus content hash. Blocked only
   on renewed current human approvals.
+- [x] **the-price-of-time** — `private-authoring-complete` (2026-08-07).
+  18 concepts, 38 threads, 58 notes. Frozen corpus `57895b7d…`. Section
+  `eddfc592…`. 0 unresolved links (400 resolved), 0 quote-audit failures,
+  release validator 0 non-approval errors. Thread-skeleton depths fixed
+  in-session (root=1 convention); 33 KaTeX formulas (Fisher equation,
+  present-value, Wicksellian natural-rate gap, BIS debt-service ratio).
+  Blocked only on renewed current human approvals.
+- [x] **a-history-of-religious-ideas** — `private-authoring-complete`
+  (2026-08-11). 28 concepts, 51 threads, 81 notes. Frozen corpus
+  `5c921748…`. Section `41866beb…`. Deterministic inventory `943734b6…`.
+  0 unresolved links (771 resolved), 0 quote-audit failures, release validator
+  **0 total errors**. The 565k-word outlier (≈4× median); nine major branches
+  spanning hierophany morphology through Axial-age soteriologies and
+  desacralization. Blocked only on renewed current human approvals.
+- [x] **the-intelligent-investor** — `private-authoring-complete`
+  (2026-08-11). 18 concepts, 30 threads, 50 notes. Frozen corpus
+  `5cf916ae…`. Section `062ebb24…`. Deterministic inventory `a368a427…`.
+  0 unresolved links (478 resolved), 0 quote-audit failures, release validator
+  0 non-approval errors. Graph expanded from 22→30 threads; ledger defects
+  repaired (LaTeX backslashes in JSON metadata made claim-ledger unparseable —
+  KaTeX belongs in rendered notes, not ledger JSON). 3 KaTeX formulas (Graham
+  number, blended rule, growth formula). Blocked only on renewed current human
+  approvals.
 
 ### KaTeX enhancement COMPLETE for mathematical-finance (2026-08-07)
 
@@ -392,18 +415,9 @@ self-financing/Vasicek short-rate/bond-price/hazard-rate/Sharpe/ES expressions.
 Source bindings unchanged; section hash rebound to `d5cf782f…`; release
 validator 0 non-approval errors.
 
-### Remaining (3 books) — all at Stage 1+ with agents running
+### Remaining (1 book)
 
-- **the-price-of-time** — Stage 4 → 6 IN PROGRESS (subagent running; ledgers
-  fixed in-session — thread-skeleton depths recomputed root=1 convention,
-  visual-inventory hash set, profile fingerprint rebound; sections authored,
-  Welcome paths in progress). Corpus `57895b7d…`.
-- **the-intelligent-investor** — Stage 2 → 6 IN PROGRESS (subagent running;
-  full pipeline from Stage 1, source-reading phase). Corpus `5cf916ae…`.
-  Math-heavy (Graham number, intrinsic value, margin of safety).
 - **from-mathematics-to-generic-programming** — Stage 2 → 6 IN PROGRESS
   (subagent running; full pipeline from Stage 1). Corpus `0169f1a9…`, 146
-  units. Math-heavy (Euclidean algorithm, abstract algebra, generic
-  programming). Use KaTeX extensively.
-- **a-history-of-religious-ideas** — Stage 1 done (corpus `5c921748…`, 99 units,
-  565k-word outlier); Stage 2–6 queued for last.
+  fine-grained units, 86k words. Math-heavy (Euclidean algorithm, abstract
+  algebra, generic programming). Use KaTeX extensively.
