@@ -135,6 +135,52 @@ export const PUBLISHED_CATALOG_IDS = [
   'the-man-who-solved-the-market',
   'big-debt-crises',
   'analysing-and-interpreting-the-yield-curve',
+  '21st-century-monetary-policy',
+  'algorithms-to-live-by',
+  'changing-world-order',
+  'complexity',
+  'constitution-of-knowledge',
+  'devil-take-the-hindmost',
+  'efficiently-inefficient',
+  'fault-lines',
+  'finite-and-infinite-games',
+  'how-to-solve-it',
+  'intellectuals-and-society',
+  'mastery',
+  'material-world',
+  'mathematical-finance',
+  'modern-poker-theory',
+  'on-task',
+  'on-war',
+  'one-mans-view-of-the-world',
+  'philosophy-of-science',
+  'physics-of-wall-street',
+  'price-wars',
+  'range',
+  'secrets-of-sand-hill-road',
+  'stabilizing-an-unstable-economy',
+  'strategy-a-history',
+  'superagency',
+  'superforecasting',
+  'the-art-of-war',
+  'the-beginning-of-infinity',
+  'the-king-of-oil',
+  'the-new-lombard-street',
+  'the-price-of-time',
+  'the-price-of-tomorrow',
+  'the-soros-lectures',
+  'the-world-for-sale',
+  'theory-and-reality',
+  'trades-quotes-and-prices',
+  'trillion-dollar-triage',
+  'understanding-media',
+  'who-gets-what-and-why',
+  'why-we-sleep',
+  'working-backwards',
+  'world-of-oil-derivatives',
+  'a-history-of-religious-ideas',
+  'from-mathematics-to-generic-programming',
+  'the-intelligent-investor',
 ] as const
 
 type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number]
@@ -196,6 +242,13 @@ export const CLUSTERS = [
     blurb: 'How language, analogy, and conceptual tools make thought shareable.',
   },
   {
+    id: 'human-potential',
+    short: 'Potential',
+    name: 'How Do We Cultivate Human Potential?',
+    hue: 326,
+    blurb: 'How skill, discipline, and self-mastery turn capacity into capability.',
+  },
+  {
     id: 'reality',
     short: 'Reality',
     name: 'What Is Real?',
@@ -215,6 +268,20 @@ export const CLUSTERS = [
     name: 'How Do Structures Encode and Enable Power?',
     hue: 352,
     blurb: 'How networks, institutions, property, and information distribute agency and control.',
+  },
+  {
+    id: 'civilization-machinery',
+    short: 'Civilization',
+    name: 'What Runs the World?',
+    hue: 280,
+    blurb: 'The energy, resources, and macro systems that power and strain civilization.',
+  },
+  {
+    id: 'value',
+    short: 'Value',
+    name: 'What Is Value — and Who Decides It?',
+    hue: 132,
+    blurb: 'How money, credit, and markets price the world — and decide what it\'s worth.',
   },
   {
     id: 'coordination',
@@ -544,7 +611,7 @@ const ENRICHMENT = {
     ],
   },
   'the-infinity-machine': {
-    cluster: 'future-building',
+    cluster: 'value',
     essence: 'The race toward artificial general intelligence binds scientific ambition to capital, power, and existential risk.',
     synthesis:
       'Sebastian Mallaby follows Demis Hassabis and DeepMind from an audacious theory of machine intelligence into Google’s AI engine room. The story asks who directs transformative research when discovery, corporate competition, safety, and the prospect of superhuman cognition collide.',
@@ -598,7 +665,7 @@ const ENRICHMENT = {
     kindred: ['square-and-tower', 'capital', 'americana', 'the-rockefellers'],
   },
   'mystery-of-capital': {
-    cluster: 'structures-power',
+    cluster: 'value',
     essence: 'Property systems turn possessions into legible, transferable, and accountable capital.',
     synthesis:
       'Hernando de Soto argues that assets become economically generative when institutions represent ownership, obligations, and identity in a common legal system. The provocative claim is that exclusion from formal property is not marginal to capitalism—it determines who can mobilize assets as capital.',
@@ -688,7 +755,7 @@ const ENRICHMENT = {
     kindred: ['addiction-by-design', 'nexus', 'this-is-strategy'],
   },
   'on-the-edge': {
-    cluster: 'decisions',
+    cluster: 'human-potential',
     essence: 'Risk becomes intelligent only when belief, incentives, survival, and consequences are judged together.',
     synthesis:
       'Nate Silver moves among poker, forecasting, venture capital, cryptocurrency, gambling, and existential risk to study cultures that bet. The useful lesson is not to imitate appetite for danger, but to separate calibration from confidence and private payoff from public consequence.',
@@ -720,7 +787,7 @@ const ENRICHMENT = {
     ],
   },
   'power-law': {
-    cluster: 'future-building',
+    cluster: 'value',
     essence: 'Venture capital organizes extreme uncertainty through portfolios, networks, governance, and concentrated bets.',
     synthesis:
       'Sebastian Mallaby traces how venture institutions learned to search for outliers, compound privileged access, and intervene in company-building. The same machinery that funds improbable futures also concentrates control, magnifies selection effects, and makes private returns an incomplete measure of public value.',
@@ -917,7 +984,7 @@ const ENRICHMENT = {
     ],
   },
   'how-to-win-friends-and-influence-people': {
-    cluster: 'coordination',
+    cluster: 'human-potential',
     essence:
       'Influence begins with disciplined attention to another person’s dignity, motives, and point of view.',
     synthesis:
@@ -945,7 +1012,7 @@ const ENRICHMENT = {
     ],
   },
   'from-tulips-to-bitcoins': {
-    cluster: 'decisions',
+    cluster: 'value',
     essence:
       'Booms and busts turn on physical constraints, financial leverage, market power, and contagious belief—not one timeless bubble script.',
     synthesis:
@@ -973,7 +1040,7 @@ const ENRICHMENT = {
     ],
   },
   'debt-the-first-5000-years': {
-    cluster: 'structures-power',
+    cluster: 'value',
     essence:
       'Debt is a moral and political relation whose accounting can organize domination—or make cancellation thinkable.',
     synthesis:
@@ -1105,7 +1172,7 @@ const ENRICHMENT = {
     kindred: ['gifts-of-athena', 'hegels-world-revolutions'],
   },
   'sparks-of-genius': {
-    cluster: 'understand-communicate',
+    cluster: 'human-potential',
     essence:
       'Creative insight becomes durable understanding when people practice, combine, and translate multiple ways of thinking.',
     synthesis:
@@ -1150,7 +1217,7 @@ const ENRICHMENT = {
     kindred: ['the-contrarian', 'capital', 'debt-the-first-5000-years', 'nexus'],
   },
   'the-future-of-money': {
-    cluster: 'decisions',
+    cluster: 'value',
     essence:
       'Digital payments, private money, and central-bank digital currencies could reshape access, privacy, and monetary power.',
     synthesis:
@@ -1168,7 +1235,7 @@ const ENRICHMENT = {
     kindred: ['noise', 'thinking-in-bets', 'thinking-in-systems', 'great-mental-models'],
   },
   'the-man-who-solved-the-market': {
-    cluster: 'decisions',
+    cluster: 'value',
     essence:
       'A model-driven trading operation turns probabilistic insight into durable institutional capability.',
     synthesis:
@@ -1177,7 +1244,7 @@ const ENRICHMENT = {
     kindred: ['the-contrarian', 'on-the-edge', 'the-future-of-money', 'the-art-of-thinking-clearly'],
   },
   'big-debt-crises': {
-    cluster: 'decisions',
+    cluster: 'value',
     essence:
       'Credit-led expansion becomes a debt crisis when policy and currency constraints shape how losses are distributed.',
     synthesis:
@@ -1186,13 +1253,338 @@ const ENRICHMENT = {
     kindred: ['the-future-of-money', 'capital', 'debt-the-first-5000-years', 'the-end-of-the-free-market', 'analysing-and-interpreting-the-yield-curve'],
   },
   'analysing-and-interpreting-the-yield-curve': {
-    cluster: 'decisions',
+    cluster: 'value',
     essence:
       'A yield curve turns market prices into discount rates, forward rates, and macroeconomic signals—provided its construction respects liquidity and convention.',
     synthesis:
       'Moorad Choudhry explains how spot rates, forward rates, and curve fitting convert bond prices into a term structure of interest rates, how the curve’s shape signals growth and inflation expectations, and how relative-value and risk measures depend on careful construction rather than naive yield readings.',
     year: '2019',
     kindred: ['big-debt-crises', 'the-future-of-money', 'on-the-edge'],
+  },
+  '21st-century-monetary-policy': {
+    cluster: 'history',
+    essence: 'The Fed learned — slowly, painfully — that expectations, not just money supply, drive the economy.',
+    synthesis: 'Bernanke traces the Fed’s journey from Volcker’s disinflation through the Great Moderation, the 2008 financial crisis, and COVID-19, showing how each era forced a rethink of the neutral rate, forward guidance, and the limits of conventional monetary tools.',
+    year: '2022',
+    kindred: ['theory-and-reality', 'physics-of-wall-street', 'mastery', 'thinking-in-systems'],
+  },
+  'algorithms-to-live-by': {
+    cluster: 'decisions',
+    essence: 'source-grounded map of how computer science reframes human decisions as problems of limited time, information, memory, attention, and coordination—yie',
+    synthesis: 'A source-grounded map of how computer science reframes human decisions as problems of limited time, information, memory, attention, and coordination—yielding useful procedures while making their assumptions and limits explicit.',
+    year: '2016',
+    kindred: ['material-world', 'the-price-of-tomorrow', 'range', 'thinking-in-systems'],
+  },
+  'changing-world-order': {
+    cluster: 'civilization-machinery',
+    essence: 'source-grounded map of the recurring forces that raise and weaken countries: debt and money, internal order, external competition, productivity, capit',
+    synthesis: 'A source-grounded map of the recurring forces that raise and weaken countries: debt and money, internal order, external competition, productivity, capital allocation, reserve-currency privilege, and the painful renewal that follows accumulated excesses.',
+    year: '2021',
+    kindred: ['21st-century-monetary-policy', 'price-wars', 'modern-poker-theory', 'thinking-in-systems'],
+  },
+  'complexity': {
+    cluster: 'decisions',
+    essence: 'source-grounded map of complexity as the study of emergent order: how many interacting agents generate patterns, adapt through feedback, coevolve, com',
+    synthesis: 'A source-grounded map of complexity as the study of emergent order: how many interacting agents generate patterns, adapt through feedback, coevolve, compute, and resist explanation by isolated parts alone.',
+    year: '2007',
+    kindred: ['on-war', 'trades-quotes-and-prices', 'fault-lines', 'thinking-in-systems'],
+  },
+  'constitution-of-knowledge': {
+    cluster: 'reality',
+    essence: 'source-grounded map of the case that public knowledge is made by a distributed, error-correcting social order—and that both disinformation and coerciv',
+    synthesis: 'A source-grounded map of the case that public knowledge is made by a distributed, error-correcting social order—and that both disinformation and coercive conformity damage the rules, institutions, and habits that let disagreement become learning.',
+    year: '2021',
+    kindred: ['stabilizing-an-unstable-economy', 'superagency', 'understanding-media', 'thinking-in-systems'],
+  },
+  'devil-take-the-hindmost': {
+    cluster: 'value',
+    essence: 'source-grounded historical map of speculation as a recurring system of risk transfer: credit and liquidity expand claims, narratives and innovation dr',
+    synthesis: 'A source-grounded historical map of speculation as a recurring system of risk transfer: credit and liquidity expand claims, narratives and innovation draw participants in, leverage and manipulation magnify fragility, crashes redistribute losses, and institutions respond after the fact.',
+    year: '1999',
+    kindred: ['complexity', 'trades-quotes-and-prices', 'the-world-for-sale', 'thinking-in-systems'],
+  },
+  'efficiently-inefficient': {
+    cluster: 'value',
+    essence: 'causal map of why prices can be hard to beat without being perfectly efficient: active investors produce information and absorb liquidity demand, but',
+    synthesis: 'A causal map of why prices can be hard to beat without being perfectly efficient: active investors produce information and absorb liquidity demand, but must be paid for the risks, costs, constraints, and scarce capacity of doing so.',
+    year: '2015',
+    kindred: ['21st-century-monetary-policy', 'complexity', 'fault-lines', 'thinking-in-systems'],
+  },
+  'fault-lines': {
+    cluster: 'structures-power',
+    essence: 'structured map of how domestic insecurity, international growth strategies, financial-system interfaces, and incentives reinforced one another until a',
+    synthesis: 'A structured map of how domestic insecurity, international growth strategies, financial-system interfaces, and incentives reinforced one another until a housing bust became a systemic crisis.',
+    year: '2010',
+    kindred: ['physics-of-wall-street', 'superagency', 'the-soros-lectures', 'thinking-in-systems'],
+  },
+  'finite-and-infinite-games': {
+    cluster: 'human-potential',
+    essence: 'structured map of the distinction between bounded contests played to win and open-ended play organized to keep possibility, relationship, and creation',
+    synthesis: 'A structured map of the distinction between bounded contests played to win and open-ended play organized to keep possibility, relationship, and creation alive.',
+    year: '1986',
+    kindred: ['physics-of-wall-street', 'constitution-of-knowledge', 'world-of-oil-derivatives', 'thinking-in-systems'],
+  },
+  'how-to-solve-it': {
+    cluster: 'reality',
+    essence: 'structured map of problem solving as a repeatable, adaptive cycle: clarify what is being asked, discover a viable connection, execute with checks, and',
+    synthesis: 'A structured map of problem solving as a repeatable, adaptive cycle: clarify what is being asked, discover a viable connection, execute with checks, and turn the result into reusable knowledge.',
+    year: '1945',
+    kindred: ['the-art-of-war', 'the-world-for-sale', 'the-price-of-tomorrow', 'thinking-in-systems'],
+  },
+  'intellectuals-and-society': {
+    cluster: 'structures-power',
+    essence: 'structured map of the book\'s critique of idea-producing professions: their knowledge claims, incentives, institutional insulation, and influence on pu',
+    synthesis: 'A structured map of the book\'s critique of idea-producing professions: their knowledge claims, incentives, institutional insulation, and influence on public decisions.',
+    year: '2009',
+    kindred: ['constitution-of-knowledge', 'superagency', 'trillion-dollar-triage', 'thinking-in-systems'],
+  },
+  'mastery': {
+    cluster: 'human-potential',
+    essence: 'source-grounded map of long-term development as a staged transformation: finding a fitting task, completing an apprenticeship, practicing against weak',
+    synthesis: 'A source-grounded map of long-term development as a staged transformation: finding a fitting task, completing an apprenticeship, practicing against weakness, learning from mentors, reading social environments, experimenting creatively, and eventually forming contextual judgment.',
+    year: '2012',
+    kindred: ['working-backwards', 'changing-world-order', 'modern-poker-theory', 'thinking-in-systems'],
+  },
+  'material-world': {
+    cluster: 'civilization-machinery',
+    essence: 'The modern world is materially constructed from six substances whose supply chains determine geopolitics.',
+    synthesis: 'Conway traces each material from extraction through processing to its role in semiconductors, infrastructure, energy, and batteries, arguing that the green transition depends on an unprecedented scramble for the same raw materials that built the industrial age.',
+    year: '2024',
+    kindred: ['theory-and-reality', 'trades-quotes-and-prices', 'complexity', 'thinking-in-systems'],
+  },
+  'mathematical-finance': {
+    cluster: 'value',
+    essence: 'Options are priced by replication and no-arbitrage, not by forecasting.',
+    synthesis: 'Davis reconstructs the pillars of quantitative finance — binomial trees, Brownian motion, the Black-Scholes formula, and the fundamental theorem of asset pricing — then shows how each was reshaped by the 2008 crisis and the turn to market microstructure and model risk.',
+    year: '2019',
+    kindred: ['constitution-of-knowledge', 'efficiently-inefficient', 'philosophy-of-science', 'thinking-in-systems'],
+  },
+  'modern-poker-theory': {
+    cluster: 'decisions',
+    essence: 'Winning poker is not about reading people — it is about playing unexploitable game-theory-optimal ranges.',
+    synthesis: 'Acevedo systematizes no-limit hold’em through GTO pre-flop charts, minimum-defense-frequency thresholds, and toy-game models, showing how modern solvers have transformed tournament strategy from feel to mathematics.',
+    year: '2019',
+    kindred: ['mastery', 'the-soros-lectures', 'why-we-sleep', 'thinking-in-systems'],
+  },
+  'on-task': {
+    cluster: 'human-potential',
+    essence: 'structured map of cognitive control: how the brain maintains goals, selects actions, stops routines, retrieves information, and balances stability aga',
+    synthesis: 'A structured map of cognitive control: how the brain maintains goals, selects actions, stops routines, retrieves information, and balances stability against flexibility.',
+    year: '2020',
+    kindred: ['21st-century-monetary-policy', 'strategy-a-history', 'understanding-media', 'thinking-in-systems'],
+  },
+  'on-war': {
+    cluster: 'structures-power',
+    essence: 'source-grounded map of war as organized force directed by political purpose: a practice shaped by reciprocal escalation, friction, uncertainty, strate',
+    synthesis: 'A source-grounded map of war as organized force directed by political purpose: a practice shaped by reciprocal escalation, friction, uncertainty, strategy, morale, the unequal strengths of defense and offense, and the limits imposed by real conditions.',
+    year: '1832',
+    kindred: ['intellectuals-and-society', 'the-art-of-war', 'on-task', 'thinking-in-systems'],
+  },
+  'one-mans-view-of-the-world': {
+    cluster: 'civilization-machinery',
+    essence: 'Culture, demography, and governance — not ideology — determine a nation’s trajectory.',
+    synthesis: 'Lee assesses China’s ascent, America’s staying power, India’s potential, and the fragility of the Middle East through the lens of what works rather than what should be, arguing that Singapore’s survival depends on hard-nosed realism.',
+    year: '2013',
+    kindred: ['fault-lines', 'constitution-of-knowledge', 'secrets-of-sand-hill-road', 'thinking-in-systems'],
+  },
+  'philosophy-of-science': {
+    cluster: 'reality',
+    essence: 'compact map of science as a fallible, evidence-guided practice: its inferences and explanations are powerful without being deductively certain, its th',
+    synthesis: 'A compact map of science as a fallible, evidence-guided practice: its inferences and explanations are powerful without being deductively certain, its theories reach beyond observation without escaping criticism, and its institutions and values shape what it can responsibly claim.',
+    year: '2016',
+    kindred: ['21st-century-monetary-policy', 'on-task', 'finite-and-infinite-games', 'thinking-in-systems'],
+  },
+  'physics-of-wall-street': {
+    cluster: 'reality',
+    essence: 'compact map of financial modeling as a revisable science: useful under explicit assumptions, hazardous when its limits, feedbacks, and institutional s',
+    synthesis: 'A compact map of financial modeling as a revisable science: useful under explicit assumptions, hazardous when its limits, feedbacks, and institutional setting are ignored.',
+    year: '2013',
+    kindred: ['21st-century-monetary-policy', 'the-art-of-war', 'complexity', 'thinking-in-systems'],
+  },
+  'price-wars': {
+    cluster: 'civilization-machinery',
+    essence: 'Speculative capital in commodity futures markets turns local shocks into global convulsions.',
+    synthesis: 'Russell follows the decade-long cascade from the 2010 food crisis through the Arab Spring and the Syria war, arguing that derivatives-fueled price swings, not just scarcity or tyranny, are a primary driver of modern instability.',
+    year: '2024',
+    kindred: ['the-price-of-tomorrow', 'fault-lines', 'mastery', 'thinking-in-systems'],
+  },
+  'range': {
+    cluster: 'human-potential',
+    essence: 'causal map of why early specialization can excel in stable tasks yet fail in uncertain ones, and how sampling, transfer, broad teams, and career exper',
+    synthesis: 'A causal map of why early specialization can excel in stable tasks yet fail in uncertain ones, and how sampling, transfer, broad teams, and career experiments create adaptable range.',
+    year: '2019',
+    kindred: ['algorithms-to-live-by', '21st-century-monetary-policy', 'intellectuals-and-society', 'thinking-in-systems'],
+  },
+  'secrets-of-sand-hill-road': {
+    cluster: 'value',
+    essence: 'practical map of venture capital as an incentive system: where capital comes from, how its terms shape company decisions, and how founders can choose',
+    synthesis: 'A practical map of venture capital as an incentive system: where capital comes from, how its terms shape company decisions, and how founders can choose and govern a long-term financing partnership.',
+    year: '2019',
+    kindred: ['21st-century-monetary-policy', 'working-backwards', 'on-war', 'thinking-in-systems'],
+  },
+  'stabilizing-an-unstable-economy': {
+    cluster: 'value',
+    essence: 'Stability is destabilizing — each period of calm encourages the leverage that guarantees the next crisis.',
+    synthesis: 'Minsky integrates his financial-instability hypothesis with a price-profit theory of investment, a banking theory of endogenous money, and a prescription for employer-of-last-resort policy, arguing that capitalism’s inherent instability can be contained but not eliminated.',
+    year: '1986',
+    kindred: ['the-beginning-of-infinity', 'how-to-solve-it', '21st-century-monetary-policy', 'thinking-in-systems'],
+  },
+  'strategy-a-history': {
+    cluster: 'structures-power',
+    essence: 'source-grounded map of strategy as practical theory for converting purposes into effects when other actors resist, circumstances shift, knowledge is i',
+    synthesis: 'A source-grounded map of strategy as practical theory for converting purposes into effects when other actors resist, circumstances shift, knowledge is incomplete, and success depends on learning as much as on design.',
+    year: '2013',
+    kindred: ['working-backwards', 'price-wars', 'the-price-of-time', 'thinking-in-systems'],
+  },
+  'superagency': {
+    cluster: 'future-building',
+    essence: 'structured map of the case that AI should be judged and governed by whether it expands human agency—and that broad access, iterative deployment, insti',
+    synthesis: 'A structured map of the case that AI should be judged and governed by whether it expands human agency—and that broad access, iterative deployment, institutional adaptation, and network effects can turn individual augmentation into superagency.',
+    year: '2025',
+    kindred: ['the-price-of-time', 'the-king-of-oil', 'on-war', 'thinking-in-systems'],
+  },
+  'superforecasting': {
+    cluster: 'decisions',
+    essence: 'Good forecasting is a measurable, learnable skill — not a gift.',
+    synthesis: 'Tetlock distills a decade of IARPA-sponsored research showing that numerate, open-minded superforecasters consistently outperform experts, and identifies the habits of mind — probabilistic thinking, fox-like eclecticism, constant updating — that make them better.',
+    year: '2015',
+    kindred: ['mathematical-finance', 'the-new-lombard-street', 'the-king-of-oil', 'thinking-in-systems'],
+  },
+  'the-art-of-war': {
+    cluster: 'structures-power',
+    essence: 'structured map of strategy as the disciplined shaping of conditions: assess before acting, conserve strength, frustrate opposition without needless de',
+    synthesis: 'A structured map of strategy as the disciplined shaping of conditions: assess before acting, conserve strength, frustrate opposition without needless destruction, and adapt from reliable intelligence.',
+    year: '500BC',
+    kindred: ['changing-world-order', 'who-gets-what-and-why', 'why-we-sleep', 'thinking-in-systems'],
+  },
+  'the-beginning-of-infinity': {
+    cluster: 'reality',
+    essence: 'There is no boundary to what can be known — every problem that is solvable in principle is solvable in practice through good explanations.',
+    synthesis: 'Deutsch argues that the same epistemological principle — the growth of knowledge through hard-to-vary explanations — underlies science, mathematics, art, and political progress, and that pessimism about human potential is itself a kind of error.',
+    year: '2011',
+    kindred: ['who-gets-what-and-why', 'working-backwards', 'fault-lines', 'thinking-in-systems'],
+  },
+  'the-king-of-oil': {
+    cluster: 'civilization-machinery',
+    essence: 'One man invented the spot oil market and became the template for the rogue trader.',
+    synthesis: 'Ammann traces Rich’s life from his escape from the collapsing oil majors through the creation of the spot market, his prosecution, and decades as a fugitive, arguing that Rich’s methods — not his crimes — reshaped how the world trades oil.',
+    year: '2009',
+    kindred: ['complexity', 'the-new-lombard-street', 'philosophy-of-science', 'thinking-in-systems'],
+  },
+  'the-new-lombard-street': {
+    cluster: 'value',
+    essence: 'The central bank is a dealer, not just a lender — it must make markets when private dealers withdraw.',
+    synthesis: 'Mehrling reframes the Fed’s role through the money view, showing how the 2008 crisis exposed the dealer function that keeps the credit system liquid and why the central bank cannot abandon it.',
+    year: '2011',
+    kindred: ['fault-lines', 'philosophy-of-science', 'algorithms-to-live-by', 'thinking-in-systems'],
+  },
+  'the-price-of-time': {
+    cluster: 'value',
+    essence: 'Interest is the price of time — and suppressing it through policy always produces unintended consequences.',
+    synthesis: 'Chancellor traces the theory and practice of interest from usury debates through the natural rate, the Austrian business cycle, and the post-2008 experiment with zero rates, arguing that artificially cheap money drives speculation and malinvestment.',
+    year: '2022',
+    kindred: ['physics-of-wall-street', 'changing-world-order', 'price-wars', 'thinking-in-systems'],
+  },
+  'the-price-of-tomorrow': {
+    cluster: 'value',
+    essence: 'source-grounded map of the argument that technology-driven deflation conflicts with a credit-and-inflation economic system, producing unstable distrib',
+    synthesis: 'A source-grounded map of the argument that technology-driven deflation conflicts with a credit-and-inflation economic system, producing unstable distributional and political transitions unless money, debt, incentives, and institutions are redesigned.',
+    year: '2020',
+    kindred: ['mathematical-finance', 'material-world', '21st-century-monetary-policy', 'thinking-in-systems'],
+  },
+  'the-soros-lectures': {
+    cluster: 'value',
+    essence: 'causal map of fallibility and reflexivity: how imperfect beliefs alter the situations they describe, producing feedback in markets, politics, institut',
+    synthesis: 'A causal map of fallibility and reflexivity: how imperfect beliefs alter the situations they describe, producing feedback in markets, politics, institutions, and international order.',
+    year: '2010',
+    kindred: ['how-to-solve-it', 'changing-world-order', 'fault-lines', 'thinking-in-systems'],
+  },
+  'the-world-for-sale': {
+    cluster: 'civilization-machinery',
+    essence: 'A handful of secretive trading houses sit between producers and consumers, extracting enormous rents from the world’s raw materials.',
+    synthesis: 'Blas and Farchy chronicle the Glencores and Trafiguras from their Cold War origins through sanctions-busting, African resource grabs, and the 2000s commodity boom, showing how traders turned physical logistics and political access into the greatest extraction business ever built.',
+    year: '2021',
+    kindred: ['the-king-of-oil', '21st-century-monetary-policy', 'range', 'thinking-in-systems'],
+  },
+  'theory-and-reality': {
+    cluster: 'reality',
+    essence: 'Science is our best tool for knowing reality, but there is no single rule that makes it work.',
+    synthesis: 'Godfrey-Smith tours the major positions — positivism, Kuhn, Lakatos, Bayesianism, realism versus constructivism — and defends a naturalistic picture where science is a practice worth trusting even though no algorithm separates science from non-science.',
+    year: '2003',
+    kindred: ['devil-take-the-hindmost', 'changing-world-order', 'the-new-lombard-street', 'thinking-in-systems'],
+  },
+  'trades-quotes-and-prices': {
+    cluster: 'value',
+    essence: 'Market prices emerge from the mechanical interaction of order flow, queues, and impact — not from fundamentals or efficiency.',
+    synthesis: 'Bouchaud and collaborators build a physics-informed theory of how the limit-order book, metaorder splitting, and the square-root law of impact determine prices, showing that real markets are far from the frictionless equilibrium of textbook finance.',
+    year: '2018',
+    kindred: ['price-wars', 'the-art-of-war', 'mastery', 'thinking-in-systems'],
+  },
+  'trillion-dollar-triage': {
+    cluster: 'value',
+    essence: 'source-grounded causal map of crisis governance during the pandemic: institutional independence, market plumbing, emergency lending, fiscal support, c',
+    synthesis: 'A source-grounded causal map of crisis governance during the pandemic: institutional independence, market plumbing, emergency lending, fiscal support, communication, recovery, inflation, distribution, financial stability, and moral hazard.',
+    year: '2022',
+    kindred: ['stabilizing-an-unstable-economy', 'complexity', 'the-world-for-sale', 'thinking-in-systems'],
+  },
+  'understanding-media': {
+    cluster: 'understand-communicate',
+    essence: 'The medium is the message — the form of a technology, not its content, reshapes human perception and society.',
+    synthesis: 'McLuhan argues that every medium from the wheel to television extends a human faculty and in doing so restructures the ratio of the senses, dissolving old social forms and creating new ones regardless of what content flows through it.',
+    year: '1964',
+    kindred: ['complexity', 'changing-world-order', 'modern-poker-theory', 'thinking-in-systems'],
+  },
+  'who-gets-what-and-why': {
+    cluster: 'coordination',
+    essence: 'structured map of how market rules make scarce opportunities findable, workable, and legitimate when price alone cannot decide who gets what.',
+    synthesis: 'A structured map of how market rules make scarce opportunities findable, workable, and legitimate when price alone cannot decide who gets what.',
+    year: '2015',
+    kindred: ['stabilizing-an-unstable-economy', 'changing-world-order', 'fault-lines', 'thinking-in-systems'],
+  },
+  'why-we-sleep': {
+    cluster: 'human-potential',
+    essence: 'Sleep is the single most effective thing you can do to reset your brain and body — and we are chronically, dangerously sleep-deprived.',
+    synthesis: 'Walker explains the architecture of REM and deep sleep, their roles in memory, immunity, and emotional regulation, and argues that the modern world’s disregard for sleep is a public-health emergency.',
+    year: '2017',
+    kindred: ['material-world', 'who-gets-what-and-why', 'fault-lines', 'thinking-in-systems'],
+  },
+  'working-backwards': {
+    cluster: 'structures-power',
+    essence: 'structured map of a management system that turns customer focus and long-term intent into repeatable hiring, planning, communication, organizational,',
+    synthesis: 'A structured map of a management system that turns customer focus and long-term intent into repeatable hiring, planning, communication, organizational, and operating mechanisms.',
+    year: '2021',
+    kindred: ['constitution-of-knowledge', 'mathematical-finance', 'complexity', 'thinking-in-systems'],
+  },
+  'world-of-oil-derivatives': {
+    cluster: 'civilization-machinery',
+    essence: 'The oil derivatives market is a layered system of swaps, futures, and options that turns physical barrels into financial instruments.',
+    synthesis: 'Newman covers the full stack from contract mechanics and settlement through participant analysis, trading strategies, and the risk-management practice of hedging physical exposure with financial instruments.',
+    year: '2024',
+    kindred: ['secrets-of-sand-hill-road', 'devil-take-the-hindmost', 'mastery', 'thinking-in-systems'],
+  },
+  'a-history-of-religious-ideas': {
+    cluster: 'history',
+    essence: 'The sacred is a permanent element in the structure of consciousness — not a stage humanity outgrows.',
+    synthesis:
+      'Eliade traces religious creativity from stone-age hierophanies through the agricultural revolution, the great axial-age traditions, and the modern West’s confrontation with desacralization, arguing that homo religiosus is the deep grammar of human meaning-making.',
+    year: '1978',
+    kindred: ['understanding-media', 'theory-and-reality', 'sapiens', 'the-beginning-of-infinity'],
+  },
+  'from-mathematics-to-generic-programming': {
+    cluster: 'reality',
+    essence: 'The deepest ideas in programming — abstraction, generics, algebraic structures — are ancient mathematical discoveries in modern dress.',
+    synthesis:
+      'Stepanov and Rose trace one recurring algorithm — the GCD — from ancient Greek geometry through Islamic algebra, Fermat, Euler, and abstract algebra to modern generic programming, arguing that programming reaches its full power when it re-encounters the mathematical structures its pioneers discovered millennia ago.',
+    year: '2014',
+    kindred: ['theory-and-reality', 'the-beginning-of-infinity', 'mathematical-finance', 'understanding-media'],
+  },
+  'the-intelligent-investor': {
+    cluster: 'value',
+    essence: 'A successful investor needs emotional discipline more than analytical brilliance — the margin of safety protects against error.',
+    synthesis:
+      'Graham builds a complete framework for the individual investor: the defensive versus enterprising distinction, the pricing-not-timing relationship to Mr. Market, balance-sheet tests of financial strength, and the Graham number, all anchored in the principle that price must be below intrinsic value.',
+    year: '1949',
+    kindred: ['mathematical-finance', 'the-new-lombard-street', 'trades-quotes-and-prices', 'the-price-of-time'],
   },
 } satisfies Record<CatalogId, CuratedBookEnrichment>
 
