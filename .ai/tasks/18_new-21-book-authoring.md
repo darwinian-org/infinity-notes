@@ -233,7 +233,7 @@ validators, silently change a ledger, or publish to keep a sequence moving.
 Already built/tested on the 3 completed remediation books:
 - `scripts/booklib/inventory.mjs` — sorted hash inventory, exact-equality proof.
 - `scripts/booklib/rebind-source-root.mjs` — Stage 1 rebind in one command.
-- `/tmp/build-acceptance.mjs` — Stage 6 acceptance block from records+hashes.
+- `scripts/booklib/build-acceptance.mjs` — Stage 6 acceptance block from records+hashes.
 
 Existing greenfield toolchain (verified present; the pilot shakes out any
 end-to-end friction):
