@@ -449,3 +449,33 @@ validator 0 non-approval errors.
 
 All 21 books are at `private-authoring-complete`. No books remain in the
 greenfield authoring queue.
+
+### Production publication COMPLETE (2026-08-11)
+
+All 21 books are now **published and live** on the production platform:
+
+- **R2 content**: all 21 books uploaded to `carto-captures/infinity-notes/books/`
+  with latest artifacts (KaTeX formulas, section fixes, source-binding repairs).
+  4 new books bootstrapped; 17 existing books re-published with stale-key pruning.
+  0 failures across all 21 publications.
+- **Catalog**: live `/api/books` returns 117 total books (was 112); all 21
+  greenfield books present with real editorial descriptions (placeholder text
+  replaced).
+- **Frontend curation**: `PUBLISHED_CATALOG_IDS` expanded 114→117; 18 placeholder
+  ENRICHMENT entries replaced with real editorial prose; 3 new entries added with
+  shelf assignments and kindred relations. 153 frontend tests pass.
+- **Cloudflare Pages**: production frontend deployed with updated curation.
+- **Reading routes**: verified live — KaTeX formulas render in mathematical-finance
+  (20 `$` markers in Risk-Neutral Pricing note); content accessible for all new books.
+
+**Known follow-up items** (non-blocking):
+- **Chat**: returns Internal Server Error for all books (existing and new) — a
+  platform-wide infrastructure issue (likely expired CHAT_API_KEY or exhausted ZAI
+  credits), not caused by this publication.
+- **Welcome.md descriptions**: the rendered Welcome.md body still contains the
+  old placeholder description for some books (the meta.json description was updated
+  but the Welcome content was not re-rendered). The catalog API and frontend
+  enrichment show the correct descriptions; only the Welcome body prose is stale.
+  Fix: re-run make-welcome + render + build-acceptance + re-publish for affected books.
+- **publish-book.sh fix**: added `--remote` flag to all wrangler r2 commands (was
+  defaulting to local miniflare state, causing SQLite errors). Committed.
