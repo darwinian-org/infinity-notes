@@ -26,17 +26,11 @@ const skillRoots = {
   audit: resolve(pinnedSkillRoot, 'audit-infinity-notes-book'),
   publish: resolve(pinnedSkillRoot, 'publish-infinity-notes-book'),
 };
-const claudeSkillRoots = {
-  setup: resolve(projectRoot, '.claude/skills/setup-infinity-notes-project'),
-  author: resolve(projectRoot, '.claude/skills/author-infinity-notes-book'),
-  audit: resolve(projectRoot, '.claude/skills/audit-infinity-notes-book'),
-  publish: resolve(projectRoot, '.claude/skills/publish-infinity-notes-book'),
-};
-const codexSkillRoots = {
-  setup: resolve(projectRoot, '.codex/skills/setup-infinity-notes-project'),
-  author: resolve(projectRoot, '.codex/skills/author-infinity-notes-book'),
-  audit: resolve(projectRoot, '.codex/skills/audit-infinity-notes-book'),
-  publish: resolve(projectRoot, '.codex/skills/publish-infinity-notes-book'),
+const agentsSkillRoots = {
+  setup: resolve(projectRoot, '.agents/skills/setup-infinity-notes-project'),
+  author: resolve(projectRoot, '.agents/skills/author-infinity-notes-book'),
+  audit: resolve(projectRoot, '.agents/skills/audit-infinity-notes-book'),
+  publish: resolve(projectRoot, '.agents/skills/publish-infinity-notes-book'),
 };
 
 const references = [
@@ -712,30 +706,19 @@ test('the staged multi-source intake guidance covers every decision rationale', 
   );
 });
 
-test('materialized Claude and Codex projections match the pinned card references', {
-  skip: ![
-    ...Object.values(claudeSkillRoots),
-    ...Object.values(codexSkillRoots),
-  ].every(existsSync),
-}, () => {
+test('Claude and Codex projections are drwn-owned, not package materialized', () => {
+  // After the CL-21 follow-up cutover the package owns only .agents/skills;
+  // drwn owns .claude and .codex materialization. The package must not
+  // write those trees, and parity is asserted against the agents projection.
   assert.equal(activeParityScope.length, 4);
 
   const mismatches = [];
   for (const {skill, path} of activeParityScope) {
     const pinned = readFileSync(resolve(skillRoots[skill], path));
-    for (const [adapter, roots] of [
-      ['Claude', claudeSkillRoots],
-      ['Codex', codexSkillRoots],
-    ]) {
-      if (!pinned.equals(readFileSync(resolve(roots[skill], path)))) {
-        mismatches.push(`${adapter}/${skill}/${path}`);
-      }
+    const projected = readFileSync(resolve(agentsSkillRoots[skill], path));
+    if (!pinned.equals(projected)) {
+      mismatches.push(`agents/${skill}/${path}`);
     }
   }
-
-  assert.deepEqual(
-    mismatches,
-    [],
-    `Materialized card references differ from the pin: ${mismatches.join(', ')}`,
-  );
+  assert.deepEqual(mismatches, [], `Agents projection differs from the pin: ${mismatches.join(', ')}`);
 });
