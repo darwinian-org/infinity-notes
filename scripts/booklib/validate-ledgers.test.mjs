@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -443,6 +443,32 @@ function fixture() {
     },
   });
 
+  // A current schema-v2 coordinator handoff projection bound to this
+  // fixture's exact workspace bytes (release-mode hard cut).
+  const handoffPaths = [
+    "source-manifest.json", "source-unit-map.json", "coverage-ledger.json",
+    "claim-ledger.json", "thread-skeleton.json", "visual-inventory.json",
+    "book-profile.json", "book-config.json",
+  ];
+  const handoffFiles = handoffPaths
+    .map((name) => ({path: `book-build/${name}`, sha256: sha256(readFileSync(join(build, name)))}))
+    .sort((left, right) => (left.path < right.path ? -1 : 1));
+  const handoffHash = createHash("sha256");
+  for (const file of handoffFiles) {
+    handoffHash.update(file.path); handoffHash.update("\0"); handoffHash.update(file.sha256); handoffHash.update("\0");
+  }
+  writeJson(join(build, "handoff.json"), {
+    schema_version: 2, kind: "handoff", presentation_id: "synthetic-large-book",
+    workspace_root: "examples/synthetic-large-book",
+    artifact_fingerprint: handoffHash.digest("hex"),
+    milestone: "release-eligible",
+    gate_observations: [], acceptance_event_ids: ["a".repeat(64)],
+    checkpoint_id: null, batch_id: "batch-1", attempt_id: "attempt-1", epoch: 1,
+    blockers: [], next_transition: "release-eligible",
+    decoder_binding_sha256: null, publication_reference: null,
+    implementation_version: "bookops 0.1.0", generated_at: "2026-08-03T12:00:00.000Z",
+  });
+
   const result = {
     root, book, build, conceptRecord, sectionPath, threadRecords, validationReportPath,
     read(name) { return JSON.parse(readFileSync(join(build, name), "utf8")); },
@@ -454,6 +480,23 @@ function fixture() {
     config.welcome.paths_fingerprint = fingerprint;
     config.welcome.semantic_distinctness_review.reviewed_paths_sha256 = fingerprint;
     result.write("book-config.json", config);
+  };
+  result.refreshHandoffFingerprint = () => {
+    const handoff = result.read("handoff.json");
+    const paths = [
+      "source-manifest.json", "source-unit-map.json", "coverage-ledger.json",
+      "claim-ledger.json", "thread-skeleton.json", "visual-inventory.json",
+      "book-profile.json", "book-config.json",
+    ];
+    const files = paths
+      .map((name) => ({path: `book-build/${name}`, sha256: sha256(readFileSync(join(build, name)))}))
+      .sort((left, right) => (left.path < right.path ? -1 : 1));
+    const hash = createHash("sha256");
+    for (const file of files) {
+      hash.update(file.path); hash.update("\0"); hash.update(file.sha256); hash.update("\0");
+    }
+    handoff.artifact_fingerprint = hash.digest("hex");
+    result.write("handoff.json", handoff);
   };
   result.refreshProfileBindings = () => {
     const profile = result.read("book-profile.json");
@@ -606,18 +649,83 @@ test("books without chapter indexes need no chapter-map evidence", () => {
   profile.source_manifest_sha256 = manifestHash;
   f.write("book-profile.json", profile);
   f.refreshProfileBindings();
+  f.refreshHandoffFingerprint();
   const result = run(f.book);
   assert.equal(result.status, 0, result.stderr);
 });
 
-test("release requires completed legacy handoff state when a handoff record exists", (t) => {
+test("release accepts only a current schema-v2 coordinator handoff projection", (t) => {
   const f = fixture();
   t.after(() => rmSync(f.root, { recursive: true, force: true }));
-  writeJson(join(f.build, "handoff.json"), {schema_version: 1, status: "handoff-verified"});
-  const result = run(f.book);
+  
+  // Missing handoff in release mode fails the hard cut.
+  rmSync(join(f.build, "handoff.json"));
+  let result = run(f.book);
   assert.notEqual(result.status, 0, result.stdout);
-  assert.match(result.stderr, /handoff\.json: legacy release requires status private-authoring-complete/i);
+  assert.match(result.stderr, /release mode requires a current schema-v2 handoff/i);
+
+  // Schema-v1 legacy status string can never release.
+  writeJson(join(f.build, "handoff.json"), {schema_version: 1, status: "private-authoring-complete"});
+  result = run(f.book);
+  assert.match(result.stderr, /accepts only a schema-v2 coordinator handoff/i);
+
+  // Author-authored schema-v2 shape without acceptance/epoch/attempt.
+  writeJson(join(f.build, "handoff.json"), {schema_version: 2, kind: "handoff", presentation_id: "synthetic-large-book"});
+  result = run(f.book);
+  assert.match(result.stderr, /at least one bound acceptance event/i);
+
+  // Full projection with a stale artifact fingerprint.
+  writeJson(join(f.build, "handoff.json"), {
+    schema_version: 2, kind: "handoff", presentation_id: "synthetic-large-book",
+    artifact_fingerprint: "0".repeat(64), acceptance_event_ids: ["a".repeat(64)],
+    attempt_id: "attempt-1", epoch: 1, blockers: [],
+  });
+  result = run(f.book);
+  assert.match(result.stderr, /artifact fingerprint is stale/i);
+
+  // Unresolved blocker refuses release.
+  writeJson(join(f.build, "handoff.json"), {
+    schema_version: 2, kind: "handoff", presentation_id: "synthetic-large-book",
+    artifact_fingerprint: currentWorkspaceFingerprint(f.book),
+    acceptance_event_ids: ["a".repeat(64)], attempt_id: "attempt-1", epoch: 1,
+    blockers: ["blk-open"],
+  });
+  result = run(f.book);
+  assert.match(result.stderr, /unresolved release blockers/i);
+
+  // A current, complete projection passes the handoff gate itself.
+  writeJson(join(f.build, "handoff.json"), {
+    schema_version: 2, kind: "handoff", presentation_id: "synthetic-large-book",
+    artifact_fingerprint: currentWorkspaceFingerprint(f.book),
+    acceptance_event_ids: ["a".repeat(64)], attempt_id: "attempt-1", epoch: 1,
+    blockers: [], milestone: "release-eligible",
+  });
+  result = run(f.book);
+  assert.doesNotMatch(result.stderr, /handoff\.json/i, `handoff gate must be satisfied:\n${result.stderr}`);
 });
+
+function currentWorkspaceFingerprint(book) {
+  const {createHash} = require_sha_module();
+  const paths = [
+    "book-build/source-manifest.json", "book-build/source-unit-map.json",
+    "book-build/coverage-ledger.json", "book-build/claim-ledger.json",
+    "book-build/thread-skeleton.json", "book-build/visual-inventory.json",
+    "book-build/book-profile.json", "book-build/book-config.json",
+  ].filter((relative) => existsSync(join(book, relative)));
+  const files = paths
+    .map((relative) => ({path: relative, sha256: sha256(readFileSync(join(book, relative)))}))
+    .sort((left, right) => (left.path < right.path ? -1 : 1));
+  const hash = createHash("sha256");
+  for (const file of files) {
+    hash.update(file.path); hash.update("\0"); hash.update(file.sha256); hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+import * as shaModule from "node:crypto";
+function require_sha_module() {
+  return shaModule;
+}
 
 test("release requires the canonical image manifest used by the immutable publisher", (t) => {
   const f = fixture();
@@ -890,6 +998,7 @@ test("below-thirty graphs require source-specific non-author hash-bound approval
   };
   f.write("book-profile.json", profile);
   f.refreshProfileBindings();
+  f.refreshHandoffFingerprint();
   const result = run(f.book);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).counts.threads, 8);

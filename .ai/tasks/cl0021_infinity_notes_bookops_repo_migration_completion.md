@@ -628,3 +628,74 @@ effect of private authoring.
 **Gate 16:** Production has one inspectable, immutable, hash-linked release
 protocol with no alternate mutation path, and BookOps can reconstruct exact
 live or rollback closure without becoming publication authority.
+
+## Task 17: Shadow mode, pilots, and cohort migration (2026-08-18)
+
+- CLI gained the migration verbs (`migrate propose|apply|adopt`, `scan`)
+  over the private runtime root; the whole sequence below ran against the
+  REAL repository inventory in shadow mode.
+- **Propose (real fleet):** 96 presentations classified deterministically —
+  59 canonical-v2, 21 inventory-only, 13 legacy-v1-blocked, 1 nested
+  multilingual, 1 duplicate-identity alias, 1 external-catalog record.
+  Proposal sha `db6d6eb2…`; catalog input was the 117 published ids.
+- **Seed + apply:** a deterministic first-pass seed (96 decisions; recorded
+  as machine-generated with human sign-off pending) applied under CLI
+  coordinator ownership: 95 local registrations, 1 external record, 14
+  migration blockers, **zero batches, zero attempts, zero dispatches**
+  (structural proof on the live fleet).
+- **Pilots (real books):**
+  - `why-we-sleep` — adopted at `sections-authored` with acceptance event,
+    justified checkpoint, and a real schema-v2 handoff projected into its
+    workspace (ignored private tree; no tracked delta).
+  - `thinking-in-bets` — adopted at `gap-accepted`.
+  - `age-of-thinking` (parent + en/ko editions) — correctly blocked at
+    `mapped` with visible blockers: truthful present-tense verification,
+    no silent upgrade of the nested multilingual layout.
+  - `surfaces-and-essences-next` alias — blocked on identity conflict.
+- **Zero-unexplained-observation report:** 95 registered; 2 with current
+  gate acceptance; 18 open blockers naming their exact first blocker; the
+  remainder are the registered shadow cohort awaiting per-book adoption.
+  Every identity has a reviewed disposition; none is unexplained.
+- **Rehearsals:** crash-window/checkpoint reconciliation, coordinator
+  restart + takeover, restore refusal over newer work, lease/epoch
+  races, fake-remote publication E2E incl. incident retention — all
+  proven in the committed test suites (bookops 115/115, release-ops 10/10,
+  worker 66/66).
+- **Deferred operator gates (explicitly not mutated):**
+  - Isolated HerdR lifecycle canary — requires an operator-confirmed
+    isolated session name; fake-executor lifecycle is test-proven.
+  - Credentialed replacement-release canary — requires separate named
+    authorization; recorded as an outstanding deployment gate.
+  - Controlled live single-book authoring attempt — requires the HerdR
+    session gate above.
+
+**Gate 17:** Pilots prove normal flow, human pause (blocked books stay
+visibly blocked), crash replacement, coordinator recovery, and full fake
+publication reconciliation without concurrent legitimate writers or false
+milestone advancement; both credentialed canaries remain explicitly
+authorized-or-deferred.
+
+## Task 18: Hard-cut schema-v2 handoffs and production entrypoints (2026-08-18)
+
+- Release mode now requires a **current schema-v2 coordinator handoff
+  projection**: schema/kind enforcement, non-empty bound acceptance events,
+  a current attempt epoch and attempt id, zero unresolved blockers, and an
+  artifact fingerprint that exactly binds the eight canonical ledger
+  artifacts of the current workspace. Draft mode keeps diagnosis-only
+  behavior — legacy prose is never treated as evidence, but nothing is
+  blocked by shadow mode.
+- Failing-path tests: missing handoff, schema-v1 status string,
+  author-authored shape without acceptance, stale fingerprint, unresolved
+  blocker — plus the happy path proving a current projection passes.
+  Fixture gained a current projection and `refreshHandoffFingerprint`.
+- Production entrypoint fail-closes were completed in Task 16 (worker
+  rebuild bypass 403 in release-configured mode; direct publisher, template
+  uploader, and bootstrap all gated behind the immutable plan + lock); the
+  resolved routing/catalog snapshot contract is persisted at activation
+  (release-ops), and no unbounded-layer compatibility reader was added.
+- Suites: book-ledgers 82/82, booklib 276/276, book-rewrite 190/190,
+  book-skill 19/19, `pnpm verify` green.
+
+**Gate 18:** No local or remote production release can proceed on a legacy
+status string, stale BookOps projection, unpersisted parity claim, or
+bypass entrypoint.

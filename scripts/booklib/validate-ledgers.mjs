@@ -185,13 +185,78 @@ function loadJson(path, label, errors) {
   return { value: record(value) ? value : null, bytes, sha256: sha256(bytes) };
 }
 
-function validateLegacyHandoff(buildDirectory, release, errors) {
-  if (!release) return;
+// Handoff validation. Draft mode diagnoses without treating legacy prose as
+// evidence. Release mode is the hard cut: only a current schema-v2
+// coordinator projection whose artifact fingerprint binds the exact
+// workspace can pass.
+const HANDOFF_BOUND_PATHS = [
+  "book-build/source-manifest.json",
+  "book-build/source-unit-map.json",
+  "book-build/coverage-ledger.json",
+  "book-build/claim-ledger.json",
+  "book-build/thread-skeleton.json",
+  "book-build/visual-inventory.json",
+  "book-build/book-profile.json",
+  "book-build/book-config.json",
+];
+
+function workspaceFingerprint(bookDirectory, extraPaths = []) {
+  const paths = [...HANDOFF_BOUND_PATHS, ...extraPaths]
+    .filter((relative) => existsSync(join(bookDirectory, relative)));
+  if (paths.length === 0) return null;
+  const hash = createHash("sha256");
+  const files = paths
+    .map((relative) => {
+      const bytes = readFileSync(join(bookDirectory, relative));
+      return {path: relative, sha256: sha256(bytes)};
+    })
+    .sort((left, right) => (left.path < right.path ? -1 : left.path > right.path ? 1 : 0));
+  for (const file of files) {
+    hash.update(file.path);
+    hash.update("\0");
+    hash.update(file.sha256);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function validateLegacyHandoff(bookDirectory, buildDirectory, release, errors) {
   const handoffPath = join(buildDirectory, "handoff.json");
-  if (!existsSync(handoffPath)) return;
+  if (!existsSync(handoffPath)) {
+    if (release) {
+      errors.push("handoff.json: release mode requires a current schema-v2 handoff projection");
+    }
+    return;
+  }
   const handoff = loadJson(handoffPath, "handoff.json", errors).value;
-  if (handoff?.status !== "private-authoring-complete") {
-    errors.push("handoff.json: legacy release requires status private-authoring-complete");
+  if (!release) {
+    // Draft mode: diagnose legacy state without treating it as evidence.
+    if (handoff?.schema_version === 1 && handoff?.status !== "private-authoring-complete") {
+      errors.push("handoff.json: legacy handoff does not claim private-authoring-complete");
+    }
+    return;
+  }
+  // Release mode: the hard cut. A legacy status string, an author-authored
+  // shape, a stale fingerprint, or a workspace mismatch can never release.
+  if (handoff?.schema_version !== 2 || handoff?.kind !== "handoff") {
+    errors.push("handoff.json: release mode accepts only a schema-v2 coordinator handoff projection");
+    return;
+  }
+  if (!Array.isArray(handoff.acceptance_event_ids) || handoff.acceptance_event_ids.length === 0) {
+    errors.push("handoff.json: release mode requires at least one bound acceptance event");
+  }
+  if (!Number.isSafeInteger(handoff.epoch) || (handoff.epoch ?? 0) < 1) {
+    errors.push("handoff.json: release mode requires a current attempt epoch");
+  }
+  if (typeof handoff.attempt_id !== "string" || handoff.attempt_id.length === 0) {
+    errors.push("handoff.json: release mode requires a bound coordinator attempt");
+  }
+  if (Array.isArray(handoff.blockers) && handoff.blockers.length > 0) {
+    errors.push("handoff.json: unresolved release blockers must be empty");
+  }
+  const expected = workspaceFingerprint(bookDirectory);
+  if (handoff.artifact_fingerprint !== expected) {
+    errors.push("handoff.json: artifact fingerprint is stale relative to the current workspace");
   }
 }
 
@@ -1310,7 +1375,7 @@ export function validateLedgers({ book, release = false }) {
   const { claim, graph, profileFingerprint } = graphStage;
 
   // Release-only extras that precede section and acceptance evidence.
-  validateLegacyHandoff(buildDirectory, release, errors);
+  validateLegacyHandoff(bookDirectory, buildDirectory, release, errors);
   if (release) {
     const canonicalImageManifest = loadJson(
       join(buildDirectory, "image-manifest.json"),
