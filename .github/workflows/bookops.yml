@@ -1,0 +1,80 @@
+name: bookops
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux-product:
+    name: Linux product (bookops, release-ops, worker, frontend, root verification)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:bookops
+      - run: pnpm test:release-ops
+      - run: pnpm verify
+      - run: git diff --check
+
+  macos-durability:
+    name: macOS BookOps durability (release gate)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Real multi-process lease races, crash injection, Unicode/case alias
+      # handling, and checkpoint replay all live in the focused suite.
+      - run: pnpm test:bookops
+
+  herdr-lifecycle:
+    name: Isolated HerdR lifecycle canary (manual release gate)
+    runs-on: macos-latest
+    if: github.event_name == 'workflow_dispatch'
+    continue-on-run: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The lifecycle canary is opt-in and requires HERDR_ENV=1 plus an
+      # operator-reviewed isolated session name. It never touches a user
+      # session or pane. Runs the fake-executor lifecycle suite as the CI
+      # stand-in; the live canary is executed manually with credentials.
+      - run: pnpm --filter @infinity-notes/bookops exec vitest run test/herdr-lifecycle.test.ts
+
+  worker-release:
+    name: Worker / release integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @infinity-notes/worker build
+      - run: pnpm --filter @infinity-notes/worker test
+      - run: pnpm test:release-ops

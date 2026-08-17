@@ -699,3 +699,29 @@ authorized-or-deferred.
 **Gate 18:** No local or remote production release can proceed on a legacy
 status string, stale BookOps projection, unpersisted parity claim, or
 bypass entrypoint.
+
+## Task 19: Operator documentation, CI, and repository command integration (2026-08-18)
+
+- `docs/bookops.md`: the operator runbook covering workspace-package use,
+  runtime location and privacy, coordinator startup and recovery, inventory
+  review and migration verbs, five-slot scheduling (verified Codex launch
+  arguments and the no-worktree rule), gate execution, blockers and
+  authorization pauses, checkpoints and crash recovery, handoff cutover,
+  read-only diagnosis commands, the remote release dossier, protected
+  reconciliation, incident-lock retention, resolved routing/catalog
+  contract, and the explicit confirmation boundary for every external
+  mutation. Card/drwn/skill revision is pointed at the future follow-up,
+  never described here.
+- `.github/workflows/bookops.yml`: the four required jobs — Linux product
+  (bookops, release-ops, full `pnpm verify`, `git diff --check`), macOS
+  durability (release gate; the real multi-process lease races, crash
+  injection, alias handling, and checkpoint replay run there), isolated
+  HerdR lifecycle (manual `workflow_dispatch` only; fake-executor suite in
+  CI, live canary manual with credentials; never a user session), and
+  Worker/release integration. No job uses production secrets.
+- `pnpm verify` now includes `test:bookops` and `test:release-ops` (both
+  suites stable); the full verification chain is green.
+
+**Gate 19:** A repository operator can execute and recover the pipeline
+from tracked documentation without relying on a revised Card or hidden
+transcript.
