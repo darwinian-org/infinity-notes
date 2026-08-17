@@ -284,3 +284,32 @@ outside a verified ignored owner-only root.
 
 **Gate 5:** Every authoritative record has a fail-closed contract, and
 injected write failures never produce a trusted partial final record.
+
+## Task 6: Registry, batches, events, observations, and views (2026-08-17)
+
+- `stores/registry.ts`: local create/show/list/status with inventory-only
+  `source_manifest: null` support, non-authorable external records (no
+  invented workspaces), and prohibited-content guards (reviewer identities,
+  secrets, private-source path references all rejected recursively).
+- `stores/batches.ts`: batches become immutable once attempts reference
+  them; a presentation cannot enter two open batches.
+- `stores/events.ts`: global scope-addressed hash chains
+  (`events/{coordinator,batches,presentations}/<id>/`) with `<event-id>--<content-hash>`
+  filenames; append rejects forks, gaps, cross-scope predecessors, duplicate
+  ids, and genesis-into-nonempty; the verifier walks chains and rejects
+  edited records (hash drift), filename mismatches, duplicate ids, multiple
+  roots, and cycles, returning the verified head.
+- `stores/observations.ts`: content-addressed observations stored
+  independently of acceptance; acceptance is a `gate-accepted` event bound
+  to coordinator/attempt/epoch/token.
+- `stores/operations.ts`: journaled durable operations with an explicit
+  commit point; replay always re-reconciles (idempotent projections) and
+  never re-commits; a crash between commit and reconciliation resumes from
+  the journal (fault-tested).
+- `views/project.ts`: status derivation from registry + observations +
+  leases + latest event; deterministic JSON and Markdown views proven
+  byte-identical after delete-and-regenerate.
+- Focused suite: 42/42 tests green (8 files).
+
+**Gate 6:** Authoritative state replays deterministically, while generated
+views remain disposable projections.
