@@ -6,6 +6,7 @@ import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
 import {rebuildBook, rebuildCatalog} from './indexer'
+import {isReleaseConfigured, readActiveLock, readReleaseRecord} from './release-records'
 import {
   basePrefixFor,
   contentEnvForBook,
@@ -531,7 +532,17 @@ app.post('/api/releases/activate', async (c) => {
   return c.json({success: true, layers: view.layers.length})
 })
 
+// Legacy direct-rebuild entrypoint. In release-configured mode this path is
+// a production bypass: it is refused unless the caller carries the release
+// token and the exact held plan/lock for this book.
 app.post('/api/books/:bookId/rebuild', async (c) => {
+  if (isReleaseConfigured(c.env)) {
+    const authorized = c.req.header('x-release-token') === c.env.RELEASE_PUBLISH_TOKEN
+      && (await readActiveLock(c.env))?.state === 'held'
+    if (!authorized) {
+      return c.json({error: {message: 'direct rebuild is disabled in release-configured mode; use the immutable release protocol'}}, 403)
+    }
+  }
   const started = Date.now()
   let result: Awaited<ReturnType<typeof rebuildBook>>
   try {
@@ -552,6 +563,25 @@ app.post('/api/books/:bookId/rebuild', async (c) => {
     diagnosticCount,
     diagnostics,
     duration: `${Date.now() - started}ms`,
+  })
+})
+
+// Protected read-only release inspection: lock holder, record presence,
+// and closure state — the basis for client restart reconciliation without
+// local plan files.
+app.get('/api/releases/status', async (c) => {
+  const lock = await readActiveLock(c.env)
+  const closurePresent = lock?.release_id
+    ? (await readReleaseRecord(c.env, lock.release_id, 'release/closure')) !== null
+    : false
+  return c.json({
+    release_configured: isReleaseConfigured(c.env),
+    lock: lock === null ? null : {
+      state: lock.state ?? 'unknown',
+      release_id: lock.release_id ?? null,
+      plan_sha256: lock.plan_sha256 ?? null,
+    },
+    holder_has_immutable_closure: closurePresent,
   })
 })
 

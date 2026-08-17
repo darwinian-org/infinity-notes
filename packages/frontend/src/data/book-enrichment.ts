@@ -57,9 +57,9 @@ export const UNCATEGORIZED_CLUSTER_ID = 'uncategorized'
 
 // Keep this list explicit: release verification compares it with live
 // /api/books, and a newly deployed book must receive editorial curation here.
-export const PUBLISHED_CATALOG_IDS = catalogData.catalog_ids as CatalogId[]
+export const PUBLISHED_CATALOG_IDS: readonly string[] = catalogData.catalog_ids
 
-type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number]
+type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number] & string
 
 const PUBLISHED_CATALOG_ID_SET = new Set<string>(PUBLISHED_CATALOG_IDS)
 

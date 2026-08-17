@@ -47,3 +47,14 @@ export const writeJson = async (
 ): Promise<void> => {
   await bucket.put(key, JSON.stringify(value))
 }
+
+/** No-clobber write: resolves false when the key already exists. */
+export const putIfAbsent = async (
+  bucket: R2Bucket,
+  key: string,
+  value: string,
+): Promise<boolean> => {
+  if (await bucket.head(key)) return false
+  await bucket.put(key, value)
+  return true
+}

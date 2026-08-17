@@ -1,9 +1,8 @@
 // ABOUTME: Guards responsive layout contracts that are easy to regress in the global stylesheet.
 // ABOUTME: Keeps long editorial shelf questions readable without hiding their metadata on phones.
 
-import {describe, expect, it} from 'vitest'
-// @ts-expect-error Vitest runs in Node; the browser-only frontend tsconfig omits Node types.
 import {readFileSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
 
 const styles = readFileSync('src/styles.css', 'utf8')
 

@@ -581,3 +581,50 @@ rather than an invented execution history or legacy status upgrade.
 **Gate 15:** Public curation is closed, schema-validated, reviewed tracked
 evidence bound to exact frontend test/build state, not an inferred side
 effect of private authoring.
+
+## Task 16: Remote publication authority and release-ops integration (2026-08-18)
+
+- Step 1 (the recorded `--remote` baseline discrepancy) was already resolved
+  in the pre-Task-1 housekeeping (`5716716`) and is recorded, not re-done.
+- `packages/release-ops` grows the complete release protocol:
+  - `src/contracts.ts`: closed immutable record contracts (plan, target
+    verification [source must be worker-r2-bytes], activation, pages, live
+    [chat probe hash], closure) each carrying release id and predecessor
+    record hashes; closure references expose the full immutable chain.
+  - `src/artifact-builder.ts`: the single pure deterministic assembler over
+    derived inputs — byte-parity with the legacy release-wave builder is
+    proven by a golden fixture (notes/meta/assets through the canonical
+    indexers, both sides, exact key/sha/bytes inventories). Local planning
+    and Worker target construction share this surface.
+  - `src/client.ts`: the full operation chain over an injected remote —
+    persist plan + protected read-back, lock acquisition that can never
+    steal a held pointer and refuses when the holder lacks an immutable
+    closure (a second book cannot begin before closure), apply under the
+    exact held lock and plan hash, Worker-computed target verification,
+    activation accepting only the persisted verification hash plus resolved
+    routing/catalog snapshots, pages/live verification (chat response hash,
+    never prose), closure releasing the lock, and chain reconstruction that
+    fails closed on any missing/invalid record. Proven by tests: duplicate
+    records refuse; upload success/pointer mutation alone reconstruct as
+    chain-incomplete; client-claimed verification fails the contract.
+- Worker hardening: `src/release-records.ts` (no-clobber record storage
+  under `_private/releases/<id>/`, Worker-computed target inventory hashing
+  from actual R2 bytes, release-configured guard); the unauthenticated
+  `/api/books/:bookId/rebuild` bypass now refuses with 403 in
+  release-configured mode unless the exact held lock + token authorize it;
+  new protected read-only `/api/releases/status` for restart
+  reconciliation. Scaffolding mode keeps the direct path available.
+- BookOps `integrations/release/client.ts`: reconciliation requires exact
+  production-lease authority, accepts only immutable remote closure
+  references, records live/rollback-verified events, and on any ambiguity
+  retains the lease and projects a `release-incident-open` blocker.
+- Dependency repair: bookops/release-ops aligned on vitest ^3 (the split
+  2.x/3.x resolution had broken jest-dom type augmentation under the
+  frontend's tsc); frontend typecheck is fully clean again (one stale
+  `@ts-expect-error` removed).
+- Suites: release-ops 10/10; worker 66/66 (build + tests); bookops 115/115;
+  frontend 153/153 + clean tsc + production build; `pnpm verify` green.
+
+**Gate 16:** Production has one inspectable, immutable, hash-linked release
+protocol with no alternate mutation path, and BookOps can reconstruct exact
+live or rollback closure without becoming publication authority.
