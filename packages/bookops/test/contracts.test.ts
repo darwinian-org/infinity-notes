@@ -96,9 +96,10 @@ describe("record contracts", () => {
       publication_reference: null, implementation_version: "bookops 0.1.0", generated_at: NOW,
     }), schema_version: 2}, HANDOFF],
     ["migration valid", base(MIGRATION.kind, {
-      migration_id: "migration-1", proposal_sha256: HASH, seed_sha256: HASH, applied_at: NOW,
+      migration_id: "migration-1", proposal_sha256: HASH, seed_sha256: HASH,
+      repository_fingerprint: HASH, applied_at: NOW,
       created_record_count: 58, blocker_count: 3, event_heads: {presentations: 12},
-      approval: {reviewer_identity: "Owner", reviewed_at: NOW, rationale: "reviewed every disposition"},
+      excluded: [], reviewed_by: "Owner", reviewed_at: NOW,
     }), MIGRATION],
     ["view valid", base(VIEW.kind, {view_id: "status", content_sha256: HASH, generated_at: NOW}), VIEW],
   ];

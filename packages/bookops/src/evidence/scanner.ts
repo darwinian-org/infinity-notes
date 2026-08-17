@@ -47,6 +47,7 @@ export interface ScanResult {
   checked_at: string;
   valid_until: null;
   status: "passed" | "failed";
+  proven_milestone: string | null;
   findings: {code: string; detail: string}[];
 }
 
@@ -79,12 +80,16 @@ export function scanPresentation({
   }
   const gateId = milestone ?? blocker?.milestone ?? "mapped";
   const gate = GATE_CATALOG.find((definition) => definition.gateId === gateId) ?? GATE_CATALOG[0]!;
+  // The canonical workspace is recorded relative to the repository root.
+  const relativeWorkspace = workspaceRoot.startsWith(`${repositoryRoot}/`)
+    ? workspaceRoot.slice(repositoryRoot.length + 1)
+    : workspaceRoot.replace(/^[A-Za-z]:[\\/]/, "").split(/[\\/]/).slice(-2).join("/");
   const observation = {
     schema_version: 1 as const,
     kind: "observation/gate" as const,
     presentation_id: presentationId,
     gate_id: gate.gateId,
-    canonical_workspace: workspaceRoot,
+    canonical_workspace: relativeWorkspace,
     artifact_fingerprint: createHash("sha256").update(canonicalJson({
       milestone,
       blocker: blocker === null ? null : {milestone: blocker.milestone},
@@ -99,6 +104,7 @@ export function scanPresentation({
     external_state_fingerprint: null,
     checked_at: now(),
     valid_until: null,
+    proven_milestone: milestone,
     status: (failed || (blocker !== null && milestone === null && blocker.milestone === "mapped" && findings.length > 0)
       ? "failed"
       : blocker === null ? "passed" : "failed") as "passed" | "failed",

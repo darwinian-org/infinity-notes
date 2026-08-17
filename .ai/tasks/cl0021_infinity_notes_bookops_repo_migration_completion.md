@@ -514,3 +514,40 @@ coordinator.
 while HerdR remains a version-pinned liveness/process-identity sensor
 rather than an editorial database, and adoption requires the exact live
 process identity.
+
+## Task 14: Migration proposer and truthful baseline adopter (2026-08-18)
+
+- `migrations/contracts.ts`: deterministic proposal, reviewed seed manifest
+  (one explicit decision per identity, nested mapping, external evidence,
+  provenance admissions), and the immutable migration result bound to
+  proposal/seed hashes, repository fingerprint, counts, event heads, and
+  reviewer identity.
+- `migrations/propose.ts`: authorization-safe metadata-only classification
+  (canonical-v2, legacy-v1-blocked, inventory-only, nested-multilingual,
+  duplicate-identity-alias, malformed-json, external-live-only) across every
+  discovered presentation plus catalog identities without local workspaces.
+  The artifact allowlist forbids private source names outright; a
+  zero-permission source-private file proves the scan never reads them.
+  Deterministic byte-identical proposals; repository fingerprint from
+  HEAD + full porcelain (a Git hash alone is never the drift guard).
+- `migrations/apply.ts`: coordinator-owned, plan-by-default apply that
+  registers reviewed records, appends present-tense baseline-adopted and
+  external-inventory-recorded events on healthy chains, and withholds
+  unadmitted provenance as explicit blockers. Structurally creates no
+  batch, no attempt, no dispatch (asserted by test); idempotent under
+  identical inputs; refuses drift, missing ownership, and partially
+  reconciled prior operations with precise recovery actions.
+- `migrations/adopt.ts`: per-book baseline adoption allocates a real
+  migration-verification attempt + immutable epoch + global book lease,
+  scans fresh, accepts only the current observation under that attempt,
+  creates only milestone-justified checkpoints, projects handoff v2 last,
+  and always releases the lease. A failed adoption stays registered and
+  visibly blocked with its first exact blocker — never silently complete.
+- Scanner observations now carry `proven_milestone` (closed contract
+  extended); acceptance observation storage is idempotent; handoff
+  references validate against stored observations.
+- Focused suite: 110/110 tests green (21 files).
+
+**Gate 14:** Every observed local/public identity has a reviewed
+disposition, and each adopted milestone is a present-tense verified claim
+rather than an invented execution history or legacy status upgrade.

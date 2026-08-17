@@ -156,15 +156,6 @@ const processIdentity: FieldSpec = {
   nullable: true,
 };
 
-const approvalLike: FieldSpec = {
-  type: "record",
-  fields: {
-    reviewer_identity: {type: "nonblank"},
-    reviewed_at: {type: "iso8601"},
-    rationale: {type: "nonblank"},
-  },
-};
-
 export const LOCAL_REGISTRY: RecordContract = {
   kind: "registry/book/local",
   schemaVersion: 1,
@@ -236,6 +227,7 @@ export const GATE_OBSERVATION: RecordContract = {
     checked_at: {type: "iso8601"},
     valid_until: {type: "iso8601", nullable: true},
     status: {type: "enum", values: ["passed", "failed"]},
+    proven_milestone: {type: "nonblank", nullable: true},
     findings: {type: "array", items: {type: "record", closed: false, fields: {}}},
   },
 };
@@ -371,11 +363,14 @@ export const MIGRATION: RecordContract = {
     migration_id: {type: "nonblank"},
     proposal_sha256: {type: "sha256"},
     seed_sha256: {type: "sha256"},
+    repository_fingerprint: {type: "sha256"},
     applied_at: {type: "iso8601"},
     created_record_count: {type: "integer"},
     blocker_count: {type: "integer"},
     event_heads: {type: "record", closed: false, fields: {}},
-    approval: approvalLike,
+    excluded: {type: "array", unique: true, items: {type: "nonblank"}},
+    reviewed_by: {type: "nonblank"},
+    reviewed_at: {type: "iso8601"},
   },
 };
 

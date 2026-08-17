@@ -11,7 +11,7 @@ import { contractViolation } from "../domain/errors.ts";
 import { artifactFingerprint } from "../evidence/fingerprint.ts";
 import { assertLeaseAuthority } from "../stores/leases.ts";
 import { verifyChain } from "../stores/events.ts";
-import { showObservation } from "../stores/observations.ts";
+import { listObservations } from "../stores/observations.ts";
 
 const HANDOFF_WORKSPACE_PATHS = [
   "book-build/source-manifest.json",
@@ -62,9 +62,13 @@ export function buildHandoffProjection(input: HandoffInput): Record<string, unkn
 
   // Every accepted observation must exist and every referenced acceptance
   // event must be part of a healthy presentation chain.
+  const knownObservations = new Set(
+    listObservations(input.runtimeRoot, input.presentationId).map(({id}) => id),
+  );
   for (const observationId of input.acceptedObservationIds) {
-    const found = showObservation(input.runtimeRoot, input.presentationId, "*", observationId);
-    void found;
+    if (!knownObservations.has(observationId)) {
+      throw contractViolation(`handoff references an unstored observation: ${observationId}`);
+    }
   }
   const chain = verifyChain(input.runtimeRoot, `presentations/${input.presentationId}`);
   if (chain.problems.length > 0) {

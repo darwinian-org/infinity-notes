@@ -5,7 +5,7 @@
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { appendEvent, eventContentHash, verifyChain } from "../stores/events.ts";
-import { storeObservation } from "../stores/observations.ts";
+import { showObservation, storeObservation } from "../stores/observations.ts";
 import { canonicalJson } from "./fingerprint.ts";
 import { GATE_CATALOG, validatorBundleFingerprint } from "./gate-catalog.ts";
 import { assertLeaseAuthority } from "../stores/leases.ts";
@@ -108,7 +108,11 @@ export function acceptObservationForAttempt({
       `observation ${observation.observation_id} is stale: predicates must be re-observed before acceptance`,
     );
   }
-  storeObservation(runtimeRoot, {...observation});
+  // Idempotent: an already-stored identical observation is reused, never
+  // duplicated.
+  if (showObservation(runtimeRoot, observation.presentation_id, observation.gate_id, observation.observation_id) === null) {
+    storeObservation(runtimeRoot, {...observation});
+  }
   const scope = `presentations/${observation.presentation_id}`;
   const head = verifyChain(runtimeRoot, scope);
   if (head.problems.length > 0) {
