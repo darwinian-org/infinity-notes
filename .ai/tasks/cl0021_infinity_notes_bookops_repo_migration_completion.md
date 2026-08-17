@@ -388,3 +388,34 @@ authorization-safe.
 
 **Gate 9:** Shadow scans reproduce canonical validator outcomes and
 regress correctly after every representative upstream mutation.
+
+## Task 10: Schema-v2 handoff projection without enforcing cutover (2026-08-17)
+
+- `views/handoff.ts`: coordinator-generated schema-v2 handoffs bound to the
+  current artifact fingerprint (exact declared workspace paths), batch,
+  attempt, epoch, accepted observation ids, acceptance event ids,
+  checkpoint, blockers, next transition, decoder binding, publication
+  reference, and implementation version. Writing requires an exact book
+  lease; the workspace is recorded repository-relative per the closed
+  contract.
+- `reconcileHandoff` classifies arriving handoffs without ever treating the
+  milestone field as evidence: missing (projection drift), invalid or
+  unsupported (closed contract), workspace mismatch, stale artifact
+  fingerprint, or disagreement with the independently derived milestone.
+  Author-authored projections fail the closed contract and are refused.
+- No current book is blocked by any of this — cutover enforcement is
+  deliberately deferred (shadow mode).
+- Focused suite: 64/64 tests green (13 files).
+
+**Gate 10:** Fresh schema-v2 handoffs are exact projections, but no current
+book is blocked merely because repository migration is still in shadow mode.
+
+---
+
+## Phase checkpoint (2026-08-17)
+
+Tasks 1–10 complete (Gates 1–10). Remaining: Tasks 11–20 (checkpoints and
+crash recovery, foreground coordinator tick, HerdR scheduler, migration
+proposer/adopter, curation normalization, publication hardening,
+pilots/cohorts, hard cut, docs/CI, final verification) and the separate
+skill/Card/Worker revision plan gated on Gate 20.
