@@ -366,3 +366,25 @@ all stale epochs without claiming OS-level hostile-process containment.
 **Gate 8:** Canonical predicates remain authoritative, and read-only
 BookOps shadow scans are deterministic, side-effect-free, and
 authorization-safe.
+
+## Task 9: Observations, attempt acceptance, invalidation, and regression (2026-08-17)
+
+- `evidence/observations.ts`: coordinator-owned `observeGate` persists scan
+  candidates without an attempt and without advancing editorial history;
+  `observationIsCurrent` requires a fresh scan to reproduce artifact and
+  authority fingerprints, an unchanged validator bundle, and an unexpired
+  validity window (only gates without time-bound inputs may carry null
+  `valid_until`); `acceptObservationForAttempt` requires exact lease
+  authority, a current observation, a healthy presentation chain, and
+  appends a `gate-accepted` event bound to coordinator/batch/attempt/epoch/
+  token — the same observation is reusable in a new attempt only while its
+  predicates remain current, under a new acceptance and epoch.
+- `evidence/invalidation.ts`: exact-reason invalidation (artifact inputs
+  vs authority/policy inputs), regression declared only when the highest
+  previously accepted milestone actually moves backward, and
+  `firstInvalidTransition` so a stale high milestone never masks the first
+  currently invalid boundary.
+- Focused suite: 60/60 tests green (12 files).
+
+**Gate 9:** Shadow scans reproduce canonical validator outcomes and
+regress correctly after every representative upstream mutation.
