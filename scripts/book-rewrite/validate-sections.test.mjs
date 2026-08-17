@@ -228,6 +228,59 @@ test("accepts rich section records whose evidence matches the source", () => {
   assert.match(result.stdout, /1 section file.*validated/i);
 });
 
+test("runtime validation executes the closed section schema", () => {
+  const cases = [
+    ["unknown top-level section field", (section) => {
+      section.surprise = true;
+    }, /schema: .*additional property 'surprise'/],
+    ["unknown concept field", (section) => {
+      section.concepts[0].mystery = 1;
+    }, /schema: .*additional property 'mystery'/],
+    ["unknown thread field", (section) => {
+      section.threads[0].mystery = 1;
+    }, /schema: .*additional property 'mystery'/],
+    ["unknown point field", (section) => {
+      section.threads[0].points[0].mystery = 1;
+    }, /schema: .*additional property 'mystery'/],
+    ["unknown evidence field", (section) => {
+      section.threads[0].points[0].source.mystery = 1;
+    }, /schema: .*additional property 'mystery'/],
+  ];
+  for (const [label, mutate, expected] of cases) {
+    const f = fixture();
+    writeSection(f, mutate);
+    const result = run(f);
+    assert.notEqual(result.status, 0, `${label}: expected validation failure`);
+    assert.match(result.stderr, expected, `${label}: unexpected stderr:\n${result.stderr}`);
+  }
+});
+
+test("shared section validation imposes no universal strand vocabulary", async () => {
+  const f = fixture();
+  writeSection(f, (section) => {
+    section.threads[0].strands = ["monetary history"];
+  });
+  const result = run(f);
+  assert.equal(result.status, 0, result.stderr);
+
+  const { validateSections } = await import("./validate-sections.mjs");
+  const withPolicy = validateSections({
+    manifestPath: f.manifestPath,
+    sectionDirectory: f.sectionRoot,
+    strandPolicy: ["monetary history"],
+  });
+  assert.deepEqual(withPolicy.errors, []);
+  const excludingPolicy = validateSections({
+    manifestPath: f.manifestPath,
+    sectionDirectory: f.sectionRoot,
+    strandPolicy: ["quantum physics"],
+  });
+  assert.ok(
+    excludingPolicy.errors.some((error) => /strand policy/i.test(error)),
+    `expected strand-policy error, got: ${excludingPolicy.errors.join("; ")}`,
+  );
+});
+
 test("accepts an uppercase canonical claim ID from a legacy or imported ledger", () => {
   const f = fixture();
   writeSection(f, (section) => {
@@ -317,11 +370,11 @@ test("enforces source-responsive decoder depth by thread and concept role", () =
   }
 });
 
-test("rejects empty or noncanonical thread strands", () => {
+test("rejects malformed thread strands regardless of book policy", () => {
   for (const strands of [
     [],
-    ["quantum"],
     ["quantum physics", "quantum physics"],
+    [""],
   ]) {
     const f = fixture();
     writeSection(f, (section) => {

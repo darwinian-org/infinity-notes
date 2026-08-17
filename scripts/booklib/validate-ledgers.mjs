@@ -4,8 +4,38 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateSchema } from "./schema-runtime.mjs";
 
 const SHA256 = /^[a-f0-9]{64}$/u;
+const LEDGER_SCHEMA = JSON.parse(
+  readFileSync(new URL("./ledger-schema.json", import.meta.url), "utf8"),
+);
+// Runtime execution of the declared closed contracts: every artifact must
+// satisfy its exact schema definition before semantic validation runs.
+const SCHEMA_TARGETS = [
+  ["sourceUnitMap", "source-unit-map.json", "sourceUnitMap"],
+  ["coverageLedger", "coverage-ledger.json", "coverageLedger"],
+  ["claimLedger", "claim-ledger.json", "claimLedger"],
+  ["threadSkeleton", "thread-skeleton.json", "threadSkeleton"],
+  ["visualInventory", "visual-inventory.json", "visualInventory"],
+  ["bookProfile", "book-profile.json", "bookProfile"],
+];
+
+function validateSchemaTargets(values, errors) {
+  for (const [key, filename, definition] of SCHEMA_TARGETS) {
+    if (values[key] === null || values[key] === undefined) continue;
+    for (const problem of validateSchema(values[key], {$ref: `#/$defs/${definition}`}, LEDGER_SCHEMA)) {
+      errors.push(`${filename}: schema: ${problem}`);
+    }
+  }
+  const welcome = values.bookConfig?.welcome;
+  if (welcome !== null && welcome !== undefined) {
+    for (const problem of validateSchema(welcome, {$ref: "#/$defs/approvedWelcome"}, LEDGER_SCHEMA)) {
+      errors.push(`book-config.json: schema: welcome: ${problem}`);
+    }
+  }
+}
+
 const REQUIRED_FILES = {
   sourceManifest: "source-manifest.json",
   sourceUnitMap: "source-unit-map.json",
@@ -177,6 +207,69 @@ function validateLegacyHandoff(buildDirectory, release, errors) {
 
 function requireSchemaOne(value, label, errors) {
   if (value?.schema_version !== 1) errors.push(`${label}: schema_version must be exact numeric 1`);
+}
+
+// The concept inventory is the upstream planning artifact; the coverage
+// ledger must consume every planned concept before mapping can stand.
+function checkInventoryReconciliation(inventory, coverageLedger, errors) {
+  const covered = new Set(
+    (coverageLedger?.units ?? []).flatMap((unit) => unit?.concepts ?? []),
+  );
+  for (const concept of inventory?.concepts ?? []) {
+    if (typeof concept?.name === "string" && concept.name.length > 0 && !covered.has(concept.name)) {
+      errors.push(
+        `concept-inventory.json: concept '${concept.name}' is not reconciled by coverage-ledger.json`,
+      );
+    }
+  }
+}
+
+function reconcileConceptInventory(buildDirectory, values, release, errors) {
+  const inventoryPath = join(buildDirectory, "concept-inventory.json");
+  if (release) {
+    const inventory = loadJson(inventoryPath, "concept-inventory.json", errors);
+    if (inventory.value) checkInventoryReconciliation(inventory.value, values.coverageLedger, errors);
+    return;
+  }
+  if (!existsSync(inventoryPath)) return;
+  const inventory = loadJson(inventoryPath, "concept-inventory.json", errors);
+  if (inventory.value) checkInventoryReconciliation(inventory.value, values.coverageLedger, errors);
+}
+
+// Chapter-map evidence must cover exactly the source manifest's chapters.
+// Books whose manifest declares no chapter indexes need no chapter map.
+function reconcileChapterMap(buildDirectory, sourceManifest, release, errors) {
+  const chapterIndexes = [
+    ...new Set(
+      (sourceManifest?.files ?? [])
+        .map((file) => file?.chapter_index)
+        .filter((index) => Number.isInteger(index)),
+    ),
+  ];
+  if (chapterIndexes.length === 0) return;
+  const chaptersPath = join(buildDirectory, "chapters.json");
+  if (!release && !existsSync(chaptersPath)) return;
+  const record = loadJson(chaptersPath, "chapters.json", errors).value;
+  if (!record) return;
+  const list = Array.isArray(record) ? record : record.chapters;
+  if (!Array.isArray(list)) {
+    errors.push("chapters.json: must contain a chapter array");
+    return;
+  }
+  const mapped = new Set(
+    list.map((entry) => entry?.chapter_index ?? entry?.index)
+      .filter((index) => Number.isInteger(index)),
+  );
+  for (const index of chapterIndexes) {
+    if (!mapped.has(index)) {
+      errors.push(`chapters.json: source chapter ${index} has no chapter-map evidence`);
+    }
+  }
+  for (const index of mapped) {
+    if (!chapterIndexes.includes(index)) {
+      errors.push(`chapters.json: chapter-map evidence ${index} is stale relative to the source manifest`);
+    }
+  }
 }
 
 function requireHashBinding(value, label, sourceHash, fingerprint, errors) {
@@ -881,6 +974,9 @@ export function validateLedgers({ book, release = false }) {
     }
   }
   const values = Object.fromEntries(Object.entries(loaded).map(([key, entry]) => [key, entry.value]));
+  validateSchemaTargets(values, errors);
+  reconcileConceptInventory(buildDirectory, values, release, errors);
+  reconcileChapterMap(buildDirectory, values.sourceManifest, release, errors);
   const sourceHash = loaded.sourceManifest.sha256;
   const imageHash = imageManifest.sha256;
   const fingerprint = values.sourceManifest?.corpus_sha256;

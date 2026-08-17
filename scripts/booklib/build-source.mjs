@@ -6,11 +6,13 @@ import {
   lstatSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   realpathSync,
   renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateManifest } from "../book-rewrite/source-manifest.mjs";
@@ -775,36 +777,15 @@ function validateAuthorizationRecord(candidate, scope, authorization, usedIds) {
   }
 }
 
-function validatedManifest(path) {
-  if (!existsSync(path)) {
-    throw new Error(
-      "pre-extraction source-manifest skeleton is required before source access",
-    );
-  }
-  const skeleton = readJson(path);
-  if (!record(skeleton)) {
-    throw new Error("source manifest must be an object");
-  }
-  if (skeleton.stage === "pre-extraction") {
-    throw new Error(
-      "source manifest stage pre-extraction cannot build source; extraction_validated is required",
-    );
-  }
-  if (!new Set(["extraction_validated", "finalized"]).has(skeleton.stage)) {
-    throw new Error(`unsupported source manifest stage ${String(skeleton.stage ?? "missing")}`);
-  }
-  if (skeleton.schema_version !== 2) {
-    throw new Error("source manifest schema_version must be exact numeric 2");
-  }
-  if (!Array.isArray(skeleton.candidates) || skeleton.candidates.length === 0) {
+function validateCandidateMetadata(candidates) {
+  if (!Array.isArray(candidates) || candidates.length === 0) {
     throw new Error("source manifest candidates must be a non-empty ordered array");
   }
-
   const seenCandidateIds = new Set();
   const seenCandidatePaths = new Set();
   const seenVolumes = new Set();
   const usedAuthorizationIds = new Set();
-  skeleton.candidates.forEach((candidate, index) => {
+  candidates.forEach((candidate, index) => {
     validateCandidate(candidate, index);
     if (seenCandidateIds.has(candidate.id)) {
       throw new Error(`duplicate candidate id ${candidate.id}`);
@@ -830,7 +811,10 @@ function validatedManifest(path) {
       );
     }
   });
-  for (const candidate of skeleton.candidates) {
+}
+
+function requireApprovedPrivateProcessing(candidates) {
+  for (const candidate of candidates) {
     const privateProcessing = candidate.authorization_scopes.private_processing;
     if (privateProcessing.status !== "approved") {
       throw new Error(
@@ -838,6 +822,109 @@ function validatedManifest(path) {
       );
     }
   }
+}
+
+const BYTE_DERIVED_MANIFEST_FIELDS = [
+  "extraction",
+  "files",
+  "corpus_sha256",
+  "file_count",
+  "word_count",
+  "generated_at",
+  "source_root",
+  "include",
+];
+
+// Metadata-only boundary before any source byte is touched. The injected
+// candidate reader exists so callers can prove it is never invoked here.
+export function validatePreExtraction({ manifest, readCandidate }) {
+  void readCandidate;
+  if (!record(manifest)) throw new Error("source manifest must be an object");
+  if (manifest.stage !== "pre-extraction") {
+    throw new Error(
+      `validatePreExtraction requires stage pre-extraction (got ${String(manifest.stage ?? "missing")})`,
+    );
+  }
+  if (manifest.schema_version !== 2) {
+    throw new Error("source manifest schema_version must be exact numeric 2");
+  }
+  for (const field of BYTE_DERIVED_MANIFEST_FIELDS) {
+    if (hasOwn(manifest, field) && manifest[field] !== null && manifest[field] !== undefined) {
+      throw new Error(
+        `pre-extraction manifest must not carry byte-derived field ${field}`,
+      );
+    }
+  }
+  validateCandidateMetadata(manifest.candidates);
+  requireApprovedPrivateProcessing(manifest.candidates);
+  validateGovernance(manifest, manifest.candidates);
+  return { stage: "pre-extraction" };
+}
+
+// Extraction boundary: reviewed metadata plus verified candidate and
+// normalized-source bytes, all through the injected readers.
+export function validateExtraction({ manifest, readCandidate, readNormalizedUnit }) {
+  if (!record(manifest)) throw new Error("source manifest must be an object");
+  if (!new Set(["extraction_validated", "finalized"]).has(manifest.stage)) {
+    throw new Error(
+      `validateExtraction requires stage extraction_validated or finalized (got ${String(manifest.stage ?? "missing")})`,
+    );
+  }
+  if (manifest.schema_version !== 2) {
+    throw new Error("source manifest schema_version must be exact numeric 2");
+  }
+  validateCandidateMetadata(manifest.candidates);
+  requireApprovedPrivateProcessing(manifest.candidates);
+  validateGovernance(manifest, manifest.candidates);
+  if (manifest.stage === "finalized" && !record(manifest.extraction?.normalized_source)) {
+    throw new Error("finalized source manifest requires extraction.normalized_source");
+  }
+  validateExtractionEvidence(manifest.extraction, "extraction");
+  validateNormalizedSource(
+    manifest.extraction.normalized_source,
+    manifest.candidates,
+    "extraction.normalized_source",
+  );
+  if (typeof readCandidate !== "function") {
+    throw new Error("validateExtraction requires an injected candidate reader");
+  }
+  for (const candidate of manifest.candidates) {
+    const bytes = readCandidate(candidate);
+    verifyBytes(bytes, candidate, `${candidate.id} candidate`);
+  }
+  if (typeof readNormalizedUnit !== "function") {
+    throw new Error("validateExtraction requires an injected normalized-source reader");
+  }
+  for (const unit of manifest.extraction.normalized_source.units) {
+    const bytes = readNormalizedUnit(unit);
+    verifyBytes(bytes, unit, `normalized source unit ${unit.source_unit_id}`);
+  }
+  return { stage: manifest.stage };
+}
+
+function validatedManifest(path) {
+  if (!existsSync(path)) {
+    throw new Error(
+      "pre-extraction source-manifest skeleton is required before source access",
+    );
+  }
+  const skeleton = readJson(path);
+  if (!record(skeleton)) {
+    throw new Error("source manifest must be an object");
+  }
+  if (skeleton.stage === "pre-extraction") {
+    throw new Error(
+      "source manifest stage pre-extraction cannot build source; extraction_validated is required",
+    );
+  }
+  if (!new Set(["extraction_validated", "finalized"]).has(skeleton.stage)) {
+    throw new Error(`unsupported source manifest stage ${String(skeleton.stage ?? "missing")}`);
+  }
+  if (skeleton.schema_version !== 2) {
+    throw new Error("source manifest schema_version must be exact numeric 2");
+  }
+  validateCandidateMetadata(skeleton.candidates);
+  requireApprovedPrivateProcessing(skeleton.candidates);
   validateGovernance(skeleton, skeleton.candidates);
   if (skeleton.stage === "finalized" && !record(skeleton.extraction?.normalized_source)) {
     throw new Error("finalized source manifest requires extraction.normalized_source");
@@ -896,11 +983,8 @@ function assertSourcePath(value) {
   }
 }
 
-export function buildSource(book) {
-  const bookDirectory = resolve(book);
-  const buildDirectory = join(bookDirectory, "book-build");
-  const manifestPath = join(buildDirectory, "source-manifest.json");
-  const spec = readJson(join(buildDirectory, "chapters.json"));
+function loadChaptersSpec(bookDirectory) {
+  const spec = readJson(join(bookDirectory, "book-build", "chapters.json"));
   const configuredSourceRoot = spec.source_root ?? spec.plibContent;
   if (!configuredSourceRoot) throw new Error("chapters.json requires source_root");
   if (!spec.frozen_at || Number.isNaN(Date.parse(spec.frozen_at))) {
@@ -941,12 +1025,12 @@ export function buildSource(book) {
     seenSlugs.add(chapter.slug);
     seenPortableSlugs.set(portableSlug, chapter.slug);
   }
+  return { spec, chapters };
+}
 
-  const skeleton = validatedManifest(manifestPath);
-  const meta = readJson(join(bookDirectory, "meta.json"));
-  validateSourceIdentity({ skeleton, spec, meta, chapters });
+function readNormalizedSourceFiles({ skeleton, spec, chapters }) {
   const candidateFiles = canonicalCandidateFiles(skeleton.candidates);
-  const sourceInput = canonicalDirectory(configuredSourceRoot, "source root");
+  const sourceInput = canonicalDirectory(spec.source_root ?? spec.plibContent, "source root");
   for (const { candidate, path } of candidateFiles) {
     const candidateBytes = readFileSync(path);
     verifyBytes(candidateBytes, candidate, `${candidate.id} candidate`);
@@ -962,20 +1046,17 @@ export function buildSource(book) {
   if (normalizedCorpus !== skeleton.extraction.normalized_source.corpus_sha256) {
     throw new Error("normalized source corpus_sha256 mismatch");
   }
+  return normalizedFiles;
+}
 
-  const sourceOutput = join(buildDirectory, "source-private");
-  const staging = mkdtempSync(join(buildDirectory, ".source-private-stage-"));
-  const transaction = mkdtempSync(join(buildDirectory, ".source-commit-"));
-  const backup = join(transaction, "source-private-backup");
-  const stagedManifest = join(transaction, "source-manifest.json");
-  let preserveTransaction = false;
-  try {
-    for (const sourceFile of normalizedFiles) {
-      const { chapter } = sourceFile;
-      const body = sourceFile.bytes.toString("utf8").trim();
-      if (!body) throw new Error(`empty chapter source: ${chapter.file}`);
-      const outputName = `${chapter.slug}.md`;
-      const markdown = `---
+function rebuildStagedUnits({ chapters, normalizedFiles, spec, stagingParent }) {
+  const staging = mkdtempSync(join(stagingParent, ".source-private-stage-"));
+  for (const sourceFile of normalizedFiles) {
+    const { chapter } = sourceFile;
+    const body = sourceFile.bytes.toString("utf8").trim();
+    if (!body) throw new Error(`empty chapter source: ${chapter.file}`);
+    const outputName = `${chapter.slug}.md`;
+    const markdown = `---
 title: ${JSON.stringify(chapter.title)}
 chapter_index: ${chapter.chapter_index}
 source_unit_id: ${JSON.stringify(chapter.source_unit_id)}
@@ -987,30 +1068,104 @@ volume: ${JSON.stringify(chapter.volume)}
 
 ${body}
 `;
-      writeFileSync(join(staging, outputName), markdown);
-      chapter.output = outputName;
+    writeFileSync(join(staging, outputName), markdown);
+    chapter.output = outputName;
+  }
+  const generated = generateManifest({
+    root: staging,
+    include: "*.md",
+    generatedAt: spec.frozen_at,
+  });
+  if (generated.file_count !== chapters.length) {
+    throw new Error(
+      `private source manifest count mismatch: expected ${chapters.length}, found ${generated.file_count}`,
+    );
+  }
+  generated.files = generated.files.map((file) => {
+    const chapter = chapters.find((candidate) => candidate.output === file.path);
+    return {
+      ...file,
+      classification: chapter.classification,
+      source_unit_id: chapter.source_unit_id,
+      candidate_id: chapter.candidate_id,
+      volume: chapter.volume,
+    };
+  });
+  return { staging, generated };
+}
+
+// Read-only finalization proof: rebuilds the finalized output from the
+// normalized source into a temporary directory outside the book, compares it
+// against the canonical manifest and the canonical committed bytes, and never
+// replaces or mutates any canonical artifact.
+export function verifyFinalizedSource({ book }) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const manifestPath = join(buildDirectory, "source-manifest.json");
+  const { spec, chapters } = loadChaptersSpec(bookDirectory);
+  const skeleton = validatedManifest(manifestPath);
+  if (skeleton.stage !== "finalized") {
+    throw new Error("verifyFinalizedSource requires a finalized source manifest");
+  }
+  const meta = readJson(join(bookDirectory, "meta.json"));
+  validateSourceIdentity({ skeleton, spec, meta, chapters });
+  const normalizedFiles = readNormalizedSourceFiles({ skeleton, spec, chapters });
+
+  const canonicalRoot = join(buildDirectory, "source-private");
+  const canonicalFiles = new Map(
+    (skeleton.files ?? []).map((file) => [file.path, file]),
+  );
+  const presentPaths = new Set(
+    readdirSync(canonicalRoot).filter((entry) => entry.endsWith(".md")),
+  );
+  if (presentPaths.size !== canonicalFiles.size) {
+    throw new Error(
+      `canonical source-private inventory mismatch: manifest lists ${canonicalFiles.size} files, found ${presentPaths.size}`,
+    );
+  }
+  for (const [path, expected] of canonicalFiles) {
+    if (!presentPaths.has(path)) {
+      throw new Error(`canonical source unit ${path} is missing`);
     }
-    const generated = generateManifest({
-      root: staging,
-      include: "*.md",
-      generatedAt: spec.frozen_at,
-    });
-    if (generated.file_count !== chapters.length) {
-      throw new Error(
-        `private source manifest count mismatch: expected ${chapters.length}, found ${generated.file_count}`,
-      );
-    }
+    const bytes = readFileSync(join(canonicalRoot, path));
+    verifyBytes(bytes, expected, `canonical source unit ${path}`);
+  }
+
+  const stagingParent = realpathSync(tmpdir());
+  const { staging, generated } = rebuildStagedUnits({ chapters, normalizedFiles, spec, stagingParent });
+  try {
+    generated.source_root = canonicalRoot;
+    assertDeterministicFinalizedRerun(skeleton, generated);
+    return {
+      stage: "finalized",
+      rebuiltIdentical: true,
+      corpus_sha256: skeleton.corpus_sha256,
+      file_count: skeleton.file_count,
+    };
+  } finally {
+    rmSync(staging, { recursive: true, force: true });
+  }
+}
+
+export function buildSource(book) {
+  const bookDirectory = resolve(book);
+  const buildDirectory = join(bookDirectory, "book-build");
+  const manifestPath = join(buildDirectory, "source-manifest.json");
+  const { spec, chapters } = loadChaptersSpec(bookDirectory);
+
+  const skeleton = validatedManifest(manifestPath);
+  const meta = readJson(join(bookDirectory, "meta.json"));
+  validateSourceIdentity({ skeleton, spec, meta, chapters });
+  const normalizedFiles = readNormalizedSourceFiles({ skeleton, spec, chapters });
+
+  const sourceOutput = join(buildDirectory, "source-private");
+  const transaction = mkdtempSync(join(buildDirectory, ".source-commit-"));
+  const backup = join(transaction, "source-private-backup");
+  const stagedManifest = join(transaction, "source-manifest.json");
+  let preserveTransaction = false;
+  const { staging, generated } = rebuildStagedUnits({ chapters, normalizedFiles, spec, stagingParent: buildDirectory });
+  try {
     generated.source_root = sourceOutput;
-    generated.files = generated.files.map((file) => {
-      const chapter = chapters.find((candidate) => candidate.output === file.path);
-      return {
-        ...file,
-        classification: chapter.classification,
-        source_unit_id: chapter.source_unit_id,
-        candidate_id: chapter.candidate_id,
-        volume: chapter.volume,
-      };
-    });
     if (skeleton.stage === "finalized") {
       assertDeterministicFinalizedRerun(skeleton, generated);
     }

@@ -4,6 +4,11 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isSafeAssetPath } from "./image-utils.mjs";
 import { trappedMathSpans } from "./math-validation.mjs";
+import { validateSchema } from "../booklib/schema-runtime.mjs";
+
+const SECTION_SCHEMA = JSON.parse(
+  readFileSync(new URL("./section-schema.json", import.meta.url), "utf8"),
+);
 
 const INLINE_LINK_RE = /\[\[([^\]]+)\]\]/g;
 const ATTRIBUTION_RE = /^.+,\s+on\s+.+$/;
@@ -352,12 +357,6 @@ function validateConcept(concept, context) {
 function validateThread(thread, context) {
   const { errors } = context;
   const location = `thread "${thread?.name ?? "<unnamed>"}"`;
-  const allowedStrands = new Set([
-    "quantum physics",
-    "Popperian epistemology",
-    "universal computation",
-    "Darwinian evolution",
-  ]);
   validateStableId(thread?.claim_id, "claim_id", location, errors, CLAIM_ID_RE);
   if (!THREAD_ROLES.has(thread?.decoder_role)) {
     errors.push(`${location}: decoder_role must be root, major, supporting, or leaf`);
@@ -370,15 +369,25 @@ function validateThread(thread, context) {
   } else {
     validateNoTrappedMath(thread.claim, `${location}: claim`, errors);
   }
+  // Strand vocabulary is book-scoped policy, never a shared universal enum.
+  // The shared contract validates shape; values are constrained only when the
+  // caller supplies the book's declared strand policy.
   if (thread?.strands !== undefined) {
     if (
       !Array.isArray(thread.strands) ||
       thread.strands.length === 0 ||
       new Set(thread.strands).size !== thread.strands.length ||
-      thread.strands.some((strand) => !allowedStrands.has(strand))
+      thread.strands.some((strand) => typeof strand !== "string" || strand.length === 0)
     ) {
       errors.push(
-        `${location}: thread strands must be a non-empty unique array of canonical strand names`,
+        `${location}: thread strands must be a non-empty unique array of strand names`,
+      );
+    } else if (
+      context.strandPolicy !== undefined &&
+      thread.strands.some((strand) => !context.strandPolicy.includes(strand))
+    ) {
+      errors.push(
+        `${location}: thread strands must belong to the book's declared strand policy`,
       );
     }
   }
@@ -580,6 +589,7 @@ export function validateSections({
   sectionDirectory,
   imageManifestPath,
   language,
+  strandPolicy,
 }) {
   const errors = [];
   const manifest = loadJson(manifestPath, errors);
@@ -613,12 +623,26 @@ export function validateSections({
     const filePath = join(sectionDirectory, file);
     const section = loadJson(filePath, errors);
     if (!section) continue;
+    const isSectionRecord =
+      typeof section === "object" &&
+      !Array.isArray(section) &&
+      ("concepts" in section || "threads" in section);
+    if (isSectionRecord) {
+      // The closed section contract executes for every file that claims to be
+      // a section record. Neighbors that carry neither collection (chapter
+      // descriptors, legacy array exports) are invisible to section
+      // validation and are classified by the migration importer instead.
+      for (const problem of validateSchema(section, SECTION_SCHEMA)) {
+        errors.push(`${file}: schema: ${problem}`);
+      }
+    }
     const context = {
       errors,
       manifestFiles,
       sourceRoot: manifest.source_root,
       imageManifestFiles,
       language,
+      strandPolicy,
     };
     for (const concept of section.concepts ?? []) {
       concepts.push(concept);

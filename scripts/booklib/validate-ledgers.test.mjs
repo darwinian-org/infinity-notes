@@ -101,12 +101,29 @@ function fixture() {
       }
     }],
     files: [
-      { source_unit_id: "unit-1", order: 1, path: "unit-1.md", classification: "substantive", candidate_id: "source-v1" },
-      { source_unit_id: "unit-2", order: 2, path: "unit-2.md", classification: "substantive", candidate_id: "source-v1" }
+      { source_unit_id: "unit-1", order: 1, path: "unit-1.md", chapter_index: 1, classification: "substantive", candidate_id: "source-v1" },
+      { source_unit_id: "unit-2", order: 2, path: "unit-2.md", chapter_index: 2, classification: "substantive", candidate_id: "source-v1" }
     ]
   };
   const sourceManifestPath = join(build, "source-manifest.json");
   const sourceManifestSha256 = writeJson(sourceManifestPath, sourceManifest);
+
+  writeJson(join(build, "chapters.json"), {
+    chapters: [
+      { chapter_index: 1, title: "Chapter One" },
+      { chapter_index: 2, title: "Chapter Two" }
+    ]
+  });
+  writeJson(join(build, "concept-inventory.json"), {
+    schema_version: 1,
+    presentation_id: "synthetic-large-book",
+    concepts: [{
+      name: "Synthetic mechanism",
+      definition: "The mechanism the fixture exercises end to end.",
+      why: "It anchors coverage, sections, and decoder acceptance.",
+      boundary: "It exists only inside the synthetic fixture."
+    }]
+  });
 
   const imageManifest = {
     schema_version: 1,
@@ -468,6 +485,79 @@ test("accepts a complete large-book release fixture", (t) => {
   assert.equal(report.status, "passed");
   assert.equal(report.mode, "release");
   assert.match(report.fingerprints.source_manifest_sha256, HASH);
+});
+
+test("runtime validation executes the closed ledger schemas", (t) => {
+  const cases = [
+    ["unknown top-level ledger field", (f) => {
+      const coverage = f.read("coverage-ledger.json");
+      coverage.unexpected_top_level = true;
+      f.write("coverage-ledger.json", coverage);
+    }, /coverage-ledger\.json: schema: .*additional property/i],
+    ["unknown nested ledger field", (f) => {
+      const claims = f.read("claim-ledger.json");
+      claims.claims[0].secret_extra = "injected";
+      f.write("claim-ledger.json", claims);
+    }, /claim-ledger\.json: schema: .*additional property/i],
+    ["unknown welcome field", (f) => {
+      const config = f.read("book-config.json");
+      config.welcome.surprise = true;
+      f.write("book-config.json", config);
+    }, /book-config\.json: schema: .*additional property/i],
+  ];
+  for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
+});
+
+test("ledger boundary reconciles concept inventory and chapter-map evidence", (t) => {
+  const cases = [
+    ["missing concept inventory in release", (f) => {
+      rmSync(join(f.build, "concept-inventory.json"));
+    }, /concept-inventory\.json: required/i],
+    ["unconsumed inventory concept", (f) => {
+      const inventory = f.read("concept-inventory.json");
+      inventory.concepts.push({
+        name: "Phantom Concept",
+        definition: "Never mapped.",
+        why: "Never planned.",
+        boundary: "Never reconciled."
+      });
+      f.write("concept-inventory.json", inventory);
+    }, /concept-inventory\.json: .*Phantom Concept.*not reconciled/i],
+    ["missing chapter-map evidence in release", (f) => {
+      rmSync(join(f.build, "chapters.json"));
+    }, /chapters\.json: required/i],
+    ["stale chapter-map evidence", (f) => {
+      const chapters = f.read("chapters.json");
+      chapters.chapters = chapters.chapters.filter((chapter) => chapter.chapter_index !== 2);
+      f.write("chapters.json", chapters);
+    }, /chapters\.json: .*chapter 2/i],
+  ];
+  for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
+});
+
+test("books without chapter indexes need no chapter-map evidence", () => {
+  const f = fixture();
+  rmSync(join(f.build, "chapters.json"));
+  const manifest = f.read("source-manifest.json");
+  for (const file of manifest.files) delete file.chapter_index;
+  const manifestHash = f.write("source-manifest.json", manifest);
+  for (const name of [
+    "source-unit-map.json",
+    "coverage-ledger.json",
+    "claim-ledger.json",
+    "thread-skeleton.json",
+    "visual-inventory.json"
+  ]) {
+    const artifact = f.read(name);
+    artifact.source_manifest_sha256 = manifestHash;
+    f.write(name, artifact);
+  }
+  const profile = f.read("book-profile.json");
+  profile.source_manifest_sha256 = manifestHash;
+  f.write("book-profile.json", profile);
+  f.refreshProfileBindings();
+  const result = run(f.book);
+  assert.equal(result.status, 0, result.stderr);
 });
 
 test("release requires completed legacy handoff state when a handoff record exists", (t) => {

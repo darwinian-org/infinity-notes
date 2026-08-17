@@ -2,7 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Infinity Notes source-grounded section",
   "type": "object",
-  "required": ["concepts", "threads"],
+  "additionalProperties": false,
+  "anyOf": [
+    { "required": ["concepts"] },
+    { "required": ["threads"] }
+  ],
   "properties": {
     "concepts": {
       "type": "array",
@@ -20,6 +24,7 @@
   "$defs": {
     "evidence": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["file", "chapter_index", "section"],
       "properties": {
         "file": { "type": "string", "minLength": 1 },
@@ -29,11 +34,15 @@
         "quote_sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
-        }
+        },
+        "section_is_literal": { "type": "boolean" },
+        "quote_selection": { "type": "string", "minLength": 1 },
+        "quote_selection_anchor": { "type": "string", "minLength": 1 }
       }
     },
     "example": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "label",
         "setup",
@@ -143,6 +152,7 @@
     },
     "concept": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "concept_id",
         "decoder_role",
@@ -165,9 +175,16 @@
         "snippet": { "type": "string", "minLength": 1 },
         "definition": { "type": "string", "minLength": 1 },
         "operation": { "type": "string", "minLength": 1 },
+        "synthesis": { "type": "string", "minLength": 1 },
+        "why_it_matters": { "type": "string", "minLength": 1 },
+        "why": { "type": "string", "minLength": 1 },
+        "boundary": { "type": "string", "minLength": 1 },
+        "source_units": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
         "boundaries": {
           "type": "array",
-          "minItems": 1,
           "items": { "$ref": "#/$defs/boundary" }
         },
         "key_examples": {
@@ -193,6 +210,7 @@
     },
     "point": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "kind",
         "label",
@@ -222,11 +240,14 @@
         "text": { "type": "string", "minLength": 1 },
         "quote": { "type": "string" },
         "chapter_ref": { "type": "string", "minLength": 1 },
+        "authored": { "$ref": "#/$defs/localizedText" },
+        "editorial_review": { "type": "string", "minLength": 1 },
         "source": { "$ref": "#/$defs/evidence" }
       }
     },
     "thread": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "claim_id",
         "decoder_role",
@@ -253,19 +274,23 @@
         "snippet": { "type": "string", "minLength": 1 },
         "question": { "type": "string", "minLength": 1 },
         "claim": { "type": "string", "minLength": 1 },
-        "parent": { "type": "string", "minLength": 1 },
+        "parent": {
+          "anyOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "display_titles": { "$ref": "#/$defs/localizedText" },
+        "editorial_boundary": { "$ref": "#/$defs/localizedText" },
         "strands": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": {
-            "enum": [
-              "quantum physics",
-              "Popperian epistemology",
-              "universal computation",
-              "Darwinian evolution"
-            ]
-          }
+          "items": { "type": "string", "minLength": 1 }
         },
         "points": {
           "type": "array",

@@ -2,7 +2,7 @@
 
 **Issue:** CL-21 (repository migration)
 **Started:** 2026-08-16
-**Status:** In progress — Task 1 complete
+**Status:** In progress — Tasks 1–2 complete
 **Plan:** `.ai/tasks/cl0021_infinity_notes_bookops_repo_migration_task_plan.md`
 **Architecture:** `.ai/analyses/cl0021_infinity_notes_bookops_target_architecture.md`
 
@@ -115,3 +115,63 @@ Excluded (must not change): `packages/infinity-notes-skills/**`,
 source bytes were read (metadata/manifest/handoff/catalog fields only), and
 with a clean tree there are no unattributed changes overlapping the owned
 paths.
+
+## Task 2: Executable schemas and source-stage predicates (2026-08-17)
+
+Red → green increments, all verified:
+
+1. **Ledger schemas execute at runtime.** New dependency-free executor
+   `scripts/booklib/schema-runtime.mjs` (closed JSON-Schema subset used by
+   the repository's schemas); `validate-ledgers.mjs` now runs every loaded
+   artifact against its exact `ledger-schema.json` definition (and
+   `book-config.json`'s welcome object against `approvedWelcome`).
+   Unknown top-level/nested/welcome fields are rejected.
+2. **Section schema closed and executed.** `section-schema.json` was brought
+   up to date with the real evolved vocabulary measured across the corpus
+   (`synthesis`, `why_it_matters`, `why`, `boundary`, `source_units`,
+   `children`, `display_titles`, `editorial_boundary`, `authored`,
+   `editorial_review`, `section_is_literal`, `quote_selection`,
+   `quote_selection_anchor`; `parent` nullable; `boundaries` may be empty —
+   superagency/total-freedom are green with empty boundaries), then closed
+   with `additionalProperties: false` at root/concept/thread/point/evidence
+   and executed inside `validateSections`. Section-record files are those
+   with `concepts` and/or `threads`; inert neighbors (chapter descriptors,
+   legacy array exports) remain invisible to section validation and are
+   left to migration classification.
+3. **Universal strand vocabulary removed.** The hard-coded four-strand enum
+   in `validate-sections.mjs` and `section-schema.json` was replaced by
+   shape validation plus an injected book-scoped `strandPolicy` parameter;
+   a foreign strand value now passes shared validation and fails only
+   against a declared policy.
+4. **Ledger boundary reconciliation.** `validateLedgers` now reconciles
+   `concept-inventory.json` (every planned concept consumed by the coverage
+   ledger; required in release mode) and `chapters.json` (exact bidirectional
+   chapter-index coverage of the source manifest; required in release mode
+   only when the manifest declares chapter indexes — thinking-in-bets has
+   none). Corpus probes: 57/58 inventories reconcile (true defect surfaced:
+   `how-to-solve-it` concept "Unknown" unconsumed); 63/63 chapter maps
+   reconcile both directions.
+5. **Source-stage predicates exported.** `build-source.mjs` now exports
+   `validatePreExtraction` (metadata-only; rejects byte-derived fields;
+   proven by a throwing-reader sentinel to never touch source bytes),
+   `validateExtraction` (candidate + normalized-unit byte verification
+   through injected readers; tool/rules/review evidence; complete
+   candidate/unit coverage), and `verifyFinalizedSource` (rebuilds into a
+   temporary directory outside the book, compares canonical inventory
+   bytes, and never replaces canonical output — tamper detection proven).
+   `buildSource` was refactored to compose the same shared steps
+   (`loadChaptersSpec`, `readNormalizedSourceFiles`, `rebuildStagedUnits`)
+   with unchanged commit semantics.
+
+Fresh suite results (2026-08-17):
+
+- `pnpm test:booklib`: 269 pass / 0 fail (was 254; +5 build-source predicate
+  tests, +4 ledger schema tests, +6 reconciliation/conditional tests).
+- `pnpm test:book-ledgers`: 76 pass / 0 fail (was 66).
+- `pnpm test:book-rewrite`: 189 pass / 0 fail (was 187).
+- `pnpm verify`: green.
+
+**Gate 2:** Closed ledger/section schemas execute at runtime with the real
+corpus vocabulary, every staged source boundary (pre-extraction,
+extraction_validated, finalized) has one canonical read-only predicate, and
+authorization failure is proven to occur before any prohibited byte access.
