@@ -447,3 +447,31 @@ skill/Card/Worker revision plan gated on Gate 20.
 
 **Gate 11:** A replacement can resume from the last proven transition
 without trusting transcripts or overwriting unexplained newer valid work.
+
+## Task 12: Foreground coordinator and deterministic tick (2026-08-18)
+
+- `coordinator/tick.ts`: one deterministic tick as a pure ordering shell
+  over injected effects — replay committed operations, inspect ownership
+  and processes, fence or recover ambiguity, verify settled attempts, renew
+  exact leases, derive the ready queue, dispatch authorized work, regenerate
+  projections. Mutation stops (read-only continuation) on two live
+  coordinators or an ambiguous prior writer. Ticks are idempotent when
+  nothing external changed; a crash after any phase resumes from committed
+  events (fault-tested mid-tick).
+- `coordinator/reconcile.ts`: runtime reconciliation replays journaled
+  operations, removes orphan temp aliases recursively, completes or
+  quarantines incomplete checkpoints by operation id, and verifies every
+  event chain — read-only toward editorial workspaces.
+- `coordinator/run.ts`: the foreground run loop acquires ownership, heartbe
+  beats with expiry (never expiry-alone takeover), runs ticks until signal
+  abort or stop, and always releases ownership; one-shot mutation is refused
+  while a live coordinator owns the store. Foreground-only: no daemon, no
+  network service, no hidden inbox.
+- Rehearsals: real child-process restart (a child holding ownership dies;
+  the restarted coordinator takes over and ticks), signal abort with clean
+  release, second-live-coordinator refusal.
+- Focused suite: 84/84 tests green (16 files).
+
+**Gate 12:** One foreground process owns mutation, deterministic ticks
+reconcile after crash, and no one-shot command can mutate around a live
+coordinator.
