@@ -258,3 +258,29 @@ generation; a re-render invalidates prior acceptance.
 
 **Gate 4:** Read-only commands make no writes, and no mutation can occur
 outside a verified ignored owner-only root.
+
+## Task 5: Record contracts, fingerprints, and durable storage (2026-08-17)
+
+- `src/domain/contracts.ts`: closed declarative contracts for all fifteen
+  authoritative record shapes (local/external registry, batch, event, gate
+  observation, gate acceptance, attempt, epoch allocation/head, lease,
+  blocker, checkpoint, handoff v2, migration, view). Rejects unknown schema
+  versions/kinds/fields, malformed hashes and timestamps, unsafe paths,
+  duplicate set members, and fabricated non-applicable fields.
+- `src/evidence/fingerprint.ts`: locale-independent canonical JSON
+  (code-point ordering) plus file and artifact fingerprints over an exact
+  declared path set with duplicate, Unicode/case-fold alias, symlink,
+  hardlink-alias, traversal, and changed-during-hash rejection.
+- `src/filesystem/durable-fs.ts`: three distinct primitives — staged-then-
+  linked `exclusiveCreateRecord`, hard-link `publishNoClobber` (fails
+  closed when link semantics are unavailable; never rename/copy), and
+  `atomicReplaceRecord` for replaceable projections — each with file+dir
+  fsync and exact read-back verification. Six injected fault points prove
+  pre-publication failures leave no final path while post-publication
+  failures leave complete-but-unverified records; orphan temporary aliases
+  from the link/unlink crash window are recognized and reconciled to link
+  count one, with suspicious temporaries surfaced, never deleted.
+- Focused suite: 32/32 tests green (5 files).
+
+**Gate 5:** Every authoritative record has a fail-closed contract, and
+injected write failures never produce a trusted partial final record.

@@ -1,0 +1,408 @@
+// Closed record contracts for every authoritative BookOps record shape.
+// Unknown schema versions, unknown fields, duplicate set members, unsafe
+// paths, fabricated non-applicable fields, invalid timestamps, and malformed
+// hashes are rejected before any record is trusted.
+import { contractViolation } from "./errors.ts";
+import { canonicalJson } from "../evidence/fingerprint.ts";
+
+const SHA256 = /^[a-f0-9]{64}$/;
+const RELATIVE_PATH = /^(?!\/)(?!\.\.(?:\/|$))(?:[\w.\-]+\/)*[\w.\-]+$/;
+const ISO8601 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+type FieldType =
+  | "string"
+  | "nonblank"
+  | "integer"
+  | "boolean"
+  | "iso8601"
+  | "sha256"
+  | "relative-path"
+  | "record"
+  | "array"
+  | "enum";
+
+interface FieldSpec {
+  type: FieldType;
+  nullable?: boolean;
+  values?: string[];
+  items?: FieldSpec;
+  fields?: Record<string, FieldSpec>;
+  closed?: boolean;
+  unique?: boolean;
+}
+
+export interface RecordContract {
+  kind: string;
+  schemaVersion: number;
+  fields: Record<string, FieldSpec>;
+}
+
+function nonBlank(value: unknown): boolean {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function validateField(value: unknown, spec: FieldSpec, label: string, errors: string[]): void {
+  if (value === null) {
+    if (spec.nullable) return;
+    errors.push(`${label} must not be null`);
+    return;
+  }
+  switch (spec.type) {
+    case "string":
+      if (typeof value !== "string") errors.push(`${label} must be a string`);
+      return;
+    case "nonblank":
+      if (!nonBlank(value)) errors.push(`${label} must be a non-blank string`);
+      return;
+    case "integer":
+      if (typeof value !== "number" || !Number.isSafeInteger(value)) errors.push(`${label} must be a safe integer`);
+      return;
+    case "boolean":
+      if (typeof value !== "boolean") errors.push(`${label} must be a boolean`);
+      return;
+    case "iso8601":
+      if (typeof value !== "string" || !ISO8601.test(value) || Number.isNaN(Date.parse(value))) {
+        errors.push(`${label} must be an ISO-8601 timestamp`);
+      }
+      return;
+    case "sha256":
+      if (typeof value !== "string" || !SHA256.test(value)) errors.push(`${label} must be a lowercase sha256 digest`);
+      return;
+    case "relative-path":
+      if (typeof value !== "string" || !RELATIVE_PATH.test(value)) errors.push(`${label} must be a safe relative path`);
+      return;
+    case "enum":
+      if (!spec.values?.includes(String(value))) errors.push(`${label} must be one of ${spec.values?.join("|")}`);
+      return;
+    case "record": {
+      if (typeof value !== "object" || value === null || Array.isArray(value)) {
+        errors.push(`${label} must be an object`);
+        return;
+      }
+      const fields = spec.fields ?? {};
+      for (const [name, sub] of Object.entries(fields)) {
+        if (name in value) validateField((value as Record<string, unknown>)[name], sub, `${label}.${name}`, errors);
+        else if (!sub.nullable) errors.push(`${label}.${name} is required`);
+      }
+      if (spec.closed !== false) {
+        for (const key of Object.keys(value)) {
+          if (!(key in fields)) errors.push(`${label}.${key} is not an allowed field`);
+        }
+      }
+      return;
+    }
+    case "array": {
+      if (!Array.isArray(value)) {
+        errors.push(`${label} must be an array`);
+        return;
+      }
+      const seen = new Set<string>();
+      value.forEach((item, index) => {
+        if (spec.unique) {
+          const key = canonicalJson(item);
+          if (seen.has(key)) {
+            errors.push(`${label} contains duplicate members`);
+            return;
+          }
+          seen.add(key);
+        }
+        validateField(item, spec.items ?? {type: "string"}, `${label}[${index}]`, errors);
+      });
+      return;
+    }
+  }
+}
+
+export function validateRecord(value: unknown, contract: RecordContract): void {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw contractViolation(`${contract.kind} must be a JSON object`);
+  }
+  const record = value as Record<string, unknown>;
+  const errors: string[] = [];
+  if (record.schema_version !== contract.schemaVersion) {
+    errors.push(`${contract.kind}.schema_version must be exact numeric ${contract.schemaVersion}`);
+  }
+  if (record.kind !== contract.kind) {
+    errors.push(`${contract.kind}.kind must be exactly ${contract.kind}`);
+  }
+  for (const [name, spec] of Object.entries(contract.fields)) {
+    if (name in record) {
+      validateField(record[name], spec, `${contract.kind}.${name}`, errors);
+    } else if (!spec.nullable) {
+      errors.push(`${contract.kind}.${name} is required`);
+    }
+  }
+  for (const key of Object.keys(record)) {
+    if (key !== "schema_version" && key !== "kind" && !(key in contract.fields)) {
+      errors.push(`${contract.kind}.${key} is not an allowed field`);
+    }
+  }
+  if (errors.length > 0) {
+    throw contractViolation(`${contract.kind} failed its contract:\n- ${errors.join("\n- ")}`);
+  }
+}
+
+const processIdentity: FieldSpec = {
+  type: "record",
+  fields: {
+    agent_session_id: {type: "nonblank"},
+    pane_id: {type: "nonblank"},
+    terminal_id: {type: "nonblank"},
+    state_change_sequence: {type: "integer"},
+    pane_revision: {type: "integer"},
+    pid: {type: "integer"},
+    process_started_at: {type: "iso8601"},
+  },
+  nullable: true,
+};
+
+const approvalLike: FieldSpec = {
+  type: "record",
+  fields: {
+    reviewer_identity: {type: "nonblank"},
+    reviewed_at: {type: "iso8601"},
+    rationale: {type: "nonblank"},
+  },
+};
+
+export const LOCAL_REGISTRY: RecordContract = {
+  kind: "registry/book/local",
+  schemaVersion: 1,
+  fields: {
+    presentation_id: {type: "nonblank"},
+    workspace_root: {type: "relative-path"},
+    source_manifest_sha256: {type: "sha256", nullable: true},
+    registered_at: {type: "iso8601"},
+    status: {type: "enum", values: ["active", "paused", "retired"]},
+    status_reason: {type: "nonblank"},
+  },
+};
+
+export const EXTERNAL_REGISTRY: RecordContract = {
+  kind: "registry/external",
+  schemaVersion: 1,
+  fields: {
+    presentation_id: {type: "nonblank"},
+    remote_catalog_sha256: {type: "sha256"},
+    observed_at: {type: "iso8601"},
+    disposition: {type: "enum", values: ["external-only", "excluded"]},
+    disposition_rationale: {type: "nonblank"},
+    retention: {type: "enum", values: ["keep", "review"]},
+  },
+};
+
+export const BATCH: RecordContract = {
+  kind: "batch",
+  schemaVersion: 1,
+  fields: {
+    batch_id: {type: "nonblank"},
+    created_at: {type: "iso8601"},
+    author_slots: {type: "integer"},
+    flex_verifier_slots: {type: "integer"},
+    no_worktrees: {type: "boolean"},
+    status: {type: "enum", values: ["open", "closed"]},
+    immutable_since: {type: "iso8601", nullable: true},
+    presentations: {type: "array", unique: true, items: {type: "nonblank"}},
+  },
+};
+
+export const EVENT: RecordContract = {
+  kind: "event",
+  schemaVersion: 1,
+  fields: {
+    event_id: {type: "sha256"},
+    scope_id: {type: "nonblank"},
+    predecessor_id: {type: "sha256", nullable: true},
+    predecessor_sha256: {type: "sha256", nullable: true},
+    payload_type: {type: "nonblank"},
+    payload: {type: "record", closed: false, fields: {}},
+    recorded_at: {type: "iso8601"},
+  },
+};
+
+export const GATE_OBSERVATION: RecordContract = {
+  kind: "observation/gate",
+  schemaVersion: 1,
+  fields: {
+    observation_id: {type: "sha256"},
+    presentation_id: {type: "nonblank"},
+    gate_id: {type: "nonblank"},
+    canonical_workspace: {type: "relative-path"},
+    artifact_fingerprint: {type: "sha256"},
+    validator_bundle_fingerprint: {type: "sha256"},
+    execution_environment_fingerprint: {type: "sha256"},
+    authority_bindings_fingerprint: {type: "sha256"},
+    external_state_fingerprint: {type: "sha256", nullable: true},
+    checked_at: {type: "iso8601"},
+    valid_until: {type: "iso8601", nullable: true},
+    status: {type: "enum", values: ["passed", "failed"]},
+    findings: {type: "array", items: {type: "record", closed: false, fields: {}}},
+  },
+};
+
+export const GATE_ACCEPTANCE: RecordContract = {
+  kind: "acceptance/gate",
+  schemaVersion: 1,
+  fields: {
+    observation_id: {type: "sha256"},
+    coordinator_instance_id: {type: "nonblank"},
+    batch_id: {type: "nonblank"},
+    presentation_id: {type: "nonblank"},
+    attempt_id: {type: "nonblank"},
+    epoch: {type: "integer"},
+    fencing_token_sha256: {type: "sha256"},
+    accepted_at: {type: "iso8601"},
+  },
+};
+
+export const ATTEMPT: RecordContract = {
+  kind: "attempt",
+  schemaVersion: 1,
+  fields: {
+    attempt_id: {type: "nonblank"},
+    resource_id: {type: "nonblank"},
+    batch_id: {type: "nonblank"},
+    presentation_id: {type: "nonblank", nullable: true},
+    purpose: {type: "nonblank"},
+    state: {type: "enum", values: ["allocated", "verified", "settled", "quarantined"]},
+    created_at: {type: "iso8601"},
+    settled_at: {type: "iso8601", nullable: true},
+  },
+};
+
+export const EPOCH_ALLOCATION: RecordContract = {
+  kind: "epoch/allocation",
+  schemaVersion: 1,
+  fields: {
+    resource_id: {type: "nonblank"},
+    epoch: {type: "integer"},
+    attempt_id: {type: "nonblank"},
+    allocated_at: {type: "iso8601"},
+  },
+};
+
+export const EPOCH_HEAD: RecordContract = {
+  kind: "epoch/head",
+  schemaVersion: 1,
+  fields: {
+    resource_id: {type: "nonblank"},
+    epoch: {type: "integer"},
+  },
+};
+
+export const LEASE: RecordContract = {
+  kind: "lease",
+  schemaVersion: 1,
+  fields: {
+    resource_id: {type: "nonblank"},
+    batch_id: {type: "nonblank"},
+    presentation_id: {type: "nonblank", nullable: true},
+    attempt_id: {type: "nonblank"},
+    epoch: {type: "integer"},
+    fencing_token_sha256: {type: "sha256"},
+    coordinator_instance_id: {type: "nonblank"},
+    herdr: processIdentity,
+    milestone: {type: "nonblank", nullable: true},
+    allowed_root: {type: "relative-path"},
+    acquired_at: {type: "iso8601"},
+    expires_at: {type: "iso8601"},
+  },
+};
+
+export const BLOCKER: RecordContract = {
+  kind: "blocker",
+  schemaVersion: 1,
+  fields: {
+    blocker_id: {type: "nonblank"},
+    presentation_id: {type: "nonblank", nullable: true},
+    resource_id: {type: "nonblank"},
+    resolver_class: {type: "nonblank"},
+    reason: {type: "nonblank"},
+    unblock_evidence_sha256: {type: "sha256"},
+    created_at: {type: "iso8601"},
+    lease_retained: {type: "boolean"},
+  },
+};
+
+export const CHECKPOINT: RecordContract = {
+  kind: "checkpoint",
+  schemaVersion: 1,
+  fields: {
+    checkpoint_id: {type: "sha256"},
+    presentation_id: {type: "nonblank"},
+    stage: {type: "nonblank"},
+    restorable: {type: "boolean"},
+    paths: {type: "array", unique: true, items: {type: "relative-path"}},
+    files_manifest_sha256: {type: "sha256"},
+    created_at: {type: "iso8601"},
+  },
+};
+
+export const HANDOFF: RecordContract = {
+  kind: "handoff",
+  schemaVersion: 2,
+  fields: {
+    presentation_id: {type: "nonblank"},
+    workspace_root: {type: "relative-path"},
+    artifact_fingerprint: {type: "sha256"},
+    milestone: {type: "nonblank"},
+    gate_observations: {type: "array", unique: true, items: {type: "sha256"}},
+    acceptance_event_ids: {type: "array", unique: true, items: {type: "sha256"}},
+    checkpoint_id: {type: "sha256", nullable: true},
+    batch_id: {type: "nonblank"},
+    attempt_id: {type: "nonblank"},
+    epoch: {type: "integer"},
+    blockers: {type: "array", unique: true, items: {type: "nonblank"}},
+    next_transition: {type: "nonblank"},
+    decoder_binding_sha256: {type: "sha256", nullable: true},
+    publication_reference: {type: "record", nullable: true, fields: {
+      release_id: {type: "nonblank"},
+      closure_sha256: {type: "sha256"},
+    }},
+    implementation_version: {type: "nonblank"},
+    generated_at: {type: "iso8601"},
+  },
+};
+
+export const MIGRATION: RecordContract = {
+  kind: "migration",
+  schemaVersion: 1,
+  fields: {
+    migration_id: {type: "nonblank"},
+    proposal_sha256: {type: "sha256"},
+    seed_sha256: {type: "sha256"},
+    applied_at: {type: "iso8601"},
+    created_record_count: {type: "integer"},
+    blocker_count: {type: "integer"},
+    event_heads: {type: "record", closed: false, fields: {}},
+    approval: approvalLike,
+  },
+};
+
+export const VIEW: RecordContract = {
+  kind: "view",
+  schemaVersion: 1,
+  fields: {
+    view_id: {type: "nonblank"},
+    content_sha256: {type: "sha256"},
+    generated_at: {type: "iso8601"},
+  },
+};
+
+export const RECORD_CONTRACTS: Record<string, RecordContract> = {
+  [LOCAL_REGISTRY.kind]: LOCAL_REGISTRY,
+  [EXTERNAL_REGISTRY.kind]: EXTERNAL_REGISTRY,
+  [BATCH.kind]: BATCH,
+  [EVENT.kind]: EVENT,
+  [GATE_OBSERVATION.kind]: GATE_OBSERVATION,
+  [GATE_ACCEPTANCE.kind]: GATE_ACCEPTANCE,
+  [ATTEMPT.kind]: ATTEMPT,
+  [EPOCH_ALLOCATION.kind]: EPOCH_ALLOCATION,
+  [EPOCH_HEAD.kind]: EPOCH_HEAD,
+  [LEASE.kind]: LEASE,
+  [BLOCKER.kind]: BLOCKER,
+  [CHECKPOINT.kind]: CHECKPOINT,
+  [HANDOFF.kind]: HANDOFF,
+  [MIGRATION.kind]: MIGRATION,
+  [VIEW.kind]: VIEW,
+};
