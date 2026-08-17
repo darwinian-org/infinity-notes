@@ -475,3 +475,42 @@ without trusting transcripts or overwriting unexplained newer valid work.
 **Gate 12:** One foreground process owns mutation, deterministic ticks
 reconcile after crash, and no one-shot command can mutate around a live
 coordinator.
+
+## Task 13: HerdR adapter and five-slot scheduler (2026-08-18)
+
+- `integrations/herdr/contracts.ts`: the supported 0.8.0/protocol-19/
+  schema-1 tuple is asserted on every snapshot — mismatches refuse rather
+  than guess. State model: idle/done are settled-awaiting-verification
+  (never editorial claims), unknown preserves the lease, missing panes are
+  suspect until fenced, stalls are unchanged state-change sequences on
+  working panes.
+- `integrations/herdr/client.ts`: injected-executor client; snapshots parse
+  offline but every control operation (send-keys, new-pane) requires
+  HERDR_ENV=1 so planning can never mutate a live fleet.
+- `integrations/herdr/identity.ts`: composite pane identity (session,
+  pane/terminal, state-change sequence, pane revision, PID, OS start) —
+  snapshot state alone can never establish exit or adoptability; adoption
+  requires exact identity agreement (tested against stale revisions and
+  PID reuse). Verified Codex launch args (gpt-5.6-sol, medium,
+  workspace-write, never) and the reviewed-named-session requirement.
+- `coordinator/scheduler.ts`: ready queue over eligibility, priority,
+  retries, resource conflicts (book leases, serialized shared
+  platform/curation), checkpoint restorability, and verifier capacity; four
+  author slots + one flex/verifier; capacity changes require a successor
+  batch (active manifests are never revised in place).
+- `coordinator/prompts.ts`: bounded prompts carrying canonical root, target
+  milestone, attempt/epoch/token assertions, canonical commands,
+  authorization boundaries, prohibited paths, and the structured completion
+  report; hygiene checks reject private source paths, reviewer identities,
+  and credentials.
+- Lifecycle rehearsals use a scripted executor: start → working → stall →
+  settled → verification; unknown/missing handling; adoption identity
+  strictness; canary refusal without HERDR_ENV plus a reviewed session
+  name. The live isolated canary remains opt-in and deferred to Task 17
+  pending an operator-confirmed session name.
+- Focused suite: 103/103 tests green (19 files).
+
+**Gate 13:** The scheduler can manage four authors plus a flex/verifier
+while HerdR remains a version-pinned liveness/process-identity sensor
+rather than an editorial database, and adoption requires the exact live
+process identity.
