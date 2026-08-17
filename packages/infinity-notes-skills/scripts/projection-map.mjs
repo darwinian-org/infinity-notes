@@ -14,23 +14,13 @@ export const MODERN_PROJECT_SKILLS = [
   "publish-infinity-notes-book",
 ];
 
+// The package owns only the .agents/skills projection. drwn owns .claude
+// and .codex materialization; the package never writes those paths.
 export const projectProjections = [
   {
     name: "agents",
     sourceRoot: resolve(packageRoot, "skills"),
     targetRoot: resolve(repositoryRoot, ".agents", "skills"),
-    skills: MODERN_PROJECT_SKILLS,
-  },
-  {
-    name: "claude",
-    sourceRoot: resolve(packageRoot, "skills"),
-    targetRoot: resolve(repositoryRoot, ".claude", "skills"),
-    skills: MODERN_PROJECT_SKILLS,
-  },
-  {
-    name: "codex",
-    sourceRoot: resolve(packageRoot, "skills"),
-    targetRoot: resolve(repositoryRoot, ".codex", "skills"),
     skills: MODERN_PROJECT_SKILLS,
   },
 ];

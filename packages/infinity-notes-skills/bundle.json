@@ -6,31 +6,6 @@
   "description": "Agent skills for creating, authoring, and deploying Infinity Notes projects and books.",
   "skills": [
     {
-      "name": "scaffold-platform",
-      "scope": "shared",
-      "path": "skills/scaffold-platform"
-    },
-    {
-      "name": "create-book",
-      "scope": "shared",
-      "path": "skills/create-book"
-    },
-    {
-      "name": "author-notes",
-      "scope": "shared",
-      "path": "skills/author-notes"
-    },
-    {
-      "name": "deploy-book",
-      "scope": "shared",
-      "path": "skills/deploy-book"
-    },
-    {
-      "name": "capture-epub",
-      "scope": "shared",
-      "path": "skills/capture-epub"
-    },
-    {
       "name": "setup-infinity-notes-project",
       "scope": "shared",
       "path": "skills/setup-infinity-notes-project"
