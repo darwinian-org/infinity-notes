@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "algorithms-to-live-by",
+  "cluster": "decisions",
+  "essence": "source-grounded map of how computer science reframes human decisions as problems of limited time, information, memory, attention, and coordination—yie",
+  "synthesis": "A source-grounded map of how computer science reframes human decisions as problems of limited time, information, memory, attention, and coordination—yielding useful procedures while making their assumptions and limits explicit.",
+  "year": "2016",
+  "kindred": [
+    "material-world",
+    "the-price-of-tomorrow",
+    "range",
+    "thinking-in-systems"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "the-art-of-thinking-clearly",
+  "cluster": "decisions",
+  "essence": "Recurrent cognitive errors turn quick judgment into systematic mistake when biased evidence, causal stories, and incentives go unexamined.",
+  "synthesis": "Rolf Dobelli catalogues the decision traps that repeat across evidence gathering, causal reasoning, probability intuition, identity defense, and attention allocation, showing how each error becomes durable when the conditions that produce it go unnamed.",
+  "year": "2013",
+  "kindred": [
+    "noise",
+    "thinking-in-bets",
+    "thinking-in-systems",
+    "great-mental-models"
+  ]
+}

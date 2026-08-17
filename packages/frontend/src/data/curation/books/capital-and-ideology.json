@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "capital-and-ideology",
+  "cluster": "coordination",
+  "essence": "Every inequality regime depends on a story that explains why its arrangements are just.",
+  "synthesis": "Thomas Piketty compares the ideologies and institutions that have organized property, status, borders, and inequality across centuries. Because these regimes are politically constructed rather than natural, societies can redesign ownership, taxation, education, and transnational cooperation.",
+  "year": "2020",
+  "kindred": [
+    "capital",
+    "market-design",
+    "square-and-tower",
+    "mystery-of-capital",
+    "the-land-trap",
+    "hegels-world-revolutions",
+    "basic-writings-of-john-stuart-mill",
+    "what-is-power",
+    "debt-the-first-5000-years"
+  ]
+}

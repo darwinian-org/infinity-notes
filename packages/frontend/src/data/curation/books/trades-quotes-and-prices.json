@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "trades-quotes-and-prices",
+  "cluster": "value",
+  "essence": "Market prices emerge from the mechanical interaction of order flow, queues, and impact — not from fundamentals or efficiency.",
+  "synthesis": "Bouchaud and collaborators build a physics-informed theory of how the limit-order book, metaorder splitting, and the square-root law of impact determine prices, showing that real markets are far from the frictionless equilibrium of textbook finance.",
+  "year": "2018",
+  "kindred": [
+    "price-wars",
+    "the-art-of-war",
+    "mastery",
+    "thinking-in-systems"
+  ]
+}

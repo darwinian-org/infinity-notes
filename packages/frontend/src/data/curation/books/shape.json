@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "shape",
+  "cluster": "understand-communicate",
+  "essence": "Geometry begins when we decide which relations must remain unchanged.",
+  "synthesis": "Jordan Ellenberg treats geometry as a discipline of chosen invariants. Proof, topology, random walks, optimization, semantic maps, epidemics, networks, and districting become related ways to preserve the right structure—while staying honest about what each representation leaves out.",
+  "year": "2021",
+  "kindred": [
+    "surfaces-and-essences",
+    "godel-escher-bach",
+    "uncountable",
+    "great-mental-models",
+    "ways-of-seeing",
+    "the-information",
+    "structures"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "mathematical-finance",
+  "cluster": "value",
+  "essence": "Options are priced by replication and no-arbitrage, not by forecasting.",
+  "synthesis": "Davis reconstructs the pillars of quantitative finance — binomial trees, Brownian motion, the Black-Scholes formula, and the fundamental theorem of asset pricing — then shows how each was reshaped by the 2008 crisis and the turn to market microstructure and model risk.",
+  "year": "2019",
+  "kindred": [
+    "constitution-of-knowledge",
+    "efficiently-inefficient",
+    "philosophy-of-science",
+    "thinking-in-systems"
+  ]
+}

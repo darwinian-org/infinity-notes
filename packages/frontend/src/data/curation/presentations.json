@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "age-of-thinking",
+      "primaryBookId": "age-of-thinking-en",
+      "editions": [
+        {
+          "label": "EN",
+          "bookId": "age-of-thinking-en"
+        },
+        {
+          "label": "한국어",
+          "bookId": "age-of-thinking-ko"
+        }
+      ],
+      "suppressedAliases": [
+        "age-of-thinking"
+      ]
+    }
+  ]
+}

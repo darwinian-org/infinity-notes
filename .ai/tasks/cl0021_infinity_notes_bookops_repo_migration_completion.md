@@ -551,3 +551,33 @@ process identity.
 **Gate 14:** Every observed local/public identity has a reviewed
 disposition, and each adopted milestone is a present-tense verified claim
 rather than an invented execution history or legacy status upgrade.
+
+## Task 15: Curation normalization and deployable evidence (2026-08-18)
+
+- Extracted the tracked editorial curation from the 1,669-line monolithic
+  `book-enrichment.ts` into deterministic closed records under
+  `packages/frontend/src/data/curation/`: 117 per-book records, shelves
+  (clusters + editorial rotation), presentation groups, and the
+  published-catalog manifest (117 ids). `book-enrichment.ts` is now a typed
+  consumer (glob-imported per-book records); the existing 153-assertion
+  frontend suite stayed green through the move — rendered behavior is
+  unchanged — and the production build passes.
+- New `packages/release-ops` workspace package with `src/curation.ts`:
+  closed versioned contracts rejecting unknown keys, duplicate ids, unsafe
+  strings, unknown clusters, dangling kindred, duplicate presentation
+  membership, unknown group members, and uncategorized published ids; on
+  success it produces the exact per-record hashes and aggregate digest the
+  curation gate binds. The validator runs against the real repository
+  curation data in tests (117 curated ids, deterministic digests).
+- BookOps `evidence/curation-gate.ts`: tracked curation writes require the
+  `shared:curation` lease with exact authority; a book can never
+  self-curate (detected against before/after curation sets); a curated id
+  enters a release plan only through the exact reviewed manifest.
+- Root `release-ops` / `test:release-ops` scripts added; lockfile delta is
+  only the attributed workspace addition.
+- Suites: release-ops 3/3 (real data included); bookops 112/112;
+  frontend 153/153; production build green.
+
+**Gate 15:** Public curation is closed, schema-validated, reviewed tracked
+evidence bound to exact frontend test/build state, not an inferred side
+effect of private authoring.

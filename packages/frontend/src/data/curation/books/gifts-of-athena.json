@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "gifts-of-athena",
+  "cluster": "history",
+  "essence": "Industrial progress accelerated when useful knowledge became easier to discover, access, and apply.",
+  "synthesis": "Joel Mokyr explains the Industrial Revolution through the changing relationship between propositional knowledge—what is known—and prescriptive knowledge—how things are done. Institutions, beliefs, experts, and lower access costs made invention cumulative rather than episodic.",
+  "year": "2002",
+  "kindred": [
+    "power-of-creative-destruction",
+    "americana",
+    "power-law",
+    "power-and-progress",
+    "the-pleistocene-social-contract",
+    "two-paths-to-prosperity"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "sapiens",
+  "cluster": "history",
+  "essence": "Shared fictions are what let strangers cooperate at scale.",
+  "synthesis": "Harari reads human history as the spread of imagined orders — money, gods, nations — that make millions of strangers move as one. Cognition gave us the trick; agriculture, empire, science and capitalism are its sequels.",
+  "year": "2011",
+  "kindred": [
+    "homo-deus",
+    "nexus",
+    "great-mental-models",
+    "complete-conversations-with-god",
+    "we-who-wrestle-with-god",
+    "the-pleistocene-social-contract"
+  ]
+}

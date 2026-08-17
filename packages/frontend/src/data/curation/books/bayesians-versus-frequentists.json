@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "bayesians-versus-frequentists",
+  "cluster": "decisions",
+  "essence": "Probability is not merely a calculation: it is a choice about what evidence can justify believing and doing.",
+  "synthesis": "This philosophical history puts Bayesian updating and frequentist calibration in productive tension. It follows how different accounts of chance, causation, model assumptions, and learning make the same data support different inferences—then argues that better judgment requires knowing which commitment a method carries, not treating a formula as self-interpreting.",
+  "year": "2016",
+  "kindred": [
+    "great-mental-models",
+    "thinking-in-bets",
+    "noise"
+  ]
+}

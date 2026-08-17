@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "the-book-of-elon",
+  "cluster": "decisions",
+  "essence": "Purpose, first-principles reasoning, and rapid feedback turn extreme ambition into concrete choices.",
+  "synthesis": "Eric Jorgenson organizes Elon Musk’s own words into a practical account of mission selection, first-principles reasoning, engineering judgment, iteration, and organizational intensity. It is a curated operating philosophy rather than a biography.",
+  "year": "2026",
+  "kindred": [
+    "great-mental-models",
+    "measure-what-matters",
+    "the-infinity-machine",
+    "this-is-strategy",
+    "genesis-ai-hope-and-the-human-spirit",
+    "trump-the-art-of-the-deal"
+  ]
+}

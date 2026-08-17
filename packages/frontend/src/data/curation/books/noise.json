@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "noise",
+  "cluster": "decisions",
+  "essence": "Noise is unwanted variability that makes equally capable people reach different judgments on the same case.",
+  "synthesis": "Kahneman, Sibony, and Sunstein distinguish noise from bias and show how occasion noise, patterned variation, and system design make judgment less reliable. Their remedy is decision hygiene: structure the process before the outcome tempts hindsight, while recognizing that rules cannot remove every human tradeoff.",
+  "year": "2021",
+  "kindred": [
+    "thinking-in-bets",
+    "great-mental-models",
+    "bayesians-versus-frequentists",
+    "the-art-of-thinking-clearly"
+  ]
+}

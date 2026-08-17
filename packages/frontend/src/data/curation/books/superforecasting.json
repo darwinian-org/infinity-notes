@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "superforecasting",
+  "cluster": "decisions",
+  "essence": "Good forecasting is a measurable, learnable skill — not a gift.",
+  "synthesis": "Tetlock distills a decade of IARPA-sponsored research showing that numerate, open-minded superforecasters consistently outperform experts, and identifies the habits of mind — probabilistic thinking, fox-like eclecticism, constant updating — that make them better.",
+  "year": "2015",
+  "kindred": [
+    "mathematical-finance",
+    "the-new-lombard-street",
+    "the-king-of-oil",
+    "thinking-in-systems"
+  ]
+}

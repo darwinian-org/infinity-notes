@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "thinking-in-systems",
+  "cluster": "decisions",
+  "essence": "Systems produce their own behavior through feedback, delays, and the goals their structures make persistent.",
+  "synthesis": "Donella Meadows gives readers a working language for seeing how stocks, flows, feedback loops, delays, and bounded information generate outcomes no participant intends. The practical question is where an intervention changes the system’s purpose or structure rather than merely pushing harder on a visible symptom.",
+  "year": "2008",
+  "kindred": [
+    "great-mental-models",
+    "thinking-in-bets",
+    "noise"
+  ]
+}

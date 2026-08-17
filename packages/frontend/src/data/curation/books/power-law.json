@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "power-law",
+  "cluster": "value",
+  "essence": "Venture capital organizes extreme uncertainty through portfolios, networks, governance, and concentrated bets.",
+  "synthesis": "Sebastian Mallaby traces how venture institutions learned to search for outliers, compound privileged access, and intervene in company-building. The same machinery that funds improbable futures also concentrates control, magnifies selection effects, and makes private returns an incomplete measure of public value.",
+  "year": "2022",
+  "kindred": [
+    "technological-republic",
+    "the-infinity-machine",
+    "on-the-edge",
+    "power-of-creative-destruction",
+    "founding-sales",
+    "from-tulips-to-bitcoins",
+    "high-growth-handbook"
+  ]
+}

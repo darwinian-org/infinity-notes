@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "mastra-guidebook",
+  "cluster": "future-building",
+  "essence": "A practical guide to building capable AI agents with clear tools and memory.",
+  "synthesis": "The Mastra guidebook frames agent systems as a discipline of explicit models, tools, memory, and evaluation. It turns the vague idea of an AI assistant into a set of design choices that can be inspected and improved.",
+  "year": "2025",
+  "kindred": [
+    "the-infinity-machine",
+    "great-mental-models",
+    "homo-deus",
+    "surfaces-and-essences",
+    "technological-republic"
+  ]
+}
