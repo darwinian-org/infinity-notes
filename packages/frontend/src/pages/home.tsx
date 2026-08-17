@@ -23,12 +23,15 @@ import {FeedDrawer} from '../components/feed/feed-drawer'
 
 const ROW_ORDER: ReadonlyArray<string> = [
   'understand-communicate',
+  'human-potential',
+  'decisions',
   'reality',
   'history',
   'structures-power',
+  'civilization-machinery',
+  'value',
   'coordination',
   'future-building',
-  'decisions',
 ]
 
 const hueOf = (book: EnrichedBook): number =>

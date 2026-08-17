@@ -103,6 +103,13 @@ const completeCatalog = (
     ['we-who-wrestle-with-god', 'We Who Wrestle with God: Perceptions of the Divine'],
     ['age-of-thinking-ko', '생각의 시대'],
     ['age-of-thinking', '생각의 시대'],
+    ['changing-world-order', 'Principles for Dealing with the Changing World Order'],
+    ['material-world', 'Material World'],
+    ['price-wars', 'Price Wars'],
+    ['the-king-of-oil', 'The King of Oil'],
+    ['one-mans-view-of-the-world', 'One Man’s View of the World'],
+    ['the-world-for-sale', 'The World for Sale'],
+    ['world-of-oil-derivatives', 'World of Oil Derivatives'],
   ] as const
 ).map(
   ([id, title]): BookMeta => ({
@@ -163,16 +170,26 @@ const expectedPresentationTitles = [
   'The Pleistocene Social Contract: Culture and Cooperation in Human Evolution',
   'High Growth Handbook',
   'We Who Wrestle with God: Perceptions of the Divine',
+  'Principles for Dealing with the Changing World Order',
+  'Material World',
+  'Price Wars',
+  'The King of Oil',
+  'One Man’s View of the World',
+  'The World for Sale',
+  'World of Oil Derivatives',
 ].sort()
 
 const approvedShelfHeadings = [
   'How Do We Understand and Communicate?',
+  'How Do We Cultivate Human Potential?',
+  'How Do We Make Better Decisions?',
   'What Is Real?',
   'How Did We Get Here?',
   'How Do Structures Encode and Enable Power?',
+  'What Runs the World?',
+  'What Is Value — and Who Decides It?',
   'How Do We Coordinate?',
   'Which Future Are We Building?',
-  'How Do We Make Better Decisions?',
 ]
 
 const renderHome = () =>
@@ -263,8 +280,8 @@ describe('HomePage', () => {
       )
     }
 
-    expect(shelfTitles).toHaveLength(48)
-    expect(new Set(shelfTitles).size).toBe(48)
+    expect(shelfTitles).toHaveLength(55)
+    expect(new Set(shelfTitles).size).toBe(55)
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
