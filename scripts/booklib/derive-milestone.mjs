@@ -163,3 +163,43 @@ export function deriveMilestone({ book, release = false }) {
 
   return finish(stages);
 }
+
+export function main(argv = process.argv.slice(2)) {
+  const args = argv.filter((argument) => argument !== "--");
+  const jsonFlag = args.includes("--json");
+  const positional = args.filter((argument) => !argument.startsWith("--"));
+  const book = positional[0];
+  const release = args[0] === "--release" || args.includes("--release");
+  if (!book || positional.length !== 1) {
+    console.error("usage: node derive-milestone.mjs [--release] <bookDir> [--json]");
+    process.exitCode = 2;
+    return;
+  }
+  try {
+    const result = deriveMilestone({ book, release });
+    const report = {
+      book: resolvePath(book),
+      release,
+      milestone: result.milestone,
+      first_blocker: result.firstBlocker
+        ? { milestone: result.firstBlocker.milestone, errors: result.firstBlocker.errors }
+        : null,
+      stages: result.stages,
+    };
+    if (jsonFlag) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(`${report.milestone ?? "none"}${report.first_blocker ? ` (blocked at ${report.first_blocker.milestone})` : ""}`);
+    }
+    if (report.first_blocker) process.exitCode = 1;
+  } catch (error) {
+    console.error(`derive-milestone: ${error.message.split("\n")[0]}`);
+    process.exitCode = 2;
+  }
+}
+
+import { resolve as resolvePath } from "node:path";
+import { fileURLToPath } from "node:url";
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolvePath(process.argv[1])) {
+  main();
+}

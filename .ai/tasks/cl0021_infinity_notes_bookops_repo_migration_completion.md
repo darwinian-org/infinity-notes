@@ -341,3 +341,28 @@ views remain disposable projections.
 
 **Gate 7:** Tests demonstrate single legitimate ownership and rejection of
 all stale epochs without claiming OS-level hostile-process containment.
+
+## Task 8: Gate catalog and read-only shadow scanner (2026-08-17)
+
+- `scripts/booklib/inventory-core.mjs`: reusable sorted directory inventory
+  (path/type/bytes/SHA-256 + aggregate hash) with symlink-alias and
+  changed-during-read rejection; `inventory.mjs` is now a CLI wrapper with
+  module-identity execution guard and unchanged output shapes.
+- `derive-milestone.mjs` gained a CLI (`--json`) so external tooling can
+  execute the canonical predicates without importing internals.
+- `packages/bookops/src/evidence/gate-catalog.ts`: the eight canonical
+  boundaries as a single prerequisite chain with validator bundles,
+  invalidation inputs, and checkpoint policy; conservative
+  validator-bundle fingerprints hash the exact booklib/book-rewrite bytes.
+- `packages/bookops/src/evidence/scanner.ts`: read-only shadow scan that
+  spawns the canonical predicate and returns a candidate gate observation
+  (highest proven milestone, first exact blocker as structured findings,
+  content-addressed id). Proven side-effect free (workspace hash identical
+  before/after) and deterministic (byte-identical repeat scans under an
+  injected clock). A book with nothing proven still yields a legitimate
+  failing `mapped` observation, not a scan error.
+- Focused suites: bookops 57/57; booklib 276/276; book-ledgers 82/82.
+
+**Gate 8:** Canonical predicates remain authoritative, and read-only
+BookOps shadow scans are deterministic, side-effect-free, and
+authorization-safe.
