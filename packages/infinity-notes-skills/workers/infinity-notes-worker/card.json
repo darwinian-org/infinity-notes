@@ -1,0 +1,9 @@
+{
+  "name": "@darwinian-org/infinity-notes-worker",
+  "version": "1.0.0",
+  "kind": "blueprint",
+  "composedFrom": [
+    "@darwinian-org/infinity-notes@0.1.3"
+  ],
+  "description": ""
+}
