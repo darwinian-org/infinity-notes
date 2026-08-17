@@ -313,3 +313,31 @@ injected write failures never produce a trusted partial final record.
 
 **Gate 6:** Authoritative state replays deterministically, while generated
 views remain disposable projections.
+
+## Task 7: Coordinator ownership, attempts, epochs, leases, and fencing (2026-08-17)
+
+- `coordinator/ownership.ts`: exclusive coordinator creation via no-clobber
+  writes; a live owner (even an expired record with a live pid) blocks
+  takeover; a proven-dead owner is replaced by exactly one recorded takeover
+  claim; corrupt ownership records surface as an ambiguous writer and stop
+  mutation. Heartbeat and release are owner-only.
+- `stores/epochs.ts`: immutable attempt records plus contiguous exclusive
+  epoch allocations; `head.json` is a rebuildable projection and epochs
+  never reset — deleting the head, the leases, or an interior allocation
+  regresses to the contiguous truth and stale epochs are rejected.
+- `stores/leases.ts`: global book / shared-platform / shared-curation /
+  production lease paths colliding on the same final file across batches;
+  every lease binds batch, presentation, attempt, epoch, random fencing
+  token, coordinator, HerdR identity, process identity, milestone, and
+  allowed root. Renew/release/authority checks require exact
+  coordinator+attempt+epoch+token agreement; timeout alone never steals a
+  lease from a live writer; a proven-absent writer is fenced.
+- `integrations/process-inspector.ts`: PID + process-start discrimination
+  (PID-reuse safe) behind an injectable interface.
+- `test/lease-race.test.ts`: real child-process races — eight concurrent
+  exclusive creators over coordinator, book, shared, and production paths
+  plus epoch allocation — always select exactly one winner.
+- Focused suite: 51/51 tests green (10 files).
+
+**Gate 7:** Tests demonstrate single legitimate ownership and rejection of
+all stale epochs without claiming OS-level hostile-process containment.
