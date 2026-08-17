@@ -1,5 +1,9 @@
 # Infinity Notes Update Deployment Recipe
 
+> **Historical deployment record with book-specific evidence.** Preserve this
+> document for the Nexus incident and rollout details. For the current reusable
+> procedure, use `.ai/knowledges/03_deployment_book_operations.md`.
+
 ## Overview
 
 This recipe documents the successful Nexus update deployment performed on

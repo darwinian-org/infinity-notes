@@ -5,10 +5,15 @@
 
 **Date**: 2026-07-12
 **Author**: Claude + Remy
-**Status**: Final
+**Status**: Superseded
 **References**: [.ai/analyses/05_chat-with-book-architecture.md, .ai/analyses/02_update-deployment-recipe.md, .ai/tasks/09_chat-with-book-implementation-plan.md, .ai/tasks/09_addendum01_platform-provisioning-stability.md, .ai/tasks/02_cli_create-infinity-notes-redesign.md, .ai/tasks/03_remote-content-management-api.md, .ai/tasks/02_multi-language-support.md, .ai/rules/07_sdk_export_governance.md, packages/create-infinity-notes/src/index.ts, packages/create-infinity-notes/template/wrangler.toml, packages/worker/src/types.ts, packages/worker/wrangler.toml, ../infinity-notes-skills/skills/scaffold-platform/SKILL.md, ../infinity-notes-skills/skills/deploy-book/SKILL.md, .claude/skills/setup-infinity-notes-project/SKILL.md]
 
 ---
+
+> **Resolved analysis.** Task 09 Addendum 01 implemented the stability work
+> recommended here. This document remains as the problem and decision record;
+> use `.ai/knowledges/01_platform_architecture.md` and
+> `.ai/knowledges/02_chat_runtime_configuration.md` for current behavior.
 
 ## Executive Summary
 
