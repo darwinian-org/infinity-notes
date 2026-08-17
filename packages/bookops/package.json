@@ -1,0 +1,18 @@
+{
+  "name": "@infinity-notes/bookops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Private file-backed BookOps control plane and foreground coordinator for Infinity Notes.",
+  "scripts": {
+    "build": "tsup src/cli/index.ts --format esm --dts --clean",
+    "bookops": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

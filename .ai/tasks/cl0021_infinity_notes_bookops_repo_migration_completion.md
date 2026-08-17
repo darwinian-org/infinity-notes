@@ -233,3 +233,28 @@ Fresh suite results (2026-08-17):
 evidence cannot be mechanically promoted on any supported path; unchanged
 inputs must pass exact double-render determinism before one committed
 generation; a re-render invalidates prior acceptance.
+
+## Task 4: BookOps package shell and private-root guard (2026-08-17)
+
+- New private workspace package `packages/bookops` (TypeScript ESM, tsup,
+  vitest): `src/cli/index.ts` with read-only `doctor`/`status`/`version`,
+  `src/domain/errors.ts` (stable fail-closed error codes), and
+  `src/filesystem/paths.ts` (`resolveBookOpsRoot`,
+  `assertPrivateRuntimeBoundary`, safe-id and runtime-child guards).
+- Boundary guard verified by tests (13/13): repository containment,
+  symlink-free chain (lstat-based, detects dangling links), ignore rule via
+  a sentinel probe against repository-owned `.gitignore` (rejects
+  global-exclude matches), untracked/unstaged, owner-only 0700 mode, and
+  directory-not-file runtime roots.
+- Read-only commands perform zero writes; `doctor` reports an absent
+  runtime root as ready-to-initialize; every foreground run records its
+  implementation fingerprint.
+- `/.infinity-notes/bookops/` added to `.gitignore` before any runtime
+  state exists; root `bookops`/`test:bookops` scripts added;
+  `pnpm install --lockfile-only` with pnpm 10.16.0 produced only the
+  attributed workspace delta (tree was clean before).
+- `pnpm verify` intentionally does not include bookops yet (focused suite
+  must stabilize first, per plan).
+
+**Gate 4:** Read-only commands make no writes, and no mutation can occur
+outside a verified ignored owner-only root.
