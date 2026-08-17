@@ -725,3 +725,51 @@ bypass entrypoint.
 **Gate 19:** A repository operator can execute and recover the pipeline
 from tracked documentation without relying on a revised Card or hidden
 transcript.
+
+## Task 20: Final verification and completion evidence (2026-08-18)
+
+- Every §8.6 command green: `pnpm test:bookops` (115/115), `pnpm
+  test:release-ops` (10/10), `pnpm test:booklib` (276/276), `pnpm
+  test:book-ledgers` (82/82), `pnpm test:book-rewrite` (190/190), `pnpm
+  test:release-files`, `pnpm test:book-skill`, and the full `pnpm verify`
+  chain (now including bookops and release-ops). `git diff --check` clean.
+- The recorded §2.4 `publish-book.test.mjs` discrepancy was resolved before
+  Task 1 (`5716716`) and never obscured.
+- Views regenerate deterministically (delete-and-regenerate byte equality
+  proven in the suite); the coordinator restart rehearsal and full lease/
+  chain/handoff/checkpoint reconciliation pass against the pilot state.
+- Zero event forks, predecessor-hash mismatches, ambiguous live writers,
+  unexplained migration decisions, incomplete operations, or release
+  incidents across the live runtime (95 registered, 2 adopted with current
+  acceptance, 18 named blockers, 1 external record).
+- Runtime privacy audit: `.infinity-notes/bookops/` covered by the narrow
+  repository-owned ignore rule only (no broader `.infinity-notes/` rule),
+  untracked, unstaged, owner-only (0700/0600) after correcting the
+  CLI-written migration artifacts, and free of source excerpts, reviewer
+  identities, and secrets.
+- Final tree versus Task 1: every delta is migration-owned (bookops +
+  release-ops packages, validator hardening, curation records, worker
+  release records, docs, CI). Zero changes beneath the excluded skill,
+  Card, drwn-lock, or downstream projection paths. Worker/release changes
+  exactly match Task 16's inventory.
+- Remaining book-specific blockers (legacy staged-intake, nested
+  multilingual, identity alias, human/decoder review) are correct pipeline
+  findings, not migration incompleteness.
+- Stable contract for the follow-up skill/Card revision: the CLI verbs
+  (`doctor`, `status`, `scan`, `migrate propose|apply|adopt`, `coordinator
+  run`), the closed record contracts (`packages/bookops/src/domain/contracts.ts`),
+  the gate catalog (`src/evidence/gate-catalog.ts`), and this runbook.
+
+**Gate 20:** Repository migration behavior is fully evidenced, all
+automation tests are green, operational exceptions are explicit, and the
+follow-up skill/Card revision can proceed against a stable pipeline
+contract.
+
+---
+
+# Migration status: COMPLETE (Tasks 1–20, Gates 1–20)
+
+Deferred operator gates (explicit, non-blocking, separately authorized):
+isolated HerdR lifecycle canary, credentialed replacement-release canary,
+controlled live single-book authoring attempt, cohort expansion beyond the
+pilots, and human sign-off on the deterministic first-pass migration seed.
