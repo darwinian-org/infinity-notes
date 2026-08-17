@@ -5,7 +5,7 @@
 
 **Date:** 2026-08-06
 
-**Status:** Approved strategy; implementation pending
+**Status:** Implementation in progress; publication pilot is decoder-complete and awaiting renewed hash-bound approvals
 
 **Scope:** The completed books from the 2026-08-05 intake, including the two
 presentations that finished after the original count of 34
@@ -13,6 +13,41 @@ presentations that finished after the original count of 34
 **Operating branch:** `main`
 
 **Current merge baseline:** `266a430afa4567635493b0cbc1c5ebbf108ffd28`
+
+## Execution record — 2026-08-06
+
+- Workstream A is complete: the committed and active Infinity Notes skill now
+  define legacy handoff, decoder remediation, current-contract release
+  validation, and serialized one-book rolling publication.
+- Workstream B is complete and test-backed: the planner and publisher bind the
+  canonical image manifest, distinguish additions from replacements, reject
+  inventory drift before upload, keep release secrets out of process arguments,
+  and use a private, hash-closed production lock.
+- The live `bayesians-versus-frequentists` pilot has been copied into its
+  canonical ignored workspace on `main`, source-rebound without corpus drift,
+  and remediated through canonical decoder records. Its 15 concepts and 31
+  threads render deterministically, resolve all links, and have exact
+  hash-bound decoder acceptance.
+- `superagency` and `total-freedom` have also completed canonical handoff and
+  private decoder remediation without corpus drift. Their deterministic
+  decoder inventories, exact acceptance records, link checks, and quote audits
+  pass; both are paused only for renewed current hash-bound approval evidence.
+- `physics-of-wall-street` has likewise completed canonical handoff and
+  private decoder remediation: 21 concepts and 41 threads were rendered from
+  canonical records, with deterministic output, exact acceptance, resolved
+  links, and no quote-audit hard failure. It is paused only for renewed current
+  hash-bound approval evidence.
+- A production-catalog reconciliation found `thinking-in-bets` already live
+  from a legacy direct publication outside the original 36-book scope. At the
+  user's explicit direction, its private workspace has been copied
+  byte-for-byte to the canonical `main` location and recorded as
+  `legacy-live-unverified`. Its source rebind is blocked honestly: the legacy
+  workspace predates the required `chapters.json` staged-intake artifact, so a
+  reviewed source-preserving migration is required before decoder remediation.
+- The pilot remains `legacy-live-unverified` externally until its two current
+  hash-bound approval records are renewed. The release validator has no other
+  failing category. Do not create, approve, or apply a remote plan before that
+  renewal; do not withdraw the existing presentation absent a material defect.
 
 ## Executive decision
 
@@ -98,6 +133,12 @@ on 2026-08-06. Within this 36-book remediation set:
 - the other 35 books are local-only; and
 - none may be described as current-contract release-ready until its own exact
   release validator passes.
+
+The original cohort boundary did not include the separately live
+`thinking-in-bets`. Its discovery is a catalog-reconciliation exception
+authorized for immediate handoff; it is recorded in its canonical private
+`book-build/handoff.json` as `legacy-live-unverified` and must not be counted
+as current-contract release-ready.
 
 Do not automatically withdraw an already-live legacy book solely because the
 contract evolved. Keep it internally classified as
@@ -717,6 +758,13 @@ The production catalog contains books outside this 36-book set that may also
 predate decoder acceptance. Do not silently expand this remediation program.
 After the 36-book lane is stable, inventory the remaining live catalog against
 the current release contract and create a separate evidence-based scope.
+
+**Authorized exception — Thinking in Bets:** the user requested immediate
+resolution after its live route was discovered. The canonical handoff is now
+complete and byte-accounted, but the rebind is blocked by its missing current
+`chapters.json` source specification. Treat this as an explicit
+`legacy-live-unverified` migration item, not as evidence that the original
+36-book inventory was already current.
 
 ## Definition of done
 
