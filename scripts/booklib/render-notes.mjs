@@ -1,5 +1,6 @@
 // Render canonical section records through the hardened book generator and validators.
 // Usage: node render-notes.mjs <bookDir>
+import { createHash } from "node:crypto";
 import {
   cpSync,
   existsSync,
@@ -168,12 +169,10 @@ function configPaths(bookDirectory, config) {
   };
 }
 
-export function renderNotes(book, {
-  configPath: configuredConfigPath,
-  rename,
-  remove,
-  writeReport = writeFileSync,
-} = {}) {
+// Deterministic staged generation: renders the current sections into a
+// temporary tree without touching canonical output. Callers own cleanup of
+// {stagingBook, rendererInput}.
+export function stageGeneration(book, { configPath: configuredConfigPath } = {}) {
   const bookDirectory = resolve(book);
   const configPath = configuredConfigPath
     ? resolve(configuredConfigPath)
@@ -262,28 +261,85 @@ export function renderNotes(book, {
         }`,
       );
     }
+    return { stagingBook, rendererInput, generated, report, paths, config };
+  } catch (error) {
+    rmSync(stagingBook, { recursive: true, force: true });
+    rmSync(rendererInput, { recursive: true, force: true });
+    throw error;
+  }
+}
 
-    const stagedReport = join(stagingBook, "staged-validation-report.json");
-    writeReport(stagedReport, `${JSON.stringify(report, null, 2)}\n`);
-    const committed = commitGeneratedTree(bookDirectory, stagingBook, {
+function stagedTreeInventory(root) {
+  const entries = [];
+  const walk = (directory, prefix) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true }).sort((left, right) =>
+      left.name.localeCompare(right.name, "en"))) {
+      const relative = prefix === "" ? entry.name : `${prefix}/${entry.name}`;
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        entries.push({ path: relative, type: "directory" });
+        walk(path, relative);
+      } else if (entry.isFile()) {
+        const bytes = readFileSync(path);
+        entries.push({
+          path: relative,
+          type: "file",
+          bytes: bytes.byteLength,
+          sha256: createHash("sha256").update(bytes).digest("hex"),
+        });
+      } else {
+        entries.push({ path: relative, type: `other:${entry.type}` });
+      }
+    }
+  };
+  walk(root, "");
+  return entries;
+}
+
+export function renderNotes(book, {
+  configPath,
+  rename,
+  remove,
+  writeReport = writeFileSync,
+} = {}) {
+  const bookDirectory = resolve(book);
+  const first = stageGeneration(book, { configPath });
+  let second;
+  try {
+    second = stageGeneration(book, { configPath });
+    try {
+      const firstInventory = stagedTreeInventory(first.stagingBook);
+      const secondInventory = stagedTreeInventory(second.stagingBook);
+      if (JSON.stringify(firstInventory) !== JSON.stringify(secondInventory)) {
+        throw new Error(
+          "render is not deterministic: two staged generations of the same inputs differ",
+        );
+      }
+    } finally {
+      rmSync(second.stagingBook, { recursive: true, force: true });
+      rmSync(second.rendererInput, { recursive: true, force: true });
+    }
+    const stagedReport = join(first.stagingBook, "staged-validation-report.json");
+    writeReport(stagedReport, `${JSON.stringify(first.report, null, 2)}\n`);
+    const committed = commitGeneratedTree(bookDirectory, first.stagingBook, {
       rename,
       remove,
       additionalMoves: [{
         name: "validation-report.json",
         source: stagedReport,
-        target: paths.report,
+        target: first.paths.report,
       }],
     });
     return {
-      concepts: generated.concepts,
-      threads: generated.threads,
-      report: paths.report,
+      concepts: first.generated.concepts,
+      threads: first.generated.threads,
+      report: first.paths.report,
       commit_status: committed.status,
       warning: committed.warning,
     };
   } finally {
-    rmSync(stagingBook, { recursive: true, force: true });
-    rmSync(rendererInput, { recursive: true, force: true });
+    rmSync(first.stagingBook, { recursive: true, force: true });
+    rmSync(first.rendererInput, { recursive: true, force: true });
   }
 }
 

@@ -2,7 +2,7 @@
 
 **Issue:** CL-21 (repository migration)
 **Started:** 2026-08-16
-**Status:** In progress — Tasks 1–2 complete
+**Status:** In progress — Tasks 1–3 complete
 **Plan:** `.ai/tasks/cl0021_infinity_notes_bookops_repo_migration_task_plan.md`
 **Architecture:** `.ai/analyses/cl0021_infinity_notes_bookops_target_architecture.md`
 
@@ -175,3 +175,61 @@ Fresh suite results (2026-08-17):
 corpus vocabulary, every staged source boundary (pre-extraction,
 extraction_validated, finalized) has one canonical read-only predicate, and
 authorization failure is proven to occur before any prohibited byte access.
+
+## Task 3: Canonical milestone separation and fabrication elimination (2026-08-17)
+
+Red → green increments, all verified:
+
+1. **Stage extraction.** `validate-ledgers.mjs` was decomposed into exported
+   stage predicates — `stageMapped`, `stageGapAccepted`, `stageGraphApproved`,
+   `stageSectionsAuthored`, `stageDecoderAccepted`, `stageAuthoringComplete`,
+   `stageReleaseClosure` — over a lenient `loadCanonicalContext`.
+   `validateLedgers` composes the same stages with byte-identical aggregate
+   behavior (all 82 existing assertions green through the refactor).
+2. **Milestone derivation.** New `derive-milestone.mjs` exports
+   `deriveMilestone({book, release})` proving the eight canonical boundaries
+   in order (mapped → gap-accepted → graph-approved → sections-authored →
+   rendered → decoder-accepted → private-authoring-complete →
+   release-eligible). The `rendered` stage re-renders the current sections
+   into staging and requires the canonical notes tree to match exactly.
+   The test fixture is the richest synthetic book in the suite: a fully
+   renderable source, sections, ledgers, approvals, thread exception,
+   welcome paths, and human-authored acceptance. Full ladder proven to
+   release-eligible; seven adjacent-transition mutations each stop at
+   exactly the named first blocker.
+3. **Closure gates with structured findings.** Release mode now enforces
+   quotation-publication (every candidate approved), quote-review (a
+   persisted passed release audit bound to the exact notes-tree hash —
+   `audit-quote-integrity.mjs --persist-audit` writes it), public-identity
+   (root meta.json ⇄ reviewed book-config identity), decoder-realization
+   (acceptance carries method `human_decoder_review` plus a named reviewer
+   and non-future timestamp), and the existing welcome closure. Failures
+   return `{contract, path, sha256, detail}` findings in the report.
+4. **Fabrication paths removed.** `approve-reviews.mjs` and
+   `promote-approvals.mjs` are deleted (they hard-coded reviewer identities
+   and mechanically promoted pending approvals); `build-acceptance.mjs` is
+   a refusing scaffold that touches nothing; `make-workflow.mjs` is retired
+   (its executable workflow output cannot satisfy the closed section
+   contracts). `fabrication-surface.test.mjs` pins all of this. A repo scan
+   found no remaining supported script that writes approvals or all-score-2
+   acceptance mechanically.
+5. **Render determinism and invalidation.** `renderNotes` now stages two
+   full generations and requires byte-identical inventories before its
+   single commit; `stageGeneration` is exported for milestone derivation.
+   Any render drops prior decoder acceptance (proven by test), so stale
+   semantic evidence cannot survive a re-render.
+
+Fresh suite results (2026-08-17):
+
+- `pnpm test:booklib`: 276 pass / 0 fail (includes derive-milestone,
+  fabrication-surface, render determinism, and closure tests).
+- `pnpm test:book-ledgers`: 82 pass / 0 fail.
+- `pnpm test:book-rewrite`: 190 pass / 0 fail (includes persist-audit).
+- `pnpm test:book-skill`: 19 pass / 0 fail.
+- `pnpm verify`: green.
+
+**Gate 3:** One canonical stage registry (`CANONICAL_MILESTONES` +
+`deriveMilestone`) represents every CL-21 milestone; semantic and human
+evidence cannot be mechanically promoted on any supported path; unchanged
+inputs must pass exact double-render determinism before one committed
+generation; a re-render invalidates prior acceptance.

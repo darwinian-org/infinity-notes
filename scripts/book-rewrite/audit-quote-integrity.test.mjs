@@ -73,3 +73,25 @@ test("package release command accepts a book directory after pnpm's argument sep
 
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("persistAuditOutcome binds the audit outcome to the exact notes tree", async () => {
+  const { cpSync, mkdtempSync, readFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { persistAuditOutcome } = await import("./audit-quote-integrity.mjs");
+  const { notesInventoryHash } = await import("../booklib/validate-ledgers.mjs");
+  const root = mkdtempSync(path.join(tmpdir(), "persist-audit-"));
+  try {
+    const book = path.join(root, "book");
+    cpSync(path.join(fixtureRoot, "reviewed-short-excerpts"), book, { recursive: true });
+    const report = auditBook({ bookDir: book, release: true });
+    const ledgerPath = persistAuditOutcome({ bookDir: book, release: true, report });
+    const ledger = JSON.parse(readFileSync(ledgerPath, "utf8"));
+    assert.ok(Array.isArray(ledger.waivers), "existing waivers are preserved");
+    assert.equal(ledger.audit.release, true);
+    assert.equal(ledger.audit.status, report.exitCode === 0 ? "passed" : "failed");
+    assert.equal(ledger.audit.notes_inventory_sha256, notesInventoryHash(book));
+    assert.ok(/^\d{4}-\d{2}-\d{2}T/.test(ledger.audit.audited_at));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

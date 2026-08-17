@@ -5,6 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { notesInventoryHash } from "./validate-ledgers.mjs";
 
 const CLI = new URL("./validate-ledgers.mjs", import.meta.url);
 const SCHEMA = new URL("./ledger-schema.json", import.meta.url);
@@ -415,10 +416,32 @@ function fixture() {
           readFileSync(sectionPath),
         ]]),
         notes: acceptedNotes,
+        review: {
+          method: "human_decoder_review",
+          reviewer: { identity: "Decoder Reviewer", role: "decoder realization reviewer" },
+          reviewed_at: "2026-08-03T13:00:00.000Z",
+        },
       },
     });
   };
   writeDecoderAcceptance();
+
+  writeFileSync(join(book, "meta.json"), json({
+    id: "synthetic-large-book",
+    title: "Synthetic Large Book",
+  }));
+  writeJson(join(build, "quote-review.json"), {
+    waivers: [],
+    audit: {
+      status: "passed",
+      release: true,
+      notes_inventory_sha256: notesInventoryHash(book),
+      quote_count: 0,
+      hard_failures: 0,
+      unresolved_warnings: 0,
+      audited_at: "2026-08-03T14:00:00.000Z",
+    },
+  });
 
   const result = {
     root, book, build, conceptRecord, sectionPath, threadRecords, validationReportPath,
@@ -508,8 +531,7 @@ test("runtime validation executes the closed ledger schemas", (t) => {
   for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
 });
 
-test("ledger boundary reconciles concept inventory and chapter-map evidence", (t) => {
-  const cases = [
+test("ledger boundary reconciles concept inventory and chapter-map evidence", (t) => {  const cases = [
     ["missing concept inventory in release", (f) => {
       rmSync(join(f.build, "concept-inventory.json"));
     }, /concept-inventory\.json: required/i],
@@ -531,6 +553,34 @@ test("ledger boundary reconciles concept inventory and chapter-map evidence", (t
       chapters.chapters = chapters.chapters.filter((chapter) => chapter.chapter_index !== 2);
       f.write("chapters.json", chapters);
     }, /chapters\.json: .*chapter 2/i],
+  ];
+  for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
+});
+
+test("release closure gates reject unauthorized, unevidenced, or misbound releases", (t) => {
+  const cases = [
+    ["quotation publication not approved", (f) => {
+      const manifest = f.read("source-manifest.json");
+      manifest.candidates[0].authorization_scopes.quotation_publication.status = "pending";
+      f.write("source-manifest.json", manifest);
+      f.refreshProfileBindings();
+    }, /quotation-publication: candidate source-v1 authorization is pending/i],
+    ["missing quote-review audit outcome", (f) => {
+      rmSync(join(f.build, "quote-review.json"));
+    }, /quote-review\.json: a passed release audit outcome is required/i],
+    ["stale quote-review audit binding", (f) => {
+      const review = f.read("quote-review.json");
+      review.audit.notes_inventory_sha256 = "0".repeat(64);
+      f.write("quote-review.json", review);
+    }, /quote-review\.json: audit outcome is not a current passed release audit/i],
+    ["public identity drift", (f) => {
+      writeFileSync(join(f.book, "meta.json"), json({ id: "synthetic-large-book", title: "A Different Title" }));
+    }, /public-identity: root meta\.json identity does not match/i],
+    ["acceptance without human decoder provenance", (f) => {
+      const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
+      delete report.decoder_acceptance.review;
+      writeJson(f.validationReportPath, report);
+    }, /decoder-realization: acceptance must record method human_decoder_review/i],
   ];
   for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
 });

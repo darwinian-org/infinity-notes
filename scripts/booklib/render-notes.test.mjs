@@ -525,3 +525,25 @@ test("does not restore the obsolete quote-audit runner or its missing dependency
     );
   }
 });
+
+test("any render invalidates prior decoder acceptance", () => {
+  const f = fixture();
+  const reportPath = join(f.book, "book-build", "validation-report.json");
+  const first = spawnSync(process.execPath, [script, f.book], { encoding: "utf8" });
+  assert.equal(first.status, 0, first.stderr);
+  const report = JSON.parse(readFileSync(reportPath, "utf8"));
+  report.decoder_acceptance = {
+    rubric_version: 1,
+    status: "passed",
+    section_records_sha256: "0".repeat(64),
+    notes: [],
+  };
+  writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+
+  const second = spawnSync(process.execPath, [script, f.book], { encoding: "utf8" });
+
+  assert.equal(second.status, 0, second.stderr);
+  const after = JSON.parse(readFileSync(reportPath, "utf8"));
+  assert.equal(after.decoder_acceptance, undefined,
+    "a fresh render must drop prior decoder acceptance so stale evidence cannot survive");
+});

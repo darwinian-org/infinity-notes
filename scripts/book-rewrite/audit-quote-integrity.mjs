@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { notesInventoryHash } from "../booklib/validate-ledgers.mjs";
 
 const EM_DASH_ATTRIBUTION = /^—\s+/;
 const PROVENANCE_IN_QUOTE = /(?:\bsource\s+file\b|\b(?:file|source)[-_ ][\w.-]+\.md\b|\b(?:byte\s+offset|local\s+anchor|quote_sha256|sha256|locator)\b|\boriginal-language evidence\b)/i;
@@ -261,14 +262,42 @@ export function auditBook({ bookDir, release = false }) {
 }
 
 function usage() {
-  return "Usage: node scripts/book-rewrite/audit-quote-integrity.mjs [--release] <book-dir>";
+  return "Usage: node scripts/book-rewrite/audit-quote-integrity.mjs [--release] [--persist-audit] <book-dir>";
+}
+
+// Persist the audit outcome into quote-review.json (preserving waivers) so
+// the release closure gate can bind a passed audit to the exact notes tree.
+export function persistAuditOutcome({ bookDir, release, report }) {
+  const absoluteBookDir = path.resolve(bookDir);
+  const ledgerPath = path.join(absoluteBookDir, "book-build", "quote-review.json");
+  let ledger = { waivers: [] };
+  if (existsSync(ledgerPath)) {
+    try {
+      ledger = JSON.parse(readFileSync(ledgerPath, "utf8"));
+    } catch {
+      ledger = { waivers: [] };
+    }
+  }
+  ledger.audit = {
+    status: report.exitCode === 0 ? "passed" : "failed",
+    release: release === true,
+    notes_inventory_sha256: notesInventoryHash(absoluteBookDir),
+    quote_count: report.quoteCount,
+    hard_failures: report.hardFailures.length,
+    unresolved_warnings: report.unresolvedWarnings.length,
+    audited_at: new Date().toISOString(),
+  };
+  writeFileSync(ledgerPath, `${JSON.stringify(ledger, null, 2)}\n`);
+  return ledgerPath;
 }
 
 function main(argv) {
   const args = argv.filter((argument) => argument !== "--");
   const release = args[0] === "--release";
-  const bookDir = args[release ? 1 : 0];
-  if (!bookDir || args.length !== (release ? 2 : 1)) {
+  const persist = args.includes("--persist-audit");
+  const positional = args.filter((argument) => !argument.startsWith("--"));
+  const bookDir = positional[0];
+  if (!bookDir || positional.length !== 1) {
     console.error(usage());
     return 2;
   }
@@ -277,6 +306,10 @@ function main(argv) {
     console.log(`${issue.severity.toUpperCase()} ${issue.id} ${issue.detail}${issue.waived ? " (reviewed)" : ""}`);
   }
   console.log(`Audited ${report.quoteCount} quote blocks: ${report.hardFailures.length} hard failures, ${report.unresolvedWarnings.length} unresolved warnings.`);
+  if (persist) {
+    persistAuditOutcome({ bookDir, release, report });
+    console.log("Persisted audit outcome to book-build/quote-review.json.");
+  }
   return report.exitCode;
 }
 

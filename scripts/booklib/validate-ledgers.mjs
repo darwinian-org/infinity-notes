@@ -12,29 +12,19 @@ const LEDGER_SCHEMA = JSON.parse(
 );
 // Runtime execution of the declared closed contracts: every artifact must
 // satisfy its exact schema definition before semantic validation runs.
-const SCHEMA_TARGETS = [
-  ["sourceUnitMap", "source-unit-map.json", "sourceUnitMap"],
-  ["coverageLedger", "coverage-ledger.json", "coverageLedger"],
-  ["claimLedger", "claim-ledger.json", "claimLedger"],
-  ["threadSkeleton", "thread-skeleton.json", "threadSkeleton"],
-  ["visualInventory", "visual-inventory.json", "visualInventory"],
-  ["bookProfile", "book-profile.json", "bookProfile"],
-];
 
-function validateSchemaTargets(values, errors) {
-  for (const [key, filename, definition] of SCHEMA_TARGETS) {
-    if (values[key] === null || values[key] === undefined) continue;
-    for (const problem of validateSchema(values[key], {$ref: `#/$defs/${definition}`}, LEDGER_SCHEMA)) {
-      errors.push(`${filename}: schema: ${problem}`);
-    }
-  }
-  const welcome = values.bookConfig?.welcome;
-  if (welcome !== null && welcome !== undefined) {
-    for (const problem of validateSchema(welcome, {$ref: "#/$defs/approvedWelcome"}, LEDGER_SCHEMA)) {
-      errors.push(`book-config.json: schema: welcome: ${problem}`);
-    }
-  }
-}
+// Canonical milestone order. Each boundary is proven only by its stage
+// predicate; the aggregate draft/release commands compose the same stages.
+export const CANONICAL_MILESTONES = [
+  "mapped",
+  "gap-accepted",
+  "graph-approved",
+  "sections-authored",
+  "rendered",
+  "decoder-accepted",
+  "private-authoring-complete",
+  "release-eligible",
+];
 
 const REQUIRED_FILES = {
   sourceManifest: "source-manifest.json",
@@ -327,7 +317,9 @@ function validateApproval(approval, label, {
   }
 }
 
-function validateSourceUnits({ sourceManifest, sourceUnitMap, coverageLedger, errors }) {
+// Stage: mapped — the finalized source manifest is exactly reconciled with
+// the source-unit map. Returns the shared manifest index for later stages.
+export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
   const manifestUnits = Array.isArray(sourceManifest?.files) ? sourceManifest.files : [];
   if (sourceManifest?.schema_version !== 2 || sourceManifest?.stage !== "finalized") {
     errors.push("source manifest: exact schema v2 finalized source is required");
@@ -363,7 +355,12 @@ function validateSourceUnits({ sourceManifest, sourceUnitMap, coverageLedger, er
     }
     if (!meaningful(unit.mapping_status)) errors.push(`source-unit-map.json: ${unit.source_unit_id} requires mapping_status`);
   }
+  return { manifestIds, manifestById, mappedIds };
+}
 
+// Stage: gap-accepted — every mapped unit has reasoned, independently
+// reviewed editorial coverage.
+export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors) {
   requireSchemaOne(coverageLedger, "coverage-ledger.json", errors);
   const coverage = Array.isArray(coverageLedger?.units) ? coverageLedger.units : [];
   const coverageIds = coverage.map((unit) => unit?.source_unit_id);
@@ -387,7 +384,7 @@ function validateSourceUnits({ sourceManifest, sourceUnitMap, coverageLedger, er
       errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be independently_reviewed`);
     }
   }
-  return { manifestIds, manifestById, mappedIds, coverage };
+  return { coverage };
 }
 
 function validateClaims({ claimLedger, coverage, manifestById, manifestIds, sourceDirectory, release, errors }) {
@@ -732,22 +729,20 @@ function canonicalDecoderRecords(records, {
   return byId;
 }
 
-function validateDecoderAcceptance({
-  bookDirectory,
+// Stage: sections-authored — canonical decoder section records exist and
+// reconcile exactly with the accepted claims and covered concepts.
+export function stageSectionsAuthored({
   buildDirectory,
   acceptedClaims,
   claimLedger,
   coverage,
   graph,
   manifestById,
-  release,
-  errors,
-}) {
-  if (!release) return { concepts: 0, threads: 0, sectionHash: null };
+}, errors) {
   const sectionsDirectory = join(buildDirectory, "sections");
   if (!existsSync(sectionsDirectory)) {
     errors.push("decoder sections are required for release (book-build/sections)");
-    return { concepts: 0, threads: 0, sectionHash: null };
+    return { sectionHash: null, conceptRecords: new Map(), threadRecords: new Map() };
   }
   const sectionFiles = readdirSync(sectionsDirectory, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
@@ -855,7 +850,18 @@ function validateDecoderAcceptance({
       errors.push(`decoder sections: concept ${record.name} is absent from coverage-ledger.json`);
     }
   }
+  return { sectionHash, conceptRecords, threadRecords };
+}
 
+// Stage: decoder-accepted — a passed decoder-acceptance rubric is bound to
+// the exact current section records and rendered note bytes.
+export function stageDecoderAccepted({
+  bookDirectory,
+  buildDirectory,
+  conceptRecords,
+  threadRecords,
+  sectionHash,
+}, errors) {
   const validationReport = loadJson(
     join(buildDirectory, "validation-report.json"),
     "validation-report.json",
@@ -942,68 +948,102 @@ function validateDecoderAcceptance({
       errors.push(`validation-report.json: unexpected decoder acceptance ${note?.id}`);
     }
   }
-  return {
-    concepts: conceptRecords.size,
-    threads: threadRecords.size,
-    sectionHash,
-  };
+  return { concepts: conceptRecords.size, threads: threadRecords.size };
 }
 
-export function validateLedgers({ book, release = false }) {
+// Lenient canonical context: stages own their missing-artifact errors so a
+// milestone derivation can name the first blocked boundary precisely.
+export function loadCanonicalContext({ book }) {
   const bookDirectory = resolve(book);
   const buildDirectory = join(bookDirectory, "book-build");
-  const errors = [];
-  const loaded = {};
+  const values = {};
+  const hashes = {};
+  const missing = new Set();
+  const loadProblems = {};
   for (const [key, filename] of Object.entries(REQUIRED_FILES)) {
-    loaded[key] = loadJson(join(buildDirectory, filename), filename, errors);
-  }
-  validateLegacyHandoff(buildDirectory, release, errors);
-  const imageManifestPath = join(bookDirectory, "image-manifest.json");
-  const imageManifest = loadJson(imageManifestPath, "image-manifest.json", errors);
-  if (release) {
-    const canonicalImageManifest = loadJson(
-      join(buildDirectory, "image-manifest.json"),
-      "book-build/image-manifest.json",
-      errors,
-    ).value;
-    if (
-      canonicalImageManifest &&
-      (canonicalImageManifest.schema_version !== 1 || !Array.isArray(canonicalImageManifest.files))
-    ) {
-      errors.push("book-build/image-manifest.json: must be a schema-version-1 manifest with files");
+    const path = join(buildDirectory, filename);
+    if (!existsSync(path)) {
+      values[key] = null;
+      hashes[key] = null;
+      missing.add(key);
+      continue;
+    }
+    const bytes = readFileSync(path);
+    hashes[key] = sha256(bytes);
+    try {
+      const parsed = JSON.parse(bytes.toString("utf8"));
+      if (!record(parsed)) {
+        values[key] = null;
+        (loadProblems[key] ??= []).push(`${filename}: artifact must be a JSON object`);
+      } else {
+        values[key] = parsed;
+      }
+    } catch (error) {
+      values[key] = null;
+      (loadProblems[key] ??= []).push(`${filename}: artifact is not valid JSON (${error.message})`);
     }
   }
-  const values = Object.fromEntries(Object.entries(loaded).map(([key, entry]) => [key, entry.value]));
-  validateSchemaTargets(values, errors);
-  reconcileConceptInventory(buildDirectory, values, release, errors);
-  reconcileChapterMap(buildDirectory, values.sourceManifest, release, errors);
-  const sourceHash = loaded.sourceManifest.sha256;
-  const imageHash = imageManifest.sha256;
-  const fingerprint = values.sourceManifest?.corpus_sha256;
+  const imageManifestPath = join(bookDirectory, "image-manifest.json");
+  const imageManifest = existsSync(imageManifestPath)
+    ? (() => {
+      const bytes = readFileSync(imageManifestPath);
+      try {
+        return { value: JSON.parse(bytes.toString("utf8")), sha256: sha256(bytes) };
+      } catch {
+        return { value: null, sha256: sha256(bytes), malformed: true };
+      }
+    })()
+    : { value: null, sha256: null, missing: true };
+  return { bookDirectory, buildDirectory, values, hashes, missing, loadProblems, imageManifest };
+}
 
+export function drainLoadProblems(context, keys, errors) {
+  for (const key of keys) {
+    for (const problem of context.loadProblems[key] ?? []) errors.push(problem);
+  }
+}
+
+export function requirePresent(context, keys, errors) {
+  for (const key of keys) {
+    if (context.missing.has(key)) {
+      errors.push(`${REQUIRED_FILES[key]}: required artifact is missing (${join(context.buildDirectory, REQUIRED_FILES[key])})`);
+    }
+  }
+}
+
+function schemaProblems(value, filename, definition, errors, prefix) {
+  if (value === null || value === undefined) return;
+  for (const problem of validateSchema(value, {$ref: `#/$defs/${definition}`}, LEDGER_SCHEMA)) {
+    errors.push(prefix === undefined
+      ? `${filename}: schema: ${problem}`
+      : `${filename}: schema: ${prefix}: ${problem}`);
+  }
+}
+
+// Stage: graph-approved — claims, planning profile, approvals, and the
+// approved thread graph over accepted claims.
+export function stageGraphApproved(context, { mapped, coverage, release }) {
+  const { values, hashes, buildDirectory } = context;
+  const errors = [];
+  requirePresent(context, ["claimLedger", "threadSkeleton", "bookProfile"], errors);
+  drainLoadProblems(context, ["claimLedger", "threadSkeleton", "bookProfile"], errors);
+  schemaProblems(values.claimLedger, "claim-ledger.json", "claimLedger", errors);
+  schemaProblems(values.threadSkeleton, "thread-skeleton.json", "threadSkeleton", errors);
+  schemaProblems(values.bookProfile, "book-profile.json", "bookProfile", errors);
   for (const [key, label] of [
-    ["sourceUnitMap", "source-unit-map.json"],
-    ["coverageLedger", "coverage-ledger.json"],
     ["claimLedger", "claim-ledger.json"],
     ["threadSkeleton", "thread-skeleton.json"],
-    ["visualInventory", "visual-inventory.json"],
     ["bookProfile", "book-profile.json"],
   ]) {
-    requireHashBinding(values[key], label, sourceHash, fingerprint, errors);
+    if (values[key] !== null) {
+      requireHashBinding(values[key], label, hashes.sourceManifest, values.sourceManifest?.corpus_sha256, errors);
+    }
   }
-  if (values.bookProfile?.image_manifest_sha256 !== imageHash) errors.push("book-profile.json: image manifest hash drift");
-
-  const source = validateSourceUnits({
-    sourceManifest: values.sourceManifest,
-    sourceUnitMap: values.sourceUnitMap,
-    coverageLedger: values.coverageLedger,
-    errors,
-  });
   const claim = validateClaims({
     claimLedger: values.claimLedger,
-    coverage: source.coverage,
-    manifestById: source.manifestById,
-    manifestIds: source.manifestIds,
+    coverage,
+    manifestById: mapped.manifestById,
+    manifestIds: mapped.manifestIds,
     sourceDirectory: join(buildDirectory, "source-private"),
     release,
     errors,
@@ -1029,13 +1069,13 @@ export function validateLedgers({ book, release = false }) {
   }
 
   const expectedHashes = {
-    source_manifest: sourceHash,
-    source_unit_map: loaded.sourceUnitMap.sha256,
-    coverage_ledger: loaded.coverageLedger.sha256,
-    claim_ledger: loaded.claimLedger.sha256,
-    thread_skeleton: loaded.threadSkeleton.sha256,
-    visual_inventory: loaded.visualInventory.sha256,
-    image_manifest: imageHash,
+    source_manifest: hashes.sourceManifest,
+    source_unit_map: hashes.sourceUnitMap,
+    coverage_ledger: hashes.coverageLedger,
+    claim_ledger: hashes.claimLedger,
+    thread_skeleton: hashes.threadSkeleton,
+    visual_inventory: hashes.visualInventory,
+    image_manifest: context.imageManifest.sha256,
     profile_fingerprint: profileFingerprint,
   };
   const generatedAt = approvalTime(values.bookProfile?.generated_at);
@@ -1061,12 +1101,30 @@ export function validateLedgers({ book, release = false }) {
     release,
     errors,
   });
+  return { errors, claim, graph, profileFingerprint, expectedHashes, leadIdentity };
+}
+
+// Stage: private-authoring-complete — visual obligations, identity, and
+// approved Welcome paths over the completed editorial graph.
+export function stageAuthoringComplete(context, { claim, graph, leadIdentity, release }) {
+  const { values, hashes, bookDirectory } = context;
+  const errors = [];
+  requirePresent(context, ["visualInventory", "bookConfig"], errors);
+  drainLoadProblems(context, ["visualInventory", "bookConfig"], errors);
+  if (context.imageManifest.missing || context.imageManifest.malformed) {
+    errors.push(`image-manifest.json: required artifact is missing (${join(bookDirectory, "image-manifest.json")})`);
+  }
+  schemaProblems(values.visualInventory, "visual-inventory.json", "visualInventory", errors);
+  if (values.visualInventory !== null) {
+    requireHashBinding(values.visualInventory, "visual-inventory.json", hashes.sourceManifest, values.sourceManifest?.corpus_sha256, errors);
+  }
+  if (values.bookProfile?.image_manifest_sha256 !== context.imageManifest.sha256) errors.push("book-profile.json: image manifest hash drift");
   const visual = validateVisuals({
     visualInventory: values.visualInventory,
     sourceManifest: values.sourceManifest,
-    imageManifest: imageManifest.value,
-    imageHash,
-    manifestIds: source.manifestIds,
+    imageManifest: context.imageManifest.value,
+    imageHash: context.imageManifest.sha256,
+    manifestIds: context.values.sourceManifest?.files?.map((unit) => unit?.source_unit_id) ?? [],
     claimIds: claim.claimIds,
     release,
     errors,
@@ -1080,17 +1138,226 @@ export function validateLedgers({ book, release = false }) {
     release,
     errors,
   });
-  const decoder = validateDecoderAcceptance({
-    bookDirectory,
-    buildDirectory,
-    acceptedClaims: claim.acceptedClaims,
-    claimLedger: values.claimLedger,
-    coverage: source.coverage,
+  schemaProblems(values.bookConfig?.welcome, "book-config.json", "approvedWelcome", errors, "welcome");
+  return { errors, visual, welcome };
+}
+
+// Deterministic inventory hash over the rendered notes tree.
+export function notesInventoryHash(bookDirectory) {
+  const notesRoot = join(bookDirectory, "notes");
+  if (!existsSync(notesRoot)) return null;
+  const hash = createHash("sha256");
+  const walk = (directory, prefix) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true }).sort((left, right) =>
+      left.name.localeCompare(right.name, "en"))) {
+      const relative = prefix === "" ? entry.name : `${prefix}/${entry.name}`;
+      const path = join(directory, entry.name);
+      hash.update(relative);
+      hash.update("\0");
+      if (entry.isDirectory()) {
+        walk(path, relative);
+      } else if (entry.isFile()) {
+        const bytes = readFileSync(path);
+        hash.update(String(bytes.byteLength));
+        hash.update("\0");
+        hash.update(sha256(bytes));
+      }
+      hash.update("\0");
+    }
+  };
+  walk(notesRoot, "");
+  return hash.digest("hex");
+}
+
+function closureFinding(contract, path, sha256Value, detail) {
+  return {contract, path, sha256: sha256Value, detail};
+}
+
+// Stage: release-eligible closure gates. Each gate emits a structured
+// finding naming the contract, affected path, and hash.
+export function stageReleaseClosure(context) {
+  const errors = [];
+  const findings = [];
+
+  // quotation-publication: a release publishes quotations from the whole
+  // reviewed source, so every candidate must carry approved authority.
+  for (const candidate of context.values.sourceManifest?.candidates ?? []) {
+    const status = candidate?.authorization_scopes?.quotation_publication?.status;
+    if (status !== "approved") {
+      const detail = `quotation-publication: candidate ${String(candidate?.id ?? "unknown")} authorization is ${String(status ?? "missing")}; approved is required for release`;
+      errors.push(detail);
+      findings.push(closureFinding("quotation-publication", candidate?.path ?? null, candidate?.sha256 ?? null, detail));
+    }
+  }
+
+  // quote-review: a current passed release audit bound to the exact notes tree.
+  const quoteReviewPath = join(context.buildDirectory, "quote-review.json");
+  const expectedNotesHash = notesInventoryHash(context.bookDirectory);
+  if (!existsSync(quoteReviewPath)) {
+    const detail = "quote-review.json: a passed release audit outcome is required";
+    errors.push(detail);
+    findings.push(closureFinding("quote-review", "book-build/quote-review.json", null, detail));
+  } else {
+    try {
+      const review = JSON.parse(readFileSync(quoteReviewPath, "utf8"));
+      const audit = review?.audit;
+      if (
+        audit?.status !== "passed" ||
+        audit?.release !== true ||
+        typeof audit?.notes_inventory_sha256 !== "string" ||
+        audit.notes_inventory_sha256 !== expectedNotesHash
+      ) {
+        const detail = "quote-review.json: audit outcome is not a current passed release audit of this notes tree";
+        errors.push(detail);
+        findings.push(closureFinding("quote-review", "book-build/quote-review.json", null, detail));
+      }
+    } catch (error) {
+      const detail = `quote-review.json: audit outcome is unreadable (${error.message})`;
+      errors.push(detail);
+      findings.push(closureFinding("quote-review", "book-build/quote-review.json", null, detail));
+    }
+  }
+
+  // public-identity: the published identity is exactly the reviewed identity.
+  const configMeta = context.values.bookConfig?.meta;
+  const metaPath = join(context.bookDirectory, "meta.json");
+  let rootMeta = null;
+  if (existsSync(metaPath)) {
+    try {
+      rootMeta = JSON.parse(readFileSync(metaPath, "utf8"));
+    } catch {
+      rootMeta = null;
+    }
+  }
+  const identityProblems = [];
+  if (!rootMeta) identityProblems.push("root meta.json is missing or unreadable");
+  if (!meaningful(configMeta?.title)) identityProblems.push("book-config meta.title must be meaningful");
+  if (!Array.isArray(configMeta?.authors) || configMeta.authors.length === 0 || !configMeta.authors.every(meaningful)) {
+    identityProblems.push("book-config meta.authors must list at least one named author");
+  }
+  if (!meaningful(configMeta?.description)) identityProblems.push("book-config meta.description must be meaningful");
+  if (rootMeta && (rootMeta.id !== configMeta?.id || rootMeta.title !== configMeta?.title)) {
+    identityProblems.push("root meta.json identity does not match the reviewed book-config identity");
+  }
+  if (identityProblems.length > 0) {
+    const detail = `public-identity: ${identityProblems.join("; ")}`;
+    errors.push(detail);
+    findings.push(closureFinding("public-identity", "meta.json", null, detail));
+  }
+
+  // decoder-realization: acceptance carries explicit human review provenance.
+  let acceptance = null;
+  const reportPath = join(context.buildDirectory, "validation-report.json");
+  if (existsSync(reportPath)) {
+    try {
+      acceptance = JSON.parse(readFileSync(reportPath, "utf8"))?.decoder_acceptance;
+    } catch {
+      acceptance = null;
+    }
+  }
+  const review = acceptance?.review;
+  const realizationProblems = [];
+  if (review?.method !== "human_decoder_review") {
+    realizationProblems.push("acceptance must record method human_decoder_review");
+  }
+  if (!record(review?.reviewer) || !meaningful(review?.reviewer?.identity) || !meaningful(review?.reviewer?.role)) {
+    realizationProblems.push("acceptance must record a named reviewer with a role");
+  }
+  const reviewedAt = approvalTime(review?.reviewed_at);
+  if (reviewedAt === null || reviewedAt > Date.now()) {
+    realizationProblems.push("acceptance must record a valid non-future reviewed_at");
+  }
+  if (realizationProblems.length > 0) {
+    const detail = `decoder-realization: ${realizationProblems.join("; ")}`;
+    errors.push(detail);
+    findings.push(closureFinding("decoder-realization", "book-build/validation-report.json", null, detail));
+  }
+
+  // welcome-closure is enforced by validateWelcome under release strictness.
+  return { errors, findings };
+}
+
+export function validateLedgers({ book, release = false }) {
+  const context = loadCanonicalContext({ book });
+  const { bookDirectory, buildDirectory, values, hashes } = context;
+  const errors = [];
+
+  // Stage: mapped — source manifest and unit map reconcile exactly.
+  requirePresent(context, ["sourceManifest", "sourceUnitMap"], errors);
+  drainLoadProblems(context, ["sourceManifest", "sourceUnitMap"], errors);
+  schemaProblems(values.sourceUnitMap, "source-unit-map.json", "sourceUnitMap", errors);
+  if (values.sourceUnitMap !== null) {
+    requireHashBinding(values.sourceUnitMap, "source-unit-map.json", hashes.sourceManifest, values.sourceManifest?.corpus_sha256, errors);
+  }
+  reconcileChapterMap(buildDirectory, values.sourceManifest, release, errors);
+  const mapped = stageMapped(values, errors);
+  const { manifestIds, manifestById } = mapped;
+
+  // Stage: gap-accepted — reasoned, reviewed coverage for every unit.
+  requirePresent(context, ["coverageLedger"], errors);
+  drainLoadProblems(context, ["coverageLedger"], errors);
+  schemaProblems(values.coverageLedger, "coverage-ledger.json", "coverageLedger", errors);
+  if (values.coverageLedger !== null) {
+    requireHashBinding(values.coverageLedger, "coverage-ledger.json", hashes.sourceManifest, values.sourceManifest?.corpus_sha256, errors);
+  }
+  reconcileConceptInventory(buildDirectory, values, release, errors);
+  const gap = stageGapAccepted(values, mapped, errors);
+  const { coverage } = gap;
+
+  // Stage: graph-approved.
+  const graphStage = stageGraphApproved(context, { mapped, coverage, release });
+  errors.push(...graphStage.errors);
+  const { claim, graph, profileFingerprint } = graphStage;
+
+  // Release-only extras that precede section and acceptance evidence.
+  validateLegacyHandoff(buildDirectory, release, errors);
+  if (release) {
+    const canonicalImageManifest = loadJson(
+      join(buildDirectory, "image-manifest.json"),
+      "book-build/image-manifest.json",
+      errors,
+    ).value;
+    if (
+      canonicalImageManifest &&
+      (canonicalImageManifest.schema_version !== 1 || !Array.isArray(canonicalImageManifest.files))
+    ) {
+      errors.push("book-build/image-manifest.json: must be a schema-version-1 manifest with files");
+    }
+  }
+
+  // Stage: sections-authored and decoder-accepted (release evidence).
+  let decoder = { concepts: 0, threads: 0, sectionHash: null };
+  let closure = { errors: [], findings: [] };
+  if (release) {
+    const sections = stageSectionsAuthored({
+      buildDirectory,
+      acceptedClaims: claim.acceptedClaims,
+      claimLedger: values.claimLedger,
+      coverage,
+      graph,
+      manifestById,
+    }, errors);
+    decoder = stageDecoderAccepted({
+      bookDirectory,
+      buildDirectory,
+      conceptRecords: sections.conceptRecords,
+      threadRecords: sections.threadRecords,
+      sectionHash: sections.sectionHash,
+    }, errors);
+    decoder.sectionHash = sections.sectionHash;
+    closure = stageReleaseClosure(context);
+    errors.push(...closure.errors);
+  }
+
+  // Stage: private-authoring-complete.
+  const authoring = stageAuthoringComplete(context, {
+    claim,
     graph,
-    manifestById: source.manifestById,
+    leadIdentity: graphStage.leadIdentity,
     release,
-    errors,
   });
+  errors.push(...authoring.errors);
+  const { visual, welcome } = authoring;
 
   errors.sort((left, right) => left.localeCompare(right, "en"));
   return {
@@ -1099,8 +1366,9 @@ export function validateLedgers({ book, release = false }) {
     mode: release ? "release" : "draft",
     status: errors.length === 0 ? "passed" : "failed",
     errors,
+    ...(release ? {closure: closure.findings} : {}),
     counts: {
-      source_units: source.manifestIds.length,
+      source_units: manifestIds.length,
       claims: claim.claims.length,
       accepted_claims: claim.acceptedClaims.length,
       threads: graph.threads.length,
@@ -1114,9 +1382,9 @@ export function validateLedgers({ book, release = false }) {
       decoder_threads: decoder.threads,
     },
     fingerprints: {
-      source_manifest_sha256: sourceHash,
-      image_manifest_sha256: imageHash,
-      source_fingerprint: fingerprint,
+      source_manifest_sha256: hashes.sourceManifest,
+      image_manifest_sha256: context.imageManifest.sha256,
+      source_fingerprint: values.sourceManifest?.corpus_sha256,
       profile_fingerprint: profileFingerprint,
       welcome_paths_sha256: welcome.pathsFingerprint,
       decoder_sections_sha256: decoder.sectionHash,

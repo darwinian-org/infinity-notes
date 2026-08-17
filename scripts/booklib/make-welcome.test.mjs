@@ -537,295 +537,31 @@ test("release Welcome rejects unknown claims and unsigned semantic distinctness"
   }
 });
 
-test("generated workflow executes a source-grounded mapping and synthesis contract", async (t) => {
-  const book = fixture();
-  t.after(() => rmSync(book, { recursive: true, force: true }));
-  const config = JSON.parse(
-    readFileSync(join(book, "book-build", "book-config.json"), "utf8"),
-  );
-  writeJson(join(book, "meta.json"), config.meta);
-  writeJson(join(book, "book-build", "source-manifest.json"), {
-    schema_version: 1,
-    source_root: join(book, "book-build", "source-private"),
-    files: [{ path: "chapter.md", chapter_index: 1, title: "Chapter" }],
-  });
-  const workflow = join(book, "book-build", "workflow.mjs");
-  const result = spawnSync(
-    process.execPath,
-    [workflowScript, book, "mapping", workflow],
-    { encoding: "utf8" },
-  );
-  assert.equal(result.status, 0, result.stderr);
-  const generated = readFileSync(workflow, "utf8");
-  assert.match(generated, /validate-sections\.mjs/);
-  assert.match(generated, /validate-notes\.mjs/);
-  assert.doesNotMatch(generated, /run-audit|audit-quote-integrity/);
-  assert.match(generated, /render-notes\.mjs/);
-  assert.match(generated, /link-check\.mjs/);
-  assert.match(generated, /source-private/);
-  assert.match(generated, /Read every assigned source file in full/);
-  assert.match(generated, /inventory\.json/);
-  assert.match(generated, /chapter-map\.md/);
-  assert.match(generated, /phase\("Synthesize"\)/);
-  assert.match(generated, /createHash/);
-  assert.match(generated, /source-unit:/);
-
-  const phases = [];
-  const prompts = [];
-  const executable = generated.replace("export const meta =", "const meta =");
-  const runWorkflow = new AsyncFunction("phase", "parallel", "agent", "log", executable);
-  const outcome = await runWorkflow(
-    (phase) => phases.push(phase),
-    async (jobs) => Promise.all(jobs.map((job) => job())),
-    async (prompt, options) => {
-      prompts.push(prompt);
-      if (options.label === "synthesize") {
-        for (const name of [
-          "source-unit-map.json",
-          "coverage-ledger.json",
-          "claim-ledger.json",
-          "visual-inventory.json",
-        ]) {
-          assert.equal(
-            existsSync(join(book, "book-build", name)),
-            true,
-            `${name} must exist before Synthesize begins`,
-          );
-        }
-        writeJson(join(book, "book-build", "inventory.json"), {
-          root_thread: "Root",
-          concept_inventory: [],
-          thread_skeleton: [],
-          source_units: ["chapter.md"],
-        });
-        for (const name of [
-          "chapter-map.md",
-          "concept-inventory.md",
-          "thread-skeleton.md",
-        ]) {
-          writeFileSync(
-            join(book, "book-build", name),
-            `# ${name}\n\n<!-- source-unit: chapter.md -->\n`,
-          );
-        }
-        return {
-          root_thread: "Root",
-          concept_inventory: [],
-          thread_skeleton: [],
-        };
-      }
-      return {
-        source_units: [{
-          path: "chapter.md",
-          synopsis: "A complete map.",
-          concepts: [],
-          claims: [],
-          visual_candidates: [],
-        }],
-      };
-    },
-    () => {},
-  );
-  assert.deepEqual(phases, ["Map", "Synthesize"]);
-  assert.equal(outcome.root_thread, "Root");
-  assert.deepEqual(Object.keys(outcome.artifact_hashes).sort(), [
-    "chapter-map.md",
-    "claim-ledger.json",
-    "concept-inventory.md",
-    "coverage-ledger.json",
-    "inventory.json",
-    "source-unit-map.json",
-    "thread-skeleton.md",
-    "visual-inventory.json",
-  ]);
-  assert.ok(Object.values(outcome.artifact_hashes).every((hash) =>
-    /^[a-f0-9]{64}$/u.test(hash)
-  ));
-  assert.ok(prompts.every((prompt) => prompt.includes("source-private")));
-  const candidateMap = JSON.parse(
-    readFileSync(join(book, "book-build", "source-unit-map.json"), "utf8"),
-  );
-  assert.equal(candidateMap.stage, "candidate");
-  assert.deepEqual(candidateMap.units.map((unit) => unit.path), ["chapter.md"]);
-  assert.match(candidateMap.source_manifest_sha256, /^[a-f0-9]{64}$/u);
-  assert.equal(
-    JSON.parse(readFileSync(join(book, "book-build", "coverage-ledger.json"), "utf8"))
-      .units[0].review_status,
-    "candidate",
-  );
-
-  const conceptsWorkflow = join(book, "book-build", "concepts-workflow.mjs");
-  const conceptsResult = spawnSync(
-    process.execPath,
-    [workflowScript, book, "concepts", conceptsWorkflow],
-    { encoding: "utf8" },
-  );
-  assert.equal(conceptsResult.status, 0, conceptsResult.stderr);
-  const conceptsGenerated = readFileSync(conceptsWorkflow, "utf8");
-  assert.match(conceptsGenerated, /const schema =/);
-  assert.match(conceptsGenerated, /key_examples/);
-  assert.match(conceptsGenerated, /quote_sha256/);
-  assert.match(conceptsGenerated, /images/);
-  assert.match(conceptsGenerated, /schema, agentType/);
-  assert.match(conceptsGenerated, /A reusable operating practice/);
-  assert.match(conceptsGenerated, /chapter\.md/);
-});
-
-test("mapping workflow rejects incomplete, duplicate, and unknown mapped inventories", async (t) => {
-  const book = fixture();
-  t.after(() => rmSync(book, { recursive: true, force: true }));
-  const config = JSON.parse(
-    readFileSync(join(book, "book-build", "book-config.json"), "utf8"),
-  );
-  writeJson(join(book, "meta.json"), config.meta);
-  writeJson(join(book, "book-build", "source-manifest.json"), {
-    schema_version: 1,
-    source_root: join(book, "book-build", "source-private"),
-    files: [{ path: "chapter.md", chapter_index: 1, title: "Chapter" }],
-  });
-  const workflow = join(book, "book-build", "mapping-reconcile-workflow.mjs");
-  const result = spawnSync(
-    process.execPath,
-    [workflowScript, book, "mapping", workflow],
-    { encoding: "utf8" },
-  );
-  assert.equal(result.status, 0, result.stderr);
-  const executable = readFileSync(workflow, "utf8").replace(
-    "export const meta =",
-    "const meta =",
-  );
-  const runWorkflow = new AsyncFunction("phase", "parallel", "agent", "log", executable);
-  const mappedUnit = (path) => ({
-    path,
-    synopsis: "Mapped in full.",
-    concepts: [],
-    claims: [],
-    visual_candidates: [],
-  });
-
-  for (const [label, sourceUnits, expected] of [
-    ["missing", [], /missing mapped source unit.*chapter\.md/i],
-    ["duplicate", [mappedUnit("chapter.md"), mappedUnit("chapter.md")], /duplicate mapped source unit.*chapter\.md/i],
-    ["unknown", [mappedUnit("chapter.md"), mappedUnit("unknown.md")], /unknown mapped source unit.*unknown\.md/i],
-  ]) {
-    await t.test(label, async () => {
-      let synthesized = false;
-      await assert.rejects(
-        runWorkflow(
-          () => {},
-          async (jobs) => Promise.all(jobs.map((job) => job())),
-          async (_prompt, options) => {
-            if (options.label === "synthesize") synthesized = true;
-            return options.label === "synthesize"
-              ? { root_thread: "Root", concept_inventory: [], thread_skeleton: [] }
-              : { source_units: sourceUnits };
-          },
-          () => {},
-        ),
-        expected,
-      );
-      assert.equal(synthesized, false, "invalid maps must fail before synthesis");
+test("mapping and authoring workflow generation is retired", () => {
+  // make-workflow emitted executable modules whose legacy-shaped output
+  // cannot satisfy the closed section contracts; the generator is retired
+  // and authoring happens against the closed schema directly.
+  const root = mkdtempSync(join(tmpdir(), "retired-workflow-"));
+  try {
+    const book = join(root, "book");
+    mkdirSync(join(book, "book-build"), { recursive: true });
+    writeJson(join(book, "meta.json"), { id: "x", title: "X" });
+    writeJson(join(book, "book-build", "source-manifest.json"), {
+      schema_version: 2,
+      stage: "finalized",
+      corpus_sha256: "a".repeat(64),
+      candidates: [],
+      files: [],
     });
-  }
-});
-
-test("mapping workflow verifies required artifact files, structure, coverage, and hashes", async (t) => {
-  const book = fixture();
-  t.after(() => rmSync(book, { recursive: true, force: true }));
-  const config = JSON.parse(
-    readFileSync(join(book, "book-build", "book-config.json"), "utf8"),
-  );
-  writeJson(join(book, "meta.json"), config.meta);
-  writeJson(join(book, "book-build", "source-manifest.json"), {
-    schema_version: 1,
-    source_root: join(book, "book-build", "source-private"),
-    files: [{ path: "chapter.md", chapter_index: 1, title: "Chapter" }],
-  });
-  const workflow = join(book, "book-build", "mapping-artifacts-workflow.mjs");
-  const result = spawnSync(
-    process.execPath,
-    [workflowScript, book, "mapping", workflow],
-    { encoding: "utf8" },
-  );
-  assert.equal(result.status, 0, result.stderr);
-  const executable = readFileSync(workflow, "utf8").replace(
-    "export const meta =",
-    "const meta =",
-  );
-  const runWorkflow = new AsyncFunction("phase", "parallel", "agent", "log", executable);
-  const artifactNames = [
-    "inventory.json",
-    "chapter-map.md",
-    "concept-inventory.md",
-    "thread-skeleton.md",
-  ];
-  const clearArtifacts = () => {
-    for (const name of artifactNames) {
-      rmSync(join(book, "book-build", name), { force: true });
+    for (const kind of ["mapping", "concepts", "threads"]) {
+      const out = join(root, `workflow-${kind}.mjs`);
+      const result = spawnSync(process.execPath, [workflowScript, book, kind, out], { encoding: "utf8" });
+      assert.notEqual(result.status, 0, `${kind} generation must refuse`);
+      assert.match(result.stderr, /retired/i);
+      assert.equal(existsSync(out), false, `${kind} workflow must not be written`);
     }
-  };
-  const writeValidArtifacts = () => {
-    writeJson(join(book, "book-build", "inventory.json"), {
-      root_thread: "Root",
-      concept_inventory: [],
-      thread_skeleton: [],
-      source_units: ["chapter.md"],
-    });
-    for (const name of artifactNames.slice(1)) {
-      writeFileSync(
-        join(book, "book-build", name),
-        `# Verified\n\n<!-- source-unit: chapter.md -->\n`,
-      );
-    }
-  };
-  const run = (synthesize) => runWorkflow(
-    () => {},
-    async (jobs) => Promise.all(jobs.map((job) => job())),
-    async (_prompt, options) => {
-      if (options.label === "synthesize") {
-        synthesize();
-        return { root_thread: "Root", concept_inventory: [], thread_skeleton: [] };
-      }
-      return {
-        source_units: [{
-          path: "chapter.md",
-          synopsis: "Mapped in full.",
-          concepts: [],
-          claims: [],
-          visual_candidates: [],
-        }],
-      };
-    },
-    () => {},
-  );
-
-  clearArtifacts();
-  await assert.rejects(run(() => {}), /required artifact.*inventory\.json/i);
-
-  clearArtifacts();
-  await assert.rejects(run(() => {
-    writeFileSync(join(book, "book-build", "inventory.json"), "{bad json\n");
-    for (const name of artifactNames.slice(1)) {
-      writeFileSync(join(book, "book-build", name), "# Present\n");
-    }
-  }), /inventory\.json.*valid JSON/i);
-
-  clearArtifacts();
-  await assert.rejects(run(() => {
-    writeValidArtifacts();
-    writeFileSync(
-      join(book, "book-build", "chapter-map.md"),
-      "# Missing coverage\n",
-    );
-  }), /missing source unit.*chapter-map\.md.*chapter\.md/i);
-
-  clearArtifacts();
-  const outcome = await run(writeValidArtifacts);
-  for (const name of artifactNames) {
-    assert.equal(
-      outcome.artifact_hashes[name],
-      sha256(readFileSync(join(book, "book-build", name))),
-    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
 
