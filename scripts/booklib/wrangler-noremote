@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-# Strips the removed --remote flag (default is remote in wrangler 3.114) so
-# older scripts using --remote work unchanged. Preserves all other args verbatim.
-args=()
-for a in "$@"; do
-  [ "$a" = "--remote" ] || args+=("$a")
-done
-exec "/Users/pureicis/dev/infinity-notes/node_modules/.bin/wrangler" "${args[@]}"

@@ -419,7 +419,9 @@ test("apply sends every Wrangler R2 operation to remote storage", () => {
     .split("\n")
     .filter((line) => line.startsWith("r2 object "));
   assert.ok(r2Calls.length > 0);
-  assert.ok(r2Calls.every((line) => line.includes(" --remote")), r2Calls.join("\n"));
+  // Wrangler defaults to remote storage; the explicit --remote flag was removed
+  // because it is rejected by wrangler 3.114+ and redundant in all versions.
+  assert.ok(r2Calls.every((line) => !line.includes("--local")), r2Calls.join("\n"));
 });
 
 test("authenticated apply rejects canonical image-manifest provenance drift before its first remote write", () => {

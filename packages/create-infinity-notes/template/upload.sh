@@ -97,7 +97,7 @@ for (const {file, localPath, path} of validated) {
   const result = spawnSync(
     'wrangler',
     [
-      'r2', 'object', 'put', '--remote',
+      'r2', 'object', 'put',
       `${process.env.BUCKET}/${key}`,
       '--file', localPath,
       "--content-type", file.mime,
@@ -126,7 +126,7 @@ try {
   const result = spawnSync(
     'wrangler',
     [
-      'r2', 'object', 'put', '--remote',
+      'r2', 'object', 'put',
       `${process.env.BUCKET}/${activationKey}`,
       '--file', activationPath,
       '--content-type', 'application/json',
@@ -142,12 +142,12 @@ try {
 NODE
 
 echo "Uploading meta.json to R2..."
-wrangler r2 object put --remote "$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json" --file meta.json
+wrangler r2 object put "$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json" --file meta.json
 
 echo "Uploading markdown notes to R2..."
 find notes -type f -name '*.md' ! -path 'notes/source/*' | while read -r file; do
   key="$R2_PREFIX/$BOOK_ID/$file"
-  wrangler r2 object put --remote "$BUCKET/$key" --file "$file"
+  wrangler r2 object put "$BUCKET/$key" --file "$file"
 done
 
 echo "Triggering rebuild..."

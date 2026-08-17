@@ -63,7 +63,7 @@ describe('integration: copyTemplate with real template', () => {
     const upload = fs.readFileSync(path.join(OUTPUT_DIR, 'upload.sh'), 'utf8')
     expect(upload).toContain('BOOK_ID="${1:-test-book}"')
     expect(upload).toContain('R2_PREFIX="${INFINITY_NOTES_R2_PREFIX:-content/books}"')
-    expect(upload).toContain('wrangler r2 object put --remote')
+    expect(upload).toContain('wrangler r2 object put')
     expect(upload).toContain('$BUCKET/$R2_PREFIX/$BOOK_ID/meta.json')
     expect(upload).toContain("find notes -type f -name '*.md' ! -path 'notes/source/*'")
     expect(upload).toContain("find assets -type f ! -name '.gitkeep'")

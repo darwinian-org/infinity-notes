@@ -118,7 +118,7 @@ if [[ "$MODE" == dry-run ]]; then
   printf '[]\n' > "$PREVIEWS"
   printf '{"attempted_raw":[],"stale_derived":[]}\n' > "$PENDING"
 else
-  if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_previews.json" --pipe > "$PREVIEWS" 2> "$PREVIEWS_ERROR"; then
+  if ! "$WRANGLER_BIN" r2 object get "$REMOTE_ROOT/_previews.json" --pipe > "$PREVIEWS" 2> "$PREVIEWS_ERROR"; then
     node -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[2],fs.readFileSync(process.argv[1],"utf8").replace(/\x1B\[[0-?]*[ -/]*[@-~]/g,""))' "$PREVIEWS_ERROR" "$PREVIEWS_ERROR_NORMALIZED"
     if grep -Fq 'The specified key does not exist.' "$PREVIEWS_ERROR_NORMALIZED"; then
       if [[ "$BOOTSTRAP" == 1 || ( -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" && -n "$RELEASE_PLAN_PATH" ) ]]; then
@@ -137,7 +137,7 @@ else
       exit 1
     fi
   fi
-  if ! "$WRANGLER_BIN" r2 object get --remote "$REMOTE_ROOT/_upload-pending-prune.json" --pipe > "$PENDING" 2> "$PENDING_ERROR"; then
+  if ! "$WRANGLER_BIN" r2 object get "$REMOTE_ROOT/_upload-pending-prune.json" --pipe > "$PENDING" 2> "$PENDING_ERROR"; then
     node -e 'const fs=require("node:fs");fs.writeFileSync(process.argv[2],fs.readFileSync(process.argv[1],"utf8").replace(/\x1B\[[0-?]*[ -/]*[@-~]/g,""))' "$PENDING_ERROR" "$PENDING_ERROR_NORMALIZED"
     if grep -Fq 'The specified key does not exist.' "$PENDING_ERROR_NORMALIZED"; then
       # The recovery marker is optional before the first interrupted publish.
@@ -276,14 +276,14 @@ echo "ASSET ACTIVATION: $(node -e 'console.log(require(process.argv[1]).assets.l
 node - "$PLAN" "$MARKER" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,attempted_raw:p.uploads.map(x=>x.key),stale_derived:p.stale_derived},null,2)+'\n');
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
 node - "$PLAN" "$ACTIVATION" <<'NODE'
 const fs=require('node:fs'),p=require(process.argv[2]); fs.writeFileSync(process.argv[3],JSON.stringify({schema_version:1,files:p.assets.map(x=>({path:x.path,sha256:x.sha256,mime:x.mime}))})+'\n');
 NODE
 (
   pids=()
   while IFS=$'\t' read -r local key mime; do
-    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null &
+    "$WRANGLER_BIN" r2 object put "$BUCKET/$key" --file "$local" --content-type "$mime" > /dev/null &
     pids+=("$!")
     if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
       for pid in "${pids[@]}"; do wait "$pid"; done
@@ -298,7 +298,7 @@ NODE
 (
   pids=()
   while IFS=$'\t' read -r local key; do
-    "$WRANGLER_BIN" r2 object put --remote "$BUCKET/$key" --file "$local" > /dev/null &
+    "$WRANGLER_BIN" r2 object put "$BUCKET/$key" --file "$local" > /dev/null &
     pids+=("$!")
     if [[ "${#pids[@]}" -ge "$UPLOAD_CONCURRENCY" ]]; then
       for pid in "${pids[@]}"; do wait "$pid"; done
@@ -310,11 +310,11 @@ NODE
 const p=require(process.argv[2]); for(const x of p.uploads) console.log([x.local_path,x.key].join('\t'));
 NODE
 )
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json > /dev/null
-node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/meta.json" --file "$META_PATH" --content-type application/json > /dev/null
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_raw) console.log(x);
 NODE
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json > /dev/null
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/_asset-manifest.json" --file "$ACTIVATION" --content-type application/json > /dev/null
 if [[ -n "${INFINITY_NOTES_RELEASE_TOKEN:-}" ]]; then
   RELEASE_BODY="$(node - "$R2_PREFIX" "$RELEASE_LOCK_BODY" <<'NODE'
 const [prefix, lockBody] = process.argv.slice(2)
@@ -328,9 +328,9 @@ NODE
 else
   "$CURL_BIN" --fail-with-body --silent --show-error -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
 fi
-node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete --remote "$BUCKET/$key" > /dev/null; done
+node - "$PLAN" <<'NODE' | while IFS= read -r key; do "$WRANGLER_BIN" r2 object delete "$BUCKET/$key" > /dev/null; done
 const p=require(process.argv[2]); for(const x of p.stale_derived) console.log(x);
 NODE
 printf '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n' > "$MARKER"
-"$WRANGLER_BIN" r2 object put --remote "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
+"$WRANGLER_BIN" r2 object put "$REMOTE_ROOT/_upload-pending-prune.json" --file "$MARKER" --content-type application/json > /dev/null
 echo "Done."
