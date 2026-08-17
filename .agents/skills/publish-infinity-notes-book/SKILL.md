@@ -5,6 +5,25 @@ description: Use when publishing, deploying, releasing, or remediating a book to
 
 # Publishing an Infinity Notes Book
 
+## Publication stop conditions (immutable release protocol)
+
+A book is published only when the full immutable release chain closes:
+persisted plan, Worker-computed target verification, activation with
+resolved routing/catalog snapshots, Pages verification bound to the
+reviewed frontend commit, live verification including a real book-chat
+response, and closure — all as inspectable hash-linked remote records.
+
+- Never call a book "published" after upload or rebuild alone; upload
+  success, HTTP 200, pointer mutation, or a client status field are not
+  terminal states.
+- Direct raw-object upload or unauthenticated rebuild is not a supported
+  production path in release-configured mode; the release protocol and
+  its remote lock are the only mutation path.
+- A second book cannot begin releasing before the prior release's
+  immutable closure exists.
+- On any ambiguous failure, retain the local lease and open a
+  release-incident; never force the pointer.
+
 ## Mandatory references
 
 Before publishing, deploying, or describing a book as finished, live, or published, you MUST read this reference completely:

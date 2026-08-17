@@ -5,6 +5,24 @@ description: Use when creating, scaffolding, configuring, or deploying an Infini
 
 # Setting Up an Infinity Notes Project
 
+## Current operating contract (post-migration)
+
+The repository now runs the BookOps control plane alongside the canonical
+validators. For any production-facing operation:
+
+- The canonical milestone oracle is `node scripts/booklib/derive-milestone.mjs
+  examples/<book-id>` — it reports the highest consecutively proven milestone
+  and the first exact blocker. Treat its output as the only milestone truth.
+- Release mode rejects direct production mutation: `validate-ledgers.mjs
+  --release` enforces closure gates (quotation publication authority, a
+  current persisted quote audit, public identity binding, and human decoder
+  review provenance) plus a current schema-v2 handoff projection.
+- Never recommend `upload.sh`, a raw Worker rebuild, or any
+  not-yet-implemented command as a production path; scaffolding and local
+  development flows remain valid for new projects.
+- `pnpm bookops doctor|status|scan` are read-only and safe to run anytime;
+  mutating BookOps verbs are plan-only until `--apply`.
+
 ## Overview
 
 Infinity Notes runs as three packages:

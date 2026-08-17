@@ -5,6 +5,23 @@ description: Use when authoring, drafting, mapping, or writing book notes — no
 
 # Authoring an Infinity Notes Book
 
+## Assignment boundaries (BookOps era)
+
+- Your assignment names one canonical book root (for example
+  `examples/<book-id>`). Write nothing outside it — never shared
+  validators, generators, repository configuration, frontend curation,
+  or publication state.
+- Stop conditions are canonical: when a gate fails, record the exact
+  blocker and stop. Never edit canonical artifacts merely to preserve a
+  derived milestone, and never treat your own edits or a stale handoff as
+  evidence of completion.
+- `book-build/handoff.json` is coordinator-generated state. Authors never
+  author, copy, or advance a handoff; a missing or stale handoff is
+  projection drift for the coordinator, not editorial regression.
+- The accepted repository-side contract (CLI verbs, schemas, runbook in
+  `docs/bookops.md`) is fixed evidence — do not invent commands or
+  endpoints beyond it.
+
 ## Mandatory references
 
 Before inspecting or transforming a source, drafting notes, approving a graph, or describing a book as authored, you MUST read these two references completely:
