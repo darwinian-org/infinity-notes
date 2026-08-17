@@ -1,0 +1,126 @@
+name: Sync Infinity Notes skills mirror
+
+on:
+  pull_request:
+    paths:
+      - "packages/infinity-notes-skills/**"
+      - ".github/workflows/sync-infinity-notes-skills.yml"
+  push:
+    branches: [main]
+    paths:
+      - "packages/infinity-notes-skills/**"
+      - ".github/workflows/sync-infinity-notes-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out public mirror without push credentials
+        uses: actions/checkout@v4
+        with:
+          repository: remyjkim/infinity-notes-skills
+          path: mirror
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.16.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+
+      - name: Install canonical workspace
+        working-directory: source
+        run: pnpm install --frozen-lockfile
+
+      - name: Rehearse exact mirror projection
+        working-directory: source
+        run: pnpm --dir packages/infinity-notes-skills run sync:mirror -- --target "${GITHUB_WORKSPACE}/mirror" --apply
+
+      - name: Validate projected mirror
+        working-directory: mirror
+        run: |
+          npm ci
+          npm run check:identity
+          npm run lint:md
+          npm run validate:skills
+          npm run sync:cards -- --check
+          npm test
+          git diff --check
+
+  publish:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out protected public mirror
+        uses: actions/checkout@v4
+        with:
+          repository: remyjkim/infinity-notes-skills
+          path: mirror
+          token: ${{ secrets.INFINITY_NOTES_SKILLS_MIRROR_TOKEN }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.16.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+
+      - name: Install canonical workspace
+        working-directory: source
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply exact mirror projection
+        working-directory: source
+        run: pnpm --dir packages/infinity-notes-skills run sync:mirror -- --target "${GITHUB_WORKSPACE}/mirror" --apply
+
+      - name: Validate projected mirror
+        working-directory: mirror
+        run: |
+          npm ci
+          npm run check:identity
+          npm run lint:md
+          npm run validate:skills
+          npm run sync:cards -- --check
+          npm test
+          git diff --check
+
+      - name: Commit and push non-empty mirror diff
+        working-directory: mirror
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Mirror already matches source ${GITHUB_SHA}."
+            exit 0
+          fi
+          git commit -m "[mirror] sync from source ${GITHUB_SHA}"
+          git push origin HEAD:main

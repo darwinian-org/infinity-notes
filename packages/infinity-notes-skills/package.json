@@ -1,0 +1,35 @@
+{
+  "name": "infinity-notes-skills",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agent skills for creating, authoring, and deploying Infinity Notes projects and books.",
+  "license": "MIT",
+  "files": [
+    "bundle.json",
+    "skills",
+    "cards",
+    ".claude-plugin",
+    ".codex-plugin",
+    "README.md",
+    "MAINTAINERS.md",
+    "LICENSE",
+    "VERSION",
+    "scripts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/remyjkim/infinity-notes-skills.git"
+  },
+  "scripts": {
+    "check:identity": "node scripts/check-identity.mjs",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"!node_modules/**\" \"!**/node_modules/**\" \"!docs/legacy/**\"",
+    "test": "node --test scripts/*.test.mjs",
+    "validate:skills": "node scripts/validate-skills.mjs",
+    "sync:cards": "node scripts/sync-card-skills.mjs",
+    "sync:projections": "node scripts/sync-projections.mjs",
+    "sync:mirror": "node scripts/sync-distribution-mirror.mjs"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.13.0"
+  }
+}

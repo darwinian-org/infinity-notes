@@ -1,0 +1,21 @@
+# Node
+node_modules/
+**/node_modules/
+npm-debug.log*
+.pnpm-store/
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Build artifacts
+dist/
+build/
+
+# Local environment overrides
+.env
+.env.local

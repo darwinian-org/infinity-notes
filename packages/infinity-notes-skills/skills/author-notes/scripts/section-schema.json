@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "section-schema.json",
+  "title": "Infinity Notes Section",
+  "description": "One synthesized section (chapter or chapter group) from a book pipeline run.",
+  "type": "object",
+  "required": ["concepts", "threads"],
+  "properties": {
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "snippet", "synthesis", "key_examples", "why_it_matters", "source_chapters"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Exact canonical name from the approved concept inventory."
+          },
+          "snippet": {
+            "type": "string",
+            "description": "One-line description; self-contained, no unexplained jargon."
+          },
+          "synthesis": {
+            "type": "string",
+            "description": "3-6 sentence synthesis paragraph with ≥2 [[inline links]]."
+          },
+          "key_examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "setup", "quote", "chapter_ref"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "≤10 word descriptive heading for this example."
+                },
+                "setup": {
+                  "type": "string",
+                  "description": "1-3 sentences explaining what the example demonstrates."
+                },
+                "quote": {
+                  "type": "string",
+                  "description": "Verbatim quote from source; length as needed to convey the idea."
+                },
+                "chapter_ref": {
+                  "type": "string",
+                  "description": "Attribution string: 'Chapter N: Title, on brief description'.",
+                  "pattern": "^.+, on .+"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "why_it_matters": {
+            "type": "string",
+            "description": "Paragraph explaining this concept's role in the book's argument; ≥2 [[inline links]]."
+          },
+          "source_chapters": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "description": "1-based chapter indices where this concept appears."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "threads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "snippet", "claim", "points", "source_chapters"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Exact canonical name from the approved thread skeleton."
+          },
+          "parent": {
+            "type": "string",
+            "description": "Canonical name of the parent thread. Omit for threads that should parent directly to root or to a config part."
+          },
+          "snippet": {
+            "type": "string",
+            "description": "One-line summary of the argument."
+          },
+          "claim": {
+            "type": "string",
+            "description": "1-3 sentences stating what the author argues in this thread."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "concept_links", "text", "quote", "chapter_ref"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "≤10 word bold heading; no terminal punctuation."
+                },
+                "concept_links": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Concept or thread names woven into this step's prose."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "2-4 sentences with [[inline links]] weaving the concepts into the argument."
+                },
+                "quote": {
+                  "type": "string",
+                  "description": "Verbatim quote; empty string when no suitable quote is available."
+                },
+                "chapter_ref": {
+                  "type": "string",
+                  "description": "Attribution string: 'Chapter N: Title, on brief description'.",
+                  "pattern": "^.+, on .+"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "source_chapters": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "description": "1-based chapter indices covered by this thread."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
