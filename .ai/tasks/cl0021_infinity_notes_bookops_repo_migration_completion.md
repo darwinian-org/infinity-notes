@@ -419,3 +419,31 @@ crash recovery, foreground coordinator tick, HerdR scheduler, migration
 proposer/adopter, curation normalization, publication hardening,
 pilots/cohorts, hard cut, docs/CI, final verification) and the separate
 skill/Card/Worker revision plan gated on Gate 20.
+
+## Task 11: Blockers, checkpoints, restore, and crash recovery (2026-08-18)
+
+- `domain/blockers.ts`: durable immutable blockers (resolver class, exact
+  unblock-evidence hash, lease retention); resolution appends a
+  blocker-resolved event with evidence-hash agreement and never edits history.
+- `checkpoints/checkpoints.ts`: required stages (source-frozen,
+  graph-approved, sections-authored, private-authoring-complete,
+  release-eligible); copies only approved durable roots while
+  source-private/source-normalized are identity/hash-only entries. Final
+  directories are content-addressed and populated from a staging tree; the
+  manifest is prepared in staging and published exclusively LAST as the
+  commit marker. Crash windows reconcile by operation id: surviving staging
+  completes the manifest; otherwise the partial directory is quarantined.
+  Verification rejects tampered bytes, extra files outside listed roots,
+  and impermissible copies; `checkpointSupportsStage` blocks dispatch for
+  material-recovery stages on identity-only checkpoints.
+- `checkpoints/restore.ts`: explicit, never-automatic restore — lease
+  authority under a recovery attempt/epoch first, full checkpoint
+  verification, forensic inventory, refusal to overwrite unexplained newer
+  work, restoration into a verified temporary tree before any workspace
+  write, and fault points proving a crash between temp tree and commit
+  leaves the workspace byte-identical. Reconciliation functions never touch
+  the workspace, so process disappearance alone can never restore.
+- Focused suite: 76/76 tests green (15 files).
+
+**Gate 11:** A replacement can resume from the last proven transition
+without trusting transcripts or overwriting unexplained newer valid work.
