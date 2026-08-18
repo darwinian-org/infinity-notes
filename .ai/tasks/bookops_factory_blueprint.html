@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Infinity Notes Factory Blueprint</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500,600;700&family=JetBrains+Mono:wght@400;500,600&family=Manrope:wght@500;600;700,800,900&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&display=swap");
+:root{--paper:#f4efe6;--card:#fbf8f1;--card2:#f6f1e7;--ink:#1c1813;--ink2:#5f574a;--ink3:#887d6e;--muted:#72695d;--hair:#ddd3c1;--hairs:#c8bca7;--p1:#1f6f6b;--p1s:#e1efeb;--p2:#3b4b8a;--p2s:#e5e8f4;--p3:#a34a32;--p3s:#f3e2d8;--p4:#654d9b;--p4s:#ebe5f4;--p5:#9a6c16;--p5s:#fff3d6;--crit:#b23a36;--crits:#f7e3e2;--valid:#2f7d55;--valids:#e6f0e6;--sans:"Inter",system-ui,sans-serif;--disp:"Manrope",system-ui,sans-serif;--body:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#17140f;--card:#211d16;--card2:#1a1711;--ink:#f2ece0;--ink2:#c3b8a5;--ink3:#9b9081;--muted:#a3988a;--hair:#3a332a;--hairs:#524939;--p1:#6fc9c0;--p1s:#173330;--p2:#93a4e8;--p2s:#1c2140;--p3:#e2937a;--p3s:#3a231a;--p4:#b39ce4;--p4s:#2a2140;--p5:#dcae52;--p5s:#362a12;--crit:#e8837e;--crits:#3a1e1d;--valid:#78c496;--valids:#18301f}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:min(100% - 40px,1280px);margin-inline:auto}
+code{font-family:var(--mono);font-size:.8em;background:var(--card2);border:1px solid var(--hair);border-radius:3px;padding:.05em .3em}
+
+/* ═══ masthead ═══ */
+.mast{padding:56px 0 28px;border-bottom:1px solid var(--hair)}
+.kicker{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-family:var(--disp);font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.06;margin:0 0 12px;letter-spacing:-.015em}
+.stand{font-size:17px;color:var(--ink2);max-width:68ch;margin:0;line-height:1.55}
+
+/* ═══ pipeline (bird's eye) ═══ */
+.pipeline{padding:36px 0 28px;border-bottom:1px solid var(--hair)}
+.pipeline h2{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 20px}
+.pipe{display:flex;gap:0;overflow-x:auto;padding-bottom:12px}
+.pipe-stage{flex:1;min-width:110px;position:relative;padding:0 4px}
+.pipe-stage:not(:last-child)::after{content:"→";position:absolute;right:-8px;top:14px;color:var(--ink3);font-size:14px;font-family:var(--sans);z-index:1}
+.pipe-box{border-radius:8px;padding:10px 8px;text-align:center;border:1.5px solid var(--hair);background:var(--card);min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.pipe-num{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.pipe-name{font-family:var(--sans);font-size:11px;font-weight:600;line-height:1.25;color:var(--ink)}
+.pipe-milestone{font-family:var(--mono);font-size:8.5px;color:var(--ink3)}
+.pipe-stage[data-phase="1"] .pipe-box{border-color:var(--p1);background:var(--p1s)}
+.pipe-stage[data-phase="2"] .pipe-box{border-color:var(--p1);background:var(--p1s)}
+.pipe-stage[data-phase="3"] .pipe-box{border-color:var(--p2);background:var(--p2s)}
+.pipe-stage[data-phase="4"] .pipe-box{border-color:var(--p2);background:var(--p2s)}
+.pipe-stage[data-phase="5"] .pipe-box{border-color:var(--p2);background:var(--p2s)}
+.pipe-stage[data-phase="6"] .pipe-box{border-color:var(--p4);background:var(--p4s)}
+.pipe-stage[data-phase="7"] .pipe-box{border-color:var(--p4);background:var(--p4s)}
+.pipe-stage[data-phase="8"] .pipe-box{border-color:var(--p5);background:var(--p5s)}
+.pipe-stage[data-phase="9"] .pipe-box{border-color:var(--valid);background:var(--valids)}
+.pipe-stage[data-phase="10"] .pipe-box{border-color:var(--valid);background:var(--valids)}
+
+/* ═══ phase cards ═══ */
+.phases{padding:36px 0}
+.phases h2{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 24px}
+.phase{margin-bottom:28px;border-radius:10px;border:1px solid var(--hair);background:var(--card);overflow:hidden}
+.phase[data-phase="1"],.phase[data-phase="2"]{border-left:4px solid var(--p1)}
+.phase[data-phase="3"],.phase[data-phase="4"],.phase[data-phase="5"]{border-left:4px solid var(--p2)}
+.phase[data-phase="6"],.phase[data-phase="7"]{border-left:4px solid var(--p4)}
+.phase[data-phase="8"]{border-left:4px solid var(--p5)}
+.phase[data-phase="9"],.phase[data-phase="10"]{border-left:4px solid var(--valid)}
+.phase-head{display:flex;align-items:baseline;gap:14px;padding:18px 22px 12px;border-bottom:1px solid var(--hair)}
+.phase-num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted)}
+.phase-title{font-family:var(--disp);font-size:18px;font-weight:700;margin:0}
+.phase-goal{font-size:14px;color:var(--ink2);margin:0 0 0 auto;max-width:38ch;line-height:1.4}
+.phase-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0}
+.phase-cell{padding:16px 22px;border-right:1px solid var(--hair)}
+.phase-cell:last-child{border-right:none}
+.cell-label{font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:block}
+.cell-list{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.5;color:var(--ink2)}
+.cell-list li{margin-bottom:4px;padding-left:14px;position:relative}
+.cell-list li::before{content:"·";position:absolute;left:0;color:var(--ink3)}
+.cell-list li strong{color:var(--ink);font-weight:600}
+
+/* ═══ state diagram ═══ */
+.states{padding:36px 0;border-top:1px solid var(--hair)}
+.states h2{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 8px}
+.states .sub{font-size:14px;color:var(--ink2);margin:0 0 24px}
+.state-chain{display:flex;align-items:center;gap:0;flex-wrap:wrap;padding:8px 0}
+.state-node{display:flex;align-items:center;gap:0}
+.state-pill{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:6px 12px;border-radius:99px;border:1.5px solid var(--hair);background:var(--card);white-space:nowrap}
+.state-pill.current{border-color:var(--p1);background:var(--p1s);color:var(--p1)}
+.state-pill.final{border-color:var(--valid);background:var(--valids);color:var(--valid)}
+.state-arrow{font-family:var(--sans);font-size:11px;color:var(--ink3);margin:0 4px;white-space:nowrap}
+.state-gate{font-family:var(--sans);font-size:9px;color:var(--crit);margin:0 3px;white-space:nowrap}
+.state-desc{width:100%;margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.5;padding:10px 14px;background:var(--card2);border-radius:6px}
+
+/* ═══ quality stack ═══ */
+.quality{padding:36px 0;border-top:1px solid var(--hair)}
+.quality h2{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 8px}
+.quality .sub{font-size:14px;color:var(--ink2);margin:0 0 24px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.q-card{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:16px}
+.q-card h4{font-family:var(--sans);font-size:13px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.q-layer{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.q-layer:last-child{border-bottom:none}
+.q-layer-icon{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.q-layer-name{font-family:var(--mono);font-size:10.5px;color:var(--ink)}
+.q-layer-tool{font-family:var(--sans);font-size:10px;color:var(--muted);margin-left:auto}
+
+/* ═══ agent map ═══ */
+.agents{padding:36px 0 44px;border-top:1px solid var(--hair)}
+.agents h2{font-family:var(--disp);font-size:20px;font-weight:700;margin:0 0 8px}
+.agents .sub{font-size:14px;color:var(--ink2);margin:0 0 24px}
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.agent-card{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:16px}
+.agent-card h4{font-family:var(--sans);font-size:14px;font-weight:600;margin:0 0 8px}
+.agent-card .phase-ref{font-family:var(--mono);font-size:10px;color:var(--p1);margin:0 0 8px}
+.agent-card p{font-size:13px;color:var(--ink2);margin:0 0 10px;line-height:1.45}
+.agent-card .agent-tools{font-size:11px;color:var(--muted)}
+.agent-card .agent-skill{display:inline-block;font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;background:var(--p1s);color:var(--p1);margin-right:6px}
+
+footer{padding:28px 0 40px;border-top:1px solid var(--hair);font-family:var(--sans);font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="mast wrap">
+  <p class="kicker">Infinity Notes · Factory Blueprint</p>
+  <h1>How the Book Factory Works</h1>
+  <p class="stand">A complete map of the Infinity Notes book platform — from raw source material
+  to deployed production books. Each phase shows what it achieves, which tools it uses,
+  what "done" looks like, and where LLM agents accelerate the work.</p>
+</header>
+
+<!-- ═══════════════════════════ BIRD'S EYE PIPELINE ═══════════════════════════ -->
+<section class="pipeline wrap">
+  <h2>The Book Lifecycle — Bird's Eye View</h2>
+  <div class="pipe">
+    <div class="pipe-stage" data-phase="1"><div class="pipe-box"><span class="pipe-num">Phase 1</span><span class="pipe-name">Source<br/>Acquisition</span><span class="pipe-milestone">pre-extraction</span></div></div>
+    <div class="pipe-stage" data-phase="2"><div class="pipe-box"><span class="pipe-num">Phase 2</span><span class="pipe-name">Source<br/>Building</span><span class="pipe-milestone">finalized</span></div></div>
+    <div class="pipe-stage" data-phase="3"><div class="pipe-box"><span class="pipe-num">Phase 3</span><span class="pipe-name">Source<br/>Mapping</span><span class="pipe-milestone">mapped → gap-accepted</span></div></div>
+    <div class="pipe-stage" data-phase="4"><div class="pipe-box"><span class="pipe-num">Phase 4</span><span class="pipe-name">Editorial<br/>Graph</span><span class="pipe-milestone">graph-approved</span></div></div>
+    <div class="pipe-stage" data-phase="5"><div class="pipe-box"><span class="pipe-num">Phase 5</span><span class="pipe-name">Section<br/>Authoring</span><span class="pipe-milestone">sections-authored</span></div></div>
+    <div class="pipe-stage" data-phase="6"><div class="pipe-box"><span class="pipe-num">Phase 6</span><span class="pipe-name">Rendering</span><span class="pipe-milestone">rendered</span></div></div>
+    <div class="pipe-stage" data-phase="7"><div class="pipe-box"><span class="pipe-num">Phase 7</span><span class="pipe-name">Decoder<br/>Acceptance</span><span class="pipe-milestone">decoder-accepted</span></div></div>
+    <div class="pipe-stage" data-phase="8"><div class="pipe-box"><span class="pipe-num">Phase 8</span><span class="pipe-name">Completion &<br/>Gates</span><span class="pipe-milestone">PAC → release-eligible</span></div></div>
+    <div class="pipe-stage" data-phase="9"><div class="pipe-box"><span class="pipe-num">Phase 9</span><span class="pipe-name">Quality<br/>Audit</span><span class="pipe-milestone">quote audit</span></div></div>
+    <div class="pipe-stage" data-phase="10"><div class="pipe-box"><span class="pipe-num">Phase 10</span><span class="pipe-name">Production<br/>Deployment</span><span class="pipe-milestone">live-verified</span></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PHASE DETAIL ═══════════════════════════ -->
+<section class="phases wrap">
+  <h2>Phase Detail — Goals, Tools, Criteria, Agent Roles</h2>
+
+  <!-- Phase 1 -->
+  <div class="phase" data-phase="1">
+    <div class="phase-head">
+      <span class="phase-num">P1</span>
+      <h3 class="phase-title">Source Acquisition & Authorization</h3>
+      <p class="phase-goal">Obtain the source book, verify lawful possession, and set authorization scopes for every use of the content.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>build-source.mjs</code> — staged intake + authorization</li>
+          <li><code>validatePreExtraction</code> — metadata-only predicate</li>
+          <li>Source manifest schema v2 (closed contract)</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li><strong>Authorization approved</strong> for private_processing, quotation_publication, source_visual_publication, derived_diagram_publication</li>
+          <li>No source bytes read before authorization</li>
+          <li>Manifest stage = <code>pre-extraction</code> with null byte-derived fields</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li>Drafts authorization records from operator attestation</li>
+          <li>Verifies manifest structure and field completeness</li>
+          <li><strong>Cannot</strong> grant rights — human decision only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase" data-phase="2">
+    <div class="phase-head">
+      <span class="phase-num">P2</span>
+      <h3 class="phase-title">Source Building & Normalization</h3>
+      <p class="phase-goal">Extract chapters from the source (epub/pdf), normalize them into deterministic Markdown units, and freeze the corpus.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>build-source.mjs</code> — extraction + normalization</li>
+          <li><code>validateExtraction</code> — candidate bytes + normalized bindings</li>
+          <li><code>verifyFinalizedSource</code> — deterministic rebuild check</li>
+          <li><code>build-source.test.mjs</code> — 5 predicate tests</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Manifest stage = <code>finalized</code> with corpus_sha256 + word_count</li>
+          <li>Every chapter normalized; determinism proven by rebuild</li>
+          <li>Candidate bytes verified against declared hash</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li>Reviews extraction quality (chapter boundaries, encoding)</li>
+          <li>Flags anomalies in normalized output</li>
+          <li>Runs verification predicates mechanically</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase" data-phase="3">
+    <div class="phase-head">
+      <span class="phase-num">P3</span>
+      <h3 class="phase-title">Source Mapping & Coverage</h3>
+      <p class="phase-goal">Map every source unit to its editorial role and ensure complete concept coverage.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>source-unit-map.json</code> — unit → role mapping</li>
+          <li><code>coverage-ledger.json</code> — per-unit coverage</li>
+          <li><code>concept-inventory.json</code> — planned concepts</li>
+          <li><code>validate-ledgers.mjs</code> — reconciliation</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Milestone = <code>mapped</code> → <code>gap-accepted</code></li>
+          <li>Every unit mapped with heading, synopsis, role</li>
+          <li>Every concept in inventory has coverage-ledger entry</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li><strong>Primary work</strong> — reads source, writes mappings</li>
+          <li>Synthesizes coverage per unit from source content</li>
+          <li>Identifies gaps and exclusions with reasoning</li>
+          <li>Uses <code>author-infinity-notes-book</code> skill</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase" data-phase="4">
+    <div class="phase-head">
+      <span class="phase-num">P4</span>
+      <h3 class="phase-title">Editorial Graph — Claims, Threads, Profile</h3>
+      <p class="phase-goal">Author the claim ledger, build the thread hierarchy, and establish the book's planning profile.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>claim-ledger.json</code> — evidence-backed claims</li>
+          <li><code>thread-skeleton.json</code> — argument hierarchy</li>
+          <li><code>book-profile.json</code> — scale, band, approvals</li>
+          <li><code>validate-ledgers.mjs</code> — graph validation</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Milestone = <code>graph-approved</code></li>
+          <li>Every claim has evidence + editorial form review + independent review</li>
+          <li>Thread hierarchy: 1 root, 6–9 top level, depth 2–4</li>
+          <li>Profile fingerprint binds all artifact hashes</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li><strong>Primary work</strong> — synthesizes claims from source</li>
+          <li>Builds argument structure with typed moves</li>
+          <li>Writes distinctions, qualifications, consequences</li>
+          <li>Drafts book profile with adaptive depth rationale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="phase" data-phase="5">
+    <div class="phase-head">
+      <span class="phase-num">P5</span>
+      <h3 class="phase-title">Section Authoring</h3>
+      <p class="phase-goal">Write rich decoder section records for every concept and thread, with source-grounded quotes and full metadata.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>section-schema.json</code> — closed contract</li>
+          <li><code>validate-sections.mjs</code> — runtime schema execution</li>
+          <li><code>chapters.json</code> — chapter-map evidence</li>
+          <li>Section records: <code>concepts.json</code>, <code>threads.json</code></li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Milestone = <code>sections-authored</code></li>
+          <li>Every section validates against closed schema</li>
+          <li>All quotes verifiable against source (sha256 bound)</li>
+          <li>Required rich fields: synthesis, why_it_matters, boundaries</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li><strong>Primary work</strong> — writes rich section content</li>
+          <li>Extracts and grounds quotes in source</li>
+          <li>Writes synthesis and why_it_matters prose</li>
+          <li>Ensures concept/thread alignment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 6 -->
+  <div class="phase" data-phase="6">
+    <div class="phase-head">
+      <span class="phase-num">P6</span>
+      <h3 class="phase-title">Rendering</h3>
+      <p class="phase-goal">Generate the public notes tree from sections deterministically — every render of the same inputs produces byte-identical output.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>render-notes.mjs</code> — staged double-render</li>
+          <li><code>gen-book.mjs</code> — note generation</li>
+          <li><code>validate-notes.mjs</code> — structural validation</li>
+          <li><code>link-check.mjs</code> — wikilink resolution</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Milestone = <code>rendered</code></li>
+          <li>Two staged renders byte-identical (determinism proof)</li>
+          <li>All wikilinks resolve; no orphans</li>
+          <li>Any render invalidates prior decoder acceptance</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li><strong>Minimal</strong> — rendering is mechanical</li>
+          <li>Agent runs the command and reads the report</li>
+          <li>Fixes section errors that block rendering</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 7 -->
+  <div class="phase" data-phase="7">
+    <div class="phase-head">
+      <span class="phase-num">P7</span>
+      <h3 class="phase-title">Decoder Acceptance</h3>
+      <p class="phase-goal">A human reviewer reads each rendered note against the decoder rubric and signs acceptance with provenance.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>validation-report.json</code> — decoder_acceptance block</li>
+          <li>Decoder rubric v1 (6 dimensions per note)</li>
+          <li><code>validate-ledgers.mjs</code> — acceptance validation</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Milestone = <code>decoder-accepted</code></li>
+          <li>All dimensions score 2 with meaningful rationale</li>
+          <li>Method = <code>human_decoder_review</code> with named reviewer</li>
+          <li>Note hashes bound to exact rendered bytes</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li><strong>Cannot replace human review</strong> (by design)</li>
+          <li>Can pre-fill dimension assessments for reviewer</li>
+          <li>Flags notes likely to fail review</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 8 -->
+  <div class="phase" data-phase="8">
+    <div class="phase-head">
+      <span class="phase-num">P8</span>
+      <h3 class="phase-title">Completion & Pre-Deployment Gates</h3>
+      <p class="phase-goal">Close every remaining gate: visuals, Welcome paths, public identity, quotation rights, and the schema-v2 handoff.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>visual-inventory.json</code> + <code>image-manifest.json</code></li>
+          <li><code>book-config.json</code> (Welcome paths, identity)</li>
+          <li><code>quote-review.json</code> (persisted audit)</li>
+          <li><code>meta.json</code> ↔ identity binding</li>
+          <li><code>derive-milestone.mjs --release</code></li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Milestone = <code>private-authoring-complete</code> → <code>release-eligible</code></li>
+          <li>5 closure gates all pass:</li>
+          <li>&nbsp;&nbsp;· quotation-publication (all candidates approved)</li>
+          <li>&nbsp;&nbsp;· quote-review (persisted passed audit)</li>
+          <li>&nbsp;&nbsp;· public-identity (meta ↔ config match)</li>
+          <li>&nbsp;&nbsp;· decoder-realization (human provenance)</li>
+          <li>&nbsp;&nbsp;· welcome (paths bound to threads)</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li>Fixes remaining editorial issues</li>
+          <li>Expands incomplete quote excerpts</li>
+          <li>Adds waivers for genuinely short quotes</li>
+          <li>Drafts Welcome path descriptions</li>
+          <li><strong>Cannot</strong> approve rights or sign acceptance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 9 -->
+  <div class="phase" data-phase="9">
+    <div class="phase-head">
+      <span class="phase-num">P9</span>
+      <h3 class="phase-title">Fleet Quality Audit</h3>
+      <p class="phase-goal">Ongoing quality checks across the entire book inventory — quote format, milestone status, curation integrity.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>audit-quote-integrity.mjs --release</code></li>
+          <li><code>pnpm bookops fleet scan</code></li>
+          <li><code>validateCuration</code> (release-ops)</li>
+          <li><code>pnpm bookops dashboard</code></li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Quote audit: 0 failures, 0 unresolved warnings</li>
+          <li>Milestone scan: every book has a known status</li>
+          <li>Curation: 0 problems, all published IDs curated</li>
+          <li>Dashboard: regenerated with current data</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li><strong>Primary work</strong> — fixes quote format issues</li>
+          <li>Runs fleet-wide audits and categorizes results</li>
+          <li>Dispatches parallel agents for batch fixes (HerdR)</li>
+          <li>Monitors progress via dashboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 10 -->
+  <div class="phase" data-phase="10">
+    <div class="phase-head">
+      <span class="phase-num">P10</span>
+      <h3 class="phase-title">Production Deployment</h3>
+      <p class="phase-goal">Deploy through the immutable release protocol: plan → lock → apply → verify → activate → pages → live → close.</p>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cell">
+        <span class="cell-label">Tools</span>
+        <ul class="cell-list">
+          <li><code>publish-book.sh</code> — R2 upload pipeline</li>
+          <li><code>release-ops/src/client.ts</code> — immutable chain</li>
+          <li>Worker: <code>/api/releases/*</code> endpoints</li>
+          <li><code>bookops reconcilePublication</code></li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">Success Criteria</span>
+        <ul class="cell-list">
+          <li>Immutable closure record exists in R2</li>
+          <li>Live verification: endpoint matrix + chat probe</li>
+          <li>Pages deployment bound to frontend commit</li>
+          <li>Lock released; next book may deploy</li>
+        </ul>
+      </div>
+      <div class="phase-cell">
+        <span class="cell-label">LLM Agent Role</span>
+        <ul class="cell-list">
+          <li>Orchestrates the deployment sequence</li>
+          <li>Monitors lock status and verifies closure</li>
+          <li>Handles incidents by retaining lease + opening blocker</li>
+          <li><strong>External authority</strong> — Worker/R2 validate everything</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATE TRANSITIONS ═══════════════════════════ -->
+<section class="states wrap">
+  <h2>State Transitions — The Milestone Chain</h2>
+  <p class="sub">Every book moves through this exact chain. Each arrow is a gate that validates the transition.</p>
+  <div class="state-chain">
+    <div class="state-node">
+      <span class="state-pill">null</span>
+      <span class="state-gate">→ validatePreExtraction</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill">mapped</span>
+      <span class="state-gate">→ coverage ledger</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill">gap-accepted</span>
+      <span class="state-gate">→ claims + graph</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill">graph-approved</span>
+      <span class="state-gate">→ sections validate</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill">sections-authored</span>
+      <span class="state-gate">→ deterministic render</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill">rendered</span>
+      <span class="state-gate">→ human review</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill">decoder-accepted</span>
+      <span class="state-gate">→ visuals + welcome + identity</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill current">private-authoring-complete</span>
+      <span class="state-gate">→ 5 closure gates</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill final">release-eligible</span>
+      <span class="state-gate">→ immutable release</span>
+    </div>
+    <div class="state-node">
+      <span class="state-pill final">live-verified</span>
+    </div>
+  </div>
+  <div class="state-desc">
+    <strong>Key invariant:</strong> a book's milestone can regress. If any upstream artifact
+    changes (source, ledgers, sections, notes, approvals), dependent observations and
+    acceptances are invalidated and the milestone moves backward. This prevents
+    stale evidence from masking current defects. The oracle
+    (<code>derive-milestone.mjs</code>) computes the highest <em>consecutively proven</em>
+    milestone — it never trusts a stored milestone claim.
+  </div>
+</section>
+
+<!-- ═══════════════════════════ QUALITY STACK ═══════════════════════════ -->
+<section class="quality wrap">
+  <h2>Quality Management Stack</h2>
+  <p class="sub">Four layers of enforcement, each validating at a different granularity.</p>
+  <div class="q-grid">
+    <div class="q-card">
+      <h4>Closed Schema Contracts</h4>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p1s);color:var(--p1)">§</div><span class="q-layer-name">ledger-schema.json</span><span class="q-layer-tool">7 record types</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p1s);color:var(--p1)">§</div><span class="q-layer-name">section-schema.json</span><span class="q-layer-tool">closed, runtime-executed</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p1s);color:var(--p1)">§</div><span class="q-layer-name">bookops contracts.ts</span><span class="q-layer-tool">15 runtime records</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p1s);color:var(--p1)">§</div><span class="q-layer-name">release-ops contracts.ts</span><span class="q-layer-tool">7 release records</span></div>
+    </div>
+    <div class="q-card">
+      <h4>Runtime Validators</h4>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p2s);color:var(--p2)">✓</div><span class="q-layer-name">schema-runtime.mjs</span><span class="q-layer-tool">JSON Schema executor</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p2s);color:var(--p2)">✓</div><span class="q-layer-name">validate-ledgers.mjs</span><span class="q-layer-tool">8 stage predicates</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p2s);color:var(--p2)">✓</div><span class="q-layer-name">validate-sections.mjs</span><span class="q-layer-tool">section + quote verify</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p2s);color:var(--p2)">✓</div><span class="q-layer-name">derive-milestone.mjs</span><span class="q-layer-tool">canonical oracle</span></div>
+    </div>
+    <div class="q-card">
+      <h4>Release Gates</h4>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p5s);color:var(--p5)">🔒</div><span class="q-layer-name">quotation-publication</span><span class="q-layer-tool">rights scope check</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p5s);color:var(--p5)">🔒</div><span class="q-layer-name">quote-review</span><span class="q-layer-tool">persisted audit</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p5s);color:var(--p5)">🔒</div><span class="q-layer-name">public-identity</span><span class="q-layer-tool">meta ↔ config</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p5s);color:var(--p5)">🔒</div><span class="q-layer-name">decoder-realization</span><span class="q-layer-tool">human provenance</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--p5s);color:var(--p5)">🔒</div><span class="q-layer-name">welcome</span><span class="q-layer-tool">path binding</span></div>
+    </div>
+    <div class="q-card">
+      <h4>Immutable Chain</h4>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--valids);color:var(--valid)">⛓</div><span class="q-layer-name">hash-chained events</span><span class="q-layer-tool">no forks, no edits</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--valids);color:var(--valid)">⛓</div><span class="q-layer-name">fenced leases</span><span class="q-layer-tool">timeout ≠ steal</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--valids);color:var(--valid)">⛓</div><span class="q-layer-name">release protocol</span><span class="q-layer-tool">hash-linked records</span></div>
+      <div class="q-layer"><div class="q-layer-icon" style="background:var(--valids);color:var(--valid)">⛓</div><span class="q-layer-name">double-render</span><span class="q-layer-tool">determinism proof</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ AGENT INTEGRATION ═══════════════════════════ -->
+<section class="agents wrap">
+  <h2>LLM Agent Integration Map</h2>
+  <p class="sub">Where Codex agents (gpt-5.6-sol via HerdR) accelerate the factory, and where they cannot.</p>
+  <div class="agent-grid">
+    <div class="agent-card">
+      <h4>Source Mapping Agent</h4>
+      <p class="phase-ref">Phase 3 · milestone mapped → gap-accepted</p>
+      <p>Reads source chapters, writes unit mappings with heading/synopsis/role, synthesizes coverage entries, identifies gaps and exclusions with reasoning.</p>
+      <span class="agent-skill">author-infinity-notes-book</span>
+      <div class="agent-tools">HerdR slot: author-1..4 · sandbox: workspace-write</div>
+    </div>
+    <div class="agent-card">
+      <h4>Claim & Graph Agent</h4>
+      <p class="phase-ref">Phase 4 · milestone gap-accepted → graph-approved</p>
+      <p>Synthesizes evidence-backed claims from source, builds typed argument structure, writes distinctions and qualifications, drafts book profile.</p>
+      <span class="agent-skill">author-infinity-notes-book</span>
+      <div class="agent-tools">HerdR slot: author-1..4 · evidence: source-grounded quotes</div>
+    </div>
+    <div class="agent-card">
+      <h4>Section Author Agent</h4>
+      <p class="phase-ref">Phase 5 · milestone graph-approved → sections-authored</p>
+      <p>Writes rich decoder section records with synthesis, why_it_matters, boundaries, and source-grounded quotations. The heaviest LLM work in the factory.</p>
+      <span class="agent-skill">author-infinity-notes-book</span>
+      <div class="agent-tools">HerdR slot: author-1..4 · 4 parallel + 1 flex/verifier</div>
+    </div>
+    <div class="agent-card">
+      <h4>Quote Remediation Agent</h4>
+      <p class="phase-ref">Phase 8-9 · quote audit fixes</p>
+      <p>Fixes quote-format violations: expands incomplete excerpts to sentence boundaries, moves interpretation out of citations, adds waivers for genuinely short quotes.</p>
+      <span class="agent-skill">audit-infinity-notes-book</span>
+      <div class="agent-tools">Dispatched in parallel · one book per agent · live-tested</div>
+    </div>
+    <div class="agent-card">
+      <h4>Milestone Advancement Agent</h4>
+      <p class="phase-ref">Phase 3-8 · any blocked milestone</p>
+      <p>Diagnoses the first exact blocker, fixes the underlying artifact (empty fields, missing evidence, schema violations), re-runs the oracle to verify advancement.</p>
+      <span class="agent-skill">author-infinity-notes-book</span>
+      <div class="agent-tools">Picks work from dashboard · reports via bookops scan</div>
+    </div>
+    <div class="agent-card">
+      <h4>Deployment Orchestrator</h4>
+      <p class="phase-ref">Phase 10 · release-eligible → live-verified</p>
+      <p>Executes the immutable release chain, monitors lock status, verifies closure, handles incidents. Worker/R2 validate every step — the agent cannot fabricate a deployment.</p>
+      <span class="agent-skill">publish-infinity-notes-book</span>
+      <div class="agent-tools">External authority · Worker-enforced protocol</div>
+    </div>
+  </div>
+  <div style="margin-top:20px;padding:14px 18px;background:var(--crits);border-radius:8px;border-left:3px solid var(--crit)">
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">
+      <strong style="color:var(--crit)">Agent boundaries (by design):</strong>
+      Agents cannot grant source-processing rights, approve their own work as human review,
+      sign decoder acceptance, fabricate reviewer identities, or bypass the release lock.
+      These are human decisions enforced by the closed contracts.
+    </p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Infinity Notes Factory Blueprint · Generated 2026-08-18 · Source: CL-21 migration + live system state<br/>
+  Regenerate: <code>pnpm bookops dashboard</code> for live data · This blueprint reflects the factory design (stable)<br/>
+  Related: <code>docs/bookops.md</code> (runbook) · <code>bookops_dashboard.html</code> (work queue) · <code>bookops_operations_execution_graph.html</code> (task dependencies)</p>
+</footer>
+</body>
+</html>
