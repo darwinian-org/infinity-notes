@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "asset_root": "/Users/pureicis/dev/infinity-notes/examples/thinking-in-bets/assets",
+  "aggregate_sha256": "9714c29527574abd468dbaf96f20562594ba655e3a842ebd6b038d3bfc5e54ab",
+  "file_count": 10,
+  "total_bytes": 270156,
+  "files": [
+    {
+      "path": "art-01.jpg",
+      "sha256": "918b65b650b608414b4db708443f3af03045fa90c5118f1a94e3c58d431fd0da",
+      "bytes": 15397,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 269,
+      "provenance": "EPUB figure art-01; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-02.jpg",
+      "sha256": "a6901a36f19657b7f4d30053dd90203381111f48b5281e0c9d058e35a4aadd14",
+      "bytes": 17002,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 269,
+      "provenance": "EPUB figure art-02; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-03.jpg",
+      "sha256": "1b22d5d3725ce2d6ee7352005ea0cdc0afe8173209f7fb142c68558675629abc",
+      "bytes": 17907,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 155,
+      "provenance": "EPUB figure art-03; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-04.jpg",
+      "sha256": "5b6ba5965485ed8d3e41d5d22ab29678ac96dd13d55863deb567b890018fd50c",
+      "bytes": 14353,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 209,
+      "provenance": "EPUB figure art-04; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-05.jpg",
+      "sha256": "68e430a0993114e2c4eb550be567601fff3507acafa3f217ab9db7172d686eb4",
+      "bytes": 17706,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 212,
+      "provenance": "EPUB figure art-05; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-06.jpg",
+      "sha256": "f418c8e7063be7dac2c32a5171469959b722bb9cb280125a8311804ff5e66252",
+      "bytes": 31568,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 280,
+      "provenance": "EPUB figure art-06; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-07.jpg",
+      "sha256": "2e581cfe5a9cf39d4fb51364a4882b3c6e029eb8c9dabc46aa8bf4909d48351c",
+      "bytes": 20777,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 362,
+      "provenance": "EPUB figure art-07; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-08.jpg",
+      "sha256": "3436fd89c48417f7ce3145be3100915ac1eb1d56a7d26ded9f0232bfb2ce0d75",
+      "bytes": 40774,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 374,
+      "provenance": "EPUB figure art-08; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "art-10.jpg",
+      "sha256": "8d8da9feef04c90a2723e0ba3146eb5b71869fe338ac6dfdf7288b773a595700",
+      "bytes": 30348,
+      "mime": "image/jpeg",
+      "width": 541,
+      "height": 279,
+      "provenance": "EPUB figure art-10; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public source-visual publication on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public source-visual publication.",
+      "publishable": true
+    },
+    {
+      "path": "cover.jpg",
+      "sha256": "f2e78a50bdff05573b8b70908d802ad7af3c734721b129b68cfe84be0d342535",
+      "bytes": 64324,
+      "mime": "image/jpeg",
+      "width": 600,
+      "height": 906,
+      "provenance": "EPUB member cover.jpeg; extracted from the frozen source EPUB via extract-epub-images.mjs; project-authorized for public book-cover display on 2026-08-11T17:48:44.915Z.",
+      "rights": "User-asserted project authorization (2026-08-11T17:48:44.915Z) for public book-cover display.",
+      "publishable": true
+    }
+  ]
+}

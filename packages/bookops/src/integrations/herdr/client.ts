@@ -33,16 +33,43 @@ export function parseSnapshot(raw: string): HerdrSnapshot {
   if (typeof parsed !== "object" || parsed === null) {
     throw new Error("herdr snapshot must be a JSON object");
   }
-  const snapshot = parsed as Partial<HerdrSnapshot>;
-  if (typeof snapshot.server_version !== "string"
-    || typeof snapshot.protocol !== "number"
-    || typeof snapshot.schema !== "number"
-    || !Array.isArray(snapshot.panes)) {
-    throw new Error("herdr snapshot is missing required fields");
+
+  // The live CLI wraps the snapshot as {id, result: {snapshot: {...}}};
+  // unwrapped snapshots are accepted directly for test fixtures.
+  let envelope = parsed as Record<string, unknown>;
+  if (envelope.result !== undefined && typeof envelope.result === "object" && envelope.result !== null) {
+    const inner = envelope.result as Record<string, unknown>;
+    if (inner.snapshot !== undefined && typeof inner.snapshot === "object") {
+      envelope = inner.snapshot as Record<string, unknown>;
+    }
   }
-  const value = snapshot as HerdrSnapshot;
-  assertSupportedSnapshot(value);
-  return value;
+
+  // Field-name mapping from the live 0.8.0 wire format:
+  //   version -> server_version, agent_status -> state, revision -> pane_revision
+  const rawPanes = Array.isArray(envelope.panes) ? envelope.panes as Record<string, unknown>[] : [];
+  const panes = rawPanes.map((pane) => ({
+    session_id: typeof pane.session_id === "string" ? pane.session_id
+      : typeof pane.workspace_id === "string" ? pane.workspace_id : "",
+    pane_id: typeof pane.pane_id === "string" ? pane.pane_id : "",
+    terminal_id: typeof pane.terminal_id === "string" ? pane.terminal_id : "",
+    state: (typeof pane.agent_status === "string" ? pane.agent_status
+      : typeof pane.state === "string" ? pane.state : "unknown") as HerdrPane["state"],
+    state_change_sequence: typeof pane.state_change_sequence === "number" ? pane.state_change_sequence : 0,
+    pane_revision: typeof pane.revision === "number" ? pane.revision
+      : typeof pane.pane_revision === "number" ? pane.pane_revision : 0,
+    pid: typeof pane.pid === "number" ? pane.pid : null,
+  }));
+
+  const snapshot: HerdrSnapshot = {
+    server_version: typeof envelope.server_version === "string" ? envelope.server_version
+      : typeof envelope.version === "string" ? envelope.version : "",
+    protocol: typeof envelope.protocol === "number" ? envelope.protocol : 0,
+    schema: typeof envelope.schema === "number" ? envelope.schema
+      : typeof envelope.schema_version === "number" ? envelope.schema_version : 1,
+    panes,
+  };
+  assertSupportedSnapshot(snapshot);
+  return snapshot;
 }
 
 export function herdrClient(executor: HerdrExecutor, env: NodeJS.ProcessEnv) {

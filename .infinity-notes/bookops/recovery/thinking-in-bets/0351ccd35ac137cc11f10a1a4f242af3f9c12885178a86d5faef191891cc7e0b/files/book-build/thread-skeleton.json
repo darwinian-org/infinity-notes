@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "source_fingerprint": "bf62d3d29643e9b8bc74480c9e9416d8bb360447c9dc145171f5742c79d44699",
+  "source_manifest_sha256": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+  "root_thread_id": "thinking-in-bets-thread-001",
+  "top_level_thread_ids": [
+    "thinking-in-bets-thread-002",
+    "thinking-in-bets-thread-007",
+    "thinking-in-bets-thread-015",
+    "thinking-in-bets-thread-017",
+    "thinking-in-bets-thread-021",
+    "thinking-in-bets-thread-027",
+    "thinking-in-bets-thread-032"
+  ],
+  "threads": [
+    {
+      "thread_id": "thinking-in-bets-thread-001",
+      "thread_name": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+      "claim_id": "thinking-in-bets-claim-001",
+      "parent_thread_id": null,
+      "relationship": null,
+      "depth": 1,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-002",
+      "thread_name": "A single outcome does not directly reveal the quality of the decision that produced it",
+      "claim_id": "thinking-in-bets-claim-002",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root by separating decision process from realized result",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-003",
+      "thread_name": "Resulting is the error of judging a decision primarily by whether it happened to work",
+      "claim_id": "thinking-in-bets-claim-003",
+      "parent_thread_id": "thinking-in-bets-thread-002",
+      "relationship": "defines the central process-outcome error",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-004",
+      "thread_name": "Poker models most real decisions better than chess because hidden information and luck…",
+      "claim_id": "thinking-in-bets-claim-004",
+      "parent_thread_id": "thinking-in-bets-thread-002",
+      "relationship": "explains why uncertainty is structural rather than temporary",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-005",
+      "thread_name": "The same decision can produce different outcomes, so good decisions can lose and bad…",
+      "claim_id": "thinking-in-bets-claim-005",
+      "parent_thread_id": "thinking-in-bets-thread-002",
+      "relationship": "states the luck-sensitive consequence of process-outcome separation",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-006",
+      "thread_name": "Replacing categorical right and wrong with probability estimates makes beliefs more…",
+      "claim_id": "thinking-in-bets-claim-006",
+      "parent_thread_id": "thinking-in-bets-thread-002",
+      "relationship": "turns uncertainty into a practical evaluation standard",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-007",
+      "thread_name": "Every decision is implicitly a bet on which uncertain future will occur",
+      "claim_id": "thinking-in-bets-claim-007",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root by recasting choice as a probabilistic commitment",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-008",
+      "thread_name": "Most consequential bets are against alternative versions of our own future rather than…",
+      "claim_id": "thinking-in-bets-claim-008",
+      "parent_thread_id": "thinking-in-bets-thread-007",
+      "relationship": "locates the comparison set inside the decision maker’s alternatives",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-009",
+      "thread_name": "Decision quality cannot exceed the quality of the beliefs used to choose among futures",
+      "claim_id": "thinking-in-bets-claim-009",
+      "parent_thread_id": "thinking-in-bets-thread-007",
+      "relationship": "connects beliefs causally to choice quality",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-010",
+      "thread_name": "Beliefs often form through an accept-first, evaluate-later process, so mere exposure can…",
+      "claim_id": "thinking-in-bets-claim-010",
+      "parent_thread_id": "thinking-in-bets-thread-007",
+      "relationship": "explains a default mechanism of belief formation",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-011",
+      "thread_name": "Motivated reasoning protects existing beliefs by scrutinizing disconfirming evidence…",
+      "claim_id": "thinking-in-bets-claim-011",
+      "parent_thread_id": "thinking-in-bets-thread-007",
+      "relationship": "explains why beliefs resist correction",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-012",
+      "thread_name": "Greater intelligence can strengthen motivated reasoning by supplying more sophisticated…",
+      "claim_id": "thinking-in-bets-claim-012",
+      "parent_thread_id": "thinking-in-bets-thread-011",
+      "relationship": "qualifies intelligence as an unreliable safeguard against bias",
+      "depth": 4,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-013",
+      "thread_name": "Wanna Bet Forces an Opinion to Reveal Its Confidence",
+      "claim_id": "thinking-in-bets-claim-013",
+      "parent_thread_id": "thinking-in-bets-thread-007",
+      "relationship": "operationalizes belief calibration",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-014",
+      "thread_name": "Calibrated confidence uses a graded probability range instead of all-or-nothing certainty",
+      "claim_id": "thinking-in-bets-claim-014",
+      "parent_thread_id": "thinking-in-bets-thread-013",
+      "relationship": "specifies the desired form of expressed belief",
+      "depth": 4,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-015",
+      "thread_name": "Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck",
+      "claim_id": "thinking-in-bets-claim-015",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root by defining the learning problem",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-016",
+      "thread_name": "Learning from results requires an explicit attribution between skill and luck rather…",
+      "claim_id": "thinking-in-bets-claim-016",
+      "parent_thread_id": "thinking-in-bets-thread-015",
+      "relationship": "specifies the feedback-classification task",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-017",
+      "thread_name": "Identity and comparison pressures make people explain their own bad outcomes as luck…",
+      "claim_id": "thinking-in-bets-claim-017",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root by identifying the identity threat that corrupts learning",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-018",
+      "thread_name": "Other people’s outcomes can threaten identity, turning evidence into status competition…",
+      "claim_id": "thinking-in-bets-claim-018",
+      "parent_thread_id": "thinking-in-bets-thread-017",
+      "relationship": "extends identity-protective attribution into social comparison",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-019",
+      "thread_name": "A better learning habit treats favorable and unfavorable outcomes with the same…",
+      "claim_id": "thinking-in-bets-claim-019",
+      "parent_thread_id": "thinking-in-bets-thread-017",
+      "relationship": "replaces self-serving attribution with a symmetrical practice",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-020",
+      "thread_name": "Making beliefs explicit as bets creates accountability that improves subsequent learning…",
+      "claim_id": "thinking-in-bets-claim-020",
+      "parent_thread_id": "thinking-in-bets-thread-017",
+      "relationship": "connects explicit prediction to learning discipline",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-021",
+      "thread_name": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+      "claim_id": "thinking-in-bets-claim-021",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root by motivating a corrective social system",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-022",
+      "thread_name": "A group improves reasoning only when its norms reward accuracy rather than agreement or…",
+      "claim_id": "thinking-in-bets-claim-022",
+      "parent_thread_id": "thinking-in-bets-thread-021",
+      "relationship": "defines the condition under which groups correct bias",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-023",
+      "thread_name": "Accountability improves reasoning when members must explain their process to people who…",
+      "claim_id": "thinking-in-bets-claim-023",
+      "parent_thread_id": "thinking-in-bets-thread-021",
+      "relationship": "identifies the group’s corrective mechanism",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-024",
+      "thread_name": "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is…",
+      "claim_id": "thinking-in-bets-claim-024",
+      "parent_thread_id": "thinking-in-bets-thread-021",
+      "relationship": "adds informational diversity to accountability",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-025",
+      "thread_name": "Groups can drift toward greater uniformity through social reinforcement even when their…",
+      "claim_id": "thinking-in-bets-claim-025",
+      "parent_thread_id": "thinking-in-bets-thread-024",
+      "relationship": "qualifies diversity as a condition that must be maintained",
+      "depth": 4,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-026",
+      "thread_name": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually…",
+      "claim_id": "thinking-in-bets-claim-026",
+      "parent_thread_id": "thinking-in-bets-thread-021",
+      "relationship": "states the institutional safeguard against group convergence",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-027",
+      "thread_name": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+      "claim_id": "thinking-in-bets-claim-027",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root through the first CUDOS norm",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-028",
+      "thread_name": "Universalism evaluates a claim by shared standards rather than by the identity or status…",
+      "claim_id": "thinking-in-bets-claim-028",
+      "parent_thread_id": "thinking-in-bets-thread-027",
+      "relationship": "specifies source-independent evaluation",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-029",
+      "thread_name": "Disinterestedness manages conflicts of interest by surfacing incentives rather than…",
+      "claim_id": "thinking-in-bets-claim-029",
+      "parent_thread_id": "thinking-in-bets-thread-027",
+      "relationship": "adds incentive awareness to communal truth-seeking",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-030",
+      "thread_name": "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and…",
+      "claim_id": "thinking-in-bets-claim-030",
+      "parent_thread_id": "thinking-in-bets-thread-027",
+      "relationship": "defines dissent as an accountable practice rather than reflexive negation",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-031",
+      "thread_name": "Communicating uncertainty outside a truth-seeking group works better when agreement is…",
+      "claim_id": "thinking-in-bets-claim-031",
+      "parent_thread_id": "thinking-in-bets-thread-027",
+      "relationship": "adapts internal skepticism to external communication",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-032",
+      "thread_name": "Mental time travel improves decisions by letting the present self consult future…",
+      "claim_id": "thinking-in-bets-claim-032",
+      "parent_thread_id": "thinking-in-bets-thread-001",
+      "relationship": "supports the root by adding temporal perspective to choice",
+      "depth": 2,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-033",
+      "thread_name": "Moving anticipated regret before a decision can convert a future emotional cost into…",
+      "claim_id": "thinking-in-bets-claim-033",
+      "parent_thread_id": "thinking-in-bets-thread-032",
+      "relationship": "uses prospective emotion as a decision input",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-034",
+      "thread_name": "Precommitment binds future selves against predictable temptation, tilt, and short-term…",
+      "claim_id": "thinking-in-bets-claim-034",
+      "parent_thread_id": "thinking-in-bets-thread-032",
+      "relationship": "turns foreknowledge of future weakness into a constraint",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-035",
+      "thread_name": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+      "claim_id": "thinking-in-bets-claim-035",
+      "parent_thread_id": "thinking-in-bets-thread-032",
+      "relationship": "operationalizes prospective uncertainty",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-036",
+      "thread_name": "Backcasting works backward from success while a premortem works backward from failure,…",
+      "claim_id": "thinking-in-bets-claim-036",
+      "parent_thread_id": "thinking-in-bets-thread-035",
+      "relationship": "pairs positive and negative prospective analysis",
+      "depth": 4,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-037",
+      "thread_name": "Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise…",
+      "claim_id": "thinking-in-bets-claim-037",
+      "parent_thread_id": "thinking-in-bets-thread-035",
+      "relationship": "protects the original uncertainty after outcomes become known",
+      "depth": 4,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-038",
+      "thread_name": "Because automatic cognition cannot simply be switched off by knowing a bias, better…",
+      "claim_id": "thinking-in-bets-claim-038",
+      "parent_thread_id": "thinking-in-bets-thread-002",
+      "relationship": "adds the cognitive mechanism and practical workaround behind process discipline",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-039",
+      "thread_name": "Widening the time window around an outcome reduces recency-driven emotion and reveals…",
+      "claim_id": "thinking-in-bets-claim-039",
+      "parent_thread_id": "thinking-in-bets-thread-032",
+      "relationship": "adds temporal zoom as a mechanism for regulating short-term reaction",
+      "depth": 3,
+      "approval_status": "approved",
+      "independent_review": {
+        "status": "approved_non_lead_gap_review",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Parent edge, sibling distinction, source mechanism, qualification, and graph depth independently checked."
+      }
+    }
+  ],
+  "lead_status": "superseded-by-independent-gap-review",
+  "independent_approval": {
+    "status": "approved_non_lead_gap_review",
+    "reviewer": {
+      "identity": "Codex independent Thinking in Bets gap reviewer",
+      "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+    },
+    "reviewed_at": "2026-08-04T18:40:00.000Z",
+    "rationale": "One root, seven distinct branch entrances, all parent edges, and every semantic boundary independently checked against the frozen source."
+  }
+}

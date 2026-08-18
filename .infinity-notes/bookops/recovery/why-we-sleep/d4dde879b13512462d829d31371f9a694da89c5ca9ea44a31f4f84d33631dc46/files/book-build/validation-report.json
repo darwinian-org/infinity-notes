@@ -1,0 +1,3050 @@
+{
+  "status": "passed",
+  "errors": [],
+  "warnings": [],
+  "note_metrics": [
+    {
+      "path": "About.md",
+      "title": "About",
+      "slug": "About",
+      "canonical_slug": "About",
+      "type": "about",
+      "words": 714,
+      "headings": [
+        "Source",
+        "Method",
+        "Concepts",
+        "Thread Organization"
+      ],
+      "source_chapters": [],
+      "outbound_links": 80,
+      "images": 0
+    },
+    {
+      "path": "concepts/Biphasic Sleep.md",
+      "title": "Biphasic Sleep",
+      "slug": "Biphasic Sleep",
+      "canonical_slug": "concepts/Biphasic Sleep",
+      "type": "concept",
+      "words": 280,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        16
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Chronotype.md",
+      "title": "Chronotype",
+      "slug": "Chronotype",
+      "canonical_slug": "concepts/Chronotype",
+      "type": "concept",
+      "words": 288,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        12,
+        18,
+        44,
+        46
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Circadian Rhythm.md",
+      "title": "Circadian Rhythm",
+      "slug": "Circadian Rhythm",
+      "canonical_slug": "concepts/Circadian Rhythm",
+      "type": "concept",
+      "words": 479,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        12,
+        40,
+        46
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Cognitive Behavioral Therapy for Insomnia (CBT-I).md",
+      "title": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+      "slug": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+      "canonical_slug": "concepts/Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+      "type": "concept",
+      "words": 320,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        42
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Dream Function and Overnight Therapy.md",
+      "title": "Dream Function and Overnight Therapy",
+      "slug": "Dream Function and Overnight Therapy",
+      "canonical_slug": "concepts/Dream Function and Overnight Therapy",
+      "type": "concept",
+      "words": 391,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        30,
+        32,
+        34
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Glymphatic System.md",
+      "title": "Glymphatic System",
+      "slug": "Glymphatic System",
+      "canonical_slug": "concepts/Glymphatic System",
+      "type": "concept",
+      "words": 295,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        24
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Insomnia.md",
+      "title": "Insomnia",
+      "slug": "Insomnia",
+      "canonical_slug": "concepts/Insomnia",
+      "type": "concept",
+      "words": 322,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        38,
+        42
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/NREM Sleep.md",
+      "title": "NREM Sleep",
+      "slug": "NREM Sleep",
+      "canonical_slug": "concepts/NREM Sleep",
+      "type": "concept",
+      "words": 378,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        14,
+        16,
+        18,
+        22,
+        24
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/REM Sleep.md",
+      "title": "REM Sleep",
+      "slug": "REM Sleep",
+      "canonical_slug": "concepts/REM Sleep",
+      "type": "concept",
+      "words": 403,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        14,
+        16,
+        22,
+        30,
+        32,
+        34
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep and Emotional Regulation.md",
+      "title": "Sleep and Emotional Regulation",
+      "slug": "Sleep and Emotional Regulation",
+      "canonical_slug": "concepts/Sleep and Emotional Regulation",
+      "type": "concept",
+      "words": 329,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        24,
+        32
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep and the Immune System.md",
+      "title": "Sleep and the Immune System",
+      "slug": "Sleep and the Immune System",
+      "canonical_slug": "concepts/Sleep and the Immune System",
+      "type": "concept",
+      "words": 357,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        26
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep Architecture and the 90-Minute Cycle.md",
+      "title": "Sleep Architecture and the 90-Minute Cycle",
+      "slug": "Sleep Architecture and the 90-Minute Cycle",
+      "canonical_slug": "concepts/Sleep Architecture and the 90-Minute Cycle",
+      "type": "concept",
+      "words": 316,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        14
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep Debt and Irreversibility.md",
+      "title": "Sleep Debt and Irreversibility",
+      "slug": "Sleep Debt and Irreversibility",
+      "canonical_slug": "concepts/Sleep Debt and Irreversibility",
+      "type": "concept",
+      "words": 305,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        24,
+        44,
+        46
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep Pressure (Adenosine).md",
+      "title": "Sleep Pressure (Adenosine)",
+      "slug": "Sleep Pressure (Adenosine)",
+      "canonical_slug": "concepts/Sleep Pressure (Adenosine)",
+      "type": "concept",
+      "words": 432,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Failure Modes",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        12
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep Spindle and Slow Waves.md",
+      "title": "Sleep Spindle and Slow Waves",
+      "slug": "Sleep Spindle and Slow Waves",
+      "canonical_slug": "concepts/Sleep Spindle and Slow Waves",
+      "type": "concept",
+      "words": 353,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        14,
+        22
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep-Dependent Memory Consolidation.md",
+      "title": "Sleep-Dependent Memory Consolidation",
+      "slug": "Sleep-Dependent Memory Consolidation",
+      "canonical_slug": "concepts/Sleep-Dependent Memory Consolidation",
+      "type": "concept",
+      "words": 339,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        22,
+        24,
+        34
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sleep, Metabolism, and Weight.md",
+      "title": "Sleep, Metabolism, and Weight",
+      "slug": "Sleep, Metabolism, and Weight",
+      "canonical_slug": "concepts/Sleep, Metabolism, and Weight",
+      "type": "concept",
+      "words": 312,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        26
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Sympathetic (Fight-or-Flight) Nervous System.md",
+      "title": "Sympathetic (Fight-or-Flight) Nervous System",
+      "slug": "Sympathetic (Fight-or-Flight) Nervous System",
+      "canonical_slug": "concepts/Sympathetic (Fight-or-Flight) Nervous System",
+      "type": "concept",
+      "words": 318,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        24,
+        26,
+        38,
+        42
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "concepts/Two-Process Model of Sleep.md",
+      "title": "Two-Process Model of Sleep",
+      "slug": "Two-Process Model of Sleep",
+      "canonical_slug": "concepts/Two-Process Model of Sleep",
+      "type": "concept",
+      "words": 292,
+      "headings": [
+        "Examples in the Book",
+        "Boundaries and Common Confusions",
+        "Why the Book Needs It",
+        "Source References"
+      ],
+      "source_chapters": [
+        12
+      ],
+      "outbound_links": 1,
+      "images": 0
+    },
+    {
+      "path": "threads/A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy.md",
+      "title": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+      "slug": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+      "canonical_slug": "threads/A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+      "type": "thread",
+      "words": 569,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        46,
+        51
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Adolescent Deep NREM Sleep Sculpts the Maturing Brain.md",
+      "title": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain",
+      "slug": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain",
+      "canonical_slug": "threads/Adolescent Deep NREM Sleep Sculpts the Maturing Brain",
+      "type": "thread",
+      "words": 493,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        18
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Adolescent Sleep Is Biologically Delayed and School Punishes It.md",
+      "title": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+      "slug": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+      "canonical_slug": "threads/Adolescent Sleep Is Biologically Delayed and School Punishes It",
+      "type": "thread",
+      "words": 517,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        18,
+        44
+      ],
+      "outbound_links": 12,
+      "images": 0
+    },
+    {
+      "path": "threads/Chronotypes Are Genetic, Not a Choice.md",
+      "title": "Chronotypes Are Genetic, Not a Choice",
+      "slug": "Chronotypes Are Genetic, Not a Choice",
+      "canonical_slug": "threads/Chronotypes Are Genetic, Not a Choice",
+      "type": "thread",
+      "words": 471,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        12
+      ],
+      "outbound_links": 10,
+      "images": 0
+    },
+    {
+      "path": "threads/Deep NREM Sleep Is Active Neural Collaboration.md",
+      "title": "Deep NREM Sleep Is Active Neural Collaboration",
+      "slug": "Deep NREM Sleep Is Active Neural Collaboration",
+      "canonical_slug": "threads/Deep NREM Sleep Is Active Neural Collaboration",
+      "type": "thread",
+      "words": 461,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        14
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Dreaming Is Overnight Emotional Therapy.md",
+      "title": "Dreaming Is Overnight Emotional Therapy",
+      "slug": "Dreaming Is Overnight Emotional Therapy",
+      "canonical_slug": "threads/Dreaming Is Overnight Emotional Therapy",
+      "type": "thread",
+      "words": 600,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        30,
+        32
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Insomnia Is a 24-Hour Disorder of Hyperarousal.md",
+      "title": "Insomnia Is a 24-Hour Disorder of Hyperarousal",
+      "slug": "Insomnia Is a 24-Hour Disorder of Hyperarousal",
+      "canonical_slug": "threads/Insomnia Is a 24-Hour Disorder of Hyperarousal",
+      "type": "thread",
+      "words": 514,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        38,
+        42
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Lucid Dreaming Proves Dreams Can Be Volitionally Controlled.md",
+      "title": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled",
+      "slug": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled",
+      "canonical_slug": "threads/Lucid Dreaming Proves Dreams Can Be Volitionally Controlled",
+      "type": "thread",
+      "words": 490,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        34
+      ],
+      "outbound_links": 10,
+      "images": 0
+    },
+    {
+      "path": "threads/Melatonin Times Sleep; It Does Not Generate It.md",
+      "title": "Melatonin Times Sleep; It Does Not Generate It",
+      "slug": "Melatonin Times Sleep; It Does Not Generate It",
+      "canonical_slug": "threads/Melatonin Times Sleep; It Does Not Generate It",
+      "type": "thread",
+      "words": 462,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        12
+      ],
+      "outbound_links": 8,
+      "images": 0
+    },
+    {
+      "path": "threads/Modern Society Is Engineered Against Sleep.md",
+      "title": "Modern Society Is Engineered Against Sleep",
+      "slug": "Modern Society Is Engineered Against Sleep",
+      "canonical_slug": "threads/Modern Society Is Engineered Against Sleep",
+      "type": "thread",
+      "words": 559,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        16,
+        40,
+        51
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Naps and Late-Morning Sleep Carry the Skill Benefit.md",
+      "title": "Naps and Late-Morning Sleep Carry the Skill Benefit",
+      "slug": "Naps and Late-Morning Sleep Carry the Skill Benefit",
+      "canonical_slug": "threads/Naps and Late-Morning Sleep Carry the Skill Benefit",
+      "type": "thread",
+      "words": 480,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        22,
+        24
+      ],
+      "outbound_links": 10,
+      "images": 0
+    },
+    {
+      "path": "threads/REM Dreaming Fuses Memories into Creative Insight.md",
+      "title": "REM Dreaming Fuses Memories into Creative Insight",
+      "slug": "REM Dreaming Fuses Memories into Creative Insight",
+      "canonical_slug": "threads/REM Dreaming Fuses Memories into Creative Insight",
+      "type": "thread",
+      "words": 526,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        34
+      ],
+      "outbound_links": 13,
+      "images": 0
+    },
+    {
+      "path": "threads/REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol.md",
+      "title": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol",
+      "slug": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol",
+      "canonical_slug": "threads/REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol",
+      "type": "thread",
+      "words": 467,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        18
+      ],
+      "outbound_links": 8,
+      "images": 0
+    },
+    {
+      "path": "threads/REM Sleep Paralyzes the Body So the Mind Can Dream Safely.md",
+      "title": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely",
+      "slug": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely",
+      "canonical_slug": "threads/REM Sleep Paralyzes the Body So the Mind Can Dream Safely",
+      "type": "thread",
+      "words": 458,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        14,
+        30
+      ],
+      "outbound_links": 9,
+      "images": 0
+    },
+    {
+      "path": "threads/REM Sleep Recalibrates Your Reading of Other People.md",
+      "title": "REM Sleep Recalibrates Your Reading of Other People",
+      "slug": "REM Sleep Recalibrates Your Reading of Other People",
+      "canonical_slug": "threads/REM Sleep Recalibrates Your Reading of Other People",
+      "type": "thread",
+      "words": 455,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        32
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Short Sleep Attacks the Cardiovascular System.md",
+      "title": "Short Sleep Attacks the Cardiovascular System",
+      "slug": "Short Sleep Attacks the Cardiovascular System",
+      "canonical_slug": "threads/Short Sleep Attacks the Cardiovascular System",
+      "type": "thread",
+      "words": 515,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        26
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Short Sleep Drives Obesity and Diabetes.md",
+      "title": "Short Sleep Drives Obesity and Diabetes",
+      "slug": "Short Sleep Drives Obesity and Diabetes",
+      "canonical_slug": "threads/Short Sleep Drives Obesity and Diabetes",
+      "type": "thread",
+      "words": 495,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        26
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Short Sleep Erodes Reproductive Hormones and Attractiveness.md",
+      "title": "Short Sleep Erodes Reproductive Hormones and Attractiveness",
+      "slug": "Short Sleep Erodes Reproductive Hormones and Attractiveness",
+      "canonical_slug": "threads/Short Sleep Erodes Reproductive Hormones and Attractiveness",
+      "type": "thread",
+      "words": 435,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        26
+      ],
+      "outbound_links": 8,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Changes Across the Life Span but the Need Does Not.md",
+      "title": "Sleep Changes Across the Life Span but the Need Does Not",
+      "slug": "Sleep Changes Across the Life Span but the Need Does Not",
+      "canonical_slug": "threads/Sleep Changes Across the Life Span but the Need Does Not",
+      "type": "thread",
+      "words": 591,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        16,
+        18
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Deprivation Degrades Performance, Ethics, and Safety.md",
+      "title": "Sleep Deprivation Degrades Performance, Ethics, and Safety",
+      "slug": "Sleep Deprivation Degrades Performance, Ethics, and Safety",
+      "canonical_slug": "threads/Sleep Deprivation Degrades Performance, Ethics, and Safety",
+      "type": "thread",
+      "words": 510,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        24,
+        44
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Fuels the Immune System and Fights Cancer.md",
+      "title": "Sleep Fuels the Immune System and Fights Cancer",
+      "slug": "Sleep Fuels the Immune System and Fights Cancer",
+      "canonical_slug": "threads/Sleep Fuels the Immune System and Fights Cancer",
+      "type": "thread",
+      "words": 527,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        26
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Has Two Stages That Cycle All Night.md",
+      "title": "Sleep Has Two Stages That Cycle All Night",
+      "slug": "Sleep Has Two Stages That Cycle All Night",
+      "canonical_slug": "threads/Sleep Has Two Stages That Cycle All Night",
+      "type": "thread",
+      "words": 553,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        14
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Is a Natural Analgesic That Hospitals Actively Deny.md",
+      "title": "Sleep Is a Natural Analgesic That Hospitals Actively Deny",
+      "slug": "Sleep Is a Natural Analgesic That Hospitals Actively Deny",
+      "canonical_slug": "threads/Sleep Is a Natural Analgesic That Hospitals Actively Deny",
+      "type": "thread",
+      "words": 491,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        46
+      ],
+      "outbound_links": 10,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Is the Foundation of Health, Not a Luxury.md",
+      "title": "Sleep Is the Foundation of Health, Not a Luxury",
+      "slug": "Sleep Is the Foundation of Health, Not a Luxury",
+      "canonical_slug": "threads/Sleep Is the Foundation of Health, Not a Luxury",
+      "type": "thread",
+      "words": 697,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        10,
+        16,
+        26
+      ],
+      "outbound_links": 16,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Loss Is a Causal Driver of Alzheimer's Disease.md",
+      "title": "Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+      "slug": "Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+      "canonical_slug": "threads/Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+      "type": "thread",
+      "words": 507,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        18,
+        24
+      ],
+      "outbound_links": 13,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Loss Is a Neglected Public Health and Ethical Crisis.md",
+      "title": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+      "slug": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+      "canonical_slug": "threads/Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+      "type": "thread",
+      "words": 550,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        44,
+        46
+      ],
+      "outbound_links": 11,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Loss Makes the Emotional Brain Primitive and Irrational.md",
+      "title": "Sleep Loss Makes the Emotional Brain Primitive and Irrational",
+      "slug": "Sleep Loss Makes the Emotional Brain Primitive and Irrational",
+      "canonical_slug": "threads/Sleep Loss Makes the Emotional Brain Primitive and Irrational",
+      "type": "thread",
+      "words": 527,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        24
+      ],
+      "outbound_links": 12,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleep Prepares and Protects Your Ability to Learn and Remember.md",
+      "title": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "slug": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "canonical_slug": "threads/Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "type": "thread",
+      "words": 542,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        22
+      ],
+      "outbound_links": 14,
+      "images": 0
+    },
+    {
+      "path": "threads/Sleeping Pills Sedate; Therapy Restores.md",
+      "title": "Sleeping Pills Sedate; Therapy Restores",
+      "slug": "Sleeping Pills Sedate; Therapy Restores",
+      "canonical_slug": "threads/Sleeping Pills Sedate; Therapy Restores",
+      "type": "thread",
+      "words": 556,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        42,
+        51
+      ],
+      "outbound_links": 12,
+      "images": 0
+    },
+    {
+      "path": "threads/Truncating Sleep Asymmetrically Taxes REM or NREM.md",
+      "title": "Truncating Sleep Asymmetrically Taxes REM or NREM",
+      "slug": "Truncating Sleep Asymmetrically Taxes REM or NREM",
+      "canonical_slug": "threads/Truncating Sleep Asymmetrically Taxes REM or NREM",
+      "type": "thread",
+      "words": 394,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        14
+      ],
+      "outbound_links": 7,
+      "images": 0
+    },
+    {
+      "path": "threads/Two Forces Decide When You Sleep.md",
+      "title": "Two Forces Decide When You Sleep",
+      "slug": "Two Forces Decide When You Sleep",
+      "canonical_slug": "threads/Two Forces Decide When You Sleep",
+      "type": "thread",
+      "words": 518,
+      "headings": [
+        "How the Argument Works",
+        "Evidence and Cases",
+        "Limits and Counterpressure",
+        "What Follows",
+        "Connections",
+        "Source References"
+      ],
+      "source_chapters": [
+        12
+      ],
+      "outbound_links": 12,
+      "images": 0
+    },
+    {
+      "path": "Welcome.md",
+      "title": "Welcome",
+      "slug": "Welcome",
+      "canonical_slug": "Welcome",
+      "type": "welcome",
+      "words": 937,
+      "headings": [
+        "Reading Paths"
+      ],
+      "source_chapters": [],
+      "outbound_links": 31,
+      "images": 0
+    }
+  ],
+  "link_counts": {
+    "total": 486,
+    "resolved": 486,
+    "unresolved": 0
+  },
+  "image_counts": {
+    "references": 0,
+    "resolved": 0,
+    "unresolved": 0,
+    "publish_assets": 0,
+    "referenced_assets": 0,
+    "unreferenced_assets": 0
+  },
+  "source_coverage": {
+    "substantive_count": 17,
+    "covered_count": 17,
+    "covered": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      22,
+      24,
+      26,
+      30,
+      32,
+      34,
+      38,
+      40,
+      42,
+      44,
+      46,
+      51
+    ],
+    "uncovered": [],
+    "percent": 100
+  },
+  "decoder_acceptance": {
+    "rubric_version": 1,
+    "status": "passed",
+    "section_records_sha256": "36c2dd77bfc3e9f61b7346921c9fba564b5f9dc561ef9624fd1918037acf8e85",
+    "notes": [
+      {
+        "kind": "concept",
+        "id": "circadian-rhythm",
+        "name": "Circadian Rhythm",
+        "path": "concepts/Circadian Rhythm.md",
+        "note_sha256": "20dc5a630f39eae0e91f9f4c9bf074b1e70c523058c84c4d8ad21fea61fd37ce",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Circadian Rhythm: The circadian rhythm is the endogenous, self-generated day-night cycle produced by the suprachiasmatic nucleus - a tiny cluster of ~20,000 neurons sitting above the optic nerve crossing. It broadcasts a repeating melatonin- and temperature-based signal that times wakefulness and sleep, and it does so even in constant darkness, proving the rhythm is internal rather than dictated by the sun."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Circadian Rhythm: The suprachiasmatic nucleus samples light from the eyes and uses daylight as the primary zeitgeber (time-giver) to wind its slightly-long (~24h15m) clock back to exactly twenty-four hours each morning. It then instructs the pineal gland to release melatonin after dusk (the 'it is dark' signal) and orchestrates hourly swings in core body temperature, hormone release, heart rate, and urine production that proceed regardless of whether you actually sleep."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "3 source-grounded example(s) support this decoder across source chapter(s) 12, 40, 46, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 2 failure mode(s) keep Circadian Rhythm from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Circadian Rhythm: The circadian rhythm is one of the two independent forces (with sleep pressure) that decide when you sleep, and it is the mechanism modern electric light and shift work disrupt; without it the timing of sleep is unintelligible. See [[Two Forces Decide When You Sleep]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "sleep-pressure",
+        "name": "Sleep Pressure (Adenosine)",
+        "path": "concepts/Sleep Pressure (Adenosine).md",
+        "note_sha256": "962f8b38eb2570886809111d0379b2bc4d5a5e8fac7117d3972b70607693971f",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep Pressure (Adenosine): Sleep pressure is the second of the two forces controlling when you sleep. It is the rising concentration of the chemical adenosine in your brain, which increases with every waking minute and produces an increasingly irresistible urge to sleep that peaks after twelve to sixteen hours awake."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep Pressure (Adenosine): Adenosine acts as a chemical barometer of time-awake, simultaneously turning down wake-promoting regions and turning up sleep-inducing regions. During sleep the brain opens a 'drain' that clears adenosine; after roughly eight hours the purge is complete and you wake refreshed. Caffeine hijacks this system by occupying adenosine receptors without activating them, masking the pressure while it keeps compounding underneath."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "3 source-grounded example(s) support this decoder across source chapter(s) 12, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 2 failure mode(s) keep Sleep Pressure (Adenosine) from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep Pressure (Adenosine): Sleep pressure is the mechanism that makes sleep a non-negotiable debt, the reason 'caffeine then crash' cycles exist, and the foundation of the CBT-I technique of restricting time-in-bed to rebuild healthy pressure. See [[Two Forces Decide When You Sleep]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "two-process-model",
+        "name": "Two-Process Model of Sleep",
+        "path": "concepts/Two-Process Model of Sleep.md",
+        "note_sha256": "a6a6fa759ca812222f11c9c2c40755d19d564e0798e243182afc619da69609c1",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Two-Process Model of Sleep: The two-process model holds that when you sleep - and how alert you feel - is set by the sum of two independent systems: Process C, the circadian rhythm (a sine wave of alerting), and Process S, the adenosine sleep-pressure signal (a rising line). The vertical distance between the two curves at any moment is your sleep drive."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Two-Process Model of Sleep: In the morning, low S and rising C produce wakefulness; at night, high S and falling C produce sleep. Because the systems are uncoupled, you can be exhausted at 3 a.m. yet alert at 11 a.m. (after an all-nighter), and you can suffer jet lag where the two are temporally misaligned."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 source-grounded example(s) support this decoder across source chapter(s) 12, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Two-Process Model of Sleep from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Two-Process Model of Sleep: The two-process model is the explanatory bridge that lets the book account for jet lag, caffeine crashes, shift-work harm, and the all-nighter 'second wind' within a single mechanism. See [[Two Forces Decide When You Sleep]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "nrem-sleep",
+        "name": "NREM Sleep",
+        "path": "concepts/NREM Sleep.md",
+        "note_sha256": "dd7b926b1f2c3cd9ac94c9b467fad668d4116fef657e09e3a0eca90d5471aeb0",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "NREM Sleep: Non-rapid-eye-movement (NREM) sleep is the stage in which brainwaves decelerate into slow, high-amplitude, synchronized swells (stages 3-4, 'slow-wave sleep') interspersed with sleep spindles. The thalamus closes its sensory gate, consciousness of the outside world is lost, and the brain performs memory transfer, synaptic pruning, and the restorative work that consolidates learning."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "NREM Sleep: Deep NREM slow waves originate in the mid-frontal cortex and sweep front-to-back, acting as couriers that move memory packets from the fragile hippocampus to the durable neocortex. The glial glymphatic system opens and cerebrospinal fluid flushes metabolic debris (including amyloid) ten-to-twentyfold faster than during wake."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 14, 16, 18, 22, 24, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 2 failure mode(s) keep NREM Sleep from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "NREM Sleep: NREM is the stage the book credits with memory consolidation, the adolescent brain pruning, the deep-sleep loss that tracks aging and Alzheimer's, and the brake on the sympathetic nervous system that protects the heart. See [[Deep NREM Sleep Is Active Neural Collaboration]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "rem-sleep",
+        "name": "REM Sleep",
+        "path": "concepts/REM Sleep.md",
+        "note_sha256": "19f8cb72f01f71a0e8e1a596e28150ccb616ff0593c6e7144f1cc02072c50072",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "REM Sleep: Rapid-eye-movement (REM) sleep, discovered by Aserinsky and Kleitman in 1952, is the stage in which the brain becomes nearly as active as when awake (some regions 30% more so) while the body's voluntary muscles are completely paralyzed by atonia. It is the principal stage of dreaming, and it concentrates in the second half of the night."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "REM Sleep: In REM the thalamus reopens - but only to internal emotional and memory signals, not the outside world - and these play out on the sensory cortices as vivid, bizarre dreams. The stress chemical noradrenaline is completely shut off, letting REM reprocess emotional memories without their painful charge, and the dreaming brain seeks the most distant associative links between stored information."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 14, 16, 22, 30, 32, 34, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 2 failure mode(s) keep REM Sleep from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "REM Sleep: REM is the stage the book credits with overnight emotional therapy, creative insight, social-emotional recalibration, fetal brain construction, and - in its human-enriched proportion - the rise of human socioemotional complexity and creativity. See [[REM Sleep Paralyzes the Body So the Mind Can Dream Safely]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "sleep-architecture",
+        "name": "Sleep Architecture and the 90-Minute Cycle",
+        "path": "concepts/Sleep Architecture and the 90-Minute Cycle.md",
+        "note_sha256": "89936a1a9044c71dda4fff61cf2d20e84a5728672d36d0bd968687a285395b48",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep Architecture and the 90-Minute Cycle: Sleep architecture is the structured alternation of NREM and REM across the night: the two stages fight for the brain in a recurring ~90-minute battle, won first by NREM then by REM, repeating through the night. The architecture is visualized as a hypnogram."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep Architecture and the 90-Minute Cycle: Within each 90-minute cycle the NREM-to-REM ratio shifts: the first half of the night is dominated by deep NREM with little REM, the second half by REM with little deep NREM. This asymmetry means that truncating sleep from one end disproportionately removes one stage, not a balanced slice."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 14, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Sleep Architecture and the 90-Minute Cycle from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep Architecture and the 90-Minute Cycle: Sleep architecture explains why 'just cutting the last two hours' is so costly, why athletes and students rising early lose the stage they need most, and why the brain cycles rather than completing all of one stage then the other. See [[Sleep Has Two Stages That Cycle All Night]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "sleep-spindle",
+        "name": "Sleep Spindle and Slow Waves",
+        "path": "concepts/Sleep Spindle and Slow Waves.md",
+        "note_sha256": "dda015da7bb6758895974500607eec64fc1efcff4dd066ee062a86c680ab352e",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep Spindle and Slow Waves: Sleep spindles are powerful, brief bursts of brainwave activity that ride the tail of each NREM slow wave. Slow waves are the long, synchronized, high-amplitude swells of deep NREM that sweep across the cortex. Together they are the active electrical machinery of restorative sleep."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep Spindle and Slow Waves: Spindles pulse every 100-200 ms in a loop between hippocampus and cortex, shifting memory packets from short-term to long-term storage. The more (and the faster) spindles a sleeper produces, the more learning capacity is restored overnight and the more skill memories are smoothed. Spindles also shield sleep by gating external noise."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 14, 22, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 0 failure mode(s) keep Sleep Spindle and Slow Waves from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep Spindle and Slow Waves: Spindles are the book's mechanistic explanation for how sleep restores learning, perfects skill, and decays with age (40% fewer in seniors), tying the abstract 'sleep helps memory' to a measurable electrical event. See [[Sleep Prepares and Protects Your Ability to Learn and Remember]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "chronotype",
+        "name": "Chronotype",
+        "path": "concepts/Chronotype.md",
+        "note_sha256": "c41ced1657afa3ad6a8f3c6640c8045ec16227cdbfc7613c9836b9728e412202",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Chronotype: Chronotype is an individual's genetically determined position on the morning-lark to night-owl spectrum: ~40% larks, ~30% owls, the rest in between. It is set by DNA, not by willpower, and dictates when peak wakefulness and melatonin rise occur."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Chronotype: An owl's melatonin rise - and the circadian downswing that permits sleep - arrives hours after a lark's. When forced to wake at lark hours, an owl's prefrontal cortex stays offline, performance suffers, and chronic sleep debt accumulates, raising rates of depression, diabetes, cancer, heart attack, and stroke in owls."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 source-grounded example(s) support this decoder across source chapter(s) 12, 18, 44, 46, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 2 failure mode(s) keep Chronotype from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Chronotype: Chronotype is the book's lever for arguing that work schedules, not individual discipline, must adapt, and it explains adolescent sleep delay and the policy case for flexible hours and later school start times. See [[Chronotypes Are Genetic, Not a Choice]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "memory-consolidation",
+        "name": "Sleep-Dependent Memory Consolidation",
+        "path": "concepts/Sleep-Dependent Memory Consolidation.md",
+        "note_sha256": "3ca514c863412596aaf4e6d7e7345cc46034baf69162736b2f1812e88f712af8",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep-Dependent Memory Consolidation: Sleep-dependent memory consolidation is the overnight process by which the brain stabilizes, relocates, and integrates newly acquired memories. Sleep both refreshes the hippocampus to receive new facts (sleep before learning) and clicks 'save' on facts already acquired (sleep after learning), yielding 20-40% retention over equivalent waking time."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep-Dependent Memory Consolidation: Deep NREM slow waves and spindles transfer fact memories from the hippocampus to the neocortex for long-term storage; REM then fuses them with prior knowledge to extract gist and creative links. Skill memories are automated and smoothed overnight with no further practice. The system is intelligent, selectively strengthening tagged memories and even recovering ones seemingly lost."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 22, 24, 34, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 0 failure mode(s) keep Sleep-Dependent Memory Consolidation from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep-Dependent Memory Consolidation: Memory consolidation is the book's flagship brain benefit of sleep, the empirical backbone of its argument that sleep is non-negotiable for learning, and the reason it attacks all-nighter cramming and early school bells. See [[Sleep Prepares and Protects Your Ability to Learn and Remember]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "emotional-regulation",
+        "name": "Sleep and Emotional Regulation",
+        "path": "concepts/Sleep and Emotional Regulation.md",
+        "note_sha256": "7eeaf19a17c35843cff401a3fcf95ec708756dd05d05f4902d86b80f650b03b3",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep and Emotional Regulation: Sleep and emotional regulation describes the overnight recalibration by which sleep restores a healthy balance between the emotional gas pedal (the amygdala) and the rational brake (the prefrontal cortex). After a full night's sleep, amygdala reactivity to negative stimuli drops and the prefrontal cortex re-engages; without sleep, the two become decoupled and emotion runs primitive and extreme."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep and Emotional Regulation: REM sleep, in a brain free of noradrenaline, reprocesses the day's emotional memories and strips their visceral charge. By morning the amygdala-prefrontal connection is restored. Lose REM and the amygdala becomes hypersensitive (a fear bias) and you mistake neutral faces for threats."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 24, 32, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 2 failure mode(s) keep Sleep and Emotional Regulation from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep and Emotional Regulation: Emotional regulation is the bridge between the sleep-science chapters and the book's psychiatric argument: sleep loss produces brain patterns indistinguishable from many mental illnesses, and improving sleep improves psychiatric outcomes. See [[Sleep Loss Makes the Emotional Brain Primitive and Irrational]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "glymphatic-system",
+        "name": "Glymphatic System",
+        "path": "concepts/Glymphatic System.md",
+        "note_sha256": "20c2a5ba37991db639dbb47c4688ddf283a7ea9e7a43c4888d916727f8d5502a",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Glymphatic System: The glymphatic system, discovered by Maiken Nedergaard, is the brain's drainage network of glial cells. It collects and removes dangerous metabolic contaminants generated by the day's neural work. It is the neurological analogue of the body's lymphatic system, and it operates most powerfully during sleep."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Glymphatic System: During deep NREM sleep, glial cells shrink by up to 60%, enlarging the space around neurons so cerebrospinal fluid can flush through and clear amyloid, tau, and stress molecules ten-to-twentyfold faster than during wake. Without sleep, these toxins - including Alzheimer's-related amyloid - accumulate immediately."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 24, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Glymphatic System from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Glymphatic System: The glymphatic system is the mechanistic link that makes sleep loss a recognized causal lifestyle factor for Alzheimer's disease, closing the loop between the deep-sleep-loss of aging and the amyloid buildup of dementia. See [[Sleep Loss Is a Causal Driver of Alzheimer's Disease]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "sympathetic-nervous-system",
+        "name": "Sympathetic (Fight-or-Flight) Nervous System",
+        "path": "concepts/Sympathetic (Fight-or-Flight) Nervous System.md",
+        "note_sha256": "3f37f1d5ca791065ab61f4621d95ee13edf0442d9fc8a053faff419fc56486d1",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sympathetic (Fight-or-Flight) Nervous System: The sympathetic nervous system is the body's evolutionarily ancient fight-or-flight stress branch, normally deployed only briefly for credible threat. Sleep loss floors it into chronic overdrive, where it becomes a unified upstream cause of the book's cardiovascular, metabolic, immune, reproductive, and psychiatric harms."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sympathetic (Fight-or-Flight) Nervous System: With insufficient sleep, the sympathetic system stays switched on, raising heart rate and blood pressure, spiking cortisol and adrenaline, shutting off nighttime growth-hormone repair, and provoking chronic inflammation. Deep NREM sleep is the natural brake that normally calms this branch each night."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 24, 26, 38, 42, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Sympathetic (Fight-or-Flight) Nervous System from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sympathetic (Fight-or-Flight) Nervous System: The sympathetic nervous system is the book's unifying mechanism that ties together the otherwise-disparate harms of short sleep across organs, making sleep loss legible as a single physiological stress state rather than a list of complaints. See [[Short Sleep Attacks the Cardiovascular System]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "immune-system-and-sleep",
+        "name": "Sleep and the Immune System",
+        "path": "concepts/Sleep and the Immune System.md",
+        "note_sha256": "cef641ac1962048e2d799193cdc355e295477ac247129c998982daf74915e4e4",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep and the Immune System: Sleep and the immune system are bidirectionally linked: sleep deploys immune weaponry against infection and cancer, and illness in turn stimulates sleep to reinforce the fight. The link is so strong that a single short night measurably disarms key immune cells."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep and the Immune System: During sleep, natural killer cells - the elite anti-cancer squadron - patrol and destroy malignant cells, and antibody responses to vaccines mature. Sleep loss strips these cells (a 70% NK-cell drop after one four-hour night), triggers chronic inflammation that tumors exploit, and renders vaccination far less effective, irreversibly so."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "3 source-grounded example(s) support this decoder across source chapter(s) 26, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Sleep and the Immune System from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep and the Immune System: The immune link is the book's evidence that sleep is not just rest but active defense, the basis for its cancer, infection, and vaccination arguments, and a key plank of the public-health case. See [[Sleep Fuels the Immune System and Fights Cancer]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "metabolism-and-sleep",
+        "name": "Sleep, Metabolism, and Weight",
+        "path": "concepts/Sleep, Metabolism, and Weight.md",
+        "note_sha256": "78deb423673a79828753736d005239b9fe9da2c5cbfd3cb39c13f708eba95406",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep, Metabolism, and Weight: Sleep, metabolism, and weight names the hormonal axis by which insufficient sleep drives overeating and impairs sugar control. Short sleep lowers the satiety hormone leptin, raises the hunger hormone ghrelin, and makes cells resistant to insulin, producing a documented recipe for weight gain and type 2 diabetes."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep, Metabolism, and Weight: After a week of short sleep, healthy participants ate ~300 extra calories a day, craved sweets and carbs, and became 40% worse at absorbing glucose - clinically pre-diabetic. The prefrontal control regions go offline while deep reward regions amplify, so the under-slept brain reaches for high-calorie food; dieting while short on sleep preferentially sheds muscle, not fat."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 26, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Sleep, Metabolism, and Weight from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep, Metabolism, and Weight: The metabolism axis is the book's argument that the obesity and diabetes epidemics are partly sleep epidemics, and the reason dieting without fixing sleep is counterproductive. See [[Short Sleep Drives Obesity and Diabetes]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "cbt-i",
+        "name": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+        "path": "concepts/Cognitive Behavioral Therapy for Insomnia (CBT-I).md",
+        "note_sha256": "8e9a30c718de892dfa582665471938e57b8ddf658d1ef98303f35db7d92ec711",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Cognitive Behavioral Therapy for Insomnia (CBT-I): Cognitive Behavioral Therapy for Insomnia (CBT-I) is a several-week, therapist-guided program of techniques that break the bad sleep habits and anxieties perpetuating insomnia. It is built on sleep hygiene plus individualized methods, including a counterintuitive restriction of time in bed to rebuild sleep pressure."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Cognitive Behavioral Therapy for Insomnia (CBT-I): CBT-I establishes a fixed wake time, restricts bed to sleep (no lying awake), builds adenosine pressure by shortening time in bed, removes clock-watching anxiety, and decelerates the mind before bed. Unlike sleeping pills, its benefits persist long after therapy ends, and in 2016 the American College of Physicians made it - not pills - the first-line chronic-insomnia treatment."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 42, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Cognitive Behavioral Therapy for Insomnia (CBT-I) from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Cognitive Behavioral Therapy for Insomnia (CBT-I): CBT-I is the book's constructive answer to insomnia, the evidence-based alternative to the sedative pills it condemns, and the demonstration that non-drug therapies targeting sleep physiology outperform pharmacology. See [[Sleeping Pills Sedate; Therapy Restores]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "insomnia",
+        "name": "Insomnia",
+        "path": "concepts/Insomnia.md",
+        "note_sha256": "a337ba941313484f55f2516421cd6b91b49cd715008e537d4c23e8e504f6338c",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Insomnia: Insomnia is not sleep deprivation. The sleep-deprived have the ability but forgo the opportunity; the insomniac has the opportunity (7-9 hours) but cannot generate sufficient sleep quantity or quality. It is defined by dissatisfaction plus distress plus at least three nights a week for over three months, with no other medical or psychiatric cause."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Insomnia: Insomnia is a 24-hour disorder of hyperarousal: an overactive sympathetic system raises metabolic rate, core temperature, cortisol, and noradrenaline, while recursive loops of worry keep the amygdala, hippocampus, and thalamus lit and the sensory gate open. Sleep, when it comes, is shallow and fragmented."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 source-grounded example(s) support this decoder across source chapter(s) 38, 42, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 2 failure mode(s) keep Insomnia from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Insomnia: Insomnia is the book's most common sleep disorder and the entry point for its critique of sleeping pills and its case for CBT-I; its lethal extreme (FFI) is invoked to prove sleep is necessary for life. See [[Insomnia Is a 24-Hour Disorder of Hyperarousal]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "dream-function",
+        "name": "Dream Function and Overnight Therapy",
+        "path": "concepts/Dream Function and Overnight Therapy.md",
+        "note_sha256": "2ef74b60d8b366ac41925d5298b82bb691353bfd9b64d329042a0565be0dafeb",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Dream Function and Overnight Therapy: Dream function is the adaptive benefit of dreaming itself, above and beyond REM sleep. The book identifies two: overnight emotional therapy (this concept) and creative associative integration. Emotional therapy requires REM in a noradrenaline-free brain reprocessing the day's emotional memories, and crucially requires dream content that matches the emotional concern."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Dream Function and Overnight Therapy: During REM the brain is the only time of day free of noradrenaline, so it reprocesses painful memories in a neurochemically calm state, divorcing the bitter emotional rind from the information-rich fruit. By morning the amygdala's reaction drops and the rational prefrontal cortex re-engages. PTSD reflects this system's failure: high nocturnal noradrenaline blocks the therapy."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 30, 32, 34, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "2 explicit neighbor distinction(s) and 2 failure mode(s) keep Dream Function and Overnight Therapy from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Dream Function and Overnight Therapy: Dream function is the book's principal answer to 'why do we dream,' the evidence that dreams are not epiphenomena but functional, and the bridge from basic REM science to the PTSD clinical advance. See [[Dreaming Is Overnight Emotional Therapy]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "sleep-deprivation-debt",
+        "name": "Sleep Debt and Irreversibility",
+        "path": "concepts/Sleep Debt and Irreversibility.md",
+        "note_sha256": "0a674923eed62baa2f568f9c95e971b516a48fe5d80007b20c216d462fe034d7",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Sleep Debt and Irreversibility: Sleep debt is the accumulating deficit of missed sleep. Its defining and counterintuitive property is irreversibility: the brain never reclaims all the sleep it has lost. Three nights of recovery sleep do not restore performance after a week of short sleeping, and stage-specific and immune benefits missed in the moment are gone for good."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Sleep Debt and Irreversibility: Across nights of short sleep, adenosine and performance deficits compound; the affected individual habitually underestimates the impairment, accepting a lowered baseline as normal. Recovery sleep rebounds first NREM then REM but never returns to whole, and immune and memory benefits missed in a single window are not recoverable later."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 source-grounded example(s) support this decoder across source chapter(s) 24, 44, 46, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Sleep Debt and Irreversibility from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Sleep Debt and Irreversibility: Sleep-debt irreversibility is the book's rebuttal to 'I'll sleep when I'm dead' and to weekend catch-up, the reason it treats short sleep as a chronic disease rather than a recoverable loan. See [[Sleep Deprivation Degrades Performance, Ethics, and Safety]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "concept",
+        "id": "biphasic-sleep",
+        "name": "Biphasic Sleep",
+        "path": "concepts/Biphasic Sleep.md",
+        "note_sha256": "a516c79eae4b8aad56b0cfe8ba7ae81758b423d93fba13a6c1b197bcea704746",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "definition",
+            "score": 2,
+            "rationale": "Biphasic Sleep: Biphasic sleep is the human pattern of one long nocturnal sleep supplemented by a short midafternoon nap. It is observed in pre-industrial hunter-gatherer tribes and in siesta cultures, and it is supported by a genetically hardwired midafternoon dip in alertness that all humans display regardless of culture."
+          },
+          {
+            "dimension": "operation",
+            "score": 2,
+            "rationale": "Biphasic Sleep: The post-prandial alertness dip reflects an innate drive to nap in the afternoon. Abandoning the siesta, as Greece did around the millennium, measurably harms health: a six-year study of 23,000 Greek adults found that those who dropped regular siestas suffered a 37% increased risk of death from heart disease, over 60% in working men."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 source-grounded example(s) support this decoder across source chapter(s) 16, each tied to a specific passage rather than a generic mention."
+          },
+          {
+            "dimension": "boundaries",
+            "score": 2,
+            "rationale": "1 explicit neighbor distinction(s) and 0 failure mode(s) keep Biphasic Sleep from absorbing neighboring claims; each boundary states both a positive and a negative distinction."
+          },
+          {
+            "dimension": "book_role",
+            "score": 2,
+            "rationale": "Biphasic Sleep: Biphasic sleep is the book's evidence that modern monophasic sleep is an unnatural, health-costly departure, and a plank of its case that society's sleep patterns - not individual willpower - are the root problem. See [[Modern Society Is Engineered Against Sleep]] for the argument that depends on it."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S00",
+        "name": "Sleep Is the Foundation of Health, Not a Luxury",
+        "path": "threads/Sleep Is the Foundation of Health, Not a Luxury.md",
+        "note_sha256": "c32e72872651876ad5f2dee220616ee492c009682d697ba5a4de2c4bcd342be3",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Is the Foundation of Health, Not a Luxury: Sleep is the most effective thing we can do to reset brain and body health each day - the foundation on which diet and exercise rest - and its chronic neglect is the most glaring omission in the contemporary health conversation."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Is the Foundation of Health, Not a Luxury reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 10, 16, 26, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 10, 16, 26, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Is the Foundation of Health, Not a Luxury: The thesis is not that sleep alone prevents all disease - diet, exercise, and genetics remain major factors - but that sleep is the under-recognized force that shapes how well the others can work, and its neglect is the most glaring and correctable omission."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Is the Foundation of Health, Not a Luxury: A reader should stop treating sleep as a negotiable luxury or a debt that can be repaid, and instead see consistent nightly sufficiency as the foundational health behavior on which all other health behaviors depend."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "5 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S10",
+        "name": "Two Forces Decide When You Sleep",
+        "path": "threads/Two Forces Decide When You Sleep.md",
+        "note_sha256": "9a409611eead4ed74ee259b1b049205ed880da7b45f5dcba7d6d0d06581592dd",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Two Forces Decide When You Sleep: When you sleep is set by the interaction of an endogenous twenty-four-hour circadian rhythm and a separate chemical sleep-pressure signal that builds across wakefulness, not by either system alone."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Two Forces Decide When You Sleep reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 12, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 12, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Two Forces Decide When You Sleep: The two systems are usually aligned, but misaligning them - as in jet lag or shift work - produces poor sleep that no amount of pressure alone can fix, since the clock refuses to permit sleep at the 'wrong' biological time."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Two Forces Decide When You Sleep: Understanding that sleep timing is the sum of two independent systems lets you predict and manage jet lag, caffeine crashes, shift-work harm, and the all-nighter's misleading second wind rather than fighting them blind."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "4 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S11",
+        "name": "Chronotypes Are Genetic, Not a Choice",
+        "path": "threads/Chronotypes Are Genetic, Not a Choice.md",
+        "note_sha256": "2330ad18cb19659b94b2abdb37c897540b5cfdb1e7e363f892eae02872701d10",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Chronotypes Are Genetic, Not a Choice: Lark-or-owl chronotype is strongly genetically determined, and the rigid early-start schedules of schools and workplaces chronically sleep-deprive owls, raising their rates of depression, diabetes, cancer, heart attack, and stroke."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Chronotypes Are Genetic, Not a Choice reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 12, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 12, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Chronotypes Are Genetic, Not a Choice: Chronotype is not perfectly binary and shifts across the life span (delayed in adolescence, earlier in old age), but at any given life stage an individual's position on the spectrum is not a choice and cannot be willed away."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Chronotypes Are Genetic, Not a Choice: Workplaces, schools, and medicine should accommodate chronotype variation with flexible hours and later start times rather than labeling owls lazy or forcing them onto schedules that biologically harm them."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S12",
+        "name": "Melatonin Times Sleep; It Does Not Generate It",
+        "path": "threads/Melatonin Times Sleep; It Does Not Generate It.md",
+        "note_sha256": "305b3f8b9f5b70123b899feb8ef6893821ff1829b9f0e530e987162dd168b6e8",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Melatonin Times Sleep; It Does Not Generate It: Melatonin is the hormone that broadcasts the 'it is dark' signal to schedule sleep onset, but it does not generate sleep itself; for healthy non-jet-lagged users it has little power beyond placebo, while in jet lag a well-timed dose helps resynchronize the clock."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Melatonin Times Sleep; It Does Not Generate It reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 12, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 12, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Melatonin Times Sleep; It Does Not Generate It: Melatonin is genuinely useful in jet lag, in some sleep-timing disorders, and in older adults whose natural melatonin rhythm is blunted; the claim targets only the popular belief that it is a general sleeping pill for healthy users."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Melatonin Times Sleep; It Does Not Generate It: Healthy users seeking better sleep should not reach for melatonin as a sedative but should fix the behavioral and environmental factors that actually generate sleep; reserve melatonin for clock-shifting contexts like jet lag."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S20",
+        "name": "Sleep Has Two Stages That Cycle All Night",
+        "path": "threads/Sleep Has Two Stages That Cycle All Night.md",
+        "note_sha256": "7d4798d541188ad2820bc64709d1bd59a55c8a6183d517dc9a8ee5b19e9199dd",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Has Two Stages That Cycle All Night: Sleep is a structured alternation of NREM and REM that repeats in ~90-minute cycles, and the NREM/REM balance inverts across the night - deep NREM early, REM late - so the two stages serve different functions you cannot selectively skip."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Has Two Stages That Cycle All Night reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 14, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 14, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Has Two Stages That Cycle All Night: We have no full scientific consensus on why sleep cycles rather than completing all of one stage then the other; the storage-management account is one parsimonious theory among several."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Has Two Stages That Cycle All Night: Because the stages distribute unevenly, you cannot truncate sleep from either end without disproportionately sacrificing one stage - 'just cutting the last two hours' is far costlier than it appears, and shortchanging either stage produces stage-specific ill health."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "4 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S21",
+        "name": "Deep NREM Sleep Is Active Neural Collaboration",
+        "path": "threads/Deep NREM Sleep Is Active Neural Collaboration.md",
+        "note_sha256": "63c9ba338e1abd6cc54d6ec61f7b2ce7faac1475626307539b57fc6a5bf11aa4",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Deep NREM Sleep Is Active Neural Collaboration: Deep NREM is a deliberate, highly synchronized, information-moving state in which thousands of neurons unite into slow waves that transfer memories and clear metabolites - the opposite of an idle brain."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Deep NREM Sleep Is Active Neural Collaboration reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 14, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 14, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Deep NREM Sleep Is Active Neural Collaboration: The benefit depends on deep, powerful slow waves, which weaken with age (the very mid-frontal generators atrophy earliest), degrade with alcohol, and are fragmented by sounds that do not even wake the sleeper."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Deep NREM Sleep Is Active Neural Collaboration: Deep NREM should be protected as the active memory-consolidating, brain-cleaning state it is - which means avoiding alcohol, early waking, and the noise and light that fragment it, especially in age."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S22",
+        "name": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely",
+        "path": "threads/REM Sleep Paralyzes the Body So the Mind Can Dream Safely.md",
+        "note_sha256": "9d2c3afb2c2963b709ed618750491599bfa9454840c85930dd46156cf9562a52",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely: In REM the brain is as active as when awake - some regions 30% more so - yet the body is fully paralyzed by atonia, a dissociation that enables vivid dreaming without enacting it physically."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 14, 30, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 14, 30, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely: Rapid eye movements do not track dream objects, as once assumed; they are linked to the physiological creation of REM and to memory processing, with deeper significance explored in later chapters."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely: REM's design shows dreaming is a brain state the body is specifically protected from enacting - which is why REM sleep disorders, in which the protection fails, are clinically serious and demand a sleep-medicine referral."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S23",
+        "name": "Truncating Sleep Asymmetrically Taxes REM or NREM",
+        "path": "threads/Truncating Sleep Asymmetrically Taxes REM or NREM.md",
+        "note_sha256": "6b38839b5462dc52c933880cbd4941bc7411cd6db75d45655e31f2165ab2ce52",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Truncating Sleep Asymmetrically Taxes REM or NREM: Because deep NREM concentrates early and REM concentrates late, truncating sleep from either end removes a stage-specific, disproportionate share of one stage rather than a balanced slice of both."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Truncating Sleep Asymmetrically Taxes REM or NREM reconstructs 2 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 14, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 14, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Truncating Sleep Asymmetrically Taxes REM or NREM: The brain never fully recovers the stage-specific sleep lost, so repeated truncation compounds stage-specific deficits rather than being fully repaired by later long nights."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Truncating Sleep Asymmetrically Taxes REM or NREM: Total sleep time alone hides which stage you actually sacrificed, so 'I got my eight hours' can still be deficient if those hours were shifted - a practical reason to align sleep timing with biology, not just duration."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S30",
+        "name": "Sleep Changes Across the Life Span but the Need Does Not",
+        "path": "threads/Sleep Changes Across the Life Span but the Need Does Not.md",
+        "note_sha256": "20882b15104eaab0ea98a25fdd13bfa896b344ec77896c237283393712d54271",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Changes Across the Life Span but the Need Does Not: Each life stage reshapes sleep - fetal REM builds the brain, adolescent deep NREM prunes it, and aging erodes deep sleep - but the biological need for sleep does not fall, even when the capacity to generate it does."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Changes Across the Life Span but the Need Does Not reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 16, 18, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 16, 18, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Changes Across the Life Span but the Need Does Not: The need for sleep is not the only thing changing with age - medications, medical conditions, and a weakened bladder all fragment sleep - but none of these reduce the underlying biological need, which persists."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Changes Across the Life Span but the Need Does Not: Older adults should be treated as sleep-starved rather than sleep-sated, offered the same priority on sleep health, and given new non-drug methods (stimulation, CBT-I, melatonin timing) that restore some of the deep sleep age has taken."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "5 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S31",
+        "name": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+        "path": "threads/Adolescent Sleep Is Biologically Delayed and School Punishes It.md",
+        "note_sha256": "e65418c78c143c58101b9e68120cd4be3c79afdce25a9115a83e004103341c7d",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Adolescent Sleep Is Biologically Delayed and School Punishes It: Puberty shifts the adolescent circadian rhythm forward by one to three hours, so teenagers genuinely cannot fall asleep at parental bedtimes, and early school start times systemically strip the REM-rich sleep their developing brains require."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Adolescent Sleep Is Biologically Delayed and School Punishes It reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 18, 44, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 18, 44, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Adolescent Sleep Is Biologically Delayed and School Punishes It: School-bus logistics, union rules, and parental work schedules are real obstacles to later starts, but they are pragmatic challenges, not valid reasons to keep a biologically damaging model when the data are so clearly unfavorable."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Adolescent Sleep Is Biologically Delayed and School Punishes It: Schools should move start times later to align with adolescent biology, and parents and doctors should rule out sleep deficit or sleep disorders before accepting or medicating an ADHD diagnosis."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S32",
+        "name": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol",
+        "path": "threads/REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol.md",
+        "note_sha256": "1d7baed784480f1ddd6d2ff7c6f19e18e7993a0dfddb153a577e1a7abcce4f24",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol: REM sleep is the construction crew of the fetal and infant brain, acting as electrical fertilizer that drives synaptogenesis, and alcohol - a powerful REM suppressant - during late pregnancy or breastfeeding can measurably cut and degrade the infant's REM sleep."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 18, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 18, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol: Evidence linking alcohol and autism causally is correlational, and REM's role in autism is still being investigated; the claim targets only the well-established REM-suppressing effect of alcohol on the fetus and newborn."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol: Expectant and nursing mothers should avoid alcohol to protect the infant's REM-driven brain construction, and the breast-milk-and-beer sleep myth (alcohol helps a baby sleep) is not just false but REM-damaging."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S33",
+        "name": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain",
+        "path": "threads/Adolescent Deep NREM Sleep Sculpts the Maturing Brain.md",
+        "note_sha256": "4abe9e965e0a25826a605f1a4249d59a245601636895b836dbc923d35194af37",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain: Adolescent deep NREM performs the synaptic pruning that sculpts the maturing brain back-to-front, and disrupting it - with deprivation, caffeine, or disorder - can derail the rational, social, and cognitive development that culminates in adulthood."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 18, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 18, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain: Sleep is not the only factor in brain maturation, but the temporal precedence of deep-sleep changes over cognitive milestones, plus the causal animal evidence, makes it a significant driver rather than a mere correlate."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain: Protecting adolescent deep sleep - by delaying school start times, restricting caffeine, and treating sleep disorders - is protecting brain maturation itself, with consequences for rationality, mental health, and psychiatric risk."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S40",
+        "name": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+        "path": "threads/Sleep Prepares and Protects Your Ability to Learn and Remember.md",
+        "note_sha256": "ef1d1f700226ec0a90a43d8661e5f4409a168f986e1aec1aea775f8e5bfb8af2",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Prepares and Protects Your Ability to Learn and Remember: Sleep is a non-negotiable part of learning: it refreshes the hippocampus before learning to make room for new facts, and it clicks 'save' after learning to transfer, strengthen, and refine memories and skills."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Prepares and Protects Your Ability to Learn and Remember reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 22, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 22, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Prepares and Protects Your Ability to Learn and Remember: The memory benefit is real but bounded - if you skip sleep the first night after learning, no amount of later catch-up sleep recovers the consolidation, since sleep for memory is an all-or-nothing, time-locked event."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Prepares and Protects Your Ability to Learn and Remember: Learners, athletes, and students should treat sleep as part of the learning process itself - sleeping before to receive and after to save - and abandon all-nighter cramming, which cuts new-memory formation by about 40%."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "4 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S41",
+        "name": "Sleep Loss Makes the Emotional Brain Primitive and Irrational",
+        "path": "threads/Sleep Loss Makes the Emotional Brain Primitive and Irrational.md",
+        "note_sha256": "64196a5705cf95a922eaef2ee39525731d3b2eedc7080579cc81eb8f2a9b5bd8",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Loss Makes the Emotional Brain Primitive and Irrational: Sleep loss disconnects the emotional gas pedal (amygdala) from the rational brake (prefrontal cortex), producing primitive emotional swings to both extremes that mirror many psychiatric conditions and may causally trigger them."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Loss Makes the Emotional Brain Primitive and Irrational reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 24, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 24, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Loss Makes the Emotional Brain Primitive and Irrational: Not all psychiatric conditions are caused by sleep disruption; the relationship is best described as a two-way street, with the direction and strength of influence varying by disorder."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Loss Makes the Emotional Brain Primitive and Irrational: Psychiatry should treat sleep as a modifiable causal factor rather than a mere symptom, and clinicians should consider sleep intervention (CBT-I) as a tool that improves outcomes across many psychiatric conditions."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S42",
+        "name": "Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+        "path": "threads/Sleep Loss Is a Causal Driver of Alzheimer's Disease.md",
+        "note_sha256": "f435cab1caf426bb0867740a5cd56ce05cc964d9984cf5b34ddb15b9114a3cce",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Causal Driver of Alzheimer's Disease: Insufficient sleep across the adult life span is a recognized causal lifestyle factor raising Alzheimer's risk, because deep NREM sleep drives the glymphatic clearance of amyloid and tau from the brain."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Causal Driver of Alzheimer's Disease reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 24, 18, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 24, 18, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Causal Driver of Alzheimer's Disease: Sleep is only one of several Alzheimer's risk factors and will not be a magic bullet, but it is a significant and modifiable one, unlike age or genetics."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Causal Driver of Alzheimer's Disease: Prioritizing sleep across midlife - and treating sleep disorders early - is a recognized strategy for lowering Alzheimer's risk, much as statins lower cardiovascular risk decades before disease strikes."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S43",
+        "name": "Naps and Late-Morning Sleep Carry the Skill Benefit",
+        "path": "threads/Naps and Late-Morning Sleep Carry the Skill Benefit.md",
+        "note_sha256": "bd1c03add8629d5d1695b0feb35da044714c25102559797955802ae64cd513dc",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Naps and Late-Morning Sleep Carry the Skill Benefit: The spindle-rich late-morning sleep that perfects motor skills is a legal, potent performance enhancer, and the athletes, surgeons, and students who routinely wake early to train or study are throwing away exactly the sleep phase that would perfect their performance."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Naps and Late-Morning Sleep Carry the Skill Benefit reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 22, 24, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 22, 24, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Naps and Late-Morning Sleep Carry the Skill Benefit: Sleep stimulation and reactivation are not yet home-safe - mistimed auditory tones disrupt rather than enhance sleep, and DIY brain stimulators have caused burns - so the benefit currently lives in the lab, not the bedroom."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Naps and Late-Morning Sleep Carry the Skill Benefit: Athletes, surgeons, musicians, and students should protect the late-morning spindle-rich sleep (and use naps) as a legal performance enhancer, rather than sacrificing it for extra waking practice that the brain cannot yet consolidate."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S50",
+        "name": "Short Sleep Attacks the Cardiovascular System",
+        "path": "threads/Short Sleep Attacks the Cardiovascular System.md",
+        "note_sha256": "548e4af1832963a7269c25bc369afd2c9b50dd3fef99a92883ed5c7d686aa667",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Short Sleep Attacks the Cardiovascular System: Sleep loss is an independent, fast-acting attacker of the heart and blood vessels, operating through chronic overactivation of the sympathetic fight-or-flight nervous system."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Short Sleep Attacks the Cardiovascular System reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 26, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 26, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Short Sleep Attacks the Cardiovascular System: Cardiovascular disease has many causes - diet, exercise, smoking, genetics - but sleep loss is an independent contributor that holds even after controlling for those factors."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Short Sleep Attacks the Cardiovascular System: Prioritizing sleep is a recognized cardiovascular health behavior alongside diet and exercise, and midlife adults in particular should not treat sleep as optional while their cardiac risk is rising."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S51",
+        "name": "Short Sleep Drives Obesity and Diabetes",
+        "path": "threads/Short Sleep Drives Obesity and Diabetes.md",
+        "note_sha256": "5c57b2ac6b62bbbac668c2357746140af4987e40c1ca9efb3ac3af2e299c1498",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Short Sleep Drives Obesity and Diabetes: The obesity and diabetes epidemics are partly sleep epidemics: short sleep lowers leptin, raises ghrelin, and makes cells insulin-resistant, hormonally forcing overeating and blocking glucose control."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Short Sleep Drives Obesity and Diabetes reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 26, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 26, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Short Sleep Drives Obesity and Diabetes: The obesity epidemic is not caused by lack of sleep alone - processed food, portion sizes, and sedentary lifestyles matter - but the sleep epidemic is a key contributor those factors alone cannot explain."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Short Sleep Drives Obesity and Diabetes: Weight-management programs should treat sleep as a foundational pillar: no diet that ignores sleep will work as intended, and sleep sufficiency may be among the most cost-effective diabetes-prevention levers available."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S52",
+        "name": "Sleep Fuels the Immune System and Fights Cancer",
+        "path": "threads/Sleep Fuels the Immune System and Fights Cancer.md",
+        "note_sha256": "34211b42165319482500d13f7ecade9238412d198e667bc2b0549f25e3288941",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Fuels the Immune System and Fights Cancer: Sleep is a core immune weapon: losing it disarms natural killer cells (a 70% drop after one short night), undermines vaccination, and creates a chronic inflammatory environment that the WHO judges carcinogenic enough to classify shift work as a probable carcinogen."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Fuels the Immune System and Fights Cancer reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 26, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 26, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Fuels the Immune System and Fights Cancer: Associations between shift work and cancer do not by themselves prove causation, but the animal evidence, the inflammatory mechanism, and the WHO classification together make a strong case that insufficient sleep contributes to cancer risk."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Fuels the Immune System and Fights Cancer: Vaccination timing, infection control, and cancer prevention should all treat sleep sufficiency as a modifiable lever, and night-shift workers deserve occupational-health protection against their carcinogenic schedules."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S53",
+        "name": "Short Sleep Erodes Reproductive Hormones and Attractiveness",
+        "path": "threads/Short Sleep Erodes Reproductive Hormones and Attractiveness.md",
+        "note_sha256": "d6d263f1961113cdb92e24db47f43f23e01b279eb2e89b4abfe0bd3c8b186b00",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Short Sleep Erodes Reproductive Hormones and Attractiveness: Short sleep measurably degrades reproductive hormones, fertility, and the visible markers of health that drive mate selection - the literal undoing of 'beauty sleep.'"
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Short Sleep Erodes Reproductive Hormones and Attractiveness reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 26, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 26, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Short Sleep Erodes Reproductive Hormones and Attractiveness: These reproductive effects share the same fight-or-flight stress root as the cardiovascular and metabolic harm, so they are downstream of one mechanism rather than a separate system failure."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Short Sleep Erodes Reproductive Hormones and Attractiveness: Couples trying to conceive and individuals who care about appearance and hormonal health should treat sleep as foundational - no supplement or cosmetic matches the hormonal and visible benefit of consistent full sleep."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "2 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S60",
+        "name": "Dreaming Is Overnight Emotional Therapy",
+        "path": "threads/Dreaming Is Overnight Emotional Therapy.md",
+        "note_sha256": "3ae91c146792cede9c54fb06e1f7a64078b80b9a8d61ba93b910efc170ea4675",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Dreaming Is Overnight Emotional Therapy: Dreaming - REM in a brain completely free of the stress chemical noradrenaline - reprocesses the day's emotional memories and strips their painful charge, and this overnight therapy requires dream content that matches the emotional concern; its failure produces PTSD."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Dreaming Is Overnight Emotional Therapy reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 30, 32, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "2 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 30, 32, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Dreaming Is Overnight Emotional Therapy: REM sleep is necessary but not sufficient: the dream content itself must involve the emotional themes of the waking trauma for the therapy to work, which is why generic dreaming does not resolve PTSD."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Dreaming Is Overnight Emotional Therapy: Dreaming should be respected as a functional overnight therapy rather than dismissed as meaningless, and trauma-related nightmare disorders should be treated (e.g., with prazosin) rather than endured."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "4 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S61",
+        "name": "REM Dreaming Fuses Memories into Creative Insight",
+        "path": "threads/REM Dreaming Fuses Memories into Creative Insight.md",
+        "note_sha256": "be45bcfe9b43317bd28f861fdf0aad8298715cdf0bfc859a27e1bbde0ec79507",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "REM Dreaming Fuses Memories into Creative Insight: REM dreaming is an associative alchemy that abandons obvious links and seeks the most distant ones, fusing stored information into creative 'gist' and insight - the mechanism behind Mendeleev's periodic table and the phrase 'sleep on it.'"
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "REM Dreaming Fuses Memories into Creative Insight reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 34, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 34, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "REM Dreaming Fuses Memories into Creative Insight: The creative benefit requires both REM and dream content related to the problem, just as the emotional benefit does - REM is necessary but not sufficient, and dream content matters."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "REM Dreaming Fuses Memories into Creative Insight: Knowledge workers, scientists, and artists should treat sleep as part of the creative process - protecting late-morning REM and using naps deliberately - rather than treating 'sleep on it' as a folk superstition."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S62",
+        "name": "REM Sleep Recalibrates Your Reading of Other People",
+        "path": "threads/REM Sleep Recalibrates Your Reading of Other People.md",
+        "note_sha256": "004610e70394fbc8114800e1141a87cb0f57e69b2be48554ac5fee10f6248c31",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "REM Sleep Recalibrates Your Reading of Other People: Each night, REM sleep retunes the brain's ability to decode the gradient of friendly-to-threatening faces, and removing REM slips the brain into a default fear bias in which neutral faces look menacing."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "REM Sleep Recalibrates Your Reading of Other People reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 32, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 32, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "REM Sleep Recalibrates Your Reading of Other People: This recalibration function comes online just before adolescence, when the developing brain must navigate the social world autonomously; it is not the only REM function, but a developmentally timed one."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "REM Sleep Recalibrates Your Reading of Other People: Occupations that demand accurate reading of others' emotions - medicine, policing, parenting, military - should not be performed under-slept, and early school bells that strip REM-rich morning sleep harm teens' developing social-emotional calibration."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S63",
+        "name": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled",
+        "path": "threads/Lucid Dreaming Proves Dreams Can Be Volitionally Controlled.md",
+        "note_sha256": "75baf7f818c73fd68a4cb0fe06368821527ff8cd4fc79b1f74c28788fa354ebb",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled: Lucid dreaming is a real, objectively verified state in which a sleeper can signal awareness and direct dream content from inside REM, demonstrated by matching brain activation - which opens therapeutic and creative possibilities and ethical questions."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 34, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 34, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled: It remains unclear whether lucid dreaming is beneficial or detrimental, since most people are not natural lucid dreamers; the claim establishes only that dream control is real and objectively verifiable."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled: If dream content matters for therapy and creativity, gaining voluntary control of it is a double-edged power whose ethics we have not yet faced - and a tool we may yet learn to direct at therapeutic and creative ends."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S64",
+        "name": "Sleep Is a Natural Analgesic That Hospitals Actively Deny",
+        "path": "threads/Sleep Is a Natural Analgesic That Hospitals Actively Deny.md",
+        "note_sha256": "053f6cb7ceda764dad5f6c8d6979529d5126f3a766725b348da02f29d729e8ff",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Is a Natural Analgesic That Hospitals Actively Deny: Sleep is a natural analgesic whose absence makes the brain more sensitive to pain, yet hospital ICUs run at restaurant-level noise around the clock and routinely deny patients the sleep that would speed healing, cut narcotics, and shorten stays."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Is a Natural Analgesic That Hospitals Actively Deny reconstructs 3 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 46, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 46, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Is a Natural Analgesic That Hospitals Actively Deny: Not every alarm or test can be removed - some are genuinely life-critical - but a large fraction are unnecessary or poorly timed, and the cultural assumption that sleep is a luxury in hospital is the deeper barrier."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Is a Natural Analgesic That Hospitals Actively Deny: Hospitals should redesign wards and routines around patient sleep as a clinical intervention in its own right, recognizing that the natural analgesic and immune benefits of sleep are currently wasted where they are needed most."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S70",
+        "name": "Modern Society Is Engineered Against Sleep",
+        "path": "threads/Modern Society Is Engineered Against Sleep.md",
+        "note_sha256": "f3e78a3fa5daac7e4f308e1dabbc90e7440ec0514e025c4c948b0f63282b31a0",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Modern Society Is Engineered Against Sleep: Electric light (especially blue LEDs), constant indoor temperature, caffeine, alcohol, and enforced early waking together engineer a society structurally hostile to natural sleep, and many people who believe they have insomnia are simply victims of these forces."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Modern Society Is Engineered Against Sleep reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 40, 16, 51, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 40, 16, 51, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Modern Society Is Engineered Against Sleep: These modern forces are not insomnia in the clinical sense - they are environmental, and removing them improves sleep without changing anything about the individual - but they are easily mistaken for it."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Modern Society Is Engineered Against Sleep: Most tired people do not need a pill; they need dim evening light, a cool dark bedroom, no late alcohol or caffeine, a regular wake time without snoozing, and ideally the restoration of an afternoon nap."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "4 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S71",
+        "name": "Sleep Deprivation Degrades Performance, Ethics, and Safety",
+        "path": "threads/Sleep Deprivation Degrades Performance, Ethics, and Safety.md",
+        "note_sha256": "742a1213280146b291d9723391b668a6bd347e193758b4d248585ccfd922a3f1",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Deprivation Degrades Performance, Ethics, and Safety: Chronic short sleep silently degrades attention, judgment, ethics, and safety across driving, business, and medicine, and - most harmfully - the affected chronically underestimate their own impairment."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Deprivation Degrades Performance, Ethics, and Safety reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 24, 44, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 24, 44, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Deprivation Degrades Performance, Ethics, and Safety: The very rare carriers of a sleep-resistance gene (under 1% of the population) may genuinely function on six hours, but for the other 99-plus percent the impairment is real and the self-assessment unreliable."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Deprivation Degrades Performance, Ethics, and Safety: Safety-critical professions - medicine, transport, military, nuclear operation - should be regulated for sleep sufficiency exactly as they are for alcohol, since the impairment is comparable and the self-assessment unreliable."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S72",
+        "name": "Sleeping Pills Sedate; Therapy Restores",
+        "path": "threads/Sleeping Pills Sedate; Therapy Restores.md",
+        "note_sha256": "c5517457698b52fbc4c33c22c1c934a279b7fa70114ca7b6b9f2dc11ed6b2276",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleeping Pills Sedate; Therapy Restores: Prescription sleeping pills are sedatives that knock out the cortex without producing natural deep sleep and carry serious mortality and cancer risk, while CBT-I is the proven, durable first-line treatment the American College of Physicians now requires."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleeping Pills Sedate; Therapy Restores reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 42, 51, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 42, 51, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleeping Pills Sedate; Therapy Restores: The mortality and cancer associations do not by themselves prove the pills cause death and cancer - poor sleep could be the common cause - but no study has shown sleeping pills save lives, and the goal of medicine is exactly that."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleeping Pills Sedate; Therapy Restores: Insomnia sufferers should turn first to CBT-I, not sleeping pills, and doctors should inform patients of the mortality and cancer associations before prescribing, as the American College of Physicians now effectively requires."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S73",
+        "name": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+        "path": "threads/Sleep Loss Is a Neglected Public Health and Ethical Crisis.md",
+        "note_sha256": "94522fdcbd8762b7b91edbad0a93476bd6aaa7b80922e86e72f88753f739e92e",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Neglected Public Health and Ethical Crisis: At population scale, insufficient sleep is a costly, deadly, and ethically charged public health crisis that institutions repeatedly ignore despite clear evidence and available remedies ranging from school-bell reform to drowsy-driving law."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Neglected Public Health and Ethical Crisis reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 44, 46, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 44, 46, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Neglected Public Health and Ethical Crisis: The crisis is not that no one knows the remedies - later school times, drowsy-driving law, CBT-I access, shift-work regulation - but that institutional inertia, bus logistics, and an anti-sleep cultural mindset block their adoption."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Sleep Loss Is a Neglected Public Health and Ethical Crisis: Governments, schools, hospitals, and employers should treat sleep sufficiency as a modifiable population-health lever with clear economic, safety, and ethical returns, and act on the evidence already in hand."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S74",
+        "name": "Insomnia Is a 24-Hour Disorder of Hyperarousal",
+        "path": "threads/Insomnia Is a 24-Hour Disorder of Hyperarousal.md",
+        "note_sha256": "51cd393a280ad32367a1be5774ea02292a8c7f42e1003c5e0793427fa85306a7",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "Insomnia Is a 24-Hour Disorder of Hyperarousal: Insomnia is not sleep deprivation but a 24-hour physiological disorder of sympathetic hyperarousal and recursive worry in which the brain cannot convert adequate opportunity into sleep - and the rare fatal familial form proves a total absence of sleep will kill a human."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "Insomnia Is a 24-Hour Disorder of Hyperarousal reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 38, 42, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 38, 42, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "Insomnia Is a 24-Hour Disorder of Hyperarousal: Fatal familial insomnia is rare and confounded by other disease processes, and animal total-deprivation studies involve extreme conditions, so the lethality claim is directional rather than a statement about ordinary insomnia."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "Insomnia Is a 24-Hour Disorder of Hyperarousal: Insomnia should be treated as the physiological disorder of hyperarousal it is - with CBT-I that targets its mechanisms - rather than dismissed as a time-management problem or suppressed with sedatives that mask it."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "3 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      },
+      {
+        "kind": "thread",
+        "id": "S75",
+        "name": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+        "path": "threads/A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy.md",
+        "note_sha256": "d91ddc61caf39d2b39ae1bc870fc63fbc0cd4810a08329d6d7f10d59a5ae3e7e",
+        "disposition": "accepted",
+        "dimensions": [
+          {
+            "dimension": "claim",
+            "score": 2,
+            "rationale": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy: There is no single fix for societal sleep loss, but a layered roadmap - passive smart-home tech, individual sleep tracking and predictalytics, school and hospital reform, workplace incentives, and public policy - can shift society from sickness treatment to sleep-based prevention."
+          },
+          {
+            "dimension": "reasoning",
+            "score": 2,
+            "rationale": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy reconstructs 4 typed reasoning moves (premise, mechanism, evidence, implication) in logical order from source chapter(s) 46, 51, not a claim plus decorative links."
+          },
+          {
+            "dimension": "source_grounding",
+            "score": 2,
+            "rationale": "1 concrete anchor(s) and source-bound points ground this thread in source chapter(s) 46, 51, each anchor explaining what feature of the case supports which move."
+          },
+          {
+            "dimension": "qualification",
+            "score": 2,
+            "rationale": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy: There is no single magic-bullet solution, and behavior change is hard - but if even a 15-20 minute per-night increase were achieved at scale, the prevention savings would outweigh the cost of every intervention combined."
+          },
+          {
+            "dimension": "consequence",
+            "score": 2,
+            "rationale": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy: Sleep reform should be pursued simultaneously at every leverage point - individual, organizational, clinical, and political - because the prevention returns, in lives and money, dwarf the costs and no single intervention suffices."
+          },
+          {
+            "dimension": "connections",
+            "score": 2,
+            "rationale": "4 link_role(s) each explain why the connected note is a prerequisite, evidence, elaboration, qualification, counterpoint, or application - not a bare link list."
+          }
+        ]
+      }
+    ],
+    "reviewed_at": "2026-08-06T17:00:00.000Z"
+  }
+}

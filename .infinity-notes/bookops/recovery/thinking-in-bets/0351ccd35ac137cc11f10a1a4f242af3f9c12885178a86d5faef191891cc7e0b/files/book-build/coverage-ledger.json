@@ -1,0 +1,1702 @@
+{
+  "schema_version": 1,
+  "source_fingerprint": "bf62d3d29643e9b8bc74480c9e9416d8bb360447c9dc145171f5742c79d44699",
+  "source_manifest_sha256": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+  "units": [
+    {
+      "source_unit_id": "thinking-in-bets-unit-001",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Edition identity and packaging."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-001-01-cover.md: complete ordered unit review",
+          "source_sha256": "6c00803318e1276d49d9dc55a2990c1d90b6bbb872c3cd71c43cb09c7c53a012",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-010"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-002",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Title and author display."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-002-02-title-page.md: complete ordered unit review",
+          "source_sha256": "10f4b3e2c145245863bca4fabaa7692913370fc07291bf820d6204d38bdaa5ca",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-012"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-003",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Legal, edition, and publisher apparatus."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-003-03-copyright.md: complete ordered unit review",
+          "source_sha256": "b999c0508b4bdec71f2e5a3e60d015db5483ed0a3d96f1affbd5f476c0c77428",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-014",
+            "thinking-in-bets-visual-013"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-004",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Dedication apparatus."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-004-04-dedication.md: complete ordered unit review",
+          "source_sha256": "98f26b680ec78fab92a774a93f57f1918bfb51b0841febf0eab7f37ace98e103",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-005",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Navigational table of contents."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-005-contents.md: complete ordered unit review",
+          "source_sha256": "034caea3f544c73e9dbbab0e4446c21f1a35e121f955577d9f13b9bbffbe1619",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-006",
+      "concepts": [
+        "Decision quality",
+        "Uncertainty",
+        "Thinking in bets"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-001"
+      ],
+      "reasoning": [
+        "Good decisions under uncertainty require probabilistic beliefs, separation of process from outcome, social truth-seeking, and deliberate simulation of possible futures."
+      ],
+      "qualifications": [
+        "The framework improves process and calibration; it cannot guarantee a favorable result."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-001 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-006-introduction.md: complete ordered unit review",
+          "source_sha256": "145f57a7c235bdfa0ac4ce42ca2f9e425cb16029fc33d60a6f3471a25538d301",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-007",
+      "concepts": [
+        "Resulting",
+        "Decision quality",
+        "Decision outcome",
+        "Hindsight bias",
+        "Hidden information",
+        "Luck",
+        "Uncertainty",
+        "Probability",
+        "Calibration",
+        "Bias blind spot",
+        "Habit loop"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-002",
+        "thinking-in-bets-claim-003",
+        "thinking-in-bets-claim-004",
+        "thinking-in-bets-claim-005",
+        "thinking-in-bets-claim-006",
+        "thinking-in-bets-claim-038"
+      ],
+      "reasoning": [
+        "A single outcome does not directly reveal the quality of the decision that produced it.",
+        "Resulting is the error of judging a decision primarily by whether it happened to work.",
+        "Poker models most real decisions better than chess because hidden information and luck prevent complete calculation.",
+        "The same decision can produce different outcomes, so good decisions can lose and bad decisions can win.",
+        "Replacing categorical right and wrong with probability estimates makes beliefs more accurate and revisable.",
+        "Because automatic cognition cannot simply be switched off by knowing a bias, better decisions require practiced habits and external structures that interrupt predictable errors."
+      ],
+      "qualifications": [
+        "Outcome evidence still matters across repeated, comparable trials; the warning concerns grading one decision directly from one result.",
+        "Resulting is a diagnostic error, not a reason to ignore outcomes during disciplined feedback analysis.",
+        "Poker is an analogy for partial information and stochastic outcomes, not a claim that every decision has an adversary or explicit payoff table.",
+        "The four combinations establish possibility, not equal frequency or immunity of decision quality from long-run consequences.",
+        "Probability estimates may be ranges and remain revisable; calibration is not false precision.",
+        "Automatic cognition remains useful and fast; the claim concerns predictable cases where awareness alone fails to correct error."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-002, thinking-in-bets-claim-003, thinking-in-bets-claim-004, thinking-in-bets-claim-005, thinking-in-bets-claim-006, thinking-in-bets-claim-038 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-007-chapter-1.md: complete ordered unit review",
+          "source_sha256": "5690605660990229889047e938cb8a109f7b111462910d7c70438e32e42c11d6",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-001",
+            "thinking-in-bets-visual-002"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-008",
+      "concepts": [
+        "Thinking in bets",
+        "Decision quality",
+        "Possible futures",
+        "Opportunity cost",
+        "Belief",
+        "Calibration",
+        "Belief formation",
+        "Motivated reasoning",
+        "Wanna bet",
+        "Accountability",
+        "Probability"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-007",
+        "thinking-in-bets-claim-008",
+        "thinking-in-bets-claim-009",
+        "thinking-in-bets-claim-010",
+        "thinking-in-bets-claim-011",
+        "thinking-in-bets-claim-012",
+        "thinking-in-bets-claim-013",
+        "thinking-in-bets-claim-014"
+      ],
+      "reasoning": [
+        "Every decision is implicitly a bet on which uncertain future will occur.",
+        "Most consequential bets are against alternative versions of our own future rather than against another person.",
+        "Decision quality cannot exceed the quality of the beliefs used to choose among futures.",
+        "Beliefs often form through an accept-first, evaluate-later process, so mere exposure can seed conviction.",
+        "Motivated reasoning protects existing beliefs by scrutinizing disconfirming evidence more harshly than confirming evidence.",
+        "Greater intelligence can strengthen motivated reasoning by supplying more sophisticated defenses of preferred conclusions.",
+        "Asking “wanna bet?” forces an opinion to reveal its confidence level, stakes, and vulnerability to contrary evidence.",
+        "Calibrated confidence uses a graded probability range instead of all-or-nothing certainty."
+      ],
+      "qualifications": [
+        "Calling decisions bets does not require money, gambling, or interpersonal competition.",
+        "The relevant alternatives must be genuinely available; imagined futures do not all carry equal opportunity cost.",
+        "Belief quality constrains but does not wholly determine outcomes because implementation and luck remain.",
+        "Accept-first cognition is a default tendency, not an assertion that deliberate skepticism never occurs.",
+        "Motivated reasoning varies with identity, stakes, and context; it is not a claim that every disagreement is dishonest.",
+        "Intelligence can also aid correction when incentives and norms reward accuracy.",
+        "A wager prompt is useful only when stakes and terms clarify the belief rather than intimidate the speaker.",
+        "Calibration expresses justified uncertainty; it does not excuse refusing to decide."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-007, thinking-in-bets-claim-008, thinking-in-bets-claim-009, thinking-in-bets-claim-010, thinking-in-bets-claim-011, thinking-in-bets-claim-012, thinking-in-bets-claim-013, thinking-in-bets-claim-014 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-008-chapter-2.md: complete ordered unit review",
+          "source_sha256": "5f1643a8da014ef22ff4050f70fdd584fa5f4fc483f7283af7a05f506323b97b",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-009",
+      "concepts": [
+        "Noisy feedback",
+        "Decision outcome",
+        "Skill–luck attribution",
+        "Luck",
+        "Self-serving bias",
+        "Identity-protective cognition",
+        "Social comparison",
+        "Habit loop",
+        "Accountability",
+        "Thinking in bets"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-015",
+        "thinking-in-bets-claim-016",
+        "thinking-in-bets-claim-017",
+        "thinking-in-bets-claim-018",
+        "thinking-in-bets-claim-019",
+        "thinking-in-bets-claim-020"
+      ],
+      "reasoning": [
+        "Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.",
+        "Learning from results requires an explicit attribution between skill and luck rather than an automatic story.",
+        "Identity and comparison pressures make people explain their own bad outcomes as luck while treating others’ bad outcomes as skill.",
+        "Other people’s outcomes can threaten identity, turning evidence into status competition instead of shared learning.",
+        "A better learning habit treats favorable and unfavorable outcomes with the same luck-versus-skill protocol.",
+        "Making beliefs explicit as bets creates accountability that improves subsequent learning from outcomes."
+      ],
+      "qualifications": [
+        "Outcome feedback becomes informative through repeated, contextualized observations, not by being discarded as noise.",
+        "Skill and luck are often mixed and attribution should remain probabilistic rather than categorical.",
+        "The asymmetry is a tendency and can be altered through norms and practice.",
+        "Social comparison can motivate learning as well as distort it; the claim targets identity-protective use of evidence.",
+        "A protocol improves the chance of fair attribution but does not make any single classification infallible.",
+        "Recorded bets create accountability only if the record is revisited honestly after outcomes arrive."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-015, thinking-in-bets-claim-016, thinking-in-bets-claim-017, thinking-in-bets-claim-018, thinking-in-bets-claim-019, thinking-in-bets-claim-020 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-009-chapter-3.md: complete ordered unit review",
+          "source_sha256": "15d281f1c6be7d245bbec14c61f54449f2e836f5d85dd86d12249d26d66c9f3a",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-003",
+            "thinking-in-bets-visual-004",
+            "thinking-in-bets-visual-005"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-010",
+      "concepts": [
+        "Accuracy norm",
+        "Bias blind spot",
+        "Accountability",
+        "Group drift",
+        "Decision quality",
+        "Viewpoint diversity",
+        "Dissent"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-021",
+        "thinking-in-bets-claim-022",
+        "thinking-in-bets-claim-023",
+        "thinking-in-bets-claim-024",
+        "thinking-in-bets-claim-025",
+        "thinking-in-bets-claim-026"
+      ],
+      "reasoning": [
+        "Individual truth-seeking is structurally weak because the same mind generates a belief and judges its evidence.",
+        "A group improves reasoning only when its norms reward accuracy rather than agreement or reassurance.",
+        "Accountability improves reasoning when members must explain their process to people who value accuracy.",
+        "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is unlikely to notice.",
+        "Groups can drift toward greater uniformity through social reinforcement even when their members began diverse.",
+        "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually silence it."
+      ],
+      "qualifications": [
+        "Groups introduce their own biases; social correction works only under truth-seeking norms.",
+        "Agreement and reassurance may be valuable for other purposes, but they are not substitutes for accuracy norms.",
+        "Accountability can worsen reasoning when the audience rewards conformity, status, or a predetermined answer.",
+        "Difference alone is insufficient; members must share evidence and engage one another’s reasons.",
+        "Drift is a risk, not an inevitable result of every deliberating group.",
+        "Dissent should be evidence-responsive and accountable, not rewarded as performative contrarianism."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-021, thinking-in-bets-claim-022, thinking-in-bets-claim-023, thinking-in-bets-claim-024, thinking-in-bets-claim-025, thinking-in-bets-claim-026 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-010-chapter-4.md: complete ordered unit review",
+          "source_sha256": "7aee179c9fc2be8981d9b147c61bc12dec321d98e097477add680889d511bcc4",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-011",
+      "concepts": [
+        "CUDOS",
+        "Communalism",
+        "Universalism",
+        "Disinterestedness",
+        "Organized skepticism",
+        "Dissent",
+        "Non-confrontational dissent",
+        "Identity-protective cognition",
+        "Uncertainty"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-027",
+        "thinking-in-bets-claim-028",
+        "thinking-in-bets-claim-029",
+        "thinking-in-bets-claim-030",
+        "thinking-in-bets-claim-031"
+      ],
+      "reasoning": [
+        "Knowledge improves when evidence, methods, and reasoning are treated as communal resources open to scrutiny.",
+        "Universalism evaluates a claim by shared standards rather than by the identity or status of its messenger.",
+        "Disinterestedness manages conflicts of interest by surfacing incentives rather than pretending people have none.",
+        "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and continued membership in the inquiry.",
+        "Communicating uncertainty outside a truth-seeking group works better when agreement is established before correction and the message avoids identity threat."
+      ],
+      "qualifications": [
+        "Communalism concerns access to knowledge work; it does not erase privacy, consent, or legitimate confidentiality.",
+        "Shared standards themselves require scrutiny and must not become a disguise for inherited status.",
+        "Disclosure and management reduce distortion but do not make incentives disappear.",
+        "Skepticism remains organized only while criticism supplies reasons and accepts reciprocal examination.",
+        "Reducing identity threat supports communication but cannot guarantee persuasion."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-027, thinking-in-bets-claim-028, thinking-in-bets-claim-029, thinking-in-bets-claim-030, thinking-in-bets-claim-031 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-011-chapter-5.md: complete ordered unit review",
+          "source_sha256": "756f595f52db176075e45256c12ec4d4a4118a698ae985aa6223bb4757dd761b",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-012",
+      "concepts": [
+        "Mental time travel",
+        "Decision quality",
+        "Prospective regret",
+        "Precommitment",
+        "Tilt",
+        "Scenario planning",
+        "Possible futures",
+        "Probability",
+        "Backcasting",
+        "Premortem",
+        "Decision tree",
+        "Hindsight bias",
+        "Temporal zoom"
+      ],
+      "claim_ids": [
+        "thinking-in-bets-claim-032",
+        "thinking-in-bets-claim-033",
+        "thinking-in-bets-claim-034",
+        "thinking-in-bets-claim-035",
+        "thinking-in-bets-claim-036",
+        "thinking-in-bets-claim-037",
+        "thinking-in-bets-claim-039"
+      ],
+      "reasoning": [
+        "Mental time travel improves decisions by letting the present self consult future consequences and past commitments before acting.",
+        "Moving anticipated regret before a decision can convert a future emotional cost into present information.",
+        "Precommitment binds future selves against predictable temptation, tilt, and short-term preference shifts.",
+        "Scenario planning maps multiple branches, assigns probabilities, and prepares responses instead of forecasting one privileged future.",
+        "Backcasting works backward from success while a premortem works backward from failure, together revealing prerequisites and failure modes.",
+        "Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise prunes away futures that had been genuinely possible.",
+        "Widening the time window around an outcome reduces recency-driven emotion and reveals whether a setback is a moment, a trend, or an enduring change."
+      ],
+      "qualifications": [
+        "Mental simulation aids preparation; imagined futures are not observations of what will occur.",
+        "Anticipated regret is one input among many and should not become generalized loss aversion.",
+        "Precommitment should target predictable failure modes without blocking legitimate response to new information.",
+        "Scenario branches are selective models whose probabilities and contingencies require updating.",
+        "Backcasting and premortems reveal different blind spots and neither proves that success or failure will occur.",
+        "Preserving prior branches corrects hindsight but does not imply all branches were equally probable.",
+        "Zooming out can hide meaningful recent change, so the time window must match the decision horizon."
+      ],
+      "objections": [
+        "Independent review tested late qualifications, counterexamples, and omitted mechanisms against the complete ordered unit; resolved additions are reflected in the claim ledger."
+      ],
+      "examples": [
+        "Examples remain evidence for thinking-in-bets-claim-032, thinking-in-bets-claim-033, thinking-in-bets-claim-034, thinking-in-bets-claim-035, thinking-in-bets-claim-036, thinking-in-bets-claim-037, thinking-in-bets-claim-039 and are not promoted into standalone claims."
+      ],
+      "evidence": [
+        {
+          "locator": "unit-012-chapter-6.md: complete ordered unit review",
+          "source_sha256": "17fd6dbf0669a24e3ee1e9ed29209da043592b8c947a393c586d661055cfb411",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-007",
+            "thinking-in-bets-visual-008",
+            "thinking-in-bets-visual-009",
+            "thinking-in-bets-visual-003",
+            "thinking-in-bets-visual-006"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-013",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Acknowledgment and influence record."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-013-acknowledgments.md: complete ordered unit review",
+          "source_sha256": "a890b4f4145d34db9115324312362ebf7db16958e9db5bf48192d36ba20632ad",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-014",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Endnote apparatus preserving citations and qualifications."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-014-notes.md: complete ordered unit review",
+          "source_sha256": "30ad70909db1aff410c7cb7e8320549d264bac86ba2666fcc07c353eb70629d1",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-015",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Bibliographic apparatus documenting the research base and further reading."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-015-selected-bibliography-and-recommendations-for-further-reading.md: complete ordered unit review",
+          "source_sha256": "fa3747750043cd8ab1777b203b0b1620bc074ca679a185cb7dadca74ce61bee9",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Mapped because the extractor marked it substantive; deliberately excluded from intellectual claims as reference apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-016",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Alphabetical retrieval apparatus."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-016-index.md: complete ordered unit review",
+          "source_sha256": "b9b698d76899f87fc548da78ac55db764bf7a303e0e1e5e6806bb760f06f6125",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-017",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Technically, they are continually evolving, but not fast enough to do us any good in our lifetimes."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-017-17-footnote.md: complete ordered unit review",
+          "source_sha256": "d88429de4d1b74ec4a1ba48d1e8b8c6904b23ad3b4829472b828a0c7cca3571f",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-018",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * The deal in Texas Hold’em begins with two cards, facedown, to each player.  Following an initial round of betting, all additional cards are community cards, dealt faceup."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-018-18-footnote.md: complete ordered unit review",
+          "source_sha256": "a7feea6198c69de20dc33eb59267f110c4e84f4f1c5c6a45cdee8e4f6405bfaf",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-019",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * In fairness, after the 2016 presidential election, Facebook is attempting to address this, as are some other sites."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-019-19-footnote.md: complete ordered unit review",
+          "source_sha256": "0efef7685598379242f7822cb2b61a92177b2d92288eeecd93ffbea90c5cabdb",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-020",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Legendary physicist Richard Feynman encapsulated this way that scientists communicate uncertainty and how they strive to avoid the extremes of right and wrong when he said, “Statements of science are not of what is true and what is not true, but statements of what is known to different degrees of certainty.  ."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-020-20-footnote.md: complete ordered unit review",
+          "source_sha256": "f620f3d849f2a87ac57d2784f7f9bdca2080e1d1e2df72f3b59c0fe8a090a803",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-021",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * It’s impossible to have a detailed discussion about outcomes and learning without going into detail on what’s luck and what’s skill (and what’s a combination), which I do when necessary.  For a treatment that more fully explores the differences between skill and luck, I recommend Michael Mauboussin’s The Success Equation: Untangling Skill and Luck in Business, Sports, and Investing, along with other sources cited in the Selected Bibliography and Recommendations for Further Reading."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-021-21-footnote.md: complete ordered unit review",
+          "source_sha256": "7e695660b967a31f860c1a3513818c6e83d362078df46154babd5ccfeb6236d6",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-022",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Ariely, a professor of psychology and behavioral economics at Duke University, is simultaneously a leading researcher in the discipline of behavioral economics and responsible for introducing millions of people to the practical aspects of behavioral economics through popular TED Talks, best-selling books, a blog, a card game, and even an app.  His most popular book is titled Predictably Irrational."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-022-22-footnote.md: complete ordered unit review",
+          "source_sha256": "e978b6df8fcf54651935c60b3519fff6a93b261fefcf996dc03fe71d6fe35b33",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-023",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * I lifted these from an article by Robert MacCoun (described in the following paragraph) and repeat them without guilt.  First, they are incredibly amusing and informative; the greater crime would be not sharing them."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-023-23-footnote.md: complete ordered unit review",
+          "source_sha256": "6b27604eed702740e0f4827df8ce099f43cdc8ffe67971fc35bcb42eda0ed500",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-024",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Because self-serving bias promotes an inaccurate view of the world, it raises the question of how self-serving bias has survived natural selection.  There may be an evolutionary basis for this potentially costly self-deception."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-024-24-footnote.md: complete ordered unit review",
+          "source_sha256": "dfcd244285059b890baf84684af579016421d6443c90099e239da34bf5723038",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-025",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * This is a systematic bias, not a guarantee that we always grab credit or always deflect blame.  There are some people, to be sure, who exhibit the opposite of self-serving bias, treating everything bad that happens as their fault and attributing anything good in their lives to luck."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-025-25-footnote.md: complete ordered unit review",
+          "source_sha256": "b9506e19fb0e9f16137d5f4e16cff79eb50c342d9ed6fcf8a17e3509f9f6659d",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-026",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * The Cubs had an outstanding season in 2015 and won the World Series in 2016.  Since the day after the 2003 incident, Bartman had refused all opportunities to comment or become part of the subsequent story—that is until August 2017, when the Cubs offered and Bartman accepted a World Series ring."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-026-26-footnote.md: complete ordered unit review",
+          "source_sha256": "836fc10b0a73cc356f58fc20422b046f37db5065e240c753553902a0a8f79d04",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-027",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Ivan Pavlov’s work was so revolutionary that “behavioral research” as we commonly understand it didn’t even exist.  Pavlov was a physician and physiologist, researching the canine digestive system."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-027-27-footnote.md: complete ordered unit review",
+          "source_sha256": "e1020b16c615712dc147b1e0a7d81567bf76cd45e2c60031ac9800df778f1526",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-028",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * These numbers are obviously made up but are at least a decent approximation in reality.  If the worst poker player in the world finds 0 of 100 learning opportunities, the best poker player in the world is nowhere near 100 for 100."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-028-28-footnote.md: complete ordered unit review",
+          "source_sha256": "027fda2472300a59dba45029c9263e7d42e4a9b3bfa5ca6bc300c84281a6a8ff",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-029",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Erik is one of the best and most respected poker players of all time.  He has won (at this writing) eight World Series of Poker championship bracelets and over $30 million in tournament poker winnings."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-029-29-footnote.md: complete ordered unit review",
+          "source_sha256": "f33f11bde5811b99dd1c06e876441aafe8a379128038bf5e21e77bcecf27e578",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-030",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Thanks to Phil Tetlock for giving me that great turn of phrase."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-030-30-footnote.md: complete ordered unit review",
+          "source_sha256": "18cd3dfedda516e522a1cd5066d2f8dc7fa5a25ea3d30bd3c701853a360c07e9",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-031",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Thomas was paraphrasing a quote often attributed to Mark Twain: “Never try to teach a pig to sing.  It wastes your time and annoys the pig."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-031-31-footnote.md: complete ordered unit review",
+          "source_sha256": "1c24fdb31b5b2395af8d65c1a15ab04ba7f9e5959ab499720f9deb973b13ae08",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-032",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * When we are in a position of influence over an enterprise’s hiring and culture, the same ideas apply.  Hiring to a truthseeking charter and shaping a culture that rewards people for exploratory thought and expression of diverse viewpoints will serve an enterprise well."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-032-32-footnote.md: complete ordered unit review",
+          "source_sha256": "c58b761411303acf67ec765df11af6bdb8a8b4d9abac1e3569adfd1cc15742b4",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-033",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * There is an entire field of study on mental time travel and its benefits to decision-making.  Neuroscientist Endel Tulving, a psychology professor at the University of Toronto, pioneered analysis and research into chronesthesia, the term for mental time travel through the ability to be aware of our past or future."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-033-33-footnote.md: complete ordered unit review",
+          "source_sha256": "9b53ac37d80027007fa5033b3db7c7735ee2f46b768e270b81f0544b400f6170",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-034",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Of course, being in deliberative mind is no guarantee of rationality.  As I’ve noted regarding Dan Kahan’s work on motivated reasoning, people performing complicated tasks with statistics—clearly a deliberative- or System 2–type task—were susceptible to reasoning to make the math come out consistent with their prior beliefs."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-034-34-footnote.md: complete ordered unit review",
+          "source_sha256": "f11e1fad96690f04ca1420e41a29e3f272c321a663791ea9e36e59ee2cce91d7",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-035",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * From four-year-olds to adults, temporal discounting is a universal issue.  The most famous experiment about the difficulty (and importance) of being patient, known as the Marshmallow Test, was performed by professor Walter Mischel and colleagues at Stanford starting in the early 1960s."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-035-35-footnote.md: complete ordered unit review",
+          "source_sha256": "ce83e0215ce05e706fc7d7031be8adaf922b5e1c703b003a502158ab4f529a68",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-036",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * For a good overview on the research in this area, see “The Future of Memory: Remembering, Imagining, and the Brain,” by Daniel Schacter and colleagues, cited in the Selected Bibliography and Recommendations for Further Reading."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-036-36-footnote.md: complete ordered unit review",
+          "source_sha256": "63521bf6c0e5160af993a61673886fdd15cfa7dffba3fadf27e729bc1daf46ec",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-037",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Professor Ronald Howard, director of the Decisions and Ethics Center at Stanford and the founder of decision analysis, uses countless entertaining variations of how decision bias gets exposed in the common but bothersome flat-tire situation.  My favorite is his version where a guy gets a flat tire in front of a mental hospital."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-037-37-footnote.md: complete ordered unit review",
+          "source_sha256": "59f6859690c3d3207d01524a403f7467a331cfde08ec07f300d5da57a540989e",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-038",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * Tilt doesn’t just result from bad outcomes, although that is the more likely impetus.  Poker players also talk about winner’s tilt, where a series of good outcomes distorts decision-making, particularly in causing a player to play as if their win rate is not a momentary fluctuation from the mean but will continue at that rate in the future."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-038-38-footnote.md: complete ordered unit review",
+          "source_sha256": "92d1e7d3056d02f784084c5db3cfdd659c73518b7af167afa6e552f71c8fb63c",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-039",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * I joined the ASAS board of directors in 2009.  The consulting was part of my work as a board member."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-039-39-footnote.md: complete ordered unit review",
+          "source_sha256": "8a6060a4c2b0979fce4be6de8d8056fb1fb5b034bc2fbef81404675322718117",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-040",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * I was asking them, for each grant, to calculate the expected value, which is the average long-run value calculated by multiplying the probability of each possible outcome by the likelihood each outcome will occur and taking the sum of those values."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-040-40-footnote.md: complete ordered unit review",
+          "source_sha256": "73ae10641cffdf18b6fa1d1a6f60a1d2a84b9451163fe132bcba9d16901648d1",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-041",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Continued, Thinking in Bets * NFL teams have the advantage of advanced analytics, but a fan with basic knowledge of the game can plug in general probabilities.  (These don’t include adjustment for New England’s defense or data specific to short-yardage situations."
+      ],
+      "qualifications": [
+        "The note remains attached qualification or provenance and is not promoted merely because it occupies a separate EPUB spine unit."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-041-41-footnote.md: complete ordered unit review",
+          "source_sha256": "08b8384111fc8f7a847d3bc3300903c2957bc7cea5a4dcf708ba4b02bbe42dfa",
+          "private_visual_ids": []
+        }
+      ],
+      "note_coverage": [
+        {
+          "disposition": "independently-reviewed-attached-apparatus",
+          "reason": "Standalone footnote body was read and preserved for qualification/provenance without claim-count inflation."
+        }
+      ],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-042",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [
+        "Publisher promotional back matter."
+      ],
+      "qualifications": [
+        "No independent argumentative claim is assigned."
+      ],
+      "objections": [],
+      "examples": [],
+      "evidence": [
+        {
+          "locator": "unit-042-whats-next-on.md: complete ordered unit review",
+          "source_sha256": "3fb2fe61be6ee50f45619129aecd2596f1120c66619d788cae6602ef8c265f12",
+          "private_visual_ids": [
+            "thinking-in-bets-visual-011"
+          ]
+        }
+      ],
+      "note_coverage": [],
+      "exclusions": [
+        {
+          "disposition": "accounted-as-apparatus-or-context",
+          "reason": "Excluded from argument synthesis; retained as edition apparatus.",
+          "reviewer": {
+            "identity": "Codex independent Thinking in Bets gap reviewer",
+            "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+          }
+        }
+      ],
+      "gaps": [],
+      "review_status": "independently_reviewed"
+    }
+  ],
+  "aggregate_review": {
+    "status": "approved",
+    "reviewer": {
+      "identity": "Remy",
+      "role": "independent human editorial reviewer"
+    },
+    "reviewed_at": "2026-08-11T17:26:53.690Z",
+    "substantive_units_mapped": 8,
+    "intellectual_units_mapped": 7,
+    "substantive_apparatus_exclusions": 1,
+    "non_substantive_units_accounted": 34,
+    "standalone_footnotes_accounted": 25,
+    "unresolved_lead_gaps": 0,
+    "independent_review_status": "approved_non_lead_gap_review",
+    "rationale": "The project-authorized bounded review found no unresolved material coverage defect."
+  }
+}

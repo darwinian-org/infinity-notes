@@ -52,6 +52,3 @@ examples/age-of-thinking/ko/*
 .mcp.json
 .cursor/mcp.json
 .opencode/plugins/drwn-hooks.js
-/covers-staging/
-/.zcode/
-/.infinity-notes/bookops/

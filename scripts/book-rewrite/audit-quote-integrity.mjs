@@ -13,8 +13,12 @@ const FORMULA = /[=+*/^]|\b[a-z]\s*[=<>]/i;
 function walkMarkdown(directory) {
   if (!existsSync(directory)) return [];
   const results = [];
-  for (const entry of readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const entry of readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(a.name))) {
     const file = path.join(directory, entry.name);
+    // notes/source/ holds raw source-extraction markdown, not editorial
+    // output; its quotes are source material and are excluded from the
+    // reader-facing quotation audit.
+    if (entry.isDirectory() && entry.name === "source") continue;
     if (entry.isDirectory()) results.push(...walkMarkdown(file));
     else if (entry.isFile() && entry.name.endsWith(".md")) results.push(file);
   }

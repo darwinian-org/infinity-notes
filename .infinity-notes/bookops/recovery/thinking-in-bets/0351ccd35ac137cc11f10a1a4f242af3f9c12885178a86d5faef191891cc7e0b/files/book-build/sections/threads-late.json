@@ -1,0 +1,1716 @@
+{
+  "concepts": [],
+  "threads": [
+    {
+      "claim_id": "thinking-in-bets-claim-021",
+      "decoder_role": "major",
+      "name": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+      "snippet": "Individual truthseeking is structurally weak because one mind both hosts and judges a belief.",
+      "question": "Why can't a well-meaning individual catch their own biases?",
+      "claim": "Individual truth-seeking is structurally weak because the same mind generates a belief and judges its evidence, so correction requires a social system with the right norms.",
+      "parent": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "We cannot easily see our own blind spots",
+          "concept_links": [
+            "Bias blind spot"
+          ],
+          "text": "The [[Bias blind spot]] means the mind that hosts a bias is the least equipped to detect it, which is why self-correction is structurally weak.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Not all groups are created equal",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "A pod can spot what one mind cannot",
+          "concept_links": [
+            "Viewpoint diversity"
+          ],
+          "text": "Others are not wrapped up in preserving our narrative, so a group with [[Viewpoint diversity]] can fill the gaps and offer hypotheses we cannot generate ourselves.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Not all groups are created equal",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "The group needs an explicit charter",
+          "concept_links": [
+            "Accuracy norm"
+          ],
+          "text": "Without an explicit charter rewarding accuracy, a group drifts to confirmatory thought, so an [[Accuracy norm]] and accountability are the price of entry.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Not all groups are created equal",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Erik Seidel's three-sentence charter",
+          "explanation": "When Duke moaned to Erik Seidel about her bad luck, he replied in three sentences that he would not listen to it, would discuss strategy all day, and saw no point in stories about things she could not control, distilling the whole truthseeking charter, accuracy, accountability, and diversity, into a single reply.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Not all groups are created equal",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Not every group helps; without an accuracy charter a group amplifies bias through confirmatory thought and groupthink.",
+      "consequence": "Because individual truthseeking is weak, the book turns to the design of a truthseeking pod, its charter, its norms, and the rules of engagement that let it correct what one mind cannot.",
+      "link_roles": [
+        {
+          "target": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+          "role": "application",
+          "explanation": "This major motivates the corrective social system under the root."
+        },
+        {
+          "target": "A group improves reasoning only when its norms reward accuracy rather than agreement or…",
+          "role": "elaboration",
+          "explanation": "Defines the accuracy-norm condition under which groups correct bias."
+        },
+        {
+          "target": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually…",
+          "role": "application",
+          "explanation": "States the institutional safeguard against group convergence."
+        }
+      ],
+      "source_chapters": [
+        10
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-022",
+      "decoder_role": "supporting",
+      "name": "A group improves reasoning only when its norms reward accuracy rather than agreement or…",
+      "snippet": "A group improves reasoning only when its norms reward accuracy over agreement.",
+      "question": "Under what conditions does a group correct bias rather than amplify it?",
+      "claim": "A group improves reasoning only when its norms reward accuracy rather than agreement or confirmation, turning the craving for social approval toward exploratory thought.",
+      "parent": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Confirmatory versus exploratory thought",
+          "concept_links": [
+            "Group drift"
+          ],
+          "text": "Tetlock and Lerner distinguish confirmatory thought, which amplifies bias, from exploratory thought, which combats it, and [[Group drift]] is the default slide toward the former.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group rewards focus on accuracy",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Reward accuracy with approval",
+          "concept_links": [
+            "Accuracy norm"
+          ],
+          "text": "Because people crave approval, an [[Accuracy norm]] harnesses that craving by rewarding credit-giving and mistake-admitting with the group's social approval.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group rewards focus on accuracy",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "The norm internalizes",
+          "concept_links": [
+            "Habit loop"
+          ],
+          "text": "After enough group approval for accurate thinking, the member gets the same good feeling from accuracy when alone, the [[Habit loop]] rerouted at the collective level.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group rewards focus on accuracy",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "AA tokens as approval for hard habit change",
+          "explanation": "Alcoholics Anonymous hands out tokens marking lengths of sobriety down to a single day, a tangible signal of group approval for the hard work of changing a habit routine, the exact mechanism the chapter recommends a decision pod use to reward accuracy-oriented thinking.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group rewards focus on accuracy",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The audience whose approval matters must be one whose views are unknown and whose interest is in accuracy; approval from a known-view audience simply shifts conformity.",
+      "consequence": "A chartered accuracy norm converts a gathering into a truthseeking pod that improves not only group decisions but the private thinking of its members.",
+      "link_roles": [
+        {
+          "target": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+          "role": "elaboration",
+          "explanation": "Defines the condition under which the parent's groups correct bias."
+        },
+        {
+          "target": "Accountability improves reasoning when members must explain their process to people who…",
+          "role": "evidence",
+          "explanation": "Identifies accountability as the group's corrective mechanism."
+        }
+      ],
+      "source_chapters": [
+        10
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-023",
+      "decoder_role": "supporting",
+      "name": "Accountability improves reasoning when members must explain their process to people who…",
+      "snippet": "Accountability improves reasoning when members must explain process to accuracy-focused peers.",
+      "question": "What is the mechanism by which the right group improves thinking?",
+      "claim": "Accountability improves reasoning when members must explain their process to people whose views are unknown, who are well-informed, and who care about accuracy.",
+      "parent": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Accountability is answerability",
+          "concept_links": [
+            "Accountability"
+          ],
+          "text": "The chapter defines [[Accountability]] as the obligation to answer for one's actions and beliefs, with a bet as its most literal form.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "One Hundred White Castles and a large chocolate shake",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Advance notice triggers exploratory thought",
+          "concept_links": [
+            "Accuracy norm"
+          ],
+          "text": "Knowing in advance that one must explain the process to an accuracy-interested audience triggers exploratory thought before the decision and a rehearsal of that conversation during it, the mechanism by which [[Accountability]] improves reasoning even away from the group.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "One Hundred White Castles and a large chocolate shake",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Accountability resists loss-chasing",
+          "concept_links": [
+            "Tilt"
+          ],
+          "text": "Duke's poker loss limit held because she would have to explain breaking it to her pod, a structure that resists [[Tilt]]-driven loss-chasing even when the group is absent.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "One Hundred White Castles and a large chocolate shake",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "David Grey bets on Ira the Whale",
+          "explanation": "David Grey bet two hundred dollars that Ira the Whale could eat a hundred White Castle burgers, and Ira ordered the first twenty with a milkshake and fries, a lock for David; the story literalizes accountability, the doubters had to pay for their unexamined belief that no one could eat that many burgers.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "One Hundred White Castles and a large chocolate shake",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Accountability backfires if the audience's views are known in advance, which simply shifts the member toward confirming those views.",
+      "consequence": "Accountability to an accuracy-focused pod improves decisions both in the room and away from it, because members rehearse the group's questions even when alone.",
+      "link_roles": [
+        {
+          "target": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+          "role": "evidence",
+          "explanation": "Identifies the corrective mechanism the parent's group requires."
+        },
+        {
+          "target": "A group improves reasoning only when its norms reward accuracy rather than agreement or…",
+          "role": "evidence",
+          "explanation": "Enforces the accuracy norm the sibling specifies."
+        }
+      ],
+      "source_chapters": [
+        10
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-024",
+      "decoder_role": "supporting",
+      "name": "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is…",
+      "snippet": "Viewpoint diversity exposes assumptions a homogeneous group cannot see.",
+      "question": "Why does a truthseeking group need diversity of viewpoint?",
+      "claim": "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is structurally unable to see, because each member holds only one of the many possible perspectives on a question.",
+      "parent": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Mill on hearing every variety of opinion",
+          "concept_links": [
+            "Viewpoint diversity"
+          ],
+          "text": "Drawing on Mill, the chapter argues that the only way to approach the whole of a subject is to hear every variety of opinion, the philosophical case for [[Viewpoint diversity]].",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group ideally exposes us to a diversity of viewpoints",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Others fill our blind spots",
+          "concept_links": [
+            "Bias blind spot"
+          ],
+          "text": "Because [[Bias blind spot]] hides our biases from us, diverse members can offer reasons and information we cannot generate, doing some de-biasing work for us.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group ideally exposes us to a diversity of viewpoints",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Red teams and dissent channels",
+          "concept_links": [
+            "Dissent"
+          ],
+          "text": "The State Department's Dissent Channel and the CIA's red teams institutionalize [[Dissent]] to surface the alternatives a majority would otherwise miss.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group ideally exposes us to a diversity of viewpoints",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Ideological diversity on federal appellate panels",
+          "explanation": "Sunstein's study of thousands of federal appeals found that a single opposing-party judge has a large disciplining effect, with Democrat and Republican appointees each moderating sharply when seated with two of the other party, the empirical case for engineered viewpoint diversity.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "The group ideally exposes us to a diversity of viewpoints",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Diversity helps only when the group is chartered to hear it; without the charter, dissenters are ignored or driven out.",
+      "consequence": "A diverse pod identifies a wider range of scenarios, tests the majority's logic, and cancels individual viewpoint biases through disagreement, but only if diversity is actively maintained.",
+      "link_roles": [
+        {
+          "target": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+          "role": "evidence",
+          "explanation": "Adds informational diversity to the parent's accountability."
+        },
+        {
+          "target": "Groups can drift toward greater uniformity through social reinforcement even when their…",
+          "role": "qualification",
+          "explanation": "Qualifies diversity as a condition that must be maintained."
+        }
+      ],
+      "source_chapters": [
+        10
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-025",
+      "decoder_role": "leaf",
+      "name": "Groups can drift toward greater uniformity through social reinforcement even when their…",
+      "snippet": "Groups drift toward uniformity through social reinforcement even when their members are truthseekers.",
+      "question": "What threatens viewpoint diversity even in a well-meaning group?",
+      "claim": "Groups can drift toward greater uniformity through social reinforcement even when their members are dedicated truthseekers, so diversity must be actively maintained.",
+      "parent": "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Like-minded panels go to extremes",
+          "concept_links": [
+            "Group drift"
+          ],
+          "text": "Sunstein's data show that homogeneous judicial panels polarize, with like-minded judges voting more extremely, the empirical signature of [[Group drift]].",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Federal judges: drift happens",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Social psychology passed ten-to-one",
+          "concept_links": [
+            "Viewpoint diversity"
+          ],
+          "text": "Haidt's surveys show social psychology's liberal-to-conservative ratio passed ten-to-one, a field chartered for truthseeking that nonetheless lost [[Viewpoint diversity]].",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Federal judges: drift happens",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Clones amplify confirmation",
+          "concept_links": [
+            "Accuracy norm"
+          ],
+          "text": "Without active maintenance, hiring and self-selection turn the group into clones, and even an [[Accuracy norm]] cannot save a group of identical perspectives.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Federal judges: drift happens",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Supreme Court clerk hiring as a drift indicator",
+          "explanation": "Once-conservative justices like Rehnquist and Scalia hired liberal clerks to challenge themselves, but since 2005 the practice has nearly ceased and Justice Thomas hired eighty-four clerks in a row from Republican-appointed judges, a drift indicator that tracks the Court's polarization and shows that even Supreme Court justices slide toward clones.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Federal judges: drift happens",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Drift is not deliberate exclusion; it is the comfortable gravitational pull toward people who echo one's ideas back.",
+      "consequence": "Because drift is the default, a truthseeking group must engineer diversity, hire for viewpoint, survey its heterogeneity, and reward dissent just to hold its position.",
+      "link_roles": [
+        {
+          "target": "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is…",
+          "role": "qualification",
+          "explanation": "Qualifies diversity as a condition that must be maintained."
+        },
+        {
+          "target": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually…",
+          "role": "evidence",
+          "explanation": "Motivates the reward for dissent as the safeguard against drift."
+        }
+      ],
+      "source_chapters": [
+        10
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-026",
+      "decoder_role": "supporting",
+      "name": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually…",
+      "snippet": "Truthseeking groups must positively reward dissent or confirmatory drift will silence it.",
+      "question": "How is viewpoint diversity to be maintained against drift?",
+      "claim": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually silence it, because dissent is socially costly and will extinguish without reinforcement.",
+      "parent": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Dissent is socially uncomfortable",
+          "concept_links": [
+            "Dissent"
+          ],
+          "text": "Because [[Dissent]] risks relationships and standing, it must be actively rewarded or it will be quietly withdrawn and the group will converge.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Wanna bet (on science)?",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Betting markets bypass social friction",
+          "concept_links": [
+            "Accountability"
+          ],
+          "text": "A betting market on whether studies would replicate let scientists express dissent anonymously, and beat peer review, because [[Accountability]] through a wager bypasses the social cost of disagreement.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Wanna bet (on science)?",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Engineer standing roles for opposition",
+          "concept_links": [
+            "Organized skepticism"
+          ],
+          "text": "Red teams, dissent channels, and devil's advocates turn dissent into a standing role rewarded by the charter, a form of [[Organized skepticism]].",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Wanna bet (on science)?",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The replication betting market beat peer review",
+          "explanation": "Dreber and colleagues ran a betting market in which the same experts who judged replication by peer review, 58% accurate, also wagered on the outcomes, 71% accurate, evidence that rewarded dissent through a bet outperforms the social default of agreement.",
+          "quote": "",
+          "chapter_ref": "Chapter 4, on the buddy system for truthseeking",
+          "source": {
+            "file": "unit-010-chapter-4.md",
+            "chapter_index": 10,
+            "section": "Wanna bet (on science)?",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Rewarding dissent does not mean rewarding contrarianism for its own sake; the dissent must be reasoned and offered within the charter's norms.",
+      "consequence": "By rewarding dissent with approval and institutional standing, a truthseeking group maintains the diversity that drift would otherwise erode.",
+      "link_roles": [
+        {
+          "target": "Individual truth-seeking is structurally weak because the same mind generates a belief…",
+          "role": "application",
+          "explanation": "States the institutional safeguard against group convergence."
+        },
+        {
+          "target": "Groups can drift toward greater uniformity through social reinforcement even when their…",
+          "role": "evidence",
+          "explanation": "Supplies the active remedy for the sibling's drift."
+        }
+      ],
+      "source_chapters": [
+        10
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-027",
+      "decoder_role": "major",
+      "name": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+      "snippet": "Knowledge improves when evidence, methods, and reasoning are communal resources.",
+      "question": "What rules of engagement turn a pod into a self-correcting community?",
+      "claim": "Knowledge improves when evidence, methods, and reasoning are treated as communal resources open to scrutiny, the Mertonian CUDOS norms adapted from science to any truthseeking group.",
+      "parent": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Merton's norms for science",
+          "concept_links": [
+            "CUDOS"
+          ],
+          "text": "Robert Merton, the magician-turned-sociologist, laid out the [[CUDOS]] norms, communalism, universalism, disinterestedness, and organized skepticism, as the structure that makes science self-correcting.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "CUDOS to a magician",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Each norm names a failure mode",
+          "concept_links": [
+            "Accuracy norm"
+          ],
+          "text": "When a group drifts toward confirmation, the cause is usually the neglect of one of the four norms, so the charter's [[Accuracy norm]] is enforced by restoring them.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "CUDOS to a magician",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "A charter blueprint for any pod",
+          "concept_links": [
+            "Communalism"
+          ],
+          "text": "Because the norms are general, they translate directly into a charter for a decision pod, starting with [[Communalism]]'s rule that all relevant data be shared.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "CUDOS to a magician",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Merton's twelve-page manual for truthseeking groups",
+          "explanation": "Merton's 1942 paper on the normative structure of science, refined into 1973, is, as Duke argues, a ready-made manual for any group seeking truth, and the chapter builds the rest of its engagement rules by working through each of the four CUDOS norms in turn.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "CUDOS to a magician",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The norms require an explicit agreement; without it, compelling disclosure or dissent violates privacy and the social contract.",
+      "consequence": "Adopting the CUDOS norms gives a truthseeking pod a concrete charter that catches the specific failures, hoarded data, identity-based evaluation, hidden conflicts, unexamined beliefs, that otherwise corrupt collective reasoning.",
+      "link_roles": [
+        {
+          "target": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+          "role": "application",
+          "explanation": "This major installs the communal truthseeking layer under the root."
+        },
+        {
+          "target": "Universalism evaluates a claim by shared standards rather than by the identity or status…",
+          "role": "elaboration",
+          "explanation": "Specifies universalism as source-independent evaluation."
+        },
+        {
+          "target": "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and…",
+          "role": "elaboration",
+          "explanation": "Defines organized skepticism as an accountable practice."
+        },
+        {
+          "target": "Communicating uncertainty outside a truth-seeking group works better when agreement is…",
+          "role": "application",
+          "explanation": "Adapts the norms to external communication."
+        }
+      ],
+      "source_chapters": [
+        11
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-028",
+      "decoder_role": "supporting",
+      "name": "Universalism evaluates a claim by shared standards rather than by the identity or status…",
+      "snippet": "Universalism evaluates a claim by shared standards, not by the identity of its source.",
+      "question": "How should a group evaluate a claim whose source it dislikes?",
+      "claim": "Universalism evaluates a claim by pre-established impersonal criteria rather than by the identity or status of its source, so that the merit of a message is assessed independent of the messenger.",
+      "parent": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Don't shoot the message",
+          "concept_links": [
+            "Universalism"
+          ],
+          "text": "The chapter recasts 'don't shoot the messenger' as [[Universalism]]: acceptance or rejection of an idea must not depend on the personal or social attributes of its protagonist.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Universalism: don't shoot the message",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Decouple message from messenger",
+          "concept_links": [
+            "Identity-protective cognition"
+          ],
+          "text": "Because [[Identity-protective cognition]] closes the mind to disliked sources, the pod can practice omitting the source until the claim has been evaluated on its merits.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Universalism: don't shoot the message",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Find merit in the dismissed",
+          "concept_links": [
+            "Viewpoint diversity"
+          ],
+          "text": "An exercise in finding something a dismissed player or source does well builds the open-mindedness that [[Viewpoint diversity]] requires.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Universalism: don't shoot the message",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Duke's expensive lesson in dismissing off-list play",
+          "explanation": "Duke labeled any player who played hands off her brother's napkin list as bad, and so dismissed profitable strategies they executed, an expensive failure of universalism that cost her nearly a year of learning and that the chapter uses to motivate the norm.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Universalism: don't shoot the message",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Universalism asks for impersonal criteria, not source-blindness; expertise and credibility remain relevant when they are judged by shared standards.",
+      "consequence": "Practicing universalism lets the group learn from sources it would otherwise dismiss and protects it from accepting claims only because a liked source made them.",
+      "link_roles": [
+        {
+          "target": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+          "role": "elaboration",
+          "explanation": "Specifies source-independent evaluation under the parent's norms."
+        }
+      ],
+      "source_chapters": [
+        11
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-029",
+      "decoder_role": "supporting",
+      "name": "Disinterestedness manages conflicts of interest by surfacing incentives rather than…",
+      "snippet": "Disinterestedness manages conflicts of interest by surfacing incentives.",
+      "question": "How does a group keep conflicts of interest from skewing its evaluation?",
+      "claim": "Disinterestedness manages conflicts of interest by surfacing incentives rather than pretending they do not exist, including the ideological conflicts built into any brain that wants its beliefs to be true.",
+      "parent": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Conflicts are not only financial",
+          "concept_links": [
+            "Disinterestedness"
+          ],
+          "text": "The sugar-funded Harvard review shows financial conflicts, but the chapter stresses that [[Disinterestedness]] must also cover the ideological conflicts baked into motivated reasoning.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Disinterestedness: we all have a conflict of interest, and it's contagious",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Outcome blindness enforces the norm",
+          "concept_links": [
+            "Resulting"
+          ],
+          "text": "Particle physicists analyze data without knowing which condition produced it to prevent the biasing effect of the hoped-for result, an outcome blindness that blocks [[Resulting]] at the lab bench.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Disinterestedness: we all have a conflict of interest, and it's contagious",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Workshop with the outcome hidden",
+          "concept_links": [
+            "Decision outcome"
+          ],
+          "text": "By presenting a poker hand or a strategy only up to the decision point, the pod avoids infecting listeners with the [[Decision outcome]] they would otherwise work backward from.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Disinterestedness: we all have a conflict of interest, and it's contagious",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The sugar industry's secret funding of the Harvard review",
+          "explanation": "The 1967 Harvard review in the New England Journal of Medicine that blamed fat for heart disease was secretly funded by the sugar industry, a hidden conflict that distorted the nation's diet for decades and that disclosure, the norm of disinterestedness, would have neutralized.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Disinterestedness: we all have a conflict of interest, and it's contagious",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Perfect disinterestedness is unattainable; the norm asks that conflicts be surfaced and that evaluation be structured to reduce their leverage.",
+      "consequence": "By surfacing conflicts and blinding evaluation to outcomes and hypotheses, a truthseeking group keeps incentives from silently shaping its conclusions.",
+      "link_roles": [
+        {
+          "target": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+          "role": "elaboration",
+          "explanation": "Adds incentive awareness to communal truthseeking."
+        }
+      ],
+      "source_chapters": [
+        11
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-030",
+      "decoder_role": "supporting",
+      "name": "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and…",
+      "snippet": "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and uncertainty.",
+      "question": "What distinguishes productive skepticism from cynicism?",
+      "claim": "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and expressed uncertainty, turning dissent into an accountable practice rather than reflexive negation.",
+      "parent": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Skepticism is civil, not cynical",
+          "concept_links": [
+            "Organized skepticism"
+          ],
+          "text": "The chapter recasts [[Organized skepticism]] as consistent with good manners, asking why things might not be true rather than declaring them wrong.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Organized skepticism: real skeptics make arguments and friends",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Express dissent with uncertainty",
+          "concept_links": [
+            "Non-confrontational dissent"
+          ],
+          "text": "Because beliefs are probabilistic, skepticism naturally takes the form of 'I'm not sure about that', the [[Non-confrontational dissent]] that invites a joint inquiry.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Organized skepticism: real skeptics make arguments and friends",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Standing roles for the devil's advocate",
+          "concept_links": [
+            "Dissent"
+          ],
+          "text": "The devil's advocate, red teams, and anonymous dissent channels operationalize [[Dissent]] as a rewarded, standing role rather than a personal confrontation.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Organized skepticism: real skeptics make arguments and friends",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The Catholic Church's devil's advocate",
+          "explanation": "The term 'devil's advocate' comes from the Catholic Church's practice, during canonization, of hiring someone to argue against sainthood, an institutionalized skeptic whose job is to test the case for the candidate, the historical model the chapter recommends adapting for any decision group.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Organized skepticism: real skeptics make arguments and friends",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Organized skepticism presupposes a chartered audience; outside the charter, even soft dissent can feel confrontational and must be adapted.",
+      "consequence": "By requiring reasons, reciprocity, and uncertainty, organized skepticism turns disagreement from a source of conflict into the engine that tests and improves the group's beliefs.",
+      "link_roles": [
+        {
+          "target": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+          "role": "elaboration",
+          "explanation": "Defines dissent as an accountable practice under the parent's norms."
+        },
+        {
+          "target": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually…",
+          "role": "evidence",
+          "explanation": "Supplies the reasoned form the sibling's rewarded dissent should take."
+        }
+      ],
+      "source_chapters": [
+        11
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-031",
+      "decoder_role": "supporting",
+      "name": "Communicating uncertainty outside a truth-seeking group works better when agreement is…",
+      "snippet": "Communicating uncertainty outside a truthseeking group works better when agreement is led with.",
+      "question": "How can truthseeking be carried to audiences who have not joined the charter?",
+      "claim": "Communicating uncertainty outside a truthseeking group works better when agreement is led with, uncertainty is expressed, consent is asked, and the focus is kept on the future.",
+      "parent": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Lead with uncertainty and assent",
+          "concept_links": [
+            "Non-confrontational dissent"
+          ],
+          "text": "Outside the pod, [[Non-confrontational dissent]] begins by expressing uncertainty and by stating specific points of agreement before any 'and', not 'but', that follows.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Communicating with the world beyond our group",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Ask for a temporary agreement",
+          "concept_links": [
+            "Organized skepticism"
+          ],
+          "text": "Asking whether someone wants to vent or wants advice secures consent before any [[Organized skepticism]] is offered, avoiding the Lettermanning error.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Communicating with the world beyond our group",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Focus on the future, not the past",
+          "concept_links": [
+            "Mental time travel"
+          ],
+          "text": "Because people are more rational about the future than the past, a future focus is a form of [[Mental time travel]] that lowers defensiveness and surfaces past decisions indirectly.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Communicating with the world beyond our group",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Letterman 'Lettermanning' Lauren Conrad",
+          "explanation": "Letterman's perceptive but ill-timed suggestion to Lauren Conrad that she might be the source of her own drama backfired because the setting lacked agreement to truthseek, the cautionary case that motivates the chapter's gentler rules for communication outside the charter.",
+          "quote": "",
+          "chapter_ref": "Chapter 5, on dissent and the CUDOS norms",
+          "source": {
+            "file": "unit-011-chapter-5.md",
+            "chapter_index": 11,
+            "section": "Communicating with the world beyond our group",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "These techniques are adaptations for the uncommitted audience, not a substitute for the chartered pod where direct truthseeking is possible.",
+      "consequence": "With expressed uncertainty, led assent, secured consent, and a future focus, truthseeking can extend beyond the pod without violating the social contract on which everyday relationships depend.",
+      "link_roles": [
+        {
+          "target": "Knowledge improves when evidence, methods, and reasoning are treated as communal…",
+          "role": "application",
+          "explanation": "Adapts internal skepticism to external communication."
+        }
+      ],
+      "source_chapters": [
+        11
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-032",
+      "decoder_role": "major",
+      "name": "Mental time travel improves decisions by letting the present self consult future…",
+      "snippet": "Mental time travel improves decisions by letting the present self consult future and past selves.",
+      "question": "How can recruiting past and future selves improve a present decision?",
+      "claim": "Mental time travel improves decisions by letting the present self consult future consequences and past commitments before acting, engaging the deliberative mind against the impulses of the moment.",
+      "parent": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "In-the-moment thinking distorts",
+          "concept_links": [
+            "Tilt"
+          ],
+          "text": "Isolating a decision from past and future is what produces irrational, in-the-moment choices, the condition in which [[Tilt]] and temporal discounting dominate.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Let Marty McFly run into Marty McFly",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Future and past recruit deliberative mind",
+          "concept_links": [
+            "Mental time travel"
+          ],
+          "text": "Because imagining the future reuses the memory pathways that engage the prefrontal cortex, [[Mental time travel]] recruits the deliberative system against the reactive one.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Let Marty McFly run into Marty McFly",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Past- and future-us are decision buddies",
+          "concept_links": [
+            "Precommitment"
+          ],
+          "text": "Just as a pod buddy checks one's thinking, past-us and future-us can be recruited as decision buddies through [[Precommitment]] and prospective regret.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Let Marty McFly run into Marty McFly",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Night Jerry versus Morning Jerry",
+          "explanation": "Seinfeld's bit about Night Guy staying up late because Morning Guy's exhaustion is Morning Guy's problem names the temporal discounting that mental time travel is meant to correct, and the chapter uses it to introduce the whole toolkit of recruiting past and future selves.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Let Marty McFly run into Marty McFly",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Mental time travel makes us more rational, not perfectly rational; it improves the odds of good outcomes without guaranteeing them.",
+      "consequence": "By colliding present-us with past and future versions, the decision-maker escapes the magnified moment and chooses more consistently with long-term goals.",
+      "link_roles": [
+        {
+          "target": "Good decisions under uncertainty require probabilistic beliefs, separation of process…",
+          "role": "application",
+          "explanation": "This major adds temporal perspective to choice under the root."
+        },
+        {
+          "target": "Moving anticipated regret before a decision can convert a future emotional cost into…",
+          "role": "elaboration",
+          "explanation": "Uses prospective emotion as a decision input."
+        },
+        {
+          "target": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+          "role": "elaboration",
+          "explanation": "Operationalizes prospective uncertainty through scenario planning."
+        },
+        {
+          "target": "Widening the time window around an outcome reduces recency-driven emotion and reveals…",
+          "role": "elaboration",
+          "explanation": "Adds temporal zoom as a regulating mechanism."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-033",
+      "decoder_role": "supporting",
+      "name": "Moving anticipated regret before a decision can convert a future emotional cost into…",
+      "snippet": "Moving anticipated regret before a decision converts future cost into present input.",
+      "question": "How can regret be made useful instead of corrosive?",
+      "claim": "Moving anticipated regret before a decision can convert a future emotional cost into a present decision input, so that regret serves a purpose instead of merely compounding a mistake.",
+      "parent": "Mental time travel improves decisions by letting the present self consult future…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Regret normally arrives too late",
+          "concept_links": [
+            "Prospective regret"
+          ],
+          "text": "The chapter notes that regret is intense but usually occurs after the fact, when it can change nothing, which [[Prospective regret]] fixes by moving it before the choice.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Moving regret in front of our decisions",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "10-10-10 recruits past and future",
+          "concept_links": [
+            "Mental time travel"
+          ],
+          "text": "Welch's 10-10-10 tool, asking how one will feel in ten minutes, ten months, and ten years, is a [[Mental time travel]] routine that pulls the decision out of the moment.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Moving regret in front of our decisions",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Anticipating regret prepares the response",
+          "concept_links": [
+            "Precommitment"
+          ],
+          "text": "By rehearsing the response to a bad outcome in advance, [[Prospective regret]] also reduces its sting and lowers the chance of a regret-fueled second mistake.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Moving regret in front of our decisions",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The loss limit rehearsed before the chips are bought",
+          "explanation": "Duke's poker loss limit worked by letting her rehearse, before buying more chips, the accountability conversation she would have to have with her pod if she broke it, a model of regret moved in front of the decision and converted into a check on impulse.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Moving regret in front of our decisions",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Prospective regret must be imagined in calibrated measure; dwelling on worst cases to excess paralyzes rather than informs.",
+      "consequence": "Once regret is moved ahead of the decision, it can change the choice and prepare the response, turning a corrosive afterthought into a constructive input.",
+      "link_roles": [
+        {
+          "target": "Mental time travel improves decisions by letting the present self consult future…",
+          "role": "elaboration",
+          "explanation": "Uses prospective emotion as a decision input under the parent."
+        },
+        {
+          "target": "Precommitment binds future selves against predictable temptation, tilt, and short-term…",
+          "role": "evidence",
+          "explanation": "Supplies the motive for precommitment against future weakness."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-034",
+      "decoder_role": "supporting",
+      "name": "Precommitment binds future selves against predictable temptation, tilt, and short-term…",
+      "snippet": "Precommitment binds future selves against predictable temptation, tilt, and short-term thinking.",
+      "question": "How can a decision-maker guard against predictable future weakness?",
+      "claim": "Precommitment binds future selves against predictable temptation, tilt, and short-term thinking by raising barriers against irrational action or lowering barriers to rational action.",
+      "parent": "Mental time travel improves decisions by letting the present self consult future…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Ulysses at the mast",
+          "concept_links": [
+            "Precommitment"
+          ],
+          "text": "Odysseus had his crew tie him to the mast before the Sirens' island, the archetype of [[Precommitment]] in which past-us prevents present-us from doing something stupid.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Ulysses contracts: time traveling to precommit",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Binding creates a decision-interrupt",
+          "concept_links": [
+            "Tilt"
+          ],
+          "text": "Even a partly binding contract, like throwing out the junk food or setting an automatic allocation, creates a pause that engages deliberative mind and resists [[Tilt]].",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Ulysses contracts: time traveling to precommit",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "The decision swear jar",
+          "concept_links": [
+            "Habit loop"
+          ],
+          "text": "Identifying words and thoughts that signal bias, 'I knew it', 'always', 'wrong', turns their utterance into a [[Habit loop]] interrupt that prompts reflection.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Ulysses contracts: time traveling to precommit",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Automatic retirement contributions as a Ulysses contract",
+          "explanation": "Setting up an automatic allocation from each paycheck into a retirement account is a mundane Ulysses contract: System 2 precommutes the long-term plan, and changing it later requires specific steps that create exactly the decision-interrupt the chapter recommends.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Ulysses contracts: time traveling to precommit",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Precommitments are rarely tamper-proof; they reduce the frequency of irrational action rather than eliminating it.",
+      "consequence": "By binding future selves in advance, the decision-maker turns predictable weakness into a managed hazard, catching some irrational decisions before they are made.",
+      "link_roles": [
+        {
+          "target": "Mental time travel improves decisions by letting the present self consult future…",
+          "role": "elaboration",
+          "explanation": "Turns foreknowledge of future weakness into a constraint."
+        },
+        {
+          "target": "Moving anticipated regret before a decision can convert a future emotional cost into…",
+          "role": "evidence",
+          "explanation": "Operationalizes the prospective regret the sibling anticipates."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-035",
+      "decoder_role": "supporting",
+      "name": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+      "snippet": "Scenario planning maps branches, assigns probabilities, and prepares responses.",
+      "question": "How should a decision-maker prepare for an uncertain future?",
+      "claim": "Scenario planning maps the possible futures that could follow a decision, assigns each a probability, and prepares responses, so that the choice is made against the full distribution rather than a single favored outcome.",
+      "parent": "Mental time travel improves decisions by letting the present self consult future…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Do reconnaissance on the future",
+          "concept_links": [
+            "Scenario planning"
+          ],
+          "text": "Just as the Normandy landings and the bin Laden raid scouted the futures they might face, [[Scenario planning]] asks the decision-maker to map the range of possible outcomes before betting.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Reconnaissance: mapping the future",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Enumerate, then probability",
+          "concept_links": [
+            "Probability"
+          ],
+          "text": "The exercise first imagines the range of futures and then guesses the [[Probability]] of each, accepting that rough numbers beat the default of zero or a hundred percent.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Reconnaissance: mapping the future",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Planning reduces hindsight bias and resulting",
+          "concept_links": [
+            "Hindsight bias"
+          ],
+          "text": "By memorializing the futures that did not occur, scenario planning later resists [[Hindsight bias]] and resulting, because the original uncertainty remains visible.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Reconnaissance: mapping the future",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Pete Carroll's run-or-pass branches",
+          "explanation": "The chapter maps Carroll's second-down decision into a scenario tree, run or pass each branching into touchdown, turnover, tackle short, penalty, and beyond, the concrete form of the reconnaissance it recommends and the same structure any strategic decision should take before the bet is placed.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Reconnaissance: mapping the future",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Scenario planning is valuable even when probabilities are rough; the point is to move off the extremes of certainty, not to achieve precision.",
+      "consequence": "Mapping futures, assigning probabilities, and preparing responses leaves the decision-maker nimble, reduces hindsight distortion, and ties the choice to the full distribution of outcomes.",
+      "link_roles": [
+        {
+          "target": "Mental time travel improves decisions by letting the present self consult future…",
+          "role": "elaboration",
+          "explanation": "Operationalizes prospective uncertainty under the parent."
+        },
+        {
+          "target": "Backcasting works backward from success while a premortem works backward from failure,…",
+          "role": "elaboration",
+          "explanation": "Pairs positive and negative prospective analysis."
+        },
+        {
+          "target": "Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise…",
+          "role": "application",
+          "explanation": "Protects the mapped futures against hindsight pruning."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-036",
+      "decoder_role": "leaf",
+      "name": "Backcasting works backward from success while a premortem works backward from failure,…",
+      "snippet": "Backcasting works backward from success while a premortem works backward from failure.",
+      "question": "How do backward-looking exercises improve a forward-looking plan?",
+      "claim": "Backcasting works backward from a successful future while a premortem works backward from a failed one, and pairing them exposes both the prerequisites of success and the causes of failure while there is still time to act.",
+      "parent": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Two complementary directions",
+          "concept_links": [
+            "Backcasting",
+            "Premortem"
+          ],
+          "text": "Where [[Backcasting]] assumes success and asks what had to happen, a [[Premortem]] assumes failure and asks what went wrong, and the pair balances the plan.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Backcasting: working backward from a positive future",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Prospective hindsight surfaces more",
+          "concept_links": [
+            "Scenario planning"
+          ],
+          "text": "By assuming a known outcome, both exercises exploit the ease of explaining it, surfacing prerequisites and risks that forward [[Scenario planning]] suppresses.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Backcasting: working backward from a positive future",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Adjust the plan against the causes found",
+          "concept_links": [
+            "Decision tree"
+          ],
+          "text": "The causes and prerequisites identified become branches in the [[Decision tree]] to be mitigated or stocked before the decision is executed.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Backcasting: working backward from a positive future",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Imagining the plan has already failed",
+          "explanation": "The premortem asks the team to assume the decision has failed and to explain why, a form of prospective hindsight that surfaces failure causes while there is still time to address them, and the chapter pairs it with backcasting to give both the positive and negative backward view.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Backcasting: working backward from a positive future",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The exercises must be paired and then acted on; running only the rosy backcasting yields an unrealistically confident plan.",
+      "consequence": "Paired backcasting and premortems convert a single forward plan into a tested path whose prerequisites are stocked and whose likely causes of death are mitigated.",
+      "link_roles": [
+        {
+          "target": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+          "role": "elaboration",
+          "explanation": "Pairs positive and negative prospective analysis within the parent's scenarios."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-037",
+      "decoder_role": "leaf",
+      "name": "Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise…",
+      "snippet": "Preserving unchosen branches resists hindsight bias, which otherwise prunes them after the fact.",
+      "question": "How does scenario planning protect the original uncertainty after the result is known?",
+      "claim": "Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise prunes them after the fact and makes the realized future look inevitable.",
+      "parent": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Hindsight prunes the tree",
+          "concept_links": [
+            "Hindsight bias"
+          ],
+          "text": "After an outcome is known, [[Hindsight bias]] deletes the futures that did not occur and treats the realized one as obviously coming, which later corrupts the audit.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Dendrology and hindsight bias",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Keep the full tree on record",
+          "concept_links": [
+            "Decision tree"
+          ],
+          "text": "Preserving the [[Decision tree]] mapped before the decision keeps the unchosen branches visible, so the original uncertainty cannot be rewritten away.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Dendrology and hindsight bias",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Protection against resulting",
+          "concept_links": [
+            "Resulting"
+          ],
+          "text": "Because the recorded alternatives remind the decision-maker that the realized future was one of several, [[Resulting]] loses its grip and the decision can be graded on its merits.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Dendrology and hindsight bias",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Giving the chainsaw a rest",
+          "explanation": "The chapter's dendrology metaphor warns against taking a chainsaw to the decision tree after the fact, since cutting away the branches that did not occur is exactly what lets hindsight bias take hold; preserving the full tree is the cheap, durable defense.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "Dendrology and hindsight bias",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Preservation helps only if the tree was mapped before the outcome; after-the-fact reconstruction is itself vulnerable to hindsight.",
+      "consequence": "By keeping the unchosen branches visible, a preserved decision tree sustains the original uncertainty and protects later learning from hindsight bias and resulting.",
+      "link_roles": [
+        {
+          "target": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses…",
+          "role": "application",
+          "explanation": "Protects the original uncertainty after outcomes become known."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-038",
+      "decoder_role": "supporting",
+      "name": "Because automatic cognition cannot simply be switched off by knowing a bias, better…",
+      "snippet": "Because automatic cognition cannot be switched off, better decisions need practiced habits and external structures.",
+      "question": "If knowing about a bias does not stop it, what does?",
+      "claim": "Because automatic cognition cannot simply be switched off by knowing a bias, better decisions require practiced habits and external structures that interrupt predictable errors.",
+      "parent": "A single outcome does not directly reveal the quality of the decision that produced it",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Awareness alone fails",
+          "concept_links": [
+            "Habit loop"
+          ],
+          "text": "The Müller-Lyer illusion shows that knowing a bias exists does not stop it operating, so the [[Habit loop]] must be reshaped rather than willed away.",
+          "quote": "",
+          "chapter_ref": "Chapter 1, on life as poker rather than chess",
+          "source": {
+            "file": "unit-007-chapter-1.md",
+            "chapter_index": 7,
+            "section": "Quick or dead: our brains weren't built for rationality",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Deliberative capacity is maxed out",
+          "concept_links": [
+            "Bias blind spot"
+          ],
+          "text": "Camerer's point that the thin prefrontal cortex is already overtaxed means we cannot simply shift more decisions into deliberative mind, leaving [[Bias blind spot]] to defeat pure willpower.",
+          "quote": "",
+          "chapter_ref": "Chapter 1, on life as poker rather than chess",
+          "source": {
+            "file": "unit-007-chapter-1.md",
+            "chapter_index": 7,
+            "section": "Quick or dead: our brains weren't built for rationality",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Build work-arounds",
+          "concept_links": [
+            "Precommitment"
+          ],
+          "text": "The practical response is to find work-arounds, the ruler carried against the illusion, that take the form of [[Precommitment]], chartered pods, and mental time travel.",
+          "quote": "",
+          "chapter_ref": "Chapter 1, on life as poker rather than chess",
+          "source": {
+            "file": "unit-007-chapter-1.md",
+            "chapter_index": 7,
+            "section": "Quick or dead: our brains weren't built for rationality",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The ruler for the Müller-Lyer illusion",
+          "explanation": "Kahneman's Müller-Lyer illusion is the chapter's governing image: measuring the lines confirms they are equal but cannot make the eye stop seeing them as unequal, so the only remedy is to carry a ruler and know when to use it, the model for every habit and structure the rest of the book recommends.",
+          "quote": "",
+          "chapter_ref": "Chapter 1, on life as poker rather than chess",
+          "source": {
+            "file": "unit-007-chapter-1.md",
+            "chapter_index": 7,
+            "section": "Quick or dead: our brains weren't built for rationality",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Habits and structures reduce, not eliminate, automatic error; the goal is to move the needle a little and let the gains compound.",
+      "consequence": "Because automatic cognition cannot be switched off, the decision-maker's hope lies in practiced habits and external structures that catch what awareness alone cannot.",
+      "link_roles": [
+        {
+          "target": "A single outcome does not directly reveal the quality of the decision that produced it",
+          "role": "elaboration",
+          "explanation": "Adds the cognitive mechanism behind the parent's process discipline."
+        },
+        {
+          "target": "A better learning habit treats favorable and unfavorable outcomes with the same…",
+          "role": "evidence",
+          "explanation": "Motivates the habit change the sibling prescribes."
+        }
+      ],
+      "source_chapters": [
+        7
+      ]
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-039",
+      "decoder_role": "supporting",
+      "name": "Widening the time window around an outcome reduces recency-driven emotion and reveals…",
+      "snippet": "Widening the time window around an outcome reduces recency-driven emotion and reveals proportion.",
+      "question": "How can a decision-maker calm the emotional distortion of the recent outcome?",
+      "claim": "Widening the time window around an outcome reduces recency-driven emotion and reveals the outcome's true proportion, re-engaging the deliberative mind against the magnified moment.",
+      "parent": "Mental time travel improves decisions by letting the present self consult future…",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "We are ticker watchers of our own lives",
+          "concept_links": [
+            "Temporal zoom"
+          ],
+          "text": "The chapter compares measuring happiness by the latest tick to watching a stock's minute-by-minute move, and prescribes [[Temporal zoom]] as the remedy.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "A flat tire, the ticker, and a zoom lens",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Zooming out calms the fielding error",
+          "concept_links": [
+            "Self-serving bias"
+          ],
+          "text": "By putting the moment in a wider time frame, [[Temporal zoom]] reduces the [[Self-serving bias]] that in-the-moment emotion produces in the fielding of outcomes.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "A flat tire, the ticker, and a zoom lens",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Path-dependent feelings reverse with distance",
+          "concept_links": [
+            "Decision outcome"
+          ],
+          "text": "The casino thought experiment shows that feelings about the same [[Decision outcome]] depend on the path taken, a distortion that disappears once the outcome is viewed from a year away.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "A flat tire, the ticker, and a zoom lens",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Berkshire Hathaway on two time scales",
+          "explanation": "The chapter's Berkshire Hathaway charts show the same investment as a smooth multi-year uptrend or a frightening minute-by-minute roller coaster depending on the zoom, the visual proof that temporal zoom changes the emotional response to identical information and thus the quality of the decisions made in the moment.",
+          "quote": "",
+          "chapter_ref": "Chapter 6, on mental time travel and decision strategy",
+          "source": {
+            "file": "unit-012-chapter-6.md",
+            "chapter_index": 12,
+            "section": "A flat tire, the ticker, and a zoom lens",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Temporal zoom is a habit to practice in the moment, not a one-time reframing; it calms rather than eliminates the emotional response.",
+      "consequence": "By widening the time window, the decision-maker reduces recency-driven reactivity and keeps recent upticks and downticks in the proportion that supports rational choice.",
+      "link_roles": [
+        {
+          "target": "Mental time travel improves decisions by letting the present self consult future…",
+          "role": "elaboration",
+          "explanation": "Adds temporal zoom as a mechanism for regulating short-term reaction."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    }
+  ]
+}

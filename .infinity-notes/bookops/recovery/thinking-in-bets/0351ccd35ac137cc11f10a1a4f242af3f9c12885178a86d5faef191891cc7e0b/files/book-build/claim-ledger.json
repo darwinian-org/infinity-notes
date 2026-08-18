@@ -1,0 +1,1758 @@
+{
+  "schema_version": 1,
+  "source_fingerprint": "bf62d3d29643e9b8bc74480c9e9416d8bb360447c9dc145171f5742c79d44699",
+  "source_manifest_sha256": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+  "claims": [
+    {
+      "claim_id": "thinking-in-bets-claim-001",
+      "canonical_claim": "Good decisions under uncertainty require probabilistic beliefs, separation of process from outcome, social truth-seeking, and deliberate simulation of possible futures.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-006",
+          "locator": "unit-006-introduction.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The introduction explicitly joins four disciplines—quality of process, probabilistic belief, truth-seeking peers, and mental time travel—as the book’s answer to irreducible uncertainty."
+        }
+      ],
+      "qualifications": [
+        "The framework improves process and calibration; it cannot guarantee a favorable result."
+      ],
+      "parent_claim_id": null,
+      "parent_relationship": null,
+      "distinction_from_neighbors": "Book-level synthesis: unlike its seven branch children, this claim requires process evaluation, calibrated belief, social truth-seeking, and prospective simulation together.",
+      "reasoning_steps": [
+        "Evidence: The introduction explicitly joins four disciplines—quality of process, probabilistic belief, truth-seeking peers, and mental time travel—as the book’s answer to irreducible uncertainty.",
+        "Inference: integrates the book’s four decision disciplines.",
+        "Boundary: The framework improves process and calibration; it cannot guarantee a favorable result."
+      ],
+      "concepts": [
+        "Decision quality",
+        "Uncertainty",
+        "Thinking in bets"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-002",
+      "canonical_claim": "A single outcome does not directly reveal the quality of the decision that produced it.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "Carroll’s fourth-down decision is reconstructed from information available at decision time, demonstrating why the later interception cannot by itself grade the choice."
+        }
+      ],
+      "qualifications": [
+        "Outcome evidence still matters across repeated, comparable trials; the warning concerns grading one decision directly from one result."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root by separating decision process from realized result",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root by separating decision process from realized result.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-007 (Every decision is implicitly a bet on which uncertain future will occur.); thinking-in-bets-claim-015 (Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.); thinking-in-bets-claim-017 (Identity and comparison pressures make people explain their own bad outcomes as luck while treating others’ bad outcomes as skill.).",
+      "reasoning_steps": [
+        "Evidence: Carroll’s fourth-down decision is reconstructed from information available at decision time, demonstrating why the later interception cannot by itself grade the choice.",
+        "Inference: supports the root by separating decision process from realized result.",
+        "Boundary: Outcome evidence still matters across repeated, comparable trials; the warning concerns grading one decision directly from one result."
+      ],
+      "concepts": [
+        "Resulting",
+        "Decision quality",
+        "Decision outcome"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-003",
+      "canonical_claim": "Resulting is the error of judging a decision primarily by whether it happened to work.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section names “resulting” and shows how outcome knowledge substitutes for analysis of the decision process."
+        }
+      ],
+      "qualifications": [
+        "Resulting is a diagnostic error, not a reason to ignore outcomes during disciplined feedback analysis."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-002",
+      "parent_relationship": "defines the central process-outcome error",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “defines the central process-outcome error.” Sibling claims under thinking-in-bets-claim-002 instead address thinking-in-bets-claim-004 (Poker models most real decisions better than chess because hidden information and luck prevent complete calculation.); thinking-in-bets-claim-005 (The same decision can produce different outcomes, so good decisions can lose and bad decisions can win.); thinking-in-bets-claim-006 (Replacing categorical right and wrong with probability estimates makes beliefs more accurate and revisable.).",
+      "reasoning_steps": [
+        "Evidence: The section names “resulting” and shows how outcome knowledge substitutes for analysis of the decision process.",
+        "Inference: defines the central process-outcome error.",
+        "Boundary: Resulting is a diagnostic error, not a reason to ignore outcomes during disciplined feedback analysis."
+      ],
+      "concepts": [
+        "Resulting",
+        "Decision outcome",
+        "Hindsight bias"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-004",
+      "canonical_claim": "Poker models most real decisions better than chess because hidden information and luck prevent complete calculation.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The poker/chess contrast identifies hidden cards, opponents, and luck as structural features of real decisions, unlike a fully visible deterministic board."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The game-theory discussion adds strategic opponents and incomplete models to the poker analogy."
+        }
+      ],
+      "qualifications": [
+        "Poker is an analogy for partial information and stochastic outcomes, not a claim that every decision has an adversary or explicit payoff table."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-002",
+      "parent_relationship": "explains why uncertainty is structural rather than temporary",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “explains why uncertainty is structural rather than temporary.” Sibling claims under thinking-in-bets-claim-002 instead address thinking-in-bets-claim-003 (Resulting is the error of judging a decision primarily by whether it happened to work.); thinking-in-bets-claim-005 (The same decision can produce different outcomes, so good decisions can lose and bad decisions can win.); thinking-in-bets-claim-006 (Replacing categorical right and wrong with probability estimates makes beliefs more accurate and revisable.).",
+      "reasoning_steps": [
+        "Evidence: The poker/chess contrast identifies hidden cards, opponents, and luck as structural features of real decisions, unlike a fully visible deterministic board.",
+        "Inference: explains why uncertainty is structural rather than temporary.",
+        "Boundary: Poker is an analogy for partial information and stochastic outcomes, not a claim that every decision has an adversary or explicit payoff table."
+      ],
+      "concepts": [
+        "Hidden information",
+        "Luck"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-005",
+      "canonical_claim": "The same decision can produce different outcomes, so good decisions can lose and bad decisions can win.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source enumerates the four process/outcome combinations, including good-decision losses and bad-decision wins."
+        }
+      ],
+      "qualifications": [
+        "The four combinations establish possibility, not equal frequency or immunity of decision quality from long-run consequences."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-002",
+      "parent_relationship": "states the luck-sensitive consequence of process-outcome separation",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “states the luck-sensitive consequence of process-outcome separation.” Sibling claims under thinking-in-bets-claim-002 instead address thinking-in-bets-claim-003 (Resulting is the error of judging a decision primarily by whether it happened to work.); thinking-in-bets-claim-004 (Poker models most real decisions better than chess because hidden information and luck prevent complete calculation.); thinking-in-bets-claim-006 (Replacing categorical right and wrong with probability estimates makes beliefs more accurate and revisable.).",
+      "reasoning_steps": [
+        "Evidence: The source enumerates the four process/outcome combinations, including good-decision losses and bad-decision wins.",
+        "Inference: states the luck-sensitive consequence of process-outcome separation.",
+        "Boundary: The four combinations establish possibility, not equal frequency or immunity of decision quality from long-run consequences."
+      ],
+      "concepts": [
+        "Uncertainty",
+        "Luck",
+        "Decision quality"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-006",
+      "canonical_claim": "Replacing categorical right and wrong with probability estimates makes beliefs more accurate and revisable.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section replaces binary correctness with calibrated confidence and invites belief updating as new information arrives."
+        }
+      ],
+      "qualifications": [
+        "Probability estimates may be ranges and remain revisable; calibration is not false precision."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-002",
+      "parent_relationship": "turns uncertainty into a practical evaluation standard",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “turns uncertainty into a practical evaluation standard.” Sibling claims under thinking-in-bets-claim-002 instead address thinking-in-bets-claim-003 (Resulting is the error of judging a decision primarily by whether it happened to work.); thinking-in-bets-claim-004 (Poker models most real decisions better than chess because hidden information and luck prevent complete calculation.); thinking-in-bets-claim-005 (The same decision can produce different outcomes, so good decisions can lose and bad decisions can win.).",
+      "reasoning_steps": [
+        "Evidence: The section replaces binary correctness with calibrated confidence and invites belief updating as new information arrives.",
+        "Inference: turns uncertainty into a practical evaluation standard.",
+        "Boundary: Probability estimates may be ranges and remain revisable; calibration is not false precision."
+      ],
+      "concepts": [
+        "Probability",
+        "Calibration"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-007",
+      "canonical_claim": "Every decision is implicitly a bet on which uncertain future will occur.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source treats choosing as staking resources on one future instead of the alternatives, whether or not money or an opponent is present."
+        }
+      ],
+      "qualifications": [
+        "Calling decisions bets does not require money, gambling, or interpersonal competition."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root by recasting choice as a probabilistic commitment",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root by recasting choice as a probabilistic commitment.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-002 (A single outcome does not directly reveal the quality of the decision that produced it.); thinking-in-bets-claim-015 (Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.); thinking-in-bets-claim-017 (Identity and comparison pressures make people explain their own bad outcomes as luck while treating others’ bad outcomes as skill.).",
+      "reasoning_steps": [
+        "Evidence: The source treats choosing as staking resources on one future instead of the alternatives, whether or not money or an opponent is present.",
+        "Inference: supports the root by recasting choice as a probabilistic commitment.",
+        "Boundary: Calling decisions bets does not require money, gambling, or interpersonal competition."
+      ],
+      "concepts": [
+        "Thinking in bets",
+        "Decision quality",
+        "Possible futures"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-008",
+      "canonical_claim": "Most consequential bets are against alternative versions of our own future rather than against another person.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section locates the wager among one person’s mutually exclusive future selves and their forgone alternatives."
+        }
+      ],
+      "qualifications": [
+        "The relevant alternatives must be genuinely available; imagined futures do not all carry equal opportunity cost."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-007",
+      "parent_relationship": "locates the comparison set inside the decision maker’s alternatives",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “locates the comparison set inside the decision maker’s alternatives.” Sibling claims under thinking-in-bets-claim-007 instead address thinking-in-bets-claim-009 (Decision quality cannot exceed the quality of the beliefs used to choose among futures.); thinking-in-bets-claim-010 (Beliefs often form through an accept-first, evaluate-later process, so mere exposure can seed conviction.); thinking-in-bets-claim-011 (Motivated reasoning protects existing beliefs by scrutinizing disconfirming evidence more harshly than confirming evidence.).",
+      "reasoning_steps": [
+        "Evidence: The section locates the wager among one person’s mutually exclusive future selves and their forgone alternatives.",
+        "Inference: locates the comparison set inside the decision maker’s alternatives.",
+        "Boundary: The relevant alternatives must be genuinely available; imagined futures do not all carry equal opportunity cost."
+      ],
+      "concepts": [
+        "Opportunity cost",
+        "Possible futures",
+        "Thinking in bets"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-009",
+      "canonical_claim": "Decision quality cannot exceed the quality of the beliefs used to choose among futures.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source traces the quality of an action back to the beliefs and probability estimates on which it was selected."
+        }
+      ],
+      "qualifications": [
+        "Belief quality constrains but does not wholly determine outcomes because implementation and luck remain."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-007",
+      "parent_relationship": "connects beliefs causally to choice quality",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “connects beliefs causally to choice quality.” Sibling claims under thinking-in-bets-claim-007 instead address thinking-in-bets-claim-008 (Most consequential bets are against alternative versions of our own future rather than against another person.); thinking-in-bets-claim-010 (Beliefs often form through an accept-first, evaluate-later process, so mere exposure can seed conviction.); thinking-in-bets-claim-011 (Motivated reasoning protects existing beliefs by scrutinizing disconfirming evidence more harshly than confirming evidence.).",
+      "reasoning_steps": [
+        "Evidence: The source traces the quality of an action back to the beliefs and probability estimates on which it was selected.",
+        "Inference: connects beliefs causally to choice quality.",
+        "Boundary: Belief quality constrains but does not wholly determine outcomes because implementation and luck remain."
+      ],
+      "concepts": [
+        "Belief",
+        "Decision quality",
+        "Calibration"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-010",
+      "canonical_claim": "Beliefs often form through an accept-first, evaluate-later process, so mere exposure can seed conviction.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section describes the mind’s default sequence as belief first and skeptical evaluation only afterward, making repetition itself consequential."
+        }
+      ],
+      "qualifications": [
+        "Accept-first cognition is a default tendency, not an assertion that deliberate skepticism never occurs."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-007",
+      "parent_relationship": "explains a default mechanism of belief formation",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “explains a default mechanism of belief formation.” Sibling claims under thinking-in-bets-claim-007 instead address thinking-in-bets-claim-008 (Most consequential bets are against alternative versions of our own future rather than against another person.); thinking-in-bets-claim-009 (Decision quality cannot exceed the quality of the beliefs used to choose among futures.); thinking-in-bets-claim-011 (Motivated reasoning protects existing beliefs by scrutinizing disconfirming evidence more harshly than confirming evidence.).",
+      "reasoning_steps": [
+        "Evidence: The section describes the mind’s default sequence as belief first and skeptical evaluation only afterward, making repetition itself consequential.",
+        "Inference: explains a default mechanism of belief formation.",
+        "Boundary: Accept-first cognition is a default tendency, not an assertion that deliberate skepticism never occurs."
+      ],
+      "concepts": [
+        "Belief formation",
+        "Calibration"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-011",
+      "canonical_claim": "Motivated reasoning protects existing beliefs by scrutinizing disconfirming evidence more harshly than confirming evidence.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source contrasts lenient treatment of congenial evidence with aggressive fault-finding against unwelcome evidence."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The Dartmouth–Princeton study demonstrates identity-conditioned perception of the same evidence."
+        }
+      ],
+      "qualifications": [
+        "Motivated reasoning varies with identity, stakes, and context; it is not a claim that every disagreement is dishonest."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-007",
+      "parent_relationship": "explains why beliefs resist correction",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “explains why beliefs resist correction.” Sibling claims under thinking-in-bets-claim-007 instead address thinking-in-bets-claim-008 (Most consequential bets are against alternative versions of our own future rather than against another person.); thinking-in-bets-claim-009 (Decision quality cannot exceed the quality of the beliefs used to choose among futures.); thinking-in-bets-claim-010 (Beliefs often form through an accept-first, evaluate-later process, so mere exposure can seed conviction.).",
+      "reasoning_steps": [
+        "Evidence: The source contrasts lenient treatment of congenial evidence with aggressive fault-finding against unwelcome evidence.",
+        "Inference: explains why beliefs resist correction.",
+        "Boundary: Motivated reasoning varies with identity, stakes, and context; it is not a claim that every disagreement is dishonest."
+      ],
+      "concepts": [
+        "Motivated reasoning",
+        "Belief"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-012",
+      "canonical_claim": "Greater intelligence can strengthen motivated reasoning by supplying more sophisticated defenses of preferred conclusions.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section shows how cognitive ability supplies additional arguments for defending an existing conclusion rather than guaranteeing correction."
+        }
+      ],
+      "qualifications": [
+        "Intelligence can also aid correction when incentives and norms reward accuracy."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-011",
+      "parent_relationship": "qualifies intelligence as an unreliable safeguard against bias",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “qualifies intelligence as an unreliable safeguard against bias.” Sibling claims under thinking-in-bets-claim-011 instead address no competing mechanism.",
+      "reasoning_steps": [
+        "Evidence: The section shows how cognitive ability supplies additional arguments for defending an existing conclusion rather than guaranteeing correction.",
+        "Inference: qualifies intelligence as an unreliable safeguard against bias.",
+        "Boundary: Intelligence can also aid correction when incentives and norms reward accuracy."
+      ],
+      "concepts": [
+        "Motivated reasoning"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-013",
+      "canonical_claim": "Asking “wanna bet?” forces an opinion to reveal its confidence level, stakes, and vulnerability to contrary evidence.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The wager challenge converts a declarative opinion into explicit odds, stakes, and conditions under which the speaker would revise."
+        }
+      ],
+      "qualifications": [
+        "A wager prompt is useful only when stakes and terms clarify the belief rather than intimidate the speaker."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-007",
+      "parent_relationship": "operationalizes belief calibration",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “operationalizes belief calibration.” Sibling claims under thinking-in-bets-claim-007 instead address thinking-in-bets-claim-008 (Most consequential bets are against alternative versions of our own future rather than against another person.); thinking-in-bets-claim-009 (Decision quality cannot exceed the quality of the beliefs used to choose among futures.); thinking-in-bets-claim-010 (Beliefs often form through an accept-first, evaluate-later process, so mere exposure can seed conviction.).",
+      "reasoning_steps": [
+        "Evidence: The wager challenge converts a declarative opinion into explicit odds, stakes, and conditions under which the speaker would revise.",
+        "Inference: operationalizes belief calibration.",
+        "Boundary: A wager prompt is useful only when stakes and terms clarify the belief rather than intimidate the speaker."
+      ],
+      "concepts": [
+        "Wanna bet",
+        "Calibration",
+        "Accountability"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-014",
+      "canonical_claim": "Calibrated confidence uses a graded probability range instead of all-or-nothing certainty.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-008",
+          "locator": "unit-008-chapter-2.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section recommends probability ranges that honestly represent incomplete information instead of false precision or categorical certainty."
+        }
+      ],
+      "qualifications": [
+        "Calibration expresses justified uncertainty; it does not excuse refusing to decide."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-013",
+      "parent_relationship": "specifies the desired form of expressed belief",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “specifies the desired form of expressed belief.” Sibling claims under thinking-in-bets-claim-013 instead address no competing mechanism.",
+      "reasoning_steps": [
+        "Evidence: The section recommends probability ranges that honestly represent incomplete information instead of false precision or categorical certainty.",
+        "Inference: specifies the desired form of expressed belief.",
+        "Boundary: Calibration expresses justified uncertainty; it does not excuse refusing to decide."
+      ],
+      "concepts": [
+        "Calibration",
+        "Probability"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-015",
+      "canonical_claim": "Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The chapter’s first learning-loop diagrams show an outcome feeding the next belief and bet while the prose warns that this signal contains noise."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The SnackWell example shows how observed success can support a mistaken causal story."
+        }
+      ],
+      "qualifications": [
+        "Outcome feedback becomes informative through repeated, contextualized observations, not by being discarded as noise."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root by defining the learning problem",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root by defining the learning problem.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-002 (A single outcome does not directly reveal the quality of the decision that produced it.); thinking-in-bets-claim-007 (Every decision is implicitly a bet on which uncertain future will occur.); thinking-in-bets-claim-017 (Identity and comparison pressures make people explain their own bad outcomes as luck while treating others’ bad outcomes as skill.).",
+      "reasoning_steps": [
+        "Evidence: The chapter’s first learning-loop diagrams show an outcome feeding the next belief and bet while the prose warns that this signal contains noise.",
+        "Inference: supports the root by defining the learning problem.",
+        "Boundary: Outcome feedback becomes informative through repeated, contextualized observations, not by being discarded as noise."
+      ],
+      "concepts": [
+        "Noisy feedback",
+        "Decision outcome"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-016",
+      "canonical_claim": "Learning from results requires an explicit attribution between skill and luck rather than an automatic story.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The second learning loop requires routing an outcome through a luck-versus-skill attribution before updating belief."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section explains why reversing from a single observed outcome to its hidden mixture of causes is underdetermined."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source rejects categorical skill-or-luck attribution and requires a graded estimate of their mixture."
+        }
+      ],
+      "qualifications": [
+        "Skill and luck are often mixed and attribution should remain probabilistic rather than categorical."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-015",
+      "parent_relationship": "specifies the feedback-classification task",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “specifies the feedback-classification task.” Sibling claims under thinking-in-bets-claim-015 instead address no competing mechanism.",
+      "reasoning_steps": [
+        "Evidence: The second learning loop requires routing an outcome through a luck-versus-skill attribution before updating belief.",
+        "Inference: specifies the feedback-classification task.",
+        "Boundary: Skill and luck are often mixed and attribution should remain probabilistic rather than categorical."
+      ],
+      "concepts": [
+        "Skill–luck attribution",
+        "Luck"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-017",
+      "canonical_claim": "Identity and comparison pressures make people explain their own bad outcomes as luck while treating others’ bad outcomes as skill.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source documents the asymmetric habit of crediting personal wins to skill and personal losses to luck, then reversing the attribution for others."
+        }
+      ],
+      "qualifications": [
+        "The asymmetry is a tendency and can be altered through norms and practice."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root by identifying the identity threat that corrupts learning",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root by identifying the identity threat that corrupts learning.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-002 (A single outcome does not directly reveal the quality of the decision that produced it.); thinking-in-bets-claim-007 (Every decision is implicitly a bet on which uncertain future will occur.); thinking-in-bets-claim-015 (Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.).",
+      "reasoning_steps": [
+        "Evidence: The source documents the asymmetric habit of crediting personal wins to skill and personal losses to luck, then reversing the attribution for others.",
+        "Inference: supports the root by identifying the identity threat that corrupts learning.",
+        "Boundary: The asymmetry is a tendency and can be altered through norms and practice."
+      ],
+      "concepts": [
+        "Self-serving bias",
+        "Identity-protective cognition",
+        "Skill–luck attribution"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-018",
+      "canonical_claim": "Other people’s outcomes can threaten identity, turning evidence into status competition instead of shared learning.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section shows that another person’s result changes perceived relative standing, so evidence becomes entangled with identity and status."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The social examples show outcomes being used to update relative standing rather than only causal beliefs."
+        }
+      ],
+      "qualifications": [
+        "Social comparison can motivate learning as well as distort it; the claim targets identity-protective use of evidence."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-017",
+      "parent_relationship": "extends identity-protective attribution into social comparison",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “extends identity-protective attribution into social comparison.” Sibling claims under thinking-in-bets-claim-017 instead address thinking-in-bets-claim-019 (A better learning habit treats favorable and unfavorable outcomes with the same luck-versus-skill protocol.); thinking-in-bets-claim-020 (Making beliefs explicit as bets creates accountability that improves subsequent learning from outcomes.).",
+      "reasoning_steps": [
+        "Evidence: The section shows that another person’s result changes perceived relative standing, so evidence becomes entangled with identity and status.",
+        "Inference: extends identity-protective attribution into social comparison.",
+        "Boundary: Social comparison can motivate learning as well as distort it; the claim targets identity-protective use of evidence."
+      ],
+      "concepts": [
+        "Identity-protective cognition",
+        "Social comparison"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-019",
+      "canonical_claim": "A better learning habit treats favorable and unfavorable outcomes with the same luck-versus-skill protocol.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The proposed replacement is a repeatable, symmetric fielding routine applied to wins and losses, self and others."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The closing practice demonstrates deliberate symmetric attribution under emotional pressure."
+        }
+      ],
+      "qualifications": [
+        "A protocol improves the chance of fair attribution but does not make any single classification infallible."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-017",
+      "parent_relationship": "replaces self-serving attribution with a symmetrical practice",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “replaces self-serving attribution with a symmetrical practice.” Sibling claims under thinking-in-bets-claim-017 instead address thinking-in-bets-claim-018 (Other people’s outcomes can threaten identity, turning evidence into status competition instead of shared learning.); thinking-in-bets-claim-020 (Making beliefs explicit as bets creates accountability that improves subsequent learning from outcomes.).",
+      "reasoning_steps": [
+        "Evidence: The proposed replacement is a repeatable, symmetric fielding routine applied to wins and losses, self and others.",
+        "Inference: replaces self-serving attribution with a symmetrical practice.",
+        "Boundary: A protocol improves the chance of fair attribution but does not make any single classification infallible."
+      ],
+      "concepts": [
+        "Habit loop",
+        "Skill–luck attribution",
+        "Luck"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-020",
+      "canonical_claim": "Making beliefs explicit as bets creates accountability that improves subsequent learning from outcomes.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-009",
+          "locator": "unit-009-chapter-3.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "Making the belief and wager explicit before the result creates a record against which later learning can be checked."
+        }
+      ],
+      "qualifications": [
+        "Recorded bets create accountability only if the record is revisited honestly after outcomes arrive."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-017",
+      "parent_relationship": "connects explicit prediction to learning discipline",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “connects explicit prediction to learning discipline.” Sibling claims under thinking-in-bets-claim-017 instead address thinking-in-bets-claim-018 (Other people’s outcomes can threaten identity, turning evidence into status competition instead of shared learning.); thinking-in-bets-claim-019 (A better learning habit treats favorable and unfavorable outcomes with the same luck-versus-skill protocol.).",
+      "reasoning_steps": [
+        "Evidence: Making the belief and wager explicit before the result creates a record against which later learning can be checked.",
+        "Inference: connects explicit prediction to learning discipline.",
+        "Boundary: Recorded bets create accountability only if the record is revisited honestly after outcomes arrive."
+      ],
+      "concepts": [
+        "Accountability",
+        "Thinking in bets",
+        "Noisy feedback"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-021",
+      "canonical_claim": "Individual truth-seeking is structurally weak because the same mind generates a belief and judges its evidence.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source argues that self-audit is limited because the same biased mind both produces and evaluates the belief."
+        }
+      ],
+      "qualifications": [
+        "Groups introduce their own biases; social correction works only under truth-seeking norms."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root by motivating a corrective social system",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root by motivating a corrective social system.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-002 (A single outcome does not directly reveal the quality of the decision that produced it.); thinking-in-bets-claim-007 (Every decision is implicitly a bet on which uncertain future will occur.); thinking-in-bets-claim-015 (Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.).",
+      "reasoning_steps": [
+        "Evidence: The source argues that self-audit is limited because the same biased mind both produces and evaluates the belief.",
+        "Inference: supports the root by motivating a corrective social system.",
+        "Boundary: Groups introduce their own biases; social correction works only under truth-seeking norms."
+      ],
+      "concepts": [
+        "Accuracy norm",
+        "Bias blind spot",
+        "Accountability"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-022",
+      "canonical_claim": "A group improves reasoning only when its norms reward accuracy rather than agreement or reassurance.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section distinguishes accuracy-seeking groups from groups organized around confirmation, belonging, or comfort."
+        }
+      ],
+      "qualifications": [
+        "Agreement and reassurance may be valuable for other purposes, but they are not substitutes for accuracy norms."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-021",
+      "parent_relationship": "defines the condition under which groups correct bias",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “defines the condition under which groups correct bias.” Sibling claims under thinking-in-bets-claim-021 instead address thinking-in-bets-claim-023 (Accountability improves reasoning when members must explain their process to people who value accuracy.); thinking-in-bets-claim-024 (Viewpoint diversity exposes assumptions and evidence that a homogeneous group is unlikely to notice.); thinking-in-bets-claim-026 (Truth-seeking groups must positively reward dissent or confirmatory drift will gradually silence it.).",
+      "reasoning_steps": [
+        "Evidence: The section distinguishes accuracy-seeking groups from groups organized around confirmation, belonging, or comfort.",
+        "Inference: defines the condition under which groups correct bias.",
+        "Boundary: Agreement and reassurance may be valuable for other purposes, but they are not substitutes for accuracy norms."
+      ],
+      "concepts": [
+        "Accuracy norm",
+        "Group drift"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-023",
+      "canonical_claim": "Accountability improves reasoning when members must explain their process to people who value accuracy.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The accountability examples show process improving when a person expects to explain reasoning to an accuracy-valuing audience."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The White Castles accountability example isolates anticipation of explanation as the mechanism."
+        }
+      ],
+      "qualifications": [
+        "Accountability can worsen reasoning when the audience rewards conformity, status, or a predetermined answer."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-021",
+      "parent_relationship": "identifies the group’s corrective mechanism",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “identifies the group’s corrective mechanism.” Sibling claims under thinking-in-bets-claim-021 instead address thinking-in-bets-claim-022 (A group improves reasoning only when its norms reward accuracy rather than agreement or reassurance.); thinking-in-bets-claim-024 (Viewpoint diversity exposes assumptions and evidence that a homogeneous group is unlikely to notice.); thinking-in-bets-claim-026 (Truth-seeking groups must positively reward dissent or confirmatory drift will gradually silence it.).",
+      "reasoning_steps": [
+        "Evidence: The accountability examples show process improving when a person expects to explain reasoning to an accuracy-valuing audience.",
+        "Inference: identifies the group’s corrective mechanism.",
+        "Boundary: Accountability can worsen reasoning when the audience rewards conformity, status, or a predetermined answer."
+      ],
+      "concepts": [
+        "Accountability",
+        "Accuracy norm",
+        "Decision quality"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-024",
+      "canonical_claim": "Viewpoint diversity exposes assumptions and evidence that a homogeneous group is unlikely to notice.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source explains that genuinely different perspectives expose omitted evidence and unstated assumptions unavailable to a homogeneous group."
+        }
+      ],
+      "qualifications": [
+        "Difference alone is insufficient; members must share evidence and engage one another’s reasons."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-021",
+      "parent_relationship": "adds informational diversity to accountability",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “adds informational diversity to accountability.” Sibling claims under thinking-in-bets-claim-021 instead address thinking-in-bets-claim-022 (A group improves reasoning only when its norms reward accuracy rather than agreement or reassurance.); thinking-in-bets-claim-023 (Accountability improves reasoning when members must explain their process to people who value accuracy.); thinking-in-bets-claim-026 (Truth-seeking groups must positively reward dissent or confirmatory drift will gradually silence it.).",
+      "reasoning_steps": [
+        "Evidence: The source explains that genuinely different perspectives expose omitted evidence and unstated assumptions unavailable to a homogeneous group.",
+        "Inference: adds informational diversity to accountability.",
+        "Boundary: Difference alone is insufficient; members must share evidence and engage one another’s reasons."
+      ],
+      "concepts": [
+        "Viewpoint diversity",
+        "Bias blind spot",
+        "Dissent"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-025",
+      "canonical_claim": "Groups can drift toward greater uniformity through social reinforcement even when their members began diverse.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The federal-judge evidence shows deliberating groups moving toward more extreme, uniform positions despite starting differences."
+        }
+      ],
+      "qualifications": [
+        "Drift is a risk, not an inevitable result of every deliberating group."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-024",
+      "parent_relationship": "qualifies diversity as a condition that must be maintained",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “qualifies diversity as a condition that must be maintained.” Sibling claims under thinking-in-bets-claim-024 instead address no competing mechanism.",
+      "reasoning_steps": [
+        "Evidence: The federal-judge evidence shows deliberating groups moving toward more extreme, uniform positions despite starting differences.",
+        "Inference: qualifies diversity as a condition that must be maintained.",
+        "Boundary: Drift is a risk, not an inevitable result of every deliberating group."
+      ],
+      "concepts": [
+        "Group drift",
+        "Viewpoint diversity"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-026",
+      "canonical_claim": "Truth-seeking groups must positively reward dissent or confirmatory drift will gradually silence it.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The Heterodox Academy discussion shows dissent must receive an explicit institutional reward or confirmation pressure will suppress it."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-010",
+          "locator": "unit-010-chapter-4.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "Scientific exchange supplies the institutional model for rewarding challenge and revision."
+        }
+      ],
+      "qualifications": [
+        "Dissent should be evidence-responsive and accountable, not rewarded as performative contrarianism."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-021",
+      "parent_relationship": "states the institutional safeguard against group convergence",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “states the institutional safeguard against group convergence.” Sibling claims under thinking-in-bets-claim-021 instead address thinking-in-bets-claim-022 (A group improves reasoning only when its norms reward accuracy rather than agreement or reassurance.); thinking-in-bets-claim-023 (Accountability improves reasoning when members must explain their process to people who value accuracy.); thinking-in-bets-claim-024 (Viewpoint diversity exposes assumptions and evidence that a homogeneous group is unlikely to notice.).",
+      "reasoning_steps": [
+        "Evidence: The Heterodox Academy discussion shows dissent must receive an explicit institutional reward or confirmation pressure will suppress it.",
+        "Inference: states the institutional safeguard against group convergence.",
+        "Boundary: Dissent should be evidence-responsive and accountable, not rewarded as performative contrarianism."
+      ],
+      "concepts": [
+        "Dissent",
+        "Group drift",
+        "Accuracy norm"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-027",
+      "canonical_claim": "Knowledge improves when evidence, methods, and reasoning are treated as communal resources open to scrutiny.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-011",
+          "locator": "unit-011-chapter-5.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The communalism discussion requires data, methods, and reasoning to be shared so others can inspect and build on them."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-011",
+          "locator": "unit-011-chapter-5.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The opening names communalism, universalism, disinterestedness, and organized skepticism and situates the four Mertonian norms as a linked system."
+        }
+      ],
+      "qualifications": [
+        "Communalism concerns access to knowledge work; it does not erase privacy, consent, or legitimate confidentiality."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root through the first CUDOS norm",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root through the first CUDOS norm.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-002 (A single outcome does not directly reveal the quality of the decision that produced it.); thinking-in-bets-claim-007 (Every decision is implicitly a bet on which uncertain future will occur.); thinking-in-bets-claim-015 (Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.).",
+      "reasoning_steps": [
+        "Evidence: The communalism discussion requires data, methods, and reasoning to be shared so others can inspect and build on them.",
+        "Inference: supports the root through the first CUDOS norm.",
+        "Boundary: Communalism concerns access to knowledge work; it does not erase privacy, consent, or legitimate confidentiality."
+      ],
+      "concepts": [
+        "CUDOS",
+        "Communalism"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-028",
+      "canonical_claim": "Universalism evaluates a claim by shared standards rather than by the identity or status of its messenger.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-011",
+          "locator": "unit-011-chapter-5.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "Universalism is defined through judging the content of evidence by common standards rather than accepting or rejecting it by source identity."
+        }
+      ],
+      "qualifications": [
+        "Shared standards themselves require scrutiny and must not become a disguise for inherited status."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-027",
+      "parent_relationship": "specifies source-independent evaluation",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “specifies source-independent evaluation.” Sibling claims under thinking-in-bets-claim-027 instead address thinking-in-bets-claim-029 (Disinterestedness manages conflicts of interest by surfacing incentives rather than pretending people have none.); thinking-in-bets-claim-030 (Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and continued membership in the inquiry.); thinking-in-bets-claim-031 (Communicating uncertainty outside a truth-seeking group works better when agreement is established before correction and the message avoids identity threat.).",
+      "reasoning_steps": [
+        "Evidence: Universalism is defined through judging the content of evidence by common standards rather than accepting or rejecting it by source identity.",
+        "Inference: specifies source-independent evaluation.",
+        "Boundary: Shared standards themselves require scrutiny and must not become a disguise for inherited status."
+      ],
+      "concepts": [
+        "Universalism"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-029",
+      "canonical_claim": "Disinterestedness manages conflicts of interest by surfacing incentives rather than pretending people have none.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-011",
+          "locator": "unit-011-chapter-5.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The source treats incentives and conflicts as unavoidable inputs to disclose and manage, not impurities that can simply be denied."
+        }
+      ],
+      "qualifications": [
+        "Disclosure and management reduce distortion but do not make incentives disappear."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-027",
+      "parent_relationship": "adds incentive awareness to communal truth-seeking",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “adds incentive awareness to communal truth-seeking.” Sibling claims under thinking-in-bets-claim-027 instead address thinking-in-bets-claim-028 (Universalism evaluates a claim by shared standards rather than by the identity or status of its messenger.); thinking-in-bets-claim-030 (Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and continued membership in the inquiry.); thinking-in-bets-claim-031 (Communicating uncertainty outside a truth-seeking group works better when agreement is established before correction and the message avoids identity threat.).",
+      "reasoning_steps": [
+        "Evidence: The source treats incentives and conflicts as unavoidable inputs to disclose and manage, not impurities that can simply be denied.",
+        "Inference: adds incentive awareness to communal truth-seeking.",
+        "Boundary: Disclosure and management reduce distortion but do not make incentives disappear."
+      ],
+      "concepts": [
+        "Disinterestedness"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-030",
+      "canonical_claim": "Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and continued membership in the inquiry.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-011",
+          "locator": "unit-011-chapter-5.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "Organized skepticism is presented as reason-giving challenge among continuing collaborators, which distinguishes it from reflexive contrarianism."
+        }
+      ],
+      "qualifications": [
+        "Skepticism remains organized only while criticism supplies reasons and accepts reciprocal examination."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-027",
+      "parent_relationship": "defines dissent as an accountable practice rather than reflexive negation",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “defines dissent as an accountable practice rather than reflexive negation.” Sibling claims under thinking-in-bets-claim-027 instead address thinking-in-bets-claim-028 (Universalism evaluates a claim by shared standards rather than by the identity or status of its messenger.); thinking-in-bets-claim-029 (Disinterestedness manages conflicts of interest by surfacing incentives rather than pretending people have none.); thinking-in-bets-claim-031 (Communicating uncertainty outside a truth-seeking group works better when agreement is established before correction and the message avoids identity threat.).",
+      "reasoning_steps": [
+        "Evidence: Organized skepticism is presented as reason-giving challenge among continuing collaborators, which distinguishes it from reflexive contrarianism.",
+        "Inference: defines dissent as an accountable practice rather than reflexive negation.",
+        "Boundary: Skepticism remains organized only while criticism supplies reasons and accepts reciprocal examination."
+      ],
+      "concepts": [
+        "Organized skepticism",
+        "Dissent"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-031",
+      "canonical_claim": "Communicating uncertainty outside a truth-seeking group works better when agreement is established before correction and the message avoids identity threat.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-011",
+          "locator": "unit-011-chapter-5.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The external-communication section sequences agreement before correction and reduces identity threat so uncertainty can be heard."
+        }
+      ],
+      "qualifications": [
+        "Reducing identity threat supports communication but cannot guarantee persuasion."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-027",
+      "parent_relationship": "adapts internal skepticism to external communication",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “adapts internal skepticism to external communication.” Sibling claims under thinking-in-bets-claim-027 instead address thinking-in-bets-claim-028 (Universalism evaluates a claim by shared standards rather than by the identity or status of its messenger.); thinking-in-bets-claim-029 (Disinterestedness manages conflicts of interest by surfacing incentives rather than pretending people have none.); thinking-in-bets-claim-030 (Organized skepticism makes criticism constructive by requiring reasons, reciprocity, and continued membership in the inquiry.).",
+      "reasoning_steps": [
+        "Evidence: The external-communication section sequences agreement before correction and reduces identity threat so uncertainty can be heard.",
+        "Inference: adapts internal skepticism to external communication.",
+        "Boundary: Reducing identity threat supports communication but cannot guarantee persuasion."
+      ],
+      "concepts": [
+        "Non-confrontational dissent",
+        "Identity-protective cognition",
+        "Uncertainty"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-032",
+      "canonical_claim": "Mental time travel improves decisions by letting the present self consult future consequences and past commitments before acting.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The chapter frames deliberation as contact among present, past, and future selves before the present self commits."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The present-self/future-self conflict supplies the everyday mechanism for mental time travel."
+        }
+      ],
+      "qualifications": [
+        "Mental simulation aids preparation; imagined futures are not observations of what will occur."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-001",
+      "parent_relationship": "supports the root by adding temporal perspective to choice",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “supports the root by adding temporal perspective to choice.” Sibling claims under thinking-in-bets-claim-001 instead address thinking-in-bets-claim-002 (A single outcome does not directly reveal the quality of the decision that produced it.); thinking-in-bets-claim-007 (Every decision is implicitly a bet on which uncertain future will occur.); thinking-in-bets-claim-015 (Outcomes are feedback, but each observation is a noisy mixture of decision quality and luck.).",
+      "reasoning_steps": [
+        "Evidence: The chapter frames deliberation as contact among present, past, and future selves before the present self commits.",
+        "Inference: supports the root by adding temporal perspective to choice.",
+        "Boundary: Mental simulation aids preparation; imagined futures are not observations of what will occur."
+      ],
+      "concepts": [
+        "Mental time travel",
+        "Decision quality"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-033",
+      "canonical_claim": "Moving anticipated regret before a decision can convert a future emotional cost into present information.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The section brings anticipated regret forward so it can affect the decision rather than merely punish the decision maker afterward."
+        }
+      ],
+      "qualifications": [
+        "Anticipated regret is one input among many and should not become generalized loss aversion."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-032",
+      "parent_relationship": "uses prospective emotion as a decision input",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “uses prospective emotion as a decision input.” Sibling claims under thinking-in-bets-claim-032 instead address thinking-in-bets-claim-034 (Precommitment binds future selves against predictable temptation, tilt, and short-term preference shifts.); thinking-in-bets-claim-035 (Scenario planning maps multiple branches, assigns probabilities, and prepares responses instead of forecasting one privileged future.); thinking-in-bets-claim-039 (Widening the time window around an outcome reduces recency-driven emotion and reveals whether a setback is a moment, a trend, or an enduring change.).",
+      "reasoning_steps": [
+        "Evidence: The section brings anticipated regret forward so it can affect the decision rather than merely punish the decision maker afterward.",
+        "Inference: uses prospective emotion as a decision input.",
+        "Boundary: Anticipated regret is one input among many and should not become generalized loss aversion."
+      ],
+      "concepts": [
+        "Prospective regret",
+        "Precommitment"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-034",
+      "canonical_claim": "Precommitment binds future selves against predictable temptation, tilt, and short-term preference shifts.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The Ulysses examples convert a forecast of future temptation into a present constraint on future action."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The swear-jar example shows a concrete present commitment designed around a predictable future lapse."
+        }
+      ],
+      "qualifications": [
+        "Precommitment should target predictable failure modes without blocking legitimate response to new information."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-032",
+      "parent_relationship": "turns foreknowledge of future weakness into a constraint",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “turns foreknowledge of future weakness into a constraint.” Sibling claims under thinking-in-bets-claim-032 instead address thinking-in-bets-claim-033 (Moving anticipated regret before a decision can convert a future emotional cost into present information.); thinking-in-bets-claim-035 (Scenario planning maps multiple branches, assigns probabilities, and prepares responses instead of forecasting one privileged future.); thinking-in-bets-claim-039 (Widening the time window around an outcome reduces recency-driven emotion and reveals whether a setback is a moment, a trend, or an enduring change.).",
+      "reasoning_steps": [
+        "Evidence: The Ulysses examples convert a forecast of future temptation into a present constraint on future action.",
+        "Inference: turns foreknowledge of future weakness into a constraint.",
+        "Boundary: Precommitment should target predictable failure modes without blocking legitimate response to new information."
+      ],
+      "concepts": [
+        "Precommitment",
+        "Tilt"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-035",
+      "canonical_claim": "Scenario planning maps multiple branches, assigns probabilities, and prepares responses instead of forecasting one privileged future.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The scenario-planning sequence branches one belief and bet into multiple named futures, adds probabilities, and prepares contingent responses."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The reconnaissance section motivates mapping a range of futures before the formal scenario-planning procedure."
+        }
+      ],
+      "qualifications": [
+        "Scenario branches are selective models whose probabilities and contingencies require updating."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-032",
+      "parent_relationship": "operationalizes prospective uncertainty",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “operationalizes prospective uncertainty.” Sibling claims under thinking-in-bets-claim-032 instead address thinking-in-bets-claim-033 (Moving anticipated regret before a decision can convert a future emotional cost into present information.); thinking-in-bets-claim-034 (Precommitment binds future selves against predictable temptation, tilt, and short-term preference shifts.); thinking-in-bets-claim-039 (Widening the time window around an outcome reduces recency-driven emotion and reveals whether a setback is a moment, a trend, or an enduring change.).",
+      "reasoning_steps": [
+        "Evidence: The scenario-planning sequence branches one belief and bet into multiple named futures, adds probabilities, and prepares contingent responses.",
+        "Inference: operationalizes prospective uncertainty.",
+        "Boundary: Scenario branches are selective models whose probabilities and contingencies require updating."
+      ],
+      "concepts": [
+        "Scenario planning",
+        "Possible futures",
+        "Probability"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-036",
+      "canonical_claim": "Backcasting works backward from success while a premortem works backward from failure, together revealing prerequisites and failure modes.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The backcasting and premortem sections separately work backward from success and failure, revealing prerequisites and threats that forward prediction misses."
+        },
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The premortem section assumes failure and works backward through its possible causes, supplying the negative-future method paired with backcasting."
+        }
+      ],
+      "qualifications": [
+        "Backcasting and premortems reveal different blind spots and neither proves that success or failure will occur."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-035",
+      "parent_relationship": "pairs positive and negative prospective analysis",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “pairs positive and negative prospective analysis.” Sibling claims under thinking-in-bets-claim-035 instead address thinking-in-bets-claim-037 (Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise prunes away futures that had been genuinely possible.).",
+      "reasoning_steps": [
+        "Evidence: The backcasting and premortem sections separately work backward from success and failure, revealing prerequisites and threats that forward prediction misses.",
+        "Inference: pairs positive and negative prospective analysis.",
+        "Boundary: Backcasting and premortems reveal different blind spots and neither proves that success or failure will occur."
+      ],
+      "concepts": [
+        "Backcasting",
+        "Premortem"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-037",
+      "canonical_claim": "Preserving unchosen branches in a decision tree resists hindsight bias, which otherwise prunes away futures that had been genuinely possible.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The dendrology section retains the branches visible before the outcome and contrasts them with hindsight’s single surviving path."
+        }
+      ],
+      "qualifications": [
+        "Preserving prior branches corrects hindsight but does not imply all branches were equally probable."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-035",
+      "parent_relationship": "protects the original uncertainty after outcomes become known",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “protects the original uncertainty after outcomes become known.” Sibling claims under thinking-in-bets-claim-035 instead address thinking-in-bets-claim-036 (Backcasting works backward from success while a premortem works backward from failure, together revealing prerequisites and failure modes.).",
+      "reasoning_steps": [
+        "Evidence: The dendrology section retains the branches visible before the outcome and contrasts them with hindsight’s single surviving path.",
+        "Inference: protects the original uncertainty after outcomes become known.",
+        "Boundary: Preserving prior branches corrects hindsight but does not imply all branches were equally probable."
+      ],
+      "concepts": [
+        "Decision tree",
+        "Hindsight bias",
+        "Possible futures"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-038",
+      "canonical_claim": "Because automatic cognition cannot simply be switched off by knowing a bias, better decisions require practiced habits and external structures that interrupt predictable errors.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-007",
+          "locator": "unit-007-chapter-1.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The Müller-Lyer sequence shows that explicit knowledge of equal line length does not stop automatic perception; the surrounding text therefore turns to habits and safeguards."
+        }
+      ],
+      "qualifications": [
+        "Automatic cognition remains useful and fast; the claim concerns predictable cases where awareness alone fails to correct error."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-002",
+      "parent_relationship": "adds the cognitive mechanism and practical workaround behind process discipline",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “adds the cognitive mechanism and practical workaround behind process discipline.” Sibling claims under thinking-in-bets-claim-002 instead address thinking-in-bets-claim-003 (Resulting is the error of judging a decision primarily by whether it happened to work.); thinking-in-bets-claim-004 (Poker models most real decisions better than chess because hidden information and luck prevent complete calculation.); thinking-in-bets-claim-005 (The same decision can produce different outcomes, so good decisions can lose and bad decisions can win.).",
+      "reasoning_steps": [
+        "Evidence: The Müller-Lyer sequence shows that explicit knowledge of equal line length does not stop automatic perception; the surrounding text therefore turns to habits and safeguards.",
+        "Inference: adds the cognitive mechanism and practical workaround behind process discipline.",
+        "Boundary: Automatic cognition remains useful and fast; the claim concerns predictable cases where awareness alone fails to correct error."
+      ],
+      "concepts": [
+        "Decision quality",
+        "Bias blind spot",
+        "Habit loop"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    },
+    {
+      "claim_id": "thinking-in-bets-claim-039",
+      "canonical_claim": "Widening the time window around an outcome reduces recency-driven emotion and reveals whether a setback is a moment, a trend, or an enduring change.",
+      "evidence": [
+        {
+          "source_unit_id": "thinking-in-bets-unit-012",
+          "locator": "unit-012-chapter-6.md: complete unit",
+          "evidence_kind": "private-textual-anchor",
+          "semantic_support": "The three Berkshire charts hold the underlying investment constant while changing the time window, demonstrating how zoom changes the apparent meaning and emotional force of the same history."
+        }
+      ],
+      "qualifications": [
+        "Zooming out can hide meaningful recent change, so the time window must match the decision horizon."
+      ],
+      "parent_claim_id": "thinking-in-bets-claim-032",
+      "parent_relationship": "adds temporal zoom as a mechanism for regulating short-term reaction",
+      "distinction_from_neighbors": "Its reviewed parent relationship is “adds temporal zoom as a mechanism for regulating short-term reaction.” Sibling claims under thinking-in-bets-claim-032 instead address thinking-in-bets-claim-033 (Moving anticipated regret before a decision can convert a future emotional cost into present information.); thinking-in-bets-claim-034 (Precommitment binds future selves against predictable temptation, tilt, and short-term preference shifts.); thinking-in-bets-claim-035 (Scenario planning maps multiple branches, assigns probabilities, and prepares responses instead of forecasting one privileged future.).",
+      "reasoning_steps": [
+        "Evidence: The three Berkshire charts hold the underlying investment constant while changing the time window, demonstrating how zoom changes the apparent meaning and emotional force of the same history.",
+        "Inference: adds temporal zoom as a mechanism for regulating short-term reaction.",
+        "Boundary: Zooming out can hide meaningful recent change, so the time window must match the decision horizon."
+      ],
+      "concepts": [
+        "Temporal zoom",
+        "Tilt",
+        "Mental time travel"
+      ],
+      "disposition": "accepted",
+      "editorial_form_review": {
+        "candidate_shape": "claim",
+        "disposition": "accepted",
+        "rationale": "Contestable explanatory proposition with source-bound mechanism, explicit boundary, and a checked parent edge."
+      },
+      "independent_review_outcome": {
+        "status": "approved",
+        "reviewer": {
+          "identity": "Remy",
+          "role": "independent human editorial reviewer"
+        },
+        "reviewed_at": "2026-08-11T17:21:43.341Z",
+        "rationale": "The project-authorized bounded review found no unresolved material defect."
+      }
+    }
+  ],
+  "semantic_distinctness_review": {
+    "status": "approved",
+    "reviewer": {
+      "identity": "Remy",
+      "role": "independent human editorial reviewer"
+    },
+    "reviewed_at": "2026-08-11T17:26:53.690Z",
+    "method": "human_editorial_review",
+    "accepted_claims": 39,
+    "independent_review_status": "approved_non_lead_gap_review",
+    "rationale": "The project-authorized bounded review found no unresolved material coverage, evidence, graph, rights, privacy, or navigation defect."
+  }
+}

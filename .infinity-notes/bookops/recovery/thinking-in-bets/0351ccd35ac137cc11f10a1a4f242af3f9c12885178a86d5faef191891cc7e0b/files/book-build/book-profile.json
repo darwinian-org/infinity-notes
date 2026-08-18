@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "presentation_id": "thinking-in-bets",
+  "source_fingerprint": "bf62d3d29643e9b8bc74480c9e9416d8bb360447c9dc145171f5742c79d44699",
+  "source_manifest_sha256": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+  "source_scale": {
+    "classification": "Standard full-length decision-making work with six sustained chapters, a compact introduction, extensive notes, and nine argument-essential diagrams.",
+    "substantive_unit_count": 7,
+    "word_count": 81592
+  },
+  "adaptive_depth_rationale": "The independently reviewed source supports 39 distinct explanatory claims under seven major branches. Review added automatic-cognition safeguards and temporal zoom while rejecting anecdotes, headings, generic game examples, and note fragments as standalone threads.",
+  "thread_planning_band": {
+    "minimum": 32,
+    "maximum": 42,
+    "planned": 39,
+    "basis": "Standard full-length work with seven intellectual units, 81,592 words, and 14 private visual candidates."
+  },
+  "thread_exception": null,
+  "welcome_path_minimum": 7,
+  "welcome_path_proposals": [
+    {
+      "thread_id": "thinking-in-bets-thread-001",
+      "purpose": "Begin with the full decision framework: process, probabilistic belief, social truth-seeking, and mental time travel.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Synthesis entrance begins from the whole-book coordination of four disciplines rather than any one chapter mechanism."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-002",
+      "purpose": "Enter through resulting to learn why a favorable outcome cannot certify the decision that produced it.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-007",
+      "purpose": "Enter through beliefs as bets to convert certainty into explicit, revisable confidence.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-015",
+      "purpose": "Enter through noisy feedback to distinguish skill from luck without inventing a self-protective story.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-017",
+      "purpose": "Enter through identity and habit to understand why symmetric attribution practices matter.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-021",
+      "purpose": "Enter through the buddy system to see how accountability and viewpoint diversity correct individual blind spots.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-027",
+      "purpose": "Enter through CUDOS and constructive dissent to design norms for shared inquiry.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    },
+    {
+      "thread_id": "thinking-in-bets-thread-032",
+      "purpose": "Enter through mental time travel to use temporal zoom, precommitment, scenarios, backcasting, and premortems before outcomes arrive.",
+      "independent_review": {
+        "status": "approved-distinct-entrance",
+        "reviewer": {
+          "identity": "Codex independent Thinking in Bets gap reviewer",
+          "role": "non-lead source, concept, hierarchy, Welcome-path, and visual-evidence reviewer"
+        },
+        "reviewed_at": "2026-08-04T18:40:00.000Z",
+        "rationale": "Branch entrance presents a different governing problem, mechanism, and source chapter from the other seven paths."
+      }
+    }
+  ],
+  "visual_obligations": {
+    "status": "independently-reviewed-private-inventory-complete",
+    "private_candidates": 14,
+    "argument_essential_candidates": 9,
+    "contextual_candidates": 5,
+    "private_image_source_manifest_sha256": "4031c9b76e95dacd411037eace348b143e191588af5de9cc8073096386696b2b",
+    "publication_status": "blocked-pending-scope-specific-authorization",
+    "obligation": "Every essential candidate requires either approved source-visual publication or an independently reviewed, rights-cleared textual/formal substitute preserving its actual labels, axes, direction, sequence, and comparison."
+  },
+  "formal_content_obligations": [
+    "Preserve probability ranges and the distinction between decision quality and realized outcome.",
+    "Preserve the two-stage Müller-Lyer sequence, directional learning loops, three time-horizon charts, and scenario-tree relations in semantic text or approved diagrams.",
+    "Preserve qualifications around luck, incentives, identity, group norms, automatic cognition, temporal horizon, and hindsight rather than presenting a guarantee of good outcomes."
+  ],
+  "primary_shelf_proposal": {
+    "status": "lead-proposed-pending-editorial-curation-approval",
+    "shelf": "How Do We Make Better Decisions?",
+    "rationale": "The book directly develops methods for choosing, learning, collaborating, and preparing under uncertainty."
+  },
+  "editorial_approval": {
+    "status": "approved",
+    "reviewer": {
+      "identity": "Project owner",
+      "role": "human lead editor"
+    },
+    "reviewed_at": "2026-08-11T17:49:31.438Z",
+    "rationale": "The project-authorized bounded review found no unresolved material coverage, evidence, graph, rights, privacy, or navigation defect in the reviewed artifact set after decoder remediation.",
+    "reviewed_artifact_hashes": {
+      "source_manifest": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+      "source_unit_map": "a38034a853c76dabdeefe1698b4f1a181326b3bbb77f6e29ab223fb80b51803d",
+      "coverage_ledger": "1ead5436ba48078dd794038eb92cda11d240dad7979b400d928b21d007d101df",
+      "claim_ledger": "00798d492ce97fa33446327d886f02b5cf66e505c57a79a27e2b66ba995f237d",
+      "thread_skeleton": "efb7537eb2370a8b9fb00c0272e334079c0e1fd5057c7c9ef7f2263999511e2c",
+      "visual_inventory": "13aac18ca8da3b125b82f1f93f14b39f04ee44f0a48dceb07d9a906b4ce66a76",
+      "image_manifest": "f0c8180ea09bfaaafe8c0c3b4dccaa10968898d6ea4a56b614a1a8a7b7164e53",
+      "profile_fingerprint": "780a93e8a61c1d5593b3389015850e1ceffcf08beaa5087ad60881c8a6d7dece"
+    }
+  },
+  "independent_approval": {
+    "status": "approved",
+    "reviewer": {
+      "identity": "Remy",
+      "role": "independent human editorial reviewer"
+    },
+    "reviewed_at": "2026-08-11T17:49:31.438Z",
+    "rationale": "The project-authorized bounded review found no unresolved material coverage, evidence, graph, rights, privacy, or navigation defect in the reviewed artifact set after decoder remediation.",
+    "reviewed_artifact_hashes": {
+      "source_manifest": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+      "source_unit_map": "a38034a853c76dabdeefe1698b4f1a181326b3bbb77f6e29ab223fb80b51803d",
+      "coverage_ledger": "1ead5436ba48078dd794038eb92cda11d240dad7979b400d928b21d007d101df",
+      "claim_ledger": "00798d492ce97fa33446327d886f02b5cf66e505c57a79a27e2b66ba995f237d",
+      "thread_skeleton": "efb7537eb2370a8b9fb00c0272e334079c0e1fd5057c7c9ef7f2263999511e2c",
+      "visual_inventory": "13aac18ca8da3b125b82f1f93f14b39f04ee44f0a48dceb07d9a906b4ce66a76",
+      "image_manifest": "f0c8180ea09bfaaafe8c0c3b4dccaa10968898d6ea4a56b614a1a8a7b7164e53",
+      "profile_fingerprint": "780a93e8a61c1d5593b3389015850e1ceffcf08beaa5087ad60881c8a6d7dece"
+    }
+  },
+  "generated_at": "2026-08-04T10:20:00.000Z",
+  "profile_fingerprint": "780a93e8a61c1d5593b3389015850e1ceffcf08beaa5087ad60881c8a6d7dece",
+  "image_manifest_sha256": "f0c8180ea09bfaaafe8c0c3b4dccaa10968898d6ea4a56b614a1a8a7b7164e53"
+}

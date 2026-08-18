@@ -58,7 +58,7 @@ describe("herdr contract", () => {
 
   it("rejects malformed and incomplete snapshots", () => {
     expect(() => parseSnapshot("{not json")).toThrow(/not valid JSON/);
-    expect(() => parseSnapshot(JSON.stringify({server_version: "0.8.0"}))).toThrow(/missing required fields/);
+    expect(() => parseSnapshot(JSON.stringify({server_version: "0.8.0"}))).toThrow(/unsupported herdr protocol/);
   });
 });
 

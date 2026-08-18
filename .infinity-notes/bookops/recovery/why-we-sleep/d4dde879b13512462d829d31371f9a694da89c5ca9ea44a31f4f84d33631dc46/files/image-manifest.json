@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "asset_root": "/Users/pureicis/dev/infinity-notes/examples/why-we-sleep/assets",
+  "aggregate_sha256": "04823e09624f50bb485a135f3649fad7b8f770834b19e18c0c18f2325110d0da",
+  "file_count": 1,
+  "total_bytes": 73428,
+  "files": [
+    {
+      "path": "cover.jpg",
+      "sha256": "31de81a4864b9659d8bb28423c9558038ee1b73c5224e52c480c9d59c14e6ac3",
+      "bytes": 73428,
+      "mime": "image/jpeg",
+      "width": 785,
+      "height": 1186,
+      "provenance": "EPUB member images/00008.jpeg; deterministic private inventory 31de81a4864b9659d8bb28423c9558038ee1b73c5224e52c480c9d59c14e6ac3; user authorization 2026-08-11, public book cover scope.",
+      "rights": "User-asserted authorization (2026-08-11) for public book-cover display only; inline-figure use is not approved.",
+      "publishable": true
+    }
+  ]
+}

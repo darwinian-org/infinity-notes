@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "stage": "independently-reviewed-complete",
+  "source_fingerprint": "bf62d3d29643e9b8bc74480c9e9416d8bb360447c9dc145171f5742c79d44699",
+  "source_manifest_sha256": "2824023e48b64cb1ddb8dc8c30b0441a47374cadcbf456e066e3ba91f4e4e1d9",
+  "mapping_method": "Complete source-order review of all 42 normalized units, including individual body-derived synopses for 25 standalone footnotes; intellectual synthesis is reserved for the introduction and six chapters, while bibliography and notes remain explicitly accounted apparatus.",
+  "units": [
+    {
+      "source_unit_id": "thinking-in-bets-unit-001",
+      "order": 1,
+      "path": "unit-001-01-cover.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Edition cover",
+      "synopsis": "Edition identity and packaging.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [
+        "thinking-in-bets-visual-010"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-002",
+      "order": 2,
+      "path": "unit-002-02-title-page.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Title page",
+      "synopsis": "Title and author display.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [
+        "thinking-in-bets-visual-012"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-003",
+      "order": 3,
+      "path": "unit-003-03-copyright.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Copyright and publisher record",
+      "synopsis": "Legal, edition, and publisher apparatus.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [
+        "thinking-in-bets-visual-014",
+        "thinking-in-bets-visual-013"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-004",
+      "order": 4,
+      "path": "unit-004-04-dedication.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Dedication",
+      "synopsis": "Dedication apparatus.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-005",
+      "order": 5,
+      "path": "unit-005-contents.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Contents",
+      "synopsis": "Navigational table of contents.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-006",
+      "order": 6,
+      "path": "unit-006-introduction.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Introduction — Why This Isn’t a Poker Book",
+      "synopsis": "Frames decisions as bets under uncertainty and previews the disciplines that separate decision quality from the luck in any single result.",
+      "role": "Supplies the book-wide root thesis.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-007",
+      "order": 7,
+      "path": "unit-007-chapter-1.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Chapter 1 — Life Is Poker, Not Chess",
+      "synopsis": "Diagnoses resulting, contrasts poker with chess, and replaces categorical right/wrong judgments with probabilistic evaluation.",
+      "role": "Grounds the process-versus-outcome branch.",
+      "visual_references": [
+        "thinking-in-bets-visual-001",
+        "thinking-in-bets-visual-002"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-008",
+      "order": 8,
+      "path": "unit-008-chapter-2.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Chapter 2 — Wanna Bet?",
+      "synopsis": "Shows that decisions express beliefs, traces belief formation and motivated reasoning, and uses betting language to calibrate confidence.",
+      "role": "Grounds the beliefs-as-bets branch.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-009",
+      "order": 9,
+      "path": "unit-009-chapter-3.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Chapter 3 — Bet to Learn",
+      "synopsis": "Treats outcomes as noisy feedback, separates luck from skill, and develops habits for learning without self-serving attribution.",
+      "role": "Grounds noisy feedback and learning-habit branches.",
+      "visual_references": [
+        "thinking-in-bets-visual-003",
+        "thinking-in-bets-visual-004",
+        "thinking-in-bets-visual-005"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-010",
+      "order": 10,
+      "path": "unit-010-chapter-4.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Chapter 4 — The Buddy System",
+      "synopsis": "Explains how accuracy norms, accountability, and viewpoint diversity make a group a corrective to individual bias rather than an amplifier of it.",
+      "role": "Grounds the truth-seeking-groups branch.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-011",
+      "order": 11,
+      "path": "unit-011-chapter-5.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Chapter 5 — Dissent to Win",
+      "synopsis": "Adapts Mertonian CUDOS norms to communal evidence, universal evaluation, conflict management, organized skepticism, and external communication.",
+      "role": "Grounds the constructive-dissent branch.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-012",
+      "order": 12,
+      "path": "unit-012-chapter-6.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "substantive",
+      "intellectual_classification": "intellectual-substantive",
+      "heading": "Chapter 6 — Adventures in Mental Time Travel",
+      "synopsis": "Uses prospective regret, temporal zooming, precommitment, scenarios, backcasting, premortems, and decision trees to improve choices before outcomes arrive.",
+      "role": "Grounds the mental-time-travel branch.",
+      "visual_references": [
+        "thinking-in-bets-visual-007",
+        "thinking-in-bets-visual-008",
+        "thinking-in-bets-visual-009",
+        "thinking-in-bets-visual-003",
+        "thinking-in-bets-visual-006"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-and-mapped"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-013",
+      "order": 13,
+      "path": "unit-013-acknowledgments.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Acknowledgments",
+      "synopsis": "Acknowledgment and influence record.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-014",
+      "order": 14,
+      "path": "unit-014-notes.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Notes",
+      "synopsis": "Endnote apparatus preserving citations and qualifications.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-015",
+      "order": 15,
+      "path": "unit-015-selected-bibliography-and-recommendations-for-further-reading.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Selected Bibliography and Recommendations",
+      "synopsis": "Bibliographic apparatus documenting the research base and further reading.",
+      "role": "Mapped because the extractor marked it substantive; deliberately excluded from intellectual claims as reference apparatus.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-substantive-apparatus-exclusion"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-016",
+      "order": 16,
+      "path": "unit-016-index.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Index",
+      "synopsis": "Alphabetical retrieval apparatus.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-017",
+      "order": 17,
+      "path": "unit-017-17-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 1",
+      "synopsis": "Continued, Thinking in Bets * Technically, they are continually evolving, but not fast enough to do us any good in our lifetimes.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-018",
+      "order": 18,
+      "path": "unit-018-18-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 2",
+      "synopsis": "Continued, Thinking in Bets * The deal in Texas Hold’em begins with two cards, facedown, to each player.  Following an initial round of betting, all additional cards are community cards, dealt faceup.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-019",
+      "order": 19,
+      "path": "unit-019-19-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 3",
+      "synopsis": "Continued, Thinking in Bets * In fairness, after the 2016 presidential election, Facebook is attempting to address this, as are some other sites.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-020",
+      "order": 20,
+      "path": "unit-020-20-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 4",
+      "synopsis": "Continued, Thinking in Bets * Legendary physicist Richard Feynman encapsulated this way that scientists communicate uncertainty and how they strive to avoid the extremes of right and wrong when he said, “Statements of science are not of what is true and what is not true, but statements of what is known to different degrees of certainty.  .",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-021",
+      "order": 21,
+      "path": "unit-021-21-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 5",
+      "synopsis": "Continued, Thinking in Bets * It’s impossible to have a detailed discussion about outcomes and learning without going into detail on what’s luck and what’s skill (and what’s a combination), which I do when necessary.  For a treatment that more fully explores the differences between skill and luck, I recommend Michael Mauboussin’s The Success Equation: Untangling Skill and Luck in Business, Sports, and Investing, along with other sources cited in the Selected Bibliography and Recommendations for Further Reading.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-022",
+      "order": 22,
+      "path": "unit-022-22-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 6",
+      "synopsis": "Continued, Thinking in Bets * Ariely, a professor of psychology and behavioral economics at Duke University, is simultaneously a leading researcher in the discipline of behavioral economics and responsible for introducing millions of people to the practical aspects of behavioral economics through popular TED Talks, best-selling books, a blog, a card game, and even an app.  His most popular book is titled Predictably Irrational.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-023",
+      "order": 23,
+      "path": "unit-023-23-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 7",
+      "synopsis": "Continued, Thinking in Bets * I lifted these from an article by Robert MacCoun (described in the following paragraph) and repeat them without guilt.  First, they are incredibly amusing and informative; the greater crime would be not sharing them.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-024",
+      "order": 24,
+      "path": "unit-024-24-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 8",
+      "synopsis": "Continued, Thinking in Bets * Because self-serving bias promotes an inaccurate view of the world, it raises the question of how self-serving bias has survived natural selection.  There may be an evolutionary basis for this potentially costly self-deception.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-025",
+      "order": 25,
+      "path": "unit-025-25-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 9",
+      "synopsis": "Continued, Thinking in Bets * This is a systematic bias, not a guarantee that we always grab credit or always deflect blame.  There are some people, to be sure, who exhibit the opposite of self-serving bias, treating everything bad that happens as their fault and attributing anything good in their lives to luck.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-026",
+      "order": 26,
+      "path": "unit-026-26-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 10",
+      "synopsis": "Continued, Thinking in Bets * The Cubs had an outstanding season in 2015 and won the World Series in 2016.  Since the day after the 2003 incident, Bartman had refused all opportunities to comment or become part of the subsequent story—that is until August 2017, when the Cubs offered and Bartman accepted a World Series ring.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-027",
+      "order": 27,
+      "path": "unit-027-27-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 11",
+      "synopsis": "Continued, Thinking in Bets * Ivan Pavlov’s work was so revolutionary that “behavioral research” as we commonly understand it didn’t even exist.  Pavlov was a physician and physiologist, researching the canine digestive system.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-028",
+      "order": 28,
+      "path": "unit-028-28-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 12",
+      "synopsis": "Continued, Thinking in Bets * These numbers are obviously made up but are at least a decent approximation in reality.  If the worst poker player in the world finds 0 of 100 learning opportunities, the best poker player in the world is nowhere near 100 for 100.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-029",
+      "order": 29,
+      "path": "unit-029-29-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 13",
+      "synopsis": "Continued, Thinking in Bets * Erik is one of the best and most respected poker players of all time.  He has won (at this writing) eight World Series of Poker championship bracelets and over $30 million in tournament poker winnings.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-030",
+      "order": 30,
+      "path": "unit-030-30-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 14",
+      "synopsis": "Continued, Thinking in Bets * Thanks to Phil Tetlock for giving me that great turn of phrase.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-031",
+      "order": 31,
+      "path": "unit-031-31-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 15",
+      "synopsis": "Continued, Thinking in Bets * Thomas was paraphrasing a quote often attributed to Mark Twain: “Never try to teach a pig to sing.  It wastes your time and annoys the pig.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-032",
+      "order": 32,
+      "path": "unit-032-32-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 16",
+      "synopsis": "Continued, Thinking in Bets * When we are in a position of influence over an enterprise’s hiring and culture, the same ideas apply.  Hiring to a truthseeking charter and shaping a culture that rewards people for exploratory thought and expression of diverse viewpoints will serve an enterprise well.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-033",
+      "order": 33,
+      "path": "unit-033-33-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 17",
+      "synopsis": "Continued, Thinking in Bets * There is an entire field of study on mental time travel and its benefits to decision-making.  Neuroscientist Endel Tulving, a psychology professor at the University of Toronto, pioneered analysis and research into chronesthesia, the term for mental time travel through the ability to be aware of our past or future.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-034",
+      "order": 34,
+      "path": "unit-034-34-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 18",
+      "synopsis": "Continued, Thinking in Bets * Of course, being in deliberative mind is no guarantee of rationality.  As I’ve noted regarding Dan Kahan’s work on motivated reasoning, people performing complicated tasks with statistics—clearly a deliberative- or System 2–type task—were susceptible to reasoning to make the math come out consistent with their prior beliefs.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-035",
+      "order": 35,
+      "path": "unit-035-35-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 19",
+      "synopsis": "Continued, Thinking in Bets * From four-year-olds to adults, temporal discounting is a universal issue.  The most famous experiment about the difficulty (and importance) of being patient, known as the Marshmallow Test, was performed by professor Walter Mischel and colleagues at Stanford starting in the early 1960s.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-036",
+      "order": 36,
+      "path": "unit-036-36-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 20",
+      "synopsis": "Continued, Thinking in Bets * For a good overview on the research in this area, see “The Future of Memory: Remembering, Imagining, and the Brain,” by Daniel Schacter and colleagues, cited in the Selected Bibliography and Recommendations for Further Reading.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-037",
+      "order": 37,
+      "path": "unit-037-37-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 21",
+      "synopsis": "Continued, Thinking in Bets * Professor Ronald Howard, director of the Decisions and Ethics Center at Stanford and the founder of decision analysis, uses countless entertaining variations of how decision bias gets exposed in the common but bothersome flat-tire situation.  My favorite is his version where a guy gets a flat tire in front of a mental hospital.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-038",
+      "order": 38,
+      "path": "unit-038-38-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 22",
+      "synopsis": "Continued, Thinking in Bets * Tilt doesn’t just result from bad outcomes, although that is the more likely impetus.  Poker players also talk about winner’s tilt, where a series of good outcomes distorts decision-making, particularly in causing a player to play as if their win rate is not a momentary fluctuation from the mean but will continue at that rate in the future.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-039",
+      "order": 39,
+      "path": "unit-039-39-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 23",
+      "synopsis": "Continued, Thinking in Bets * I joined the ASAS board of directors in 2009.  The consulting was part of my work as a board member.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-040",
+      "order": 40,
+      "path": "unit-040-40-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 24",
+      "synopsis": "Continued, Thinking in Bets * I was asking them, for each grant, to calculate the expected value, which is the average long-run value calculated by multiplying the probability of each possible outcome by the likelihood each outcome will occur and taking the sum of those values.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-041",
+      "order": 41,
+      "path": "unit-041-41-footnote.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Standalone footnote 25",
+      "synopsis": "Continued, Thinking in Bets * NFL teams have the advantage of advanced analytics, but a fan with basic knowledge of the game can plug in general probabilities.  (These don’t include adjustment for New England’s defense or data specific to short-yardage situations.",
+      "role": "Accounted as attached note apparatus; reconciled with the substantive argument without becoming a count-padding claim.",
+      "visual_references": [],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-footnote-apparatus"
+    },
+    {
+      "source_unit_id": "thinking-in-bets-unit-042",
+      "order": 42,
+      "path": "unit-042-whats-next-on.md",
+      "candidate_id": "source-v1",
+      "volume": "Single volume",
+      "classification": "non-substantive",
+      "intellectual_classification": "apparatus",
+      "heading": "Next Reads promotion",
+      "synopsis": "Publisher promotional back matter.",
+      "role": "Excluded from argument synthesis; retained as edition apparatus.",
+      "visual_references": [
+        "thinking-in-bets-visual-011"
+      ],
+      "cross_unit_relationships": [
+        "Reconciled against the book-wide claim, concept, and thread ledgers rather than treated as a chapter-label thread."
+      ],
+      "mapping_status": "independently-reviewed-non-substantive-apparatus"
+    }
+  ]
+}

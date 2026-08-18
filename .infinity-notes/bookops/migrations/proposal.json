@@ -1,0 +1,1483 @@
+{
+  "schema_version": 1,
+  "kind": "migration/proposal",
+  "generated_at": "2026-08-17T17:18:12.014Z",
+  "repository_fingerprint": "70242a81af2884c25fadfdc4488e6bf96dafef33828840b916d106d1f4c28fd1",
+  "presentations": [
+    {
+      "presentation_id": ".efficiently-inefficient-rewrite-backup-qMCAXL",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": ".the-end-of-the-free-market-rewrite-backup-908wep",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "21st-century-monetary-policy",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "a-history-of-religious-ideas",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "a-world-appears",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "age-of-thinking",
+      "disposition_proposed": "nested-multilingual",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [
+          "age-of-thinking/en",
+          "age-of-thinking/ko"
+        ],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "algorithms-to-live-by",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "americana",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "analysing-and-interpreting-the-yield-curve",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "bayesians-versus-frequentists",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "big-debt-crises",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "capital",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "capital-and-ideology",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "changing-world-order",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "complexity",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "constitution-of-knowledge",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "demo-01",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "demo-basic",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "deutsch",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "devil-take-the-hindmost",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "efficiently-inefficient",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "fabric-of-reality",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "fault-lines",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "finite-and-infinite-games",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "from-mathematics-to-generic-programming",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "great-mental-models",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "harari",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "homo-deus",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "how-to-solve-it",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "intellectuals-and-society",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "market-design",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "mastery",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "material-world",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "mathematical-finance",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "measure-what-matters",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "mental-models",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "modern-poker-theory",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "mystery-of-capital",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "narrative-and-numbers",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "nexus",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "noise",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "on-task",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "on-the-edge",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "on-war",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "one-mans-view-of-the-world",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "philosophy-of-science",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "physics-of-wall-street",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "power-and-progress",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "power-law",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "power-of-creative-destruction",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "price-wars",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": null,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "range",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "sapiens",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "secrets-of-sand-hill-road",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "shape",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "sparks-of-genius",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "square-and-tower",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "stabilizing-an-unstable-economy",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "story",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "strategy-a-history",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "structures",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "superagency",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "superforecasting",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "surfaces-and-essences",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "surfaces-and-essences-next",
+      "disposition_proposed": "duplicate-identity-alias",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": "symlink",
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "technological-republic",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-art-of-thinking-clearly",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-art-of-war",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-beginning-of-infinity",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-book-of-elon",
+      "disposition_proposed": "legacy-v1-blocked",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 1,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-contrarian",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-end-of-the-free-market",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-future-of-money",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-infinity-machine",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-information",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-intelligent-investor",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-king-of-oil",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-land-trap",
+      "disposition_proposed": "inventory-only",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-man-who-solved-the-market",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-new-lombard-street",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-price-of-time",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-price-of-tomorrow",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-soros-lectures",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "the-world-for-sale",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "theory-and-reality",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "thinking-in-bets",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "thinking-in-systems",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "total-freedom",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "trades-quotes-and-prices",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "trillion-dollar-triage",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "understanding-media",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "who-gets-what-and-why",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "why-we-sleep",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "working-backwards",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "world-of-oil-derivatives",
+      "disposition_proposed": "canonical-v2",
+      "evidence": {
+        "metadata_present": true,
+        "manifest_schema": 2,
+        "manifest_stage": "finalized",
+        "handoff_schema": 1,
+        "handoff_status": "private-authoring-complete",
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [],
+        "malformed_artifacts": []
+      }
+    },
+    {
+      "presentation_id": "__external_catalog__",
+      "disposition_proposed": "external-live-only",
+      "evidence": {
+        "metadata_present": false,
+        "manifest_schema": null,
+        "manifest_stage": null,
+        "handoff_schema": null,
+        "handoff_status": null,
+        "alias_target": null,
+        "nested_presentations": [],
+        "catalog_ids_missing_locally": [
+          "addiction-by-design",
+          "age-of-thinking-en",
+          "age-of-thinking-ko",
+          "basic-writings-of-john-stuart-mill",
+          "complete-conversations-with-god",
+          "debt-the-first-5000-years",
+          "founding-sales",
+          "from-signal-to-symbol",
+          "from-tulips-to-bitcoins",
+          "genesis-ai-hope-and-the-human-spirit",
+          "getting-more",
+          "gifts-of-athena",
+          "godel-escher-bach",
+          "hegels-world-revolutions",
+          "high-growth-handbook",
+          "hooked",
+          "house-of-rothschild",
+          "how-to-win-friends-and-influence-people",
+          "mastra-guidebook",
+          "poor-charlies-almanack",
+          "the-order-of-time",
+          "the-pleistocene-social-contract",
+          "the-rockefellers",
+          "the-sages",
+          "this-is-strategy",
+          "trump-the-art-of-the-deal",
+          "two-paths-to-prosperity",
+          "uncountable",
+          "ways-of-seeing",
+          "we-who-wrestle-with-god",
+          "what-is-power"
+        ],
+        "malformed_artifacts": []
+      }
+    }
+  ]
+}

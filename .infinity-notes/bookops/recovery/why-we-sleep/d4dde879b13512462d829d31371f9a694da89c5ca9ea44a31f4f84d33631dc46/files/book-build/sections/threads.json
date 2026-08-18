@@ -1,0 +1,3344 @@
+{
+  "concepts": [],
+  "threads": [
+    {
+      "claim_id": "S00",
+      "decoder_role": "root",
+      "name": "Sleep Is the Foundation of Health, Not a Luxury",
+      "snippet": "Sleep is the preeminent daily reset of brain and body health, and its chronic neglect is the great omission of modern health.",
+      "question": "Why does sleep matter at all, and what is its place among the pillars of health?",
+      "claim": "Sleep is the most effective thing we can do to reset brain and body health each day - the foundation on which diet and exercise rest - and its chronic neglect is the most glaring omission in the contemporary health conversation.",
+      "parent": null,
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Sleep survived evolution despite its dangers",
+          "concept_links": [
+            "Circadian Rhythm",
+            "NREM Sleep"
+          ],
+          "text": "Sleep leaves organisms unable to gather food, mate, or defend themselves, yet it persisted across all of evolution and every species - it must deliver benefits outweighing those hazards, or it would have been selected out long ago. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Who Sleeps, on the evolutionary puzzle of sleep",
+          "source": {
+            "file": "unit-016-v1-ape-beds-dinosaurs-and-napping-with-half-a-brain.md",
+            "chapter_index": 16,
+            "section": "Who Sleeps",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Sleep is many functions, not one",
+          "concept_links": [
+            "NREM Sleep",
+            "REM Sleep"
+          ],
+          "text": "Far from a single holy-grail function, sleep is a rich constellation of nighttime benefits servicing every major organ and brain process, which is why the book reframes it as the foundation on which diet and exercise rest rather than a peer 'pillar.' This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "To Sleep . . ., on sleep as the health trinity foundation",
+          "source": {
+            "file": "unit-010-v1-to-sleep.md",
+            "chapter_index": 10,
+            "section": "To Sleep . . .",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "The shorter your sleep, the shorter your life",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System",
+            "Glymphatic System"
+          ],
+          "text": "More than twenty large epidemiological studies tracking millions of people across decades report the same relationship: progressively shorter sleep tracks coronary disease, obesity, dementia, diabetes, and cancer, even after controlling for other risk factors. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Deprivation and the Body, on the short-sleep short-life link",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Deprivation and the Body",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "A scientifically accurate intervention",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Because lost sleep is largely unrecoverable, the public-health message must shift from 'catch up on weekends' to consistent nightly sufficiency; this book aims to be that scientifically accurate intervention for an unmet need. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "To Sleep . . ., on the book's interventionist aim",
+          "source": {
+            "file": "unit-010-v1-to-sleep.md",
+            "chapter_index": 10,
+            "section": "To Sleep . . .",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The four-part architecture",
+          "explanation": "The introduction lays out the book's four-part arc - what sleep is, why you should sleep, how and why we dream, and sleep in society - framing the whole-book thesis that sleep is the preeminent health force.",
+          "quote": "",
+          "chapter_ref": "To Sleep . . ., on the structure of the book",
+          "source": {
+            "file": "unit-010-v1-to-sleep.md",
+            "chapter_index": 10,
+            "section": "To Sleep . . .",
+            "quote": ""
+          }
+        },
+        {
+          "label": "The health-trinity reframe",
+          "explanation": "The author abandons 'third pillar' for 'foundation': sleep is the bedrock on which diet and exercise sit, since one bad night of sleep inflicts more physical and mental harm than equivalent absence of food or exercise.",
+          "quote": "",
+          "chapter_ref": "Sleep Deprivation and the Body, on sleep as foundation not pillar",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Deprivation and the Body",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The thesis is not that sleep alone prevents all disease - diet, exercise, and genetics remain major factors - but that sleep is the under-recognized force that shapes how well the others can work, and its neglect is the most glaring and correctable omission.",
+      "consequence": "A reader should stop treating sleep as a negotiable luxury or a debt that can be repaid, and instead see consistent nightly sufficiency as the foundational health behavior on which all other health behaviors depend.",
+      "link_roles": [
+        {
+          "target": "Two Forces Decide When You Sleep",
+          "role": "prerequisite",
+          "explanation": "Establishes the timing engine that determines whether the foundation of sleep is even obtained."
+        },
+        {
+          "target": "Sleep Has Two Stages That Cycle All Night",
+          "role": "prerequisite",
+          "explanation": "Establishes the internal architecture whose stages deliver the foundation's many functions."
+        },
+        {
+          "target": "Short Sleep Attacks the Cardiovascular System",
+          "role": "evidence",
+          "explanation": "Supplies the body-level evidence for the short-sleep short-life claim."
+        },
+        {
+          "target": "Dreaming Is Overnight Emotional Therapy",
+          "role": "evidence",
+          "explanation": "Supplies the dream-level evidence that sleep resets the mind."
+        },
+        {
+          "target": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+          "role": "application",
+          "explanation": "Draws out the societal consequence of the foundational-health thesis."
+        }
+      ],
+      "source_chapters": [
+        10,
+        16,
+        26
+      ]
+    },
+    {
+      "claim_id": "S10",
+      "decoder_role": "major",
+      "name": "Two Forces Decide When You Sleep",
+      "snippet": "When you sleep is set by the interaction of a 24-hour clock and a chemical sleep-pressure signal, not either alone.",
+      "question": "What decides when I get sleepy and how alert I feel?",
+      "claim": "When you sleep is set by the interaction of an endogenous twenty-four-hour circadian rhythm and a separate chemical sleep-pressure signal that builds across wakefulness, not by either system alone.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "An endogenous clock survives darkness",
+          "concept_links": [
+            "Circadian Rhythm"
+          ],
+          "text": "Kleitman's 32-day Mammoth Cave experiment proved humans generate their own ~24-hour (actually ~24h15m) rhythm in constant darkness, independent of the sun. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Got Rhythm, on the endogenous human clock",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Got Rhythm",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Adenosine builds a separate debt",
+          "concept_links": [
+            "Sleep Pressure (Adenosine)"
+          ],
+          "text": "A second chemical, adenosine, accumulates across every waking hour and is cleared only by sleep, creating a monotonic sleep pressure distinct from the oscillating circadian alerting signal. This turns on [[Sleep Pressure (Adenosine)]].",
+          "quote": "",
+          "chapter_ref": "Sleep Pressure and Caffeine, on adenosine as a chemical barometer",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Sleep Pressure and Caffeine",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "The two systems are independent",
+          "concept_links": [
+            "Two-Process Model of Sleep"
+          ],
+          "text": "Pull an all-nighter and you feel worst at 3 a.m. but catch a second wind at 11 a.m. despite more adenosine, because the circadian alerting rise temporarily offsets the pressure - proving the systems are decoupled. This turns on [[Two-Process Model of Sleep]].",
+          "quote": "",
+          "chapter_ref": "Independence Day, and Night, on decoupling the two processes",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Independence Day, and Night",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Caffeine masks rather than cures",
+          "concept_links": [
+            "Sleep Pressure (Adenosine)"
+          ],
+          "text": "Caffeine blocks adenosine receptors without activating them, so the debt keeps compounding underneath; when the liver clears the caffeine, the full backlog floods back as a crash. This turns on [[Sleep Pressure (Adenosine)]].",
+          "quote": "",
+          "chapter_ref": "Sleep Pressure and Caffeine, on caffeine as a masking agent",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Sleep Pressure and Caffeine",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "de Mairan's sealed mimosa",
+          "explanation": "In 1729 de Mairan sealed a heliotrope plant in total darkness and its leaves still opened at dawn and folded at night, the first evidence that living organisms keep their own endogenous time.",
+          "quote": "",
+          "chapter_ref": "Got Rhythm, on the endogenous clock",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Got Rhythm",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The two systems are usually aligned, but misaligning them - as in jet lag or shift work - produces poor sleep that no amount of pressure alone can fix, since the clock refuses to permit sleep at the 'wrong' biological time.",
+      "consequence": "Understanding that sleep timing is the sum of two independent systems lets you predict and manage jet lag, caffeine crashes, shift-work harm, and the all-nighter's misleading second wind rather than fighting them blind.",
+      "link_roles": [
+        {
+          "target": "Circadian Rhythm",
+          "role": "prerequisite",
+          "explanation": "Defines Process C, one of the two forces."
+        },
+        {
+          "target": "Sleep Pressure (Adenosine)",
+          "role": "prerequisite",
+          "explanation": "Defines Process S, the other force."
+        },
+        {
+          "target": "Chronotypes Are Genetic, Not a Choice",
+          "role": "qualification",
+          "explanation": "Shows the clock's timing differs across individuals."
+        },
+        {
+          "target": "Modern Society Is Engineered Against Sleep",
+          "role": "application",
+          "explanation": "Shows modernity disrupts both forces."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "S11",
+      "decoder_role": "supporting",
+      "name": "Chronotypes Are Genetic, Not a Choice",
+      "snippet": "Whether you are a lark or an owl is written in your DNA, and society's one-size-fits-all schedule silently sickens owls.",
+      "question": "Are night owls just lazy, or is their schedule biological?",
+      "claim": "Lark-or-owl chronotype is strongly genetically determined, and the rigid early-start schedules of schools and workplaces chronically sleep-deprive owls, raising their rates of depression, diabetes, cancer, heart attack, and stroke.",
+      "parent": "Two Forces Decide When You Sleep",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Chronotype is distributed and genetic",
+          "concept_links": [
+            "Chronotype",
+            "Circadian Rhythm"
+          ],
+          "text": "About 40% of people are morning larks, 30% night owls, and 30% in between, with the split strongly determined by genetics - if you are an owl, a parent likely is too. This turns on [[Chronotype]].",
+          "quote": "",
+          "chapter_ref": "My Rhythm Is Not Your Rhythm, on the genetic basis of chronotype",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "My Rhythm Is Not Your Rhythm",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "The owl brain cannot sleep or wake early",
+          "concept_links": [
+            "Chronotype"
+          ],
+          "text": "An owl's melatonin rise arrives hours after a lark's, so they cannot will themselves to sleep early; when forced to wake at lark hours, their prefrontal cortex stays offline and performance craters. This turns on [[Chronotype]].",
+          "quote": "",
+          "chapter_ref": "My Rhythm Is Not Your Rhythm, on why owls cannot sleep early",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "My Rhythm Is Not Your Rhythm",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Society punishes a biological trait",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Standard early-start schedules force owls into an unnatural rhythm, leaving them chronically sleep-deprived and suffering higher rates of depression, diabetes, cancer, heart attack, and stroke. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "My Rhythm Is Not Your Rhythm, on the societal cost to owls",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "My Rhythm Is Not Your Rhythm",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The tribal-vulnerability evolutionary account",
+          "explanation": "If larks sleep 9pm-5am and owls 1am-9am, the group is collectively asleep only four hours instead of eight - a ~50% survival-fitness gain that plausibly explains why genetic chronotype variation evolved and persisted.",
+          "quote": "",
+          "chapter_ref": "My Rhythm Is Not Your Rhythm, on why variation evolved",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "My Rhythm Is Not Your Rhythm",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Chronotype is not perfectly binary and shifts across the life span (delayed in adolescence, earlier in old age), but at any given life stage an individual's position on the spectrum is not a choice and cannot be willed away.",
+      "consequence": "Workplaces, schools, and medicine should accommodate chronotype variation with flexible hours and later start times rather than labeling owls lazy or forcing them onto schedules that biologically harm them.",
+      "link_roles": [
+        {
+          "target": "Circadian Rhythm",
+          "role": "prerequisite",
+          "explanation": "Chronotype is the individual offset of the circadian rhythm."
+        },
+        {
+          "target": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+          "role": "elaboration",
+          "explanation": "Develops the chronotype argument for the adolescent window and school policy."
+        },
+        {
+          "target": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+          "role": "application",
+          "explanation": "Proposes chronotype-accommodating work and school schedules."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "S12",
+      "decoder_role": "leaf",
+      "name": "Melatonin Times Sleep; It Does Not Generate It",
+      "snippet": "Melatonin is the darkness signal that schedules sleep onset, not a sleeping pill - it helps chiefly when the clock itself is misaligned.",
+      "question": "Does melatonin put you to sleep, and should I take it?",
+      "claim": "Melatonin is the hormone that broadcasts the 'it is dark' signal to schedule sleep onset, but it does not generate sleep itself; for healthy non-jet-lagged users it has little power beyond placebo, while in jet lag a well-timed dose helps resynchronize the clock.",
+      "parent": "Two Forces Decide When You Sleep",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Melatonin broadcasts darkness",
+          "concept_links": [
+            "Circadian Rhythm"
+          ],
+          "text": "Instructed by the suprachiasmatic nucleus, the pineal gland releases melatonin after dusk to shout 'it is dark' to the brain and body, signaling the timing of sleep onset. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Melatonin, on melatonin as the darkness signal",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Melatonin",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Melatonin is the timing official, not a runner",
+          "concept_links": [
+            "Circadian Rhythm"
+          ],
+          "text": "Melatonin is the official who fires the starting pistol, not a runner in the race: it governs when sleep begins but does not participate in generating sleep itself. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Melatonin, on the timing-official analogy",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Melatonin",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "It helps mainly when the clock is misaligned",
+          "concept_links": [
+            "Circadian Rhythm"
+          ],
+          "text": "For healthy non-jet-lagged users melatonin offers mainly a strong placebo effect, but for jet lag a well-timed dose can trick the brain into the local night and help resynchronize the suprachiasmatic nucleus at about one hour per day. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Have Rhythm, Won't Travel, on melatonin for jet lag",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Have Rhythm, Won't Travel",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The over-the-counter dose lottery",
+          "explanation": "Scientific evaluation of OTC melatonin brands found concentrations ranging from 83% less to 478% more than labeled, and the FDA does not regulate them - so the pill may contain little active compound.",
+          "quote": "",
+          "chapter_ref": "Melatonin, on the OTC melatonin quality problem",
+          "source": {
+            "file": "unit-012-v1-caffeine-jet-lag-and-melatonin.md",
+            "chapter_index": 12,
+            "section": "Melatonin",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Melatonin is genuinely useful in jet lag, in some sleep-timing disorders, and in older adults whose natural melatonin rhythm is blunted; the claim targets only the popular belief that it is a general sleeping pill for healthy users.",
+      "consequence": "Healthy users seeking better sleep should not reach for melatonin as a sedative but should fix the behavioral and environmental factors that actually generate sleep; reserve melatonin for clock-shifting contexts like jet lag.",
+      "link_roles": [
+        {
+          "target": "Circadian Rhythm",
+          "role": "prerequisite",
+          "explanation": "Melatonin is the messenger of the circadian clock the rhythm governs."
+        },
+        {
+          "target": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+          "role": "counterpoint",
+          "explanation": "For chronic insomnia, CBT-I rather than melatonin is the proven first-line treatment."
+        }
+      ],
+      "source_chapters": [
+        12
+      ]
+    },
+    {
+      "claim_id": "S20",
+      "decoder_role": "major",
+      "name": "Sleep Has Two Stages That Cycle All Night",
+      "snippet": "Sleep is a structured alternation of NREM and REM whose shifting balance across the night serves different functions you cannot selectively skip.",
+      "question": "What is sleep actually made of, and is it all the same?",
+      "claim": "Sleep is a structured alternation of NREM and REM that repeats in ~90-minute cycles, and the NREM/REM balance inverts across the night - deep NREM early, REM late - so the two stages serve different functions you cannot selectively skip.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "1952 revealed two distinct sleep types",
+          "concept_links": [
+            "NREM Sleep",
+            "REM Sleep"
+          ],
+          "text": "Aserinsky and Kleitman's 1952 polysomnography discovered that humans cycle through two completely different sleep types - non-dreaming NREM and dreaming REM - rather than sleeping in one uniform state. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "An Infant Revelation - Two Types of Sleep, on the NREM/REM discovery",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "An Infant Revelation - Two Types of Sleep",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "The stages alternate every ~90 minutes",
+          "concept_links": [
+            "Sleep Architecture and the 90-Minute Cycle"
+          ],
+          "text": "NREM and REM fight for the brain in a recurring ~90-minute battle, won first by NREM then by REM, repeating through the night in a beautiful cycling architecture. This turns on [[Sleep Architecture and the 90-Minute Cycle]].",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on the 90-minute cycle",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "The ratio inverts across the night",
+          "concept_links": [
+            "Sleep Architecture and the 90-Minute Cycle"
+          ],
+          "text": "Deep NREM dominates the first half of the night with little REM, then REM dominates the second half with little deep NREM - an asymmetry that has no full scientific consensus but may manage finite brain storage. This turns on [[Sleep Architecture and the 90-Minute Cycle]].",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on the lopsided night profile",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Cycling solves a storage problem",
+          "concept_links": [
+            "NREM Sleep",
+            "REM Sleep"
+          ],
+          "text": "One theory holds that NREM culls redundant memories and REM integrates and strengthens what remains, like sculpting clay - cycling lets the brain auto-update its memory catalog each night. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on why the cycle exists",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The hypnogram's lopsided profile",
+          "explanation": "Figure 8 shows deep NREM filling the first cycles and REM filling the last, so waking two hours early costs 60-90% of REM sleep, not 25% of total sleep.",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on the asymmetric cycle",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "We have no full scientific consensus on why sleep cycles rather than completing all of one stage then the other; the storage-management account is one parsimonious theory among several.",
+      "consequence": "Because the stages distribute unevenly, you cannot truncate sleep from either end without disproportionately sacrificing one stage - 'just cutting the last two hours' is far costlier than it appears, and shortchanging either stage produces stage-specific ill health.",
+      "link_roles": [
+        {
+          "target": "NREM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines one of the two cycling stages."
+        },
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines the other cycling stage."
+        },
+        {
+          "target": "Deep NREM Sleep Is Active Neural Collaboration",
+          "role": "elaboration",
+          "explanation": "Details what the early-night NREM does."
+        },
+        {
+          "target": "Truncating Sleep Asymmetrically Taxes REM or NREM",
+          "role": "qualification",
+          "explanation": "Develops the practical cost of the asymmetric balance."
+        }
+      ],
+      "source_chapters": [
+        14
+      ]
+    },
+    {
+      "claim_id": "S21",
+      "decoder_role": "supporting",
+      "name": "Deep NREM Sleep Is Active Neural Collaboration",
+      "snippet": "Deep NREM is a deliberate, synchronized, information-moving state, not the brain going idle.",
+      "question": "Is deep sleep just the brain switching off?",
+      "claim": "Deep NREM is a deliberate, highly synchronized, information-moving state in which thousands of neurons unite into slow waves that transfer memories and clear metabolites - the opposite of an idle brain.",
+      "parent": "Sleep Has Two Stages That Cycle All Night",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Slow waves are unified, not weak",
+          "concept_links": [
+            "NREM Sleep",
+            "Sleep Spindle and Slow Waves"
+          ],
+          "text": "The slow waves of deep NREM result from thousands of brain cells deciding to fire in lockstep - an epic display of neural collaboration, not the feeble signal of a dormant brain. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on synchronous slow waves",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Slow waves move memories like couriers",
+          "concept_links": [
+            "Sleep Spindle and Slow Waves",
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Each slow wave acts like a courier carrying memory packets from the fragile hippocampus to the durable cortex, and spindles riding the waves protect sleep from noise and restore learning. This turns on [[Sleep Spindle and Slow Waves]].",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on the file-transfer analogy",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "The thalamus closes the sensory gate",
+          "concept_links": [
+            "NREM Sleep"
+          ],
+          "text": "At sleep onset the thalamus shuts its gate to outside signals, cutting conscious perception of the world so the cortex can relax into its default inward-reflective slow-wave mode. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on the thalamic sensory gate",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The stadium-chant analogy",
+          "explanation": "Walker likens waking brainwaves to a crowd chattering out of sync (chaotic, fast) and deep-NREM waves to the same crowd chanting in lockstep (slow, unified) - the slowness is precisely what enables long-range communication.",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on the stadium analogy",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The benefit depends on deep, powerful slow waves, which weaken with age (the very mid-frontal generators atrophy earliest), degrade with alcohol, and are fragmented by sounds that do not even wake the sleeper.",
+      "consequence": "Deep NREM should be protected as the active memory-consolidating, brain-cleaning state it is - which means avoiding alcohol, early waking, and the noise and light that fragment it, especially in age.",
+      "link_roles": [
+        {
+          "target": "Sleep Spindle and Slow Waves",
+          "role": "prerequisite",
+          "explanation": "Names the specific electrical events that do NREM's work."
+        },
+        {
+          "target": "Sleep-Dependent Memory Consolidation",
+          "role": "elaboration",
+          "explanation": "Develops what NREM's transfer achieves for memory."
+        },
+        {
+          "target": "Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+          "role": "application",
+          "explanation": "Shows the consequence when NREM's clearing function fails."
+        }
+      ],
+      "source_chapters": [
+        14
+      ]
+    },
+    {
+      "claim_id": "S22",
+      "decoder_role": "supporting",
+      "name": "REM Sleep Paralyzes the Body So the Mind Can Dream Safely",
+      "snippet": "REM dissociates an awake-like, highly active brain from a paralyzed body, enabling dreaming without physical danger.",
+      "question": "Why doesn't my body move when I dream, and what is REM for?",
+      "claim": "In REM the brain is as active as when awake - some regions 30% more so - yet the body is fully paralyzed by atonia, a dissociation that enables vivid dreaming without enacting it physically.",
+      "parent": "Sleep Has Two Stages That Cycle All Night",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "REM brain is awake-like and hyperactive",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "During REM, visuospatial, motor, emotional, and memory regions surge while the rational prefrontal cortex shuts down - explaining why dreams are vivid, emotional, and illogical, and why some regions are 30% more active than when awake. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Your Brain on Dreams, on the REM brain pattern",
+          "source": {
+            "file": "unit-030-v1-routinely-psychotic.md",
+            "chapter_index": 30,
+            "section": "Your Brain on Dreams",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Atonia prevents dream enactment",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "Seconds before REM begins, a brain-stem signal paralyzes all voluntary muscles; this straitjacket forbids the motor commands flooding the dreaming brain from becoming reality, preventing injury. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on REM paralysis",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "When paralysis fails, dreams are enacted",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "When the atonia mechanism fails in later life, people physically enact their dreams - sometimes punching, kicking, or fleeing - with occasionally tragic consequences, proving the paralysis is functional. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on the failure of REM paralysis",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The paradoxical-sleep name",
+          "explanation": "REM is sometimes called 'paradoxical sleep' because its brainwave activity is nearly indistinguishable from wakefulness - only the body's paralysis and the eye movements let scientists tell the two apart.",
+          "quote": "",
+          "chapter_ref": "How Your Brain Generates Sleep, on REM as paradoxical sleep",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "How Your Brain Generates Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Rapid eye movements do not track dream objects, as once assumed; they are linked to the physiological creation of REM and to memory processing, with deeper significance explored in later chapters.",
+      "consequence": "REM's design shows dreaming is a brain state the body is specifically protected from enacting - which is why REM sleep disorders, in which the protection fails, are clinically serious and demand a sleep-medicine referral.",
+      "link_roles": [
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines the stage whose paralysis this thread explains."
+        },
+        {
+          "target": "Dreaming Is Overnight Emotional Therapy",
+          "role": "elaboration",
+          "explanation": "Develops what the dreaming brain actually accomplishes."
+        },
+        {
+          "target": "REM Dreaming Fuses Memories into Creative Insight",
+          "role": "elaboration",
+          "explanation": "Develops REM's creative function."
+        }
+      ],
+      "source_chapters": [
+        14,
+        30
+      ]
+    },
+    {
+      "claim_id": "S23",
+      "decoder_role": "leaf",
+      "name": "Truncating Sleep Asymmetrically Taxes REM or NREM",
+      "snippet": "Because the stages distribute unevenly across the night, cutting sleep from either end removes a disproportionate share of one stage.",
+      "question": "If I cut two hours off my night, do I just lose a quarter of my sleep?",
+      "claim": "Because deep NREM concentrates early and REM concentrates late, truncating sleep from either end removes a stage-specific, disproportionate share of one stage rather than a balanced slice of both.",
+      "parent": "Sleep Has Two Stages That Cycle All Night",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Stages distribute unevenly across the night",
+          "concept_links": [
+            "Sleep Architecture and the 90-Minute Cycle"
+          ],
+          "text": "Within each 90-minute cycle the NREM/REM ratio shifts, so deep NREM dominates the first half and REM the second - the night is structurally lopsided. This turns on [[Sleep Architecture and the 90-Minute Cycle]].",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on the lopsided night profile",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Early waking taxes REM, late sleeping taxes NREM",
+          "concept_links": [
+            "NREM Sleep",
+            "REM Sleep"
+          ],
+          "text": "Wake two hours early and you lose 60-90% of your REM sleep, not 25% of your total; go to bed late and you lose deep NREM instead - an unbalanced diet that produces stage-specific deficit. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on the cost of truncation",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Athletes and students stripped of late sleep",
+          "explanation": "Coaches who rouse athletes for dawn practice and schools that ring early bells systematically strip the late-morning REM-rich and spindle-rich sleep their brains need most.",
+          "quote": "",
+          "chapter_ref": "The Sleep Cycle, on early rising as stage theft",
+          "source": {
+            "file": "unit-014-v1-defining-and-generating-sleep.md",
+            "chapter_index": 14,
+            "section": "The Sleep Cycle",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The brain never fully recovers the stage-specific sleep lost, so repeated truncation compounds stage-specific deficits rather than being fully repaired by later long nights.",
+      "consequence": "Total sleep time alone hides which stage you actually sacrificed, so 'I got my eight hours' can still be deficient if those hours were shifted - a practical reason to align sleep timing with biology, not just duration.",
+      "link_roles": [
+        {
+          "target": "Sleep Architecture and the 90-Minute Cycle",
+          "role": "prerequisite",
+          "explanation": "Defines the asymmetric balance that makes truncation lopsided."
+        },
+        {
+          "target": "Naps and Late-Morning Sleep Carry the Skill Benefit",
+          "role": "application",
+          "explanation": "Shows the skill cost of throwing away the late-morning spindle-rich sleep."
+        }
+      ],
+      "source_chapters": [
+        14
+      ]
+    },
+    {
+      "claim_id": "S30",
+      "decoder_role": "major",
+      "name": "Sleep Changes Across the Life Span but the Need Does Not",
+      "snippet": "Each life stage reshapes sleep - REM builds, NREM prunes, aging erodes - but the biological need never falls.",
+      "question": "How does sleep change from the womb to old age, and do we need less as we age?",
+      "claim": "Each life stage reshapes sleep - fetal REM builds the brain, adolescent deep NREM prunes it, and aging erodes deep sleep - but the biological need for sleep does not fall, even when the capacity to generate it does.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Fetal REM builds the brain",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "In the last weeks of pregnancy the fetus gorges on REM sleep (up to twelve hours a day), which acts as electrical fertilizer driving the synaptogenesis that wires the developing brain. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep Before Birth, on REM as fetal brain builder",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep Before Birth",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Adolescent deep NREM prunes and matures",
+          "concept_links": [
+            "NREM Sleep"
+          ],
+          "text": "Feinberg's decade-long recordings showed deep-NREM intensity surge then recede through adolescence in lockstep with brain maturation, sweeping back-to-front and pruning connections for efficiency. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on deep NREM as the pruning service",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Aging erodes deep sleep selectively",
+          "concept_links": [
+            "NREM Sleep",
+            "Glymphatic System"
+          ],
+          "text": "By age seventy you have lost 80-90% of your youthful deep sleep because the very mid-frontal regions that generate it atrophy earliest - yet the need for sleep persists, so older adults are sleep-starved, not sleep-satisfied. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep in Midlife and Old Age, on the deep-sleep recession of aging",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep in Midlife and Old Age",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "The 'need less' myth is false",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Older adults report needing and trying to obtain just as much sleep as the young, and brain stimulation that restores deep sleep improves their memory - the need remains even when capacity falls. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Sleep in Midlife and Old Age, on debunking the less-sleep myth",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep in Midlife and Old Age",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The mid-frontal atrophy match",
+          "explanation": "Walker's team overlaid maps of brain degeneration in aging on maps of deep-sleep-generating regions in the young and found a near-perfect match - the same mid-frontal zone atrophies earliest and generates deep sleep.",
+          "quote": "",
+          "chapter_ref": "Sleep in Midlife and Old Age, on the atrophy-generators match",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep in Midlife and Old Age",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The need for sleep is not the only thing changing with age - medications, medical conditions, and a weakened bladder all fragment sleep - but none of these reduce the underlying biological need, which persists.",
+      "consequence": "Older adults should be treated as sleep-starved rather than sleep-sated, offered the same priority on sleep health, and given new non-drug methods (stimulation, CBT-I, melatonin timing) that restore some of the deep sleep age has taken.",
+      "link_roles": [
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines the stage that builds the fetal brain."
+        },
+        {
+          "target": "NREM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines the stage that prunes the adolescent brain and erodes in aging."
+        },
+        {
+          "target": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol",
+          "role": "elaboration",
+          "explanation": "Develops the prenatal REM role."
+        },
+        {
+          "target": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain",
+          "role": "elaboration",
+          "explanation": "Develops the adolescent pruning role."
+        },
+        {
+          "target": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+          "role": "qualification",
+          "explanation": "Develops the adolescent chronotype shift."
+        }
+      ],
+      "source_chapters": [
+        16,
+        18
+      ]
+    },
+    {
+      "claim_id": "S31",
+      "decoder_role": "supporting",
+      "name": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+      "snippet": "Teenagers' late schedule is biological, and early school bells systemically deprive them of the sleep their developing brains require.",
+      "question": "Why can't teenagers fall asleep early, and why do schools start so early?",
+      "claim": "Puberty shifts the adolescent circadian rhythm forward by one to three hours, so teenagers genuinely cannot fall asleep at parental bedtimes, and early school start times systemically strip the REM-rich sleep their developing brains require.",
+      "parent": "Sleep Changes Across the Life Span but the Need Does Not",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Puberty shifts the teen clock forward",
+          "concept_links": [
+            "Chronotype",
+            "Circadian Rhythm"
+          ],
+          "text": "During puberty the suprachiasmatic nucleus shifts progressively forward, passing even the parents' timing, so a teen's melatonin rise is hours away when parents get sleepy. This turns on [[Chronotype]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on the forward chronotype shift",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Early bells strip REM-rich morning sleep",
+          "concept_links": [
+            "Sleep Architecture and the 90-Minute Cycle"
+          ],
+          "text": "School start times before 7:20 a.m. force teens to wake during their circadian trough, lopping off precisely the late-morning REM-rich sleep the architecture concentrates there. This turns on [[Sleep Architecture and the 90-Minute Cycle]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Education, on early bells as REM theft",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep and Education",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Delaying start times returns big gains",
+          "concept_links": [
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Edina, Minnesota's shift from 7:25 to 8:30 a.m. returned a 212-point SAT gain in the top tier, and Teton County's later shift cut teen car crashes by 70%. This turns on [[Sleep-Dependent Memory Consolidation]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Education, on the Edina and Teton results",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep and Education",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Many ADHD diagnoses mask sleep deficit",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "The symptoms of under-sleep in children are nearly identical to ADHD, and an estimated 50% of ADHD diagnoses may actually reflect undiagnosed sleep disorders or chronic deprivation. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Education, on the ADHD-sleep confusion",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep and Education",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The 7am-teen-equals-4am-adult equivalence",
+          "explanation": "Asking a teen to wake at 7 a.m. is the circadian equivalent of asking their parent to wake at 4 a.m. - no amount of willpower re-coaxes a shifted circadian rhythm into compliance.",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on the circadian-equivalence framing",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "School-bus logistics, union rules, and parental work schedules are real obstacles to later starts, but they are pragmatic challenges, not valid reasons to keep a biologically damaging model when the data are so clearly unfavorable.",
+      "consequence": "Schools should move start times later to align with adolescent biology, and parents and doctors should rule out sleep deficit or sleep disorders before accepting or medicating an ADHD diagnosis.",
+      "link_roles": [
+        {
+          "target": "Chronotype",
+          "role": "prerequisite",
+          "explanation": "The adolescent shift is an extreme chronotype case."
+        },
+        {
+          "target": "Circadian Rhythm",
+          "role": "prerequisite",
+          "explanation": "The shift is in the circadian clock itself."
+        },
+        {
+          "target": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+          "role": "application",
+          "explanation": "Frames school-start-time reform as a leverage point."
+        }
+      ],
+      "source_chapters": [
+        18,
+        44
+      ]
+    },
+    {
+      "claim_id": "S32",
+      "decoder_role": "leaf",
+      "name": "REM Sleep Builds the Fetal Brain and Is Vulnerable to Alcohol",
+      "snippet": "REM sleep is the construction crew of the fetal and infant brain, and alcohol or other REM disruptors during this window can miswire it for life.",
+      "question": "Does sleep matter before birth, and does a mother's drinking affect the fetus's sleep?",
+      "claim": "REM sleep is the construction crew of the fetal and infant brain, acting as electrical fertilizer that drives synaptogenesis, and alcohol - a powerful REM suppressant - during late pregnancy or breastfeeding can measurably cut and degrade the infant's REM sleep.",
+      "parent": "Sleep Changes Across the Life Span but the Need Does Not",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Fetal REM is electrical fertilizer",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "In the last weeks of pregnancy the fetus ramps REM to almost nine hours a day and twelve hours in the final week - a lifetime high - using dazzling bursts of electrical activity to stimulate neural pathway growth. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep Before Birth, on REM-driven synaptogenesis",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep Before Birth",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Blocking REM halts brain construction",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "Blocking REM sleep in newborn rats stalled construction of their cerebral cortex, and the deficit was never fully recovered even when REM was allowed to return. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep Before Birth, on the irreversibility of REM blockade",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep Before Birth",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Alcohol suppresses fetal REM",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "Alcohol readily crosses the placenta and is among the most powerful REM suppressants known; even two glasses of wine during late pregnancy measurably cut fetal REM sleep, slow its breathing, and reduce its electrical intensity. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep Before Birth, on alcohol as a fetal REM suppressant",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep Before Birth",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The autism-REM link",
+          "explanation": "Autistic children show a 30-50% REM deficit and weaker melatonin rhythms, prompting investigation of whether REM disruption during early development contributes to the atypical synaptic wiring of autism.",
+          "quote": "",
+          "chapter_ref": "Sleep Before Birth, on the autism-REM association",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep Before Birth",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Evidence linking alcohol and autism causally is correlational, and REM's role in autism is still being investigated; the claim targets only the well-established REM-suppressing effect of alcohol on the fetus and newborn.",
+      "consequence": "Expectant and nursing mothers should avoid alcohol to protect the infant's REM-driven brain construction, and the breast-milk-and-beer sleep myth (alcohol helps a baby sleep) is not just false but REM-damaging.",
+      "link_roles": [
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines the stage whose fetal role this thread develops."
+        },
+        {
+          "target": "Sleep Changes Across the Life Span but the Need Does Not",
+          "role": "elaboration",
+          "explanation": "This is the earliest end of the life-span trajectory."
+        }
+      ],
+      "source_chapters": [
+        18
+      ]
+    },
+    {
+      "claim_id": "S33",
+      "decoder_role": "leaf",
+      "name": "Adolescent Deep NREM Sleep Sculpts the Maturing Brain",
+      "snippet": "Adolescent deep NREM is the brain's remodeling and pruning service, and disrupting it can derail rational, social, and cognitive development.",
+      "question": "Why do teenagers need so much deep sleep, and what if they don't get it?",
+      "claim": "Adolescent deep NREM performs the synaptic pruning that sculpts the maturing brain back-to-front, and disrupting it - with deprivation, caffeine, or disorder - can derail the rational, social, and cognitive development that culminates in adulthood.",
+      "parent": "Sleep Changes Across the Life Span but the Need Does Not",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Feinberg tracked deep sleep through adolescence",
+          "concept_links": [
+            "NREM Sleep"
+          ],
+          "text": "Over ten years and 320,000 hours of recordings, Feinberg showed deep-NREM intensity surge then recede through adolescence, tracking the brain's maturational journey in time-lapse. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on the Feinberg time-lapse",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Deep NREM prunes for efficiency",
+          "concept_links": [
+            "NREM Sleep",
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Deep NREM performs synaptic pruning - downscaling the overbuilt connectivity of childhood for efficiency - and the maturational changes always precede cognitive milestones, implying sleep drives maturation. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on pruning as the maturational mechanism",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Disrupting deep sleep halts maturation",
+          "concept_links": [
+            "NREM Sleep"
+          ],
+          "text": "Depriving juvenile animals of deep sleep halted maturational refinement of brain connectivity, and caffeine in juvenile rats likewise delayed brain and social maturation. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on the causal animal evidence",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Faulty pruning tracks schizophrenia",
+          "concept_links": [
+            "NREM Sleep"
+          ],
+          "text": "Schizophrenia, marked by faulty frontal-lobe pruning, is associated with a two- to threefold reduction in deep NREM, making sleep disruption a candidate causal factor in some psychiatric illness. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on the schizophrenia link",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Rationality is the last faculty to mature",
+          "explanation": "Because deep NREM's maturational sweep proceeds back-to-front, the rational frontal lobe is its last stop - which is why rational judgment is the latest human faculty to develop, and why teen car insurance is expensive.",
+          "quote": "",
+          "chapter_ref": "Sleep and Adolescence, on the back-to-front sweep",
+          "source": {
+            "file": "unit-018-v1-changes-in-sleep-across-the-life-span.md",
+            "chapter_index": 18,
+            "section": "Sleep and Adolescence",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Sleep is not the only factor in brain maturation, but the temporal precedence of deep-sleep changes over cognitive milestones, plus the causal animal evidence, makes it a significant driver rather than a mere correlate.",
+      "consequence": "Protecting adolescent deep sleep - by delaying school start times, restricting caffeine, and treating sleep disorders - is protecting brain maturation itself, with consequences for rationality, mental health, and psychiatric risk.",
+      "link_roles": [
+        {
+          "target": "NREM Sleep",
+          "role": "prerequisite",
+          "explanation": "Defines the stage that does the pruning."
+        },
+        {
+          "target": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+          "role": "qualification",
+          "explanation": "Explains why adolescents are systematically denied the deep sleep this thread requires."
+        }
+      ],
+      "source_chapters": [
+        18
+      ]
+    },
+    {
+      "claim_id": "S40",
+      "decoder_role": "major",
+      "name": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "snippet": "Sleep is a non-negotiable part of learning - before, to make room, and after, to save and refine new memories and skills.",
+      "question": "Does sleep really help learning and memory, and when does it matter?",
+      "claim": "Sleep is a non-negotiable part of learning: it refreshes the hippocampus before learning to make room for new facts, and it clicks 'save' after learning to transfer, strengthen, and refine memories and skills.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Sleep before learning refreshes capacity",
+          "concept_links": [
+            "Sleep Spindle and Slow Waves",
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "A nap restores the brain's capacity to take in new facts by about 20%, mediated by sleep spindles that clear the hippocampus of yesterday's imprints, relocating them to the cortex. This turns on [[Sleep Spindle and Slow Waves]].",
+          "quote": "",
+          "chapter_ref": "Sleep-the-Night-Before Learning, on spindles restore learning capacity",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep-the-Night-Before Learning",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Sleep after learning clicks save",
+          "concept_links": [
+            "NREM Sleep",
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Deep NREM transfers new fact memories from the fragile hippocampus to the durable neocortex overnight, yielding 20-40% retention over an equivalent period spent awake. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep-the-Night-After Learning, on the overnight file transfer",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep-the-Night-After Learning",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Skill improves with no further practice",
+          "concept_links": [
+            "Sleep Spindle and Slow Waves"
+          ],
+          "text": "Motor skill improves overnight with no further practice - the pianist who wakes able to play perfectly - and the gain localizes to stage-2 NREM spindles in the last two hours of sleep. This turns on [[Sleep Spindle and Slow Waves]].",
+          "quote": "",
+          "chapter_ref": "Sleep for Other Types of Memory, on offline skill learning",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep for Other Types of Memory",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Sleep intelligently selects what to save",
+          "concept_links": [
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Sleep is not a verbose archivist: it preferentially strengthens memories tagged for remembering and actively avoids strengthening those tagged for forgetting, an intelligent curation. This turns on [[Sleep-Dependent Memory Consolidation]].",
+          "quote": "",
+          "chapter_ref": "Sleep to Forget, on intelligent selective saving",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep to Forget",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Jenkins and Dallenbach's 1924 study",
+          "explanation": "Two German researchers pitted sleep against wake across an eight-hour interval and showed sleep preserved memories far better - among the oldest proposed functions of sleep.",
+          "quote": "",
+          "chapter_ref": "Sleep-the-Night-After Learning, on the 1924 sleep-vs-wake study",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep-the-Night-After Learning",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The memory benefit is real but bounded - if you skip sleep the first night after learning, no amount of later catch-up sleep recovers the consolidation, since sleep for memory is an all-or-nothing, time-locked event.",
+      "consequence": "Learners, athletes, and students should treat sleep as part of the learning process itself - sleeping before to receive and after to save - and abandon all-nighter cramming, which cuts new-memory formation by about 40%.",
+      "link_roles": [
+        {
+          "target": "Sleep-Dependent Memory Consolidation",
+          "role": "prerequisite",
+          "explanation": "Names the function this thread develops."
+        },
+        {
+          "target": "Sleep Spindle and Slow Waves",
+          "role": "prerequisite",
+          "explanation": "Names the mechanism that delivers it."
+        },
+        {
+          "target": "Naps and Late-Morning Sleep Carry the Skill Benefit",
+          "role": "elaboration",
+          "explanation": "Develops the skill and napping angle."
+        },
+        {
+          "target": "Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+          "role": "application",
+          "explanation": "Shows the disease consequence when consolidation's deep-sleep substrate fails."
+        }
+      ],
+      "source_chapters": [
+        22
+      ]
+    },
+    {
+      "claim_id": "S41",
+      "decoder_role": "supporting",
+      "name": "Sleep Loss Makes the Emotional Brain Primitive and Irrational",
+      "snippet": "Sleep loss severs the amygdala from the rational prefrontal cortex, producing primitive emotional swings that mirror and may trigger mental illness.",
+      "question": "Why am I so emotional when I haven't slept, and is this linked to mental illness?",
+      "claim": "Sleep loss disconnects the emotional gas pedal (amygdala) from the rational brake (prefrontal cortex), producing primitive emotional swings to both extremes that mirror many psychiatric conditions and may causally trigger them.",
+      "parent": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "The amygdala surges without sleep",
+          "concept_links": [
+            "Sleep and Emotional Regulation",
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "After one sleepless night the amygdala is over 60% more reactive to negative images, because its inhibitory link to the rational prefrontal cortex is severed by sleep loss. This turns on [[Sleep and Emotional Regulation]].",
+          "quote": "",
+          "chapter_ref": "Emotional Irrationality, on the decoupled amygdala",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Emotional Irrationality",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Both emotional extremes swing",
+          "concept_links": [
+            "Sleep and Emotional Regulation"
+          ],
+          "text": "Insufficient sleep does not lock the brain into negativity but swings it to both poles - amplifying threat reactivity in the amygdala and reward-seeking in the dopamine-striatum, both unchecked by the offline prefrontal cortex. This turns on [[Sleep and Emotional Regulation]].",
+          "quote": "",
+          "chapter_ref": "Emotional Irrationality, on the bipolar emotional swing",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Emotional Irrationality",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Sleep loss mirrors and triggers psychiatric states",
+          "concept_links": [
+            "Sleep and Emotional Regulation"
+          ],
+          "text": "The brain patterns of sleep-deprived healthy people resemble those of depression, anxiety, and bipolar disorder, and sleep-depriving stable bipolar patients triggered manic or depressive episodes - sleep disruption is a two-way street in mental illness. This turns on [[Sleep and Emotional Regulation]].",
+          "quote": "",
+          "chapter_ref": "Emotional Irrationality, on the psychiatric mirror",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Emotional Irrationality",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Fixing sleep fixes psychiatric symptoms",
+          "concept_links": [
+            "Cognitive Behavioral Therapy for Insomnia (CBT-I)"
+          ],
+          "text": "Improving sleep with CBT-I in patients with depression, bipolar disorder, anxiety, and suicidality improves symptom severity and remission rates, confirming the causal contribution of sleep. This turns on [[Cognitive Behavioral Therapy for Insomnia (CBT-I)]].",
+          "quote": "",
+          "chapter_ref": "Emotional Irrationality, on the therapeutic reverse",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Emotional Irrationality",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The depression-sleep-deprivation paradox",
+          "explanation": "About 30-40% of depressed patients feel better after one sleepless night, hinting that sleep loss shifts emotional circuits - but the benefit is transient and the majority of patients worsen, so it is not a usable therapy.",
+          "quote": "",
+          "chapter_ref": "Emotional Irrationality, on the paradoxical antidepressant effect",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Emotional Irrationality",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Not all psychiatric conditions are caused by sleep disruption; the relationship is best described as a two-way street, with the direction and strength of influence varying by disorder.",
+      "consequence": "Psychiatry should treat sleep as a modifiable causal factor rather than a mere symptom, and clinicians should consider sleep intervention (CBT-I) as a tool that improves outcomes across many psychiatric conditions.",
+      "link_roles": [
+        {
+          "target": "Sleep and Emotional Regulation",
+          "role": "prerequisite",
+          "explanation": "Names the brain-state outcome of this thread."
+        },
+        {
+          "target": "Sympathetic (Fight-or-Flight) Nervous System",
+          "role": "evidence",
+          "explanation": "Supplies the upstream stress mechanism."
+        },
+        {
+          "target": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+          "role": "application",
+          "explanation": "Names the intervention that reverses the emotional harm."
+        }
+      ],
+      "source_chapters": [
+        24
+      ]
+    },
+    {
+      "claim_id": "S42",
+      "decoder_role": "supporting",
+      "name": "Sleep Loss Is a Causal Driver of Alzheimer's Disease",
+      "snippet": "Insufficient sleep across midlife is a recognized causal lifestyle factor raising Alzheimer's risk, because sleep is when the brain takes out its toxic trash.",
+      "question": "Is poor sleep really linked to Alzheimer's disease, and how?",
+      "claim": "Insufficient sleep across the adult life span is a recognized causal lifestyle factor raising Alzheimer's risk, because deep NREM sleep drives the glymphatic clearance of amyloid and tau from the brain.",
+      "parent": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Amyloid targets the deep-sleep region",
+          "concept_links": [
+            "Glymphatic System",
+            "NREM Sleep"
+          ],
+          "text": "Alzheimer's amyloid plaques accumulate early and most severely in the mid-frontal brain region that generates deep NREM sleep - the disease erodes the very region that produces the sleep that would clear it. This turns on [[Glymphatic System]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Alzheimer's Disease, on the overlapping region",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Sleep and Alzheimer's Disease",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Deep sleep drives glymphatic clearance",
+          "concept_links": [
+            "Glymphatic System"
+          ],
+          "text": "During deep NREM the glymphatic system clears amyloid and tau ten-to-twentyfold faster than during wake, as glial cells shrink to let cerebrospinal fluid flush through. This turns on [[Glymphatic System]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Alzheimer's Disease, on the glymphatic surge",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Sleep and Alzheimer's Disease",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Sleep loss raises and treatment lowers risk",
+          "concept_links": [
+            "Glymphatic System"
+          ],
+          "text": "Sleep disruption precedes Alzheimer's by years and progresses with severity; treating sleep disorders slows cognitive decline and delays Alzheimer's onset by an estimated five to ten years. This turns on [[Glymphatic System]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Alzheimer's Disease, on the treatment evidence",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Sleep and Alzheimer's Disease",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "A vicious self-perpetuating cycle",
+          "concept_links": [
+            "Glymphatic System",
+            "NREM Sleep"
+          ],
+          "text": "More amyloid degrades deep sleep, and degraded deep sleep clears less amyloid, in a vicious spiral - prioritizing midlife sleep is a recognized factor in lowering Alzheimer's risk. This turns on [[Glymphatic System]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Alzheimer's Disease, on the vicious cycle",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Sleep and Alzheimer's Disease",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The amyloid-memory middleman",
+          "explanation": "Walker's team found that amyloid in the frontal region degraded deep sleep, which in turn failed to consolidate new memories - sleep disruption was the hidden middleman between amyloid and memory loss in Alzheimer's.",
+          "quote": "",
+          "chapter_ref": "Sleep and Alzheimer's Disease, on sleep as the missing link",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Sleep and Alzheimer's Disease",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Sleep is only one of several Alzheimer's risk factors and will not be a magic bullet, but it is a significant and modifiable one, unlike age or genetics.",
+      "consequence": "Prioritizing sleep across midlife - and treating sleep disorders early - is a recognized strategy for lowering Alzheimer's risk, much as statins lower cardiovascular risk decades before disease strikes.",
+      "link_roles": [
+        {
+          "target": "Glymphatic System",
+          "role": "prerequisite",
+          "explanation": "Names the clearance mechanism that deep sleep drives."
+        },
+        {
+          "target": "NREM Sleep",
+          "role": "prerequisite",
+          "explanation": "Names the stage whose loss disables clearance."
+        },
+        {
+          "target": "Sleep Changes Across the Life Span but the Need Does Not",
+          "role": "elaboration",
+          "explanation": "Explains why aging, which erodes deep sleep, compounds the risk."
+        }
+      ],
+      "source_chapters": [
+        24,
+        18
+      ]
+    },
+    {
+      "claim_id": "S43",
+      "decoder_role": "leaf",
+      "name": "Naps and Late-Morning Sleep Carry the Skill Benefit",
+      "snippet": "The skill- and spindle-rich late-morning sleep is a legal, potent performance enhancer that athletes, surgeons, and students routinely throw away by waking early.",
+      "question": "Do naps help, and why shouldn't athletes train at dawn?",
+      "claim": "The spindle-rich late-morning sleep that perfects motor skills is a legal, potent performance enhancer, and the athletes, surgeons, and students who routinely wake early to train or study are throwing away exactly the sleep phase that would perfect their performance.",
+      "parent": "Sleep Prepares and Protects Your Ability to Learn and Remember",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Skill memory improves offline",
+          "concept_links": [
+            "Sleep Spindle and Slow Waves",
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Motor skill improves overnight with no further practice, and the gain localizes to stage-2 NREM spindles concentrated in the last two hours of an eight-hour night. This turns on [[Sleep Spindle and Slow Waves]].",
+          "quote": "",
+          "chapter_ref": "Sleep for Other Types of Memory, on offline skill learning",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep for Other Types of Memory",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Naps and stimulation both boost skill",
+          "concept_links": [
+            "Sleep Spindle and Slow Waves"
+          ],
+          "text": "Daytime naps with enough spindles boost motor skill (Usain Bolt napped before record runs), and stimulating slow waves or synchronizing auditory tones almost doubles next-day fact recall. This turns on [[Sleep Spindle and Slow Waves]].",
+          "quote": "",
+          "chapter_ref": "Sleep for Other Types of Memory, on naps and stimulation evidence",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep for Other Types of Memory",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Dawn practice steals the skill phase",
+          "concept_links": [
+            "Sleep Spindle and Slow Waves"
+          ],
+          "text": "Coaches who rouse athletes for dawn practice and students who rise for early bells are systematically denying the late-morning spindle-rich sleep that fine-tunes skilled performance - if you don't snooze, you lose. This turns on [[Sleep Spindle and Slow Waves]].",
+          "quote": "",
+          "chapter_ref": "Sleep for Other Types of Memory, on the cost of dawn practice",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep for Other Types of Memory",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Targeted memory reactivation",
+          "explanation": "Cuing specific learned memories with associated sounds during NREM sleep selectively strengthens only the cued memories, like ordering chosen dishes off a menu rather than a set meal.",
+          "quote": "",
+          "chapter_ref": "Sleep-the-Night-After Learning, on targeted memory reactivation",
+          "source": {
+            "file": "unit-022-v1-your-mother-and-shakespeare-knew.md",
+            "chapter_index": 22,
+            "section": "Sleep-the-Night-After Learning",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Sleep stimulation and reactivation are not yet home-safe - mistimed auditory tones disrupt rather than enhance sleep, and DIY brain stimulators have caused burns - so the benefit currently lives in the lab, not the bedroom.",
+      "consequence": "Athletes, surgeons, musicians, and students should protect the late-morning spindle-rich sleep (and use naps) as a legal performance enhancer, rather than sacrificing it for extra waking practice that the brain cannot yet consolidate.",
+      "link_roles": [
+        {
+          "target": "Sleep Spindle and Slow Waves",
+          "role": "prerequisite",
+          "explanation": "Names the mechanism that perfects skill."
+        },
+        {
+          "target": "Sleep-Dependent Memory Consolidation",
+          "role": "prerequisite",
+          "explanation": "Names the broader function."
+        },
+        {
+          "target": "Truncating Sleep Asymmetrically Taxes REM or NREM",
+          "role": "qualification",
+          "explanation": "Explains why late-morning sleep is so easily lost."
+        }
+      ],
+      "source_chapters": [
+        22,
+        24
+      ]
+    },
+    {
+      "claim_id": "S50",
+      "decoder_role": "major",
+      "name": "Short Sleep Attacks the Cardiovascular System",
+      "snippet": "Sleep loss is an independent, fast-acting attacker of the heart and blood vessels via chronic fight-or-flight activation.",
+      "question": "Can losing sleep really hurt my heart?",
+      "claim": "Sleep loss is an independent, fast-acting attacker of the heart and blood vessels, operating through chronic overactivation of the sympathetic fight-or-flight nervous system.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Short sleep predicts heart disease",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Adults over 45 sleeping under six hours are 200% more likely to suffer a heart attack or stroke, and Japanese men sleeping six hours or less were 400-500% more likely to suffer cardiac arrest - even after controlling for other risks. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Cardiovascular System, on the short-sleep heart risk",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Cardiovascular System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "The sympathetic system floors into overdrive",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Sleep loss leaves the fight-or-flight system stuck on, raising heart rate and blood pressure, spiking cortisol, shutting off growth-hormone vessel repair, and producing atherosclerosis. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Cardiovascular System, on the sympathetic cascade",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Cardiovascular System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Daylight saving time is a natural experiment",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Losing one hour of sleep in spring produces a spike in heart attacks the next day; gaining an hour in autumn produces a matching drop - a population-scale proof of fast cardiovascular harm. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Cardiovascular System, on the daylight-saving natural experiment",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Cardiovascular System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Deep sleep is the natural blood-pressure brake",
+          "concept_links": [
+            "NREM Sleep"
+          ],
+          "text": "During deep NREM the brain sends a calming signal to the sympathetic system, lowering blood pressure and heart rate - a natural nighttime blood-pressure management that averts hypertension and stroke. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Cardiovascular System, on deep sleep as the brake",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Cardiovascular System",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Even one short night harms the young and fit",
+          "explanation": "Even young, fit individuals suffer measurable speedups in heart rate and rises in systolic blood pressure from a single short night - fitness is no shield against the cardiovascular harm of sleep loss.",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Cardiovascular System, on the no-immunity finding",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Cardiovascular System",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Cardiovascular disease has many causes - diet, exercise, smoking, genetics - but sleep loss is an independent contributor that holds even after controlling for those factors.",
+      "consequence": "Prioritizing sleep is a recognized cardiovascular health behavior alongside diet and exercise, and midlife adults in particular should not treat sleep as optional while their cardiac risk is rising.",
+      "link_roles": [
+        {
+          "target": "Sympathetic (Fight-or-Flight) Nervous System",
+          "role": "prerequisite",
+          "explanation": "Names the upstream mechanism."
+        },
+        {
+          "target": "Short Sleep Drives Obesity and Diabetes",
+          "role": "elaboration",
+          "explanation": "Develops the metabolic companion harm."
+        },
+        {
+          "target": "Sleep Fuels the Immune System and Fights Cancer",
+          "role": "elaboration",
+          "explanation": "Develops the immune companion harm."
+        }
+      ],
+      "source_chapters": [
+        26
+      ]
+    },
+    {
+      "claim_id": "S51",
+      "decoder_role": "supporting",
+      "name": "Short Sleep Drives Obesity and Diabetes",
+      "snippet": "The obesity and diabetes epidemics are partly sleep epidemics: short sleep hormonally forces overeating and metabolically blocks sugar control.",
+      "question": "Could poor sleep really be making me fat and diabetic?",
+      "claim": "The obesity and diabetes epidemics are partly sleep epidemics: short sleep lowers leptin, raises ghrelin, and makes cells insulin-resistant, hormonally forcing overeating and blocking glucose control.",
+      "parent": "Short Sleep Attacks the Cardiovascular System",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Short sleep unbalances hunger hormones",
+          "concept_links": [
+            "Sleep, Metabolism, and Weight"
+          ],
+          "text": "Inadequate sleep decreases the satiety hormone leptin and increases the hunger hormone ghrelin, leaving people unsatisfied despite enough food - a physiological double jeopardy. This turns on [[Sleep, Metabolism, and Weight]].",
+          "quote": "",
+          "chapter_ref": "Weight Gain and Obesity, on the leptin-ghrelin double hit",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Weight Gain and Obesity",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "The brain craves high-calorie food",
+          "concept_links": [
+            "Sleep, Metabolism, and Weight",
+            "Sleep and Emotional Regulation"
+          ],
+          "text": "The prefrontal control regions go offline while deep reward regions amplify, so the under-slept brain reaches for sweets and carbs; sleep-deprived participants ate ~300 extra calories a day and binged after a full buffet. This turns on [[Sleep, Metabolism, and Weight]].",
+          "quote": "",
+          "chapter_ref": "Weight Gain and Obesity, on the short-sleep calorie surplus",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Weight Gain and Obesity",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "A week of short sleep induces pre-diabetes",
+          "concept_links": [
+            "Sleep, Metabolism, and Weight"
+          ],
+          "text": "After a week of four-hour nights, healthy participants became 40% worse at absorbing a standard glucose dose - a GP would classify them as pre-diabetic. This turns on [[Sleep, Metabolism, and Weight]].",
+          "quote": "",
+          "chapter_ref": "Diabetes, on sleep loss and glucose control",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Diabetes",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Dieting without sleep sheds muscle, not fat",
+          "concept_links": [
+            "Sleep, Metabolism, and Weight"
+          ],
+          "text": "When overweight dieters were given only five and a half hours in bed, over 70% of the weight lost came from lean muscle rather than fat - sleep-starved dieting is metabolically counterproductive. This turns on [[Sleep, Metabolism, and Weight]].",
+          "quote": "",
+          "chapter_ref": "Weight Gain and Obesity, on dieting without sleep loses muscle",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Weight Gain and Obesity",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The 10-15 pounds a year",
+          "explanation": "Scaling the extra 300 daily calories to a working year yields tens of thousands of excess calories and roughly 10-15 pounds of weight gain per year - a silent driver of the obesity epidemic.",
+          "quote": "",
+          "chapter_ref": "Weight Gain and Obesity, on the annual weight gain",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Weight Gain and Obesity",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The obesity epidemic is not caused by lack of sleep alone - processed food, portion sizes, and sedentary lifestyles matter - but the sleep epidemic is a key contributor those factors alone cannot explain.",
+      "consequence": "Weight-management programs should treat sleep as a foundational pillar: no diet that ignores sleep will work as intended, and sleep sufficiency may be among the most cost-effective diabetes-prevention levers available.",
+      "link_roles": [
+        {
+          "target": "Sleep, Metabolism, and Weight",
+          "role": "prerequisite",
+          "explanation": "Names the hormonal axis this thread develops."
+        },
+        {
+          "target": "Sympathetic (Fight-or-Flight) Nervous System",
+          "role": "evidence",
+          "explanation": "Supplies the upstream stress mechanism."
+        }
+      ],
+      "source_chapters": [
+        26
+      ]
+    },
+    {
+      "claim_id": "S52",
+      "decoder_role": "supporting",
+      "name": "Sleep Fuels the Immune System and Fights Cancer",
+      "snippet": "Sleep is a core immune weapon: losing it disarms natural killer cells, undermines vaccination, and creates a pro-cancer inflammatory environment.",
+      "question": "Does sleep affect my immune system and cancer risk?",
+      "claim": "Sleep is a core immune weapon: losing it disarms natural killer cells (a 70% drop after one short night), undermines vaccination, and creates a chronic inflammatory environment that the WHO judges carcinogenic enough to classify shift work as a probable carcinogen.",
+      "parent": "Short Sleep Attacks the Cardiovascular System",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "One short night strips natural killer cells",
+          "concept_links": [
+            "Sleep and the Immune System"
+          ],
+          "text": "After a single four-hour night, healthy young men had about 70% fewer circulating natural killer cells - the elite anti-cancer immune squadron that punches holes in malignant cells. This turns on [[Sleep and the Immune System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Immune System, on the NK-cell loss",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Immune System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Sleep loss undermines vaccination",
+          "concept_links": [
+            "Sleep and the Immune System"
+          ],
+          "text": "Four to six hours of sleep for six nights before a flu shot produced less than half the antibody response, and the deficit was never fully recovered even after weeks of catch-up sleep. This turns on [[Sleep and the Immune System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Immune System, on the flu-shot response",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Immune System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Shift work is a classified carcinogen",
+          "concept_links": [
+            "Sleep and the Immune System",
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Night-shift work disrupts sleep and circadian rhythms so carcinogenically that the WHO classifies it as a probable carcinogen, and Denmark compensated nurses who developed breast cancer. This turns on [[Sleep and the Immune System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Immune System, on shift work as a carcinogen",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Immune System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Sleep loss accelerates tumor growth and spread",
+          "concept_links": [
+            "Sleep and the Immune System"
+          ],
+          "text": "In mice, sleep-disrupted animals showed 200% faster tumor growth and more metastasis, as chronic inflammation fed the tumor and helped it spread - 'pouring gasoline on a fire.' This turns on [[Sleep and the Immune System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Immune System, on the cancer-acceleration evidence",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Immune System",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The common-cold dose-response",
+          "explanation": "Healthy adults slept different amounts in the week before a live cold virus was squirted up their noses; infection rates rose linearly from 18% in those sleeping seven-plus hours to almost 50% in those sleeping five.",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Immune System, on the cold-infection gradient",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Immune System",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Associations between shift work and cancer do not by themselves prove causation, but the animal evidence, the inflammatory mechanism, and the WHO classification together make a strong case that insufficient sleep contributes to cancer risk.",
+      "consequence": "Vaccination timing, infection control, and cancer prevention should all treat sleep sufficiency as a modifiable lever, and night-shift workers deserve occupational-health protection against their carcinogenic schedules.",
+      "link_roles": [
+        {
+          "target": "Sleep and the Immune System",
+          "role": "prerequisite",
+          "explanation": "Names the system this thread develops."
+        },
+        {
+          "target": "Sympathetic (Fight-or-Flight) Nervous System",
+          "role": "evidence",
+          "explanation": "Names the upstream inflammatory driver."
+        }
+      ],
+      "source_chapters": [
+        26
+      ]
+    },
+    {
+      "claim_id": "S53",
+      "decoder_role": "leaf",
+      "name": "Short Sleep Erodes Reproductive Hormones and Attractiveness",
+      "snippet": "Short sleep measurably degrades reproductive hormones, fertility, and the visible markers of health that drive mate selection.",
+      "question": "Does sleep affect fertility, testosterone, and how attractive I look?",
+      "claim": "Short sleep measurably degrades reproductive hormones, fertility, and the visible markers of health that drive mate selection - the literal undoing of 'beauty sleep.'",
+      "parent": "Short Sleep Attacks the Cardiovascular System",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Short sleep lowers male testosterone",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "A week of five-hour nights lowered young men's testosterone by an amount equivalent to aging them ten to fifteen years, and shrank sperm count and quality - 'smaller testicles' in the author's blunt phrasing. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Reproductive System, on testosterone and sperm loss",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Reproductive System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Female fertility also suffers",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Women sleeping under six hours show a 20% drop in follicular-releasing hormone, higher rates of abnormal cycles and sub-fertility, and higher first-trimester miscarriage - a parallel female harm. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Reproductive System, on the female fertility harm",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Reproductive System",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Strangers judge the under-slept as less attractive",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Photographed after five hours of sleep, people were judged by strangers - blind to the manipulation - as more tired, less healthy, and significantly less attractive, ratifying 'beauty sleep.' This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Reproductive System, on the beauty-sleep experiment",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Reproductive System",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "A reproductive double-harm",
+          "explanation": "Combine the male and female reproductive harms in a couple where both are short on sleep, and the epidemic of sleep deprivation links neatly to the rise in infertility and sub-fertility.",
+          "quote": "",
+          "chapter_ref": "Sleep Loss and the Reproductive System, on the couple-level infertility link",
+          "source": {
+            "file": "unit-026-v1-cancer-heart-attacks-and-a-shorter-life.md",
+            "chapter_index": 26,
+            "section": "Sleep Loss and the Reproductive System",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "These reproductive effects share the same fight-or-flight stress root as the cardiovascular and metabolic harm, so they are downstream of one mechanism rather than a separate system failure.",
+      "consequence": "Couples trying to conceive and individuals who care about appearance and hormonal health should treat sleep as foundational - no supplement or cosmetic matches the hormonal and visible benefit of consistent full sleep.",
+      "link_roles": [
+        {
+          "target": "Sympathetic (Fight-or-Flight) Nervous System",
+          "role": "prerequisite",
+          "explanation": "Names the upstream stress mechanism."
+        },
+        {
+          "target": "Short Sleep Attacks the Cardiovascular System",
+          "role": "elaboration",
+          "explanation": "Develops the companion cardiovascular harm from the same mechanism."
+        }
+      ],
+      "source_chapters": [
+        26
+      ]
+    },
+    {
+      "claim_id": "S60",
+      "decoder_role": "major",
+      "name": "Dreaming Is Overnight Emotional Therapy",
+      "snippet": "Dreaming (REM in a noradrenaline-free brain) strips the painful emotional charge from salient memories, and its failure produces PTSD.",
+      "question": "Why do we dream, and do dreams actually do anything for us?",
+      "claim": "Dreaming - REM in a brain completely free of the stress chemical noradrenaline - reprocesses the day's emotional memories and strips their painful charge, and this overnight therapy requires dream content that matches the emotional concern; its failure produces PTSD.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "REM is the only noradrenaline-free state",
+          "concept_links": [
+            "Dream Function and Overnight Therapy",
+            "REM Sleep"
+          ],
+          "text": "REM sleep is the only time in the twenty-four-hour day when the brain is completely devoid of noradrenaline, letting it reprocess emotional memories in a neurochemically calm, 'safe' environment. This turns on [[Dream Function and Overnight Therapy]].",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Soothing Balm, on the noradrenaline-free brain",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming - The Soothing Balm",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "REM divorces emotion from memory",
+          "concept_links": [
+            "Dream Function and Overnight Therapy",
+            "Sleep and Emotional Regulation"
+          ],
+          "text": "Overnight therapy sleeps to remember the details of salient experiences yet sleeps to forget the visceral emotional charge wrapped around them, leaving the memory intact but no longer crippling. This turns on [[Dream Function and Overnight Therapy]].",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Soothing Balm, on sleep to remember, sleep to forget",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming - The Soothing Balm",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Time asleep, not time, heals wounds",
+          "concept_links": [
+            "Dream Function and Overnight Therapy"
+          ],
+          "text": "MRI showed that after sleep the amygdala's reaction to emotional images dropped and the rational prefrontal cortex re-engaged, while an equivalent day awake produced no such dissolving - it is dream sleep, not time, that heals. This turns on [[Dream Function and Overnight Therapy]].",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Soothing Balm, on sleep not time heals",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming - The Soothing Balm",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "PTSD reflects this therapy's failure",
+          "concept_links": [
+            "Dream Function and Overnight Therapy"
+          ],
+          "text": "PTSD patients have abnormally high nocturnal noradrenaline that blocks REM therapy, so the trauma memory keeps its charge and replays as recurring nightmares - the system failing in real time. This turns on [[Dream Function and Overnight Therapy]].",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Soothing Balm, on the PTSD mechanism",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming - The Soothing Balm",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Cartwright's content-matched divorcees",
+          "explanation": "Cartwright showed that only divorcees who dreamed specifically about their trauma recovered from depression a year later; generic dreaming was insufficient - dream content must match the concern.",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Soothing Balm, on content-specific therapy",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming - The Soothing Balm",
+            "quote": ""
+          }
+        },
+        {
+          "label": "Prazosin ends PTSD nightmares",
+          "explanation": "The drug prazosin lowers the abnormally high noradrenaline in PTSD brains, restoring healthier REM and ending recurrent trauma nightmares - a clinical confirmation of the overnight-therapy theory.",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Soothing Balm, on the prazosin clinical test",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming - The Soothing Balm",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "REM sleep is necessary but not sufficient: the dream content itself must involve the emotional themes of the waking trauma for the therapy to work, which is why generic dreaming does not resolve PTSD.",
+      "consequence": "Dreaming should be respected as a functional overnight therapy rather than dismissed as meaningless, and trauma-related nightmare disorders should be treated (e.g., with prazosin) rather than endured.",
+      "link_roles": [
+        {
+          "target": "Dream Function and Overnight Therapy",
+          "role": "prerequisite",
+          "explanation": "Names the function this thread develops."
+        },
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Names the stage whose neurochemistry enables it."
+        },
+        {
+          "target": "REM Dreaming Fuses Memories into Creative Insight",
+          "role": "elaboration",
+          "explanation": "Develops the second, creative function of dreaming."
+        },
+        {
+          "target": "REM Sleep Recalibrates Your Reading of Other People",
+          "role": "elaboration",
+          "explanation": "Develops the social-perception function of REM."
+        }
+      ],
+      "source_chapters": [
+        30,
+        32
+      ]
+    },
+    {
+      "claim_id": "S61",
+      "decoder_role": "supporting",
+      "name": "REM Dreaming Fuses Memories into Creative Insight",
+      "snippet": "Dreaming is an associative alchemy that builds the 'gist' and distant connections driving creativity, not a replay of the day.",
+      "question": "Can sleep really make me more creative, and how?",
+      "claim": "REM dreaming is an associative alchemy that abandons obvious links and seeks the most distant ones, fusing stored information into creative 'gist' and insight - the mechanism behind Mendeleev's periodic table and the phrase 'sleep on it.'",
+      "parent": "Dreaming Is Overnight Emotional Therapy",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Woken from REM, the brain solves more",
+          "concept_links": [
+            "REM Sleep",
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Woken from REM rather than NREM, participants solved 15-35% more anagrams, with answers 'popping out' effortlessly - the lingering vapors of dream sleep provide a fluid, divergent processing state. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "REM-Sleep Fuzzy Logic, on anagram solving from REM",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "REM-Sleep Fuzzy Logic",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "The dreaming brain seeks distant links",
+          "concept_links": [
+            "REM Sleep",
+            "Dream Function and Overnight Therapy"
+          ],
+          "text": "The REM-sleep brain abandons the obvious one-step associations of waking and shortcutts to very distantly related concepts, like looking through the correct, wide-angle end of a memory telescope. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "REM-Sleep Fuzzy Logic, on the distant-association algorithm",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "REM-Sleep Fuzzy Logic",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Dream content predicts insight",
+          "concept_links": [
+            "Sleep-Dependent Memory Consolidation"
+          ],
+          "text": "Only those who dreamed about elements of a virtual maze (not just slept) improved tenfold, and almost 60% of those who slept on a hidden-rule puzzle grasped it vs 20% who stayed awake - a threefold insight advantage. This turns on [[Sleep-Dependent Memory Consolidation]].",
+          "quote": "",
+          "chapter_ref": "Code Cracking and Problem Solving, on dream content and insight",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Code Cracking and Problem Solving",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "History's dream-inspired breakthroughs",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "Mendeleev's periodic table, Otto Loewi's neurotransmitter experiment, and McCartney's 'Yesterday' all emerged from sleep, and Edison deliberately harvested the 'genius gap' of entering REM with steel ball bearings. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Creative Incubator, on the historical dream insights",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Dreaming - The Creative Incubator",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Mendeleev's periodic-table dream",
+          "explanation": "After years of failing to organize the elements, Mendeleev dreamed a table where all elements fell into place, and woke to write it down with only one later correction needed - a cosmic-scale creative insight from dreaming.",
+          "quote": "",
+          "chapter_ref": "Dreaming - The Creative Incubator, on Mendeleev's dream",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Dreaming - The Creative Incubator",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The creative benefit requires both REM and dream content related to the problem, just as the emotional benefit does - REM is necessary but not sufficient, and dream content matters.",
+      "consequence": "Knowledge workers, scientists, and artists should treat sleep as part of the creative process - protecting late-morning REM and using naps deliberately - rather than treating 'sleep on it' as a folk superstition.",
+      "link_roles": [
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Names the stage whose associative machinery this thread develops."
+        },
+        {
+          "target": "Dream Function and Overnight Therapy",
+          "role": "prerequisite",
+          "explanation": "Establishes that dream content, not just REM, carries the benefit."
+        },
+        {
+          "target": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled",
+          "role": "elaboration",
+          "explanation": "Explores whether the creative process can be deliberately directed."
+        }
+      ],
+      "source_chapters": [
+        34
+      ]
+    },
+    {
+      "claim_id": "S62",
+      "decoder_role": "supporting",
+      "name": "REM Sleep Recalibrates Your Reading of Other People",
+      "snippet": "Each night, REM sleep retunes the brain's ability to read facial and emotional signals, preventing a default state of unwarranted fear.",
+      "question": "Does sleep affect how well I read other people's emotions?",
+      "claim": "Each night, REM sleep retunes the brain's ability to decode the gradient of friendly-to-threatening faces, and removing REM slips the brain into a default fear bias in which neutral faces look menacing.",
+      "parent": "Dreaming Is Overnight Emotional Therapy",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Sleep gives a precise emotional tuning curve",
+          "concept_links": [
+            "REM Sleep",
+            "Sleep and Emotional Regulation"
+          ],
+          "text": "After a full night with REM, the brain precisely decodes the gradient of friendly-to-threatening faces; better overnight REM quality predicted sharper next-day social-emotional acuity. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Dreaming to Decode Waking Experiences, on the overnight tuning curve",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming to Decode Waking Experiences",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Removing REM produces a fear bias",
+          "concept_links": [
+            "Sleep and Emotional Regulation",
+            "REM Sleep"
+          ],
+          "text": "Deprived of REM, participants lost the precise tuning and defaulted to a hypersensitive fear state, perceiving even friendly faces as threatening - a misaligned emotional compass. This turns on [[Sleep and Emotional Regulation]].",
+          "quote": "",
+          "chapter_ref": "Dreaming to Decode Waking Experiences, on the fear-bias without REM",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming to Decode Waking Experiences",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Critical professions must not be done under-slept",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Police, soldiers, doctors, nurses, and parents all read emotions to make life-dependent decisions; without REM's recalibration, their social-emotional comprehension is impaired with potentially grave consequences. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Dreaming to Decode Waking Experiences, on the occupational consequence",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming to Decode Waking Experiences",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The master piano tuner analogy",
+          "explanation": "REM sleep acts like a master piano tuner that readjusts the brain's emotional instrumentation to pitch-perfect precision overnight, so that you wake able to discern overt and covert micro-expressions with exactitude.",
+          "quote": "",
+          "chapter_ref": "Dreaming to Decode Waking Experiences, on the piano-tuner analogy",
+          "source": {
+            "file": "unit-032-v1-dreaming-as-overnight-therapy.md",
+            "chapter_index": 32,
+            "section": "Dreaming to Decode Waking Experiences",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "This recalibration function comes online just before adolescence, when the developing brain must navigate the social world autonomously; it is not the only REM function, but a developmentally timed one.",
+      "consequence": "Occupations that demand accurate reading of others' emotions - medicine, policing, parenting, military - should not be performed under-slept, and early school bells that strip REM-rich morning sleep harm teens' developing social-emotional calibration.",
+      "link_roles": [
+        {
+          "target": "Sleep and Emotional Regulation",
+          "role": "prerequisite",
+          "explanation": "Names the broader outcome REM recalibration serves."
+        },
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Names the stage that performs the recalibration."
+        },
+        {
+          "target": "Sleep Is a Natural Analgesic That Hospitals Actively Deny",
+          "role": "application",
+          "explanation": "Extends to a hospital-care consequence of sleep's broader restorative role."
+        }
+      ],
+      "source_chapters": [
+        32
+      ]
+    },
+    {
+      "claim_id": "S63",
+      "decoder_role": "leaf",
+      "name": "Lucid Dreaming Proves Dreams Can Be Volitionally Controlled",
+      "snippet": "Lucid dreaming is a real, objectively verified state in which a sleeper can control dream content, opening therapeutic and creative possibilities.",
+      "question": "Is lucid dreaming real, and what is it good for?",
+      "claim": "Lucid dreaming is a real, objectively verified state in which a sleeper can signal awareness and direct dream content from inside REM, demonstrated by matching brain activation - which opens therapeutic and creative possibilities and ethical questions.",
+      "parent": "REM Sleep Recalibrates Your Reading of Other People",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Lucid dreamers signal from inside REM",
+          "concept_links": [
+            "REM Sleep",
+            "Dream Function and Overnight Therapy"
+          ],
+          "text": "Lucid dreamers communicated with predefined eye movements from inside REM sleep, proving volitional communication from the dreaming brain - once dismissed as a sham. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Controlling Your Dreams - Lucidity, on the eye-movement proof",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Controlling Your Dreams - Lucidity",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Imagined hand movements light real motor cortex",
+          "concept_links": [
+            "REM Sleep"
+          ],
+          "text": "When a lucid dreamer signaled an intent to clench a hand in the dream, the same motor cortex regions lit up as during real movement - even though the body lay paralyzed - objectively verifying the subjective claim. This turns on [[REM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Controlling Your Dreams - Lucidity, on the brain-scan verification",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Controlling Your Dreams - Lucidity",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "An open ethical and evolutionary question",
+          "concept_links": [
+            "Dream Function and Overnight Therapy"
+          ],
+          "text": "Whether lucidity is beneficial is unresolved: under 20% of people are natural lucid dreamers, which is odd if dream control were plainly adaptive - it may represent an evolving capacity to direct dreams at waking challenges. This turns on [[Dream Function and Overnight Therapy]].",
+          "quote": "",
+          "chapter_ref": "Controlling Your Dreams - Lucidity, on the evolutionary puzzle",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Controlling Your Dreams - Lucidity",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The objective-orgasm test",
+          "explanation": "Using similar eye-movement communication, researchers showed lucid dreamers could deliberately bring themselves to timed orgasm, verifiable with physiological measures - among the most objective proofs that dream content can be controlled.",
+          "quote": "",
+          "chapter_ref": "Controlling Your Dreams - Lucidity, on the orgasm verification",
+          "source": {
+            "file": "unit-034-v1-dream-creativity-and-dream-control.md",
+            "chapter_index": 34,
+            "section": "Controlling Your Dreams - Lucidity",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "It remains unclear whether lucid dreaming is beneficial or detrimental, since most people are not natural lucid dreamers; the claim establishes only that dream control is real and objectively verifiable.",
+      "consequence": "If dream content matters for therapy and creativity, gaining voluntary control of it is a double-edged power whose ethics we have not yet faced - and a tool we may yet learn to direct at therapeutic and creative ends.",
+      "link_roles": [
+        {
+          "target": "REM Sleep",
+          "role": "prerequisite",
+          "explanation": "Lucidity occurs within and depends on the REM stage."
+        },
+        {
+          "target": "Dream Function and Overnight Therapy",
+          "role": "qualification",
+          "explanation": "Establishes that dream content is functional, which makes controlling it consequential."
+        },
+        {
+          "target": "REM Dreaming Fuses Memories into Creative Insight",
+          "role": "qualification",
+          "explanation": "If dreams drive creativity, controlling them could aim that power deliberately."
+        }
+      ],
+      "source_chapters": [
+        34
+      ]
+    },
+    {
+      "claim_id": "S64",
+      "decoder_role": "leaf",
+      "name": "Sleep Is a Natural Analgesic That Hospitals Actively Deny",
+      "snippet": "Hospital environments systematically deny patients the natural pain-relieving, immune-boosting sleep that would accelerate their recovery.",
+      "question": "Why is it so hard to sleep in a hospital, and does it matter for healing?",
+      "claim": "Sleep is a natural analgesic whose absence makes the brain more sensitive to pain, yet hospital ICUs run at restaurant-level noise around the clock and routinely deny patients the sleep that would speed healing, cut narcotics, and shorten stays.",
+      "parent": "REM Sleep Recalibrates Your Reading of Other People",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Sleep loss amplifies pain sensitivity",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "After one sleepless night, pain-related brain regions became about 42% more sensitive to painful stimulation - the same regions where morphine acts - so sleep is a natural analgesic. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Example 1 - Pain, on sleep as natural analgesic",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Example 1 - Pain",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "ICUs are structurally hostile to sleep",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Hospital ICUs run at restaurant-level decibel noise twenty-four hours a day, with 50-80% of alarms unnecessary or ignorable and tests ill-timed relative to natural sleep, fragmenting patients' rest. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Example 1 - Pain, on the antithetical ICU environment",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Example 1 - Pain",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Prioritizing ward sleep would speed healing",
+          "concept_links": [
+            "Sleep Debt and Irreversibility",
+            "Sleep and the Immune System"
+          ],
+          "text": "Improving ward sleep should reduce narcotic doses (and their risks), boost the immune system against infection, accelerate wound healing, and shorten inpatient stays - a win for patients and administrators. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Example 1 - Pain, on the recovery benefit",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Example 1 - Pain",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "Simple, cheap ward interventions",
+          "explanation": "Supplying earplugs and eye masks, using dim non-LED night lighting and bright day lighting, removing unnecessary alarms, and scheduling tests around patients' habitual rhythms are inexpensive changes that could happen tomorrow.",
+          "quote": "",
+          "chapter_ref": "Example 1 - Pain, on the cheap ward fixes",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Example 1 - Pain",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Not every alarm or test can be removed - some are genuinely life-critical - but a large fraction are unnecessary or poorly timed, and the cultural assumption that sleep is a luxury in hospital is the deeper barrier.",
+      "consequence": "Hospitals should redesign wards and routines around patient sleep as a clinical intervention in its own right, recognizing that the natural analgesic and immune benefits of sleep are currently wasted where they are needed most.",
+      "link_roles": [
+        {
+          "target": "Sleep Debt and Irreversibility",
+          "role": "prerequisite",
+          "explanation": "Names the deficit hospitals inflict."
+        },
+        {
+          "target": "Sleep and the Immune System",
+          "role": "elaboration",
+          "explanation": "Develops the immune benefit ward sleep would unlock."
+        },
+        {
+          "target": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+          "role": "application",
+          "explanation": "Frames hospital sleep reform as one leverage point in a larger roadmap."
+        }
+      ],
+      "source_chapters": [
+        46
+      ]
+    },
+    {
+      "claim_id": "S70",
+      "decoder_role": "major",
+      "name": "Modern Society Is Engineered Against Sleep",
+      "snippet": "Electric light, constant temperature, caffeine, alcohol, and enforced early waking together engineer a society structurally hostile to natural sleep.",
+      "question": "Why is everyone so tired all the time in modern society?",
+      "claim": "Electric light (especially blue LEDs), constant indoor temperature, caffeine, alcohol, and enforced early waking together engineer a society structurally hostile to natural sleep, and many people who believe they have insomnia are simply victims of these forces.",
+      "parent": "Sleep Is the Foundation of Health, Not a Luxury",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Artificial light delays melatonin",
+          "concept_links": [
+            "Circadian Rhythm"
+          ],
+          "text": "Even dim 8-10 lux light delays melatonin release, and blue LED screens are twice as harmful as warm incandescents; iPad reading cut melatonin release by over 50% and delayed its rise by up to three hours. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "The Dark Side of Modern Light, on blue LED and melatonin suppression",
+          "source": {
+            "file": "unit-040-v1-ipads-factory-whistles-and-nightcaps.md",
+            "chapter_index": 40,
+            "section": "The Dark Side of Modern Light",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Constant temperature severs a sleep cue",
+          "concept_links": [
+            "Circadian Rhythm",
+            "Biphasic Sleep"
+          ],
+          "text": "Climate-controlled homes sever the natural nighttime temperature drop the brain uses to time melatonin; the ideal bedroom is a cool 65F, but most of us overheat our sleeping environment. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Get the Nighttime Chills, on the lost thermal cue",
+          "source": {
+            "file": "unit-040-v1-ipads-factory-whistles-and-nightcaps.md",
+            "chapter_index": 40,
+            "section": "Get the Nighttime Chills",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Alcohol sedates rather than restores",
+          "concept_links": [
+            "NREM Sleep",
+            "REM Sleep"
+          ],
+          "text": "Alcohol is a sedative that knocks out the cortex without producing natural deep sleep; its aldehyde byproducts block REM, and even moderate evening drinking inflicts partial amnesia for up to three nights after learning. This turns on [[NREM Sleep]].",
+          "quote": "",
+          "chapter_ref": "Turning Down the Nightcap - Alcohol, on alcohol as sedation not sleep",
+          "source": {
+            "file": "unit-040-v1-ipads-factory-whistles-and-nightcaps.md",
+            "chapter_index": 40,
+            "section": "Turning Down the Nightcap - Alcohol",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Alarm clocks inflict repeated cardiovascular shocks",
+          "concept_links": [
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Factory whistles and alarm clocks - especially the snooze button - inflict repeated fight-or-flight cardiovascular shocks no other species endures, on top of the sleep they truncate. This turns on [[Sympathetic (Fight-or-Flight) Nervous System]].",
+          "quote": "",
+          "chapter_ref": "An Alarming Fact, on the alarm-clock cardiovascular shock",
+          "source": {
+            "file": "unit-040-v1-ipads-factory-whistles-and-nightcaps.md",
+            "chapter_index": 40,
+            "section": "An Alarming Fact",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The abandoned siesta's 37% death-risk rise",
+          "explanation": "When Greeks abandoned their siesta practice, a six-year study of 23,000 adults found a 37% increased risk of death from heart disease (over 60% in working men) - modernity did not just shift sleep, it cost lives.",
+          "quote": "",
+          "chapter_ref": "How Should We Sleep, on the cost of abandoning biphasy",
+          "source": {
+            "file": "unit-016-v1-ape-beds-dinosaurs-and-napping-with-half-a-brain.md",
+            "chapter_index": 16,
+            "section": "How Should We Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "These modern forces are not insomnia in the clinical sense - they are environmental, and removing them improves sleep without changing anything about the individual - but they are easily mistaken for it.",
+      "consequence": "Most tired people do not need a pill; they need dim evening light, a cool dark bedroom, no late alcohol or caffeine, a regular wake time without snoozing, and ideally the restoration of an afternoon nap.",
+      "link_roles": [
+        {
+          "target": "Circadian Rhythm",
+          "role": "prerequisite",
+          "explanation": "Names the clock these modern forces disrupt."
+        },
+        {
+          "target": "Biphasic Sleep",
+          "role": "qualification",
+          "explanation": "Names the natural pattern modernity abandoned."
+        },
+        {
+          "target": "Sleeping Pills Sedate; Therapy Restores",
+          "role": "elaboration",
+          "explanation": "Addresses what people reach for when these forces have made them tired."
+        },
+        {
+          "target": "Sleep Deprivation Degrades Performance, Ethics, and Safety",
+          "role": "application",
+          "explanation": "Develops the human cost of these engineered forces."
+        }
+      ],
+      "source_chapters": [
+        40,
+        16,
+        51
+      ]
+    },
+    {
+      "claim_id": "S71",
+      "decoder_role": "supporting",
+      "name": "Sleep Deprivation Degrades Performance, Ethics, and Safety",
+      "snippet": "Chronic short sleep silently degrades attention, judgment, ethics, and safety across driving, business, and medicine - and the affected never realize it.",
+      "question": "How dangerous is short sleep in daily life and high-stakes jobs?",
+      "claim": "Chronic short sleep silently degrades attention, judgment, ethics, and safety across driving, business, and medicine, and - most harmfully - the affected chronically underestimate their own impairment.",
+      "parent": "Modern Society Is Engineered Against Sleep",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Six-hour nights equal an all-nighter",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Ten days of six-hour nights impaired attention as much as one full all-nighter, and the impairment showed no sign of leveling out; the recycle rate of a human is about sixteen waking hours. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Pay Attention, on the recycle rate of a human",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Pay Attention",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Drowsy driving is deadlier than drunk driving",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Drowsy driving causes more fatal crashes than drunk driving, because the asleep driver does not brake at all; combining alcohol with short sleep multiplied off-road errors about thirtyfold. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Pay Attention, on drowsy vs drunk driving",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Pay Attention",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "The impaired never realize it",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Sleep-deprived people consistently rate themselves far less impaired than their objective performance shows, and with chronic restriction they reset their baseline, accepting exhaustion as normal. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "You Do Not Know How Sleep-Deprived You Are, on the misperception of impairment",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "You Do Not Know How Sleep-Deprived You Are",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Residents kill patients through sleeplessness",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Residents on thirty-hour shifts make 36% more serious medical errors and 460% more diagnostic mistakes; one in twenty residents kills a patient through sleeplessness, and medical errors are the third-leading cause of US death. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Health Care, on the resident-error evidence",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep and Health Care",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The 19-hour drunk-equivalence",
+          "explanation": "After nineteen hours awake, cognitive performance matches legal alcohol intoxication - yet we tolerate sleepless surgeons, soldiers, and drivers we would never tolerate drunk.",
+          "quote": "",
+          "chapter_ref": "Pay Attention, on the drunk-equivalence standard",
+          "source": {
+            "file": "unit-024-v1-too-extreme-for-the-guinness-book-of-world-records.md",
+            "chapter_index": 24,
+            "section": "Pay Attention",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The very rare carriers of a sleep-resistance gene (under 1% of the population) may genuinely function on six hours, but for the other 99-plus percent the impairment is real and the self-assessment unreliable.",
+      "consequence": "Safety-critical professions - medicine, transport, military, nuclear operation - should be regulated for sleep sufficiency exactly as they are for alcohol, since the impairment is comparable and the self-assessment unreliable.",
+      "link_roles": [
+        {
+          "target": "Sleep Debt and Irreversibility",
+          "role": "prerequisite",
+          "explanation": "Names the deficit that drives these degradations."
+        },
+        {
+          "target": "Modern Society Is Engineered Against Sleep",
+          "role": "elaboration",
+          "explanation": "Names the structural forces that produce the deficit."
+        },
+        {
+          "target": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+          "role": "application",
+          "explanation": "Draws the systemic-policy consequence."
+        }
+      ],
+      "source_chapters": [
+        24,
+        44
+      ]
+    },
+    {
+      "claim_id": "S72",
+      "decoder_role": "supporting",
+      "name": "Sleeping Pills Sedate; Therapy Restores",
+      "snippet": "Prescription sleeping pills sedate without restoring and carry serious mortality and cancer risk; CBT-I is the proven, durable first-line treatment.",
+      "question": "Should I take sleeping pills to treat my insomnia?",
+      "claim": "Prescription sleeping pills are sedatives that knock out the cortex without producing natural deep sleep and carry serious mortality and cancer risk, while CBT-I is the proven, durable first-line treatment the American College of Physicians now requires.",
+      "parent": "Modern Society Is Engineered Against Sleep",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Pills sedate rather than restore",
+          "concept_links": [
+            "Insomnia"
+          ],
+          "text": "Sleeping pills target the same receptors as alcohol and are sedatives; their electrical 'sleep' lacks the largest deep brainwaves of natural sleep, and they produce next-day grogginess and rebound insomnia. This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Should You Take Two of These Before Bed, on pills as sedatives",
+          "source": {
+            "file": "unit-042-v1-hurting-and-helping-your-sleep.md",
+            "chapter_index": 42,
+            "section": "Should You Take Two of These Before Bed",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Objective gains over placebo are trivial",
+          "concept_links": [
+            "Insomnia"
+          ],
+          "text": "A review of sixty-five drug-placebo studies found no statistically significant objective benefit of pills over placebo for time to fall asleep - the effect was 'rather small and of questionable clinical importance.' This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Should You Take Two of These Before Bed, on the placebo-level benefit",
+          "source": {
+            "file": "unit-042-v1-hurting-and-helping-your-sleep.md",
+            "chapter_index": 42,
+            "section": "Should You Take Two of These Before Bed",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Pills carry serious mortality and cancer risk",
+          "concept_links": [
+            "Insomnia",
+            "Sleep and the Immune System"
+          ],
+          "text": "Users were 3.6-5.3 times more likely to die and 30-60% more likely to develop cancer over a two-and-a-half-year window, and Ambien-laced sleep unwired 50% of learned connections in animals. This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Sleeping Pills - The Bad, the Bad, and the Ugly, on the mortality and cancer risk",
+          "source": {
+            "file": "unit-042-v1-hurting-and-helping-your-sleep.md",
+            "chapter_index": 42,
+            "section": "Sleeping Pills - The Bad, the Bad, and the Ugly",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "CBT-I is the proven durable alternative",
+          "concept_links": [
+            "Cognitive Behavioral Therapy for Insomnia (CBT-I)"
+          ],
+          "text": "CBT-I rebuilds sleep pressure, schedule regularity, and bed-sleep associations; its benefits persist long after therapy, and in 2016 the American College of Physicians made it - not pills - the first-line treatment. This turns on [[Cognitive Behavioral Therapy for Insomnia (CBT-I)]].",
+          "quote": "",
+          "chapter_ref": "Don't Take Two of These, Instead Try These, on the CBT-I first-line ruling",
+          "source": {
+            "file": "unit-042-v1-hurting-and-helping-your-sleep.md",
+            "chapter_index": 42,
+            "section": "Don't Take Two of These, Instead Try These",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The Ambien $4 billion",
+          "explanation": "It took the Star Wars films forty years to gross $3 billion; Ambien amassed $4 billion in sales profit in twenty-four months - a financial incentive that complicates transparent medical reassessment of the drug.",
+          "quote": "",
+          "chapter_ref": "Sleeping Pills - The Bad, the Bad, and the Ugly, on the financial incentive problem",
+          "source": {
+            "file": "unit-042-v1-hurting-and-helping-your-sleep.md",
+            "chapter_index": 42,
+            "section": "Sleeping Pills - The Bad, the Bad, and the Ugly",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The mortality and cancer associations do not by themselves prove the pills cause death and cancer - poor sleep could be the common cause - but no study has shown sleeping pills save lives, and the goal of medicine is exactly that.",
+      "consequence": "Insomnia sufferers should turn first to CBT-I, not sleeping pills, and doctors should inform patients of the mortality and cancer associations before prescribing, as the American College of Physicians now effectively requires.",
+      "link_roles": [
+        {
+          "target": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+          "role": "prerequisite",
+          "explanation": "Names the proven alternative this thread advocates."
+        },
+        {
+          "target": "Insomnia",
+          "role": "prerequisite",
+          "explanation": "Names the disorder being treated."
+        },
+        {
+          "target": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+          "role": "application",
+          "explanation": "Frames pharmacological caution as one plank of a broader reform."
+        }
+      ],
+      "source_chapters": [
+        42,
+        51
+      ]
+    },
+    {
+      "claim_id": "S73",
+      "decoder_role": "supporting",
+      "name": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+      "snippet": "At population scale, sleep loss is a costly, deadly, ethically charged crisis that institutions repeatedly ignore despite clear evidence and remedies.",
+      "question": "Why should society care about sleep, beyond individual health?",
+      "claim": "At population scale, insufficient sleep is a costly, deadly, and ethically charged public health crisis that institutions repeatedly ignore despite clear evidence and available remedies ranging from school-bell reform to drowsy-driving law.",
+      "parent": "Modern Society Is Engineered Against Sleep",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Sleep loss costs nations ~2 of GDP",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Insufficient sleep costs the US $411 billion and Japan $138 billion each year, robbing most developed nations of over 2% of GDP - roughly each nation's military budget and almost its education budget. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Sleep in the Workplace, on the GDP cost of sleep loss",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep in the Workplace",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Sleep deprivation as interrogation produces false confessions",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Sleep deprivation degrades every faculty needed for valid intelligence and even doubles or quadruples false-confession rates; US courts call sleep a 'basic life necessity' yet the Army Field Manual still permits four-hour nights for detainees. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "The Inhumane Use of Sleep Loss in Society, on sleep deprivation as torture",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "The Inhumane Use of Sleep Loss in Society",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Catastrophes trace to sleep loss",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Chernobyl, the Exxon Valdez, and countless medical and transport disasters trace their root causes to sleep-deprived operators making errors in the early morning hours - all preventable. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Health Care, on the catastrophe roots",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep and Health Care",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Reform is repeatedly swept under the rug",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Despite the American Academy of Pediatrics and CDC appealing for later school start times, change has been slow and hard-fought - bus logistics and parental work schedules are real but insufficient excuses. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Sleep and Education, on the resisted reform",
+          "source": {
+            "file": "unit-044-v1-sleep-and-society.md",
+            "chapter_index": 44,
+            "section": "Sleep and Education",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The 37% heart-disease rise from a lost siesta",
+          "explanation": "When Greeks abandoned the siesta, a six-year study of 23,000 adults found a 37% increased risk of death from heart disease - a population-scale demonstration that societal sleep change costs lives, not just comfort.",
+          "quote": "",
+          "chapter_ref": "How Should We Sleep, on the siesta-loss death rise",
+          "source": {
+            "file": "unit-016-v1-ape-beds-dinosaurs-and-napping-with-half-a-brain.md",
+            "chapter_index": 16,
+            "section": "How Should We Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "The crisis is not that no one knows the remedies - later school times, drowsy-driving law, CBT-I access, shift-work regulation - but that institutional inertia, bus logistics, and an anti-sleep cultural mindset block their adoption.",
+      "consequence": "Governments, schools, hospitals, and employers should treat sleep sufficiency as a modifiable population-health lever with clear economic, safety, and ethical returns, and act on the evidence already in hand.",
+      "link_roles": [
+        {
+          "target": "Sleep Debt and Irreversibility",
+          "role": "prerequisite",
+          "explanation": "Names the deficit whose population-scale cost this thread tallies."
+        },
+        {
+          "target": "Sleep Deprivation Degrades Performance, Ethics, and Safety",
+          "role": "elaboration",
+          "explanation": "Develops the human-performance cost."
+        },
+        {
+          "target": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+          "role": "application",
+          "explanation": "Constructs the intervention roadmap."
+        }
+      ],
+      "source_chapters": [
+        44,
+        46
+      ]
+    },
+    {
+      "claim_id": "S74",
+      "decoder_role": "supporting",
+      "name": "Insomnia Is a 24-Hour Disorder of Hyperarousal",
+      "snippet": "Insomnia is round-the-clock sympathetic hyperarousal and rumination, not a lack of time - and total sleep loss will kill you.",
+      "question": "What is insomnia really, and can a lack of sleep kill you?",
+      "claim": "Insomnia is not sleep deprivation but a 24-hour physiological disorder of sympathetic hyperarousal and recursive worry in which the brain cannot convert adequate opportunity into sleep - and the rare fatal familial form proves a total absence of sleep will kill a human.",
+      "parent": "Modern Society Is Engineered Against Sleep",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Insomnia is not sleep deprivation",
+          "concept_links": [
+            "Insomnia",
+            "Sleep Pressure (Adenosine)"
+          ],
+          "text": "The sleep-deprived forgo opportunity they could use, while the insomniac has opportunity (7-9 hours) but cannot generate sleep - the two are opposites that demand different responses. This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Insomnia, on insomnia vs deprivation",
+          "source": {
+            "file": "unit-038-v1-things-that-go-bump-in-the-night.md",
+            "chapter_index": 38,
+            "section": "Insomnia",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "A 24-hour hyperarousal disorder",
+          "concept_links": [
+            "Insomnia",
+            "Sympathetic (Fight-or-Flight) Nervous System"
+          ],
+          "text": "Brain scans of insomniacs show an amygdala, hippocampus, and thalamus that will not power down as recursive loops of worry keep the sympathetic system lit - raising metabolic rate, temperature, cortisol, and noradrenaline around the clock. This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Insomnia, on the 24-7 hyperarousal",
+          "source": {
+            "file": "unit-038-v1-things-that-go-bump-in-the-night.md",
+            "chapter_index": 38,
+            "section": "Insomnia",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Fatal familial insomnia proves lethality",
+          "concept_links": [
+            "Insomnia"
+          ],
+          "text": "A rare prion disease destroys the thalamic sleep gate, trapping patients in permanent wakefulness; Michael Corke died within months of onset - the strongest evidence that a total absence of sleep will kill a human. This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Fatal Familial Insomnia, on the lethal extreme",
+          "source": {
+            "file": "unit-038-v1-things-that-go-bump-in-the-night.md",
+            "chapter_index": 38,
+            "section": "Fatal Familial Insomnia",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Total sleep deprivation kills animals too",
+          "concept_links": [
+            "Insomnia",
+            "Sleep and the Immune System"
+          ],
+          "text": "Rats die after about fifteen days of total sleep deprivation from septicemia as their gut bacteria overwhelm the collapsed immune system - sleep is necessary for life itself. This turns on [[Insomnia]].",
+          "quote": "",
+          "chapter_ref": "Sleep Deprivation vs. Food Deprivation, on the animal lethality evidence",
+          "source": {
+            "file": "unit-038-v1-things-that-go-bump-in-the-night.md",
+            "chapter_index": 38,
+            "section": "Sleep Deprivation vs. Food Deprivation",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The 10,000-subject siesta loss",
+          "explanation": "When the Greek siesta was abandoned, those who dropped it suffered a 37% increased risk of heart-disease death - a population-scale confirmation that losing sleep costs lives, not just rest.",
+          "quote": "",
+          "chapter_ref": "How Should We Sleep, on the siesta-loss death study",
+          "source": {
+            "file": "unit-016-v1-ape-beds-dinosaurs-and-napping-with-half-a-brain.md",
+            "chapter_index": 16,
+            "section": "How Should We Sleep",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "Fatal familial insomnia is rare and confounded by other disease processes, and animal total-deprivation studies involve extreme conditions, so the lethality claim is directional rather than a statement about ordinary insomnia.",
+      "consequence": "Insomnia should be treated as the physiological disorder of hyperarousal it is - with CBT-I that targets its mechanisms - rather than dismissed as a time-management problem or suppressed with sedatives that mask it.",
+      "link_roles": [
+        {
+          "target": "Insomnia",
+          "role": "prerequisite",
+          "explanation": "Names the disorder this thread defines."
+        },
+        {
+          "target": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+          "role": "application",
+          "explanation": "Names the treatment that targets its mechanisms."
+        },
+        {
+          "target": "Sleeping Pills Sedate; Therapy Restores",
+          "role": "counterpoint",
+          "explanation": "Explains why the most-reached-for treatment is the wrong one."
+        }
+      ],
+      "source_chapters": [
+        38,
+        42
+      ]
+    },
+    {
+      "claim_id": "S75",
+      "decoder_role": "leaf",
+      "name": "A New Vision for Sleep Spans Individuals, Schools, Hospitals, and Policy",
+      "snippet": "There is no single fix; a layered roadmap from wearables to schools to hospitals to public policy can shift society from treating sickness to preventing it through sleep.",
+      "question": "What can actually fix society's sleep problem?",
+      "claim": "There is no single fix for societal sleep loss, but a layered roadmap - passive smart-home tech, individual sleep tracking and predictalytics, school and hospital reform, workplace incentives, and public policy - can shift society from sickness treatment to sleep-based prevention.",
+      "parent": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+      "points": [
+        {
+          "kind": "premise",
+          "label": "Passive tech can personalize the sleep environment",
+          "concept_links": [
+            "Circadian Rhythm",
+            "Chronotype"
+          ],
+          "text": "Sleep trackers wired to networked thermostats and tunable LEDs can personalize each bedroom's temperature and light to the occupant's circadian rhythm, requiring no individual effort. This turns on [[Circadian Rhythm]].",
+          "quote": "",
+          "chapter_ref": "Individual Transformation, on passive smart-home sleep tech",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Individual Transformation",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "mechanism",
+          "label": "Exposure to your own data sustains change",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Like blood-pressure monitors in cardiac rehab, accurate sleep trackers that show individuals how their own sleep predicts their own health sustain behavior change far better than education alone. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Individual Transformation, on the quantified-self lever",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Individual Transformation",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "evidence",
+          "label": "Workplace and school levers already work",
+          "concept_links": [
+            "Chronotype",
+            "Cognitive Behavioral Therapy for Insomnia (CBT-I)"
+          ],
+          "text": "Aetna pays bonuses for verified seven-hour nights; Nike and Google offer flexible chronotype hours and nap pods; later school times return large SAT and safety gains - organizational levers already work. This turns on [[Chronotype]].",
+          "quote": "",
+          "chapter_ref": "Organizational Change, on the workplace and school levers",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Organizational Change",
+            "quote": ""
+          }
+        },
+        {
+          "kind": "implication",
+          "label": "Public policy could save hundreds of thousands of lives",
+          "concept_links": [
+            "Sleep Debt and Irreversibility"
+          ],
+          "text": "Drowsy-driving campaigns and law, sleep-awareness education, later school starts, and health-insurance incentives for verified sleep could prevent vast numbers of accidents, diseases, and deaths. This turns on [[Sleep Debt and Irreversibility]].",
+          "quote": "",
+          "chapter_ref": "Public Policy and Societal Change, on the policy leverage points",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Public Policy and Societal Change",
+            "quote": ""
+          }
+        }
+      ],
+      "concrete_anchors": [
+        {
+          "label": "The neonatal and pediatric sleep-proofed ward",
+          "explanation": "NICUs that imposed dim day and near-blackout night lighting saw 50-60% better weight gain, higher oxygen saturation, and discharge five weeks earlier in preterm infants - a model for prioritizing sleep in all pediatric care.",
+          "quote": "",
+          "chapter_ref": "Example 2 - Neonates, on the NICU sleep-priority evidence",
+          "source": {
+            "file": "unit-046-v1-a-new-vision-for-sleep-in-the-twenty-first-century.md",
+            "chapter_index": 46,
+            "section": "Example 2 - Neonates",
+            "quote": ""
+          }
+        }
+      ],
+      "qualification": "There is no single magic-bullet solution, and behavior change is hard - but if even a 15-20 minute per-night increase were achieved at scale, the prevention savings would outweigh the cost of every intervention combined.",
+      "consequence": "Sleep reform should be pursued simultaneously at every leverage point - individual, organizational, clinical, and political - because the prevention returns, in lives and money, dwarf the costs and no single intervention suffices.",
+      "link_roles": [
+        {
+          "target": "Sleep Debt and Irreversibility",
+          "role": "prerequisite",
+          "explanation": "Names the deficit the roadmap aims to reduce."
+        },
+        {
+          "target": "Cognitive Behavioral Therapy for Insomnia (CBT-I)",
+          "role": "application",
+          "explanation": "Names the treatment the roadmap would scale via smartphones."
+        },
+        {
+          "target": "Sleep Loss Is a Neglected Public Health and Ethical Crisis",
+          "role": "elaboration",
+          "explanation": "Establishes the crisis this roadmap addresses."
+        },
+        {
+          "target": "Adolescent Sleep Is Biologically Delayed and School Punishes It",
+          "role": "application",
+          "explanation": "Frames school-start-time reform as one leverage point."
+        }
+      ],
+      "source_chapters": [
+        46,
+        51
+      ]
+    }
+  ]
+}
