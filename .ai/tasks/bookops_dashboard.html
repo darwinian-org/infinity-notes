@@ -1,0 +1,2789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>BookOps Dashboard — Work Queue</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500,600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap");
+
+:root {
+  --paper:#f4efe6; --card:#fbf8f1; --card-2:#f6f1e7;
+  --ink:#1c1813; --ink-2:#5f574a; --ink-3:#887d6e; --muted:#72695d;
+  --hair:#ddd3c1; --hair-strong:#c8bca7;
+  --primary:#1f6f6b; --primary-soft:#e1efeb;
+  --secondary:#3b4b8a; --secondary-soft:#e5e8f4;
+  --alternative:#a34a32; --alternative-soft:#f3e2d8;
+  --shared:#654d9b; --shared-soft:#ebe5f4;
+  --evidence:#9a6c16; --evidence-soft:#fff3d6;
+  --critical:#b23a36; --critical-soft:#f7e3e2;
+  --validated:#2f7d55; --validated-soft:#e6f0e6;
+  --sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --display:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#17140f; --card:#211d16; --card-2:#1a1711;
+    --ink:#f2ece0; --ink-2:#c3b8a5; --ink-3:#9b9081; --muted:#a3988a;
+    --hair:#3a332a; --hair-strong:#524939;
+    --primary:#6fc9c0; --primary-soft:#173330;
+    --secondary:#93a4e8; --secondary-soft:#1c2140;
+    --alternative:#e2937a; --alternative-soft:#3a231a;
+    --shared:#b39ce4; --shared-soft:#2a2140;
+    --evidence:#dcae52; --evidence-soft:#362a12;
+    --critical:#e8837e; --critical-soft:#3a1e1d;
+    --validated:#78c496; --validated-soft:#18301f;
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{width:min(100% - 40px,1220px);margin-inline:auto}
+code{font-family:var(--mono);font-size:.82em;background:var(--card-2);border:1px solid var(--hair);border-radius:4px;padding:.06em .34em;white-space:nowrap;overflow-x:auto;display:inline-block;max-width:100%}
+
+.mast{padding:48px 0 24px;border-bottom:1px solid var(--hair)}
+.kicker{font-family:var(--sans);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h1{font-family:var(--display);font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1;margin:0 0 10px;letter-spacing:-.015em}
+
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:24px 0 0}
+.fig{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:14px 12px}
+.fig-num{font-family:var(--display);font-size:28px;font-weight:800;line-height:1;margin:0 0 4px}
+.fig-label{font-family:var(--sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.fleet{padding:32px 0;border-bottom:1px solid var(--hair)}
+.fleet h2{font-family:var(--display);font-size:18px;font-weight:700;margin:0 0 16px}
+.milestone-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--hair)}
+.bar-seg{transition:width .3s}
+.milestone-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--sans);font-size:11px;color:var(--ink-2)}
+.legend-item{display:inline-flex;align-items:center;gap:4px}
+.legend-item i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+.queue{padding:32px 0 40px}
+.queue h2{font-family:var(--display);font-size:18px;font-weight:700;margin:0 0 20px}
+.queue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.work-card{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:16px;box-shadow:0 1px 0 rgba(28,24,19,.04)}
+.work-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.work-priority{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em}
+.work-type{font-family:var(--sans);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:2px 8px;border-radius:99px;background:var(--card-2)}
+.work-title{font-family:var(--sans);font-size:14px;font-weight:600;margin:0 0 8px;line-height:1.35}
+.work-state{display:flex;gap:12px;font-family:var(--sans);font-size:11px;color:var(--ink-2);margin-bottom:6px}
+.work-milestone{color:var(--primary)}
+.work-blocker{color:var(--critical)}
+.work-error{font-family:var(--mono);font-size:11px;color:var(--critical);margin:0 0 10px;padding:6px 10px;background:var(--critical-soft);border-radius:4px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-actions{border-top:1px solid var(--hair);padding-top:10px}
+.work-label{font-family:var(--sans);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.work-skill{margin-bottom:8px}
+.work-commands{display:grid;gap:6px}
+
+footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sans);font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="mast wrap">
+  <p class="kicker">Infinity Notes · BookOps</p>
+  <h1>Work Queue Dashboard</h1>
+  <p style="color:var(--ink-2);max-width:66ch;margin:0;font-size:15px">
+    Actionable tasks computed from live state. Each card names the skill to use,
+    the workspace, the verify command, and the report command.
+    Regenerate with <code>pnpm bookops dashboard</code>.
+  </p>
+  <div class="figures">
+    <div class="fig"><p class="fig-num">93</p><p class="fig-label">Books Tracked</p></div>
+    <div class="fig"><p class="fig-num" style="color:var(--validated)">0</p><p class="fig-label">Release-Ready</p></div>
+    <div class="fig"><p class="fig-num" style="color:var(--primary)">1</p><p class="fig-label">Near-Release</p></div>
+    <div class="fig"><p class="fig-num" style="color:var(--critical)">34</p><p class="fig-label">Blocked</p></div>
+    <div class="fig"><p class="fig-num">92</p><p class="fig-label">Pending Tasks</p></div>
+  </div>
+</header>
+
+<section class="fleet wrap">
+  <h2>Fleet Milestone Distribution</h2>
+  <div class="milestone-bar"><div class="bar-seg" style="width:1.1%;background:var(--primary)" title="private authoring complete: 1"></div><div class="bar-seg" style="width:1.1%;background:var(--primary)" title="decoder accepted: 1"></div><div class="bar-seg" style="width:14.0%;background:var(--secondary)" title="sections authored: 13"></div><div class="bar-seg" style="width:1.1%;background:var(--secondary)" title="graph approved: 1"></div><div class="bar-seg" style="width:46.2%;background:var(--evidence)" title="gap accepted: 43"></div><div class="bar-seg" style="width:36.6%;background:var(--critical)" title="blocked: 34"></div></div><div class="milestone-legend"><span class="legend-item"><i style="background:var(--primary)"></i>private authoring complete (1)</span><span class="legend-item"><i style="background:var(--primary)"></i>decoder accepted (1)</span><span class="legend-item"><i style="background:var(--secondary)"></i>sections authored (13)</span><span class="legend-item"><i style="background:var(--secondary)"></i>graph approved (1)</span><span class="legend-item"><i style="background:var(--evidence)"></i>gap accepted (43)</span><span class="legend-item"><i style="background:var(--critical)"></i>blocked (34)</span></div>
+  <p style="font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:8px">
+    Scanned 2026-08-18T20:59:42.222Z · 3138ms · cache age: 0min
+  </p>
+</section>
+
+<section class="queue wrap">
+  <h2>Work Queue (92 tasks)</h2>
+  <div class="queue-grid">
+
+<article class="work-card" style="border-left:3px solid var(--secondary)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--secondary)">P3 · High</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance a-history-of-religious-ideas from decoder-accepted past private-authoring-complete</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: decoder-accepted</span>
+    <span class="work-blocker">blocked at: private-authoring-complete</span>
+  </div>
+  <p class="work-error">book-config.json: schema: welcome: reading_paths/0/question: additional property 'question' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/a-history-of-religious-ideas</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/a-history-of-religious-ideas</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance 21st-century-monetary-policy from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (38 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/21st-century-monetary-policy</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/21st-century-monetary-policy</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance from-mathematics-to-generic-programming from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (36 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/from-mathematics-to-generic-programming</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/from-mathematics-to-generic-programming</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance material-world from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (40 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/material-world</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/material-world</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance mathematical-finance from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (36 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/mathematical-finance</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/mathematical-finance</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance modern-poker-theory from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (48 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/modern-poker-theory</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/modern-poker-theory</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance physics-of-wall-street from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (note validation failed (1 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/physics-of-wall-street</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/physics-of-wall-street</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance stabilizing-an-unstable-economy from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (36 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/stabilizing-an-unstable-economy</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/stabilizing-an-unstable-economy</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance superagency from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (15 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/superagency</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/superagency</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-king-of-oil from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (28 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-king-of-oil</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-king-of-oil</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-new-lombard-street from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (note validation failed (1 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-new-lombard-street</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-new-lombard-street</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-price-of-time from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (36 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-price-of-time</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-price-of-time</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-world-for-sale from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (note validation failed (1 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-world-for-sale</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-world-for-sale</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--evidence)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--evidence)">P4 · Medium</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance trades-quotes-and-prices from sections-authored past rendered</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: sections-authored</span>
+    <span class="work-blocker">blocked at: rendered</span>
+  </div>
+  <p class="work-error">rendered: deterministic re-render failed (section validation failed (36 errors):)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/trades-quotes-and-prices</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/trades-quotes-and-prices</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--ink-3)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--ink-3)">P5 · Low</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-infinity-machine from graph-approved past sections-authored</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: graph-approved</span>
+    <span class="work-blocker">blocked at: sections-authored</span>
+  </div>
+  <p class="work-error">accepted claim claim-001 requires exactly one canonical decoder record</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-infinity-machine</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-infinity-machine</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate a-world-appears from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/a-world-appears/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/a-world-appears</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/a-world-appears</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate age-of-thinking from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/age-of-thinking/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/age-of-thinking</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/age-of-thinking</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance algorithms-to-live-by from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/algorithms-to-live-by</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/algorithms-to-live-by</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate americana from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/americana/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/americana</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/americana</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance analysing-and-interpreting-the-yield-curve from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/analysing-and-interpreting-the-yield-curve</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/analysing-and-interpreting-the-yield-curve</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance bayesians-versus-frequentists from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/bayesians-versus-frequentists</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/bayesians-versus-frequentists</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance big-debt-crises from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/big-debt-crises</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/big-debt-crises</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate capital from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/capital/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/capital</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/capital</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate capital-and-ideology from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/capital-and-ideology/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/capital-and-ideology</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/capital-and-ideology</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance changing-world-order from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/changing-world-order</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/changing-world-order</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance complexity from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/complexity</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/complexity</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance constitution-of-knowledge from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/constitution-of-knowledge</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/constitution-of-knowledge</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance devil-take-the-hindmost from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/devil-take-the-hindmost</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/devil-take-the-hindmost</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance efficiently-inefficient from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/efficiently-inefficient</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/efficiently-inefficient</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate fabric-of-reality from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/fabric-of-reality/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/fabric-of-reality</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/fabric-of-reality</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance fault-lines from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/fault-lines</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/fault-lines</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance finite-and-infinite-games from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/finite-and-infinite-games</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/finite-and-infinite-games</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate homo-deus from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/homo-deus/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/homo-deus</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/homo-deus</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance how-to-solve-it from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/how-to-solve-it</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/how-to-solve-it</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance intellectuals-and-society from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/intellectuals-and-society</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/intellectuals-and-society</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate market-design from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/market-design/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/market-design</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/market-design</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance mastery from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/mastery</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/mastery</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate measure-what-matters from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/measure-what-matters/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/measure-what-matters</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/measure-what-matters</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate narrative-and-numbers from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/narrative-and-numbers/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/narrative-and-numbers</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/narrative-and-numbers</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance on-task from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/on-task</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/on-task</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance on-war from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/on-war</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/on-war</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance one-mans-view-of-the-world from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/editorial_form_review/status: additional property 'status' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/one-mans-view-of-the-world</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/one-mans-view-of-the-world</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance philosophy-of-science from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/philosophy-of-science</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/philosophy-of-science</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance price-wars from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/editorial_form_review/status: additional property 'status' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/price-wars</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/price-wars</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance range from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: primary_shelf_proposal: must be of type object but is string</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/range</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/range</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate sapiens from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/sapiens/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/sapiens</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/sapiens</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance secrets-of-sand-hill-road from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: primary_shelf_proposal: must be of type object but is string</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/secrets-of-sand-hill-road</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/secrets-of-sand-hill-road</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate square-and-tower from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/square-and-tower/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/square-and-tower</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/square-and-tower</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance strategy-a-history from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/strategy-a-history</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/strategy-a-history</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance structures from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: formal_content_obligations/0: must be of type string but is object</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/structures</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/structures</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance superforecasting from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: semantic_distinctness_review/reviewed_artifact_hashes: additional property 'reviewed_artifact_hashes' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/superforecasting</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/superforecasting</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate surfaces-and-essences from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/surfaces-and-essences/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/surfaces-and-essences</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/surfaces-and-essences</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate surfaces-and-essences-next from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/surfaces-and-essences-next/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/surfaces-and-essences-next</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/surfaces-and-essences-next</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-art-of-thinking-clearly from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-art-of-thinking-clearly</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-art-of-thinking-clearly</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-art-of-war from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-art-of-war</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-art-of-war</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-beginning-of-infinity from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/semantic_distinctness_review: additional property 'semantic_distinctness_review' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-beginning-of-infinity</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-beginning-of-infinity</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Legacy Schema Migration</span>
+  </div>
+  <h4 class="work-title">Migrate the-book-of-elon from legacy schema-v1 to schema-v2 source manifest</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/the-book-of-elon/book-build/source-unit-map.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>setup-infinity-notes-project</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-book-of-elon</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-book-of-elon</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-contrarian from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-contrarian</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-contrarian</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-end-of-the-free-market from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-end-of-the-free-market</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-end-of-the-free-market</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-future-of-money from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-future-of-money</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-future-of-money</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-intelligent-investor from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/semantic_distinctness_review: additional property 'semantic_distinctness_review' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-intelligent-investor</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-intelligent-investor</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-man-who-solved-the-market from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-man-who-solved-the-market</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-man-who-solved-the-market</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-price-of-tomorrow from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-price-of-tomorrow</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-price-of-tomorrow</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-soros-lectures from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-soros-lectures</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-soros-lectures</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance theory-and-reality from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">thread-skeleton.json: schema: presentation_id: additional property 'presentation_id' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/theory-and-reality</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/theory-and-reality</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance thinking-in-bets from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/evidence/0/evidence_kind: additional property 'evidence_kind' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/thinking-in-bets</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/thinking-in-bets</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance thinking-in-systems from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: source_scale/substantive_unit_count: must be &gt;= 1</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/thinking-in-systems</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/thinking-in-systems</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance total-freedom from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: primary_shelf_proposal: must be of type object but is string</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/total-freedom</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/total-freedom</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance trillion-dollar-triage from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/trillion-dollar-triage</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/trillion-dollar-triage</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance understanding-media from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/editorial_form_review/status: additional property 'status' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/understanding-media</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/understanding-media</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance who-gets-what-and-why from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">book-profile.json: schema: editorial_approval/prior_approval: additional property 'prior_approval' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/who-gets-what-and-why</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/who-gets-what-and-why</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance working-backwards from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: image_manifest_sha256: additional property 'image_manifest_sha256' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/working-backwards</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/working-backwards</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--alternative)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--alternative)">P6 · Migration</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance world-of-oil-derivatives from gap-accepted past graph-approved</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: gap-accepted</span>
+    <span class="work-blocker">blocked at: graph-approved</span>
+  </div>
+  <p class="work-error">claim-ledger.json: schema: claims/0/editorial_form_review/status: additional property 'status' is not allowed</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/world-of-oil-derivatives</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/world-of-oil-derivatives</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance demo-01 from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/demo-01/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/demo-01</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/demo-01</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance demo-basic from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">no book-build directory</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/demo-basic</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/demo-basic</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance deutsch from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">no book-build directory</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/deutsch</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/deutsch</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance great-mental-models from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/great-mental-models/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/great-mental-models</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/great-mental-models</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance harari from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">no book-build directory</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/harari</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/harari</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance mental-models from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">no book-build directory</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/mental-models</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/mental-models</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance mystery-of-capital from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/mystery-of-capital/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/mystery-of-capital</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/mystery-of-capital</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance nexus from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/nexus/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/nexus</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/nexus</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance noise from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/noise/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/noise</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/noise</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance on-the-edge from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/on-the-edge/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/on-the-edge</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/on-the-edge</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance power-and-progress from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/power-and-progress/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/power-and-progress</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/power-and-progress</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance power-law from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/power-law/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/power-law</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/power-law</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance power-of-creative-destruction from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/power-of-creative-destruction/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/power-of-creative-destruction</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/power-of-creative-destruction</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance shape from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/shape/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/shape</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/shape</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance sparks-of-genius from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/sparks-of-genius/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/sparks-of-genius</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/sparks-of-genius</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance story from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/story/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/story</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/story</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance technological-republic from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/technological-republic/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/technological-republic</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/technological-republic</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-information from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/the-information/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-information</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-information</code>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="work-card" style="border-left:3px solid var(--shared)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Advance the-land-trap from none past mapped</h4>
+  <div class="work-state">
+    
+    <span class="work-blocker">blocked at: mapped</span>
+  </div>
+  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/the-land-trap/book-build/source-manifest.json)</p>
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/the-land-trap</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/the-land-trap</code>
+      </div>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<footer class="wrap">
+  Generated from BookOps runtime state · Source of truth:
+  <code>.infinity-notes/bookops/</code> · Regenerate:
+  <code>pnpm bookops fleet scan --refresh && pnpm bookops dashboard</code>
+</footer>
+</body>
+</html>

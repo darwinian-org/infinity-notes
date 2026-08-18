@@ -156,6 +156,69 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
         return 0;
       }
+      case "fleet": {
+        const repositoryRoot = findRepositoryRoot(process.cwd());
+        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {scanFleet} = await import("../views/fleet-scan.ts");
+        const forceRefresh = rest.includes("--refresh");
+        const result = scanFleet({repositoryRoot, runtimeRoot, forceRefresh});
+        if (rest.includes("--json") || rest.includes("--summary") === false) {
+          // Full JSON is the default; --summary gives a compact overview
+        }
+        if (rest.includes("--summary")) {
+          process.stdout.write(`${JSON.stringify({
+            total: result.total_books,
+            milestones: result.milestone_counts,
+            duration_ms: result.scan_duration_ms,
+            scanned_at: result.scanned_at,
+          }, null, 2)}\n`);
+        } else {
+          process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+        }
+        return 0;
+      }
+      case "work": {
+        const repositoryRoot = findRepositoryRoot(process.cwd());
+        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {readCachedFleetScan} = await import("../views/fleet-scan.ts");
+        const {generateWorkQueue} = await import("../views/work-queue.ts");
+        const fleet = readCachedFleetScan(runtimeRoot);
+        if (fleet === null) {
+          process.stderr.write("No cached fleet scan. Run: pnpm bookops fleet scan --refresh\n");
+          return 1;
+        }
+        const queue = generateWorkQueue({fleetScan: fleet, runtimeRoot});
+        if (rest.includes("--summary")) {
+          process.stdout.write(`${JSON.stringify({
+            total: queue.total_items,
+            by_type: queue.by_type,
+            by_priority: queue.by_priority,
+          }, null, 2)}\n`);
+        } else {
+          process.stdout.write(`${JSON.stringify(queue, null, 2)}\n`);
+        }
+        return 0;
+      }
+      case "dashboard": {
+        const repositoryRoot = findRepositoryRoot(process.cwd());
+        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {readCachedFleetScan, scanFleet} = await import("../views/fleet-scan.ts");
+        const {generateWorkQueue} = await import("../views/work-queue.ts");
+        const {renderDashboard, writeDashboard} = await import("../views/dashboard.ts");
+
+        // Use cached scan, or run one if missing
+        let fleet = readCachedFleetScan(runtimeRoot);
+        if (fleet === null) {
+          fleet = scanFleet({repositoryRoot, runtimeRoot});
+        }
+        const queue = generateWorkQueue({fleetScan: fleet, runtimeRoot});
+        const html = renderDashboard({fleetScan: fleet, workQueue: queue});
+        const outputPath = resolve(repositoryRoot, ".ai", "tasks", "bookops_dashboard.html");
+        writeDashboard({html, outputPath});
+        process.stdout.write(`Dashboard written to ${outputPath}\n`);
+        process.stdout.write(`  ${fleet.total_books} books · ${queue.total_items} work items\n`);
+        return 0;
+      }
       case "migrate": {
         const [subcommand, ...migrateRest] = rest;
         const repositoryRoot = findRepositoryRoot(process.cwd());
