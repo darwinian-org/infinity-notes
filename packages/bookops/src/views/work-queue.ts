@@ -16,7 +16,8 @@ export type WorkItemType =
   | "W4" // Identity resolution
   | "W5" // Register unregistered book
   | "W6" // Deploy to production
-  | "W7"; // Operational gate (deferred)
+  | "W7" // Operational gate (deferred)
+  | "W8"; // Source acquisition needed
 
 export interface WorkItem {
   id: string;
@@ -53,6 +54,7 @@ const TYPE_LABELS: Record<WorkItemType, string> = {
   W5: "Register Unregistered Book",
   W6: "Deploy to Production",
   W7: "Operational Gate",
+  W8: "Source Acquisition Needed",
 };
 
 const SKILL_BY_TYPE: Record<WorkItemType, string> = {
@@ -63,6 +65,7 @@ const SKILL_BY_TYPE: Record<WorkItemType, string> = {
   W5: "setup-infinity-notes-project",
   W6: "publish-infinity-notes-book",
   W7: "setup-infinity-notes-project",
+  W8: "setup-infinity-notes-project",
 };
 
 // Books that can be advanced by editorial work (not rights/identity issues)
@@ -147,6 +150,18 @@ export function generateWorkQueue({
       continue;
     }
 
+    // W1 (special): PAC books need closure gates checked to reach release-eligible.
+    // The fleet scan runs in draft mode, so PAC is the highest it can report.
+    // These books need their 5 closure gates evaluated under release mode.
+    if (milestone === "private-authoring-complete" && blockerMilestone === null) {
+      items.push(makeWorkItem("W1", 2, book,
+        `Complete closure gates for ${book} to reach release-eligible (quotation rights, persisted audit, identity, decoder provenance, welcome)`,
+        fleetBook, {
+          verify_command: `node scripts/booklib/derive-milestone.mjs --release ${fleetBook.workspaceRoot}`,
+        }));
+      continue;
+    }
+
     // W3: Legacy schema migration (schema-v1 manifest)
     if (fleetBook.manifestSchema === 1) {
       items.push(makeWorkItem("W3", 6, book,
@@ -165,6 +180,17 @@ export function generateWorkQueue({
       items.push(makeWorkItem("W4", 5, book,
         `Resolve identity conflict for ${book}: ${identityBlocker.reason}`,
         fleetBook));
+      continue;
+    }
+
+    // W8: Source acquisition needed — book has meta/build but no source
+    // manifest and no notes (skeleton awaiting source material)
+    if (!fleetBook.hasManifest && !fleetBook.hasNotes && fleetBook.manifestSchema === null) {
+      items.push(makeWorkItem("W8", 7, book,
+        `Acquire source material and create a source manifest for ${book}`,
+        fleetBook, {
+          verify_command: `node scripts/booklib/derive-milestone.mjs ${fleetBook.workspaceRoot}`,
+        }));
       continue;
     }
 

@@ -30,6 +30,25 @@ export interface FleetScanResult {
 
 const FLEET_STATUS_PATH = ["views", "fleet-status.json"];
 
+// Directories classified as non-books (demos, scaffolds, scripts-only).
+// Falls back to a known set; the scan function reads the runtime classification.
+const DEFAULT_EXCLUDED = new Set(["demo-01", "demo-basic", "deutsch", "harari", "mental-models"]);
+
+function resolveExcluded(runtimeRoot: string): Set<string> {
+  try {
+    const classificationPath = join(runtimeRoot, "views", "inventory-classification.json");
+    if (existsSync(classificationPath)) {
+      const classification = JSON.parse(readFileSync(classificationPath, "utf8"));
+      if (Array.isArray(classification.excluded)) {
+        return new Set(classification.excluded);
+      }
+    }
+  } catch {
+    // Fall through to defaults
+  }
+  return DEFAULT_EXCLUDED;
+}
+
 function fleetStatusPath(runtimeRoot: string): string {
   return join(runtimeRoot, ...FLEET_STATUS_PATH);
 }
@@ -63,6 +82,7 @@ export function scanFleet({
 
   const examples = examplesRoot ?? join(repositoryRoot, "examples");
   const oracleScript = join(repositoryRoot, "scripts", "booklib", "derive-milestone.mjs");
+  const excluded = resolveExcluded(runtimeRoot);
   const started = Date.now();
 
   const books: FleetBookStatus[] = [];
@@ -72,7 +92,8 @@ export function scanFleet({
           e.isDirectory()
           && !e.name.startsWith(".")
           && !e.name.includes("backup")
-          && !e.name.includes("-rewrite-"))
+          && !e.name.includes("-rewrite-")
+          && !excluded.has(e.name))
         .map((e) => e.name)
         .sort()
     : [];

@@ -90,25 +90,54 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
     Regenerate with <code>pnpm bookops dashboard</code>.
   </p>
   <div class="figures">
-    <div class="fig"><p class="fig-num">93</p><p class="fig-label">Books Tracked</p></div>
+    <div class="fig"><p class="fig-num">88</p><p class="fig-label">Books Tracked</p></div>
     <div class="fig"><p class="fig-num" style="color:var(--validated)">0</p><p class="fig-label">Release-Ready</p></div>
     <div class="fig"><p class="fig-num" style="color:var(--primary)">1</p><p class="fig-label">Near-Release</p></div>
-    <div class="fig"><p class="fig-num" style="color:var(--critical)">34</p><p class="fig-label">Blocked</p></div>
-    <div class="fig"><p class="fig-num">92</p><p class="fig-label">Pending Tasks</p></div>
+    <div class="fig"><p class="fig-num" style="color:var(--critical)">29</p><p class="fig-label">Blocked</p></div>
+    <div class="fig"><p class="fig-num">88</p><p class="fig-label">Pending Tasks</p></div>
   </div>
 </header>
 
 <section class="fleet wrap">
   <h2>Fleet Milestone Distribution</h2>
-  <div class="milestone-bar"><div class="bar-seg" style="width:1.1%;background:var(--primary)" title="private authoring complete: 1"></div><div class="bar-seg" style="width:1.1%;background:var(--primary)" title="decoder accepted: 1"></div><div class="bar-seg" style="width:14.0%;background:var(--secondary)" title="sections authored: 13"></div><div class="bar-seg" style="width:1.1%;background:var(--secondary)" title="graph approved: 1"></div><div class="bar-seg" style="width:46.2%;background:var(--evidence)" title="gap accepted: 43"></div><div class="bar-seg" style="width:36.6%;background:var(--critical)" title="blocked: 34"></div></div><div class="milestone-legend"><span class="legend-item"><i style="background:var(--primary)"></i>private authoring complete (1)</span><span class="legend-item"><i style="background:var(--primary)"></i>decoder accepted (1)</span><span class="legend-item"><i style="background:var(--secondary)"></i>sections authored (13)</span><span class="legend-item"><i style="background:var(--secondary)"></i>graph approved (1)</span><span class="legend-item"><i style="background:var(--evidence)"></i>gap accepted (43)</span><span class="legend-item"><i style="background:var(--critical)"></i>blocked (34)</span></div>
+  <div class="milestone-bar"><div class="bar-seg" style="width:1.1%;background:var(--primary)" title="private authoring complete: 1"></div><div class="bar-seg" style="width:1.1%;background:var(--primary)" title="decoder accepted: 1"></div><div class="bar-seg" style="width:14.8%;background:var(--secondary)" title="sections authored: 13"></div><div class="bar-seg" style="width:1.1%;background:var(--secondary)" title="graph approved: 1"></div><div class="bar-seg" style="width:48.9%;background:var(--evidence)" title="gap accepted: 43"></div><div class="bar-seg" style="width:33.0%;background:var(--critical)" title="blocked: 29"></div></div><div class="milestone-legend"><span class="legend-item"><i style="background:var(--primary)"></i>private authoring complete (1)</span><span class="legend-item"><i style="background:var(--primary)"></i>decoder accepted (1)</span><span class="legend-item"><i style="background:var(--secondary)"></i>sections authored (13)</span><span class="legend-item"><i style="background:var(--secondary)"></i>graph approved (1)</span><span class="legend-item"><i style="background:var(--evidence)"></i>gap accepted (43)</span><span class="legend-item"><i style="background:var(--critical)"></i>blocked (29)</span></div>
   <p style="font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:8px">
-    Scanned 2026-08-18T20:59:42.222Z · 3138ms · cache age: 0min
+    Scanned 2026-08-19T02:20:38.283Z · 21620ms · cache age: 4min
   </p>
 </section>
 
 <section class="queue wrap">
-  <h2>Work Queue (92 tasks)</h2>
+  <h2>Work Queue (88 tasks)</h2>
   <div class="queue-grid">
+
+<article class="work-card" style="border-left:3px solid var(--primary)">
+  <div class="work-card-head">
+    <span class="work-priority" style="color:var(--primary)">P2 · Near-release</span>
+    <span class="work-type">Advance Milestone</span>
+  </div>
+  <h4 class="work-title">Complete closure gates for why-we-sleep to reach release-eligible (quotation rights, persisted audit, identity, decoder provenance, welcome)</h4>
+  <div class="work-state">
+    <span class="work-milestone">milestone: private-authoring-complete</span>
+    
+  </div>
+  
+  <div class="work-actions">
+    <div class="work-skill">
+      <span class="work-label">Skill</span>
+      <code>author-infinity-notes-book</code>
+    </div>
+    <div class="work-commands">
+      <div class="work-cmd">
+        <span class="work-label">Verify</span>
+        <code>node scripts/booklib/derive-milestone.mjs --release /Users/pureicis/dev/infinity-notes/examples/why-we-sleep</code>
+      </div>
+      <div class="work-cmd">
+        <span class="work-label">Report</span>
+        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/why-we-sleep</code>
+      </div>
+    </div>
+  </div>
+</article>
 
 <article class="work-card" style="border-left:3px solid var(--secondary)">
   <div class="work-card-head">
@@ -2232,99 +2261,12 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
     <span class="work-type">Advance Milestone</span>
   </div>
-  <h4 class="work-title">Advance demo-01 from none past mapped</h4>
-  <div class="work-state">
-    
-    <span class="work-blocker">blocked at: mapped</span>
-  </div>
-  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/demo-01/book-build/source-manifest.json)</p>
-  <div class="work-actions">
-    <div class="work-skill">
-      <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
-    </div>
-    <div class="work-commands">
-      <div class="work-cmd">
-        <span class="work-label">Verify</span>
-        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/demo-01</code>
-      </div>
-      <div class="work-cmd">
-        <span class="work-label">Report</span>
-        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/demo-01</code>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="work-card" style="border-left:3px solid var(--shared)">
-  <div class="work-card-head">
-    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
-  </div>
-  <h4 class="work-title">Advance demo-basic from none past mapped</h4>
-  <div class="work-state">
-    
-    <span class="work-blocker">blocked at: mapped</span>
-  </div>
-  <p class="work-error">no book-build directory</p>
-  <div class="work-actions">
-    <div class="work-skill">
-      <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
-    </div>
-    <div class="work-commands">
-      <div class="work-cmd">
-        <span class="work-label">Verify</span>
-        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/demo-basic</code>
-      </div>
-      <div class="work-cmd">
-        <span class="work-label">Report</span>
-        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/demo-basic</code>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="work-card" style="border-left:3px solid var(--shared)">
-  <div class="work-card-head">
-    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
-  </div>
-  <h4 class="work-title">Advance deutsch from none past mapped</h4>
-  <div class="work-state">
-    
-    <span class="work-blocker">blocked at: mapped</span>
-  </div>
-  <p class="work-error">no book-build directory</p>
-  <div class="work-actions">
-    <div class="work-skill">
-      <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
-    </div>
-    <div class="work-commands">
-      <div class="work-cmd">
-        <span class="work-label">Verify</span>
-        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/deutsch</code>
-      </div>
-      <div class="work-cmd">
-        <span class="work-label">Report</span>
-        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/deutsch</code>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="work-card" style="border-left:3px solid var(--shared)">
-  <div class="work-card-head">
-    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
-  </div>
   <h4 class="work-title">Advance great-mental-models from none past mapped</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
   </div>
-  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/great-mental-models/book-build/source-manifest.json)</p>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/great-mental-models/book-build/source-unit-map.json)</p>
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
@@ -2346,67 +2288,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance harari from none past mapped</h4>
-  <div class="work-state">
-    
-    <span class="work-blocker">blocked at: mapped</span>
-  </div>
-  <p class="work-error">no book-build directory</p>
-  <div class="work-actions">
-    <div class="work-skill">
-      <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
-    </div>
-    <div class="work-commands">
-      <div class="work-cmd">
-        <span class="work-label">Verify</span>
-        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/harari</code>
-      </div>
-      <div class="work-cmd">
-        <span class="work-label">Report</span>
-        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/harari</code>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="work-card" style="border-left:3px solid var(--shared)">
-  <div class="work-card-head">
-    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
-  </div>
-  <h4 class="work-title">Advance mental-models from none past mapped</h4>
-  <div class="work-state">
-    
-    <span class="work-blocker">blocked at: mapped</span>
-  </div>
-  <p class="work-error">no book-build directory</p>
-  <div class="work-actions">
-    <div class="work-skill">
-      <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
-    </div>
-    <div class="work-commands">
-      <div class="work-cmd">
-        <span class="work-label">Verify</span>
-        <code>node scripts/booklib/derive-milestone.mjs /Users/pureicis/dev/infinity-notes/examples/mental-models</code>
-      </div>
-      <div class="work-cmd">
-        <span class="work-label">Report</span>
-        <code>pnpm bookops scan /Users/pureicis/dev/infinity-notes/examples/mental-models</code>
-      </div>
-    </div>
-  </div>
-</article>
-
-<article class="work-card" style="border-left:3px solid var(--shared)">
-  <div class="work-card-head">
-    <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
-  </div>
-  <h4 class="work-title">Advance mystery-of-capital from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for mystery-of-capital</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2415,7 +2299,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2440,7 +2324,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
     
     <span class="work-blocker">blocked at: mapped</span>
   </div>
-  <p class="work-error">source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/nexus/book-build/source-manifest.json)</p>
+  <p class="work-error">source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/nexus/book-build/source-unit-map.json)</p>
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
@@ -2462,9 +2346,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance noise from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for noise</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2473,7 +2357,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2491,9 +2375,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance on-the-edge from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for on-the-edge</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2502,7 +2386,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2520,9 +2404,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance power-and-progress from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for power-and-progress</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2531,7 +2415,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2549,9 +2433,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance power-law from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for power-law</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2560,7 +2444,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2578,9 +2462,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance power-of-creative-destruction from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for power-of-creative-destruction</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2589,7 +2473,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2607,9 +2491,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance shape from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for shape</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2618,7 +2502,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2636,9 +2520,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance sparks-of-genius from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for sparks-of-genius</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2647,7 +2531,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2665,9 +2549,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance story from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for story</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2676,7 +2560,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2694,9 +2578,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance technological-republic from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for technological-republic</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2705,7 +2589,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2723,9 +2607,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance the-information from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for the-information</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2734,7 +2618,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">
@@ -2752,9 +2636,9 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
 <article class="work-card" style="border-left:3px solid var(--shared)">
   <div class="work-card-head">
     <span class="work-priority" style="color:var(--shared)">P7 · Onboarding</span>
-    <span class="work-type">Advance Milestone</span>
+    <span class="work-type">Source Acquisition Needed</span>
   </div>
-  <h4 class="work-title">Advance the-land-trap from none past mapped</h4>
+  <h4 class="work-title">Acquire source material and create a source manifest for the-land-trap</h4>
   <div class="work-state">
     
     <span class="work-blocker">blocked at: mapped</span>
@@ -2763,7 +2647,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sa
   <div class="work-actions">
     <div class="work-skill">
       <span class="work-label">Skill</span>
-      <code>author-infinity-notes-book</code>
+      <code>setup-infinity-notes-project</code>
     </div>
     <div class="work-commands">
       <div class="work-cmd">

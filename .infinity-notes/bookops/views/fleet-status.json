@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "kind": "view/fleet-status",
-  "scanned_at": "2026-08-18T20:59:42.222Z",
+  "scanned_at": "2026-08-19T02:20:38.283Z",
   "repository_root": "/Users/pureicis/dev/infinity-notes",
-  "total_books": 93,
+  "total_books": 88,
   "milestone_counts": {
     "sections-authored": 13,
     "decoder-accepted": 1,
-    "null": 34,
+    "null": 29,
     "gap-accepted": 43,
     "graph-approved": 1,
     "private-authoring-complete": 1
@@ -203,44 +203,6 @@
       "manifestSchema": 2
     },
     {
-      "book": "demo-01",
-      "milestone": null,
-      "blockerMilestone": "mapped",
-      "blockerErrors": [
-        "source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/demo-01/book-build/source-manifest.json)",
-        "source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/demo-01/book-build/source-unit-map.json)",
-        "source manifest: exact schema v2 finalized source is required"
-      ],
-      "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/demo-01",
-      "hasNotes": true,
-      "hasManifest": false,
-      "manifestSchema": null
-    },
-    {
-      "book": "demo-basic",
-      "milestone": null,
-      "blockerMilestone": "mapped",
-      "blockerErrors": [
-        "no book-build directory"
-      ],
-      "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/demo-basic",
-      "hasNotes": true,
-      "hasManifest": false,
-      "manifestSchema": null
-    },
-    {
-      "book": "deutsch",
-      "milestone": null,
-      "blockerMilestone": "mapped",
-      "blockerErrors": [
-        "no book-build directory"
-      ],
-      "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/deutsch",
-      "hasNotes": false,
-      "hasManifest": false,
-      "manifestSchema": null
-    },
-    {
       "book": "devil-take-the-hindmost",
       "milestone": "gap-accepted",
       "blockerMilestone": "graph-approved",
@@ -323,26 +285,14 @@
       "milestone": null,
       "blockerMilestone": "mapped",
       "blockerErrors": [
-        "source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/great-mental-models/book-build/source-manifest.json)",
         "source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/great-mental-models/book-build/source-unit-map.json)",
-        "source manifest: exact schema v2 finalized source is required"
+        "source-unit-map.json: schema_version must be exact numeric 1",
+        "source-unit-map.json: missing source unit greenfield-001"
       ],
       "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/great-mental-models",
       "hasNotes": true,
-      "hasManifest": false,
-      "manifestSchema": null
-    },
-    {
-      "book": "harari",
-      "milestone": null,
-      "blockerMilestone": "mapped",
-      "blockerErrors": [
-        "no book-build directory"
-      ],
-      "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/harari",
-      "hasNotes": false,
-      "hasManifest": false,
-      "manifestSchema": null
+      "hasManifest": true,
+      "manifestSchema": 2
     },
     {
       "book": "homo-deus",
@@ -450,18 +400,6 @@
       "manifestSchema": 1
     },
     {
-      "book": "mental-models",
-      "milestone": null,
-      "blockerMilestone": "mapped",
-      "blockerErrors": [
-        "no book-build directory"
-      ],
-      "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/mental-models",
-      "hasNotes": false,
-      "hasManifest": false,
-      "manifestSchema": null
-    },
-    {
       "book": "modern-poker-theory",
       "milestone": "sections-authored",
       "blockerMilestone": "rendered",
@@ -506,14 +444,14 @@
       "milestone": null,
       "blockerMilestone": "mapped",
       "blockerErrors": [
-        "source-manifest.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/nexus/book-build/source-manifest.json)",
         "source-unit-map.json: required artifact is missing (/Users/pureicis/dev/infinity-notes/examples/nexus/book-build/source-unit-map.json)",
-        "source manifest: exact schema v2 finalized source is required"
+        "source-unit-map.json: schema_version must be exact numeric 1",
+        "source-unit-map.json: missing source unit greenfield-001"
       ],
       "workspaceRoot": "/Users/pureicis/dev/infinity-notes/examples/nexus",
       "hasNotes": true,
-      "hasManifest": false,
-      "manifestSchema": null
+      "hasManifest": true,
+      "manifestSchema": 2
     },
     {
       "book": "noise",
@@ -1252,5 +1190,5 @@
       "manifestSchema": 2
     }
   ],
-  "scan_duration_ms": 3138
+  "scan_duration_ms": 21620
 }
