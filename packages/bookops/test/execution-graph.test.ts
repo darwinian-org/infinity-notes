@@ -19,6 +19,7 @@ describe("BookOps architecture execution graph", () => {
       capabilities: BOOKOPS_CAPABILITIES,
       generatedAt: "2026-08-23T12:00:00.000Z",
       sourceCommit: "7".repeat(40),
+      evidenceSha256: "e".repeat(64),
       completedTasks: [1, 2, 3],
     });
 
@@ -44,6 +45,7 @@ describe("BookOps architecture execution graph", () => {
       capabilities: BOOKOPS_CAPABILITIES,
       generatedAt: "2026-08-23T12:00:00.000Z",
       sourceCommit: "7".repeat(40),
+      evidenceSha256: "e".repeat(64),
       completedTasks: [1, 2, 3],
     });
 

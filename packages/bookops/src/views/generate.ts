@@ -2,6 +2,7 @@ import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync}
 import {resolve, join} from "node:path";
 import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
+import {createHash} from "node:crypto";
 import {BOOKOPS_CAPABILITIES} from "../cli/capabilities.ts";
 import {listBlockers} from "../domain/blockers.ts";
 import {listAttempts} from "../stores/epochs.ts";
@@ -64,6 +65,24 @@ export function generateBookOpsViews(input: GenerateBookOpsViewsInput): {dashboa
     cohortRegistered: cohortIds.filter((id) => registered.has(id)).length,
     cohortMappingBlocked: fleetScan.books.filter((book) => cohort.has(book.book) && book.blockerMilestone === "mapped").length,
   };
+  const evidenceSha256 = createHash("sha256").update(JSON.stringify({
+    cohort_ids: [...cohortIds].sort(),
+    registered_presentations: [...registered].sort(),
+    runtime_summary: runtimeSummary,
+    fleet: [...fleetScan.books].sort((left, right) => left.book.localeCompare(right.book)).map((book) => ({
+      book: book.book,
+      milestone: book.milestone,
+      blocker_milestone: book.blockerMilestone,
+      blocker_errors: book.blockerErrors,
+      release_milestone: book.releaseMilestone,
+      release_blocker_milestone: book.releaseBlockerMilestone,
+      release_blocker_errors: book.releaseBlockerErrors,
+      has_notes: book.hasNotes,
+      has_manifest: book.hasManifest,
+      manifest_schema: book.manifestSchema,
+    })),
+    capabilities: BOOKOPS_CAPABILITIES,
+  })).digest("hex");
 
   mkdirSync(input.outputDirectory, {recursive: true});
   const dashboardPath = join(input.outputDirectory, "bookops_dashboard.html");
@@ -71,18 +90,21 @@ export function generateBookOpsViews(input: GenerateBookOpsViewsInput): {dashboa
   const factoryBlueprintPath = join(input.outputDirectory, "bookops_factory_blueprint.html");
   writeDashboard({
     outputPath: dashboardPath,
-    html: renderDashboard({fleetScan, workQueue, generatedAt: input.generatedAt, runtimeSummary, sourceCommit: input.sourceCommit}),
+    html: renderDashboard({fleetScan, workQueue, generatedAt: input.generatedAt, runtimeSummary,
+      sourceCommit: input.sourceCommit, evidenceSha256}),
   });
   writeFileSync(executionGraphPath, renderExecutionGraph({
     capabilities: BOOKOPS_CAPABILITIES,
     generatedAt: input.generatedAt,
     sourceCommit: input.sourceCommit,
+    evidenceSha256,
     completedTasks: input.completedTasks,
   }), {encoding: "utf8"});
   writeFileSync(factoryBlueprintPath, renderFactoryBlueprint({
     capabilities: BOOKOPS_CAPABILITIES,
     generatedAt: input.generatedAt,
     sourceCommit: input.sourceCommit,
+    evidenceSha256,
     completedTasks: input.completedTasks,
   }), {encoding: "utf8"});
   return {dashboardPath, executionGraphPath, factoryBlueprintPath};
