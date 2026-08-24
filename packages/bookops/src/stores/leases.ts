@@ -2,7 +2,7 @@
 // shared-curation, and production scopes collide on the same final file
 // across every open batch. Timeout alone never steals a lease: a live
 // process holds it, and only a proven-absent process may be fenced.
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { atomicReplaceRecord, exclusiveCreateRecord } from "../filesystem/durable-fs.ts";
 import { canonicalJson, sha256Hex } from "../evidence/fingerprint.ts";
@@ -135,6 +135,31 @@ export function releaseResourceLease(
 
 export function showLease(runtimeRoot: string, resourceId: string): LeaseRecord | null {
   return readLease(leasePath(runtimeRoot, resourceId));
+}
+
+export function listLeases(runtimeRoot: string): LeaseRecord[] {
+  const root = runtimeChild(runtimeRoot, "leases");
+  if (!existsSync(root)) return [];
+  const paths: string[] = [];
+  const walk = (directory: string) => {
+    for (const entry of readdirSync(directory, {withFileTypes: true})) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.isFile() && entry.name.endsWith(".json")) paths.push(path);
+    }
+  };
+  walk(root);
+  return paths.sort().map((path) => readLease(path)!).filter(Boolean);
+}
+
+export function attachLeaseProcessIdentity(
+  runtimeRoot: string,
+  expected: {resource_id: string; coordinator_instance_id: string; attempt_id: string; epoch: number; fencing_token_sha256: string},
+  herdr: Record<string, unknown>,
+): void {
+  const lease = assertLeaseAuthority(runtimeRoot, expected);
+  if (lease.herdr !== null) throw contractViolation(`lease ${lease.resource_id} already has a HerdR process identity`);
+  atomicReplaceRecord(leasePath(runtimeRoot, expected.resource_id), {...lease, herdr});
 }
 
 export function makeFencingToken(seed: unknown): string {

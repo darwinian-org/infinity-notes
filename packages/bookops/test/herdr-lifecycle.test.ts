@@ -46,8 +46,9 @@ describe("lifecycle with a fake executor", () => {
     };
     const executor = shellHerdrExecutor({run, cwd: "/repo", sessionName: "bookops-i332"});
     const client = herdrClient(executor, {HERDR_ENV: "1"});
-    dispatchHerdrAssignments({client, reviewedSessionName: "bookops-i332", parentPaneId: "w1:p1",
+    const dispatched = dispatchHerdrAssignments({client, reviewedSessionName: "bookops-i332", parentPaneId: "w1:p1",
       assignments: [{name: "book-a-map", prompt: "Map book-a"}]});
+    expect(dispatched).toEqual([{name: "book-a-map", paneId: "w1:p2"}]);
     expect(calls).toEqual([
       ["--session", "bookops-i332", "pane", "split", "--pane", "w1:p1", "--direction", "right", "--cwd", "/repo", "--no-focus"],
       ["--session", "bookops-i332", "agent", "start", "book-a-map", "--kind", "codex", "--pane", "w1:p2", "--", "--ask-for-approval", "never"],

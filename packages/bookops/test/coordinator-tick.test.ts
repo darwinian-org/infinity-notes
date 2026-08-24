@@ -11,7 +11,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {createCoordinatorEffects} from "../src/coordinator/effects.ts";
-import {showAttempt} from "../src/stores/epochs.ts";
+import {createAttempt, listAttempts, showAttempt} from "../src/stores/epochs.ts";
 import {showLease} from "../src/stores/leases.ts";
 
 const NOW = new Date("2026-08-18T00:00:00.000Z");
@@ -69,6 +69,40 @@ describe("coordinator tick", () => {
       expect(showAttempt(runtimeRoot, report.assignments[0]!.attempt_id)?.state).toBe("allocated");
       expect(showLease(runtimeRoot, "book:book-a")?.attempt_id).toBe(report.assignments[0]!.attempt_id);
       expect(dispatched).toHaveLength(1);
+      const repeated = await runCoordinatorTick(effects);
+      expect(repeated.assignments).toEqual([]);
+      expect(listAttempts(runtimeRoot)).toHaveLength(1);
+    } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
+  });
+
+  it("observes settled HerdR panes and renews only their exact live leases", async () => {
+    const runtimeRoot = mkdtempSync(join(tmpdir(), "bookops-effects-live-"));
+    try {
+      const token = "b".repeat(64);
+      createAttempt(runtimeRoot, {attempt_id: "attempt-live", resource_id: "book:book-live",
+        batch_id: "batch-1", presentation_id: "book-live", purpose: "author-mapped",
+        state: "allocated", created_at: NOW.toISOString(), settled_at: null});
+      const {acquireResourceLease} = await import("../src/stores/leases.ts");
+      acquireResourceLease({runtimeRoot, inspector: deadInspector, lease: {
+        resource_id: "book:book-live", batch_id: "batch-1", presentation_id: "book-live",
+        attempt_id: "attempt-live", epoch: 1, fencing_token_sha256: token,
+        coordinator_instance_id: "coord-1", milestone: "mapped", allowed_root: "examples/book-live",
+        herdr: {agent_session_id: "session-1", pane_id: "pane-1", terminal_id: "term-1",
+          state_change_sequence: 1, pane_revision: 1, pid: 4321, process_started_at: NOW.toISOString()},
+        acquired_at: NOW.toISOString(), expires_at: "2026-08-24T00:01:00.000Z",
+      }});
+      const effects = createCoordinatorEffects({runtimeRoot, batchId: "batch-1",
+        coordinatorInstanceId: "coord-1", inspector: {isAlive: () => true, host: () => "test"}, now: () => NOW,
+        candidates: () => [], schedulerState: () => ({heldResources: new Set(), sharedPlatformHeld: false,
+          sharedCurationHeld: false, verifierBusy: false}), dispatch: () => {}, regenerate: () => {},
+        agentSnapshot: () => ({server_version: "0.8.0", protocol: 19, schema: 1, panes: [{
+          session_id: "session-1", pane_id: "pane-1", terminal_id: "term-1", state: "done",
+          state_change_sequence: 2, pane_revision: 2, pid: 4321,
+        }]})});
+      const report = await runCoordinatorTick(effects);
+      expect(showAttempt(runtimeRoot, "attempt-live")?.state).toBe("verified");
+      expect(report.renewals).toEqual([{resource_id: "book:book-live", renewed_until: "2026-08-18T00:02:00.000Z"}]);
+      expect(showLease(runtimeRoot, "book:book-live")?.expires_at).toBe("2026-08-18T00:02:00.000Z");
     } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
   });
 

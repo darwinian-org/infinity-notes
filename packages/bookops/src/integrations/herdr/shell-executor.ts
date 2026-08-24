@@ -38,10 +38,13 @@ export function dispatchHerdrAssignments({client, reviewedSessionName, parentPan
   reviewedSessionName: string;
   parentPaneId: string;
   assignments: Array<{name: string; prompt: string}>;
-}): void {
+}): Array<{name: string; paneId: string}> {
   assertReviewedNamedSession(reviewedSessionName, parentPaneId);
+  const dispatched: Array<{name: string; paneId: string}> = [];
   for (const assignment of assignments) {
     const paneId = client.newPane(parentPaneId, [assignment.name]);
     client.sendKeys(paneId, assignment.prompt);
+    dispatched.push({name: assignment.name, paneId});
   }
+  return dispatched;
 }

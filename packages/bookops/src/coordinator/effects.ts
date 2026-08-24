@@ -2,8 +2,11 @@ import {createHash} from "node:crypto";
 import {buildReadyQueue, type SchedulerCandidate, type SchedulerState} from "./scheduler.ts";
 import type {TickEffects, Assignment} from "./tick.ts";
 import type {ProcessInspector} from "../integrations/process-inspector.ts";
-import {allocateEpoch, createAttempt} from "../stores/epochs.ts";
-import {acquireResourceLease, makeFencingToken} from "../stores/leases.ts";
+import {allocateEpoch, createAttempt, listAttempts, markAttemptVerified} from "../stores/epochs.ts";
+import {acquireResourceLease, listLeases, makeFencingToken, renewResourceLease} from "../stores/leases.ts";
+import {reconcileRuntime} from "./reconcile.ts";
+import {classifyPane, type HerdrSnapshot} from "../integrations/herdr/contracts.ts";
+import {showCoordinatorOwnership} from "./ownership.ts";
 
 export interface CoordinatorEffectsInput {
   runtimeRoot: string;
@@ -15,17 +18,71 @@ export interface CoordinatorEffectsInput {
   schedulerState: () => SchedulerState;
   dispatch(assignments: Assignment[]): Promise<void> | void;
   regenerate(): Promise<void> | void;
+  agentSnapshot?: () => HerdrSnapshot;
 }
 
 export function createCoordinatorEffects(input: CoordinatorEffectsInput): TickEffects {
   return {
-    reconcileCommittedOperations() {},
-    inspectOwnershipAndProcesses: () => ({liveCoordinators: 1, ambiguousPriorWriter: false}),
+    async reconcileCommittedOperations() {
+      const report = await reconcileRuntime(input.runtimeRoot, {replayOperation(operation) {
+        if (operation.state === "committed") {
+          throw new Error(`operation ${operation.operation_id} requires its ${operation.operation_type} replay adapter`);
+        }
+      }});
+      if (report.unhealthyChains.length > 0 || report.quarantinedCheckpoints.length > 0) {
+        throw new Error(`runtime reconciliation found unsafe history: ${report.unhealthyChains[0]?.detail ?? report.quarantinedCheckpoints[0]}`);
+      }
+    },
+    inspectOwnershipAndProcesses: () => {
+      const ownership = showCoordinatorOwnership(input.runtimeRoot);
+      if (ownership === null) return {liveCoordinators: 0, ambiguousPriorWriter: false};
+      const live = input.inspector.isAlive({pid: ownership.pid, processStartedAt: ownership.process_started_at});
+      return {liveCoordinators: live ? 1 : 0,
+        ambiguousPriorWriter: ownership.coordinator_instance_id !== input.coordinatorInstanceId || !live};
+    },
     fenceOrRecoverAmbiguity() {},
-    verifySettledAttempts() {},
-    renewExactLeases: () => [],
+    verifySettledAttempts() {
+      if (!input.agentSnapshot) return;
+      const snapshot = input.agentSnapshot();
+      for (const attempt of listAttempts(input.runtimeRoot)) {
+        if (attempt.batch_id !== input.batchId || attempt.state !== "allocated") continue;
+        const lease = listLeases(input.runtimeRoot).find((candidate) => candidate.attempt_id === attempt.attempt_id);
+        const identity = lease?.herdr as {agent_session_id?: string; pane_id?: string} | null | undefined;
+        if (!lease || !identity?.agent_session_id || !identity.pane_id) continue;
+        const pane = snapshot.panes.find((candidate) => candidate.session_id === identity.agent_session_id
+          && candidate.pane_id === identity.pane_id);
+        if (classifyPane(pane).kind === "settled-awaiting-verification") {
+          markAttemptVerified(input.runtimeRoot, String(attempt.attempt_id));
+        }
+      }
+    },
+    renewExactLeases: () => {
+      const renewals = [] as Array<{resource_id: string; renewed_until: string | null; reason?: string}>;
+      for (const lease of listLeases(input.runtimeRoot)) {
+        if (lease.batch_id !== input.batchId || lease.coordinator_instance_id !== input.coordinatorInstanceId) continue;
+        const identity = lease.herdr as {pid?: number; process_started_at?: string} | null;
+        if (!identity || typeof identity.pid !== "number" || typeof identity.process_started_at !== "string") {
+          renewals.push({resource_id: lease.resource_id, renewed_until: null, reason: "no exact HerdR process identity"});
+          continue;
+        }
+        if (!input.inspector.isAlive({pid: identity.pid, processStartedAt: identity.process_started_at})) {
+          renewals.push({resource_id: lease.resource_id, renewed_until: null, reason: "recorded HerdR process is absent"});
+          continue;
+        }
+        const until = new Date(input.now().getTime() + 120_000).toISOString();
+        renewResourceLease(input.runtimeRoot, {resource_id: lease.resource_id,
+          coordinator_instance_id: lease.coordinator_instance_id, attempt_id: lease.attempt_id,
+          epoch: lease.epoch, fencing_token_sha256: lease.fencing_token_sha256}, {until});
+        renewals.push({resource_id: lease.resource_id, renewed_until: until});
+      }
+      return renewals;
+    },
     deriveReadyQueue: () => {
-      const {assignments} = buildReadyQueue(input.candidates(), input.schedulerState());
+      const active = new Set(listAttempts(input.runtimeRoot)
+        .filter((attempt) => attempt.batch_id === input.batchId
+          && (attempt.state === "allocated" || attempt.state === "verified"))
+        .map((attempt) => String(attempt.presentation_id)));
+      const {assignments} = buildReadyQueue(input.candidates().filter((candidate) => !active.has(candidate.presentationId)), input.schedulerState());
       return assignments.map((assignment, index) => {
         const attemptId = `attempt-${createHash("sha256").update(JSON.stringify({
           batch: input.batchId, presentation: assignment.presentationId,

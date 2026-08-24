@@ -11,7 +11,7 @@ import { reconcileIncompleteCheckpoint } from "../checkpoints/checkpoints.ts";
 import { runtimeChild } from "../filesystem/paths.ts";
 
 export interface ReconciliationEffects {
-  replayOperation(operation: {operation_type: string; operation_id: string}): Promise<void> | void;
+  replayOperation(operation: {operation_type: string; operation_id: string; state: "committed" | "reconciled"}): Promise<void> | void;
 }
 
 export interface ReconciliationReport {

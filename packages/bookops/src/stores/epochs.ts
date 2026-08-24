@@ -56,6 +56,17 @@ export function settleAttempt(
   });
 }
 
+export function markAttemptVerified(runtimeRoot: string, attemptId: string): void {
+  const path = runtimeChild(runtimeRoot, "attempts", `${attemptId}.json`);
+  if (!existsSync(path)) throw contractViolation(`cannot verify an unknown attempt: ${attemptId}`);
+  const attempt = readValidatedRecord<Record<string, unknown>>(path, ATTEMPT);
+  if (attempt.state === "verified") return;
+  if (attempt.state !== "allocated") {
+    throw contractViolation(`attempt ${attemptId} cannot become verified from ${String(attempt.state)}`);
+  }
+  atomicReplaceRecord(path, {...attempt, state: "verified"});
+}
+
 export function listAttempts(runtimeRoot: string): Record<string, unknown>[] {
   const directory = runtimeChild(runtimeRoot, "attempts");
   if (!existsSync(directory)) return [];

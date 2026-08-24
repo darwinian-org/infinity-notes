@@ -175,6 +175,11 @@ describe("operator capability catalog", () => {
       const shown = run(root, "batch", "show", "--id", "batch-29");
       expect(JSON.parse(shown.stdout)).toMatchObject({author_slots: 4, flex_verifier_slots: 1,
         no_worktrees: true, authorization_id: "authorization-29"});
+      const offlineDispatch = run(root, "coordinator", "step", "--batch", "batch-29",
+        "--session", "reviewed-session", "--parent-pane", "pane-1", "--apply");
+      expect(offlineDispatch.status).not.toBe(0);
+      expect(offlineDispatch.stderr).toMatch(/HERDR_ENV=1/);
+      expect(existsSync(join(root, ".infinity-notes", "bookops", "attempts"))).toBe(false);
 
       writeFileSync(revocationPath, `${JSON.stringify({
         authorization_id: "authorization-29", batch_id: "batch-29",
