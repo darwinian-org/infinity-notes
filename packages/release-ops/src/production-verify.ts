@@ -3,8 +3,9 @@ import {resolve} from "node:path";
 import {reconcileLiveCatalog, validateCuration, type LiveCatalogDecision} from "./curation.ts";
 import {observeDeploymentIdentity, verifyDeploymentIdentity} from "./deployment-identity.ts";
 import {collectLiveVerification} from "./live-verification.ts";
+import {operatorWorkingDirectory, resolveOperatorPath} from "./operator-paths.ts";
 
-interface ProductionVerifyConfig {
+export interface ProductionVerifyConfig {
   repo_root?: string;
   curation_root?: string;
   worker_url: string;
@@ -24,9 +25,10 @@ interface ProductionVerifyConfig {
 export async function runProductionVerification(config: ProductionVerifyConfig, dependencies: {
   fetcher?: typeof fetch;
   runGit?: (args: string[], cwd: string) => string;
+  baseDirectory?: string;
 } = {}) {
   const fetcher = dependencies.fetcher ?? fetch;
-  const repoRoot = resolve(config.repo_root ?? process.cwd());
+  const repoRoot = resolve(dependencies.baseDirectory ?? operatorWorkingDirectory(), config.repo_root ?? ".");
   const curationRoot = resolve(repoRoot, config.curation_root ?? "packages/frontend/src/data/curation");
   const curation = validateCuration(curationRoot);
   if (!curation.inventory) return {ok: false, stage: "curation-schema", problems: curation.problems};
@@ -64,14 +66,21 @@ export async function runProductionVerification(config: ProductionVerifyConfig, 
     identity: identityObservation, live_evidence: live};
 }
 
+export function loadProductionVerifyConfig(configPath: string, baseDirectory = operatorWorkingDirectory()): ProductionVerifyConfig {
+  const absoluteConfigPath = resolve(baseDirectory, configPath);
+  const config = JSON.parse(readFileSync(absoluteConfigPath, "utf8")) as ProductionVerifyConfig;
+  return {...config, repo_root: resolve(baseDirectory, config.repo_root ?? ".")};
+}
+
 async function main(): Promise<void> {
   if (!process.env.INFINITY_NOTES_RELEASE_TOKEN) {
     throw new Error("verify:production requires INFINITY_NOTES_RELEASE_TOKEN in the environment");
   }
   const configPath = process.argv.slice(2).find((argument) => argument !== "--");
   if (!configPath) throw new Error("usage: production-verify <reviewed-config.json>");
-  const config = JSON.parse(readFileSync(resolve(configPath), "utf8")) as ProductionVerifyConfig;
-  const result = await runProductionVerification(config);
+  const invocationRoot = operatorWorkingDirectory();
+  const config = loadProductionVerifyConfig(resolveOperatorPath(configPath), invocationRoot);
+  const result = await runProductionVerification(config, {baseDirectory: invocationRoot});
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   if (!result.ok) process.exitCode = 1;
 }

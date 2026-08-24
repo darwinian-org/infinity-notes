@@ -1,7 +1,7 @@
 import {releaseHttpClient} from "./http-client.ts";
 import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync} from "node:fs";
-import {resolve} from "node:path";
+import {resolveOperatorPath, operatorWorkingDirectory} from "./operator-paths.ts";
 import {reconcileLiveCatalog, validateCuration, type LiveCatalogDecision} from "./curation.ts";
 import {planSha256For, type InventoryEntry} from "./artifact-builder.ts";
 import {materializeWorkspaceReleaseInput} from "./workspace-builder.ts";
@@ -77,7 +77,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
     const root = option(argv, "--root");
     const live = option(argv, "--live");
     if (!root || !live) throw new Error("curation check requires --root and --live");
-    const local = validateCuration(resolve(root));
+    const local = validateCuration(resolveOperatorPath(root));
     if (!local.inventory) {
       process.stdout.write(`${JSON.stringify({ok: false, problems: local.problems}, null, 2)}\n`);
       return 1;
@@ -88,7 +88,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
     const liveIds = (catalog.books ?? []).map((book) => book.id).filter((id): id is string => typeof id === "string");
     const decisionsPath = option(argv, "--decisions");
     const decisions = decisionsPath
-      ? JSON.parse(readFileSync(resolve(decisionsPath), "utf8")) as LiveCatalogDecision[]
+      ? JSON.parse(readFileSync(resolveOperatorPath(decisionsPath), "utf8")) as LiveCatalogDecision[]
       : [];
     const report = reconcileLiveCatalog(local.inventory.catalogIds, liveIds, decisions);
     process.stdout.write(`${JSON.stringify({...report, local_count: local.inventory.catalogIds.length, live_count: liveIds.length}, null, 2)}\n`);
@@ -105,12 +105,12 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   }
   const inputPath = option(argv, "--input");
   if (!inputPath) throw new Error(`${command} requires --input <reviewed-json>`);
-  const input = JSON.parse(readFileSync(resolve(inputPath), "utf8"));
+  const input = JSON.parse(readFileSync(resolveOperatorPath(inputPath), "utf8"));
   let report: unknown;
   if (command === "plan") {
     const reviewedInput = Array.isArray(input.entries)
       ? input
-      : materializeWorkspaceReleaseInput(input);
+      : materializeWorkspaceReleaseInput(input, {baseDirectory: operatorWorkingDirectory()});
     const [active, catalog, inventory] = await Promise.all([
       client.activeObservation(), client.catalog(), client.inventory(reviewedInput.target_prefix),
     ]);
@@ -136,7 +136,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   }
   const output = `${JSON.stringify(report, null, 2)}\n`;
   const outputPath = option(argv, "--output");
-  if (outputPath) writeFileSync(resolve(outputPath), output, {flag: "wx", mode: 0o600});
+  if (outputPath) writeFileSync(resolveOperatorPath(outputPath), output, {flag: "wx", mode: 0o600});
   process.stdout.write(output);
   return 0;
 }

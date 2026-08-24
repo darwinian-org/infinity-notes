@@ -33,4 +33,15 @@ describe("release-ops CLI", () => {
     expect(result.stderr).toMatch(/environment|token/i);
     expect(result.stderr).not.toContain("secret");
   });
+
+  it("resolves root-script curation paths from INIT_CWD", () => {
+    const repoRoot = join(root, "../..");
+    const result = spawnSync(process.execPath, [cli, "curation", "check", "--root",
+      "packages/frontend/src/data/curation", "--live", "http://127.0.0.1:1"], {
+      cwd: root, encoding: "utf8", env: {...process.env, INIT_CWD: repoRoot},
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.stdout).not.toContain("curation root is missing");
+    expect(result.stderr).toMatch(/fetch|connect/i);
+  });
 });

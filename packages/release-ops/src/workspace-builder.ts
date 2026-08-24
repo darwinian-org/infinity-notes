@@ -57,10 +57,10 @@ function publicEntry(entry: InventoryEntry): {key: string; bytes: number; sha256
   return {key: entry.key, bytes: entry.bytes, sha256: entry.sha256};
 }
 
-export function materializeWorkspaceReleaseInput(input: WorkspaceReleaseInput) {
+export function materializeWorkspaceReleaseInput(input: WorkspaceReleaseInput, options: {baseDirectory?: string} = {}) {
   if (input.schema_version !== 1 || !safeId(input.release_id) || !safeId(input.book_id) ||
     !input.target_prefix.endsWith(`/${input.release_id}/books`)) throw new Error("workspace release identity is invalid");
-  const root = resolve(input.book_root);
+  const root = resolve(options.baseDirectory ?? process.cwd(), input.book_root);
   const metaPath = join(root, "meta.json"), notesRoot = join(root, "notes");
   const imageManifestPath = join(root, "book-build", "image-manifest.json");
   if (!existsSync(metaPath) || !existsSync(notesRoot) || !existsSync(imageManifestPath)) {
