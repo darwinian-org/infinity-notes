@@ -316,7 +316,8 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           try {
             const report = adoptBaseline({
               runtimeRoot, repositoryRoot: canonicalRepositoryRoot,
-              presentationId, workspaceRoot,
+              presentationId, workspaceRoot: resolve(canonicalRepositoryRoot, workspaceRoot),
+              workspaceRelativeRoot: workspaceRoot,
               coordinatorInstanceId,
               batchId: flag("--batch") ?? "migration-baseline",
               inspector,

@@ -413,7 +413,12 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
   for (const unit of mapped) {
     const expected = manifestById.get(unit?.source_unit_id);
     if (!expected) continue;
-    if (unit.path !== expected.path || unit.order !== expected.order || unit.classification !== expected.classification) {
+    const expectedOrder = Number.isSafeInteger(expected.order)
+      ? expected.order
+      : Number.isSafeInteger(expected.chapter_index)
+        ? expected.chapter_index + 1
+        : null;
+    if (unit.path !== expected.path || unit.order !== expectedOrder || unit.classification !== expected.classification) {
       errors.push(`source-unit-map.json: identity drift for source unit ${unit.source_unit_id}`);
     }
     for (const field of ["heading", "synopsis", "role"]) {

@@ -26,6 +26,7 @@ export interface AdoptBaselineInput {
   repositoryRoot: string;
   presentationId: string;
   workspaceRoot: string;
+  workspaceRelativeRoot?: string;
   coordinatorInstanceId: string;
   batchId: string;
   inspector: ProcessInspector;
@@ -57,6 +58,7 @@ function blockerFingerprint(scan: ScanResult): string {
 
 export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
   const {runtimeRoot, repositoryRoot, presentationId, workspaceRoot, coordinatorInstanceId, batchId, inspector, runner, now} = input;
+  const workspaceRelativeRoot = input.workspaceRelativeRoot ?? workspaceRoot.replace(/^.*[\\/]examples[\\/]/, "examples/");
   const resourceId = `book:${presentationId}`;
 
   if (showLocalPresentation(runtimeRoot, presentationId) === null) {
@@ -119,7 +121,7 @@ export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
       resource_id: resourceId, batch_id: batchId, presentation_id: presentationId,
       attempt_id: attemptId, epoch, fencing_token_sha256: fencingToken,
       coordinator_instance_id: coordinatorInstanceId, herdr: null, milestone: null,
-      allowed_root: workspaceRoot, acquired_at: now().toISOString(),
+      allowed_root: workspaceRelativeRoot, acquired_at: now().toISOString(),
       expires_at: new Date(now().getTime() + 60_000).toISOString(),
     },
     inspector,
@@ -207,7 +209,7 @@ export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
       runtimeRoot,
       presentationId,
       workspaceRoot,
-      workspaceRelativeRoot: workspaceRoot.replace(/^.*[\\/]examples[\\/]/, "examples/"),
+      workspaceRelativeRoot,
       milestone: scan.proven_milestone ?? "mapped",
       acceptedObservationIds: [scan.observation_id],
       acceptanceEventIds: [accepted.event_id],
