@@ -1163,9 +1163,19 @@ app.get('/api/releases/status', async (c) => {
   if (unauthorized) return unauthorized
   const lock = await readActiveLock(c.env)
   const releaseId = c.req.query('release_id') ?? lock?.release_id
-  const closurePresent = releaseId
-    ? (await readReleaseRecord(c.env, releaseId, 'release/closure')) !== null
-    : false
+  const closureRecord = releaseId
+    ? await readValidatedReleaseRecord(c.env, releaseId, 'release/closure')
+    : null
+  const closurePresent = closureRecord !== null
+  const lockClosure = lock && typeof (lock as Record<string, unknown>).closure === 'object'
+    ? (lock as Record<string, unknown>).closure as Record<string, unknown> : null
+  const closureReference = closureRecord && lock?.state === 'released' && lock.release_id === releaseId
+    && lockClosure?.disposition === closureRecord.record.disposition
+    && lockClosure?.plan_sha256 === closureRecord.record.plan_sha256
+    && lock.plan_sha256 === closureRecord.record.plan_sha256
+    ? {release_id: releaseId, disposition: closureRecord.record.disposition,
+      closure_sha256: closureRecord.sha256, plan_sha256: closureRecord.record.plan_sha256}
+    : null
   const kinds = ['release/plan', 'release/target-verification', 'release/activation',
     'release/pages-verification', 'release/live-verification', 'release/rollback-verification', 'release/closure']
   const records = releaseId
@@ -1179,6 +1189,7 @@ app.get('/api/releases/status', async (c) => {
       plan_sha256: lock.plan_sha256 ?? null,
     },
     holder_has_immutable_closure: closurePresent,
+    closure_reference: closureReference,
     release_id: releaseId ?? null,
     records,
     deployment_identity: {

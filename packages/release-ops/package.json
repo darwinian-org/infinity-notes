@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./contracts": "./src/contracts.ts",
-    "./artifact-builder": "./src/artifact-builder.ts"
+    "./artifact-builder": "./src/artifact-builder.ts",
+    "./http-client": "./src/http-client.ts"
   },
   "description": "Publication orchestration for Infinity Notes: curation contracts and release operations that never replace Worker/R2 authority.",
   "scripts": {

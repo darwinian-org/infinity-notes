@@ -5,7 +5,7 @@ import {BOOKOPS_CAPABILITIES} from "../capabilities.ts";
 import {assertMutationRuntime} from "../runtime-context.ts";
 import type {BookOpsCommand, CommandContext} from "./contracts.ts";
 import {FAMILY_USAGE} from "./help.ts";
-import {listAttempts, showAttempt} from "../../stores/epochs.ts";
+import {allocateEpoch, createAttempt, listAttempts, settleAttempt, showAttempt} from "../../stores/epochs.ts";
 import {listActiveBlockers, listBlockers, resolveBlockerFromObservation} from "../../domain/blockers.ts";
 import {closeBatch, createBatch, showBatch} from "../../stores/batches.ts";
 import {assertBatchDispatchAuthorized, bindBatchAuthorization, recordBatchAuthorization,
@@ -15,7 +15,7 @@ import {applyHistoryRepair, planHistoryRepair} from "../../migrations/repair-his
 import {runtimeChild} from "../../filesystem/paths.ts";
 import {runCoordinator} from "../../coordinator/run.ts";
 import {restoreCheckpoint} from "../../checkpoints/restore.ts";
-import {reconcilePublication} from "../../integrations/release/client.ts";
+import {reconcilePublication, workerRemoteReleaseReader} from "../../integrations/release/client.ts";
 import {createReviewPacket} from "../../reviews/packets.ts";
 import {applyGapReviewDecision, recordReviewDecision, verifyReviewDecision} from "../../reviews/records.ts";
 import {scaffoldAuthoring} from "../../authoring/scaffold.ts";
@@ -28,7 +28,8 @@ import {osProcessInspector} from "../../integrations/process-inspector.ts";
 import {herdrClient} from "../../integrations/herdr/client.ts";
 import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
 import {buildAuthorPrompt} from "../../coordinator/prompts.ts";
-import {attachLeaseProcessIdentity, showLease} from "../../stores/leases.ts";
+import {acquireResourceLease, attachLeaseProcessIdentity, makeFencingToken,
+  releaseResourceLease, showLease} from "../../stores/leases.ts";
 import {deriveMilestoneRunner} from "../../evidence/scanner.ts";
 import {createCheckpoint} from "../../checkpoints/checkpoints.ts";
 import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
@@ -39,6 +40,8 @@ import {macProcessStartEpoch} from "../../integrations/process-inspector.ts";
 import {writeStatusViews} from "../../views/project.ts";
 import {applyCheckpointRestore, planCheckpointRestore} from "../../checkpoints/operator.ts";
 import {resolveRepositoryPath} from "../operator-paths.ts";
+import {releaseHttpClient} from "@infinity-notes/release-ops/http-client";
+import {listEventsForScope} from "../../stores/events.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -373,10 +376,70 @@ const statusCommands: BookOpsCommand[] = [
     }
     return help("review") || 2;
   }},
-  {family: "release", usage: FAMILY_USAGE.release!, capability: capability("bookops release reconcile"), async run(argv) {
+  {family: "release", usage: FAMILY_USAGE.release!, capability: capability("bookops release reconcile"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("release");
     if (argv[0] === "status" && !option(argv, "--worker")) { json({configured: false}); return 0; }
-    json({status: "planned", task: 9, command: argv[0]}); return 0;
+    const worker = option(argv, "--worker"), token = process.env.INFINITY_NOTES_RELEASE_TOKEN;
+    if (!worker || !token) {
+      throw new Error("BookOps release inspection requires --worker and INFINITY_NOTES_RELEASE_TOKEN in the environment");
+    }
+    const client = releaseHttpClient({workerUrl: worker, token});
+    if (argv[0] === "status") {
+      const releaseId = option(argv, "--release-id");
+      json(releaseId ? await client.status(releaseId) : await client.lockStatus());
+      return 0;
+    }
+    if (argv[0] !== "reconcile") return help("release") || 2;
+    const releaseId = option(argv, "--release-id"), presentationId = option(argv, "--presentation");
+    const workspace = option(argv, "--workspace"), coordinatorInstanceId = option(argv, "--coordinator");
+    if (!releaseId || !presentationId || !workspace || !coordinatorInstanceId) {
+      throw new Error("bookops release reconcile requires --release-id, --presentation, --workspace, and --coordinator");
+    }
+    const workspaceRoot = resolveRepositoryPath(context, workspace);
+    const derived = deriveMilestoneRunner(context.repositoryRoot)({book: workspaceRoot, release: true});
+    if (derived.failed || derived.report?.milestone !== "release-eligible" || derived.report.first_blocker !== null) {
+      throw new Error(`release reconciliation requires current release-eligible evidence for ${presentationId}`);
+    }
+    const existing = listEventsForScope(context.runtimeRoot, `presentations/${presentationId}`)
+      .find((event) => (event.payload_type === "publication-live-verified"
+        || event.payload_type === "publication-rollback-verified") && event.payload.release_id === releaseId);
+    if (existing) { json({status: "already-reconciled", release_id: releaseId, event_id: existing.event_id}); return 0; }
+    const remote = workerRemoteReleaseReader(client);
+    const closure = await remote.reconstructClosure(releaseId);
+    if (!argv.includes("--apply")) {
+      json({status: "planned", presentation_id: presentationId, release_id: releaseId,
+        disposition: closure.disposition, closure_sha256: closure.closureSha256,
+        plan_sha256: closure.planSha256, apply_required: true});
+      return 0;
+    }
+    assertMutationRuntime(context);
+    const inspector = osProcessInspector();
+    const attemptId = `attempt-release-reconcile-${presentationId}-${createHash("sha256")
+      .update(`${releaseId}:${context.now().toISOString()}`).digest("hex").slice(0, 12)}`;
+    createAttempt(context.runtimeRoot, {attempt_id: attemptId, resource_id: "production",
+      batch_id: "release-reconcile", presentation_id: presentationId, purpose: `reconcile-${releaseId}`,
+      state: "allocated", created_at: context.now().toISOString(), settled_at: null});
+    const epoch = allocateEpoch(context.runtimeRoot, {resource_id: "production", attempt_id: attemptId,
+      allocated_at: context.now().toISOString()});
+    const fencingTokenSha256 = makeFencingToken({attemptId, epoch, releaseId});
+    const authority = {coordinator_instance_id: coordinatorInstanceId, attempt_id: attemptId,
+      epoch, fencing_token_sha256: fencingTokenSha256};
+    acquireResourceLease({runtimeRoot: context.runtimeRoot, inspector, lease: {
+      resource_id: "production", batch_id: "release-reconcile", presentation_id: presentationId,
+      attempt_id: attemptId, epoch, fencing_token_sha256: fencingTokenSha256,
+      coordinator_instance_id: coordinatorInstanceId, herdr: null, milestone: "release-reconcile",
+      allowed_root: "production", acquired_at: context.now().toISOString(),
+      expires_at: new Date(context.now().getTime() + 120_000).toISOString(),
+    }});
+    const outcome = await reconcilePublication({runtimeRoot: context.runtimeRoot, presentationId,
+      authority, remote, releaseId, now: context.now});
+    if (outcome.status !== "release-incident-open") {
+      releaseResourceLease(context.runtimeRoot, {resource_id: "production", ...authority});
+      settleAttempt(context.runtimeRoot, attemptId, "settled", context.now().toISOString(),
+        `remote ${outcome.status} closure reconciled`);
+    }
+    json({...outcome, attempt_id: attemptId, epoch});
+    return outcome.status === "release-incident-open" ? 1 : 0;
   }},
 ];
 

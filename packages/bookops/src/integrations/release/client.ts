@@ -5,9 +5,9 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { appendEvent } from "../../stores/events.ts";
+import { appendEvent, eventContentHash, verifyChain } from "../../stores/events.ts";
 import { assertLeaseAuthority, acquireResourceLease, releaseResourceLease, makeFencingToken } from "../../stores/leases.ts";
-import { createBlocker } from "../../domain/blockers.ts";
+import { createBlocker, listActiveBlockers } from "../../domain/blockers.ts";
 import type { ProcessInspector } from "../process-inspector.ts";
 
 // Minimal remote reference mirror of release-ops' closure reconstruction.
@@ -26,6 +26,27 @@ export interface PublicationOutcome {
   releaseId: string | null;
   closureSha256: string | null;
   incidentBlockerId: string | null;
+}
+
+export function workerRemoteReleaseReader(client: {status(releaseId: string): Promise<unknown>}): RemoteReleaseReader {
+  return {
+    async reconstructClosure(releaseId) {
+      const status = await client.status(releaseId) as {closure_reference?: unknown};
+      const reference = status?.closure_reference;
+      if (!reference || typeof reference !== "object") {
+        throw new Error(`release ${releaseId} has no complete immutable closure reference`);
+      }
+      const value = reference as Record<string, unknown>;
+      if (value.release_id !== releaseId
+        || (value.disposition !== "live-verified" && value.disposition !== "rollback-verified")
+        || typeof value.closure_sha256 !== "string" || !/^[a-f0-9]{64}$/u.test(value.closure_sha256)
+        || typeof value.plan_sha256 !== "string" || !/^[a-f0-9]{64}$/u.test(value.plan_sha256)) {
+        throw new Error(`release ${releaseId} has an invalid immutable closure reference`);
+      }
+      return {releaseId, disposition: value.disposition,
+        closureSha256: value.closure_sha256, planSha256: value.plan_sha256};
+    },
+  };
 }
 
 // Reconcile a release for a presentation. Preconditions: current
@@ -62,12 +83,16 @@ export async function reconcilePublication({
 
   try {
     const closure = await remote.reconstructClosure(releaseId);
+    const chain = verifyChain(runtimeRoot, `presentations/${presentationId}`);
+    if (chain.problems.length > 0) {
+      throw new Error(`presentation event chain is unhealthy: ${chain.problems[0]?.detail}`);
+    }
     // Only immutable remote record references are recorded.
     appendEvent(runtimeRoot, {
       event_id: makeFencingToken({release: releaseId, closure: closure.closureSha256}),
       scope_id: `presentations/${presentationId}`,
-      predecessor_id: null,
-      predecessor_sha256: null,
+      predecessor_id: chain.head?.event_id ?? null,
+      predecessor_sha256: chain.head ? eventContentHash(chain.head) : null,
       payload_type: closure.disposition === "live-verified" ? "publication-live-verified" : "publication-rollback-verified",
       payload: {
         release_id: closure.releaseId,
@@ -85,16 +110,18 @@ export async function reconcilePublication({
   } catch (error) {
     // Ambiguous failure: retain the local lease and project an open incident.
     const blockerId = `blk-release-incident-${releaseId}`.replace(/[^\w.-]/g, "-");
-    createBlocker(runtimeRoot, {
-      blocker_id: blockerId,
-      presentation_id: presentationId,
-      resource_id: "production",
-      resolver_class: "release-incident",
-      reason: `release reconciliation failed: ${(error as Error).message.split("\n")[0]}`,
-      unblock_evidence_sha256: makeFencingToken({incident: releaseId}),
-      created_at: now().toISOString(),
-      lease_retained: true,
-    });
+    if (!listActiveBlockers(runtimeRoot, presentationId).some((blocker) => blocker.blocker_id === blockerId)) {
+      createBlocker(runtimeRoot, {
+        blocker_id: blockerId,
+        presentation_id: presentationId,
+        resource_id: "production",
+        resolver_class: "release-incident",
+        reason: `release reconciliation failed: ${(error as Error).message.split("\n")[0]}`,
+        unblock_evidence_sha256: makeFencingToken({incident: releaseId}),
+        created_at: now().toISOString(),
+        lease_retained: true,
+      });
+    }
     return {
       status: "release-incident-open",
       releaseId,

@@ -152,6 +152,15 @@ describe('release hardening', () => {
     expect(closure.target_verification_sha256).toBe(targetBody.record_sha256)
     expect(closure.activation_sha256).toBe(activationBody.record_sha256)
     expect(JSON.parse(bucket.objects.get('books/_releases/_private/active-release.lock.json')!).state).toBe('released')
+    const status = await request(`/api/releases/status?release_id=${fixture.lock.release_id}`, bucket,
+      {headers: auth}, releaseEnv)
+    expect(status.status).toBe(200)
+    expect((await status.json() as {closure_reference: unknown}).closure_reference).toEqual({
+      release_id: fixture.lock.release_id,
+      disposition: 'live-verified',
+      closure_sha256: closure.recorded_at ? expect.stringMatching(/^[a-f0-9]{64}$/) : '',
+      plan_sha256: fixture.lock.plan_sha256,
+    })
   })
 
   it('closes an abort only after Worker proof that the inactive target is untouched', async () => {
