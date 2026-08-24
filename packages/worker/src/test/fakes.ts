@@ -46,13 +46,14 @@ export class FakeR2Bucket {
 
   async put(
     key: string,
-    value: string | ReadableStream | ArrayBuffer,
+    value: string | ReadableStream | ArrayBuffer | Uint8Array,
     options?: {
       httpMetadata?: {contentType?: string}
       onlyIf?: {etagMatches?: string; etagDoesNotMatch?: string}
     },
   ) {
-    if (typeof value !== 'string') throw new Error('FakeR2Bucket only supports strings')
+    const stored = value instanceof Uint8Array ? new TextDecoder().decode(value) : value
+    if (typeof stored !== 'string') throw new Error('FakeR2Bucket only supports string-decodable values')
     const existingEtag = this.etags.get(key)
     if (options?.onlyIf?.etagMatches && options.onlyIf.etagMatches !== existingEtag) return null
     if (options?.onlyIf?.etagDoesNotMatch === '*' && existingEtag) return null
@@ -62,10 +63,10 @@ export class FakeR2Bucket {
       options.onlyIf.etagDoesNotMatch === existingEtag
     ) return null
     const etag = `fake-${this.nextVersion++}`
-    this.objects.set(key, value)
+    this.objects.set(key, stored)
     this.etags.set(key, etag)
     this.httpMetadata.set(key, options?.httpMetadata)
-    return new FakeR2Object(value, etag, options?.httpMetadata)
+    return new FakeR2Object(stored, etag, options?.httpMetadata)
   }
 
   async list(options?: {prefix?: string; cursor?: string}) {

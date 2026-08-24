@@ -412,6 +412,24 @@ app.post('/api/releases/lock/assert', async (c) => {
   return c.json({success: true, held: true})
 })
 
+app.get('/api/releases/lock', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const key = releaseLockKey(c.env)
+  if (!key) return c.json({error: {message: 'release lock is not configured'}}, 503)
+  const object = await c.env.NOTES_BUCKET.get(key)
+  if (!object) return c.json({held: false, lock: null})
+  try {
+    const value = JSON.parse(await object.text())
+    const record = parseReleaseLockRecord(c.env, value)
+    if (record?.state === 'held') return c.json({held: true, lock: record})
+    if (record?.state === 'released') return c.json({held: false, lock: record})
+    return c.json({held: false, lock: value, recognized: false})
+  } catch {
+    return c.json({held: false, lock: null, malformed: true})
+  }
+})
+
 app.post('/api/releases/lock/release', async (c) => {
   const unauthorized = releaseUnauthorized(c)
   if (unauthorized) return unauthorized
@@ -466,6 +484,42 @@ app.post('/api/releases/rebuild/:bookId', async (c) => {
   const {noteCount} = await rebuildBook(targetEnv, c.req.param('bookId'))
   clearContextCache()
   return c.json({success: true, noteCount, duration: `${Date.now() - started}ms`})
+})
+
+type UploadPlan = {schema_version: 1; status: 'planned'; releaseId: string; targetPrefix: string;
+  bookIds: string[]; manifestSha256: string; pointerBeforeSha256: string; pointerBeforeEtag: string;
+  planSha256: string; expectedInventory: Array<{key: string; bytes: number; sha256: string}>}
+
+app.post('/api/releases/upload/:bookId', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const body = await c.req.json().catch(() => null) as {plan?: unknown; files?: unknown} | null
+  if (!body?.plan || typeof body.plan !== 'object' || !Array.isArray(body.files)) return c.json({error: {message: 'release upload requires plan and files'}}, 400)
+  const plan = body.plan as Partial<UploadPlan>
+  if (plan.schema_version !== 1 || plan.status !== 'planned' || typeof plan.releaseId !== 'string' ||
+    typeof plan.targetPrefix !== 'string' || !releaseTargetPrefix(c.env, plan.targetPrefix) ||
+    !Array.isArray(plan.bookIds) || !plan.bookIds.includes(c.req.param('bookId')) ||
+    typeof plan.manifestSha256 !== 'string' || !sha256Pattern.test(plan.manifestSha256) ||
+    typeof plan.pointerBeforeSha256 !== 'string' || !sha256Pattern.test(plan.pointerBeforeSha256) ||
+    typeof plan.pointerBeforeEtag !== 'string' || typeof plan.planSha256 !== 'string' || !sha256Pattern.test(plan.planSha256) ||
+    !Array.isArray(plan.expectedInventory)) return c.json({error: {message: 'release plan is invalid for upload'}}, 400)
+  const {status: _status, planSha256: _hash, ...core} = plan
+  if (await sha256Json(core) !== plan.planSha256) return c.json({error: {message: 'release plan binding mismatch'}}, 409)
+  const lock: ReleaseLock = {schema_version: 1, release_id: plan.releaseId, target_prefix: plan.targetPrefix,
+    manifest_sha256: plan.manifestSha256, pointer_before_sha256: plan.pointerBeforeSha256,
+    pointer_before_etag: plan.pointerBeforeEtag, plan_sha256: plan.planSha256}
+  if (!await assertHeldReleaseLock(c.env, lock)) return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+  const expected = new Map(plan.expectedInventory.map((entry) => [entry.key, entry]))
+  for (const raw of body.files) {
+    const file = raw as {key?: unknown; content_base64?: unknown}
+    if (typeof file.key !== 'string' || typeof file.content_base64 !== 'string' || !expected.has(file.key)) return c.json({error: {message: 'release upload file is outside plan'}}, 400)
+    let bytes: Uint8Array
+    try { bytes = Uint8Array.from(atob(file.content_base64), (char) => char.charCodeAt(0)) } catch { return c.json({error: {message: 'release upload base64 is invalid'}}, 400) }
+    const entry = expected.get(file.key)!
+    if (bytes.byteLength !== entry.bytes || await sha256(bytes.buffer as ArrayBuffer) !== entry.sha256) return c.json({error: {message: 'release upload content does not match plan'}}, 400)
+    await c.env.NOTES_BUCKET.put(file.key, bytes)
+  }
+  return c.json({success: true})
 })
 
 app.get('/api/releases/active', async (c) => {
