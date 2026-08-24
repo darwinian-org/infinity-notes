@@ -1,0 +1,29 @@
+export const FAMILY_USAGE: Readonly<Record<string, string>> = {
+  runtime: "bookops runtime doctor|audit|repair|reconcile [--apply]",
+  migrate: "bookops migrate propose|apply|adopt|repair-history [options]",
+  batch: "bookops batch create|show|close [options]",
+  coordinator: "bookops coordinator run|step|status [options]",
+  assignment: "bookops assignment show|settle [options]",
+  blocker: "bookops blocker list|resolve [options]",
+  checkpoint: "bookops checkpoint list|restore [options]",
+  review: "bookops review packet|record|verify [options]",
+  release: "bookops release reconcile|status [options]",
+};
+
+export function topLevelUsage(): string {
+  return [
+    "usage: bookops <command> [options]",
+    "",
+    "operator command families:",
+    ...Object.values(FAMILY_USAGE).map((line) => `  ${line.replace(/^bookops /, "")}`),
+    "  scan <workspace> [--presentation <id>]",
+    "  fleet [--refresh] [--summary]",
+    "  work [--summary]",
+    "  dashboard",
+    "  capabilities [--json]",
+    "  doctor | status [--json] | version    compatibility aliases",
+    "",
+    "Plans and help are read-only. Mutations require an explicit --apply after",
+    "the private runtime boundary and coordinator authority are proven.",
+  ].join("\n");
+}

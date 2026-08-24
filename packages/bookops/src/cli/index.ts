@@ -10,6 +10,9 @@ import { proposeMigration, proposalSha256, assertSeedCoversProposal } from "../m
 import { applyMigration } from "../migrations/apply.ts";
 import { adoptBaseline } from "../migrations/adopt.ts";
 import { deriveMilestoneRunner } from "../evidence/scanner.ts";
+import {BOOKOPS_CAPABILITIES} from "./capabilities.ts";
+import {dispatchComposedCommand} from "./commands/operator.ts";
+import {topLevelUsage} from "./commands/help.ts";
 
 const VERSION = "0.1.0";
 
@@ -23,28 +26,23 @@ function implementationFingerprint(): string {
 }
 
 function usage(): string {
-  return [
-    "usage: bookops <command> [options]",
-    "",
-    "read-only commands:",
-    "  doctor                          report runtime-root readiness without writing",
-    "  status [--json]                 report runtime state without writing",
-    "  version                         print the CLI version",
-    "",
-    "migration commands:",
-    "  migrate propose [--examples <dir>] [--catalog <ids-file>] [--out <path>]",
-    "  migrate apply --proposal <path> --seed <path> [--apply]",
-    "  migrate adopt --presentation <id> --workspace <dir> --apply",
-    "  scan <workspaceDir> [--presentation <id>]",
-    "",
-    "mutating commands are plan-only by default and require --apply after",
-    "the private runtime boundary is verified.",
-  ].join("\n");
+  return topLevelUsage();
 }
 
 export async function main(argv: string[] = process.argv.slice(2)): Promise<number> {
   const [command, ...rest] = argv;
   try {
+    if (command === "--help" || command === "help") {
+      process.stdout.write(`${usage()}\n`);
+      return 0;
+    }
+    if (command === "capabilities") {
+      process.stdout.write(`${JSON.stringify(BOOKOPS_CAPABILITIES, null, 2)}\n`);
+      return 0;
+    }
+    const context = resolveRuntimeContext();
+    const composed = await dispatchComposedCommand(argv, {...context, now: () => new Date()});
+    if (composed !== null) return composed;
     switch (command) {
       case "version": {
         process.stdout.write(`${VERSION}\n`);
