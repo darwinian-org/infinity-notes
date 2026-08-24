@@ -48,7 +48,7 @@ function help(family: string): number {
 }
 
 function checkpoints(runtimeRoot: string, presentationId: string): string[] {
-  const directory = runtimeChild(runtimeRoot, "checkpoints", presentationId);
+  const directory = runtimeChild(runtimeRoot, "recovery", presentationId);
   if (!existsSync(directory)) return [];
   return readdirSync(directory, {withFileTypes: true}).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 }
