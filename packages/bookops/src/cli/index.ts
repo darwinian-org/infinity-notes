@@ -39,7 +39,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
     if (rest.includes("--help") && ["scan", "fleet", "work", "dashboard", "capabilities"].includes(command ?? "")) {
       const help: Record<string, string> = {
         scan: "usage: bookops scan <workspace> [--presentation <id>]",
-        fleet: "usage: bookops fleet [--refresh] [--summary]",
+        fleet: "usage: bookops fleet [--examples <path>] [--refresh] [--summary]",
         work: "usage: bookops work [--summary]",
         dashboard: "usage: bookops dashboard",
         capabilities: "usage: bookops capabilities [--json]",
@@ -122,7 +122,11 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         const {repositoryRoot, runtimeRoot} = resolveRuntimeContext();
         const {scanFleet} = await import("../views/fleet-scan.ts");
         const forceRefresh = rest.includes("--refresh");
-        const result = scanFleet({repositoryRoot, runtimeRoot, forceRefresh});
+        const examplesIndex = rest.indexOf("--examples");
+        const examplesRoot = examplesIndex >= 0 && rest[examplesIndex + 1]
+          ? resolve(rest[examplesIndex + 1]!)
+          : undefined;
+        const result = scanFleet({repositoryRoot, runtimeRoot, forceRefresh, ...(examplesRoot ? {examplesRoot} : {})});
         if (rest.includes("--json") || rest.includes("--summary") === false) {
           // Full JSON is the default; --summary gives a compact overview
         }

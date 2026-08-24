@@ -17,7 +17,7 @@ export function topLevelUsage(): string {
     "operator command families:",
     ...Object.values(FAMILY_USAGE).map((line) => `  ${line.replace(/^bookops /, "")}`),
     "  scan <workspace> [--presentation <id>]",
-    "  fleet [--refresh] [--summary]",
+    "  fleet [--examples <path>] [--refresh] [--summary]",
     "  work [--summary]",
     "  dashboard",
     "  capabilities [--json]",
