@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { herdrClient, type HerdrExecutor } from "../src/integrations/herdr/client.ts";
 import { classifyPane, detectStall, type HerdrPane, type HerdrSnapshot } from "../src/integrations/herdr/contracts.ts";
 import { assertReviewedNamedSession, composePaneIdentity } from "../src/integrations/herdr/identity.ts";
+import {dispatchHerdrAssignments, shellHerdrExecutor} from "../src/integrations/herdr/shell-executor.ts";
 
 // Fake executor scripted by test cases: every snapshot() returns the
 // current scripted state, exactly like a recorded herdr session.
@@ -35,6 +36,25 @@ function stepPane(executor: ScriptedExecutor, index: number, overrides: Partial<
 }
 
 describe("lifecycle with a fake executor", () => {
+  it("binds dispatch to the real HerdR 0.8 pane, agent-start, and prompt grammar", () => {
+    const calls: string[][] = [];
+    const run = (args: string[]) => {
+      calls.push(args);
+      if (args.includes("api")) return JSON.stringify({id: "x", result: {snapshot: {version: "0.8.0", protocol: 19, schema: 1, panes: []}}});
+      if (args.includes("pane") && args.includes("split")) return JSON.stringify({id: "x", result: {pane_id: "w1:p2"}});
+      return JSON.stringify({id: "x", result: {success: true}});
+    };
+    const executor = shellHerdrExecutor({run, cwd: "/repo", sessionName: "bookops-i332"});
+    const client = herdrClient(executor, {HERDR_ENV: "1"});
+    dispatchHerdrAssignments({client, reviewedSessionName: "bookops-i332", parentPaneId: "w1:p1",
+      assignments: [{name: "book-a-map", prompt: "Map book-a"}]});
+    expect(calls).toEqual([
+      ["--session", "bookops-i332", "pane", "split", "--pane", "w1:p1", "--direction", "right", "--cwd", "/repo", "--no-focus"],
+      ["--session", "bookops-i332", "agent", "start", "book-a-map", "--kind", "codex", "--pane", "w1:p2", "--", "--ask-for-approval", "never"],
+      ["--session", "bookops-i332", "agent", "prompt", "w1:p2", "Map book-a"],
+    ]);
+  });
+
   it("walks start → working → settled → verification without ever advancing editorial evidence", () => {
     const executor = new ScriptedExecutor();
     const client = herdrClient(executor, {HERDR_ENV: "1"});
