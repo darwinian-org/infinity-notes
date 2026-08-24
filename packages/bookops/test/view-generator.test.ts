@@ -11,6 +11,9 @@ describe("generated BookOps views", () => {
       expect(source).toContain("bookops:views");
       expect(source).not.toContain("/tmp/bookops_graph_data.json");
     }
+    const legacyPlan = readFileSync(join(repositoryRoot, ".ai", "tasks", "bookops_operations_task_plan.md"), "utf8");
+    expect(legacyPlan).toContain("Historical snapshot");
+    expect(legacyPlan).not.toContain("source of truth for the execution graph board");
   });
 
   it("writes both views from fresh read-only evidence without caching into runtime", async () => {

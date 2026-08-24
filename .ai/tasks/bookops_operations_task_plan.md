@@ -1,11 +1,10 @@
-# Infinity Notes BookOps Operational Task Plan
+# Infinity Notes BookOps Operational Task Plan — Historical snapshot
 
-> The recurring procedures for operating the Infinity Notes book platform
-> after the CL-21 migration. Each task is an operational step an operator
-> or agent executes; each phase has an exit gate. This plan is the source
-> of truth for the execution graph board.
+> Historical CL-21 inventory retained for provenance. It is superseded by the
+> I332 target architecture, capability catalog, and generated execution atlas;
+> its commands and readiness labels must not be used for current operation.
 
-**Status:** Active — post-migration operations
+**Status:** Historical — superseded by I332
 **Created:** 2026-08-18
 **Architecture:** `.ai/analyses/cl0021_infinity_notes_bookops_target_architecture.md`
 **Runbook:** `docs/bookops.md`
