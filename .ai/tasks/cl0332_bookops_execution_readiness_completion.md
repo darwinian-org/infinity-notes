@@ -3,9 +3,9 @@
 Status: implementation verified; rollout remains at truthful human and
 production authority gates.
 
-Evidence timestamp: `2026-08-24T05:57:50Z`
+Evidence timestamp: `2026-08-24T06:14:42Z`
 
-Verified source commit: `bb34c52e3bc4ba47732a198a3eeee96be2db607a`
+Verified source commit: `ba54883bfbda0cb85ce09625dca25cd2d6ad2c27`
 
 ## Outcome
 
@@ -61,13 +61,18 @@ The implementation now provides and tests:
 - repository-root path resolution for every documented BookOps and ReleaseOps
   relative input/output, including production verification; and
 - closed, independent, non-future, non-duplicate owner curation decisions.
+- protected Worker closure references and fenced, idempotent reconciliation
+  into the existing BookOps presentation event chain;
+- reviewed runtime reconciliation plans that refuse drift and untyped committed
+  operations; and
+- strict rejection of unknown BookOps subcommands rather than false plans.
 
 ## Verification evidence
 
 `pnpm verify` passed from the isolated I332 worktree at the verified commit.
 The run included:
 
-- BookOps: 33 files, 184 tests;
+- BookOps: 33 files, 187 tests;
 - ReleaseOps: 10 files, 33 tests;
 - frontend: 29 files, 155 tests;
 - Worker: 10 files, 72 tests;
@@ -75,7 +80,7 @@ The run included:
 - book ledgers: 86 tests;
 - booklib: 289 tests;
 - book skill contract: 19 tests; and
-- documentation command contract: 271 commands verified.
+- documentation command contract: 275 commands verified.
 
 The runtime audit reports zero unsettled attempts. A fresh fleet scan reports
 117 workspaces and the work queue reports W6=1, W1=89, W3=15, W8=12.
