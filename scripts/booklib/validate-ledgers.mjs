@@ -1069,12 +1069,16 @@ export function loadCanonicalContext({ book }) {
       (loadProblems[key] ??= []).push(`${filename}: artifact is not valid JSON (${error.message})`);
     }
   }
-  const imageManifestPath = join(bookDirectory, "image-manifest.json");
+  const imageManifestPath = join(buildDirectory, "image-manifest.json");
+  const rootImageManifestPath = join(bookDirectory, "image-manifest.json");
   const imageManifest = existsSync(imageManifestPath)
     ? (() => {
       const bytes = readFileSync(imageManifestPath);
       try {
-        return { value: JSON.parse(bytes.toString("utf8")), sha256: sha256(bytes) };
+        const rootBytes = existsSync(rootImageManifestPath) ? readFileSync(rootImageManifestPath) : null;
+        return { value: JSON.parse(bytes.toString("utf8")), sha256: sha256(bytes),
+          legacyRootPresent: rootBytes !== null,
+          splitDrift: rootBytes !== null && !rootBytes.equals(bytes) };
       } catch {
         return { value: null, sha256: sha256(bytes), malformed: true };
       }
@@ -1198,8 +1202,10 @@ export function stageAuthoringComplete(context, { claim, graph, leadIdentity, re
   requirePresent(context, ["visualInventory", "bookConfig"], errors);
   drainLoadProblems(context, ["visualInventory", "bookConfig"], errors);
   if (context.imageManifest.missing || context.imageManifest.malformed) {
-    errors.push(`image-manifest.json: required artifact is missing (${join(bookDirectory, "image-manifest.json")})`);
+    errors.push(`book-build/image-manifest.json: required artifact is missing (${join(context.buildDirectory, "image-manifest.json")})`);
   }
+  if (context.imageManifest.splitDrift) errors.push("split image manifests differ; book-build/image-manifest.json is canonical");
+  else if (context.imageManifest.legacyRootPresent) errors.push("root image-manifest.json is noncanonical; use the explicit image-manifest migration");
   schemaProblems(values.visualInventory, "visual-inventory.json", "visualInventory", errors);
   if (values.visualInventory !== null) {
     requireHashBinding(values.visualInventory, "visual-inventory.json", hashes.sourceManifest, values.sourceManifest?.corpus_sha256, errors);

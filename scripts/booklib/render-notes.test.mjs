@@ -78,7 +78,7 @@ function fixture() {
   writeFileSync(join(inventoryAssets, image), bytes);
   writeFileSync(join(publicAssets, image), bytes);
   const imageHash = createHash("sha256").update(bytes).digest("hex");
-  const imageManifest = join(book, "image-manifest.json");
+  const imageManifest = join(build, "image-manifest.json");
   const imageProvenance = "Diagram created for this Infinity Notes edition";
   const imageRights = "Copyright the edition author; licensed for publication";
   writeJson(imageManifest, {

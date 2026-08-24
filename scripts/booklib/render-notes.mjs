@@ -153,11 +153,13 @@ function safeValidationReportPath(buildDirectory, configuredPath) {
 
 function configPaths(bookDirectory, config) {
   const buildDirectory = join(bookDirectory, "book-build");
+  const canonicalImageManifest = join(buildDirectory, "image-manifest.json");
+  if (config.image_manifest && resolve(config.image_manifest) !== resolve(canonicalImageManifest)) {
+    throw new Error("image_manifest must use canonical book-build/image-manifest.json");
+  }
   return {
     buildDirectory,
-    imageManifest: resolve(
-      config.image_manifest ?? join(bookDirectory, "image-manifest.json"),
-    ),
+    imageManifest: resolve(canonicalImageManifest),
     report: safeValidationReportPath(
       buildDirectory,
       config.validation_report ?? join(buildDirectory, "validation-report.json"),

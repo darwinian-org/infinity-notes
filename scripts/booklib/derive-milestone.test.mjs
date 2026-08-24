@@ -296,7 +296,6 @@ function buildMilestoneBook() {
     }],
   };
   const imageManifestBytes = Buffer.from(json(imageManifest));
-  writeFileSync(join(book, "image-manifest.json"), imageManifestBytes);
   writeFileSync(join(build, "image-manifest.json"), imageManifestBytes);
   const imageManifestSha = sha256(imageManifestBytes);
 
@@ -685,4 +684,33 @@ test("milestone names require current human acceptance at their named boundary",
       rmSync(fixture.root, {recursive: true, force: true});
     }
   }
+});
+
+test("book-build image manifest is the sole normal-operation authority", () => {
+  const buildOnly = buildMilestoneBook();
+  try {
+    buildOnly.buildAll();
+    const result = deriveMilestone({book: buildOnly.book});
+    assert.equal(result.milestone, "private-authoring-complete", JSON.stringify(result.firstBlocker));
+  } finally { rmSync(buildOnly.root, {recursive: true, force: true}); }
+
+  const rootOnly = buildMilestoneBook();
+  try {
+    rootOnly.buildAll();
+    writeFileSync(join(rootOnly.book, "image-manifest.json"), readFileSync(join(rootOnly.build, "image-manifest.json")));
+    rmSync(join(rootOnly.build, "image-manifest.json"));
+    const result = deriveMilestone({book: rootOnly.book});
+    assert.equal(result.milestone, "gap-accepted");
+    assert.equal(result.firstBlocker?.milestone, "graph-approved");
+    assert.match(result.firstBlocker.errors.join("\n"), /image manifest hash mismatch/iu);
+  } finally { rmSync(rootOnly.root, {recursive: true, force: true}); }
+
+  const split = buildMilestoneBook();
+  try {
+    split.buildAll();
+    writeFileSync(join(split.book, "image-manifest.json"), json({schema_version: 1, files: []}));
+    const result = deriveMilestone({book: split.book});
+    assert.equal(result.milestone, "decoder-accepted");
+    assert.match(result.firstBlocker.errors.join("\n"), /split image manifests differ/iu);
+  } finally { rmSync(split.root, {recursive: true, force: true}); }
 });

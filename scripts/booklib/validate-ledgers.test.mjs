@@ -140,9 +140,8 @@ function fixture() {
       rights: "Approved for this publication"
     }]
   };
-  const imageManifestPath = join(book, "image-manifest.json");
+  const imageManifestPath = join(build, "image-manifest.json");
   const imageManifestSha256 = writeJson(imageManifestPath, imageManifest);
-  writeJson(join(build, "image-manifest.json"), imageManifest);
 
   const claims = Array.from({ length: 33 }, (_, index) => {
     const number = index + 1;
@@ -509,7 +508,7 @@ function fixture() {
       claim_ledger: sha256(readFileSync(join(build, "claim-ledger.json"))),
       thread_skeleton: sha256(readFileSync(join(build, "thread-skeleton.json"))),
       visual_inventory: sha256(readFileSync(join(build, "visual-inventory.json"))),
-      image_manifest: sha256(readFileSync(join(book, "image-manifest.json"))),
+      image_manifest: sha256(readFileSync(join(build, "image-manifest.json"))),
       profile_fingerprint: profileFingerprint
     };
     profile.editorial_approval.reviewed_artifact_hashes = hashes;
@@ -1065,9 +1064,9 @@ test("visual coverage reconciles essentiality, assets, public rights scopes, and
       f.write("visual-inventory.json", value);
     }, /selected asset is absent from the image manifest/i],
     ["selected asset not publishable", (f) => {
-      const value = JSON.parse(readFileSync(join(f.book, "image-manifest.json"), "utf8"));
+      const value = JSON.parse(readFileSync(join(f.build, "image-manifest.json"), "utf8"));
       value.files[0].publishable = false;
-      writeJson(join(f.book, "image-manifest.json"), value);
+      writeJson(join(f.build, "image-manifest.json"), value);
     }, /selected asset is not publishable/i],
     ["public scope pending", (f) => {
       const value = f.read("source-manifest.json");
