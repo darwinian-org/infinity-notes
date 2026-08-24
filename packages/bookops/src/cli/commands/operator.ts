@@ -6,7 +6,7 @@ import type {BookOpsCommand, CommandContext} from "./contracts.ts";
 import {FAMILY_USAGE} from "./help.ts";
 import {listAttempts, showAttempt} from "../../stores/epochs.ts";
 import {listBlockers} from "../../domain/blockers.ts";
-import {showBatch} from "../../stores/batches.ts";
+import {createBatch, showBatch} from "../../stores/batches.ts";
 import {showCoordinatorOwnership} from "../../coordinator/ownership.ts";
 import {applyHistoryRepair, planHistoryRepair} from "../../migrations/repair-history.ts";
 import {runtimeChild} from "../../filesystem/paths.ts";
@@ -26,6 +26,7 @@ import {herdrClient} from "../../integrations/herdr/client.ts";
 import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
 import {buildAuthorPrompt} from "../../coordinator/prompts.ts";
 import {showLease} from "../../stores/leases.ts";
+import {createCheckpoint} from "../../checkpoints/checkpoints.ts";
 import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
 
 function option(argv: string[], name: string): string | undefined {
@@ -111,6 +112,16 @@ const statusCommands: BookOpsCommand[] = [
   {family: "batch", usage: FAMILY_USAGE.batch!, capability: capability("bookops batch create"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("batch");
     if (argv[0] === "show") { json(showBatch(context.runtimeRoot, option(argv, "--id") ?? "")); return 0; }
+    if (argv[0] === "create") {
+      const inputPath = option(argv, "--input");
+      if (!inputPath) throw new Error("batch create requires --input <reviewed-batch.json>");
+      const record = JSON.parse(readFileSync(inputPath, "utf8"));
+      if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, batch: record}); return 0; }
+      assertMutationRuntime(context);
+      createBatch(context.runtimeRoot, record);
+      json({status: "created", batch_id: record.batch_id});
+      return 0;
+    }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
   {family: "assignment", usage: FAMILY_USAGE.assignment!, capability: capability("bookops assignment show"), async run(argv, context) {
@@ -126,6 +137,20 @@ const statusCommands: BookOpsCommand[] = [
   {family: "checkpoint", usage: FAMILY_USAGE.checkpoint!, capability: capability("bookops checkpoint list"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("checkpoint");
     if (argv[0] === "list") { json(checkpoints(context.runtimeRoot, option(argv, "--presentation") ?? "")); return 0; }
+    if (argv[0] === "create") {
+      const presentationId = option(argv, "--presentation"), workspaceRoot = option(argv, "--workspace");
+      const stage = option(argv, "--stage"), operationId = option(argv, "--operation");
+      if (!presentationId || !workspaceRoot || !stage || !operationId) {
+        throw new Error("checkpoint create requires --presentation, --workspace, --stage, and --operation");
+      }
+      if (!argv.includes("--apply")) { json({status: "planned", presentation_id: presentationId, stage}); return 0; }
+      assertMutationRuntime(context);
+      const created = createCheckpoint({runtimeRoot: context.runtimeRoot, workspaceRoot: resolve(workspaceRoot),
+        presentationId, stage, restorable: !argv.includes("--identity-only"), operationId,
+        createdAt: context.now().toISOString()});
+      json({status: "created", checkpoint_id: created.checkpointId, stage});
+      return 0;
+    }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
   {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run"), async run(argv, context) {

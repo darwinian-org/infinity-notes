@@ -5,7 +5,7 @@ export const FAMILY_USAGE: Readonly<Record<string, string>> = {
   coordinator: "bookops coordinator run|step|status [options]",
   assignment: "bookops assignment show|settle [options]",
   blocker: "bookops blocker list|resolve [options]",
-  checkpoint: "bookops checkpoint list|restore [options]",
+  checkpoint: "bookops checkpoint create|list|restore [options]",
   review: "bookops review packet|record|verify [options]",
   release: "bookops release reconcile|status [options]",
 };
