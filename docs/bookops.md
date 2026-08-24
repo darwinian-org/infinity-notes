@@ -68,14 +68,26 @@ pnpm bookops runtime import --source <legacy-runtime-root> \
   --plan <reviewed-import-plan.json> --apply
 ```
 
-Apply only reviewed repair inputs. Then create a complete inventory proposal,
-review a successor seed with one explicit disposition per presentation, and
-register it:
+Apply only reviewed repair inputs. Then create a complete inventory proposal.
+The successor-seed helper fails closed unless every identity is already
+registered, belongs to the approved cohort, or is an already-recorded
+nested/external/identity-blocked aggregate:
 
 ```bash
 pnpm bookops migrate propose --examples examples \
   --catalog .infinity-notes/bookops/migrations/catalog-ids.txt \
   --out .infinity-notes/bookops/migrations/proposal.json
+
+pnpm bookops migrate seed \
+  --proposal .infinity-notes/bookops/migrations/proposal.json \
+  --cohort <reviewed-cohort.json> \
+  --reviewed-by <owner-evidence-reference> --reviewed-at <iso-timestamp> \
+  --out .infinity-notes/bookops/migrations/seed.json
+```
+
+Review the exact seed, then register it:
+
+```bash
 
 pnpm bookops migrate apply \
   --proposal .infinity-notes/bookops/migrations/proposal.json \

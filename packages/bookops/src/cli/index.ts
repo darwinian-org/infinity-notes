@@ -186,6 +186,27 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           const index = migrateRest.indexOf(name);
           return index === -1 ? undefined : migrateRest[index + 1];
         };
+        if (subcommand === "seed") {
+          const proposalPath = flag("--proposal"), cohortPath = flag("--cohort"), out = flag("--out");
+          const reviewedBy = flag("--reviewed-by"), reviewedAt = flag("--reviewed-at");
+          if (!proposalPath || !cohortPath || !out || !reviewedBy || !reviewedAt) {
+            process.stderr.write("usage: bookops migrate seed --proposal <path> --cohort <json> --reviewed-by <evidence> --reviewed-at <iso> --out <new-seed.json>\n");
+            return 2;
+          }
+          const proposal = JSON.parse(readFileSync(proposalPath, "utf8"));
+          const cohort = JSON.parse(readFileSync(cohortPath, "utf8")) as {books?: Array<{book_id?: unknown; id?: unknown}>};
+          const cohortIds = (cohort.books ?? []).map((book) => typeof book.book_id === "string" ? book.book_id : typeof book.id === "string" ? book.id : null)
+            .filter((id): id is string => id !== null);
+          const {buildSuccessorSeed} = await import("../migrations/seed.ts");
+          const seed = buildSuccessorSeed({proposal, runtimeRoot, cohortIds, reviewedBy, reviewedAt});
+          writeFileSync(out, `${JSON.stringify(seed, null, 2)}\n`, {flag: "wx", mode: 0o600});
+          process.stdout.write(`${JSON.stringify({entries: seed.entries.length,
+            decisions: seed.entries.reduce<Record<string, number>>((counts, entry) => {
+              counts[entry.decision] = (counts[entry.decision] ?? 0) + 1;
+              return counts;
+            }, {}), written_to: out}, null, 2)}\n`);
+          return 0;
+        }
         if (subcommand === "propose") {
           const examplesRoot = flag("--examples") ?? resolve(repositoryRoot, "examples");
           const catalogIds = (flag("--catalog") ? readFileSync(flag("--catalog")!, "utf8").split("\n").filter(Boolean) : []);
