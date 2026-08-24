@@ -1,40 +1,49 @@
 <!doctype html>
-<html lang="en" data-generated-at="2026-08-24T03:18:29.585Z">
+<html lang="en" data-generated-at="2026-08-24T04:20:00.000Z">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BookOps Architecture &amp; Execution Atlas</title>
 <style>
 :root{--bg:#101715;--panel:#17201d;--panel2:#1d2925;--ink:#edf2e9;--muted:#9aaba3;--line:#344640;--mint:#82d2ad;--amber:#e4b65d;--blue:#8db9e8;--red:#e18474;--paper:#f1ede3;--black:#111714;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Avenir,"Avenir Next",Segoe UI,sans-serif;--serif:Iowan Old Style,Palatino,Georgia,serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}.shell{width:min(1480px,calc(100% - 36px));margin:auto}.mast{padding:56px 0 34px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px}.eyebrow,.section-label{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}h1{font:500 clamp(38px,6vw,78px)/.98 var(--serif);letter-spacing:-.04em;margin:14px 0 18px;max-width:900px}.lede{font:400 17px/1.6 var(--serif);color:#c8d2cb;max-width:720px;margin:0}.stamp{align-self:end;border:1px solid var(--line);padding:16px 18px;min-width:250px;background:var(--panel);font:12px/1.7 var(--mono);color:var(--muted)}.stamp strong{display:block;color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}.metric{background:var(--panel);padding:20px}.metric strong{display:block;font:500 32px/1 var(--serif)}.metric span{font:10px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.architecture{padding:30px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.section-head h2{font:500 30px/1.1 var(--serif);margin:6px 0 0}.flow-controls{display:flex;gap:8px;flex-wrap:wrap}.flow-controls button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:11px var(--mono);padding:9px 12px;cursor:pointer}.flow-controls button:hover,.flow-controls button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}.atlas{border:1px solid var(--line);background:linear-gradient(120deg,#15201c,#101715 70%);padding:18px}.flow-lane{display:grid;grid-template-columns:260px minmax(760px,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);transition:opacity .2s}.flow-lane:last-child{border:0}.flow-lane header{display:flex;gap:14px}.flow-number{font:24px var(--serif);color:var(--amber)}.flow-lane h3{margin:1px 0 5px;font:600 15px var(--sans)}.flow-lane p{margin:0;color:var(--muted);font:12px/1.5 var(--serif)}.flow-track{display:grid;grid-template-columns:repeat(9,max-content);align-items:center;overflow-x:auto;padding-bottom:5px}.node{width:150px;min-height:82px;padding:12px;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column}.node strong{font-size:12px}.node span{font:10px/1.35 var(--mono);color:var(--muted);margin-top:5px}.node em{font:700 9px var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-top:auto;color:var(--amber)}.node.operational{border-color:var(--mint)}.node.operational em{color:var(--mint)}.node.code-ready{border-color:var(--blue)}.node.code-ready em{color:var(--blue)}.node.in-progress{border-color:var(--amber)}.edge{width:42px;height:1px;background:var(--amber);position:relative}.edge:after{content:"";position:absolute;right:0;top:-3px;border-left:6px solid var(--amber);border-top:3px solid transparent;border-bottom:3px solid transparent}.edge b{position:absolute;top:-17px;left:8px;font:8px var(--mono);color:var(--amber)}.atlas.is-authoring .el:not(.fauthoring),.atlas.is-runtime .el:not(.fruntime),.atlas.is-release .el:not(.frelease),.atlas.is-rollout .el:not(.frollout){opacity:.1}.flow-key{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}.flow-key div{background:var(--panel);padding:12px;font:11px var(--mono);color:var(--muted)}.flow-key b{color:var(--amber)}.authority{padding:34px 0;display:grid;grid-template-columns:1fr 1.6fr;gap:22px}.authority-card,.capabilities{border:1px solid var(--line);background:var(--panel);padding:20px}.authority-card h2,.capabilities h2{font:500 27px var(--serif);margin:5px 0 18px}.authority-grid{display:grid;gap:1px;background:var(--line)}.authority-grid div{background:var(--panel2);padding:12px}.authority-grid strong{display:block;font-size:12px}.authority-grid span{font:11px var(--mono);color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}td code{font:10px var(--mono)}.domain{display:block;color:var(--muted);font:8px var(--mono);text-transform:uppercase;margin-top:3px}.status{font:700 8px var(--mono);text-transform:uppercase;padding:3px 5px;border:1px solid}.status-operational{color:var(--mint)}.status-code-ready{color:var(--blue)}.status-planned{color:var(--amber)}.status-deferred{color:var(--red)}.proof{white-space:nowrap}.proof i{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);font:8px var(--mono);font-style:normal;margin-right:2px}.proof .yes{background:#264b3c;color:var(--mint)}.proof .no{color:#61716a}.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font:10px/1.6 var(--mono)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:10px;z-index:5}.shell{width:min(1480px,calc(100% - 36px));margin:auto}.mast{padding:56px 0 34px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px}.eyebrow,.section-label{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}h1{font:500 clamp(38px,6vw,78px)/.98 var(--serif);letter-spacing:-.04em;margin:14px 0 18px;max-width:900px}.lede{font:400 17px/1.6 var(--serif);color:#c8d2cb;max-width:720px;margin:0}.stamp{align-self:end;border:1px solid var(--line);padding:16px 18px;min-width:250px;background:var(--panel);font:12px/1.7 var(--mono);color:var(--muted)}.stamp strong{display:block;color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}.metric{background:var(--panel);padding:20px}.metric strong{display:block;font:500 32px/1 var(--serif)}.metric span{font:10px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.architecture{padding:30px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.section-head h2{font:500 30px/1.1 var(--serif);margin:6px 0 0}.flow-controls{display:flex;gap:8px;flex-wrap:wrap}.flow-controls button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:11px var(--mono);padding:9px 12px;cursor:pointer}.flow-controls button:hover,.flow-controls button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}button:focus-visible,.flow-track:focus-visible{outline:3px solid var(--mint);outline-offset:2px}.atlas{border:1px solid var(--line);background:linear-gradient(120deg,#15201c,#101715 70%);padding:18px}.flow-lane{display:grid;grid-template-columns:260px minmax(760px,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);transition:opacity .2s}.flow-lane:last-child{border:0}.flow-lane header{display:flex;gap:14px}.flow-number{font:24px var(--serif);color:var(--amber)}.flow-lane h3{margin:1px 0 5px;font:600 15px var(--sans)}.flow-lane p{margin:0;color:var(--muted);font:12px/1.5 var(--serif)}.flow-track{display:grid;grid-template-columns:repeat(9,max-content);align-items:center;overflow-x:auto;padding-bottom:5px}.node{width:150px;min-height:82px;padding:12px;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column}.node strong{font-size:12px}.node span{font:10px/1.35 var(--mono);color:var(--muted);margin-top:5px}.node em{font:700 9px var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-top:auto;color:var(--amber)}.node.operational{border-color:var(--mint)}.node.operational em{color:var(--mint)}.node.code-ready{border-color:var(--blue)}.node.code-ready em{color:var(--blue)}.node.in-progress,.node.human-gated{border-color:var(--amber)}.edge{width:42px;height:1px;background:var(--amber);position:relative}.edge:after{content:"";position:absolute;right:0;top:-3px;border-left:6px solid var(--amber);border-top:3px solid transparent;border-bottom:3px solid transparent}.edge b{position:absolute;top:-17px;left:8px;font:8px var(--mono);color:var(--amber)}.atlas.is-authoring .el:not(.fauthoring),.atlas.is-runtime .el:not(.fruntime),.atlas.is-release .el:not(.frelease),.atlas.is-rollout .el:not(.frollout){opacity:.1}.flow-key{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}.flow-key div{background:var(--panel);padding:12px;font:11px var(--mono);color:var(--muted)}.flow-key b{color:var(--amber)}.authority{padding:34px 0;display:grid;grid-template-columns:1fr 1.6fr;gap:22px}.authority-card,.capabilities{border:1px solid var(--line);background:var(--panel);padding:20px}.authority-card h2,.capabilities h2{font:500 27px var(--serif);margin:5px 0 18px}.authority-grid{display:grid;gap:1px;background:var(--line)}.authority-grid div{background:var(--panel2);padding:12px}.authority-grid strong{display:block;font-size:12px}.authority-grid span{font:11px var(--mono);color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th code,td code{font:10px var(--mono);text-transform:none;letter-spacing:0;color:var(--ink)}.domain{display:block;color:var(--muted);font:8px var(--mono);text-transform:uppercase;margin-top:3px}.status{font:700 8px var(--mono);text-transform:uppercase;padding:3px 5px;border:1px solid}.status-operational{color:var(--mint)}.status-code-ready{color:var(--blue)}.status-planned{color:var(--amber)}.status-deferred{color:var(--red)}.proof{white-space:nowrap}.proof i{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);font:8px var(--mono);font-style:normal;margin-right:2px}.proof .yes{background:#264b3c;color:var(--mint)}.proof .no{color:#61716a}.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font:10px/1.6 var(--mono)}
 @media(max-width:900px){.mast{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.flow-lane{grid-template-columns:1fr}.authority{grid-template-columns:1fr}.flow-key{grid-template-columns:1fr 1fr}.shell{width:min(100% - 24px,1480px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<header class="shell mast"><div><span class="eyebrow">Infinity Notes · I332 · Current evidence / Target architecture</span><h1>BookOps Architecture &amp; Execution Atlas</h1><p class="lede">One private control plane advances canonical book workspaces; one Worker-authoritative protocol closes publication. This view distinguishes code that exists from commands operators can actually run.</p></div><aside class="stamp"><span>Generation started</span><strong>2026-08-24T03:18:29.585Z</strong><span>Evidence commit</span><strong>d81abdc</strong><span>Scope</span><strong>Private authoring → immutable closure</strong></aside></header>
-<main class="shell"><section class="metrics" aria-label="Readiness summary"><div class="metric"><strong>9 / 16</strong><span>I332 tasks complete</span></div><div class="metric"><strong>6</strong><span>Operational commands</span></div><div class="metric"><strong>16</strong><span>Code-ready capabilities</span></div><div class="metric"><strong>1</strong><span>Planned capabilities</span></div></section>
-<section class="architecture"><div class="section-head"><div><span class="section-label">01 · Layered flow map</span><h2>Four questions, four isolated lanes</h2></div><div class="flow-controls" aria-label="Isolate a flow"><button type="button" data-flow="all" aria-pressed="true">All flows</button><button type="button" data-flow="authoring" aria-pressed="false">Private authoring</button><button type="button" data-flow="runtime" aria-pressed="false">Runtime recovery</button><button type="button" data-flow="release" aria-pressed="false">Publication</button><button type="button" data-flow="rollout" aria-pressed="false">29-book rollout</button></div></div><div class="atlas" id="atlas"><section class="flow-lane el fauthoring" data-flow="authoring" aria-labelledby="flow-authoring">
+</style></head><body><a class="skip" href="#main">Skip to architecture</a>
+<header class="shell mast"><div><span class="eyebrow">Infinity Notes · I332 · Current evidence / Target architecture</span><h1>BookOps Architecture &amp; Execution Atlas</h1><p class="lede">One private control plane advances canonical book workspaces; one Worker-authoritative protocol closes publication. This view distinguishes code that exists from commands operators can actually run.</p></div><aside class="stamp"><span>Generation started</span><strong>2026-08-24T04:20:00.000Z</strong><span>Evidence commit</span><strong>f13a134e62203e43bc7a2905206cf84cfb9ce3c8</strong><span>Evidence SHA-256</span><strong>48d5c3bbe5ffe2c2b1a681376c03befd77212afc292a8e8ce1ba5cb677d267d1</strong><span>Scope</span><strong>Private authoring → immutable closure</strong></aside></header>
+<main class="shell" id="main"><section class="metrics" aria-label="Readiness summary"><div class="metric"><strong>12 / 16</strong><span>I332 tasks complete</span></div><div class="metric"><strong>9</strong><span>Operational commands</span></div><div class="metric"><strong>37</strong><span>Code-ready commands</span></div><div class="metric"><strong>0</strong><span>Planned commands</span></div></section>
+<section class="architecture"><div class="section-head"><div><span class="section-label">01 · Layered flow map</span><h2>Four questions, four evidence-derived lanes</h2></div><div class="flow-controls" aria-label="Highlight a flow" aria-controls="atlas"><button type="button" data-flow="all" aria-pressed="true">All flows</button><button type="button" data-flow="authoring" aria-pressed="false">Private authoring</button><button type="button" data-flow="runtime" aria-pressed="false">Runtime recovery</button><button type="button" data-flow="release" aria-pressed="false">Publication</button><button type="button" data-flow="rollout" aria-pressed="false">29-book rollout</button></div></div><div class="atlas" id="atlas"><section class="flow-lane el fauthoring" data-flow="authoring" aria-labelledby="flow-authoring">
     <header><span class="flow-number">①</span><div><h3 id="flow-authoring">Private authoring</h3><p>Assigned source bytes remain private; acceptance is human and hash-bound.</p></div></header>
-    <div class="flow-track">
-      <article class="node operational"><strong>Finalized source</strong><span>canonical workspace</span><em>operational</em></article><span class="edge" aria-hidden="true"><b>①.1</b></span><article class="node planned"><strong>BookOps assignment</strong><span>scoped capability</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>①.2</b></span><article class="node planned"><strong>Map → graph → sections</strong><span>editorial ledgers</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>①.3</b></span><article class="node planned"><strong>Human acceptance</strong><span>review evidence</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>①.4</b></span><article class="node planned"><strong>Private complete</strong><span>release boundary</span><em>planned</em></article>
+    <div class="flow-track" tabindex="0" aria-label="Private authoring sequence; scroll horizontally when needed">
+      <article class="node operational"><strong>Finalized source</strong><span>canonical workspace</span><em>operational</em></article><span class="edge" aria-hidden="true"><b>①.1</b></span><article class="node code-ready"><strong>BookOps assignment</strong><span>scoped capability</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>①.2</b></span><article class="node code-ready"><strong>Map → graph → sections</strong><span>editorial ledgers</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>①.3</b></span><article class="node code-ready"><strong>Human acceptance</strong><span>review evidence</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>①.4</b></span><article class="node human-gated"><strong>Private complete</strong><span>release boundary</span><em>human gated</em></article>
     </div>
   </section>
 <section class="flow-lane el fruntime" data-flow="runtime" aria-labelledby="flow-runtime">
     <header><span class="flow-number">②</span><div><h3 id="flow-runtime">Runtime and recovery</h3><p>Plans are read-only; mutations are fenced; every attempt settles durably.</p></div></header>
-    <div class="flow-track">
-      <article class="node operational"><strong>Runtime guard</strong><span>Git + mode boundary</span><em>operational</em></article><span class="edge" aria-hidden="true"><b>②.1</b></span><article class="node code-ready"><strong>Registry</strong><span>identity authority</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>②.2</b></span><article class="node code-ready"><strong>Attempt + epoch</strong><span>fenced execution</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>②.3</b></span><article class="node code-ready"><strong>Observation + blocker</strong><span>immutable evidence</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>②.4</b></span><article class="node code-ready"><strong>Checkpoint restore</strong><span>new epoch only</span><em>code ready</em></article>
+    <div class="flow-track" tabindex="0" aria-label="Runtime and recovery sequence; scroll horizontally when needed">
+      <article class="node operational"><strong>Runtime guard</strong><span>Git + mode boundary</span><em>operational</em></article><span class="edge" aria-hidden="true"><b>②.1</b></span><article class="node operational"><strong>Registry</strong><span>identity authority</span><em>operational</em></article><span class="edge" aria-hidden="true"><b>②.2</b></span><article class="node code-ready"><strong>Attempt + epoch</strong><span>fenced execution</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>②.3</b></span><article class="node code-ready"><strong>Observation + blocker</strong><span>immutable evidence</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>②.4</b></span><article class="node code-ready"><strong>Checkpoint restore</strong><span>new epoch only</span><em>code ready</em></article>
     </div>
   </section>
 <section class="flow-lane el frelease" data-flow="release" aria-labelledby="flow-release">
     <header><span class="flow-number">③</span><div><h3 id="flow-release">Immutable publication · Rollback recovery</h3><p>The Worker owns remote mutation; no second release starts before terminal closure.</p></div></header>
-    <div class="flow-track">
-      <article class="node planned"><strong>Read-only plan</strong><span>local + remote drift</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>③.1</b></span><article class="node planned"><strong>Begin + apply</strong><span>plan-bound upload</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>③.2</b></span><article class="node planned"><strong>Worker verification</strong><span>actual R2 bytes</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>③.3</b></span><article class="node planned"><strong>Activate + verify</strong><span>Pages + live + chat</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>③.4</b></span><article class="node planned"><strong>Live / rollback closure</strong><span>immutable terminal</span><em>planned</em></article>
+    <div class="flow-track" tabindex="0" aria-label="Immutable publication · Rollback recovery sequence; scroll horizontally when needed">
+      <article class="node code-ready"><strong>Read-only plan</strong><span>local + remote drift</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>③.1</b></span><article class="node code-ready"><strong>Begin + apply</strong><span>plan-bound upload</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>③.2</b></span><article class="node code-ready"><strong>Worker verification</strong><span>actual R2 bytes</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>③.3</b></span><article class="node code-ready"><strong>Activate + verify</strong><span>Pages + live + chat</span><em>code ready</em></article><span class="edge" aria-hidden="true"><b>③.4</b></span><article class="node code-ready"><strong>Live / rollback closure</strong><span>immutable terminal</span><em>code ready</em></article>
     </div>
   </section>
 <section class="flow-lane el frollout" data-flow="rollout" aria-labelledby="flow-rollout">
     <header><span class="flow-number">④</span><div><h3 id="flow-rollout">29-book rollout</h3><p>Infrastructure closes before cohort mutation; authoring fans out only after both canaries.</p></div></header>
-    <div class="flow-track">
-      <article class="node in-progress"><strong>Tasks 1–12</strong><span>factory remediation</span><em>in progress</em></article><span class="edge" aria-hidden="true"><b>④.1</b></span><article class="node planned"><strong>Register 29</strong><span>reviewed successor seed</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>④.2</b></span><article class="node planned"><strong>Private canary</strong><span>Communist Manifesto</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>④.3</b></span><article class="node planned"><strong>Release + rollback</strong><span>Why We Sleep</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>④.4</b></span><article class="node planned"><strong>28-book enrollment</strong><span>authorized 4+1 batch</span><em>planned</em></article>
+    <div class="flow-track" tabindex="0" aria-label="29-book rollout sequence; scroll horizontally when needed">
+      <article class="node operational"><strong>Tasks 1–12</strong><span>factory remediation</span><em>operational</em></article><span class="edge" aria-hidden="true"><b>④.1</b></span><article class="node planned"><strong>Register 29</strong><span>reviewed successor seed</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>④.2</b></span><article class="node planned"><strong>Private canary</strong><span>Communist Manifesto</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>④.3</b></span><article class="node planned"><strong>Release + rollback</strong><span>Why We Sleep</span><em>planned</em></article><span class="edge" aria-hidden="true"><b>④.4</b></span><article class="node planned"><strong>28-book enrollment</strong><span>authorized 4+1 batch</span><em>planned</em></article>
     </div>
   </section></div><div class="flow-key"><div><b>①</b> Canonical workspace → human acceptance</div><div><b>②</b> Guarded runtime → recoverable evidence</div><div><b>③</b> Reviewed plan → terminal closure</div><div><b>④</b> Remediation → canaries → cohort</div></div></section>
-<section class="authority"><article class="authority-card"><span class="section-label">02 · Authority map</span><h2>One owner per decision</h2><div class="authority-grid"><div><strong>Canonical workspace</strong><span>source bytes, manifests, ledgers, notes</span></div><div><strong>Milestone oracle</strong><span>editorial predicates and first blocker</span></div><div><strong>BookOps runtime</strong><span>registry, attempts, leases, observations</span></div><div><strong>Notion + designated humans</strong><span>workflow and review authority</span></div><div><strong>ReleaseOps + Worker</strong><span>client transitions + remote mutation</span></div><div><strong>R2 + Pages</strong><span>immutable records + public realization</span></div></div></article><article class="capabilities"><span class="section-label">03 · Capability evidence</span><h2>Current command surface</h2><table><thead><tr><th>Capability</th><th>Purpose</th><th>Status</th><th>I C T L</th><th>Task</th></tr></thead><tbody><tr>
-      <td><code>bookops doctor</code><span class="domain">runtime</span></td>
+<section class="authority"><article class="authority-card"><span class="section-label">02 · Authority map</span><h2>One owner per decision</h2><div class="authority-grid"><div><strong>Canonical workspace</strong><span>source bytes, manifests, ledgers, notes</span></div><div><strong>Milestone oracle</strong><span>editorial predicates and first blocker</span></div><div><strong>BookOps runtime</strong><span>registry, attempts, leases, observations</span></div><div><strong>Notion + designated humans</strong><span>workflow and review authority</span></div><div><strong>ReleaseOps + Worker</strong><span>client transitions + remote mutation</span></div><div><strong>R2 + Pages</strong><span>immutable records + public realization</span></div></div></article><article class="capabilities"><span class="section-label">03 · Capability evidence</span><h2>Current command surface</h2><table><caption>Implementation, CLI, integration, and live-canary proof by command; catalog SHA-256 570b5ee10f44f069236ee69e0e3c83558c141b3a15b0c379fadca37e591340bb</caption><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th><th scope="col">Status</th><th scope="col">I C T L</th><th scope="col">Task</th></tr></thead><tbody><tr>
+      <th scope="row"><code>bookops capabilities</code><span class="domain">views</span></th>
+      <td>capabilities canonical evidence and disposable operating projections</td>
+      <td><span class="status status-operational">operational</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops doctor</code><span class="domain">runtime</span></th>
       <td>Read-only private-runtime diagnosis</td>
       <td><span class="status status-operational">operational</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
@@ -43,8 +52,8 @@
       <td>T2</td>
     </tr>
 <tr>
-      <td><code>bookops migrate adopt</code><span class="domain">migration</span></td>
-      <td>Verify an already registered baseline</td>
+      <th scope="row"><code>bookops migrate adopt</code><span class="domain">migration</span></th>
+      <td>adopt registry or migration history under reviewed authority</td>
       <td><span class="status status-operational">operational</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
@@ -52,8 +61,8 @@
       <td>T3</td>
     </tr>
 <tr>
-      <td><code>bookops migrate apply</code><span class="domain">migration</span></td>
-      <td>Apply a reviewed, drift-checked seed</td>
+      <th scope="row"><code>bookops migrate apply</code><span class="domain">migration</span></th>
+      <td>apply registry or migration history under reviewed authority</td>
       <td><span class="status status-operational">operational</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
@@ -61,8 +70,8 @@
       <td>T3</td>
     </tr>
 <tr>
-      <td><code>bookops migrate propose</code><span class="domain">migration</span></td>
-      <td>Build a read-only inventory proposal</td>
+      <th scope="row"><code>bookops migrate propose</code><span class="domain">migration</span></th>
+      <td>propose registry or migration history under reviewed authority</td>
       <td><span class="status status-operational">operational</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
@@ -70,8 +79,8 @@
       <td>T3</td>
     </tr>
 <tr>
-      <td><code>bookops scan</code><span class="domain">views</span></td>
-      <td>Observe one canonical workspace</td>
+      <th scope="row"><code>bookops runtime doctor</code><span class="domain">runtime</span></th>
+      <td>doctor the private runtime boundary and durable history</td>
       <td><span class="status status-operational">operational</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
@@ -79,7 +88,16 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops status</code><span class="domain">runtime</span></td>
+      <th scope="row"><code>bookops scan</code><span class="domain">views</span></th>
+      <td>scan canonical evidence and disposable operating projections</td>
+      <td><span class="status status-operational">operational</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops status</code><span class="domain">runtime</span></th>
       <td>Read-only runtime identity and initialization state</td>
       <td><span class="status status-operational">operational</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
@@ -88,8 +106,17 @@
       <td>T2</td>
     </tr>
 <tr>
-      <td><code>bookops assignment show|settle</code><span class="domain">coordination</span></td>
-      <td>Inspect or terminally settle one attempt</td>
+      <th scope="row"><code>bookops version</code><span class="domain">runtime</span></th>
+      <td>Report the BookOps implementation version</td>
+      <td><span class="status status-operational">operational</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration true, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="yes">T</i><i class="no">L</i>
+      </td>
+      <td>T2</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops assignment settle</code><span class="domain">coordination</span></th>
+      <td>settle one fenced attempt</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -97,8 +124,8 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops batch create|show|close</code><span class="domain">coordination</span></td>
-      <td>Authorize immutable authoring capacity</td>
+      <th scope="row"><code>bookops assignment show</code><span class="domain">coordination</span></th>
+      <td>show one fenced attempt</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -106,8 +133,8 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops blocker list|resolve</code><span class="domain">runtime</span></td>
-      <td>Resolve blockers from fresh passing evidence</td>
+      <th scope="row"><code>bookops batch close</code><span class="domain">coordination</span></th>
+      <td>close immutable authoring capacity</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -115,8 +142,8 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops checkpoint list|restore</code><span class="domain">runtime</span></td>
-      <td>Restore verified state under a new epoch</td>
+      <th scope="row"><code>bookops batch create</code><span class="domain">coordination</span></th>
+      <td>create immutable authoring capacity</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -124,8 +151,53 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops coordinator run|step|status</code><span class="domain">coordination</span></td>
-      <td>Own, schedule, dispatch, and reconcile work</td>
+      <th scope="row"><code>bookops batch show</code><span class="domain">coordination</span></th>
+      <td>show immutable authoring capacity</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops blocker list</code><span class="domain">runtime</span></th>
+      <td>list blockers against fresh evidence</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops blocker resolve</code><span class="domain">runtime</span></th>
+      <td>resolve blockers against fresh evidence</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops checkpoint list</code><span class="domain">runtime</span></th>
+      <td>list verified state under a new epoch</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops checkpoint restore</code><span class="domain">runtime</span></th>
+      <td>restore verified state under a new epoch</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops coordinator run</code><span class="domain">coordination</span></th>
+      <td>run bounded scheduling and HerdR dispatch</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -133,8 +205,8 @@
       <td>T8</td>
     </tr>
 <tr>
-      <td><code>bookops dashboard</code><span class="domain">views</span></td>
-      <td>Generate the internal operating view</td>
+      <th scope="row"><code>bookops coordinator status</code><span class="domain">coordination</span></th>
+      <td>status bounded scheduling and HerdR dispatch</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -142,8 +214,8 @@
       <td>T8</td>
     </tr>
 <tr>
-      <td><code>bookops fleet</code><span class="domain">views</span></td>
-      <td>Derive draft and release fleet observations</td>
+      <th scope="row"><code>bookops coordinator step</code><span class="domain">coordination</span></th>
+      <td>step bounded scheduling and HerdR dispatch</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -151,8 +223,26 @@
       <td>T8</td>
     </tr>
 <tr>
-      <td><code>bookops migrate repair-history</code><span class="domain">migration</span></td>
-      <td>Quarantine unsettled history without renumbering</td>
+      <th scope="row"><code>bookops dashboard</code><span class="domain">views</span></th>
+      <td>dashboard canonical evidence and disposable operating projections</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T8</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops fleet</code><span class="domain">views</span></th>
+      <td>fleet canonical evidence and disposable operating projections</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T8</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops migrate repair-history</code><span class="domain">migration</span></th>
+      <td>repair-history registry or migration history under reviewed authority</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -160,8 +250,8 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops release reconcile|status</code><span class="domain">release</span></td>
-      <td>Accept immutable remote closure into BookOps</td>
+      <th scope="row"><code>bookops release reconcile</code><span class="domain">release</span></th>
+      <td>reconcile immutable remote closure in BookOps</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -169,8 +259,17 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops review packet|record|verify</code><span class="domain">authoring</span></td>
-      <td>Prepare and verify hash-bound human decisions</td>
+      <th scope="row"><code>bookops release status</code><span class="domain">release</span></th>
+      <td>status immutable remote closure in BookOps</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops review packet</code><span class="domain">authoring</span></th>
+      <td>packet a hash-bound human review decision</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -178,8 +277,26 @@
       <td>T6</td>
     </tr>
 <tr>
-      <td><code>bookops runtime audit</code><span class="domain">runtime</span></td>
-      <td>Audit modes, Git boundary, chains, and unsettled history</td>
+      <th scope="row"><code>bookops review record</code><span class="domain">authoring</span></th>
+      <td>record a hash-bound human review decision</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T6</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops review verify</code><span class="domain">authoring</span></th>
+      <td>verify a hash-bound human review decision</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T6</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops runtime audit</code><span class="domain">runtime</span></th>
+      <td>audit the private runtime boundary and durable history</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -187,8 +304,8 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops runtime repair</code><span class="domain">runtime</span></td>
-      <td>Plan and apply non-destructive runtime repair</td>
+      <th scope="row"><code>bookops runtime reconcile</code><span class="domain">runtime</span></th>
+      <td>reconcile the private runtime boundary and durable history</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -196,8 +313,17 @@
       <td>T4</td>
     </tr>
 <tr>
-      <td><code>bookops work</code><span class="domain">views</span></td>
-      <td>Generate evidence-bound next actions</td>
+      <th scope="row"><code>bookops runtime repair</code><span class="domain">runtime</span></th>
+      <td>repair the private runtime boundary and durable history</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T4</td>
+    </tr>
+<tr>
+      <th scope="row"><code>bookops work</code><span class="domain">views</span></th>
+      <td>work canonical evidence and disposable operating projections</td>
       <td><span class="status status-code-ready">code-ready</span></td>
       <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
         <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
@@ -205,40 +331,121 @@
       <td>T8</td>
     </tr>
 <tr>
-      <td><code>release-ops plan|begin|apply</code><span class="domain">release</span></td>
-      <td>Review, bind, and upload one immutable target</td>
+      <th scope="row"><code>release-ops abort-before-apply</code><span class="domain">release</span></th>
+      <td>abort-before-apply one Worker-authoritative immutable release transition</td>
       <td><span class="status status-code-ready">code-ready</span></td>
-      <td class="proof" aria-label="implementation true, CLI false, integration false, canary false">
-        <i class="yes">I</i><i class="no">C</i><i class="no">T</i><i class="no">L</i>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T10</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops activate</code><span class="domain">release</span></th>
+      <td>activate one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T10</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops apply</code><span class="domain">release</span></th>
+      <td>apply one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
       </td>
       <td>T9</td>
     </tr>
 <tr>
-      <td><code>release-ops verify-pages|verify-live|close</code><span class="domain">release</span></td>
-      <td>Bind deployment and live evidence before closure</td>
+      <th scope="row"><code>release-ops begin</code><span class="domain">release</span></th>
+      <td>begin one Worker-authoritative immutable release transition</td>
       <td><span class="status status-code-ready">code-ready</span></td>
-      <td class="proof" aria-label="implementation true, CLI false, integration false, canary false">
-        <i class="yes">I</i><i class="no">C</i><i class="no">T</i><i class="no">L</i>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T9</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops close</code><span class="domain">release</span></th>
+      <td>close one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
       </td>
       <td>T10</td>
     </tr>
 <tr>
-      <td><code>release-ops verify-target|activate</code><span class="domain">release</span></td>
-      <td>Worker-verify bytes and conditionally activate</td>
+      <th scope="row"><code>release-ops curation check</code><span class="domain">release</span></th>
+      <td>Compare tracked and live catalog identities with reviewed owner decisions</td>
       <td><span class="status status-code-ready">code-ready</span></td>
-      <td class="proof" aria-label="implementation true, CLI false, integration false, canary false">
-        <i class="yes">I</i><i class="no">C</i><i class="no">T</i><i class="no">L</i>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T11</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops plan</code><span class="domain">release</span></th>
+      <td>plan one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T9</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops rollback</code><span class="domain">release</span></th>
+      <td>rollback one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
       </td>
       <td>T10</td>
     </tr>
 <tr>
-      <td><code>release-ops rollback|abort-before-apply</code><span class="domain">release</span></td>
-      <td>Restore and prove rollback-verified closure</td>
-      <td><span class="status status-planned">planned</span></td>
-      <td class="proof" aria-label="implementation false, CLI false, integration false, canary false">
-        <i class="no">I</i><i class="no">C</i><i class="no">T</i><i class="no">L</i>
+      <th scope="row"><code>release-ops status</code><span class="domain">release</span></th>
+      <td>status one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
       </td>
       <td>T10</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops verify-live</code><span class="domain">release</span></th>
+      <td>verify-live one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T10</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops verify-pages</code><span class="domain">release</span></th>
+      <td>verify-pages one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T10</td>
+    </tr>
+<tr>
+      <th scope="row"><code>release-ops verify-target</code><span class="domain">release</span></th>
+      <td>verify-target one Worker-authoritative immutable release transition</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T10</td>
+    </tr>
+<tr>
+      <th scope="row"><code>verify:production</code><span class="domain">release</span></th>
+      <td>Run explicit credentialed curation, identity, UI, asset, and chat verification</td>
+      <td><span class="status status-code-ready">code-ready</span></td>
+      <td class="proof" aria-label="implementation true, CLI true, integration false, canary false">
+        <i class="yes">I</i><i class="yes">C</i><i class="no">T</i><i class="no">L</i>
+      </td>
+      <td>T11</td>
     </tr></tbody></table></article></section></main>
 <footer class="shell foot">Status rule: operational = CLI-exposed + integration-tested. I = implemented, C = CLI-exposed, T = integration-tested, L = live-canary. Planned target behavior is never presented as an executable command.</footer>
 <script>(()=>{const atlas=document.getElementById("atlas");const buttons=[...document.querySelectorAll("[data-flow]")];for(const button of buttons){button.addEventListener("click",()=>{const flow=button.dataset.flow;atlas.className="atlas"+(flow==="all"?"":" is-"+flow);for(const item of buttons)item.setAttribute("aria-pressed",String(item===button));});}})();</script>
