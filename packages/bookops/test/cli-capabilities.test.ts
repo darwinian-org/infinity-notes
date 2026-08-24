@@ -49,6 +49,18 @@ describe("operator capability catalog", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("rejects unknown family subcommands instead of returning a false mutation plan", () => {
+    const root = repo();
+    try {
+      for (const family of ["runtime", "batch", "assignment", "blocker", "checkpoint", "review", "release"]) {
+        const result = run(root, family, "definitely-not-a-subcommand");
+        expect(result.status, `${family}: ${result.stderr}`).toBe(2);
+        expect(result.stdout).toContain(`bookops ${family}`);
+      }
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("provides read-only help for projection commands without scanning or writing", () => {
     const root = repo();
     try {

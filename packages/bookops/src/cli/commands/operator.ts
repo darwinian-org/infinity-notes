@@ -196,7 +196,7 @@ const statusCommands: BookOpsCommand[] = [
       json({status: "closed", batch_id: batchId, closed_at: closed.closed_at});
       return 0;
     }
-    json({status: "planned", apply_required: true, command: argv[0]}); return 0;
+    return help("batch") || 2;
   }},
   {family: "assignment", usage: FAMILY_USAGE.assignment!, capability: capability("bookops assignment show"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("assignment");
@@ -220,7 +220,7 @@ const statusCommands: BookOpsCommand[] = [
       if (!argv.includes("--apply")) { json(planned); return 0; }
       assertMutationRuntime(context); json(settleAuthoringAssignment(input)); return 0;
     }
-    json({status: "planned", apply_required: true, command: argv[0]}); return 0;
+    return help("assignment") || 2;
   }},
   {family: "blocker", usage: FAMILY_USAGE.blocker!, capability: capability("bookops blocker list"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("blocker");
@@ -241,7 +241,7 @@ const statusCommands: BookOpsCommand[] = [
       json({status: "resolved", blocker_id: blockerId, observation_id: observation.observation_id});
       return 0;
     }
-    json({status: "planned", apply_required: true, command: argv[0]}); return 0;
+    return help("blocker") || 2;
   }},
   {family: "checkpoint", usage: FAMILY_USAGE.checkpoint!, capability: capability("bookops checkpoint list"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("checkpoint");
@@ -286,7 +286,7 @@ const statusCommands: BookOpsCommand[] = [
         plan: JSON.parse(readFileSync(resolveRepositoryPath(context, planPath), "utf8")), inspector: osProcessInspector(), now: context.now}));
       return 0;
     }
-    json({status: "planned", apply_required: true, command: argv[0]}); return 0;
+    return help("checkpoint") || 2;
   }},
   {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("coordinator");
@@ -367,6 +367,7 @@ const statusCommands: BookOpsCommand[] = [
   }},
   {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("review");
+    if (!["packet", "verify", "record", "apply-gap"].includes(argv[0]!)) return help("review") || 2;
     const bookRootArgument = option(argv, "--book");
     if (!bookRootArgument) throw new Error("review command requires --book");
     const bookRoot = resolveRepositoryPath(context, bookRootArgument);
@@ -398,6 +399,7 @@ const statusCommands: BookOpsCommand[] = [
   }},
   {family: "release", usage: FAMILY_USAGE.release!, capability: capability("bookops release reconcile"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("release");
+    if (!["status", "reconcile"].includes(argv[0]!)) return help("release") || 2;
     if (argv[0] === "status" && !option(argv, "--worker")) { json({configured: false}); return 0; }
     const worker = option(argv, "--worker"), token = process.env.INFINITY_NOTES_RELEASE_TOKEN;
     if (!worker || !token) {
