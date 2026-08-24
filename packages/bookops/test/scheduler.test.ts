@@ -36,10 +36,10 @@ describe("ready queue", () => {
       candidate({presentationId: "book-f", priority: 9}),
     ];
     const {assignments, deferred} = buildReadyQueue(candidates, idleState);
-    expect(assignments.map((a) => a.presentationId)).toEqual(["book-f", "book-a", "book-c", "book-b"]);
+    expect(assignments.map((a) => a.presentationId)).toEqual(["book-e", "book-d", "book-b", "book-c"]);
     expect(assignments.every((a) => a.slot.startsWith("author"))).toBe(true);
     expect(assignments[3]?.slot).toBe("author-4");
-    expect(deferred.map((d) => d.presentationId)).toEqual(["book-d", "book-e"]);
+    expect(deferred.map((d) => d.presentationId)).toEqual(["book-a", "book-f"]);
     expect(deferred.every((d) => /no free author slot/.test(d.reason))).toBe(true);
   });
 

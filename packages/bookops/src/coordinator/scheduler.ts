@@ -76,7 +76,7 @@ export function buildReadyQueue(
       return true;
     })
     .sort((left, right) =>
-      (right.priority - left.priority)
+      (left.priority - right.priority)
       || (left.retries - right.retries)
       || (left.presentationId < right.presentationId ? -1 : 1));
 
