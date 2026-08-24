@@ -10,7 +10,7 @@ import {
   checkpointSupportsStage,
   REQUIRED_CHECKPOINT_STAGES,
 } from "../src/checkpoints/checkpoints.ts";
-import { createBlocker, listBlockers, resolveBlockerFromObservation } from "../src/domain/blockers.ts";
+import { createBlocker, listActiveBlockers, listBlockers, resolveBlockerFromObservation } from "../src/domain/blockers.ts";
 import { verifyChain } from "../src/stores/events.ts";
 
 const NOW = "2026-08-18T00:00:00.000Z";
@@ -90,6 +90,8 @@ describe("blockers", () => {
       });
       expect(verifyChain(root, "presentations/book-x").head?.payload_type)
         .toBe("blocker-resolved");
+      expect(listBlockers(root)).toHaveLength(1);
+      expect(listActiveBlockers(root)).toEqual([]);
     } finally {
       rmSync(root, {recursive: true, force: true});
     }

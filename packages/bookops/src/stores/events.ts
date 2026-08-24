@@ -49,6 +49,12 @@ function listScopeEvents(runtimeRoot: string, scope: string): {name: string; pat
     .map((name) => ({name, path: join(directory, name)}));
 }
 
+export function listEventsForScope(runtimeRoot: string, scope: string): EventRecord[] {
+  const chain = verifyChain(runtimeRoot, scope);
+  if (chain.problems.length > 0) throw contractViolation(`cannot list unhealthy event scope ${scope}: ${chain.problems[0]?.detail}`);
+  return listScopeEvents(runtimeRoot, scope).map(({path}) => readEvent(path));
+}
+
 function locateEvent(runtimeRoot: string, eventId: string, scopes: string[]): {scope: string; contentHash: string} | null {
   for (const scope of scopes) {
     for (const {name, path} of listScopeEvents(runtimeRoot, scope)) {

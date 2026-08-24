@@ -5,7 +5,7 @@ import {assertMutationRuntime} from "../runtime-context.ts";
 import type {BookOpsCommand, CommandContext} from "./contracts.ts";
 import {FAMILY_USAGE} from "./help.ts";
 import {listAttempts, showAttempt} from "../../stores/epochs.ts";
-import {listBlockers} from "../../domain/blockers.ts";
+import {listActiveBlockers, listBlockers, resolveBlockerFromObservation} from "../../domain/blockers.ts";
 import {createBatch, showBatch} from "../../stores/batches.ts";
 import {showCoordinatorOwnership} from "../../coordinator/ownership.ts";
 import {applyHistoryRepair, planHistoryRepair} from "../../migrations/repair-history.ts";
@@ -26,6 +26,7 @@ import {herdrClient} from "../../integrations/herdr/client.ts";
 import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
 import {buildAuthorPrompt} from "../../coordinator/prompts.ts";
 import {showLease} from "../../stores/leases.ts";
+import {deriveMilestoneRunner} from "../../evidence/scanner.ts";
 import {createCheckpoint} from "../../checkpoints/checkpoints.ts";
 import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
 
@@ -64,7 +65,7 @@ const runtimeCommand: BookOpsCommand = {
       json({mode: "read-only", runtime_root: context.runtimeRoot,
         initialized: existsSync(context.runtimeRoot),
         unsettled_attempts: attempts.filter((attempt) => attempt.state === "allocated" || attempt.state === "verified").length,
-        blocker_records: listBlockers(context.runtimeRoot).length});
+        blocker_records: listActiveBlockers(context.runtimeRoot).length});
       return 0;
     }
     if (subcommand === "import") {
@@ -131,7 +132,23 @@ const statusCommands: BookOpsCommand[] = [
   }},
   {family: "blocker", usage: FAMILY_USAGE.blocker!, capability: capability("bookops blocker list"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("blocker");
-    if (argv[0] === "list") { json(listBlockers(context.runtimeRoot, option(argv, "--presentation"))); return 0; }
+    if (argv[0] === "list") { json(listActiveBlockers(context.runtimeRoot, option(argv, "--presentation"))); return 0; }
+    if (argv[0] === "resolve") {
+      const blockerId = option(argv, "--id"), workspaceRoot = option(argv, "--workspace");
+      if (!blockerId || !workspaceRoot) throw new Error("blocker resolve requires --id and --workspace");
+      const blocker = listActiveBlockers(context.runtimeRoot).find((candidate) => candidate.blocker_id === blockerId);
+      if (!blocker || blocker.presentation_id === null) throw new Error(`unknown active presentation blocker: ${blockerId}`);
+      const {scanPresentation} = await import("../../evidence/scanner.ts");
+      const observation = scanPresentation({repositoryRoot: context.repositoryRoot,
+        presentationId: blocker.presentation_id, workspaceRoot: resolve(workspaceRoot),
+        runner: deriveMilestoneRunner(context.repositoryRoot), now: () => context.now().toISOString()});
+      if (!argv.includes("--apply")) { json({status: "planned", blocker_id: blockerId, observation}); return 0; }
+      assertMutationRuntime(context);
+      resolveBlockerFromObservation({runtimeRoot: context.runtimeRoot, blocker, observation,
+        scopeId: `presentations/${blocker.presentation_id}`, predecessor: null, recordedAt: context.now().toISOString()});
+      json({status: "resolved", blocker_id: blockerId, observation_id: observation.observation_id});
+      return 0;
+    }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
   {family: "checkpoint", usage: FAMILY_USAGE.checkpoint!, capability: capability("bookops checkpoint list"), async run(argv, context) {

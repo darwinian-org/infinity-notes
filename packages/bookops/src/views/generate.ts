@@ -4,7 +4,7 @@ import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {createHash} from "node:crypto";
 import {BOOKOPS_CAPABILITIES} from "../cli/capabilities.ts";
-import {listBlockers} from "../domain/blockers.ts";
+import {listActiveBlockers} from "../domain/blockers.ts";
 import {listAttempts} from "../stores/epochs.ts";
 import {listLocalPresentations} from "../stores/registry.ts";
 import {renderDashboard, writeDashboard, type DashboardRuntimeSummary} from "./dashboard.ts";
@@ -59,7 +59,7 @@ export function generateBookOpsViews(input: GenerateBookOpsViewsInput): {dashboa
   const registered = new Set(listLocalPresentations(input.runtimeRoot));
   const runtimeSummary: DashboardRuntimeSummary = {
     registeredPresentations: registered.size,
-    blockerRecords: listBlockers(input.runtimeRoot).length,
+    blockerRecords: listActiveBlockers(input.runtimeRoot).length,
     unsettledAttempts: listAttempts(input.runtimeRoot).filter((attempt) => attempt.state === "allocated" || attempt.state === "verified").length,
     cohortSize: cohort.size,
     cohortRegistered: cohortIds.filter((id) => registered.has(id)).length,

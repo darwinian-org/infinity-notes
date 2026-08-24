@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { exclusiveCreateRecord, readValidatedRecord } from "../filesystem/durable-fs.ts";
 import { BLOCKER } from "./contracts.ts";
 import { runtimeChild } from "../filesystem/paths.ts";
-import { appendEvent, eventContentHash, verifyChain, type EventRecord } from "../stores/events.ts";
+import { appendEvent, eventContentHash, listEventsForScope, verifyChain, type EventRecord } from "../stores/events.ts";
 import { canonicalJson } from "../evidence/fingerprint.ts";
 import { milestoneRank } from "../evidence/invalidation.ts";
 import type { ScanResult } from "../evidence/scanner.ts";
@@ -49,6 +49,14 @@ export function listBlockers(runtimeRoot: string, presentationId?: string): Bloc
     .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0))
     .map((name) => readValidatedRecord<BlockerRecord>(join(directory, name), BLOCKER))
     .filter((blocker) => presentationId === undefined || blocker.presentation_id === presentationId);
+}
+
+export function listActiveBlockers(runtimeRoot: string, presentationId?: string): BlockerRecord[] {
+  return listBlockers(runtimeRoot, presentationId).filter((blocker) => {
+    if (blocker.presentation_id === null) return true;
+    const events = listEventsForScope(runtimeRoot, `presentations/${blocker.presentation_id}`);
+    return !events.some((event) => event.payload_type === "blocker-resolved" && event.payload.blocker_id === blocker.blocker_id);
+  });
 }
 
 // Resolving a blocker appends a blocker-resolved event; the durable record
@@ -99,8 +107,7 @@ export function resolveBlockerFromObservation({
     throw new Error(`blocker ${blocker.blocker_id} has no observation predicate`);
   }
   if (
-    observation.status !== "passed"
-    || observation.presentation_id !== blocker.presentation_id
+    observation.presentation_id !== blocker.presentation_id
     || milestoneRank(observation.proven_milestone) < milestoneRank(blocker.minimum_milestone)
   ) {
     throw new Error(

@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { FleetScanResult, FleetBookStatus } from "./fleet-scan.ts";
-import { listBlockers } from "../domain/blockers.ts";
+import { listActiveBlockers } from "../domain/blockers.ts";
 import { listLocalPresentations } from "../stores/registry.ts";
 
 export type WorkItemType =
@@ -136,7 +136,7 @@ export function generateWorkQueue({
 }): WorkQueue {
   const items: WorkItem[] = [];
   const registeredBooks = new Set(listLocalPresentations(runtimeRoot));
-  const blockers = listBlockers(runtimeRoot);
+  const blockers = listActiveBlockers(runtimeRoot);
   const blockersByBook = new Map<string, typeof blockers>();
   for (const blocker of blockers) {
     if (blocker.presentation_id === null) continue;
