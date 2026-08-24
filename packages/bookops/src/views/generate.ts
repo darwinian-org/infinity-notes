@@ -12,6 +12,7 @@ import {renderExecutionGraph} from "./execution-graph.ts";
 import {renderFactoryBlueprint} from "./factory-blueprint.ts";
 import {scanFleet} from "./fleet-scan.ts";
 import {generateWorkQueue} from "./work-queue.ts";
+import {resolveRuntimeContext} from "../cli/runtime-context.ts";
 
 export interface GenerateBookOpsViewsInput {
   repositoryRoot: string;
@@ -123,10 +124,11 @@ export function main(argv: string[] = process.argv.slice(2)): number {
   const write = argv.includes("--write");
   const check = argv.includes("--check");
   if (write === check) throw new Error("bookops-views requires exactly one of --write or --check")
-  const repositoryRoot = resolve(flag(argv, "--repository", process.cwd())!);
-  const runtimeRoot = resolve(flag(argv, "--runtime", join(repositoryRoot, ".infinity-notes", "bookops"))!);
-  const examplesRoot = resolve(flag(argv, "--examples", join(repositoryRoot, "examples"))!);
-  const outputDirectory = resolve(flag(argv, "--output", join(repositoryRoot, ".ai", "tasks"))!);
+  const invocation = resolveRuntimeContext();
+  const repositoryRoot = resolve(invocation.repositoryRoot, flag(argv, "--repository", ".")!);
+  const runtimeRoot = resolve(repositoryRoot, flag(argv, "--runtime", ".infinity-notes/bookops")!);
+  const examplesRoot = resolve(repositoryRoot, flag(argv, "--examples", "examples")!);
+  const outputDirectory = resolve(repositoryRoot, flag(argv, "--output", ".ai/tasks")!);
   const sourceCommit = flag(argv, "--source-commit");
   if (!sourceCommit) throw new Error("bookops-views requires --source-commit");
   const actualCommit = execFileSync("git", ["rev-parse", "HEAD"], {cwd: repositoryRoot, encoding: "utf8"}).trim();
@@ -138,7 +140,8 @@ export function main(argv: string[] = process.argv.slice(2)): number {
     : generatedAt;
   const completedTasks = (flag(argv, "--completed", "1,2,3") ?? "")
     .split(",").filter(Boolean).map((value) => Number(value));
-  const cohortFile = flag(argv, "--cohort");
+  const cohortArgument = flag(argv, "--cohort");
+  const cohortFile = cohortArgument ? resolve(repositoryRoot, cohortArgument) : undefined;
   const renderDirectory = check ? mkdtempSync(join(tmpdir(), "bookops-views-check-")) : outputDirectory;
   try {
     const result = generateBookOpsViews({

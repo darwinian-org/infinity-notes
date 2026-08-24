@@ -151,4 +151,32 @@ describe("bookops cli", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("resolves documented relative workspace paths from the Git root when pnpm runs inside the package", () => {
+    const root = makeRepo(true);
+    try {
+      const packageCwd = join(root, "packages", "bookops");
+      const workspace = join(root, "examples", "book-x");
+      mkdirSync(packageCwd, {recursive: true});
+      mkdirSync(workspace, {recursive: true});
+      mkdirSync(join(root, "scripts", "booklib"), {recursive: true});
+      writeFileSync(join(workspace, "meta.json"), "{\"id\":\"book-x\"}\n");
+      writeFileSync(join(root, "scripts", "booklib", "derive-milestone.mjs"), `
+        import {existsSync} from "node:fs";
+        const book = process.argv.at(-1);
+        if (!existsSync(book + "/meta.json")) process.exit(2);
+        process.stdout.write(JSON.stringify({book, release: false, milestone: "mapped",
+          first_blocker: {milestone: "gap-accepted", errors: ["human review pending"]}}));
+      `);
+      writeFileSync(join(root, "scripts", "booklib", "validate-ledgers.mjs"), "// validator fixture\n");
+      writeFileSync(join(root, "scripts", "booklib", "schema-runtime.mjs"), "// schema fixture\n");
+      writeFileSync(join(root, "scripts", "booklib", "ledger-schema.json"), "{}\n");
+      const result = run(packageCwd, "scan", "examples/book-x", "--presentation", "book-x");
+      expect(result.status, result.stderr).toBe(0);
+      const observation = JSON.parse(result.stdout);
+      expect(observation.proven_milestone).toBe("mapped");
+      expect(observation.canonical_workspace).toBe("examples/book-x");
+      expect(JSON.stringify(observation.findings)).not.toContain("scan-error");
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
 });

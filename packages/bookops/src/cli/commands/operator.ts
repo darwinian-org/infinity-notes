@@ -38,6 +38,7 @@ import {composePaneIdentity} from "../../integrations/herdr/identity.ts";
 import {macProcessStartEpoch} from "../../integrations/process-inspector.ts";
 import {writeStatusViews} from "../../views/project.ts";
 import {applyCheckpointRestore, planCheckpointRestore} from "../../checkpoints/operator.ts";
+import {resolveRepositoryPath} from "../operator-paths.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -80,13 +81,14 @@ const runtimeCommand: BookOpsCommand = {
     if (subcommand === "import") {
       const sourceRoot = option(argv, "--source");
       if (!sourceRoot) throw new Error("runtime import requires --source <legacy-runtime-root>");
-      const plan = planRuntimeImport({sourceRoot: resolve(sourceRoot), targetRoot: context.runtimeRoot});
+      const resolvedSourceRoot = resolveRepositoryPath(context, sourceRoot);
+      const plan = planRuntimeImport({sourceRoot: resolvedSourceRoot, targetRoot: context.runtimeRoot});
       if (!argv.includes("--apply")) { json(plan); return plan.conflicts.length === 0 ? 0 : 1; }
       const reviewedPlanPath = option(argv, "--plan");
       if (!reviewedPlanPath) throw new Error("runtime import --apply requires --plan <reviewed-plan.json>");
       assertMutationRuntime(context);
-      const reviewedPlan = JSON.parse(readFileSync(reviewedPlanPath, "utf8"));
-      json(applyRuntimeImport({sourceRoot: resolve(sourceRoot), targetRoot: context.runtimeRoot, reviewedPlan}));
+      const reviewedPlan = JSON.parse(readFileSync(resolveRepositoryPath(context, reviewedPlanPath), "utf8"));
+      json(applyRuntimeImport({sourceRoot: resolvedSourceRoot, targetRoot: context.runtimeRoot, reviewedPlan}));
       return 0;
     }
     if (subcommand === "repair") {
@@ -95,7 +97,8 @@ const runtimeCommand: BookOpsCommand = {
       const reviewedPlanPath = option(argv, "--plan");
       if (!reviewedPlanPath) throw new Error("runtime repair --apply requires --plan <reviewed-plan.json>");
       assertMutationRuntime(context);
-      json(applyHistoryRepair(context.runtimeRoot, JSON.parse(readFileSync(reviewedPlanPath, "utf8")), context.now().toISOString()));
+      json(applyHistoryRepair(context.runtimeRoot,
+        JSON.parse(readFileSync(resolveRepositoryPath(context, reviewedPlanPath), "utf8")), context.now().toISOString()));
       return 0;
     }
     if (subcommand === "reconcile") { json({mode: "read-only", status: "no journal adapter selected"}); return 0; }
@@ -113,7 +116,8 @@ const migrateSupplement: BookOpsCommand = {
     const reviewedPlanPath = option(argv, "--plan");
     if (!reviewedPlanPath) throw new Error("repair-history --apply requires --plan <reviewed-plan.json>");
     assertMutationRuntime(context);
-    json(applyHistoryRepair(context.runtimeRoot, JSON.parse(readFileSync(reviewedPlanPath, "utf8")), context.now().toISOString()));
+    json(applyHistoryRepair(context.runtimeRoot,
+      JSON.parse(readFileSync(resolveRepositoryPath(context, reviewedPlanPath), "utf8")), context.now().toISOString()));
     return 0;
   },
 };
@@ -128,7 +132,7 @@ const statusCommands: BookOpsCommand[] = [
     if (argv[0] === "authorize") {
       const inputPath = option(argv, "--input");
       if (!inputPath) throw new Error("batch authorize requires --input <reviewed-authorization.json>");
-      const record = JSON.parse(readFileSync(inputPath, "utf8"));
+      const record = JSON.parse(readFileSync(resolveRepositoryPath(context, inputPath), "utf8"));
       const validated = validateBatchAuthorization(record);
       if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, authorization: validated}); return 0; }
       assertMutationRuntime(context);
@@ -138,7 +142,7 @@ const statusCommands: BookOpsCommand[] = [
     if (argv[0] === "revoke") {
       const inputPath = option(argv, "--input");
       if (!inputPath) throw new Error("batch revoke requires --input <reviewed-revocation.json>");
-      const record = JSON.parse(readFileSync(inputPath, "utf8"));
+      const record = JSON.parse(readFileSync(resolveRepositoryPath(context, inputPath), "utf8"));
       if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, revocation: record}); return 0; }
       assertMutationRuntime(context);
       revokeBatchAuthorization(context.runtimeRoot, record);
@@ -150,7 +154,7 @@ const statusCommands: BookOpsCommand[] = [
       if (!inputPath) throw new Error("batch create requires --input <reviewed-batch.json>");
       const authorizationId = option(argv, "--authorization");
       if (!authorizationId) throw new Error("batch create requires --authorization <recorded-authorization-id>");
-      const input = JSON.parse(readFileSync(inputPath, "utf8"));
+      const input = JSON.parse(readFileSync(resolveRepositoryPath(context, inputPath), "utf8"));
       const record = bindBatchAuthorization(context.runtimeRoot, input, authorizationId, context.now().toISOString());
       if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, batch: record}); return 0; }
       assertMutationRuntime(context);
@@ -183,8 +187,8 @@ const statusCommands: BookOpsCommand[] = [
       const attempt = showAttempt(context.runtimeRoot, attemptId);
       if (!attempt?.presentation_id) throw new Error(`unknown presentation assignment: ${attemptId}`);
       const input = {runtimeRoot: context.runtimeRoot, repositoryRoot: context.repositoryRoot,
-        workspaceRoot: resolve(workspaceRoot), presentationId: String(attempt.presentation_id), attemptId,
-        report: JSON.parse(readFileSync(reportPath, "utf8")), coordinatorInstanceId, now: context.now};
+        workspaceRoot: resolveRepositoryPath(context, workspaceRoot), presentationId: String(attempt.presentation_id), attemptId,
+        report: JSON.parse(readFileSync(resolveRepositoryPath(context, reportPath), "utf8")), coordinatorInstanceId, now: context.now};
       if (option(argv, "--outcome") === "quarantined") {
         if (!argv.includes("--apply")) { json({status: "planned", outcome: "quarantined", attempt_id: attemptId}); return 0; }
         assertMutationRuntime(context); json(quarantineAuthoringAssignment(input)); return 0;
@@ -205,7 +209,7 @@ const statusCommands: BookOpsCommand[] = [
       if (!blocker || blocker.presentation_id === null) throw new Error(`unknown active presentation blocker: ${blockerId}`);
       const {scanPresentation} = await import("../../evidence/scanner.ts");
       const observation = scanPresentation({repositoryRoot: context.repositoryRoot,
-        presentationId: blocker.presentation_id, workspaceRoot: resolve(workspaceRoot),
+        presentationId: blocker.presentation_id, workspaceRoot: resolveRepositoryPath(context, workspaceRoot),
         runner: deriveMilestoneRunner(context.repositoryRoot), now: () => context.now().toISOString()});
       if (!argv.includes("--apply")) { json({status: "planned", blocker_id: blockerId, observation}); return 0; }
       assertMutationRuntime(context);
@@ -227,7 +231,8 @@ const statusCommands: BookOpsCommand[] = [
       }
       if (!argv.includes("--apply")) { json({status: "planned", presentation_id: presentationId, stage}); return 0; }
       assertMutationRuntime(context);
-      const created = createCheckpoint({runtimeRoot: context.runtimeRoot, workspaceRoot: resolve(workspaceRoot),
+      const created = createCheckpoint({runtimeRoot: context.runtimeRoot,
+        workspaceRoot: resolveRepositoryPath(context, workspaceRoot),
         presentationId, stage, restorable: !argv.includes("--identity-only"), operationId,
         createdAt: context.now().toISOString()});
       json({status: "created", checkpoint_id: created.checkpointId, stage});
@@ -241,19 +246,21 @@ const statusCommands: BookOpsCommand[] = [
         throw new Error("checkpoint restore requires --presentation, --workspace, --checkpoint, --batch, and --coordinator");
       }
       if (!argv.includes("--apply")) {
-        const plan = planCheckpointRestore({runtimeRoot: context.runtimeRoot, workspaceRoot: resolve(workspaceRoot),
+        const plan = planCheckpointRestore({runtimeRoot: context.runtimeRoot,
+          workspaceRoot: resolveRepositoryPath(context, workspaceRoot),
           presentationId, checkpointId, batchId, coordinatorInstanceId, plannedAt: context.now().toISOString()});
         const out = option(argv, "--out");
-        if (out) writeFileSync(resolve(out), `${JSON.stringify(plan, null, 2)}\n`, {flag: "wx", mode: 0o600});
+        if (out) writeFileSync(resolveRepositoryPath(context, out), `${JSON.stringify(plan, null, 2)}\n`, {flag: "wx", mode: 0o600});
         json({status: "planned", checkpoint_id: checkpointId, plan_sha256: createHash("sha256").update(JSON.stringify(plan)).digest("hex")});
         return 0;
       }
       const planPath = option(argv, "--plan");
       if (!planPath) throw new Error("checkpoint restore --apply requires --plan <reviewed-restore-plan.json>");
       assertMutationRuntime(context);
-      json(applyCheckpointRestore({runtimeRoot: context.runtimeRoot, workspaceRoot: resolve(workspaceRoot),
+      json(applyCheckpointRestore({runtimeRoot: context.runtimeRoot,
+        workspaceRoot: resolveRepositoryPath(context, workspaceRoot),
         presentationId, checkpointId, batchId, coordinatorInstanceId,
-        plan: JSON.parse(readFileSync(planPath, "utf8")), inspector: osProcessInspector(), now: context.now}));
+        plan: JSON.parse(readFileSync(resolveRepositoryPath(context, planPath), "utf8")), inspector: osProcessInspector(), now: context.now}));
       return 0;
     }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
@@ -335,10 +342,11 @@ const statusCommands: BookOpsCommand[] = [
     }
     return help("coordinator") || 2;
   }},
-  {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet"), async run(argv) {
+  {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("review");
-    const bookRoot = option(argv, "--book");
-    if (!bookRoot) throw new Error("review command requires --book");
+    const bookRootArgument = option(argv, "--book");
+    if (!bookRootArgument) throw new Error("review command requires --book");
+    const bookRoot = resolveRepositoryPath(context, bookRootArgument);
     if (argv[0] === "packet") {
       const artifacts = (option(argv, "--artifacts") ?? "").split(",").filter(Boolean);
       json(createReviewPacket({bookRoot, presentationId: option(argv, "--presentation") ?? resolve(bookRoot).split("/").pop()!,
@@ -349,14 +357,15 @@ const statusCommands: BookOpsCommand[] = [
     if (argv[0] === "verify" || argv[0] === "record" || argv[0] === "apply-gap") {
       const packetPath = option(argv, "--packet"), decisionPath = option(argv, "--decision");
       if (!packetPath || !decisionPath) throw new Error("review verify requires --packet and --decision");
-      const packet = JSON.parse(readFileSync(packetPath, "utf8"));
-      const decision = JSON.parse(readFileSync(decisionPath, "utf8"));
+      const packet = JSON.parse(readFileSync(resolveRepositoryPath(context, packetPath), "utf8"));
+      const decision = JSON.parse(readFileSync(resolveRepositoryPath(context, decisionPath), "utf8"));
       if (argv[0] === "verify") { json(verifyReviewDecision({bookRoot, packet, decision})); return 0; }
       if (!argv.includes("--apply")) { json({status: "planned", command: argv[0], packet_id: packet.packet_id}); return 0; }
       if (argv[0] === "record") {
         const out = option(argv, "--out");
         if (!out) throw new Error("review record --apply requires --out inside the private book workspace");
-        json(recordReviewDecision({bookRoot, packet, decision, outputPath: out}));
+        json(recordReviewDecision({bookRoot, packet, decision,
+          outputPath: resolveRepositoryPath(context, out)}));
       } else {
         json(applyGapReviewDecision({bookRoot, packet, decision}));
       }

@@ -13,6 +13,7 @@ import { deriveMilestoneRunner } from "../evidence/scanner.ts";
 import {BOOKOPS_CAPABILITIES} from "./capabilities.ts";
 import {dispatchComposedCommand} from "./commands/operator.ts";
 import {topLevelUsage} from "./commands/help.ts";
+import {resolveRepositoryPath} from "./operator-paths.ts";
 
 const VERSION = "0.1.0";
 
@@ -113,7 +114,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         const presentationId = rest[rest.indexOf("--presentation") + 1] ?? workspace.split("/").pop() ?? "unknown";
         const result = scanPresentation({
           repositoryRoot, presentationId: String(presentationId),
-          workspaceRoot: resolve(workspace), runner: deriveMilestoneRunner(repositoryRoot),
+          workspaceRoot: resolveRepositoryPath({repositoryRoot}, workspace), runner: deriveMilestoneRunner(repositoryRoot),
         });
         process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
         return 0;
@@ -124,7 +125,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         const forceRefresh = rest.includes("--refresh");
         const examplesIndex = rest.indexOf("--examples");
         const examplesRoot = examplesIndex >= 0 && rest[examplesIndex + 1]
-          ? resolve(rest[examplesIndex + 1]!)
+          ? resolveRepositoryPath({repositoryRoot}, rest[examplesIndex + 1]!)
           : undefined;
         const result = scanFleet({repositoryRoot, runtimeRoot, forceRefresh, ...(examplesRoot ? {examplesRoot} : {})});
         if (rest.includes("--json") || rest.includes("--summary") === false) {
@@ -197,29 +198,35 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
             process.stderr.write("usage: bookops migrate seed --proposal <path> --cohort <json> --reviewed-by <evidence> --reviewed-at <iso> --out <new-seed.json>\n");
             return 2;
           }
-          const proposal = JSON.parse(readFileSync(proposalPath, "utf8"));
-          const cohort = JSON.parse(readFileSync(cohortPath, "utf8")) as {books?: Array<{book_id?: unknown; id?: unknown}>};
+          const resolvedProposalPath = resolveRepositoryPath(context, proposalPath);
+          const resolvedCohortPath = resolveRepositoryPath(context, cohortPath);
+          const resolvedOut = resolveRepositoryPath(context, out);
+          const proposal = JSON.parse(readFileSync(resolvedProposalPath, "utf8"));
+          const cohort = JSON.parse(readFileSync(resolvedCohortPath, "utf8")) as {books?: Array<{book_id?: unknown; id?: unknown}>};
           const cohortIds = (cohort.books ?? []).map((book) => typeof book.book_id === "string" ? book.book_id : typeof book.id === "string" ? book.id : null)
             .filter((id): id is string => id !== null);
           const {buildSuccessorSeed} = await import("../migrations/seed.ts");
           const seed = buildSuccessorSeed({proposal, runtimeRoot, cohortIds, reviewedBy, reviewedAt});
-          writeFileSync(out, `${JSON.stringify(seed, null, 2)}\n`, {flag: "wx", mode: 0o600});
+          writeFileSync(resolvedOut, `${JSON.stringify(seed, null, 2)}\n`, {flag: "wx", mode: 0o600});
           process.stdout.write(`${JSON.stringify({entries: seed.entries.length,
             decisions: seed.entries.reduce<Record<string, number>>((counts, entry) => {
               counts[entry.decision] = (counts[entry.decision] ?? 0) + 1;
               return counts;
-            }, {}), written_to: out}, null, 2)}\n`);
+            }, {}), written_to: resolvedOut}, null, 2)}\n`);
           return 0;
         }
         if (subcommand === "propose") {
-          const examplesRoot = flag("--examples") ?? resolve(repositoryRoot, "examples");
-          const catalogIds = (flag("--catalog") ? readFileSync(flag("--catalog")!, "utf8").split("\n").filter(Boolean) : []);
+          const examplesRoot = resolveRepositoryPath(context, flag("--examples") ?? "examples");
+          const catalogPath = flag("--catalog");
+          const catalogIds = catalogPath
+            ? readFileSync(resolveRepositoryPath(context, catalogPath), "utf8").split("\n").filter(Boolean) : [];
           const proposal = proposeMigration({
             repositoryRoot, examplesRoot, catalogIds,
             generatedAt: new Date().toISOString(),
           });
           const out = flag("--out");
-          if (out) writeFileSync(out, `${JSON.stringify(proposal, null, 2)}\n`);
+          const resolvedOut = out ? resolveRepositoryPath(context, out) : null;
+          if (resolvedOut) writeFileSync(resolvedOut, `${JSON.stringify(proposal, null, 2)}\n`);
           process.stdout.write(`${JSON.stringify({
             proposal_sha256: proposalSha256(proposal),
             presentations: proposal.presentations.length,
@@ -227,7 +234,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
               counts[presentation.disposition_proposed] = (counts[presentation.disposition_proposed] ?? 0) + 1;
               return counts;
             }, {}),
-            written_to: out ?? null,
+            written_to: resolvedOut,
           }, null, 2)}\n`);
           return 0;
         }
@@ -238,8 +245,8 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
             process.stderr.write("usage: bookops migrate apply --proposal <path> --seed <path> [--apply]\n");
             return 2;
           }
-          const proposal = JSON.parse(readFileSync(proposalPath, "utf8"));
-          const seed = JSON.parse(readFileSync(seedPath, "utf8"));
+          const proposal = JSON.parse(readFileSync(resolveRepositoryPath(context, proposalPath), "utf8"));
+          const seed = JSON.parse(readFileSync(resolveRepositoryPath(context, seedPath), "utf8"));
           assertSeedCoversProposal(proposal, seed);
           const {repositoryFingerprint} = await import("../migrations/propose.ts");
           const instanceId = flag("--coordinator") ?? "coord-cli";
@@ -296,7 +303,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           }
           assertMutationRuntime(context);
           const coordinatorInstanceId = flag("--coordinator") ?? "coord-cli";
-          const canonicalRepositoryRoot = resolve(flag("--canonical-repository") ?? repositoryRoot);
+          const canonicalRepositoryRoot = resolveRepositoryPath(context, flag("--canonical-repository") ?? ".");
           const inspector = (await import("../integrations/process-inspector.ts")).osProcessInspector();
           const {acquireCoordinatorOwnership, releaseCoordinatorOwnership} = await import("../coordinator/ownership.ts");
           acquireCoordinatorOwnership({
@@ -314,10 +321,13 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
             inspector,
           });
           try {
+            const resolvedWorkspaceRoot = resolve(canonicalRepositoryRoot, workspaceRoot);
+            const workspaceRelativeRoot = resolvedWorkspaceRoot.startsWith(`${canonicalRepositoryRoot}/`)
+              ? resolvedWorkspaceRoot.slice(canonicalRepositoryRoot.length + 1) : workspaceRoot;
             const report = adoptBaseline({
               runtimeRoot, repositoryRoot,
-              presentationId, workspaceRoot: resolve(canonicalRepositoryRoot, workspaceRoot),
-              workspaceRelativeRoot: workspaceRoot,
+              presentationId, workspaceRoot: resolvedWorkspaceRoot,
+              workspaceRelativeRoot,
               coordinatorInstanceId,
               batchId: flag("--batch") ?? "migration-baseline",
               inspector,

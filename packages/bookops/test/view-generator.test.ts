@@ -1,6 +1,7 @@
 import {existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {execFileSync, spawnSync} from "node:child_process";
 import {describe, expect, it} from "vitest";
 
 describe("generated BookOps views", () => {
@@ -62,6 +63,29 @@ describe("generated BookOps views", () => {
       for (const key of ["dashboardPath", "executionGraphPath", "factoryBlueprintPath"] as const) {
         expect(readFileSync(one[key], "utf8")).toBe(readFileSync(two[key], "utf8"));
       }
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
+  it("writes default root-script views at the Git root rather than inside packages/bookops", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-view-root-script-"));
+    try {
+      execFileSync("git", ["-C", root, "init", "-q"]);
+      mkdirSync(join(root, "packages", "bookops"), {recursive: true});
+      mkdirSync(join(root, "examples"), {recursive: true});
+      writeFileSync(join(root, ".gitignore"), "/.infinity-notes/bookops/\n");
+      writeFileSync(join(root, "examples", ".keep"), "\n");
+      execFileSync("git", ["-C", root, "add", "."]);
+      execFileSync("git", ["-C", root, "-c", "user.email=t@t", "-c", "user.name=t",
+        "commit", "-qm", "init"]);
+      const sha = execFileSync("git", ["-C", root, "rev-parse", "HEAD"], {encoding: "utf8"}).trim();
+      const builtGenerator = join(packageRoot(), "dist", "generate.js");
+      const result = spawnSync(process.execPath, [builtGenerator, "--write", "--source-commit", sha,
+        "--generated-at", "2026-08-24T00:00:00.000Z"], {
+        cwd: join(root, "packages", "bookops"), encoding: "utf8",
+      });
+      expect(result.status, result.stderr).toBe(0);
+      expect(existsSync(join(root, ".ai", "tasks", "bookops_dashboard.html"))).toBe(true);
+      expect(existsSync(join(root, "packages", "bookops", ".ai"))).toBe(false);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 });
