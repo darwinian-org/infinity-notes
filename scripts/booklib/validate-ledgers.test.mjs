@@ -1179,6 +1179,23 @@ test("mapped validation normalizes zero-based chapter indexes when finalized int
   assert.equal(mapped.status, 0, mapped.stderr);
 });
 
+test("mapped validation preserves pre-I332 maps whose order is implicit in chapter identity", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, {recursive: true, force: true}));
+  const manifest = f.read("source-manifest.json");
+  manifest.files.forEach((file, index) => {
+    delete file.order;
+    file.chapter_index = index + 1;
+  });
+  const manifestHash = f.write("source-manifest.json", manifest);
+  const sourceMap = f.read("source-unit-map.json");
+  sourceMap.source_manifest_sha256 = manifestHash;
+  sourceMap.units.forEach((unit) => { delete unit.order; });
+  f.write("source-unit-map.json", sourceMap);
+  const mapped = spawnSync(process.execPath, [CLI.pathname, "--book", f.book, "--through", "mapped"], {encoding: "utf8"});
+  assert.equal(mapped.status, 0, mapped.stderr);
+});
+
 test("stage-local argument parsing rejects ambiguous or unsupported modes", () => {
   for (const args of [
     ["--book", "/tmp/book", "--release", "--through", "mapped"],

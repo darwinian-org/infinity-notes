@@ -418,7 +418,8 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
       : Number.isSafeInteger(expected.chapter_index)
         ? expected.chapter_index + 1
         : null;
-    if (unit.path !== expected.path || unit.order !== expectedOrder || unit.classification !== expected.classification) {
+    const mappedOrder = Number.isSafeInteger(unit.order) ? unit.order : expectedOrder;
+    if (unit.path !== expected.path || mappedOrder !== expectedOrder || unit.classification !== expected.classification) {
       errors.push(`source-unit-map.json: identity drift for source unit ${unit.source_unit_id}`);
     }
     for (const field of ["heading", "synopsis", "role"]) {
