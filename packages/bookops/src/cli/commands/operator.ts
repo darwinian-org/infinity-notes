@@ -14,7 +14,7 @@ import {runCoordinator} from "../../coordinator/run.ts";
 import {restoreCheckpoint} from "../../checkpoints/restore.ts";
 import {reconcilePublication} from "../../integrations/release/client.ts";
 import {createReviewPacket} from "../../reviews/packets.ts";
-import {verifyReviewDecision} from "../../reviews/records.ts";
+import {applyGapReviewDecision, recordReviewDecision, verifyReviewDecision} from "../../reviews/records.ts";
 import {scaffoldAuthoring} from "../../authoring/scaffold.ts";
 import {readCachedFleetScan} from "../../views/fleet-scan.ts";
 import {generateWorkQueue} from "../../views/work-queue.ts";
@@ -224,12 +224,20 @@ const statusCommands: BookOpsCommand[] = [
         leadIdentity: option(argv, "--lead") ?? null, generatedAt: new Date().toISOString()}));
       return 0;
     }
-    if (argv[0] === "verify" || argv[0] === "record") {
+    if (argv[0] === "verify" || argv[0] === "record" || argv[0] === "apply-gap") {
       const packetPath = option(argv, "--packet"), decisionPath = option(argv, "--decision");
       if (!packetPath || !decisionPath) throw new Error("review verify requires --packet and --decision");
       const packet = JSON.parse(readFileSync(packetPath, "utf8"));
       const decision = JSON.parse(readFileSync(decisionPath, "utf8"));
-      json(verifyReviewDecision({bookRoot, packet, decision}));
+      if (argv[0] === "verify") { json(verifyReviewDecision({bookRoot, packet, decision})); return 0; }
+      if (!argv.includes("--apply")) { json({status: "planned", command: argv[0], packet_id: packet.packet_id}); return 0; }
+      if (argv[0] === "record") {
+        const out = option(argv, "--out");
+        if (!out) throw new Error("review record --apply requires --out inside the private book workspace");
+        json(recordReviewDecision({bookRoot, packet, decision, outputPath: out}));
+      } else {
+        json(applyGapReviewDecision({bookRoot, packet, decision}));
+      }
       return 0;
     }
     return help("review") || 2;

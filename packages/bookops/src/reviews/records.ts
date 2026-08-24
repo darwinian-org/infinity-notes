@@ -1,8 +1,9 @@
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {join, resolve} from "node:path";
+import {join, relative, resolve} from "node:path";
 import {validateRecord, REVIEW_DECISION} from "../domain/contracts.ts";
 import type {ReviewPacket} from "./packets.ts";
+import {atomicReplaceRecord, exclusiveCreateRecord} from "../filesystem/durable-fs.ts";
 
 const sha256 = (value: Buffer | string) => createHash("sha256").update(value).digest("hex");
 const fabricated = /(?:\bai\b|codex|chatgpt|assistant|language model|default reviewer|unknown|pending)/iu;
@@ -34,4 +35,41 @@ export function verifyReviewDecision({bookRoot, packet, decision}: {bookRoot: st
     }
   }
   return value;
+}
+
+export function recordReviewDecision({bookRoot, packet, decision, outputPath}: {
+  bookRoot: string;
+  packet: ReviewPacket;
+  decision: unknown;
+  outputPath: string;
+}): Record<string, unknown> {
+  const verified = verifyReviewDecision({bookRoot, packet, decision});
+  const root = resolve(bookRoot), target = resolve(outputPath);
+  const inside = relative(root, target);
+  if (!inside || inside.startsWith("..")) throw new Error("review decision output must stay inside the private book workspace");
+  exclusiveCreateRecord(target, verified);
+  return verified;
+}
+
+export function applyGapReviewDecision({bookRoot, packet, decision}: {
+  bookRoot: string;
+  packet: ReviewPacket;
+  decision: unknown;
+}): {updated: string} {
+  if (packet.review_type !== "gap-review" && packet.review_type !== "gap") {
+    throw new Error("gap review application requires a gap-review packet");
+  }
+  const verified = verifyReviewDecision({bookRoot, packet, decision}) as Record<string, any>;
+  if (verified.status !== "approved") throw new Error("only an approved gap review can advance coverage evidence");
+  const coverageArtifact = packet.artifacts.find((artifact) => artifact.path === "book-build/coverage-ledger.json");
+  if (!coverageArtifact) throw new Error("gap review packet must bind book-build/coverage-ledger.json");
+  const coveragePath = join(resolve(bookRoot), coverageArtifact.path);
+  const coverage = JSON.parse(readFileSync(coveragePath, "utf8")) as Record<string, any>;
+  if (!Array.isArray(coverage.units)) throw new Error("coverage ledger units are missing");
+  const next = {...coverage,
+    units: coverage.units.map((unit: Record<string, unknown>) => ({...unit, review_status: "independently_reviewed"})),
+    aggregate_review: {status: "approved", reviewer: verified.reviewer,
+      reviewed_at: verified.reviewed_at, rationale: verified.rationale, method: "human_editorial_review"}};
+  atomicReplaceRecord(coveragePath, next);
+  return {updated: coverageArtifact.path};
 }
