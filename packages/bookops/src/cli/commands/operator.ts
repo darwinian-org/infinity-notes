@@ -31,6 +31,8 @@ import {showLease} from "../../stores/leases.ts";
 import {deriveMilestoneRunner} from "../../evidence/scanner.ts";
 import {createCheckpoint} from "../../checkpoints/checkpoints.ts";
 import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
+import {planAuthoringAssignmentSettlement, quarantineAuthoringAssignment,
+  settleAuthoringAssignment} from "../../coordinator/settlement.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -156,6 +158,25 @@ const statusCommands: BookOpsCommand[] = [
   {family: "assignment", usage: FAMILY_USAGE.assignment!, capability: capability("bookops assignment show"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("assignment");
     if (argv[0] === "show") { json(showAttempt(context.runtimeRoot, option(argv, "--attempt") ?? "")); return 0; }
+    if (argv[0] === "settle") {
+      const attemptId = option(argv, "--attempt"), workspaceRoot = option(argv, "--workspace");
+      const reportPath = option(argv, "--report"), coordinatorInstanceId = option(argv, "--coordinator");
+      if (!attemptId || !workspaceRoot || !reportPath || !coordinatorInstanceId) {
+        throw new Error("assignment settle requires --attempt, --workspace, --report, and --coordinator");
+      }
+      const attempt = showAttempt(context.runtimeRoot, attemptId);
+      if (!attempt?.presentation_id) throw new Error(`unknown presentation assignment: ${attemptId}`);
+      const input = {runtimeRoot: context.runtimeRoot, repositoryRoot: context.repositoryRoot,
+        workspaceRoot: resolve(workspaceRoot), presentationId: String(attempt.presentation_id), attemptId,
+        report: JSON.parse(readFileSync(reportPath, "utf8")), coordinatorInstanceId, now: context.now};
+      if (option(argv, "--outcome") === "quarantined") {
+        if (!argv.includes("--apply")) { json({status: "planned", outcome: "quarantined", attempt_id: attemptId}); return 0; }
+        assertMutationRuntime(context); json(quarantineAuthoringAssignment(input)); return 0;
+      }
+      const planned = planAuthoringAssignmentSettlement(input);
+      if (!argv.includes("--apply")) { json(planned); return 0; }
+      assertMutationRuntime(context); json(settleAuthoringAssignment(input)); return 0;
+    }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
   {family: "blocker", usage: FAMILY_USAGE.blocker!, capability: capability("bookops blocker list"), async run(argv, context) {

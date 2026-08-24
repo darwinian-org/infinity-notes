@@ -213,4 +213,40 @@ describe("operator capability catalog", () => {
       rmSync(inputs, {recursive: true, force: true});
     }
   });
+
+  it("quarantines a fenced assignment only from its exact bounded report", async () => {
+    const root = repo();
+    const runtimeRoot = join(root, ".infinity-notes", "bookops");
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-assignment-settle-"));
+    const reportPath = join(inputs, "report.json");
+    try {
+      const {createAttempt, allocateEpoch} = await import("../src/stores/epochs.ts");
+      const {acquireResourceLease, makeFencingToken} = await import("../src/stores/leases.ts");
+      const attemptId = "attempt-quarantine-1";
+      createAttempt(runtimeRoot, {attempt_id: attemptId, resource_id: "book:book-a", batch_id: "batch-a",
+        presentation_id: "book-a", purpose: "author-mapped", state: "allocated",
+        created_at: "2026-08-23T00:00:00.000Z", settled_at: null});
+      const epoch = allocateEpoch(runtimeRoot, {resource_id: "book:book-a", attempt_id: attemptId,
+        allocated_at: "2026-08-23T00:00:00.000Z"});
+      const token = makeFencingToken({attemptId, epoch});
+      acquireResourceLease({runtimeRoot, inspector: {isAlive: () => false, host: () => "test"}, lease: {
+        resource_id: "book:book-a", batch_id: "batch-a", presentation_id: "book-a", attempt_id: attemptId,
+        epoch, fencing_token_sha256: token, coordinator_instance_id: "coord-cli", herdr: null,
+        milestone: "mapped", allowed_root: "examples/book-a", acquired_at: "2026-08-23T00:00:00.000Z",
+        expires_at: "2030-08-23T00:00:00.000Z",
+      }});
+      writeFileSync(reportPath, `${JSON.stringify({attempt_id: attemptId, epoch,
+        fencing_token_sha256: token, milestone_claimed: null, commands_run: [], files_changed: [],
+        blockers: ["agent reported a bounded mapping failure"]}, null, 2)}\n`);
+      const result = run(root, "assignment", "settle", "--attempt", attemptId,
+        "--workspace", join(root, "examples", "book-a"), "--report", reportPath,
+        "--coordinator", "coord-cli", "--outcome", "quarantined", "--apply");
+      expect(result.status, result.stderr).toBe(0);
+      expect(JSON.parse(result.stdout)).toMatchObject({status: "quarantined", attempt_id: attemptId});
+      expect(JSON.parse(run(root, "assignment", "show", "--attempt", attemptId).stdout).state).toBe("quarantined");
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+      rmSync(inputs, {recursive: true, force: true});
+    }
+  });
 });
