@@ -649,3 +649,40 @@ test("adjacent boundaries stop at their first missing predicate", () => {
     }
   }
 });
+
+test("milestone names require current human acceptance at their named boundary", () => {
+  const cases = [
+    ["pending gap review", (f) => {
+      const coverage = JSON.parse(readFileSync(join(f.build, "coverage-ledger.json"), "utf8"));
+      coverage.aggregate_review = {status: "pending", reviewer: null, reviewed_at: null, rationale: null};
+      writeFileSync(join(f.build, "coverage-ledger.json"), json(coverage));
+    }, "mapped", "gap-accepted"],
+    ["pending graph approval", (f) => {
+      const profile = JSON.parse(readFileSync(join(f.build, "book-profile.json"), "utf8"));
+      profile.editorial_approval = {status: "pending", reviewer: null, reviewed_at: null, rationale: null, reviewed_artifact_hashes: profile.editorial_approval.reviewed_artifact_hashes};
+      writeFileSync(join(f.build, "book-profile.json"), json(profile));
+    }, "gap-accepted", "graph-approved"],
+    ["missing decoder reviewer provenance", (f) => {
+      const report = JSON.parse(readFileSync(join(f.build, "validation-report.json"), "utf8"));
+      delete report.decoder_acceptance.review;
+      writeFileSync(join(f.build, "validation-report.json"), json(report));
+    }, "rendered", "decoder-accepted"],
+    ["pending Welcome approval", (f) => {
+      const config = JSON.parse(readFileSync(join(f.build, "book-config.json"), "utf8"));
+      config.welcome.semantic_distinctness_review = {status: "pending", reviewer: null, reviewed_at: null, rationale: null, method: "human_editorial_review", reviewed_paths_sha256: config.welcome.paths_fingerprint};
+      writeFileSync(join(f.build, "book-config.json"), json(config));
+    }, "decoder-accepted", "private-authoring-complete"],
+  ];
+  for (const [label, mutate, expectedMilestone, expectedBlocker] of cases) {
+    const fixture = buildMilestoneBook();
+    try {
+      fixture.buildAll();
+      mutate(fixture);
+      const result = deriveMilestone({book: fixture.book});
+      assert.equal(result.milestone, expectedMilestone, `${label}: milestone`);
+      assert.equal(result.firstBlocker?.milestone, expectedBlocker, `${label}: blocker`);
+    } finally {
+      rmSync(fixture.root, {recursive: true, force: true});
+    }
+  }
+});

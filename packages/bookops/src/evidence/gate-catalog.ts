@@ -13,6 +13,7 @@ export interface GateDefinition {
   validatorBundlePaths: string[];
   invalidationInputs: string[];
   checkpointRequired: boolean;
+  humanEvidenceRequired: boolean;
 }
 
 export const GATE_CATALOG: GateDefinition[] = [
@@ -28,6 +29,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/source-manifest.json", "book-build/source-unit-map.json"],
     checkpointRequired: false,
+    humanEvidenceRequired: false,
   },
   {
     gateId: "gap-accepted",
@@ -41,6 +43,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/coverage-ledger.json", "book-build/concept-inventory.json"],
     checkpointRequired: false,
+    humanEvidenceRequired: true,
   },
   {
     gateId: "graph-approved",
@@ -58,6 +61,7 @@ export const GATE_CATALOG: GateDefinition[] = [
       "book-build/book-profile.json",
     ],
     checkpointRequired: true,
+    humanEvidenceRequired: true,
   },
   {
     gateId: "sections-authored",
@@ -70,6 +74,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/sections", "book-build/chapters.json"],
     checkpointRequired: true,
+    humanEvidenceRequired: false,
   },
   {
     gateId: "rendered",
@@ -83,6 +88,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["notes"],
     checkpointRequired: false,
+    humanEvidenceRequired: false,
   },
   {
     gateId: "decoder-accepted",
@@ -94,6 +100,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/validation-report.json", "notes"],
     checkpointRequired: false,
+    humanEvidenceRequired: true,
   },
   {
     gateId: "private-authoring-complete",
@@ -111,6 +118,7 @@ export const GATE_CATALOG: GateDefinition[] = [
       "meta.json",
     ],
     checkpointRequired: true,
+    humanEvidenceRequired: true,
   },
   {
     gateId: "release-eligible",
@@ -123,6 +131,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/quote-review.json", "meta.json"],
     checkpointRequired: true,
+    humanEvidenceRequired: true,
   },
 ];
 

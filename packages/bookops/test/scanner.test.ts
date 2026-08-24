@@ -80,6 +80,16 @@ describe("gate catalog", () => {
     }
     expect(validatorBundleFingerprint(repositoryRoot, GATE_CATALOG[0]!)).toMatch(/^[a-f0-9]{64}$/);
   });
+
+  it("marks acceptance-named gates as requiring current human evidence", () => {
+    const byId = Object.fromEntries(GATE_CATALOG.map((gate) => [gate.gateId, gate]));
+    for (const id of ["gap-accepted", "graph-approved", "decoder-accepted", "private-authoring-complete"]) {
+      expect(byId[id]?.humanEvidenceRequired, id).toBe(true);
+    }
+    for (const id of ["mapped", "sections-authored", "rendered"]) {
+      expect(byId[id]?.humanEvidenceRequired, id).toBe(false);
+    }
+  });
 });
 
 describe("shadow scanner", () => {

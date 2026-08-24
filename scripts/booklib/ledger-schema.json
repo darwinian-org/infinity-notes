@@ -36,6 +36,7 @@
       }
     },
     "approval": {
+      "description": "A pending record is a truthful pause; only a complete approved human record satisfies an accepted or approved milestone boundary.",
       "type": "object",
       "additionalProperties": false,
       "required": ["status", "reviewer", "reviewed_at", "rationale"],

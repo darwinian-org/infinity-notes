@@ -1137,3 +1137,37 @@ test("default validation is read-only and explicit report output is deterministi
   assert.equal(readFileSync(reportPath, "utf8"), released.stdout);
   assert.equal(JSON.parse(released.stdout).status, "passed");
 });
+
+test("stage-local mapped validation ignores downstream absence but catches mapping defects", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, {recursive: true, force: true}));
+  for (const name of ["claim-ledger.json", "thread-skeleton.json", "book-profile.json", "book-config.json", "visual-inventory.json", "validation-report.json"]) {
+    rmSync(join(f.build, name), {force: true});
+  }
+  rmSync(join(f.build, "sections"), {recursive: true, force: true});
+  rmSync(join(f.book, "notes"), {recursive: true, force: true});
+
+  const mapped = spawnSync(process.execPath, [CLI.pathname, "--book", f.book, "--through", "mapped"], {encoding: "utf8"});
+  assert.equal(mapped.status, 0, mapped.stderr);
+  assert.equal(JSON.parse(mapped.stdout).mode, "through:mapped");
+  assert.doesNotMatch(mapped.stderr, /claim-ledger|thread-skeleton|book-config|sections|notes/iu);
+
+  const sourceMap = f.read("source-unit-map.json");
+  sourceMap.units.shift();
+  f.write("source-unit-map.json", sourceMap);
+  const invalid = spawnSync(process.execPath, [CLI.pathname, "--book", f.book, "--through", "mapped"], {encoding: "utf8"});
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /source-unit-map\.json: missing source unit/iu);
+});
+
+test("stage-local argument parsing rejects ambiguous or unsupported modes", () => {
+  for (const args of [
+    ["--book", "/tmp/book", "--release", "--through", "mapped"],
+    ["--book", "/tmp/book", "--through", "mapped", "--through", "mapped"],
+    ["--book", "/tmp/book", "--through", "invented"],
+  ]) {
+    const result = spawnSync(process.execPath, [CLI.pathname, ...args], {encoding: "utf8"});
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /through|incompatible|duplicate|unknown/iu);
+  }
+});
