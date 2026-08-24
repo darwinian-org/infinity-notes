@@ -154,6 +154,7 @@ describe("dashboard renderer", () => {
     expect(html).toContain("29-book cohort");
     expect(html).toContain("data-generated-at=\"2026-08-23T12:00:00.000Z\"");
     expect(html).not.toContain("cache age: 0min");
+    expect(html).not.toMatch(/[ \t]+$/mu);
     // No unreplaced placeholders
     expect(html).not.toMatch(/__[A-Z0-9]+__/);
   });

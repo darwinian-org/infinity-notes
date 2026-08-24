@@ -35,11 +35,13 @@ function milestoneBar(counts: Record<string, number>): string {
 
 function workCard(item: WorkItem): string {
   const priority = PRIORITIES[item.priority] ?? PRIORITIES[8]!;
+  const finding = item.first_error
+    ? `\n    <p class="finding" title="${esc(item.first_error)}">${esc(item.first_error)}</p>`
+    : "";
   return `<article class="work-card" data-type="${item.type}" data-priority="${item.priority}" data-action="${item.action_status}" data-search="${esc(`${item.book} ${item.description}`.toLowerCase())}" style="--accent:${priority.color}">
     <header><span class="priority">${priority.label}</span><span class="type">${esc(item.type_label)}</span></header>
     <h3>${esc(item.description)}</h3>
-    <div class="state">${item.current_milestone ? `<span>draft <strong>${esc(item.current_milestone)}</strong></span>` : `<span>draft <strong>none</strong></span>`}${item.blocker_milestone ? `<span>next gate <strong>${esc(item.blocker_milestone)}</strong></span>` : ""}<span>action <strong>${esc(item.action_status)}</strong></span></div>
-    ${item.first_error ? `<p class="finding" title="${esc(item.first_error)}">${esc(item.first_error)}</p>` : ""}
+    <div class="state">${item.current_milestone ? `<span>draft <strong>${esc(item.current_milestone)}</strong></span>` : `<span>draft <strong>none</strong></span>`}${item.blocker_milestone ? `<span>next gate <strong>${esc(item.blocker_milestone)}</strong></span>` : ""}<span>action <strong>${esc(item.action_status)}</strong></span></div>${finding}
     <footer><div><small>Skill</small><code>${esc(item.skill)}</code></div><div><small>Verify · read-only</small><code>${esc(item.verify_command)}</code></div><div><small>Report</small><code>${esc(item.report_command)}</code></div></footer>
   </article>`;
 }
