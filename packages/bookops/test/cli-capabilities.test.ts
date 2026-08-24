@@ -83,7 +83,7 @@ describe("operator capability catalog", () => {
       const capabilities = JSON.parse(result.stdout);
       expect(capabilities.length).toBeGreaterThan(12);
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops runtime audit", cli_exposed: true}));
-      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops runtime audit", status: "code-ready", integration_tested: false}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops runtime audit", status: "operational", integration_tested: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops coordinator run", cli_exposed: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops review verify", cli_exposed: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops release reconcile", cli_exposed: true}));

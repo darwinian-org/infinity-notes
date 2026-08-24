@@ -13,12 +13,9 @@ import {assertBatchDispatchAuthorized, bindBatchAuthorization, recordBatchAuthor
 import {showCoordinatorOwnership} from "../../coordinator/ownership.ts";
 import {applyHistoryRepair, planHistoryRepair} from "../../migrations/repair-history.ts";
 import {runtimeChild} from "../../filesystem/paths.ts";
-import {runCoordinator} from "../../coordinator/run.ts";
-import {restoreCheckpoint} from "../../checkpoints/restore.ts";
 import {reconcilePublication, workerRemoteReleaseReader} from "../../integrations/release/client.ts";
 import {createReviewPacket} from "../../reviews/packets.ts";
 import {applyGapReviewDecision, recordReviewDecision, verifyReviewDecision} from "../../reviews/records.ts";
-import {scaffoldAuthoring} from "../../authoring/scaffold.ts";
 import {readCachedFleetScan} from "../../views/fleet-scan.ts";
 import {generateWorkQueue} from "../../views/work-queue.ts";
 import {buildReadyQueue, type SchedulerCandidate} from "../../coordinator/scheduler.ts";
@@ -466,10 +463,6 @@ const statusCommands: BookOpsCommand[] = [
 ];
 
 export const COMPOSED_COMMANDS: readonly BookOpsCommand[] = [runtimeCommand, migrateSupplement, ...statusCommands];
-
-// Retain the production implementations in the built artifact while their
-// fully effectful CLI adapters are completed in Tasks 6, 8, and 9.
-export const PRODUCTION_ENTRYPOINTS = {runCoordinator, restoreCheckpoint, reconcilePublication, scaffoldAuthoring, createReviewPacket, verifyReviewDecision};
 
 export async function dispatchComposedCommand(argv: string[], context: CommandContext): Promise<number | null> {
   const command = COMPOSED_COMMANDS.find((candidate) => candidate.family === argv[0]);
