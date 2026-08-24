@@ -51,10 +51,13 @@ export async function runProductionVerification(config: ProductionVerifyConfig, 
 
   const screenshots = JSON.parse(readFileSync(resolve(repoRoot, config.screenshot_evidence_path), "utf8")) as {
     screenshots?: Record<string, string>;
+    ui_assertions?: {shelf_label_sha256?: string; search_term_sha256s?: string[]};
   };
   const live = await collectLiveVerification({workerUrl: config.worker_url, frontendUrl: config.frontend_url,
     bookId: config.book_id, shelfLabel: config.shelf_label, representativeRoutes: config.representative_routes,
     requiredScreenshotRoutes: config.required_screenshot_routes, screenshotSha256s: screenshots.screenshots ?? {},
+    uiAssertions: {shelfLabelSha256: screenshots.ui_assertions?.shelf_label_sha256 ?? "",
+      searchTermSha256s: screenshots.ui_assertions?.search_term_sha256s ?? []},
     assetPaths: config.asset_paths, searchTerms: config.search_terms, chatPrompt: config.chat_prompt, fetcher});
   return {ok: true, stage: "complete", local_catalog_count: curation.inventory.catalogIds.length,
     live_catalog_count: liveIds.length, curation_sha256: curation.inventory.aggregateSha256,

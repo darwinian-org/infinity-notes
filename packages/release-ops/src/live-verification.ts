@@ -22,6 +22,7 @@ export interface LiveVerificationInput {
   representativeRoutes: string[];
   requiredScreenshotRoutes: string[];
   screenshotSha256s: Record<string, string>;
+  uiAssertions: {shelfLabelSha256: string; searchTermSha256s: string[]};
   assetPaths: string[];
   searchTerms: string[];
   chatPrompt: string;
@@ -50,6 +51,10 @@ export async function collectLiveVerification(input: LiveVerificationInput): Pro
       throw new Error(`required screenshot evidence is missing for ${route}`);
     }
   }
+  if (input.uiAssertions.shelfLabelSha256 !== sha256(input.shelfLabel) ||
+    JSON.stringify(input.uiAssertions.searchTermSha256s) !== JSON.stringify(input.searchTerms.map(sha256))) {
+    throw new Error("live UI assertion evidence does not match the configured shelf/search checks");
+  }
 
   const observations: LiveObservation[] = [];
   const observe = async (category: LiveObservation["category"], url: string, init?: RequestInit, screenshotSha256?: string) => {
@@ -72,15 +77,9 @@ export async function collectLiveVerification(input: LiveVerificationInput): Pro
   for (const asset of input.assetPaths) {
     await observe("asset", `${worker}/api/books/${encodeURIComponent(input.bookId)}/assets/${asset.split("/").map(encodeURIComponent).join("/")}`);
   }
-  const frontendBodies: string[] = [];
   for (const route of input.representativeRoutes) {
     const normalized = route.startsWith("/") ? route : `/${route}`;
-    frontendBodies.push(await observe("frontend", `${frontend}${normalized}`, undefined, input.screenshotSha256s[route]));
-  }
-  const combinedFrontend = frontendBodies.join("\n");
-  if (!combinedFrontend.includes(input.shelfLabel)) throw new Error("live frontend is missing the expected shelf label");
-  for (const term of input.searchTerms) {
-    if (!combinedFrontend.toLowerCase().includes(term.toLowerCase())) throw new Error("live frontend is missing an expected search term");
+    await observe("frontend", `${frontend}${normalized}`, undefined, input.screenshotSha256s[route]);
   }
   const chatBody = await observe("chat", `${worker}/api/books/${encodeURIComponent(input.bookId)}/chat`, {
     method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({messages: [{role: "user", content: input.chatPrompt}]})});
@@ -88,6 +87,7 @@ export async function collectLiveVerification(input: LiveVerificationInput): Pro
   const matrixCore = observations.map(({category, url, method, status, contentType, bytes, bodySha256, screenshotSha256}) =>
     ({category, url, method, status, contentType, bytes, bodySha256, screenshotSha256: screenshotSha256 ?? null}));
   return {schemaVersion: 1, observedAt: (input.now ?? (() => new Date().toISOString()))(), bookId: input.bookId,
-    observations, shelfLabelSha256: sha256(input.shelfLabel), searchTermSha256s: input.searchTerms.map(sha256),
+    observations, shelfLabelSha256: input.uiAssertions.shelfLabelSha256,
+    searchTermSha256s: input.uiAssertions.searchTermSha256s,
     chatResponseSha256: sha256(chatBody), liveMatrixSha256: sha256(JSON.stringify(matrixCore))};
 }

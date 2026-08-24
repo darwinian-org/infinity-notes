@@ -148,6 +148,11 @@ pnpm bookops review packet --book examples/<book-id> \
   --artifacts <comma-separated-artifact-paths>
 pnpm bookops review verify --book examples/<book-id> \
   --packet <packet.json> --decision <human-decision.json>
+pnpm bookops review record --book examples/<book-id> \
+  --packet <packet.json> --decision <human-decision.json> \
+  --out examples/<book-id>/book-build/reviews/<review-id>.json --apply
+pnpm bookops review apply-gap --book examples/<book-id> \
+  --packet <packet.json> --decision <human-decision.json> --apply
 ```
 
 ## Immutable publication
@@ -177,6 +182,14 @@ pnpm release-ops verify-pages --worker <worker-url> --input <reviewed-pages-evid
 pnpm release-ops verify-live --worker <worker-url> --input <reviewed-live-evidence.json>
 pnpm release-ops close --worker <worker-url> --input <new-plan.json>
 ```
+
+For a canonical workspace, the reviewed plan input may name `book_root`,
+`book_id`, `release_id`, `release_type`, and the inactive `target_prefix`.
+Planning derives the exact public notes, previews, hydrated notes, search index,
+layer catalog, and approved assets through the shared builder. Its no-clobber
+output includes `book_id`, exact `files`, `plan`, `lock`, and activation
+`pointer`, so that same reviewed plan file is accepted by `begin`, `apply`,
+`verify-target`, `activate`, and `close`. Private `notes/source` is excluded.
 
 Planning observes the active pointer, live catalog, and empty inactive target
 without locking. `begin` rechecks drift, persists the plan, then acquires the

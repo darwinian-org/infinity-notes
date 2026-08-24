@@ -1,0 +1,30 @@
+{
+  "repo_root": "<clean-reviewed-i332-worktree>",
+  "worker_url": "https://infinity-notes-api.dev-726.workers.dev",
+  "frontend_url": "https://ohmybeliefs.com",
+  "reviewed_commit_sha": "<full-reviewed-commit-sha>",
+  "book_id": "why-we-sleep",
+  "shelf_label": "How Do We Cultivate Human Potential?",
+  "representative_routes": [
+    "/",
+    "/books/why-we-sleep",
+    "/books/why-we-sleep/Welcome",
+    "/books/why-we-sleep/threads/Sleep%20Is%20the%20Foundation%20of%20Health%2C%20Not%20a%20Luxury"
+  ],
+  "required_screenshot_routes": [
+    "/",
+    "/books/why-we-sleep",
+    "/books/why-we-sleep/Welcome",
+    "/books/why-we-sleep/threads/Sleep%20Is%20the%20Foundation%20of%20Health%2C%20Not%20a%20Luxury"
+  ],
+  "asset_paths": [
+    "cover.jpg"
+  ],
+  "search_terms": [
+    "Why We Sleep",
+    "Matthew Walker"
+  ],
+  "chat_prompt": "Explain one central claim about why sleep matters and cite the most relevant note.",
+  "screenshot_evidence_path": "<new-screenshot-evidence.json>",
+  "catalog_decisions_path": "<reviewed-owner-decisions.json>"
+}

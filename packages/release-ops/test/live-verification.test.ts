@@ -20,6 +20,8 @@ describe("live verification", () => {
       shelfLabel: "How Do We Understand?", representativeRoutes: ["/", "/books/book-a"],
       requiredScreenshotRoutes: ["/", "/books/book-a"],
       screenshotSha256s: {"/": "a".repeat(64), "/books/book-a": "b".repeat(64)},
+      uiAssertions: {shelfLabelSha256: "d1cbab4090b950f5f5168870996f30a7fb241091f9d0cf2627056891ce01dabd",
+        searchTermSha256s: ["09881f6ed93360a2f6ad81f435a8ca51ca4575d0f954f197ff8f7d16c6565562"]},
       assetPaths: ["cover.png"], searchTerms: ["needle"], chatPrompt: "SECRET CHAT PROMPT",
       now: () => "2026-08-23T00:00:00.000Z", fetcher,
     });
@@ -35,7 +37,8 @@ describe("live verification", () => {
   it("fails closed when required visual evidence is absent", async () => {
     await expect(collectLiveVerification({workerUrl: "https://worker.test", frontendUrl: "https://pages.test",
       bookId: "book-a", shelfLabel: "Shelf", representativeRoutes: ["/"], requiredScreenshotRoutes: ["/"],
-      screenshotSha256s: {}, assetPaths: [], searchTerms: [], chatPrompt: "question", fetcher: async () => response("ok")}))
+      screenshotSha256s: {}, uiAssertions: {shelfLabelSha256: "", searchTermSha256s: []},
+      assetPaths: [], searchTerms: [], chatPrompt: "question", fetcher: async () => response("ok")}))
       .rejects.toThrow(/screenshot/i);
   });
 });

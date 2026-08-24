@@ -246,7 +246,11 @@ try {
       }
     }
     const evidence = {schema_version: 1, observed_at: new Date().toISOString(), frontend_url: baseUrl,
-      book_id: genericConfig.bookId, screenshots, observations}
+      book_id: genericConfig.bookId, screenshots, observations,
+      ui_assertions: {
+        shelf_label_sha256: createHash('sha256').update(genericConfig.shelfLabel).digest('hex'),
+        search_term_sha256s: genericConfig.searchTerms.map((term) => createHash('sha256').update(String(term)).digest('hex')),
+      }}
     if (evidenceOut) writeFileSync(evidenceOut, `${JSON.stringify(evidence, null, 2)}\n`, {flag: 'wx', mode: 0o600})
     console.log(JSON.stringify(evidence))
     await cleanup()

@@ -4,6 +4,7 @@ import {readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {reconcileLiveCatalog, validateCuration, type LiveCatalogDecision} from "./curation.ts";
 import {planSha256For, type InventoryEntry} from "./artifact-builder.ts";
+import {materializeWorkspaceReleaseInput} from "./workspace-builder.ts";
 
 const COMMANDS = ["plan", "begin", "apply", "verify-target", "activate", "verify-pages", "verify-live", "close", "rollback", "abort-before-apply", "status", "curation"];
 
@@ -107,13 +108,18 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   const input = JSON.parse(readFileSync(resolve(inputPath), "utf8"));
   let report: unknown;
   if (command === "plan") {
+    const reviewedInput = Array.isArray(input.entries)
+      ? input
+      : materializeWorkspaceReleaseInput(input);
     const [active, catalog, inventory] = await Promise.all([
-      client.activeObservation(), client.catalog(), client.inventory(input.target_prefix),
+      client.activeObservation(), client.catalog(), client.inventory(reviewedInput.target_prefix),
     ]);
     if (!active.etag) throw new Error("Worker did not expose the active pointer etag");
-    report = buildRemoteAwarePlan(input, {pointer: active.pointer, pointerEtag: active.etag,
+    const planned = buildRemoteAwarePlan(reviewedInput, {pointer: active.pointer, pointerEtag: active.etag,
       liveCatalogIds: (catalog.books ?? []).map((book: {id: string}) => book.id),
       targetInventoryCount: (inventory.entries ?? []).length, recordedAt: new Date().toISOString()});
+    report = {...planned, book_id: reviewedInput.book_id,
+      ...(Array.isArray(reviewedInput.files) ? {files: reviewedInput.files} : {})};
   } else if (command === "apply") {
     if (typeof input.book_id !== "string" || !input.lock || !Array.isArray(input.files)) {
       throw new Error("apply input requires book_id, lock, and files");

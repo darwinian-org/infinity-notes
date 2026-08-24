@@ -1,0 +1,20 @@
+{
+  "frontendUrl": "https://ohmybeliefs.com",
+  "bookId": "why-we-sleep",
+  "shelfLabel": "How Do We Cultivate Human Potential?",
+  "representativeRoutes": [
+    "/",
+    "/books/why-we-sleep",
+    "/books/why-we-sleep/Welcome",
+    "/books/why-we-sleep/threads/Sleep%20Is%20the%20Foundation%20of%20Health%2C%20Not%20a%20Luxury"
+  ],
+  "searchTerms": [
+    "Why We Sleep",
+    "Matthew Walker"
+  ],
+  "widths": [
+    320,
+    390,
+    430
+  ]
+}

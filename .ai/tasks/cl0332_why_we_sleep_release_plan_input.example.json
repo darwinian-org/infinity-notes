@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "release_id": "i332-why-we-sleep-replacement-001",
+  "release_type": "replacement",
+  "book_id": "why-we-sleep",
+  "book_root": "<canonical-private-why-we-sleep-workspace>",
+  "target_prefix": "infinity-notes/releases/i332-why-we-sleep-replacement-001/books"
+}
