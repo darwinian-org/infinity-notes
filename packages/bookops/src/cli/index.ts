@@ -292,6 +292,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           }
           assertMutationRuntime(context);
           const coordinatorInstanceId = flag("--coordinator") ?? "coord-cli";
+          const canonicalRepositoryRoot = resolve(flag("--canonical-repository") ?? repositoryRoot);
           const inspector = (await import("../integrations/process-inspector.ts")).osProcessInspector();
           const {acquireCoordinatorOwnership, releaseCoordinatorOwnership} = await import("../coordinator/ownership.ts");
           acquireCoordinatorOwnership({
@@ -310,12 +311,12 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           });
           try {
             const report = adoptBaseline({
-              runtimeRoot, repositoryRoot,
-              presentationId, workspaceRoot: resolve(workspaceRoot),
+              runtimeRoot, repositoryRoot: canonicalRepositoryRoot,
+              presentationId, workspaceRoot,
               coordinatorInstanceId,
               batchId: flag("--batch") ?? "migration-baseline",
               inspector,
-              runner: deriveMilestoneRunner(repositoryRoot),
+              runner: deriveMilestoneRunner(canonicalRepositoryRoot),
               now: () => new Date(),
             });
             process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

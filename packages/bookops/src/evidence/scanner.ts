@@ -24,6 +24,7 @@ export function deriveMilestoneRunner(repositoryRoot: string): ScanRunner {
   return ({book, release}) => {
     const result = spawnSync(process.execPath, [script, ...(release ? ["--release"] : []), "--json", book], {
       encoding: "utf8",
+      cwd: repositoryRoot,
     });
     if (result.status === 2 || !result.stdout.trim()) {
       return {report: null, failed: true, detail: result.stderr.trim() || "derive-milestone produced no report"};

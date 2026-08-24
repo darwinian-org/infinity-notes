@@ -100,7 +100,8 @@ Only after registration, verify one existing baseline:
 ```bash
 pnpm bookops migrate adopt --presentation <book-id> \
   --workspace examples/<book-id> --batch <batch-id> \
-  --coordinator <coordinator-id> --apply
+  --coordinator <coordinator-id> \
+  --canonical-repository <canonical-repository-root> --apply
 ```
 
 Repairs quarantine or supersede history; they do not delete it or renumber
