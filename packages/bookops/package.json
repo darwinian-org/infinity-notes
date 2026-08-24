@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Private file-backed BookOps control plane and foreground coordinator for Infinity Notes.",
   "scripts": {
-    "build": "tsup src/cli/index.ts --format esm --dts --clean",
+    "build": "tsup --config tsup.config.ts",
     "bookops": "node dist/index.js",
+    "views": "node dist/generate.js",
     "pretest": "pnpm build",
     "test": "vitest run"
   },

@@ -34,6 +34,7 @@ export interface WorkItem {
   verify_command: string;
   report_command: string;
   dependencies: string[];
+  action_status: "ready" | "human-gated" | "blocked";
 }
 
 export interface WorkQueue {
@@ -103,6 +104,7 @@ function makeWorkItem(
     verify_command: `node scripts/booklib/derive-milestone.mjs ${workspaceRoot}`,
     report_command: `pnpm bookops scan ${workspaceRoot}`,
     dependencies: [],
+    action_status: "ready",
     ...extra,
   };
 }
@@ -143,10 +145,14 @@ export function generateWorkQueue({
     const { book, milestone, blockerMilestone, blockerErrors } = fleetBook;
 
     // W6: Deploy to production (release-eligible but not deployed)
-    if (milestone === "release-eligible") {
+    if (fleetBook.releaseMilestone === "release-eligible" || milestone === "release-eligible") {
       items.push(makeWorkItem("W6", 1, book,
         `Deploy ${book} to production through the immutable release protocol`,
-        fleetBook));
+        fleetBook, {
+          current_milestone: "release-eligible",
+          verify_command: `node scripts/booklib/derive-milestone.mjs --release ${fleetBook.workspaceRoot}`,
+          action_status: "human-gated",
+        }));
       continue;
     }
 
@@ -198,9 +204,11 @@ export function generateWorkQueue({
     // without a runtime the book isn't expected to be registered)
     if (registeredBooks.size > 0 && !registeredBooks.has(book) && fleetBook.hasManifest) {
       items.push(makeWorkItem("W5", 7, book,
-        `Register ${book} in BookOps and adopt its baseline`,
+        `Register ${book} through a reviewed successor migration before baseline adoption`,
         fleetBook, {
-          verify_command: `pnpm bookops migrate adopt --presentation ${book} --workspace ${fleetBook.workspaceRoot} --apply`,
+          verify_command: `pnpm bookops scan ${fleetBook.workspaceRoot}`,
+          report_command: "pnpm bookops status --json",
+          action_status: "blocked",
         }));
       continue;
     }

@@ -1,262 +1,80 @@
-// Dashboard HTML renderer: reads the fleet scan and work queue, produces
-// an actionable board that any AI worker can read to discover pending
-// tasks, understand what to do, and verify completion. The dashboard is
-// always regenerable — it stores nothing, computes everything.
-import { writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
-import type { FleetScanResult } from "./fleet-scan.ts";
-import type { WorkQueue, WorkItem } from "./work-queue.ts";
+import {mkdirSync, writeFileSync} from "node:fs";
+import {join} from "node:path";
+import type {FleetScanResult} from "./fleet-scan.ts";
+import type {WorkItem, WorkQueue} from "./work-queue.ts";
 
-const PRIORITY_LABELS: Record<number, {label: string; color: string}> = {
-  1: {label: "P1 · Deploy", color: "var(--validated)"},
-  2: {label: "P2 · Near-release", color: "var(--primary)"},
-  3: {label: "P3 · High", color: "var(--secondary)"},
-  4: {label: "P4 · Medium", color: "var(--evidence)"},
-  5: {label: "P5 · Low", color: "var(--ink-3)"},
-  6: {label: "P6 · Migration", color: "var(--alternative)"},
-  7: {label: "P7 · Onboarding", color: "var(--shared)"},
-  8: {label: "P8 · Investigate", color: "var(--critical)"},
+export interface DashboardRuntimeSummary {
+  registeredPresentations: number;
+  blockerRecords: number;
+  unsettledAttempts: number;
+  cohortSize: number;
+  cohortRegistered: number;
+  cohortMappingBlocked: number;
+}
+
+const PRIORITIES: Record<number, {label: string; color: string}> = {
+  1: {label: "P1 · Release", color: "var(--green)"}, 2: {label: "P2 · Near release", color: "var(--mint)"},
+  3: {label: "P3 · High", color: "var(--blue)"}, 4: {label: "P4 · Medium", color: "var(--amber)"},
+  5: {label: "P5 · Review", color: "var(--muted)"}, 6: {label: "P6 · Migration", color: "var(--orange)"},
+  7: {label: "P7 · Onboarding", color: "var(--violet)"}, 8: {label: "P8 · Investigate", color: "var(--red)"},
 };
 
-function esc(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+function esc(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function milestoneBar(counts: Record<string, number>): string {
-  const order = [
-    "release-eligible",
-    "private-authoring-complete",
-    "decoder-accepted",
-    "rendered",
-    "sections-authored",
-    "graph-approved",
-    "gap-accepted",
-    "mapped",
-    "null",
-  ];
-  const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
-  const colors: Record<string, string> = {
-    "release-eligible": "var(--validated)",
-    "private-authoring-complete": "var(--primary)",
-    "decoder-accepted": "var(--primary)",
-    "rendered": "var(--secondary)",
-    "sections-authored": "var(--secondary)",
-    "graph-approved": "var(--secondary)",
-    "gap-accepted": "var(--evidence)",
-    "mapped": "var(--evidence)",
-    "null": "var(--critical)",
-  };
-  const segments = order
-    .filter((m) => counts[m] > 0)
-    .map((m) => {
-      const pct = ((counts[m] / total) * 100).toFixed(1);
-      const color = colors[m] ?? "var(--ink-3)";
-      const label = m === "null" ? "blocked" : m.replace(/-/g, " ");
-      return `<div class="bar-seg" style="width:${pct}%;background:${color}" title="${esc(label)}: ${counts[m]}"></div>`;
-    })
-    .join("");
-  const legend = order
-    .filter((m) => counts[m] > 0)
-    .map((m) => {
-      const color = colors[m] ?? "var(--ink-3)";
-      const label = m === "null" ? "blocked" : m.replace(/-/g, " ");
-      return `<span class="legend-item"><i style="background:${color}"></i>${esc(label)} (${counts[m]})</span>`;
-    })
-    .join("");
+  const order = ["release-eligible", "private-authoring-complete", "decoder-accepted", "rendered", "sections-authored", "graph-approved", "gap-accepted", "mapped", "null"];
+  const colors: Record<string, string> = {"release-eligible": "var(--green)", "private-authoring-complete": "var(--mint)", "decoder-accepted": "var(--mint)", rendered: "var(--blue)", "sections-authored": "var(--blue)", "graph-approved": "var(--violet)", "gap-accepted": "var(--amber)", mapped: "var(--amber)", null: "var(--red)"};
+  const total = Object.values(counts).reduce((sum, count) => sum + count, 0) || 1;
+  const present = order.filter((name) => (counts[name] ?? 0) > 0);
+  const segments = present.map((name) => `<i style="width:${((counts[name]! / total) * 100).toFixed(1)}%;background:${colors[name]}" title="${esc(name === "null" ? "no milestone" : name)}: ${counts[name]}"></i>`).join("");
+  const legend = present.map((name) => `<span><b style="background:${colors[name]}"></b>${esc(name === "null" ? "no milestone" : name.replace(/-/g, " "))} <strong>${counts[name]}</strong></span>`).join("");
   return `<div class="milestone-bar">${segments}</div><div class="milestone-legend">${legend}</div>`;
 }
 
 function workCard(item: WorkItem): string {
-  const priorityInfo = PRIORITY_LABELS[item.priority] ?? PRIORITY_LABELS[8]!;
-  const typeColor =
-    item.type === "W6" ? "var(--validated-soft)" :
-    item.type === "W1" && item.priority <= 4 ? "var(--primary-soft)" :
-    item.type === "W3" || item.type === "W4" ? "var(--alternative-soft)" :
-    "var(--card-2)";
-  return `
-<article class="work-card" style="border-left:3px solid ${priorityInfo.color}">
-  <div class="work-card-head">
-    <span class="work-priority" style="color:${priorityInfo.color}">${priorityInfo.label}</span>
-    <span class="work-type">${item.type_label}</span>
-  </div>
-  <h4 class="work-title">${esc(item.description)}</h4>
-  <div class="work-state">
-    ${item.current_milestone ? `<span class="work-milestone">milestone: ${esc(item.current_milestone)}</span>` : ""}
-    ${item.blocker_milestone ? `<span class="work-blocker">blocked at: ${esc(item.blocker_milestone)}</span>` : ""}
-  </div>
-  ${item.first_error ? `<p class="work-error">${esc(item.first_error)}</p>` : ""}
-  <div class="work-actions">
-    <div class="work-skill">
-      <span class="work-label">Skill</span>
-      <code>${esc(item.skill)}</code>
-    </div>
-    <div class="work-commands">
-      <div class="work-cmd">
-        <span class="work-label">Verify</span>
-        <code>${esc(item.verify_command)}</code>
-      </div>
-      <div class="work-cmd">
-        <span class="work-label">Report</span>
-        <code>${esc(item.report_command)}</code>
-      </div>
-    </div>
-  </div>
-</article>`;
+  const priority = PRIORITIES[item.priority] ?? PRIORITIES[8]!;
+  return `<article class="work-card" data-type="${item.type}" data-priority="${item.priority}" data-action="${item.action_status}" data-search="${esc(`${item.book} ${item.description}`.toLowerCase())}" style="--accent:${priority.color}">
+    <header><span class="priority">${priority.label}</span><span class="type">${esc(item.type_label)}</span></header>
+    <h3>${esc(item.description)}</h3>
+    <div class="state">${item.current_milestone ? `<span>draft <strong>${esc(item.current_milestone)}</strong></span>` : `<span>draft <strong>none</strong></span>`}${item.blocker_milestone ? `<span>next gate <strong>${esc(item.blocker_milestone)}</strong></span>` : ""}<span>action <strong>${esc(item.action_status)}</strong></span></div>
+    ${item.first_error ? `<p class="finding" title="${esc(item.first_error)}">${esc(item.first_error)}</p>` : ""}
+    <footer><div><small>Skill</small><code>${esc(item.skill)}</code></div><div><small>Verify · read-only</small><code>${esc(item.verify_command)}</code></div><div><small>Report</small><code>${esc(item.report_command)}</code></div></footer>
+  </article>`;
 }
 
-export function renderDashboard({
-  fleetScan,
-  workQueue,
-}: {
+export function renderDashboard({fleetScan, workQueue, generatedAt = new Date().toISOString(), runtimeSummary}: {
   fleetScan: FleetScanResult;
   workQueue: WorkQueue;
+  generatedAt?: string;
+  runtimeSummary?: DashboardRuntimeSummary;
 }): string {
-  const totalBooks = fleetScan.total_books;
-  const totalItems = workQueue.total_items;
-  const releaseEligible = fleetScan.milestone_counts["release-eligible"] ?? 0;
-  const pacBooks = fleetScan.milestone_counts["private-authoring-complete"] ?? 0;
-  const blocked = fleetScan.milestone_counts["null"] ?? fleetScan.milestone_counts["null" as string] ?? 0;
-  const scanAge = new Date().getTime() - new Date(fleetScan.scanned_at).getTime();
-  const scanAgeMin = Math.round(scanAge / 60000);
-
+  const releaseEligible = fleetScan.books.filter((book) => book.releaseMilestone === "release-eligible" || book.milestone === "release-eligible").length;
+  const noMilestone = fleetScan.books.filter((book) => book.milestone === null).length;
+  const blockedAtNextGate = fleetScan.books.filter((book) => book.blockerMilestone !== null).length;
+  const scanAgeMinutes = Math.max(0, Math.floor((Date.parse(generatedAt) - Date.parse(fleetScan.scanned_at)) / 60_000));
+  const stale = scanAgeMinutes > 60;
   const cards = workQueue.items.map(workCard).join("\n");
+  const runtime = runtimeSummary ?? {registeredPresentations: 0, blockerRecords: 0, unsettledAttempts: 0, cohortSize: 0, cohortRegistered: 0, cohortMappingBlocked: 0};
 
   return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>BookOps Dashboard — Work Queue</title>
+<html lang="en" data-generated-at="${esc(generatedAt)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BookOps Control Room — Work Queue Dashboard</title>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500,600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap");
-
-:root {
-  --paper:#f4efe6; --card:#fbf8f1; --card-2:#f6f1e7;
-  --ink:#1c1813; --ink-2:#5f574a; --ink-3:#887d6e; --muted:#72695d;
-  --hair:#ddd3c1; --hair-strong:#c8bca7;
-  --primary:#1f6f6b; --primary-soft:#e1efeb;
-  --secondary:#3b4b8a; --secondary-soft:#e5e8f4;
-  --alternative:#a34a32; --alternative-soft:#f3e2d8;
-  --shared:#654d9b; --shared-soft:#ebe5f4;
-  --evidence:#9a6c16; --evidence-soft:#fff3d6;
-  --critical:#b23a36; --critical-soft:#f7e3e2;
-  --validated:#2f7d55; --validated-soft:#e6f0e6;
-  --sans:"Inter",ui-sans-serif,system-ui,sans-serif;
-  --display:"Manrope",ui-sans-serif,system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper:#17140f; --card:#211d16; --card-2:#1a1711;
-    --ink:#f2ece0; --ink-2:#c3b8a5; --ink-3:#9b9081; --muted:#a3988a;
-    --hair:#3a332a; --hair-strong:#524939;
-    --primary:#6fc9c0; --primary-soft:#173330;
-    --secondary:#93a4e8; --secondary-soft:#1c2140;
-    --alternative:#e2937a; --alternative-soft:#3a231a;
-    --shared:#b39ce4; --shared-soft:#2a2140;
-    --evidence:#dcae52; --evidence-soft:#362a12;
-    --critical:#e8837e; --critical-soft:#3a1e1d;
-    --validated:#78c496; --validated-soft:#18301f;
-  }
+:root{--paper:#f1eee5;--card:#faf8f1;--ink:#18211e;--muted:#68736e;--line:#cfd4cb;--green:#287a54;--mint:#267d72;--blue:#416b91;--amber:#9a6a17;--orange:#aa573d;--violet:#675493;--red:#ae403b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Avenir,"Avenir Next",Segoe UI,sans-serif;--serif:Iowan Old Style,Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}.shell{width:min(1420px,calc(100% - 36px));margin:auto}.mast{padding:42px 0 26px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:30px}.eyebrow,.section-label{font:700 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}h1{font:500 clamp(40px,6vw,72px)/.98 var(--serif);letter-spacing:-.045em;margin:10px 0 14px}.lede{font:16px/1.55 var(--serif);color:var(--muted);max-width:700px;margin:0}.freshness{align-self:end;border:1px solid var(--line);background:var(--card);padding:14px 16px;min-width:280px;font:11px/1.7 var(--mono)}.freshness strong{display:block}.freshness.stale{border-color:var(--red);box-shadow:inset 4px 0 var(--red)}.notice{margin:18px 0 0;border:1px solid var(--red);background:#f4e3df;padding:12px 14px;font:12px var(--mono)}.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}.metric{background:var(--card);padding:16px;min-height:86px}.metric span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.metric strong{font:500 30px var(--serif)}.split{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin:20px 0 30px}.panel{background:var(--card);border:1px solid var(--line);padding:18px}.panel h2{font:500 26px var(--serif);margin:5px 0 15px}.milestone-bar{height:14px;display:flex;background:#e2e3dc;border:1px solid var(--line)}.milestone-bar i{display:block}.milestone-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.milestone-legend span{font:10px var(--mono);color:var(--muted)}.milestone-legend b{display:inline-block;width:8px;height:8px;margin-right:5px}.milestone-legend strong{color:var(--ink)}.cohort-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}.cohort-grid div{background:var(--paper);padding:13px}.cohort-grid strong{display:block;font:500 24px var(--serif)}.cohort-grid span{font:9px var(--mono);text-transform:uppercase;color:var(--muted)}.queue{padding-bottom:45px}.queue-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px}.queue h2{font:500 30px var(--serif);margin:5px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--line);background:var(--card);padding:9px 10px;color:var(--ink);font:11px var(--mono)}.queue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px}.work-card{border:1px solid var(--line);border-top:4px solid var(--accent);background:var(--card);padding:15px;min-width:0}.work-card[hidden]{display:none}.work-card header{display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}.priority{color:var(--accent)}.type{color:var(--muted)}.work-card h3{font:600 14px/1.4 var(--sans);margin:12px 0}.state{display:flex;gap:6px;flex-wrap:wrap}.state span{border:1px solid var(--line);padding:4px 6px;font:9px var(--mono);color:var(--muted)}.state strong{color:var(--ink)}.finding{font:10px/1.45 var(--mono);background:#f3e5e2;color:#873a34;padding:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.work-card footer{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:8px}.work-card footer div{min-width:0}.work-card small{display:block;font:8px var(--mono);text-transform:uppercase;color:var(--muted);margin-bottom:2px}.work-card code{display:block;overflow:auto;font:10px/1.5 var(--mono);white-space:nowrap}.provenance{border-top:1px solid var(--line);padding:20px 0 35px;font:10px/1.6 var(--mono);color:var(--muted)}
+@media(max-width:900px){.mast{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}.queue-head{align-items:stretch;flex-direction:column}.filters{display:grid;grid-template-columns:1fr 1fr}.shell{width:min(100% - 24px,1420px)}}@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.queue-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}}
+</style></head><body>
+<header class="shell mast"><div><span class="eyebrow">Infinity Notes · Private operations · Current evidence</span><h1>BookOps Control Room</h1><p class="lede">A truthful operating view of canonical workspaces, release-mode readiness, private runtime health, and the next safe action for each book.</p>${stale ? `<div class="notice" role="alert">Snapshot is stale. Refresh the fleet scan before acting; do not trust frozen cache-age labels.</div>` : ""}</div><aside class="freshness ${stale ? "stale" : "current"}"><span>Generated</span><strong>${esc(generatedAt)}</strong><span>Canonical scan</span><strong>${esc(fleetScan.scanned_at)}</strong><span>Age at generation</span><strong>${scanAgeMinutes} minutes · ${stale ? "STALE" : "CURRENT"}</strong></aside></header>
+<main class="shell"><section class="metrics" aria-label="Fleet and runtime metrics"><div class="metric"><span>Workspaces</span><strong>${fleetScan.total_books}</strong></div><div class="metric"><span>Release eligible</span><strong>${releaseEligible}</strong></div><div class="metric"><span>No milestone</span><strong>${noMilestone}</strong></div><div class="metric"><span>Blocked at next gate</span><strong>${blockedAtNextGate}</strong></div><div class="metric"><span>Runtime blockers</span><strong>${runtime.blockerRecords}</strong></div><div class="metric"><span>Unsettled attempts</span><strong>${runtime.unsettledAttempts}</strong></div></section>
+<section class="split"><article class="panel"><span class="section-label">Draft milestone distribution</span><h2>Where the fleet has arrived</h2>${milestoneBar(fleetScan.milestone_counts)}</article><article class="panel"><span class="section-label">29-book cohort</span><h2>Political philosophy intake</h2><div class="cohort-grid"><div><strong>${runtime.cohortSize}</strong><span>Cohort</span></div><div><strong>${runtime.cohortRegistered}</strong><span>Registered</span></div><div><strong>${runtime.cohortMappingBlocked}</strong><span>Mapping blocked</span></div></div><p class="lede">Registration requires a reviewed successor migration. Adoption is never presented as registration.</p></article></section>
+<section class="queue"><div class="queue-head"><div><span class="section-label">One synthesized next action per workspace</span><h2>Work queue · <span id="visible-count">${workQueue.total_items}</span> / ${workQueue.total_items}</h2></div><div class="filters"><input id="search" type="search" placeholder="Search books" aria-label="Search books"><select id="type-filter" aria-label="Filter work type"><option value="all">All work types</option>${Object.keys(workQueue.by_type).sort().map((type) => `<option value="${esc(type)}">${esc(type)} · ${workQueue.by_type[type]}</option>`).join("")}</select><select id="action-filter" aria-label="Filter action status"><option value="all">All action states</option><option value="ready">Ready</option><option value="human-gated">Human gated</option><option value="blocked">Blocked</option></select></div></div><div class="queue-grid" id="queue-grid">${cards}</div></section></main>
+<footer class="shell provenance">Generated projection; not an authority. Editorial truth: canonical workspaces + <code>derive-milestone.mjs</code>. Operational truth: private BookOps registry, attempts, blockers, leases, and observations. Refresh explicitly with <code>pnpm bookops fleet scan --refresh</code>, then regenerate this view.</footer>
+<script>(()=>{const cards=[...document.querySelectorAll(".work-card")],search=document.getElementById("search"),type=document.getElementById("type-filter"),action=document.getElementById("action-filter"),count=document.getElementById("visible-count");function filter(){const q=search.value.trim().toLowerCase();let visible=0;for(const card of cards){const show=(!q||card.dataset.search.includes(q))&&(type.value==="all"||card.dataset.type===type.value)&&(action.value==="all"||card.dataset.action===action.value);card.hidden=!show;if(show)visible++;}count.textContent=String(visible)}for(const control of [search,type,action])control.addEventListener("input",filter)})();</script>
+</body></html>`;
 }
 
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
-.wrap{width:min(100% - 40px,1220px);margin-inline:auto}
-code{font-family:var(--mono);font-size:.82em;background:var(--card-2);border:1px solid var(--hair);border-radius:4px;padding:.06em .34em;white-space:nowrap;overflow-x:auto;display:inline-block;max-width:100%}
-
-.mast{padding:48px 0 24px;border-bottom:1px solid var(--hair)}
-.kicker{font-family:var(--sans);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-h1{font-family:var(--display);font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1;margin:0 0 10px;letter-spacing:-.015em}
-
-.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:24px 0 0}
-.fig{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:14px 12px}
-.fig-num{font-family:var(--display);font-size:28px;font-weight:800;line-height:1;margin:0 0 4px}
-.fig-label{font-family:var(--sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-
-.fleet{padding:32px 0;border-bottom:1px solid var(--hair)}
-.fleet h2{font-family:var(--display);font-size:18px;font-weight:700;margin:0 0 16px}
-.milestone-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--hair)}
-.bar-seg{transition:width .3s}
-.milestone-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--sans);font-size:11px;color:var(--ink-2)}
-.legend-item{display:inline-flex;align-items:center;gap:4px}
-.legend-item i{width:10px;height:10px;border-radius:2px;display:inline-block}
-
-.queue{padding:32px 0 40px}
-.queue h2{font-family:var(--display);font-size:18px;font-weight:700;margin:0 0 20px}
-.queue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
-.work-card{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:16px;box-shadow:0 1px 0 rgba(28,24,19,.04)}
-.work-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.work-priority{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em}
-.work-type{font-family:var(--sans);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:2px 8px;border-radius:99px;background:var(--card-2)}
-.work-title{font-family:var(--sans);font-size:14px;font-weight:600;margin:0 0 8px;line-height:1.35}
-.work-state{display:flex;gap:12px;font-family:var(--sans);font-size:11px;color:var(--ink-2);margin-bottom:6px}
-.work-milestone{color:var(--primary)}
-.work-blocker{color:var(--critical)}
-.work-error{font-family:var(--mono);font-size:11px;color:var(--critical);margin:0 0 10px;padding:6px 10px;background:var(--critical-soft);border-radius:4px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.work-actions{border-top:1px solid var(--hair);padding-top:10px}
-.work-label{font-family:var(--sans);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
-.work-skill{margin-bottom:8px}
-.work-commands{display:grid;gap:6px}
-
-footer{padding:24px 0 36px;border-top:1px solid var(--hair);font-family:var(--sans);font-size:11px;color:var(--muted)}
-</style>
-</head>
-<body>
-
-<header class="mast wrap">
-  <p class="kicker">Infinity Notes · BookOps</p>
-  <h1>Work Queue Dashboard</h1>
-  <p style="color:var(--ink-2);max-width:66ch;margin:0;font-size:15px">
-    Actionable tasks computed from live state. Each card names the skill to use,
-    the workspace, the verify command, and the report command.
-    Regenerate with <code>pnpm bookops dashboard</code>.
-  </p>
-  <div class="figures">
-    <div class="fig"><p class="fig-num">${totalBooks}</p><p class="fig-label">Books Tracked</p></div>
-    <div class="fig"><p class="fig-num" style="color:var(--validated)">${releaseEligible}</p><p class="fig-label">Release-Ready</p></div>
-    <div class="fig"><p class="fig-num" style="color:var(--primary)">${pacBooks}</p><p class="fig-label">Near-Release</p></div>
-    <div class="fig"><p class="fig-num" style="color:var(--critical)">${blocked}</p><p class="fig-label">Blocked</p></div>
-    <div class="fig"><p class="fig-num">${totalItems}</p><p class="fig-label">Pending Tasks</p></div>
-  </div>
-</header>
-
-<section class="fleet wrap">
-  <h2>Fleet Milestone Distribution</h2>
-  ${milestoneBar(fleetScan.milestone_counts)}
-  <p style="font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:8px">
-    Scanned ${esc(fleetScan.scanned_at)} · ${fleetScan.scan_duration_ms}ms · cache age: ${scanAgeMin}min
-  </p>
-</section>
-
-<section class="queue wrap">
-  <h2>Work Queue (${totalItems} tasks)</h2>
-  <div class="queue-grid">
-${cards}
-  </div>
-</section>
-
-<footer class="wrap">
-  Generated from BookOps runtime state · Source of truth:
-  <code>.infinity-notes/bookops/</code> · Regenerate:
-  <code>pnpm bookops fleet scan --refresh && pnpm bookops dashboard</code>
-</footer>
-</body>
-</html>`;
-}
-
-export function writeDashboard({
-  html,
-  outputPath,
-}: {
-  html: string;
-  outputPath: string;
-}): void {
-  const directory = join(outputPath, "..");
-  mkdirSync(directory, { recursive: true });
-  writeFileSync(outputPath, html, { encoding: "utf8" });
+export function writeDashboard({html, outputPath}: {html: string; outputPath: string}): void {
+  mkdirSync(join(outputPath, ".."), {recursive: true});
+  writeFileSync(outputPath, html, {encoding: "utf8", mode: 0o600});
 }

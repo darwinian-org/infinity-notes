@@ -12,6 +12,9 @@ export interface FleetBookStatus {
   milestone: string | null;
   blockerMilestone: string | null;
   blockerErrors: string[];
+  releaseMilestone?: string | null;
+  releaseBlockerMilestone?: string | null;
+  releaseBlockerErrors?: string[];
   workspaceRoot: string;
   hasNotes: boolean;
   hasManifest: boolean;
@@ -25,6 +28,7 @@ export interface FleetScanResult {
   repository_root: string;
   total_books: number;
   milestone_counts: Record<string, number>;
+  release_milestone_counts?: Record<string, number>;
   books: FleetBookStatus[];
   scan_duration_ms: number;
 }
@@ -69,11 +73,13 @@ export function scanFleet({
   runtimeRoot,
   examplesRoot,
   forceRefresh = false,
+  persistResult = true,
 }: {
   repositoryRoot: string;
   runtimeRoot: string;
   examplesRoot?: string;
   forceRefresh?: boolean;
+  persistResult?: boolean;
 }): FleetScanResult {
   // Serve from cache unless forced
   if (!forceRefresh) {
@@ -131,40 +137,42 @@ export function scanFleet({
       continue;
     }
 
-    // Run the canonical oracle
-    const proc = spawnSync(
+    const runOracle = (release: boolean): {milestone: string | null; blockerMilestone: string | null; blockerErrors: string[]} => {
+      const proc = spawnSync(
       process.execPath,
-      [oracleScript, "--json", workspaceRoot],
+      [oracleScript, "--json", ...(release ? ["--release"] : []), workspaceRoot],
       { encoding: "utf8", timeout: 120_000, cwd: repositoryRoot },
-    );
+      );
 
-    // derive-milestone exits 1 when a book is blocked, but still emits valid
-    // JSON on stdout. Parse the output regardless of exit code.
-    if (proc.stdout.trim()) {
-      try {
-        const report = JSON.parse(proc.stdout);
-        books.push({
-          book,
+      if (proc.stdout.trim()) {
+        try {
+          const report = JSON.parse(proc.stdout);
+          return {
           milestone: report.milestone ?? null,
           blockerMilestone: report.first_blocker?.milestone ?? null,
           blockerErrors: (report.first_blocker?.errors ?? []).slice(0, 3),
-          workspaceRoot,
-          hasNotes,
-          hasManifest,
-          manifestSchema,
-        });
-        continue;
-      } catch {
-        // fall through to error case
+          };
+        } catch {
+          // fall through to an honest scan error
+        }
       }
-    }
+      return {
+        milestone: null,
+        blockerMilestone: "scan-error",
+        blockerErrors: [(proc.stderr || "oracle produced no output").split("\n")[0]],
+      };
+    };
 
-    // Oracle failed — record the failure honestly
+    const draft = runOracle(false);
+    const release = runOracle(true);
     books.push({
       book,
-      milestone: null,
-      blockerMilestone: "scan-error",
-      blockerErrors: [(proc.stderr || "oracle produced no output").split("\n")[0]],
+      milestone: draft.milestone,
+      blockerMilestone: draft.blockerMilestone,
+      blockerErrors: draft.blockerErrors,
+      releaseMilestone: release.milestone,
+      releaseBlockerMilestone: release.blockerMilestone,
+      releaseBlockerErrors: release.blockerErrors,
       workspaceRoot,
       hasNotes,
       hasManifest,
@@ -174,9 +182,12 @@ export function scanFleet({
 
   // Aggregate milestone counts
   const milestoneCounts: Record<string, number> = {};
+  const releaseMilestoneCounts: Record<string, number> = {};
   for (const book of books) {
     const key = book.milestone ?? "null";
     milestoneCounts[key] = (milestoneCounts[key] ?? 0) + 1;
+    const releaseKey = book.releaseMilestone ?? "null";
+    releaseMilestoneCounts[releaseKey] = (releaseMilestoneCounts[releaseKey] ?? 0) + 1;
   }
 
   const result: FleetScanResult = {
@@ -186,14 +197,16 @@ export function scanFleet({
     repository_root: resolve(repositoryRoot),
     total_books: books.length,
     milestone_counts: milestoneCounts,
+    release_milestone_counts: releaseMilestoneCounts,
     books,
     scan_duration_ms: Date.now() - started,
   };
 
-  // Cache as a rebuildable projection
-  const viewsDir = join(runtimeRoot, "views");
-  ensureDirectory(viewsDir);
-  atomicReplaceRecord(fleetStatusPath(runtimeRoot), result);
+  if (persistResult) {
+    const viewsDir = join(runtimeRoot, "views");
+    ensureDirectory(viewsDir);
+    atomicReplaceRecord(fleetStatusPath(runtimeRoot), result);
+  }
 
   return result;
 }

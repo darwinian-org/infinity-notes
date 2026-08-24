@@ -50,6 +50,26 @@ is provisional and may not be submitted before G1 passes.
 9. Production release remains one book at a time even if private authoring uses
    four author slots and one verifier.
 
+### User-authorized generated-view acceleration — 2026-08-23
+
+After the first remediation batch, the user explicitly requested precise
+updates to both generated BookOps HTML views. This pulls only the evidence-view
+portions of Tasks 4, 8, and 12 forward:
+
+- establish the capability catalog required to label current versus planned
+  command surfaces truthfully;
+- add release-mode fleet evidence so W6 and release-ready counts are real;
+- remove the unsafe W5 suggestion that treated adoption as registration;
+- generate the execution atlas and control-room dashboard together from fresh,
+  read-only evidence; and
+- retire the prose-parsing Python graph generator that could overwrite the
+  evidence-backed view.
+
+This does not declare Tasks 4, 8, or 12 complete. Their remaining CLI,
+coordinator, compatibility-script, documentation-contract, and integration
+requirements stay open in the original order. It does not authorize runtime or
+production mutation, and it preserves the modified primary-workspace dashboard.
+
 ## Baseline observation
 
 A clean I332 worktree was created at:
