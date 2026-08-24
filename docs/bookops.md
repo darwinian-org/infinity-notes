@@ -293,8 +293,26 @@ For an incident, retain the lock and inspect protected state:
 
 ```bash
 pnpm release-ops status --worker <worker-url> --release-id <release-id>
-pnpm bookops release status
+pnpm bookops release status --worker <worker-url> --release-id <release-id>
 ```
 
 Reconstruct or roll back; never delete or force the pointer. BookOps accepts a
-publication only from an immutable Worker closure reference.
+publication only from an immutable Worker closure reference. Immediately after
+remote closure, plan and then apply local reconciliation while the book still
+derives release eligible:
+
+```bash
+pnpm bookops release reconcile --worker <worker-url> \
+  --release-id <release-id> --presentation <book-id> \
+  --workspace examples/<book-id> --coordinator <coordinator-id>
+
+pnpm bookops release reconcile --worker <worker-url> \
+  --release-id <release-id> --presentation <book-id> \
+  --workspace examples/<book-id> --coordinator <coordinator-id> --apply
+```
+
+Reconciliation creates a dedicated local production attempt and epoch, accepts
+only the Worker's released-lock-bound closure digest, appends it to the existing
+presentation event chain, then releases and settles local authority. Ambiguity
+retains the production lease and creates one idempotent release-incident
+blocker. The release token remains environment-only.
