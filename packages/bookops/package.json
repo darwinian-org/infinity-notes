@@ -7,6 +7,7 @@
   "scripts": {
     "build": "tsup src/cli/index.ts --format esm --dts --clean",
     "bookops": "node dist/index.js",
+    "pretest": "pnpm build",
     "test": "vitest run"
   },
   "devDependencies": {

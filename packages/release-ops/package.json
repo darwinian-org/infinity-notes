@@ -9,6 +9,9 @@
     "release-ops": "node dist/curation.js",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@infinity-notes/note-processor": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "tsup": "^8.3.5",
