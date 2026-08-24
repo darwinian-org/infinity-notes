@@ -10,6 +10,8 @@ import type { ProcessInspector } from "../src/integrations/process-inspector.ts"
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import {createCoordinatorEffects} from "../src/coordinator/effects.ts";
+import {showAttempt} from "../src/stores/epochs.ts";
 
 const NOW = new Date("2026-08-18T00:00:00.000Z");
 const FUTURE = "2030-01-01T00:00:00.000Z";
@@ -47,6 +49,27 @@ function recordingEffects(overrides: Partial<TickEffects> = {}): {effects: TickE
 const deadInspector: ProcessInspector = {isAlive: () => false, host: () => "t"};
 
 describe("coordinator tick", () => {
+  it("composes eligible work into durable attempts and epochs before dispatch", async () => {
+    const runtimeRoot = mkdtempSync(join(tmpdir(), "bookops-effects-"));
+    try {
+      const dispatched: unknown[] = [];
+      const effects = createCoordinatorEffects({
+        runtimeRoot, batchId: "batch-1", coordinatorInstanceId: "coord-1", inspector: deadInspector,
+        now: () => NOW,
+        candidates: () => [{presentationId: "book-a", resourceId: "book:book-a", targetMilestone: "mapped",
+          priority: 1, retries: 0, requiresSharedPlatform: false, requiresSharedCuration: false,
+          requiresVerifier: false, checkpointSupportsStage: true, blocked: false}],
+        schedulerState: () => ({heldResources: new Set(), sharedPlatformHeld: false, sharedCurationHeld: false, verifierBusy: false}),
+        dispatch: (assignments) => { dispatched.push(...assignments); }, regenerate: () => {},
+      });
+      const report = await runCoordinatorTick(effects);
+      expect(report.assignments).toHaveLength(1);
+      expect(report.assignments[0]?.epoch).toBe(1);
+      expect(showAttempt(runtimeRoot, report.assignments[0]!.attempt_id)?.state).toBe("allocated");
+      expect(dispatched).toHaveLength(1);
+    } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
+  });
+
   it("runs the fixed deterministic phase order", async () => {
     const {effects, order} = recordingEffects();
     const report = await runCoordinatorTick(effects);
