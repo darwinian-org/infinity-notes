@@ -194,6 +194,50 @@ export const BATCH: RecordContract = {
     status: {type: "enum", values: ["open", "closed"]},
     immutable_since: {type: "iso8601", nullable: true},
     presentations: {type: "array", unique: true, items: {type: "nonblank"}},
+    authorization_id: {type: "nonblank", nullable: true},
+    authorization_sha256: {type: "sha256", nullable: true},
+  },
+};
+
+export const BATCH_AUTHORIZATION: RecordContract = {
+  kind: "batch/authorization",
+  schemaVersion: 1,
+  fields: {
+    authorization_id: {type: "nonblank"},
+    batch_id: {type: "nonblank"},
+    authorized_at: {type: "iso8601"},
+    effective_from: {type: "iso8601"},
+    effective_until: {type: "iso8601"},
+    authorized_by: {type: "nonblank"},
+    revocation_state: {type: "enum", values: ["not-revoked", "revoked"]},
+    revoked_at: {type: "iso8601", nullable: true},
+    author_identities: {type: "array", unique: true, items: {type: "nonblank"}},
+    reviewer_identities: {type: "array", unique: true, items: {type: "nonblank"}},
+    reviewer_truth: {type: "record", fields: {
+      human_only: {type: "boolean"},
+      independent_from_authors: {type: "boolean"},
+      synthetic_approvals_prohibited: {type: "boolean"},
+    }},
+    public_identity_scan: {type: "record", fields: {
+      required_before_each_release: {type: "boolean"},
+      comparison: {type: "enum", values: ["tracked-curation-vs-live-catalog"]},
+      owner_disposition_on_mismatch: {type: "boolean"},
+    }},
+    repair_budget_per_presentation: {type: "integer"},
+    max_parallel_production_releases: {type: "integer"},
+    presentations: {type: "array", unique: true, items: {type: "nonblank"}},
+  },
+};
+
+export const BATCH_AUTHORIZATION_REVOCATION: RecordContract = {
+  kind: "batch/authorization-revocation",
+  schemaVersion: 1,
+  fields: {
+    authorization_id: {type: "nonblank"},
+    batch_id: {type: "nonblank"},
+    revoked_at: {type: "iso8601"},
+    revoked_by: {type: "nonblank"},
+    reason: {type: "nonblank"},
   },
 };
 
@@ -432,6 +476,8 @@ export const RECORD_CONTRACTS: Record<string, RecordContract> = {
   [LOCAL_REGISTRY.kind]: LOCAL_REGISTRY,
   [EXTERNAL_REGISTRY.kind]: EXTERNAL_REGISTRY,
   [BATCH.kind]: BATCH,
+  [BATCH_AUTHORIZATION.kind]: BATCH_AUTHORIZATION,
+  [BATCH_AUTHORIZATION_REVOCATION.kind]: BATCH_AUTHORIZATION_REVOCATION,
   [EVENT.kind]: EVENT,
   [GATE_OBSERVATION.kind]: GATE_OBSERVATION,
   [GATE_ACCEPTANCE.kind]: GATE_ACCEPTANCE,

@@ -4,6 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registerLocalPresentation, recordExternalPresentation } from "../src/stores/registry.ts";
 import { createBatch, assertBatchMutable, startBatchImmutability } from "../src/stores/batches.ts";
+import {
+  assertBatchDispatchAuthorized,
+  recordBatchAuthorization,
+  revokeBatchAuthorization,
+} from "../src/stores/batch-authorizations.ts";
 import { storeObservation } from "../src/stores/observations.ts";
 import { projectStatusView, renderStatusMarkdown, writeStatusViews } from "../src/views/project.ts";
 
@@ -70,6 +75,67 @@ describe("batches", () => {
       expect(() => assertBatchMutable(root, "batch-1")).not.toThrow();
       startBatchImmutability(root, "batch-1", NOW);
       expect(() => assertBatchMutable(root, "batch-1")).toThrow(/immutable/);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("binds 4+1 dispatch to an effective, exact, human-truthful authorization and stops on revocation", () => {
+    const root = tempRoot();
+    const authorization = {
+      authorization_id: "authorization-1", batch_id: "batch-1",
+      authorized_at: NOW, effective_from: NOW, effective_until: "2026-09-17T00:00:00.000Z",
+      authorized_by: "conversation://owner-approval", revocation_state: "not-revoked", revoked_at: null,
+      author_identities: ["human-author-1"], reviewer_identities: ["human-reviewer-1"],
+      reviewer_truth: {human_only: true, independent_from_authors: true, synthetic_approvals_prohibited: true},
+      public_identity_scan: {required_before_each_release: true, comparison: "tracked-curation-vs-live-catalog", owner_disposition_on_mismatch: true},
+      repair_budget_per_presentation: 1, max_parallel_production_releases: 1,
+      presentations: ["book-x", "book-y"],
+    };
+    try {
+      const recorded = recordBatchAuthorization(root, authorization);
+      createBatch(root, {
+        batch_id: "batch-1", created_at: NOW, author_slots: 4, flex_verifier_slots: 1,
+        no_worktrees: true, status: "open", immutable_since: null,
+        presentations: ["book-x", "book-y"], authorization_id: "authorization-1",
+        authorization_sha256: recorded.authorization_sha256,
+      });
+      expect(() => assertBatchDispatchAuthorized(root, "batch-1", "2026-08-18T00:00:00.000Z")).not.toThrow();
+      revokeBatchAuthorization(root, {
+        authorization_id: "authorization-1", batch_id: "batch-1", revoked_at: "2026-08-18T01:00:00.000Z",
+        revoked_by: "conversation://owner-revocation", reason: "owner stopped the batch",
+      });
+      expect(() => assertBatchDispatchAuthorized(root, "batch-1", "2026-08-18T02:00:00.000Z")).toThrow(/revoked/);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("rejects fabricated reviewer topology, expired authority, and cohort drift", () => {
+    const root = tempRoot();
+    const baseAuthorization = {
+      authorization_id: "authorization-1", batch_id: "batch-1",
+      authorized_at: NOW, effective_from: NOW, effective_until: "2026-09-17T00:00:00.000Z",
+      authorized_by: "conversation://owner-approval", revocation_state: "not-revoked", revoked_at: null,
+      author_identities: ["person-1"], reviewer_identities: ["person-2"],
+      reviewer_truth: {human_only: true, independent_from_authors: true, synthetic_approvals_prohibited: true},
+      public_identity_scan: {required_before_each_release: true, comparison: "tracked-curation-vs-live-catalog", owner_disposition_on_mismatch: true},
+      repair_budget_per_presentation: 1, max_parallel_production_releases: 1,
+      presentations: ["book-x"],
+    };
+    try {
+      expect(() => recordBatchAuthorization(root, {
+        ...baseAuthorization, reviewer_identities: ["person-1"],
+      })).toThrow(/independent/);
+      const recorded = recordBatchAuthorization(root, baseAuthorization);
+      createBatch(root, {
+        batch_id: "batch-1", created_at: NOW, author_slots: 4, flex_verifier_slots: 1,
+        no_worktrees: true, status: "open", immutable_since: null,
+        presentations: ["book-y"], authorization_id: "authorization-1",
+        authorization_sha256: recorded.authorization_sha256,
+      });
+      expect(() => assertBatchDispatchAuthorized(root, "batch-1", "2026-09-18T00:00:00.000Z")).toThrow(/expired/);
+      expect(() => assertBatchDispatchAuthorized(root, "batch-1", "2026-08-18T00:00:00.000Z")).toThrow(/presentation cohort/);
     } finally {
       rmSync(root, {recursive: true, force: true});
     }

@@ -47,7 +47,7 @@ describe("ready queue", () => {
     const candidates = [
       candidate({presentationId: "blocked", blocked: true}),
       candidate({presentationId: "unrestorable", checkpointSupportsStage: false}),
-      candidate({presentationId: "exhausted", retries: 3}),
+      candidate({presentationId: "exhausted", retries: 2}),
       candidate({presentationId: "leased", resourceId: "book:held"}),
       candidate({presentationId: "platform", requiresSharedPlatform: true}),
       candidate({presentationId: "curation", requiresSharedCuration: true}),

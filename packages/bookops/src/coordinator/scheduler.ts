@@ -36,7 +36,8 @@ export interface SchedulerState {
   verifierBusy: boolean;
 }
 
-const MAX_RETRIES = 2;
+// One initial attempt plus one explicitly authorized repair attempt.
+const MAX_RETRIES = 1;
 
 export function buildReadyQueue(
   candidates: SchedulerCandidate[],

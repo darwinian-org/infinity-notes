@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   BATCH,
+  BATCH_AUTHORIZATION,
+  BATCH_AUTHORIZATION_REVOCATION,
   BLOCKER,
   CHECKPOINT,
   EVENT,
@@ -46,8 +48,23 @@ describe("record contracts", () => {
     ["batch valid", base(BATCH.kind, {
       batch_id: "batch-1", created_at: NOW, author_slots: 4, flex_verifier_slots: 1,
       no_worktrees: true, status: "open", immutable_since: null,
-      presentations: ["book-x", "book-y"],
+      presentations: ["book-x", "book-y"], authorization_id: "authorization-1",
+      authorization_sha256: HASH,
     }), BATCH],
+    ["batch authorization valid", base(BATCH_AUTHORIZATION.kind, {
+      authorization_id: "authorization-1", batch_id: "batch-1",
+      authorized_at: NOW, effective_from: NOW, effective_until: "2026-09-17T00:00:00.000Z",
+      authorized_by: "conversation://owner-approval", revocation_state: "not-revoked", revoked_at: null,
+      author_identities: ["human-author-1"], reviewer_identities: ["human-reviewer-1"],
+      reviewer_truth: {human_only: true, independent_from_authors: true, synthetic_approvals_prohibited: true},
+      public_identity_scan: {required_before_each_release: true, comparison: "tracked-curation-vs-live-catalog", owner_disposition_on_mismatch: true},
+      repair_budget_per_presentation: 1, max_parallel_production_releases: 1,
+      presentations: ["book-x", "book-y"],
+    }), BATCH_AUTHORIZATION],
+    ["batch authorization revocation valid", base(BATCH_AUTHORIZATION_REVOCATION.kind, {
+      authorization_id: "authorization-1", batch_id: "batch-1", revoked_at: NOW,
+      revoked_by: "conversation://owner-revocation", reason: "owner stopped the batch",
+    }), BATCH_AUTHORIZATION_REVOCATION],
     ["event valid", base(EVENT.kind, {
       event_id: HASH, scope_id: "presentations/book-x", predecessor_id: null, predecessor_sha256: null,
       payload_type: "milestone-proven", payload: {milestone: "mapped"}, recorded_at: NOW,
@@ -124,7 +141,7 @@ describe("record contracts", () => {
     expect(() => validateRecord({...valid, workspace_root: "../escape"}, LOCAL_REGISTRY)).toThrow(/relative path/);
     const batch = table[2]![1] as Record<string, unknown>;
     expect(() => validateRecord({...batch, presentations: ["book-x", "book-x"]}, BATCH)).toThrow(/duplicate/);
-    const handoff = table[12]![1] as Record<string, unknown>;
+    const handoff = table[14]![1] as Record<string, unknown>;
     expect(() => validateRecord({...handoff, gate_observations: [HASH, HASH]}, HANDOFF)).toThrow(/duplicate/);
   });
 

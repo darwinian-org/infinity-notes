@@ -135,4 +135,82 @@ describe("operator capability catalog", () => {
       expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
+
+  it("records reviewed batch authority before creating its exact immutable 4+1 batch", () => {
+    const root = repo();
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-batch-authority-"));
+    const authorizationPath = join(inputs, "authorization.json");
+    const batchPath = join(inputs, "batch.json");
+    const revocationPath = join(inputs, "revocation.json");
+    try {
+      writeFileSync(authorizationPath, `${JSON.stringify({
+        authorization_id: "authorization-29", batch_id: "batch-29",
+        authorized_at: "2026-08-23T00:00:00.000Z",
+        effective_from: "2026-08-23T00:00:00.000Z", effective_until: "2026-09-23T00:00:00.000Z",
+        authorized_by: "conversation://owner-approval", revocation_state: "not-revoked", revoked_at: null,
+        author_identities: ["Human Author"], reviewer_identities: ["Independent Human Reviewer"],
+        reviewer_truth: {human_only: true, independent_from_authors: true, synthetic_approvals_prohibited: true},
+        public_identity_scan: {required_before_each_release: true, comparison: "tracked-curation-vs-live-catalog", owner_disposition_on_mismatch: true},
+        repair_budget_per_presentation: 1, max_parallel_production_releases: 1,
+        presentations: ["book-a", "book-b"],
+      }, null, 2)}\n`);
+      writeFileSync(batchPath, `${JSON.stringify({
+        batch_id: "batch-29", created_at: "2026-08-23T00:00:00.000Z",
+        author_slots: 4, flex_verifier_slots: 1, no_worktrees: true,
+        status: "open", immutable_since: null, presentations: ["book-a", "book-b"],
+      }, null, 2)}\n`);
+
+      const planned = run(root, "batch", "authorize", "--input", authorizationPath);
+      expect(planned.status).toBe(0);
+      expect(JSON.parse(planned.stdout)).toMatchObject({status: "planned", apply_required: true});
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+
+      const authorized = run(root, "batch", "authorize", "--input", authorizationPath, "--apply");
+      expect(authorized.status, authorized.stderr).toBe(0);
+      expect(JSON.parse(authorized.stdout).authorization_sha256).toMatch(/^[a-f0-9]{64}$/);
+
+      const created = run(root, "batch", "create", "--input", batchPath, "--authorization", "authorization-29", "--apply");
+      expect(created.status, created.stderr).toBe(0);
+      expect(JSON.parse(created.stdout)).toMatchObject({status: "created", batch_id: "batch-29", authorization_id: "authorization-29"});
+      const shown = run(root, "batch", "show", "--id", "batch-29");
+      expect(JSON.parse(shown.stdout)).toMatchObject({author_slots: 4, flex_verifier_slots: 1,
+        no_worktrees: true, authorization_id: "authorization-29"});
+
+      writeFileSync(revocationPath, `${JSON.stringify({
+        authorization_id: "authorization-29", batch_id: "batch-29",
+        revoked_at: "2026-08-23T01:00:00.000Z", revoked_by: "conversation://owner-revocation",
+        reason: "Reviewed stop decision for the bounded authoring batch",
+      }, null, 2)}\n`);
+      const revoked = run(root, "batch", "revoke", "--input", revocationPath, "--apply");
+      expect(revoked.status, revoked.stderr).toBe(0);
+      expect(JSON.parse(revoked.stdout)).toMatchObject({status: "revoked", authorization_id: "authorization-29"});
+      const dispatch = run(root, "coordinator", "step", "--batch", "batch-29",
+        "--session", "reviewed-session", "--parent-pane", "pane-1", "--apply");
+      expect(dispatch.status).not.toBe(0);
+      expect(dispatch.stderr).toMatch(/revoked/);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+      rmSync(inputs, {recursive: true, force: true});
+    }
+  });
+
+  it("rejects batch creation without recorded authority", () => {
+    const root = repo();
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-batch-unbound-"));
+    const batchPath = join(inputs, "batch.json");
+    try {
+      writeFileSync(batchPath, `${JSON.stringify({
+        batch_id: "batch-unbound", created_at: "2026-08-23T00:00:00.000Z",
+        author_slots: 4, flex_verifier_slots: 1, no_worktrees: true,
+        status: "open", immutable_since: null, presentations: ["book-a"],
+      }, null, 2)}\n`);
+      const result = run(root, "batch", "create", "--input", batchPath, "--apply");
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toMatch(/--authorization/);
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+      rmSync(inputs, {recursive: true, force: true});
+    }
+  });
 });

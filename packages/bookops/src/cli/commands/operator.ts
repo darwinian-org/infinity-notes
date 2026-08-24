@@ -7,6 +7,8 @@ import {FAMILY_USAGE} from "./help.ts";
 import {listAttempts, showAttempt} from "../../stores/epochs.ts";
 import {listActiveBlockers, listBlockers, resolveBlockerFromObservation} from "../../domain/blockers.ts";
 import {createBatch, showBatch} from "../../stores/batches.ts";
+import {assertBatchDispatchAuthorized, bindBatchAuthorization, recordBatchAuthorization,
+  revokeBatchAuthorization, showBatchAuthorization, validateBatchAuthorization} from "../../stores/batch-authorizations.ts";
 import {showCoordinatorOwnership} from "../../coordinator/ownership.ts";
 import {applyHistoryRepair, planHistoryRepair} from "../../migrations/repair-history.ts";
 import {runtimeChild} from "../../filesystem/paths.ts";
@@ -113,14 +115,40 @@ const statusCommands: BookOpsCommand[] = [
   {family: "batch", usage: FAMILY_USAGE.batch!, capability: capability("bookops batch create"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("batch");
     if (argv[0] === "show") { json(showBatch(context.runtimeRoot, option(argv, "--id") ?? "")); return 0; }
+    if (argv[0] === "show-authorization") {
+      json(showBatchAuthorization(context.runtimeRoot, option(argv, "--id") ?? "")); return 0;
+    }
+    if (argv[0] === "authorize") {
+      const inputPath = option(argv, "--input");
+      if (!inputPath) throw new Error("batch authorize requires --input <reviewed-authorization.json>");
+      const record = JSON.parse(readFileSync(inputPath, "utf8"));
+      const validated = validateBatchAuthorization(record);
+      if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, authorization: validated}); return 0; }
+      assertMutationRuntime(context);
+      json({status: "authorized", ...recordBatchAuthorization(context.runtimeRoot, record)});
+      return 0;
+    }
+    if (argv[0] === "revoke") {
+      const inputPath = option(argv, "--input");
+      if (!inputPath) throw new Error("batch revoke requires --input <reviewed-revocation.json>");
+      const record = JSON.parse(readFileSync(inputPath, "utf8"));
+      if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, revocation: record}); return 0; }
+      assertMutationRuntime(context);
+      revokeBatchAuthorization(context.runtimeRoot, record);
+      json({status: "revoked", authorization_id: record.authorization_id, batch_id: record.batch_id});
+      return 0;
+    }
     if (argv[0] === "create") {
       const inputPath = option(argv, "--input");
       if (!inputPath) throw new Error("batch create requires --input <reviewed-batch.json>");
-      const record = JSON.parse(readFileSync(inputPath, "utf8"));
+      const authorizationId = option(argv, "--authorization");
+      if (!authorizationId) throw new Error("batch create requires --authorization <recorded-authorization-id>");
+      const input = JSON.parse(readFileSync(inputPath, "utf8"));
+      const record = bindBatchAuthorization(context.runtimeRoot, input, authorizationId, context.now().toISOString());
       if (!argv.includes("--apply")) { json({status: "planned", apply_required: true, batch: record}); return 0; }
       assertMutationRuntime(context);
       createBatch(context.runtimeRoot, record);
-      json({status: "created", batch_id: record.batch_id});
+      json({status: "created", batch_id: record.batch_id, authorization_id: authorizationId});
       return 0;
     }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
@@ -174,11 +202,19 @@ const statusCommands: BookOpsCommand[] = [
     if (argv.includes("--help") || argv.length === 0) return help("coordinator");
     if (argv[0] === "status") { json(showCoordinatorOwnership(context.runtimeRoot)); return 0; }
     if (argv[0] === "step" || argv[0] === "run") {
+      const batchId = option(argv, "--batch");
+      const batch = batchId ? showBatch(context.runtimeRoot, batchId) : null;
+      const batchPresentations = new Set((batch?.presentations ?? []) as string[]);
       const fleet = readCachedFleetScan(context.runtimeRoot);
       const queue = fleet ? generateWorkQueue({fleetScan: fleet, runtimeRoot: context.runtimeRoot}) : null;
-      const candidates: SchedulerCandidate[] = (queue?.items ?? []).filter((item) => item.action_status === "ready" && item.blocker_milestone)
+      const attempts = listAttempts(context.runtimeRoot);
+      const candidates: SchedulerCandidate[] = (queue?.items ?? [])
+        .filter((item) => item.action_status === "ready" && item.blocker_milestone
+          && (!batchId || batchPresentations.has(item.book)))
         .map((item) => ({presentationId: item.book, resourceId: `book:${item.book}`,
-          targetMilestone: item.blocker_milestone!, priority: item.priority, retries: 0,
+          targetMilestone: item.blocker_milestone!, priority: item.priority,
+          retries: attempts.filter((attempt) => attempt.batch_id === batchId
+            && attempt.presentation_id === item.book && attempt.state === "quarantined").length,
           requiresSharedPlatform: false, requiresSharedCuration: false,
           requiresVerifier: item.type === "W2", checkpointSupportsStage: true, blocked: false}));
       const schedulerState = {heldResources: new Set(candidates.filter((candidate) => showLease(context.runtimeRoot, candidate.resourceId)).map((candidate) => candidate.resourceId)),
@@ -188,8 +224,9 @@ const statusCommands: BookOpsCommand[] = [
       const planned = buildReadyQueue(candidates, schedulerState).assignments;
       if (!argv.includes("--apply")) { json({status: "planned", assignments: planned}); return 0; }
       assertMutationRuntime(context);
-      const batchId = option(argv, "--batch"), sessionName = option(argv, "--session"), parentPane = option(argv, "--parent-pane");
+      const sessionName = option(argv, "--session"), parentPane = option(argv, "--parent-pane");
       if (!batchId || !sessionName || !parentPane) throw new Error("coordinator apply requires --batch, --session, and --parent-pane");
+      assertBatchDispatchAuthorized(context.runtimeRoot, batchId, context.now().toISOString());
       const inspector = osProcessInspector();
       const client = herdrClient(shellHerdrExecutor({cwd: context.repositoryRoot, sessionName}), process.env);
       const effects = createCoordinatorEffects({runtimeRoot: context.runtimeRoot, batchId,

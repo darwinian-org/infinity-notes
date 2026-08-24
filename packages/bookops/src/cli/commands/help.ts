@@ -1,7 +1,7 @@
 export const FAMILY_USAGE: Readonly<Record<string, string>> = {
   runtime: "bookops runtime doctor|audit|repair|reconcile|import [--apply]",
   migrate: "bookops migrate propose|seed|apply|adopt|repair-history [options]",
-  batch: "bookops batch create|show|close [options]",
+  batch: "bookops batch authorize|create|show|show-authorization|revoke|close [options]",
   coordinator: "bookops coordinator run|step|status [options]",
   assignment: "bookops assignment show|settle [options]",
   blocker: "bookops blocker list|resolve [options]",
