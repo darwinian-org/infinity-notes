@@ -1,18 +1,13 @@
 {
   "card": "@darwinian-org/infinity-notes",
-  "treeSha": "a883bc916f6696021235711fc0c805fa5004ea79",
-  "integrity": "sha256-46c7ce0c5795cfd33ad28a8f7a4afa316098f40e2c35c2648d0cff7230793f1d",
+  "treeSha": "01d7ffdbb2ad1f720c3426b8997d2d127024f1c1",
+  "integrity": "sha256-c72b5a8055430ff7c6e7ab2d155e48bebcb63ca0b7242ca49e52e089218d9745",
   "manifest": {
     "files": [
       {
         "path": "card.json",
         "exec": false,
-        "hash": "a44236951cc390ba048b16bcdb130e7dc374be332370fc1b9b83f1d040d8201f"
-      },
-      {
-        "path": "README.md",
-        "exec": false,
-        "hash": "df26b3ffde3e83dedb9f6b0d0c5ce11e232f233d8c1ce0d50f68e8574dd2d914"
+        "hash": "69f1189e60ab97972575fbbcb558ab43b49f3f9970caf09fbdce562e7367f90a"
       },
       {
         "path": "skills/audit-infinity-notes-book/references/book-quality-contract.md",
@@ -22,7 +17,7 @@
       {
         "path": "skills/audit-infinity-notes-book/SKILL.md",
         "exec": false,
-        "hash": "703a690b87d64a1e2598669fd8c7a1a525e9eba2b84c5b2227250f2218218492"
+        "hash": "3b8bd491009f4dd6d0b3b13ec58f43d770c577f8f13f22494fc9d94e17a53876"
       },
       {
         "path": "skills/author-infinity-notes-book/references/book-authoring-recipe.md",
@@ -37,22 +32,22 @@
       {
         "path": "skills/author-infinity-notes-book/SKILL.md",
         "exec": false,
-        "hash": "7161c518b09f33c895fd432ed6d4abef19a0fe44e192dbc15330c5aba7c41944"
+        "hash": "111be01271a88590399690e0f353aad9e7319754bdc1e354b76a2042cbbe676a"
       },
       {
         "path": "skills/publish-infinity-notes-book/references/book-publication-runbook.md",
         "exec": false,
-        "hash": "987b9da1154d4595dfbc3ac412713045373f5e47b2f06752fa8c958cf08e41ef"
+        "hash": "9b1079d77dc2f9e28c08103b363f3c2f70368c932154a059229446d23fdf3b12"
       },
       {
         "path": "skills/publish-infinity-notes-book/SKILL.md",
         "exec": false,
-        "hash": "ef18b4c4c08ff6bd0fed351b1ed21076de9db2da28b367b3a4962b607acf93c6"
+        "hash": "a391079d283feebc0c4d47f4f8a90e7d7ed3776009abceeacd57b9d86fb642d1"
       },
       {
         "path": "skills/setup-infinity-notes-project/SKILL.md",
         "exec": false,
-        "hash": "2600d7b78ef15a658603764672611fe68113af16d74a5d2e2ff561f97ea6619b"
+        "hash": "02782c28f20001e47eb7196491766167bfa7c6ab5a24cc52fef4ecad7d1fdff2"
       }
     ]
   }

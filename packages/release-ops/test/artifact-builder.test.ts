@@ -8,13 +8,10 @@ import {
   type DerivedAsset,
   type DerivedNote,
 } from "../src/artifact-builder.ts";
-import { buildBookReleaseInventory } from "../../../scripts/book-rewrite/release-wave.mjs";
 import { buildBookIndex, buildSearchIndex, parseNote } from "@infinity-notes/note-processor";
 
-// The golden fixture: local planning (release-wave's fs builder) and the
-// shared pure assembly over the same derived inputs must produce exactly
-// identical inventories — proving local planning and Worker target
-// construction cannot diverge.
+// The golden fixture exercises the one shared deterministic assembler. Legacy
+// filesystem publishers are wrappers and no longer own a second inventory.
 function goldenBook(): string {
   const root = mkdtempSync(join(tmpdir(), "release-ops-golden-"));
   const book = join(root, "book");
@@ -52,19 +49,11 @@ function require_sha256(bytes: Buffer): string {
 }
 
 describe("deterministic artifact assembly", () => {
-  it("matches the legacy local builder byte-for-byte (golden fixture)", () => {
+  it("assembles the complete golden inventory through the sole canonical builder", () => {
     const book = goldenBook();
     try {
-      const local = buildBookReleaseInventory({
-        id: "golden-book",
-        directory: book,
-        targetPrefix: "books/golden-book",
-      });
-      const localEntries = local.entries.map((entry: {key: string; sha256: string; bytes: number}) =>
-        ({key: entry.key, sha256: entry.sha256, bytes: entry.bytes}));
-
-      // Worker-side reconstruction: derive inputs from the same bytes with
-      // the canonical indexers, then assemble through the shared builder.
+      // Derive through the canonical indexers, then assemble through the one
+      // shared builder used by planning and Worker target construction.
       const rawNotes: {path: string; content: string}[] = [];
       const walk = (directory: string, prefix: string) => {
         for (const name of nodeFs.readdirSync(directory).sort()) {
@@ -101,10 +90,20 @@ describe("deterministic artifact assembly", () => {
         meta, notes, publishableAssets: assets,
       });
       const sharedEntries = shared.entries.map(({key, sha256, bytes}) => ({key, sha256, bytes}));
-      expect(sharedEntries).toEqual(localEntries);
-      expect(planSha256For(shared.entries)).toBe(
-        require_sha256(local.entries.map((entry: {key: string; sha256: string}) => `${entry.key}\0${entry.sha256}\0`).join("")),
-      );
+      expect(sharedEntries.map((entry) => entry.key)).toEqual([
+        "books/golden-book/golden-book/notes/Welcome.md",
+        "books/golden-book/golden-book/notes/concepts/Golden Idea.md",
+        "books/golden-book/golden-book/meta.json",
+        "books/golden-book/golden-book/_previews.json",
+        "books/golden-book/golden-book/_search_index.json",
+        "books/golden-book/golden-book/_notes/Welcome.json",
+        "books/golden-book/golden-book/_notes/concepts/Golden Idea.json",
+        "books/golden-book/golden-book/assets/figures/diagram.png",
+        "books/golden-book/golden-book/_asset-manifest.json",
+        "books/golden-book/golden-book/_upload-pending-prune.json",
+      ]);
+      expect(sharedEntries.every((entry) => /^[a-f0-9]{64}$/.test(entry.sha256) && entry.bytes > 0)).toBe(true);
+      expect(planSha256For(shared.entries)).toMatch(/^[a-f0-9]{64}$/);
     } finally {
       rmSync(book, {recursive: true, force: true});
     }

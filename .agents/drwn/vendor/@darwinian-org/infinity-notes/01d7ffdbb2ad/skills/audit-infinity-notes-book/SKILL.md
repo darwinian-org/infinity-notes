@@ -5,6 +5,19 @@ description: Use when auditing, repairing, quality-checking, or remediating a bo
 
 # Auditing an Infinity Notes Book
 
+## Observation versus acceptance
+
+- A validator result is an **observation**; advancement is a separate
+  **acceptance** decision that requires current evidence and an explicit
+  authority. Observing a passing gate never equals accepting it.
+- Advisory findings (warnings, suggestions) never block release; blocking
+  findings do. Record which class each finding belongs to.
+- Legitimate remediation edits the artifact and re-runs the gate.
+  Fabricating or editing evidence records (approvals, acceptance,
+  audits) to make a gate pass is never remediation.
+- Human review and semantic acceptance require provenance-bound evidence;
+  a schema-valid record with matching hashes alone admits nothing.
+
 ## Mandatory references
 
 Before approving a graph, remediating an existing book, or describing a book as quality-ready, you MUST read this reference completely:

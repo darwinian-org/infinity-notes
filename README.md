@@ -103,32 +103,21 @@ my-book/
   README.md
 ```
 
-After scaffolding:
+After scaffolding, edit the Markdown under `notes/` and validate it locally.
+The generated upload helper is standalone-development compatibility only; it
+is not a production publication authority.
 
-1. `cd my-book`
-2. Edit the markdown files under `notes/`
-3. Upload the book content with `./upload.sh my-book`
-
-The generated `README.md` inside the book directory repeats the upload basics,
-and `upload.sh` uses the scaffolded book id by default. Passing the book id
-explicitly keeps the command obvious when you are scripting or sharing steps.
-
-To publish the book content to R2 and trigger an index rebuild:
+Repository-managed books publish through the reviewed immutable ReleaseOps
+protocol described in `docs/bookops.md`. Production planning is read-only and
+uses the environment-only release credential:
 
 ```bash
-cd my-book
-INFINITY_NOTES_BUCKET=your-r2-bucket \
-INFINITY_NOTES_R2_PREFIX=books \
-INFINITY_NOTES_WORKER_URL=https://your-worker.workers.dev \
-./upload.sh my-book
+pnpm release-ops plan --worker <worker-url> \
+  --input <reviewed-plan-input.json> --output <new-plan.json>
 ```
 
-The upload script writes `meta.json` and every `notes/**/*.md` file to R2, then
-calls the worker rebuild endpoint for that book. You can override:
-
-- `INFINITY_NOTES_BUCKET` for the target R2 bucket name
-- `INFINITY_NOTES_R2_PREFIX` for the root key prefix, such as `books` or `staging/books`
-- `INFINITY_NOTES_WORKER_URL` for the deployed worker base URL
+Do not use generated helpers against the shared production Worker or active R2
+prefix. The Worker rejects that bypass in release-configured mode.
 
 ## Note Format
 
@@ -237,7 +226,6 @@ The worker exposes:
 - `GET /api/books/:bookId/concepts`
 - `GET /api/books/:bookId/note/*`
 - `POST /api/books/:bookId/chat`
-- `POST /api/books/:bookId/rebuild`
 
 The chat endpoint streams answers grounded in the selected book's notes.
 `GET /api/health` reports whether chat is configured without exposing secret

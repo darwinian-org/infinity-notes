@@ -4,7 +4,7 @@
 import sys
 
 sys.stderr.write(
-    "bookops_execution_graph_build.py is retired. The canonical generator is "
+    "bookops_execution_graph_build.py is retired. The canonical three-view generator is "
     "`pnpm bookops:views`. Run `pnpm bookops:views -- --help` for required "
     "evidence inputs.\n"
 )

@@ -2,11 +2,23 @@ import {spawnSync} from "node:child_process";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {describe, expect, it} from "vitest";
+import {buildRemoteAwarePlan} from "../src/cli.ts";
 
 const root = join(fileURLToPath(new URL("..", import.meta.url)));
 const cli = join(root, "dist", "cli.js");
 
 describe("release-ops CLI", () => {
+  it("builds a Worker-compatible reviewed plan and lock without mutation", () => {
+    const entry = {key: "books/_releases/release-1/books/book-a/meta.json", bytes: 2, sha256: "b".repeat(64)};
+    const output = buildRemoteAwarePlan({schema_version: 1, release_id: "release-1", release_type: "addition",
+      book_id: "book-a", target_prefix: "books/_releases/release-1/books", manifest_sha256: "a".repeat(64),
+      entries: [entry]}, {pointer: {schema_version: 1, base_prefix: "books", layers: []}, pointerEtag: "etag-1",
+      liveCatalogIds: [], targetInventoryCount: 0, recordedAt: "2026-08-23T00:00:00.000Z"});
+    expect(output.plan.kind).toBe("release/plan");
+    expect(output.plan.plan_sha256).toBe(output.lock.plan_sha256);
+    expect(output.pointer.layers).toHaveLength(1);
+  });
+
   it("exposes the one supported immutable protocol grammar", () => {
     const result = spawnSync(process.execPath, [cli, "--help"], {encoding: "utf8"});
     expect(result.status).toBe(0);

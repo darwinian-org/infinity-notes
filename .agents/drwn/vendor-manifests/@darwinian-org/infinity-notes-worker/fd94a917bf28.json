@@ -1,0 +1,14 @@
+{
+  "card": "@darwinian-org/infinity-notes-worker",
+  "treeSha": "fd94a917bf28026d96b6117d8e4433c37203310a",
+  "integrity": "sha256-4cfd3a52c1b4a2c98dc56aee7659b1ab76c9c9057872a4283b6c1cb00ed90190",
+  "manifest": {
+    "files": [
+      {
+        "path": "card.json",
+        "exec": false,
+        "hash": "292739a61ae110f9232d403a4d136e57a209d76e38e162c152844cae8effbe48"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@darwinian-org/infinity-notes",
-  "version": "0.1.3",
+  "version": "0.1.5",
   "description": "Infinity Notes project operations: scaffolding, book authoring, publication, and quality auditing for source-grounded book notes on Cloudflare.",
   "skills": {
     "include": [

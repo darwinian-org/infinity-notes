@@ -29,17 +29,40 @@ describe("generated BookOps views", () => {
 
       const {generateBookOpsViews} = await import("../src/views/generate.ts");
       const result = generateBookOpsViews({repositoryRoot, examplesRoot, runtimeRoot,
-        outputDirectory, cohortFile, sourceCommit: "7029b13",
+        outputDirectory, cohortFile, sourceCommit: "7".repeat(40),
         generatedAt: "2026-08-23T12:00:00.000Z", completedTasks: [1, 2, 3]});
 
       expect(result.dashboardPath).toBe(join(outputDirectory, "bookops_dashboard.html"));
       expect(result.executionGraphPath).toBe(join(outputDirectory, "bookops_operations_execution_graph.html"));
+      expect(result.factoryBlueprintPath).toBe(join(outputDirectory, "bookops_factory_blueprint.html"));
       expect(readFileSync(result.dashboardPath, "utf8")).toContain("BookOps Control Room");
       expect(readFileSync(result.executionGraphPath, "utf8")).toContain("Execution Atlas");
+      expect(readFileSync(result.factoryBlueprintPath, "utf8")).toContain("Factory Blueprint");
+      expect(readFileSync(result.dashboardPath, "utf8")).toContain("7".repeat(40));
       expect(existsSync(join(runtimeRoot, "views", "fleet-status.json"))).toBe(false);
     } finally {
       rmSync(root, {recursive: true, force: true});
     }
+  });
+
+  it("rejects unbound provenance and renders byte-identically from the same evidence", async () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-views-determinism-"));
+    try {
+      const repositoryRoot = join(root, "repo");
+      const examplesRoot = join(repositoryRoot, "examples");
+      const runtimeRoot = join(repositoryRoot, ".infinity-notes", "bookops");
+      mkdirSync(examplesRoot, {recursive: true});
+      const {generateBookOpsViews} = await import("../src/views/generate.ts");
+      const common = {repositoryRoot, examplesRoot, runtimeRoot, sourceCommit: "a".repeat(40),
+        generatedAt: "2026-08-23T12:00:00.000Z", completedTasks: [1, 2, 3]};
+      expect(() => generateBookOpsViews({...common, sourceCommit: "short", outputDirectory: join(root, "bad")}))
+        .toThrow(/full source commit/i);
+      const one = generateBookOpsViews({...common, outputDirectory: join(root, "one")});
+      const two = generateBookOpsViews({...common, outputDirectory: join(root, "two")});
+      for (const key of ["dashboardPath", "executionGraphPath", "factoryBlueprintPath"] as const) {
+        expect(readFileSync(one[key], "utf8")).toBe(readFileSync(two[key], "utf8"));
+      }
+    } finally { rmSync(root, {recursive: true, force: true}); }
   });
 });
 

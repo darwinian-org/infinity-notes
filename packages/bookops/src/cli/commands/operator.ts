@@ -91,27 +91,27 @@ const migrateSupplement: BookOpsCommand = {
 };
 
 const statusCommands: BookOpsCommand[] = [
-  {family: "batch", usage: FAMILY_USAGE.batch!, capability: capability("bookops batch create|show|close"), async run(argv, context) {
+  {family: "batch", usage: FAMILY_USAGE.batch!, capability: capability("bookops batch create"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("batch");
     if (argv[0] === "show") { json(showBatch(context.runtimeRoot, option(argv, "--id") ?? "")); return 0; }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
-  {family: "assignment", usage: FAMILY_USAGE.assignment!, capability: capability("bookops assignment show|settle"), async run(argv, context) {
+  {family: "assignment", usage: FAMILY_USAGE.assignment!, capability: capability("bookops assignment show"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("assignment");
     if (argv[0] === "show") { json(showAttempt(context.runtimeRoot, option(argv, "--attempt") ?? "")); return 0; }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
-  {family: "blocker", usage: FAMILY_USAGE.blocker!, capability: capability("bookops blocker list|resolve"), async run(argv, context) {
+  {family: "blocker", usage: FAMILY_USAGE.blocker!, capability: capability("bookops blocker list"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("blocker");
     if (argv[0] === "list") { json(listBlockers(context.runtimeRoot, option(argv, "--presentation"))); return 0; }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
-  {family: "checkpoint", usage: FAMILY_USAGE.checkpoint!, capability: capability("bookops checkpoint list|restore"), async run(argv, context) {
+  {family: "checkpoint", usage: FAMILY_USAGE.checkpoint!, capability: capability("bookops checkpoint list"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("checkpoint");
     if (argv[0] === "list") { json(checkpoints(context.runtimeRoot, option(argv, "--presentation") ?? "")); return 0; }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;
   }},
-  {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run|step|status"), async run(argv, context) {
+  {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("coordinator");
     if (argv[0] === "status") { json(showCoordinatorOwnership(context.runtimeRoot)); return 0; }
     if (argv[0] === "step" || argv[0] === "run") {
@@ -154,7 +154,7 @@ const statusCommands: BookOpsCommand[] = [
     }
     return help("coordinator") || 2;
   }},
-  {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet|record|verify"), async run(argv) {
+  {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet"), async run(argv) {
     if (argv.includes("--help") || argv.length === 0) return help("review");
     const bookRoot = option(argv, "--book");
     if (!bookRoot) throw new Error("review command requires --book");
@@ -175,7 +175,7 @@ const statusCommands: BookOpsCommand[] = [
     }
     return help("review") || 2;
   }},
-  {family: "release", usage: FAMILY_USAGE.release!, capability: capability("bookops release reconcile|status"), async run(argv) {
+  {family: "release", usage: FAMILY_USAGE.release!, capability: capability("bookops release reconcile"), async run(argv) {
     if (argv.includes("--help") || argv.length === 0) return help("release");
     if (argv[0] === "status" && !option(argv, "--worker")) { json({configured: false}); return 0; }
     json({status: "planned", task: 9, command: argv[0]}); return 0;

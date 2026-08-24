@@ -174,7 +174,7 @@ const legacyPublicationGuidanceContracts = [
   [
     'immutable releases distinguish additions and replacements',
     'references/book-publication-runbook.md',
-    /additions and replacements[^.]*legitimate immutable-layer releases/iu,
+    /additions and replacements[^.]*legitimate\s+immutable-layer releases/iu,
   ],
   [
     'already-live legacy content is not withdrawn without a material defect',
@@ -190,11 +190,11 @@ const rollingReleaseSafetyContracts = [
   ],
   [
     'authenticated applies reject noncanonical path overrides',
-    /authenticated apply[^.]*rejects[^.]*path override[^.]*exact canonical path/iu,
+    /authenticated apply[^.]*rejects[^.]*path\s+override[^.]*exact\s+canonical path/iu,
   ],
   [
-    'release tokens stay out of command-line headers',
-    /mode-0600 temporary curl configuration file[^.]*never place the token in a command-line header/iu,
+    'release tokens stay in the environment and out of command-line headers',
+    /release credential[^.]*only through\s+`INFINITY_NOTES_RELEASE_TOKEN`[^.]*never place the token in a command-line header/isu,
   ],
   [
     'lock closure is hash-bound and only admits verified dispositions',

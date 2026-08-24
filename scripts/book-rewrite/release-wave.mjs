@@ -1,378 +1,77 @@
-import {createHash} from 'node:crypto'
-import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
+#!/usr/bin/env node
+// Compatibility wrapper for the retired release-wave state machine. It only
+// validates legacy argument names and delegates to the canonical ReleaseOps
+// CLI; it never reads a token from argv or mutates Worker/R2 state itself.
+import {existsSync, readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
-import {join, relative, sep} from 'node:path'
-import {
-  buildBookIndex,
-  buildSearchIndex,
-  parseNote,
-} from '../../packages/note-processor/dist/index.js'
 
-const sha256 = (value) => createHash('sha256').update(value).digest('hex')
-const safePath = (value) =>
-  typeof value === 'string' &&
-  value.length > 0 &&
-  !value.startsWith('/') &&
-  !value.includes('\\') &&
-  value.split('/').every((part) => part && part !== '.' && part !== '..')
+const COMMAND_ALIAS = new Map([
+  ['plan', 'plan'], ['begin', 'begin'], ['apply', 'apply'], ['verify', 'verify-target'],
+  ['verify-target', 'verify-target'], ['activate', 'activate'], ['verify-pages', 'verify-pages'],
+  ['verify-live', 'verify-live'], ['release', 'close'], ['close', 'close'], ['rollback', 'rollback'],
+  ['abort-before-apply', 'abort-before-apply'], ['status', 'status'],
+])
 
-const stable = (value) => JSON.stringify(value)
-const r2KeyOrder = (left, right) => (left === right ? 0 : left < right ? -1 : 1)
-const inventoryEntry = (key, value) => {
-  const bytes = Buffer.isBuffer(value) ? value : Buffer.from(value)
-  return {key, bytes: bytes.length, sha256: sha256(bytes)}
+const usage = 'usage: release-wave.mjs <release-ops-command> --worker <url> [--manifest|--input <reviewed-json>] [--output <path>] [--release-id <id>]'
+const safeId = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,127}$/.test(value)
+const option = (args, ...names) => {
+  for (const name of names) {
+    const index = args.indexOf(name)
+    if (index >= 0) return args[index + 1]
+  }
+  return undefined
 }
 
-const immutablePlanPayload = (plan) => {
-  const {status, planSha256, ...immutable} = plan
-  return immutable
-}
-
-export const releasePlanSha256 = (plan) => sha256(stable(immutablePlanPayload(plan)))
-
-const walkMarkdown = (directory, relativeDirectory = '') =>
-  readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
-    if (entry.name === 'source') return []
-    const local = join(directory, entry.name)
-    const relativePath = relativeDirectory ? `${relativeDirectory}/${entry.name}` : entry.name
-    if (entry.isDirectory()) return walkMarkdown(local, relativePath)
-    return entry.isFile() && entry.name.endsWith('.md') ? [{local, relativePath}] : []
-  })
-
-export const buildBookReleaseInventory = (book) => {
-  if (!book || typeof book !== 'object' || !safePath(book.id) || typeof book.directory !== 'string') {
-    throw new Error('release manifest contains an invalid book')
-  }
-  const {targetPrefix} = book
-  if (!safePath(targetPrefix)) throw new Error(`release manifest has an invalid target prefix: ${book.id}`)
-  const notesRoot = join(book.directory, 'notes')
-  const metaPath = join(book.directory, 'meta.json')
-  if (!existsSync(notesRoot) || !existsSync(metaPath)) {
-    throw new Error(`release book is missing public inputs: ${book.id}`)
-  }
-
-  const metaBytes = readFileSync(metaPath)
-  const meta = JSON.parse(metaBytes.toString('utf8'))
-  if (meta.id !== book.id) throw new Error(`release manifest ID does not match metadata: ${book.id}`)
-  const notes = walkMarkdown(notesRoot).sort((left, right) =>
-    r2KeyOrder(left.relativePath, right.relativePath),
-  )
-  const rawNotes = notes.map(({local, relativePath}) => ({
-    path: relativePath.replace(/\.md$/, ''),
-    content: readFileSync(local, 'utf8'),
-    key: `${targetPrefix}/${book.id}/notes/${relativePath}`,
-  }))
-  const rebuiltMeta = stable({...meta, noteCount: rawNotes.length})
-  const index = buildBookIndex(rawNotes.map((note) => parseNote(note.path, note.content)))
-  const assetManifestFiles = []
-  const entries = [
-    ...rawNotes.map((note) => inventoryEntry(note.key, note.content)),
-    inventoryEntry(`${targetPrefix}/${book.id}/meta.json`, rebuiltMeta),
-    inventoryEntry(`${targetPrefix}/${book.id}/_previews.json`, stable(index.previews)),
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/_search_index.json`,
-      buildSearchIndex(Object.values(index.notes)),
-    ),
-    ...Object.entries(index.notes).map(([path, note]) =>
-      inventoryEntry(`${targetPrefix}/${book.id}/_notes/${path}.json`, stable(note)),
-    ),
-  ]
-
-  const imageManifestPath = join(book.directory, 'book-build', 'image-manifest.json')
-  if (!existsSync(imageManifestPath)) {
-    throw new Error(`release book is missing canonical image manifest: ${book.id}`)
-  }
-  const imageManifestBytes = readFileSync(imageManifestPath)
-  const imageManifest = JSON.parse(imageManifestBytes.toString('utf8'))
-  if (!Array.isArray(imageManifest.files)) throw new Error(`invalid image manifest: ${book.id}`)
-  for (const file of imageManifest.files) {
-    if (!file.publishable) continue
-    if (!safePath(file.path)) throw new Error(`unsafe image path: ${book.id}`)
-    const assetPath = join(book.directory, 'assets', ...file.path.split('/'))
-    if (!existsSync(assetPath)) throw new Error(`missing approved asset: ${book.id}`)
-    assetManifestFiles.push({
-      path: file.path,
-      sha256: file.sha256,
-      mime: file.mime,
-    })
-    entries.push(inventoryEntry(`${targetPrefix}/${book.id}/assets/${file.path}`, readFileSync(assetPath)))
-  }
-
-  entries.push(
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/_asset-manifest.json`,
-      `${stable({schema_version: 1, files: assetManifestFiles})}\n`,
-    ),
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/_upload-pending-prune.json`,
-      '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n',
-    ),
-  )
-
-  return {
-    entries,
-    meta: {...meta, noteCount: rawNotes.length},
-    imageManifestSha256: sha256(imageManifestBytes),
-  }
-}
-
-const equalSets = (left, right) =>
-  left.length === right.length && [...left].sort().every((value, index) => value === [...right].sort()[index])
-
-export const buildReleasePlan = (manifest, remote) => {
-  if (!manifest || typeof manifest !== 'object' || manifest.schema_version !== 1) {
-    throw new Error('release manifest must use schema version 1')
-  }
-  if (!/^[a-z0-9][a-z0-9-]{0,127}$/.test(manifest.release_id ?? '')) {
-    throw new Error('release manifest has an invalid release ID')
-  }
-  if (!safePath(manifest.target_prefix) || !manifest.target_prefix.startsWith('infinity-notes/releases/')) {
-    throw new Error('release manifest has an invalid target prefix')
-  }
-  if (!/^[a-f0-9]{40}$/.test(manifest.frontend_commit ?? '')) {
-    throw new Error('release manifest must bind a full frontend commit')
-  }
-  if (!Array.isArray(manifest.books) || manifest.books.length !== 1) {
-    throw new Error('release manifest must contain exactly one book')
-  }
-  const bookIds = manifest.books.map((book) => book?.id)
-  if (new Set(bookIds).size !== bookIds.length || !bookIds.every(safePath)) {
-    throw new Error('release manifest contains duplicate or unsafe book IDs')
-  }
-  if (!Array.isArray(manifest.curated_catalog_ids) || !equalSets(bookIds, manifest.curated_catalog_ids)) {
-    throw new Error('curated catalog IDs must equal manifest book IDs')
-  }
-  if (!['addition', 'replacement'].includes(manifest.release_type)) {
-    throw new Error('release manifest must declare release type: addition or replacement')
-  }
-  if (!remote || !Array.isArray(remote.targetInventory) || remote.targetInventory.length !== 0) {
-    throw new Error('immutable target prefix is not empty')
-  }
-  if (!remote.activePointer || !Array.isArray(remote.activeCatalogIds)) {
-    throw new Error('release planning requires current active pointer and catalog evidence')
-  }
-  const [bookId] = bookIds
-  const active = remote.activeCatalogIds.includes(bookId)
-  if (manifest.release_type === 'addition' && active) {
-    throw new Error('addition release type cannot include an already active catalog ID')
-  }
-  if (manifest.release_type === 'replacement' && !active) {
-    throw new Error('replacement release type requires an already active catalog ID')
-  }
-
-  const plannedBooks = manifest.books.map((book) =>
-    buildBookReleaseInventory({...book, targetPrefix: manifest.target_prefix}),
-  )
-  const finalCatalog = plannedBooks.map((book) => book.meta).sort((left, right) =>
-    left.title.localeCompare(right.title),
-  )
-  const expectedInventory = [
-    ...plannedBooks.flatMap((book) => book.entries),
-    inventoryEntry(`${manifest.target_prefix}/_catalog.json`, stable({books: finalCatalog})),
-  ].sort((left, right) => left.key.localeCompare(right.key))
-
-  const plan = {
-    schema_version: 1,
-    status: 'planned',
-    releaseId: manifest.release_id,
-    targetPrefix: manifest.target_prefix,
-    frontendCommit: manifest.frontend_commit,
-    releaseType: manifest.release_type,
-    books: bookIds,
-    bookIds,
-    curatedCatalogIds: [...manifest.curated_catalog_ids].sort(),
-    manifestSha256: sha256(stable(manifest)),
-    pointerBefore: remote.activePointer,
-    pointerBeforeSha256: sha256(stable(remote.activePointer)),
-    pointerBeforeEtag: typeof remote.activePointerEtag === 'string'
-      ? remote.activePointerEtag
-      : null,
-    activeCatalogIds: [...remote.activeCatalogIds].sort(),
-    imageManifestSha256: plannedBooks[0].imageManifestSha256,
-    expectedInventory,
-  }
-  return {...plan, planSha256: releasePlanSha256(plan)}
-}
-
-export const releaseLockForPlan = (plan) => {
-  if (
-    !plan ||
-    plan.schema_version !== 1 ||
-    typeof plan.releaseId !== 'string' ||
-    typeof plan.targetPrefix !== 'string' ||
-    typeof plan.manifestSha256 !== 'string' ||
-    typeof plan.pointerBeforeSha256 !== 'string' ||
-    typeof plan.pointerBeforeEtag !== 'string' ||
-    typeof plan.imageManifestSha256 !== 'string' ||
-    typeof plan.planSha256 !== 'string' ||
-    !/^[a-f0-9]{64}$/.test(plan.manifestSha256) ||
-    !/^[a-f0-9]{64}$/.test(plan.pointerBeforeSha256) ||
-    !/^[a-f0-9]{64}$/.test(plan.planSha256) ||
-    !/^[a-f0-9]{64}$/.test(plan.imageManifestSha256) ||
-    plan.planSha256 !== releasePlanSha256(plan)
-  ) throw new Error('release plan is missing its immutable lock binding')
-
-  return {
-    schema_version: 1,
-    release_id: plan.releaseId,
-    target_prefix: plan.targetPrefix,
-    manifest_sha256: plan.manifestSha256,
-    pointer_before_sha256: plan.pointerBeforeSha256,
-    pointer_before_etag: plan.pointerBeforeEtag,
-    plan_sha256: plan.planSha256,
-  }
-}
-
-export const verifyReleaseInventory = (plan, entries) => {
-  const expected = stable([...plan.expectedInventory].sort((left, right) => left.key.localeCompare(right.key)))
-  const actual = stable([...entries].sort((left, right) => left.key.localeCompare(right.key)))
-  if (expected !== actual) throw new Error('release inventory does not match the planned inventory')
-}
-
-const required = (args, name) => {
-  const index = args.indexOf(name)
-  if (index < 0 || !args[index + 1]) throw new Error(`missing ${name}`)
-  return args[index + 1]
-}
-
-const assertKnownArguments = (args) => {
-  const known = new Set(['--manifest', '--output', '--worker', '--disposition'])
-  for (let index = 0; index < args.length; index += 1) {
-    const argument = args[index]
-    if (!argument.startsWith('--')) throw new Error(`unexpected argument: ${argument}`)
-    if (!known.has(argument)) throw new Error(`unknown argument: ${argument}`)
-    if (!args[index + 1] || args[index + 1].startsWith('--')) {
-      throw new Error(`missing ${argument}`)
-    }
-    index += 1
-  }
-}
-
-const requestJson = async (url, token, options = {}) => {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      ...(options.headers ?? {}),
-      'x-infinity-notes-release-token': token,
-    },
-  })
-  if (!response.ok) throw new Error(`release endpoint failed: ${response.status} ${await response.text()}`)
-  return response.json()
-}
-
-const requestJsonWithHeaders = async (url, token, options = {}) => {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      ...(options.headers ?? {}),
-      'x-infinity-notes-release-token': token,
-    },
-  })
-  if (!response.ok) throw new Error(`release endpoint failed: ${response.status} ${await response.text()}`)
-  return {value: await response.json(), headers: response.headers}
-}
-
-const main = async () => {
-  const [command, ...args] = process.argv.slice(2)
-  if (!['plan', 'verify', 'activate', 'release'].includes(command)) {
-    throw new Error('command must be plan, verify, activate, or release')
-  }
-  assertKnownArguments(args)
-  const manifestPath = required(args, '--manifest')
-  const outputPath = required(args, '--output')
-  const worker = required(args, '--worker').replace(/\/$/, '')
-  const token = process.env.INFINITY_NOTES_RELEASE_TOKEN
-  if (!token) throw new Error('missing protected INFINITY_NOTES_RELEASE_TOKEN environment variable')
-
+export const validateCompatibilityInput = (command, path) => {
+  if (!path || !existsSync(path)) throw new Error(`${command} requires an existing reviewed JSON input`)
+  const value = JSON.parse(readFileSync(path, 'utf8'))
   if (command === 'plan') {
-    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
-    const [active, catalog, targetInventory] = await Promise.all([
-      requestJsonWithHeaders(`${worker}/api/releases/active`, token),
-      fetch(`${worker}/api/books`).then(async (response) => {
-        if (!response.ok) throw new Error(`catalog endpoint failed: ${response.status}`)
-        return response.json()
-      }),
-      requestJson(
-        `${worker}/api/releases/inventory?prefix=${encodeURIComponent(manifest.target_prefix)}`,
-        token,
-      ),
-    ])
-    const plan = buildReleasePlan(manifest, {
-      activePointer: active.value,
-      activePointerEtag: active.headers.get('x-infinity-notes-release-pointer-etag'),
-      activeCatalogIds: catalog.books.map((book) => book.id),
-      targetInventory: targetInventory.entries,
-    })
-    writeFileSync(outputPath, `${JSON.stringify(plan, null, 2)}\n`)
-    await requestJson(`${worker}/api/releases/lock/acquire`, token, {
-      method: 'POST',
-      headers: {'content-type': 'application/json'},
-      body: JSON.stringify(releaseLockForPlan(plan)),
-    })
-    return
-  }
-
-  const plan = JSON.parse(readFileSync(manifestPath, 'utf8'))
-  const lock = releaseLockForPlan(plan)
-  if (command === 'verify') {
-    await requestJson(`${worker}/api/releases/lock/assert`, token, {
-      method: 'POST',
-      headers: {'content-type': 'application/json'},
-      body: JSON.stringify(lock),
-    })
-    const inventory = await requestJson(
-      `${worker}/api/releases/inventory?prefix=${encodeURIComponent(plan.targetPrefix)}`,
-      token,
-    )
-    verifyReleaseInventory(plan, inventory.entries)
-    plan.status = 'verified'
-    writeFileSync(outputPath, `${JSON.stringify(plan, null, 2)}\n`)
-    return
-  }
-
-  if (command === 'activate') {
-    if (plan.status !== 'verified') throw new Error('release plan must pass exact parity before activation')
-    const pointer = {
-      ...plan.pointerBefore,
-      layers: [
-        ...plan.pointerBefore.layers,
-        {
-          release_id: plan.releaseId,
-          prefix: plan.targetPrefix,
-          manifest_sha256: plan.manifestSha256,
-        },
-      ],
+    if (value?.schema_version !== 1 || !safeId(value.release_id) || !safeId(value.book_id) ||
+      !Array.isArray(value.entries) || typeof value.target_prefix !== 'string') {
+      throw new Error('reviewed plan input is invalid; directory paths are never book IDs')
     }
-    await requestJson(`${worker}/api/releases/activate`, token, {
-      method: 'POST',
-      headers: {'content-type': 'application/json'},
-      body: JSON.stringify({pointer, lock}),
-    })
-    return
+  } else {
+    const lock = value?.lock
+    if (!lock || !safeId(lock.release_id) || typeof lock.plan_sha256 !== 'string') {
+      throw new Error(`${command} input must carry the exact reviewed release lock`)
+    }
   }
+  return value
+}
 
-  if (plan.status !== 'verified' && plan.status !== 'rollback-verified') {
-    throw new Error('release plan requires a verified closure disposition')
+export function main(argv = process.argv.slice(2), env = process.env) {
+  if (argv.includes('--help') || argv[0] === 'help') {
+    process.stdout.write(`${usage}\n`)
+    return 0
   }
-  const disposition = required(args, '--disposition')
-  if (
-    (disposition === 'live-verified' && plan.status !== 'verified') ||
-    (disposition === 'rollback-verified' && plan.status !== 'rollback-verified') ||
-    !['live-verified', 'rollback-verified'].includes(disposition)
-  ) throw new Error('release plan closure disposition does not match its verified state')
-  await requestJson(`${worker}/api/releases/lock/release`, token, {
-    method: 'POST',
-    headers: {'content-type': 'application/json'},
-    body: JSON.stringify({
-      lock,
-      closure: {disposition, plan_sha256: lock.plan_sha256},
-    }),
-  })
+  if (argv.includes('--token')) throw new Error('release tokens are accepted only from INFINITY_NOTES_RELEASE_TOKEN')
+  if (argv.includes('--disposition')) throw new Error('disposition-only closure is retired; ReleaseOps reconstructs immutable evidence')
+  const [legacyCommand, ...args] = argv
+  const command = COMMAND_ALIAS.get(legacyCommand)
+  if (!command) throw new Error(usage)
+  const worker = option(args, '--worker')
+  if (!worker) throw new Error(`${legacyCommand} requires --worker`)
+  const input = option(args, '--input', '--manifest')
+  if (command !== 'status') validateCompatibilityInput(command, input)
+  const forwarded = ['release-ops', command, '--worker', worker]
+  if (input) forwarded.push('--input', input)
+  const output = option(args, '--output')
+  if (output) forwarded.push('--output', output)
+  const releaseId = option(args, '--release-id')
+  if (releaseId) {
+    if (!safeId(releaseId)) throw new Error('release id is invalid')
+    forwarded.push('--release-id', releaseId)
+  }
+  const pnpm = env.PNPM_BIN || 'pnpm'
+  const result = spawnSync(pnpm, forwarded, {stdio: 'inherit', env})
+  if (result.error) throw result.error
+  return result.status ?? 1
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : error)
+  try { process.exitCode = main() } catch (error) {
+    process.stderr.write(`release-wave: ${String(error instanceof Error ? error.message : error).replace(/token=[^\s]+/gi, 'token=[redacted]')}\n`)
     process.exitCode = 1
-  })
+  }
 }

@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {reconcileLiveCatalog, validateCuration, type LiveCatalogDecision} from "./curation.ts";
+import {planSha256For, type InventoryEntry} from "./artifact-builder.ts";
 
 const COMMANDS = ["plan", "begin", "apply", "verify-target", "activate", "verify-pages", "verify-live", "close", "rollback", "abort-before-apply", "status", "curation"];
 
@@ -13,6 +14,56 @@ function usage(): string {
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
   return index === -1 ? undefined : argv[index + 1];
+}
+
+interface ReviewedPlanInput {
+  schema_version: 1;
+  release_id: string;
+  release_type: "addition" | "replacement";
+  book_id: string;
+  target_prefix: string;
+  manifest_sha256: string;
+  entries: Array<{key: string; bytes: number; sha256: string}>;
+}
+
+export function buildRemoteAwarePlan(input: ReviewedPlanInput, observation: {
+  pointer: {schema_version: 1; base_prefix: string; layers: unknown[]};
+  pointerEtag: string;
+  liveCatalogIds: string[];
+  targetInventoryCount: number;
+  recordedAt: string;
+}) {
+  const sha = /^[a-f0-9]{64}$/u;
+  if (input.schema_version !== 1 || !/^[a-z0-9][a-z0-9-]{0,127}$/u.test(input.release_id) ||
+    !/^[a-z0-9][a-z0-9-]{0,127}$/u.test(input.book_id) || !sha.test(input.manifest_sha256) ||
+    !input.target_prefix.endsWith(`/${input.release_id}/books`) || !Array.isArray(input.entries) || input.entries.length === 0) {
+    throw new Error("reviewed release input is invalid");
+  }
+  if (observation.targetInventoryCount !== 0) throw new Error("immutable release target is not empty");
+  const alreadyLive = observation.liveCatalogIds.includes(input.book_id);
+  if ((input.release_type === "addition" && alreadyLive) || (input.release_type === "replacement" && !alreadyLive)) {
+    throw new Error(`release type ${input.release_type} disagrees with the live catalog`);
+  }
+  const entries = input.entries.map((entry) => {
+    if (typeof entry.key !== "string" || !entry.key.startsWith(`${input.target_prefix}/`) ||
+      !Number.isSafeInteger(entry.bytes) || entry.bytes < 0 || !sha.test(entry.sha256)) {
+      throw new Error("reviewed release inventory contains an invalid entry");
+    }
+    return {...entry, content: ""} as InventoryEntry;
+  });
+  if (new Set(entries.map((entry) => entry.key)).size !== entries.length) throw new Error("reviewed release inventory contains duplicate keys");
+  const planSha256 = planSha256For(entries);
+  const pointerBeforeSha256 = createHash("sha256").update(JSON.stringify(observation.pointer)).digest("hex");
+  const plan = {schema_version: 1, kind: "release/plan", release_id: input.release_id,
+    recorded_at: observation.recordedAt, predecessor_sha256s: [], plan_sha256: planSha256,
+    book_id: input.book_id, entries: input.entries};
+  const lock = {schema_version: 1, release_id: input.release_id, target_prefix: input.target_prefix,
+    manifest_sha256: input.manifest_sha256, pointer_before_sha256: pointerBeforeSha256,
+    pointer_before_etag: observation.pointerEtag, plan_sha256: planSha256};
+  const pointer = {...observation.pointer, layers: [...observation.pointer.layers, {
+    release_id: input.release_id, prefix: input.target_prefix, manifest_sha256: input.manifest_sha256,
+  }]};
+  return {schema_version: 1, status: "planned" as const, observed_active: observation.pointer, plan, lock, pointer};
 }
 
 export async function main(argv: string[] = process.argv.slice(2)): Promise<number> {
@@ -56,14 +107,18 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   const input = JSON.parse(readFileSync(resolve(inputPath), "utf8"));
   let report: unknown;
   if (command === "plan") {
-    const active = await client.active();
-    const core = {...input, observed_active: active, status: "planned"};
-    report = {...core, plan_sha256: createHash("sha256").update(JSON.stringify(core)).digest("hex")};
+    const [active, catalog, inventory] = await Promise.all([
+      client.activeObservation(), client.catalog(), client.inventory(input.target_prefix),
+    ]);
+    if (!active.etag) throw new Error("Worker did not expose the active pointer etag");
+    report = buildRemoteAwarePlan(input, {pointer: active.pointer, pointerEtag: active.etag,
+      liveCatalogIds: (catalog.books ?? []).map((book: {id: string}) => book.id),
+      targetInventoryCount: (inventory.entries ?? []).length, recordedAt: new Date().toISOString()});
   } else if (command === "apply") {
-    if (typeof input.book_id !== "string" || !input.plan || !Array.isArray(input.files)) {
-      throw new Error("apply input requires book_id, plan, and files");
+    if (typeof input.book_id !== "string" || !input.lock || !Array.isArray(input.files)) {
+      throw new Error("apply input requires book_id, lock, and files");
     }
-    report = await client.upload(input.book_id, input.plan, input.files);
+    report = await client.upload(input.book_id, input.lock, input.files);
   } else {
     const endpoint: Record<string, string> = {
       begin: "/api/releases/begin", "verify-target": "/api/releases/verify-target",

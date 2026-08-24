@@ -18,7 +18,7 @@ describe("BookOps architecture execution graph", () => {
     const html = renderExecutionGraph({
       capabilities: BOOKOPS_CAPABILITIES,
       generatedAt: "2026-08-23T12:00:00.000Z",
-      sourceCommit: "7029b13",
+      sourceCommit: "7".repeat(40),
       completedTasks: [1, 2, 3],
     });
 
@@ -31,7 +31,7 @@ describe("BookOps architecture execution graph", () => {
     expect(html).toContain("Rollback recovery");
     expect(html).toContain("29-book rollout");
     expect(html).toContain("data-generated-at=\"2026-08-23T12:00:00.000Z\"");
-    expect(html).toContain("7029b13");
+    expect(html).toContain("7".repeat(40));
     expect(html).toContain("3 / 16");
     expect(html).not.toContain("25</p><p class=\"fig-label\">Operational");
     expect(html).not.toContain("CL-2 1");
@@ -43,7 +43,7 @@ describe("BookOps architecture execution graph", () => {
     const html = renderExecutionGraph({
       capabilities: BOOKOPS_CAPABILITIES,
       generatedAt: "2026-08-23T12:00:00.000Z",
-      sourceCommit: "7029b13",
+      sourceCommit: "7".repeat(40),
       completedTasks: [1, 2, 3],
     });
 
@@ -60,6 +60,7 @@ describe("BookOps architecture execution graph", () => {
   it("catalog entries distinguish implementation, CLI, integration, and canary proof", async () => {
     const {BOOKOPS_CAPABILITIES} = await import("../src/cli/capabilities.ts");
     expect(BOOKOPS_CAPABILITIES.length).toBeGreaterThan(12);
+    expect(BOOKOPS_CAPABILITIES.every((capability) => !capability.command.includes("|"))).toBe(true);
     for (const capability of BOOKOPS_CAPABILITIES) {
       expect(typeof capability.implemented).toBe("boolean");
       expect(typeof capability.cli_exposed).toBe("boolean");

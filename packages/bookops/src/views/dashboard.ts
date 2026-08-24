@@ -44,11 +44,12 @@ function workCard(item: WorkItem): string {
   </article>`;
 }
 
-export function renderDashboard({fleetScan, workQueue, generatedAt = new Date().toISOString(), runtimeSummary}: {
+export function renderDashboard({fleetScan, workQueue, generatedAt = new Date().toISOString(), runtimeSummary, sourceCommit}: {
   fleetScan: FleetScanResult;
   workQueue: WorkQueue;
   generatedAt?: string;
   runtimeSummary?: DashboardRuntimeSummary;
+  sourceCommit?: string;
 }): string {
   const releaseEligible = fleetScan.books.filter((book) => book.releaseMilestone === "release-eligible" || book.milestone === "release-eligible").length;
   const noMilestone = fleetScan.books.filter((book) => book.milestone === null).length;
@@ -69,7 +70,7 @@ export function renderDashboard({fleetScan, workQueue, generatedAt = new Date().
 <main class="shell"><section class="metrics" aria-label="Fleet and runtime metrics"><div class="metric"><span>Workspaces</span><strong>${fleetScan.total_books}</strong></div><div class="metric"><span>Release eligible</span><strong>${releaseEligible}</strong></div><div class="metric"><span>No milestone</span><strong>${noMilestone}</strong></div><div class="metric"><span>Blocked at next gate</span><strong>${blockedAtNextGate}</strong></div><div class="metric"><span>Runtime blockers</span><strong>${runtime.blockerRecords}</strong></div><div class="metric"><span>Unsettled attempts</span><strong>${runtime.unsettledAttempts}</strong></div></section>
 <section class="split"><article class="panel"><span class="section-label">Draft milestone distribution</span><h2>Where the fleet has arrived</h2>${milestoneBar(fleetScan.milestone_counts)}</article><article class="panel"><span class="section-label">29-book cohort</span><h2>Political philosophy intake</h2><div class="cohort-grid"><div><strong>${runtime.cohortSize}</strong><span>Cohort</span></div><div><strong>${runtime.cohortRegistered}</strong><span>Registered</span></div><div><strong>${runtime.cohortMappingBlocked}</strong><span>Mapping blocked</span></div></div><p class="lede">Registration requires a reviewed successor migration. Adoption is never presented as registration.</p></article></section>
 <section class="queue"><div class="queue-head"><div><span class="section-label">One synthesized next action per workspace</span><h2>Work queue · <span id="visible-count">${workQueue.total_items}</span> / ${workQueue.total_items}</h2></div><div class="filters"><input id="search" type="search" placeholder="Search books" aria-label="Search books"><select id="type-filter" aria-label="Filter work type"><option value="all">All work types</option>${Object.keys(workQueue.by_type).sort().map((type) => `<option value="${esc(type)}">${esc(type)} · ${workQueue.by_type[type]}</option>`).join("")}</select><select id="action-filter" aria-label="Filter action status"><option value="all">All action states</option><option value="ready">Ready</option><option value="human-gated">Human gated</option><option value="blocked">Blocked</option></select></div></div><div class="queue-grid" id="queue-grid">${cards}</div></section></main>
-<footer class="shell provenance">Generated projection; not an authority. Editorial truth: canonical workspaces + <code>derive-milestone.mjs</code>. Operational truth: private BookOps registry, attempts, blockers, leases, and observations. Refresh explicitly with <code>pnpm bookops fleet scan --refresh</code>, then regenerate this view.</footer>
+<footer class="shell provenance">Generated projection; not an authority. Source commit: <code>${esc(sourceCommit ?? "unbound")}</code>. Editorial truth: canonical workspaces + <code>derive-milestone.mjs</code>. Operational truth: private BookOps registry, attempts, blockers, leases, and observations. Refresh explicitly with <code>pnpm bookops fleet --refresh</code>, then regenerate this view.</footer>
 <script>(()=>{const cards=[...document.querySelectorAll(".work-card")],search=document.getElementById("search"),type=document.getElementById("type-filter"),action=document.getElementById("action-filter"),count=document.getElementById("visible-count");function filter(){const q=search.value.trim().toLowerCase();let visible=0;for(const card of cards){const show=(!q||card.dataset.search.includes(q))&&(type.value==="all"||card.dataset.type===type.value)&&(action.value==="all"||card.dataset.action===action.value);card.hidden=!show;if(show)visible++;}count.textContent=String(visible)}for(const control of [search,type,action])control.addEventListener("input",filter)})();</script>
 </body></html>`;
 }

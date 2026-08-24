@@ -88,7 +88,7 @@ function makeWorkItem(
   fleetBook: FleetBookStatus | null,
   extra?: Partial<WorkItem>,
 ): WorkItem {
-  const workspaceRoot = fleetBook?.workspaceRoot ?? `examples/${book}`;
+  const workspaceRoot = `examples/${book}`;
   return {
     id: `${type}-${book}`.replace(/[^a-zA-Z0-9-]/g, "-"),
     type,
@@ -150,7 +150,7 @@ export function generateWorkQueue({
         `Deploy ${book} to production through the immutable release protocol`,
         fleetBook, {
           current_milestone: "release-eligible",
-          verify_command: `node scripts/booklib/derive-milestone.mjs --release ${fleetBook.workspaceRoot}`,
+          verify_command: `node scripts/booklib/derive-milestone.mjs --release examples/${book}`,
           action_status: "human-gated",
         }));
       continue;
@@ -163,7 +163,7 @@ export function generateWorkQueue({
       items.push(makeWorkItem("W1", 2, book,
         `Complete closure gates for ${book} to reach release-eligible (quotation rights, persisted audit, identity, decoder provenance, welcome)`,
         fleetBook, {
-          verify_command: `node scripts/booklib/derive-milestone.mjs --release ${fleetBook.workspaceRoot}`,
+          verify_command: `node scripts/booklib/derive-milestone.mjs --release examples/${book}`,
         }));
       continue;
     }
@@ -173,7 +173,7 @@ export function generateWorkQueue({
       items.push(makeWorkItem("W3", 6, book,
         `Migrate ${book} from legacy schema-v1 to schema-v2 source manifest`,
         fleetBook, {
-          verify_command: `node scripts/booklib/derive-milestone.mjs ${fleetBook.workspaceRoot}`,
+          verify_command: `node scripts/booklib/derive-milestone.mjs examples/${book}`,
         }));
       continue;
     }
@@ -195,7 +195,7 @@ export function generateWorkQueue({
       items.push(makeWorkItem("W8", 7, book,
         `Acquire source material and create a source manifest for ${book}`,
         fleetBook, {
-          verify_command: `node scripts/booklib/derive-milestone.mjs ${fleetBook.workspaceRoot}`,
+          verify_command: `node scripts/booklib/derive-milestone.mjs examples/${book}`,
         }));
       continue;
     }
@@ -206,7 +206,7 @@ export function generateWorkQueue({
       items.push(makeWorkItem("W5", 7, book,
         `Register ${book} through a reviewed successor migration before baseline adoption`,
         fleetBook, {
-          verify_command: `pnpm bookops scan ${fleetBook.workspaceRoot}`,
+          verify_command: `pnpm bookops scan examples/${book}`,
           report_command: "pnpm bookops status --json",
           action_status: "blocked",
         }));

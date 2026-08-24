@@ -6,30 +6,56 @@
   },
   "workerRoots": [
     {
-      "name": "@darwinian-org/infinity-notes",
-      "requested": "@darwinian-org/infinity-notes@0.1.2",
-      "kind": "card",
-      "members": []
+      "name": "@darwinian-org/infinity-notes-worker",
+      "requested": "@darwinian-org/infinity-notes-worker@3.0.0",
+      "kind": "blueprint",
+      "members": [
+        "@darwinian-org/infinity-notes"
+      ]
     }
   ],
   "cards": [
     {
+      "name": "@darwinian-org/infinity-notes-worker",
+      "requested": "@darwinian-org/infinity-notes-worker@3.0.0",
+      "version": "3.0.0",
+      "path": "/Users/pureicis/.agents/drwn/extracted/fd94a917bf28026d96b6117d8e4433c37203310a",
+      "integrity": "sha256-4cfd3a52c1b4a2c98dc56aee7659b1ab76c9c9057872a4283b6c1cb00ed90190",
+      "treeSha": "fd94a917bf28026d96b6117d8e4433c37203310a",
+      "manifest": {
+        "name": "@darwinian-org/infinity-notes-worker",
+        "version": "3.0.0",
+        "kind": "blueprint",
+        "composedFrom": [
+          "@darwinian-org/infinity-notes@0.1.5"
+        ],
+        "description": ""
+      },
+      "skills": [],
+      "hooks": [],
+      "registry": null,
+      "origin": "store",
+      "git": {
+        "commit": "f2c3c650390dc735c9157f0c7cfca4ce966fa903"
+      }
+    },
+    {
       "name": "@darwinian-org/infinity-notes",
-      "requested": "@darwinian-org/infinity-notes@0.1.2",
-      "version": "0.1.2",
-      "path": "/Users/pureicis/.agents/drwn/extracted/a883bc916f6696021235711fc0c805fa5004ea79",
-      "integrity": "sha256-46c7ce0c5795cfd33ad28a8f7a4afa316098f40e2c35c2648d0cff7230793f1d",
-      "treeSha": "a883bc916f6696021235711fc0c805fa5004ea79",
+      "requested": "@darwinian-org/infinity-notes@0.1.5",
+      "version": "0.1.5",
+      "path": "/Users/pureicis/.agents/drwn/extracted/01d7ffdbb2ad1f720c3426b8997d2d127024f1c1",
+      "integrity": "sha256-c72b5a8055430ff7c6e7ab2d155e48bebcb63ca0b7242ca49e52e089218d9745",
+      "treeSha": "01d7ffdbb2ad1f720c3426b8997d2d127024f1c1",
       "manifest": {
         "name": "@darwinian-org/infinity-notes",
-        "version": "0.1.2",
+        "version": "0.1.5",
         "description": "Infinity Notes project operations: scaffolding, book authoring, publication, and quality auditing for source-grounded book notes on Cloudflare.",
         "skills": {
           "include": [
             "setup-infinity-notes-project",
             "author-infinity-notes-book",
-            "publish-infinity-notes-book",
-            "audit-infinity-notes-book"
+            "audit-infinity-notes-book",
+            "publish-infinity-notes-book"
           ]
         },
         "harness": {
@@ -42,14 +68,14 @@
       "skills": [
         "setup-infinity-notes-project",
         "author-infinity-notes-book",
-        "publish-infinity-notes-book",
-        "audit-infinity-notes-book"
+        "audit-infinity-notes-book",
+        "publish-infinity-notes-book"
       ],
       "hooks": [],
       "registry": null,
       "origin": "store",
       "git": {
-        "commit": "824fff76c6a733b89ccd60453fbc24b62614cc47"
+        "commit": "5f7548ee15ac8b57ffbb2d25ac553bc47d8cb280"
       }
     }
   ]

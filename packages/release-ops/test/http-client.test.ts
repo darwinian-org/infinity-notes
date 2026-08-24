@@ -10,11 +10,11 @@ describe("release HTTP client", () => {
     };
     const client = releaseHttpClient({workerUrl: "https://worker.test", token: "secret-token", fetcher});
     await client.lockStatus();
-    await client.upload("book-a", {planSha256: "a".repeat(64)}, [{key: "k", content_base64: "eA=="}]);
+    await client.upload("book-a", {plan_sha256: "a".repeat(64)}, [{key: "k", content_base64: "eA=="}]);
     expect(calls[0]?.url).toBe("https://worker.test/api/releases/lock");
     expect(new Headers(calls[0]?.init?.headers).get("x-infinity-notes-release-token")).toBe("secret-token");
     expect(calls[1]?.url).toBe("https://worker.test/api/releases/upload/book-a");
-    expect(String(calls[1]?.init?.body)).toContain("planSha256");
+    expect(String(calls[1]?.init?.body)).toContain("plan_sha256");
     expect(JSON.stringify(calls)).not.toContain("?token=");
   });
 

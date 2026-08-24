@@ -58,9 +58,12 @@ describe("operator capability catalog", () => {
       expect(capabilities.length).toBeGreaterThan(12);
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops runtime audit", cli_exposed: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops runtime audit", status: "code-ready", integration_tested: false}));
-      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops coordinator run|step|status", cli_exposed: true}));
-      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops review packet|record|verify", cli_exposed: true}));
-      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops release reconcile|status", cli_exposed: true}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops coordinator run", cli_exposed: true}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops review verify", cli_exposed: true}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops release reconcile", cli_exposed: true}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "release-ops rollback", implemented: true, cli_exposed: true}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "release-ops curation check", target_task: 11}));
+      expect(capabilities.every((entry: {command: string}) => !entry.command.includes("|"))).toBe(true);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
