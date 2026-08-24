@@ -24,6 +24,7 @@ describe("BookOps architecture execution graph", () => {
 
     expect(html).toContain("BookOps Architecture &amp; Execution Atlas");
     expect(html).toContain("Current evidence");
+    expect(html).toContain("Generation started");
     expect(html).toContain("Target architecture");
     expect(html).toContain("Private authoring");
     expect(html).toContain("Immutable publication");

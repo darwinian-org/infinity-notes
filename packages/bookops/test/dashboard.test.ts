@@ -135,6 +135,7 @@ describe("dashboard renderer", () => {
 
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("BookOps Control Room");
+    expect(html).toContain("Generation started");
     expect(html).toContain("work-card");
     expect(html).toContain("milestone-bar");
     expect(html).toContain("Verify");
