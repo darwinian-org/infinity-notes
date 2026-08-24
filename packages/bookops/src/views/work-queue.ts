@@ -89,6 +89,10 @@ function makeWorkItem(
   extra?: Partial<WorkItem>,
 ): WorkItem {
   const workspaceRoot = `examples/${book}`;
+  const firstError = fleetBook?.blockerErrors[0] ?? null;
+  const safeFirstError = firstError && fleetBook
+    ? firstError.split(fleetBook.workspaceRoot).join(workspaceRoot)
+    : firstError;
   return {
     id: `${type}-${book}`.replace(/[^a-zA-Z0-9-]/g, "-"),
     type,
@@ -98,7 +102,7 @@ function makeWorkItem(
     description,
     current_milestone: fleetBook?.milestone ?? null,
     blocker_milestone: fleetBook?.blockerMilestone ?? null,
-    first_error: fleetBook?.blockerErrors[0] ?? null,
+    first_error: safeFirstError,
     skill: SKILL_BY_TYPE[type],
     workspace_root: workspaceRoot,
     verify_command: `node scripts/booklib/derive-milestone.mjs ${workspaceRoot}`,

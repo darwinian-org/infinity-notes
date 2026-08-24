@@ -78,6 +78,16 @@ describe("work queue generator", () => {
     }
   });
 
+  it("redacts canonical absolute roots from disposable work projections", () => {
+    const scan = fleetScan([fleetBook({book: "private-path", workspaceRoot: "/Users/operator/repo/examples/private-path",
+      blockerErrors: ["missing (/Users/operator/repo/examples/private-path/book-build/map.json)"]})]);
+    const queue = generateWorkQueue({fleetScan: scan, runtimeRoot: "/tmp/nonexistent"});
+    const html = renderDashboard({fleetScan: scan, workQueue: queue});
+    expect(JSON.stringify(queue)).not.toContain("/Users/");
+    expect(html).not.toContain("/Users/");
+    expect(html).toContain("examples/private-path/book-build/map.json");
+  });
+
   it("generates W3 for legacy schema-v1 books", () => {
     const scan = fleetScan([fleetBook({ book: "legacy", manifestSchema: 1, milestone: null, blockerMilestone: "mapped" })]);
     const queue = generateWorkQueue({ fleetScan: scan, runtimeRoot: "/tmp/nonexistent" });
