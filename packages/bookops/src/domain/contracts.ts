@@ -259,6 +259,7 @@ export const ATTEMPT: RecordContract = {
     state: {type: "enum", values: ["allocated", "verified", "settled", "quarantined"]},
     created_at: {type: "iso8601"},
     settled_at: {type: "iso8601", nullable: true},
+    terminal_reason: {type: "nonblank", nullable: true},
   },
 };
 
@@ -311,6 +312,12 @@ export const BLOCKER: RecordContract = {
     resolver_class: {type: "nonblank"},
     reason: {type: "nonblank"},
     unblock_evidence_sha256: {type: "sha256"},
+    gate_id: {type: "nonblank", nullable: true},
+    blocked_observation_id: {type: "sha256", nullable: true},
+    blocked_artifact_fingerprint: {type: "sha256", nullable: true},
+    blocked_attempt_id: {type: "nonblank", nullable: true},
+    blocked_epoch: {type: "integer", nullable: true},
+    minimum_milestone: {type: "nonblank", nullable: true},
     created_at: {type: "iso8601"},
     lease_retained: {type: "boolean"},
   },

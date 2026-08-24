@@ -6,16 +6,18 @@
 // visibly blocked — never silently complete.
 import { sha256Hex } from "../evidence/fingerprint.ts";
 import { canonicalJson } from "../evidence/fingerprint.ts";
-import { createAttempt, allocateEpoch } from "../stores/epochs.ts";
+import { createAttempt, allocateEpoch, settleAttempt } from "../stores/epochs.ts";
 import { createCheckpoint } from "../checkpoints/checkpoints.ts";
 import { acquireResourceLease, assertLeaseAuthority, makeFencingToken, releaseResourceLease } from "../stores/leases.ts";
-import { createBlocker } from "../domain/blockers.ts";
+import { createBlocker, listBlockers } from "../domain/blockers.ts";
 import type { ProcessInspector } from "../integrations/process-inspector.ts";
 import { scanPresentation, type ScanResult, type ScanRunner } from "../evidence/scanner.ts";
 import { storeObservation } from "../stores/observations.ts";
 import { acceptObservationForAttempt } from "../evidence/observations.ts";
 import { writeHandoffProjection } from "../views/handoff.ts";
 import { milestoneRank } from "../evidence/invalidation.ts";
+import { showLocalPresentation } from "../stores/registry.ts";
+import { contractViolation } from "../domain/errors.ts";
 
 const CHECKPOINTABLE_RANK = milestoneRank("source-frozen");
 
@@ -42,11 +44,59 @@ export interface AdoptionReport {
   blockerId: string | null;
   checkpointCreated: boolean;
   handoffWritten: boolean;
+  reusedBlocker?: boolean;
+}
+
+function blockerFingerprint(scan: ScanResult): string {
+  return sha256Hex(canonicalJson({
+    gate_id: scan.gate_id,
+    proven_milestone: scan.proven_milestone,
+    findings: scan.findings,
+  }));
 }
 
 export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
   const {runtimeRoot, repositoryRoot, presentationId, workspaceRoot, coordinatorInstanceId, batchId, inspector, runner, now} = input;
   const resourceId = `book:${presentationId}`;
+
+  if (showLocalPresentation(runtimeRoot, presentationId) === null) {
+    throw contractViolation(
+      `baseline adoption requires a registered presentation: ${presentationId}`,
+    );
+  }
+
+  // A retry against the exact same first blocker is a read-only observation,
+  // not a new execution attempt. Preserve the original attempt/epoch and
+  // immutable blocker until the workspace produces different evidence.
+  const existingBlockers = listBlockers(runtimeRoot, presentationId)
+    .filter((blocker) => blocker.blocker_id.startsWith(`blk-adopt-${presentationId}-`));
+  if (existingBlockers.length > 0) {
+    const preflight = scanPresentation({
+      repositoryRoot, presentationId, workspaceRoot, runner,
+      now: () => now().toISOString(),
+    });
+    const fingerprint = blockerFingerprint(preflight);
+    const existing = existingBlockers.find((blocker) =>
+      blocker.gate_id === preflight.gate_id
+      && blocker.blocked_artifact_fingerprint === fingerprint
+      && typeof blocker.blocked_attempt_id === "string"
+      && Number.isSafeInteger(blocker.blocked_epoch));
+    if (existing) {
+      return {
+        presentationId,
+        status: "blocked",
+        milestone: preflight.proven_milestone,
+        attemptId: existing.blocked_attempt_id!,
+        epoch: existing.blocked_epoch!,
+        observationId: existing.blocked_observation_id ?? preflight.observation_id,
+        acceptanceEventId: null,
+        blockerId: existing.blocker_id,
+        checkpointCreated: false,
+        handoffWritten: false,
+        reusedBlocker: true,
+      };
+    }
+  }
 
   // Real verification attempt + immutable epoch + global book lease before
   // any acceptance or projection write.
@@ -100,6 +150,7 @@ export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
     handoffWritten: false,
   };
 
+  let terminalState: "settled" | "quarantined" = "quarantined";
   try {
     if (scan.status === "failed" && scan.proven_milestone === null) {
       // Nothing proven: the book stays registered and visibly blocked with
@@ -112,11 +163,18 @@ export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
         resource_id: resourceId,
         resolver_class: "editorial-work",
         reason: scan.findings[0]?.detail ?? `first invalid transition at ${scan.gate_id}`,
-        unblock_evidence_sha256: sha256Hex(canonicalJson({gate: scan.gate_id, observation: scan.observation_id})),
+        unblock_evidence_sha256: blockerFingerprint(scan),
+        gate_id: scan.gate_id,
+        blocked_observation_id: scan.observation_id,
+        blocked_artifact_fingerprint: blockerFingerprint(scan),
+        blocked_attempt_id: attemptId,
+        blocked_epoch: epoch,
+        minimum_milestone: scan.gate_id,
         created_at: now().toISOString(),
         lease_retained: false,
       });
       report.blockerId = blockerId;
+      terminalState = "settled";
       return report;
     }
 
@@ -163,9 +221,19 @@ export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
       generatedAt: now().toISOString(),
     });
     report.handoffWritten = true;
+    terminalState = "settled";
     return report;
   } finally {
     releaseResourceLease(runtimeRoot, authority);
+    settleAttempt(
+      runtimeRoot,
+      attemptId,
+      terminalState,
+      now().toISOString(),
+      terminalState === "settled"
+        ? `baseline adoption ${report.status}`
+        : "baseline adoption failed before a durable outcome",
+    );
   }
 }
 

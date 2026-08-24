@@ -30,6 +30,41 @@ export function showAttempt(runtimeRoot: string, attemptId: string): Record<stri
   return readValidatedRecord<Record<string, unknown>>(path, ATTEMPT);
 }
 
+export function settleAttempt(
+  runtimeRoot: string,
+  attemptId: string,
+  state: "settled" | "quarantined",
+  settledAt: string,
+  terminalReason?: string,
+): void {
+  const path = runtimeChild(runtimeRoot, "attempts", `${attemptId}.json`);
+  if (!existsSync(path)) {
+    throw contractViolation(`cannot settle an unknown attempt: ${attemptId}`);
+  }
+  const attempt = readValidatedRecord<Record<string, unknown>>(path, ATTEMPT);
+  if (attempt.state === "settled" || attempt.state === "quarantined") {
+    if (attempt.state === state) return;
+    throw contractViolation(
+      `attempt ${attemptId} is already terminal as ${String(attempt.state)}`,
+    );
+  }
+  atomicReplaceRecord(path, {
+    ...attempt,
+    state,
+    settled_at: settledAt,
+    ...(terminalReason ? {terminal_reason: terminalReason} : {}),
+  });
+}
+
+export function listAttempts(runtimeRoot: string): Record<string, unknown>[] {
+  const directory = runtimeChild(runtimeRoot, "attempts");
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory)
+    .filter((name) => name.endsWith(".json"))
+    .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0))
+    .map((name) => readValidatedRecord<Record<string, unknown>>(join(directory, name), ATTEMPT));
+}
+
 function allocationPath(runtimeRoot: string, resourceId: string, epoch: number): string {
   return join(runtimeChild(runtimeRoot, "epochs", ...resourceDirectory(resourceId)), "allocations", `${epoch}.json`);
 }

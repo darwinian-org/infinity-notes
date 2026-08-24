@@ -10,7 +10,8 @@ import {
   checkpointSupportsStage,
   REQUIRED_CHECKPOINT_STAGES,
 } from "../src/checkpoints/checkpoints.ts";
-import { createBlocker, listBlockers } from "../src/domain/blockers.ts";
+import { createBlocker, listBlockers, resolveBlockerFromObservation } from "../src/domain/blockers.ts";
+import { verifyChain } from "../src/stores/events.ts";
 
 const NOW = "2026-08-18T00:00:00.000Z";
 
@@ -39,6 +40,56 @@ describe("blockers", () => {
       });
       expect(listBlockers(root, "book-x")).toHaveLength(1);
       expect(listBlockers(root, "book-y")).toHaveLength(0);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("resolves a predicate blocker only from a fresh passing observation", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-block-"));
+    try {
+      const blocker = createBlocker(root, {
+        blocker_id: "blk-1", presentation_id: "book-x", resource_id: "book:book-x",
+        resolver_class: "editorial-work", reason: "mapped gate failed",
+        unblock_evidence_sha256: "a".repeat(64),
+        gate_id: "mapped", blocked_observation_id: "b".repeat(64),
+        blocked_artifact_fingerprint: "c".repeat(64),
+        blocked_attempt_id: "attempt-1", blocked_epoch: 1,
+        minimum_milestone: "mapped",
+        created_at: NOW, lease_retained: false,
+      });
+      const observation = {
+        schema_version: 1 as const,
+        kind: "observation/gate" as const,
+        observation_id: "d".repeat(64),
+        presentation_id: "book-x",
+        gate_id: "mapped",
+        canonical_workspace: "examples/book-x",
+        artifact_fingerprint: "e".repeat(64),
+        validator_bundle_fingerprint: "f".repeat(64),
+        execution_environment_fingerprint: "1".repeat(64),
+        authority_bindings_fingerprint: "2".repeat(64),
+        external_state_fingerprint: null,
+        checked_at: NOW,
+        valid_until: null,
+        status: "failed" as const,
+        proven_milestone: null,
+        findings: [],
+      };
+
+      expect(() => resolveBlockerFromObservation({
+        runtimeRoot: root, blocker, observation,
+        scopeId: "presentations/book-x", predecessor: null, recordedAt: NOW,
+      })).toThrow(/passing observation/);
+
+      resolveBlockerFromObservation({
+        runtimeRoot: root,
+        blocker,
+        observation: {...observation, status: "passed", proven_milestone: "mapped"},
+        scopeId: "presentations/book-x", predecessor: null, recordedAt: NOW,
+      });
+      expect(verifyChain(root, "presentations/book-x").head?.payload_type)
+        .toBe("blocker-resolved");
     } finally {
       rmSync(root, {recursive: true, force: true});
     }

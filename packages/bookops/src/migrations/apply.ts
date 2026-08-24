@@ -8,7 +8,7 @@ import { exclusiveCreateRecord, readValidatedRecord } from "../filesystem/durabl
 import { canonicalJson, sha256Hex } from "../evidence/fingerprint.ts";
 import { contractViolation } from "../domain/errors.ts";
 import { MIGRATION } from "../domain/contracts.ts";
-import { registerLocalPresentation, recordExternalPresentation } from "../stores/registry.ts";
+import { registerLocalPresentation, recordExternalPresentation, showLocalPresentation } from "../stores/registry.ts";
 import { createBlocker } from "../domain/blockers.ts";
 import { appendEvent } from "../stores/events.ts";
 import { showCoordinatorOwnership } from "../coordinator/ownership.ts";
@@ -86,6 +86,14 @@ export function applyMigration({
 
   for (const entry of seed.entries) {
     switch (entry.decision) {
+      case "retain-existing": {
+        if (showLocalPresentation(runtimeRoot, entry.presentation_id) === null) {
+          throw contractViolation(
+            `retain-existing requires a registered presentation: ${entry.presentation_id}`,
+          );
+        }
+        break;
+      }
       case "register-canonical": {
         registerLocalPresentation(runtimeRoot, {
           presentation_id: entry.presentation_id,

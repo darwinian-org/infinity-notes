@@ -12,10 +12,12 @@ import { adoptBaseline } from "../src/migrations/adopt.ts";
 import { proposeMigration } from "../src/migrations/propose.ts";
 import type { MigrationProposal, SeedManifest } from "../src/migrations/contracts.ts";
 import { acquireCoordinatorOwnership } from "../src/coordinator/ownership.ts";
-import { listLocalPresentations, showLocalPresentation } from "../src/stores/registry.ts";
+import { listLocalPresentations, registerLocalPresentation, showLocalPresentation } from "../src/stores/registry.ts";
 import { listBlockers } from "../src/domain/blockers.ts";
 import { verifyChain } from "../src/stores/events.ts";
 import { showLease } from "../src/stores/leases.ts";
+import { allocateEpoch, createAttempt, showAttempt } from "../src/stores/epochs.ts";
+import { applyHistoryRepair, planHistoryRepair } from "../src/migrations/repair-history.ts";
 import type { ProcessInspector } from "../src/integrations/process-inspector.ts";
 import type { ScanRunner, ScanResult } from "../src/evidence/scanner.ts";
 
@@ -76,6 +78,17 @@ function makeMappedBook(examples: string, name: string): string {
   return book;
 }
 
+function registerBook(runtimeRoot: string, name: string): void {
+  registerLocalPresentation(runtimeRoot, {
+    presentation_id: name,
+    workspace_root: `examples/${name}`,
+    source_manifest_sha256: null,
+    registered_at: NOW.toISOString(),
+    status: "active",
+    status_reason: "test registration",
+  });
+}
+
 // A fake runner reporting a chosen proven milestone without touching files.
 function runnerReporting(milestone: string | null, gate: string, status: "passed" | "failed"): ScanRunner {
   return (): {report: never; failed: boolean} => {
@@ -134,6 +147,69 @@ describe("migration apply", () => {
         coordinatorInstanceId: "coord-1", apply: true,
       });
       expect(again.status).toBe("already-applied");
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("retains a reviewed existing registration without recreating it", () => {
+    const {root, runtimeRoot, repositoryRoot, examples} = setup();
+    try {
+      makeMappedBook(examples, "book-a");
+      registerBook(runtimeRoot, "book-a");
+      const proposal = proposeMigration({
+        repositoryRoot, examplesRoot: examples, catalogIds: [], generatedAt: NOW.toISOString(),
+        fingerprintInventory: FINGERPRINT,
+      });
+      const seed = seedFor(proposal, {decision: "retain-existing" as never});
+      acquireCoordinatorOwnership({
+        runtimeRoot,
+        ownership: {
+          host: "t", coordinator_instance_id: "coord-1", pid: 4321,
+          process_started_at: NOW.toISOString(), herdr_session_id: null,
+          heartbeat_at: NOW.toISOString(), expires_at: "2030-01-01T00:00:00.000Z",
+          implementation_version: "test",
+        },
+        inspector: deadInspector,
+      });
+
+      const report = applyMigration({
+        runtimeRoot, proposal, seed, currentRepositoryFingerprint: FINGERPRINT(),
+        coordinatorInstanceId: "coord-1", apply: true,
+      });
+
+      expect(report.status).toBe("applied");
+      expect(report.result?.created_record_count).toBe(0);
+      expect(listLocalPresentations(runtimeRoot)).toEqual(["book-a"]);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("rejects retain-existing when the reviewed registry record is absent", () => {
+    const {root, runtimeRoot, repositoryRoot, examples} = setup();
+    try {
+      makeMappedBook(examples, "book-a");
+      const proposal = proposeMigration({
+        repositoryRoot, examplesRoot: examples, catalogIds: [], generatedAt: NOW.toISOString(),
+        fingerprintInventory: FINGERPRINT,
+      });
+      const seed = seedFor(proposal, {decision: "retain-existing" as never});
+      acquireCoordinatorOwnership({
+        runtimeRoot,
+        ownership: {
+          host: "t", coordinator_instance_id: "coord-1", pid: 4321,
+          process_started_at: NOW.toISOString(), herdr_session_id: null,
+          heartbeat_at: NOW.toISOString(), expires_at: "2030-01-01T00:00:00.000Z",
+          implementation_version: "test",
+        },
+        inspector: deadInspector,
+      });
+
+      expect(() => applyMigration({
+        runtimeRoot, proposal, seed, currentRepositoryFingerprint: FINGERPRINT(),
+        coordinatorInstanceId: "coord-1", apply: true,
+      })).toThrow(/retain.*registered/i);
     } finally {
       rmSync(root, {recursive: true, force: true});
     }
@@ -212,6 +288,7 @@ describe("baseline adoption", () => {
     const {root, runtimeRoot, repositoryRoot, examples} = setup();
     try {
       const workspace = makeMappedBook(examples, "book-a");
+      registerBook(runtimeRoot, "book-a");
       const report = adoptBaseline({
         runtimeRoot, repositoryRoot: realRepositoryRoot, presentationId: "book-a", workspaceRoot: workspace,
         coordinatorInstanceId: "coord-1", batchId: "migration-batch",
@@ -225,6 +302,7 @@ describe("baseline adoption", () => {
       expect(report.acceptanceEventId).toBeTruthy();
       expect(report.handoffWritten).toBe(true);
       expect(report.checkpointCreated).toBe(true);
+      expect(showAttempt(runtimeRoot, report.attemptId)?.state).toBe("settled");
       // Lease released.
       expect(showLease(runtimeRoot, "book:book-a")).toBeNull();
       // Handoff v2 on disk.
@@ -245,6 +323,7 @@ describe("baseline adoption", () => {
     try {
       const workspace = join(examples, "empty-book");
       mkdirSync(join(workspace, "book-build"), {recursive: true});
+      registerBook(runtimeRoot, "empty-book");
       const report = adoptBaseline({
         runtimeRoot, repositoryRoot: realRepositoryRoot, presentationId: "empty-book", workspaceRoot: workspace,
         coordinatorInstanceId: "coord-1", batchId: "migration-batch",
@@ -255,9 +334,98 @@ describe("baseline adoption", () => {
       expect(report.status).toBe("blocked");
       expect(report.acceptanceEventId).toBeNull();
       expect(report.blockerId).toBeTruthy();
+      expect(showAttempt(runtimeRoot, report.attemptId)?.state).toBe("settled");
       expect(showLease(runtimeRoot, "book:empty-book")).toBeNull();
       // No handoff was projected for an unproven book.
       expect(existsSync(join(workspace, "book-build", "handoff.json"))).toBe(false);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("refuses an unregistered presentation before allocating an attempt", () => {
+    const {root, runtimeRoot, examples} = setup();
+    try {
+      const workspace = join(examples, "unregistered");
+      mkdirSync(join(workspace, "book-build"), {recursive: true});
+
+      expect(() => adoptBaseline({
+        runtimeRoot, repositoryRoot: realRepositoryRoot,
+        presentationId: "unregistered", workspaceRoot: workspace,
+        coordinatorInstanceId: "coord-1", batchId: "migration-batch",
+        inspector: deadInspector,
+        runner: fakeRunner(null, "mapped", "failed"),
+        now: () => NOW,
+      })).toThrow(/registered/);
+
+      expect(existsSync(join(runtimeRoot, "attempts"))).toBe(false);
+      expect(existsSync(join(runtimeRoot, "epochs"))).toBe(false);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+
+  it("reuses an unchanged adoption blocker without allocating another attempt or epoch", () => {
+    const {root, runtimeRoot, examples} = setup();
+    try {
+      const workspace = join(examples, "blocked-book");
+      mkdirSync(join(workspace, "book-build"), {recursive: true});
+      registerBook(runtimeRoot, "blocked-book");
+      const input = {
+        runtimeRoot, repositoryRoot: realRepositoryRoot,
+        presentationId: "blocked-book", workspaceRoot: workspace,
+        coordinatorInstanceId: "coord-1", batchId: "migration-batch",
+        inspector: deadInspector,
+        now: () => NOW,
+      };
+
+      const first = adoptBaseline({...input, runner: fakeRunner(null, "mapped", "failed")});
+      const second = adoptBaseline({...input, runner: fakeRunner(null, "mapped", "failed")});
+
+      expect(second.blockerId).toBe(first.blockerId);
+      expect(second.attemptId).toBe(first.attemptId);
+      expect(second.epoch).toBe(first.epoch);
+      expect(listBlockers(runtimeRoot, "blocked-book")).toHaveLength(1);
+      expect(readFileSync(join(runtimeRoot, "epochs", "books", "blocked-book", "head.json"), "utf8"))
+        .toContain('"epoch":1');
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
+});
+
+describe("runtime history repair", () => {
+  it("quarantines unsettled attempts without deleting or renumbering epochs", () => {
+    const {root, runtimeRoot} = setup();
+    try {
+      for (const attemptId of ["attempt-1", "attempt-2"]) {
+        createAttempt(runtimeRoot, {
+          attempt_id: attemptId,
+          resource_id: "book:book-a",
+          batch_id: "migration-baseline",
+          presentation_id: "book-a",
+          purpose: "migration-verification",
+          state: "allocated",
+          created_at: NOW.toISOString(),
+          settled_at: null,
+        });
+        allocateEpoch(runtimeRoot, {
+          resource_id: "book:book-a",
+          attempt_id: attemptId,
+          allocated_at: NOW.toISOString(),
+        });
+      }
+
+      const plan = planHistoryRepair(runtimeRoot, NOW.toISOString());
+      expect(plan.attempts.map((attempt) => attempt.attempt_id))
+        .toEqual(["attempt-1", "attempt-2"]);
+      const report = applyHistoryRepair(runtimeRoot, plan, NOW.toISOString());
+
+      expect(report.quarantined).toBe(2);
+      expect(showAttempt(runtimeRoot, "attempt-1")?.state).toBe("quarantined");
+      expect(showAttempt(runtimeRoot, "attempt-2")?.state).toBe("quarantined");
+      expect(readFileSync(join(runtimeRoot, "epochs", "books", "book-a", "head.json"), "utf8"))
+        .toContain('"epoch":2');
     } finally {
       rmSync(root, {recursive: true, force: true});
     }

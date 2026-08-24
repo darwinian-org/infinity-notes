@@ -35,6 +35,7 @@ export interface MigrationProposal {
 }
 
 export type SeedDecision =
+  | "retain-existing"
   | "register-canonical"
   | "register-inventory-only"
   | "register-nested"
