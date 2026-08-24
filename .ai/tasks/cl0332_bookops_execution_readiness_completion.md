@@ -3,8 +3,9 @@
 Status: implementation verified; rollout remains at truthful human and
 production authority gates.
 
-Evidence timestamp: 2026-08-24T05:36:34Z  
-Verified source commit: `f4172d3a4fc55378935f881db2fc001506c9f9d6`
+Evidence timestamp: `2026-08-24T05:57:50Z`
+
+Verified source commit: `bb34c52e3bc4ba47732a198a3eeee96be2db607a`
 
 ## Outcome
 
@@ -57,14 +58,17 @@ The implementation now provides and tests:
   verification/settlement, and no duplicate dispatch on repeated ticks;
 - reviewed checkpoint restore plans under a new attempt, epoch, and lease; and
 - batch closure only after all attempts are terminal and all leases released.
+- repository-root path resolution for every documented BookOps and ReleaseOps
+  relative input/output, including production verification; and
+- closed, independent, non-future, non-duplicate owner curation decisions.
 
 ## Verification evidence
 
 `pnpm verify` passed from the isolated I332 worktree at the verified commit.
 The run included:
 
-- BookOps: 33 files, 182 tests;
-- ReleaseOps: 9 files, 27 tests;
+- BookOps: 33 files, 184 tests;
+- ReleaseOps: 10 files, 33 tests;
 - frontend: 29 files, 155 tests;
 - Worker: 10 files, 72 tests;
 - book rewrite: 159 tests;
@@ -75,6 +79,10 @@ The run included:
 
 The runtime audit reports zero unsettled attempts. A fresh fleet scan reports
 117 workspaces and the work queue reports W6=1, W1=89, W3=15, W8=12.
+
+The canonical relative live-curation command now executes from the repository
+root and reports exactly one 117-local/118-live problem:
+`legacy-live-unverified: total-freedom`.
 
 ## Remaining gates and exact continuation
 
@@ -87,6 +95,7 @@ the two artifacts and produce a specific decision using:
 
 - `.ai/tasks/cl0332_communist_manifesto_gap_review_packet.json`
 - `.ai/tasks/cl0332_communist_manifesto_gap_review_decision.example.json`
+- `.ai/tasks/cl0332_communist_manifesto_gap_review_brief.md`
 
 After a valid decision, run review verify, immutable record, and `apply-gap`;
 then continue graph, sections, render, decoder, and private-completion gates.
@@ -108,6 +117,17 @@ still requires all of the following:
 
 The release credential was absent during this verification. The forward and
 rollback canaries were therefore not started.
+
+The exact curate-and-retain proposal and reviewed decision template are:
+
+- `.ai/tasks/cl0332_total_freedom_curation_apply_plan.md`
+- `.ai/tasks/cl0332_total_freedom_curation_record.proposed.json`
+- `.ai/tasks/cl0332_total_freedom_owner_decision.example.json`
+
+Local Why We Sleep materialization produced 111 exact payloads totaling
+632,804 bytes with no private-source path. Its evidence is recorded in
+`.ai/tasks/cl0332_why_we_sleep_local_materialization.md`; remote planning still
+requires the release credential and production authority.
 
 ### Task 16 — 29-book enrollment
 

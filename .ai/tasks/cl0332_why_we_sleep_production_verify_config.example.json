@@ -1,5 +1,5 @@
 {
-  "repo_root": "<clean-reviewed-i332-worktree>",
+  "repo_root": ".",
   "worker_url": "https://infinity-notes-api.dev-726.workers.dev",
   "frontend_url": "https://ohmybeliefs.com",
   "reviewed_commit_sha": "<full-reviewed-commit-sha>",
