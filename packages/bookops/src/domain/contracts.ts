@@ -196,6 +196,9 @@ export const BATCH: RecordContract = {
     presentations: {type: "array", unique: true, items: {type: "nonblank"}},
     authorization_id: {type: "nonblank", nullable: true},
     authorization_sha256: {type: "sha256", nullable: true},
+    closed_at: {type: "iso8601", nullable: true},
+    closed_by: {type: "nonblank", nullable: true},
+    closure_reason: {type: "nonblank", nullable: true},
   },
 };
 

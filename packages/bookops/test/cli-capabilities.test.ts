@@ -193,6 +193,10 @@ describe("operator capability catalog", () => {
         "--session", "reviewed-session", "--parent-pane", "pane-1", "--apply");
       expect(dispatch.status).not.toBe(0);
       expect(dispatch.stderr).toMatch(/revoked/);
+      const closed = run(root, "batch", "close", "--id", "batch-29",
+        "--closed-by", "conversation://owner-closure", "--reason", "bounded cohort stopped", "--apply");
+      expect(closed.status, closed.stderr).toBe(0);
+      expect(JSON.parse(closed.stdout)).toMatchObject({status: "closed", batch_id: "batch-29"});
     } finally {
       rmSync(root, {recursive: true, force: true});
       rmSync(inputs, {recursive: true, force: true});

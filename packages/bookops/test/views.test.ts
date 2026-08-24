@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registerLocalPresentation, recordExternalPresentation } from "../src/stores/registry.ts";
-import { createBatch, assertBatchMutable, startBatchImmutability } from "../src/stores/batches.ts";
+import { createBatch, assertBatchMutable, closeBatch, startBatchImmutability } from "../src/stores/batches.ts";
 import {
   assertBatchDispatchAuthorized,
   recordBatchAuthorization,
@@ -139,6 +139,23 @@ describe("batches", () => {
     } finally {
       rmSync(root, {recursive: true, force: true});
     }
+  });
+
+  it("closes only after every attempt is terminal and every batch lease is released", async () => {
+    const root = tempRoot();
+    try {
+      createBatch(root, {batch_id: "batch-close", created_at: NOW, author_slots: 4,
+        flex_verifier_slots: 1, no_worktrees: true, status: "open", immutable_since: null,
+        presentations: ["book-x"], authorization_id: null, authorization_sha256: null});
+      const {createAttempt, settleAttempt} = await import("../src/stores/epochs.ts");
+      createAttempt(root, {attempt_id: "attempt-close", resource_id: "book:book-x", batch_id: "batch-close",
+        presentation_id: "book-x", purpose: "author-mapped", state: "allocated", created_at: NOW, settled_at: null});
+      expect(() => closeBatch(root, "batch-close", {closedAt: NOW, closedBy: "conversation://owner",
+        reason: "bounded cohort completed"})).toThrow(/unsettled/);
+      settleAttempt(root, "attempt-close", "settled", NOW, "verified");
+      expect(closeBatch(root, "batch-close", {closedAt: NOW, closedBy: "conversation://owner",
+        reason: "bounded cohort completed"})).toMatchObject({status: "closed", closed_at: NOW});
+    } finally { rmSync(root, {recursive: true, force: true}); }
   });
 });
 

@@ -6,7 +6,7 @@ import type {BookOpsCommand, CommandContext} from "./contracts.ts";
 import {FAMILY_USAGE} from "./help.ts";
 import {listAttempts, showAttempt} from "../../stores/epochs.ts";
 import {listActiveBlockers, listBlockers, resolveBlockerFromObservation} from "../../domain/blockers.ts";
-import {createBatch, showBatch} from "../../stores/batches.ts";
+import {closeBatch, createBatch, showBatch} from "../../stores/batches.ts";
 import {assertBatchDispatchAuthorized, bindBatchAuthorization, recordBatchAuthorization,
   revokeBatchAuthorization, showBatchAuthorization, validateBatchAuthorization} from "../../stores/batch-authorizations.ts";
 import {showCoordinatorOwnership} from "../../coordinator/ownership.ts";
@@ -154,6 +154,17 @@ const statusCommands: BookOpsCommand[] = [
       assertMutationRuntime(context);
       createBatch(context.runtimeRoot, record);
       json({status: "created", batch_id: record.batch_id, authorization_id: authorizationId});
+      return 0;
+    }
+    if (argv[0] === "close") {
+      const batchId = option(argv, "--id"), closedBy = option(argv, "--closed-by"), reason = option(argv, "--reason");
+      if (!batchId || !closedBy || !reason) throw new Error("batch close requires --id, --closed-by, and --reason");
+      const plan = {status: "planned", batch_id: batchId, closed_by: closedBy,
+        closure_reason: reason, closed_at: context.now().toISOString()};
+      if (!argv.includes("--apply")) { json(plan); return 0; }
+      assertMutationRuntime(context);
+      const closed = closeBatch(context.runtimeRoot, batchId, {closedAt: context.now().toISOString(), closedBy, reason});
+      json({status: "closed", batch_id: batchId, closed_at: closed.closed_at});
       return 0;
     }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;

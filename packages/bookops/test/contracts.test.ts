@@ -49,7 +49,7 @@ describe("record contracts", () => {
       batch_id: "batch-1", created_at: NOW, author_slots: 4, flex_verifier_slots: 1,
       no_worktrees: true, status: "open", immutable_since: null,
       presentations: ["book-x", "book-y"], authorization_id: "authorization-1",
-      authorization_sha256: HASH,
+      authorization_sha256: HASH, closed_at: null, closed_by: null, closure_reason: null,
     }), BATCH],
     ["batch authorization valid", base(BATCH_AUTHORIZATION.kind, {
       authorization_id: "authorization-1", batch_id: "batch-1",

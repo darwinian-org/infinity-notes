@@ -149,6 +149,7 @@ export function assertBatchDispatchAuthorized(runtimeRoot: string, batchId: stri
   const batchPath = runtimeChild(runtimeRoot, "batches", `${batchId}.json`);
   if (!existsSync(batchPath)) throw contractViolation(`unknown batch: ${batchId}`);
   const batch = readValidatedRecord<RecordValue>(batchPath, BATCH);
+  if (batch.status !== "open") throw contractViolation(`batch ${batchId} is closed and cannot dispatch`);
   const authorizationId = batch.authorization_id;
   if (typeof authorizationId !== "string" || typeof batch.authorization_sha256 !== "string") {
     throw contractViolation(`batch ${batchId} is legacy/unbound and cannot dispatch; create an authorized successor batch`);

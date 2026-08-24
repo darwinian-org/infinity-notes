@@ -6,6 +6,8 @@ import { atomicReplaceRecord, exclusiveCreateRecord, readValidatedRecord } from 
 import { contractViolation } from "../domain/errors.ts";
 import { ATTEMPT, BATCH } from "../domain/contracts.ts";
 import { runtimeChild } from "../filesystem/paths.ts";
+import {listAttempts} from "./epochs.ts";
+import {listLeases} from "./leases.ts";
 
 function batchPath(runtimeRoot: string, batchId: string): string {
   return runtimeChild(runtimeRoot, "batches", `${batchId}.json`);
@@ -84,4 +86,29 @@ export function openBatchIds(runtimeRoot: string): string[] {
   return listBatches(runtimeRoot)
     .filter(({record}) => record.status === "open")
     .map(({id}) => id);
+}
+
+export function closeBatch(runtimeRoot: string, batchId: string, closure: {
+  closedAt: string;
+  closedBy: string;
+  reason: string;
+}): Record<string, unknown> {
+  const path = batchPath(runtimeRoot, batchId);
+  const record = showBatch(runtimeRoot, batchId);
+  if (!record) throw contractViolation(`unknown batch: ${batchId}`);
+  if (record.status === "closed") return record;
+  const unsettled = listAttempts(runtimeRoot).filter((attempt) => attempt.batch_id === batchId
+    && (attempt.state === "allocated" || attempt.state === "verified"));
+  if (unsettled.length > 0) {
+    throw contractViolation(`batch ${batchId} has ${unsettled.length} unsettled attempt(s)`);
+  }
+  const leases = listLeases(runtimeRoot).filter((lease) => lease.batch_id === batchId);
+  if (leases.length > 0) throw contractViolation(`batch ${batchId} retains ${leases.length} lease(s)`);
+  if (!closure.closedBy.trim() || !closure.reason.trim()) {
+    throw contractViolation("batch closure requires non-blank authority and reason");
+  }
+  const closed = {...record, status: "closed", closed_at: closure.closedAt,
+    closed_by: closure.closedBy, closure_reason: closure.reason};
+  atomicReplaceRecord(path, closed);
+  return closed;
 }
