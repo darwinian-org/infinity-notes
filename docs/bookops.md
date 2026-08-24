@@ -129,6 +129,8 @@ pnpm bookops batch create --input <reviewed-batch.json> \
 
 pnpm bookops batch show --id <batch-id>
 pnpm bookops batch show-authorization --id <authorization-id>
+pnpm bookops batch close --id <batch-id> \
+  --closed-by <owner-evidence-reference> --reason <reviewed-reason> --apply
 ```
 
 An owner stop is a separate reviewed, immutable revocation. Every later
@@ -139,10 +141,10 @@ pnpm bookops batch revoke --input <reviewed-batch-revocation.json>
 pnpm bookops batch revoke --input <reviewed-batch-revocation.json> --apply
 ```
 
-The assignment-settle and coordinator execution families remain
-capability-labeled `code-ready`, not operational. Their default planning paths
-are read-only and may be inspected, but do not treat a planned response as a
-completed mutation:
+Assignment settlement is operational. The coordinator execution family remains
+capability-labeled `code-ready` until a real named-session CLI canary supplies
+its integration proof. Its default planning path is read-only; do not treat a
+planned response as a completed mutation:
 
 ```bash
 pnpm bookops coordinator run --batch <batch-id> --max-ticks <count>
@@ -157,17 +159,48 @@ pnpm bookops coordinator run --batch <batch-id> --max-ticks <count> \
   --session <herdr-session> --parent-pane <pane-id> --apply
 ```
 
-Inspect exact assignments; never infer ownership from UI order. Settlement is
-still code-ready and must not be used as operational evidence until its
-integration flag advances. The coordinator considers only presentations in the
-bound batch, counts quarantined attempts against the one-repair budget, and
-rechecks authorization expiry and revocation at every effectful entry:
+Inspect exact assignments; never infer ownership from UI order. The coordinator
+considers only presentations in the bound batch, counts quarantined attempts
+against the one-repair budget, rechecks authorization expiry and revocation,
+reconciles durable history, observes exact HerdR process identity, and renews
+only matching leases. `HERDR_ENV=1` and a parent pane that exists in the named
+session are preflight requirements before it allocates any attempt:
 
 ```bash
 pnpm bookops coordinator status
 pnpm bookops assignment show --attempt <attempt-id>
 pnpm bookops assignment settle --attempt <attempt-id> \
-  --report <agent-report.json> --apply
+  --workspace examples/<book-id> --report <agent-report.json> \
+  --coordinator <coordinator-id>
+pnpm bookops assignment settle --attempt <attempt-id> \
+  --workspace examples/<book-id> --report <agent-report.json> \
+  --coordinator <coordinator-id> --apply
+```
+
+The report is only a bounded claim. Settlement reruns the canonical oracle,
+requires the achieved milestone to reach the lease target, accepts the fresh
+observation under the exact attempt/epoch/token, updates the coordinator-owned
+handoff, then releases and settles. A reviewed failure disposition is explicit:
+
+```bash
+pnpm bookops assignment settle --attempt <attempt-id> \
+  --workspace examples/<book-id> --report <agent-report.json> \
+  --coordinator <coordinator-id> --outcome quarantined --apply
+```
+
+Checkpoint restore is likewise plan-bound and never automatic. The plan binds
+the verified checkpoint and the current workspace fingerprints; apply creates a
+new recovery attempt and epoch before the fenced restore:
+
+```bash
+pnpm bookops checkpoint restore --presentation <book-id> \
+  --workspace examples/<book-id> --checkpoint <checkpoint-id> \
+  --batch <batch-id> --coordinator <coordinator-id> \
+  --out <new-restore-plan.json>
+pnpm bookops checkpoint restore --presentation <book-id> \
+  --workspace examples/<book-id> --checkpoint <checkpoint-id> \
+  --batch <batch-id> --coordinator <coordinator-id> \
+  --plan <reviewed-restore-plan.json> --apply
 ```
 
 Human review uses exact artifact hashes. The packet command emits JSON to
