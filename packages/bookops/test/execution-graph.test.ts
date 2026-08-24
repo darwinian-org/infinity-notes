@@ -59,6 +59,22 @@ describe("BookOps architecture execution graph", () => {
     expect(html).not.toContain("https://");
   });
 
+  it("renders rollout stages from completed-task evidence", async () => {
+    const {BOOKOPS_CAPABILITIES} = await import("../src/cli/capabilities.ts");
+    const {renderExecutionGraph} = await import("../src/views/execution-graph.ts");
+    const html = renderExecutionGraph({
+      capabilities: BOOKOPS_CAPABILITIES,
+      generatedAt: "2026-08-23T12:00:00.000Z",
+      sourceCommit: "7".repeat(40),
+      evidenceSha256: "e".repeat(64),
+      completedTasks: Array.from({length: 13}, (_, index) => index + 1),
+    });
+
+    expect(html).toMatch(/Register 29<\/strong><span>reviewed successor seed<\/span><em>operational<\/em>/);
+    expect(html).toMatch(/Private canary<\/strong><span>Communist Manifesto<\/span><em>in progress<\/em>/);
+    expect(html).toMatch(/Release \+ rollback<\/strong><span>Why We Sleep<\/span><em>human gated<\/em>/);
+  });
+
   it("catalog entries distinguish implementation, CLI, integration, and canary proof", async () => {
     const {BOOKOPS_CAPABILITIES} = await import("../src/cli/capabilities.ts");
     expect(BOOKOPS_CAPABILITIES.length).toBeGreaterThan(12);

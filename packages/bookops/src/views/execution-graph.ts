@@ -45,6 +45,7 @@ export function renderExecutionGraph(input: ExecutionGraphInput): string {
   const taskProgress = `${input.completedTasks.length} / 16`;
   const byCommand = new Map(input.capabilities.map((capability) => [capability.command, capability.status]));
   const state = (command: string) => byCommand.get(command) ?? "planned";
+  const completed = (task: number) => input.completedTasks.includes(task);
   const capabilitySha256 = createHash("sha256").update(JSON.stringify(input.capabilities)).digest("hex");
   const lanes = [
     flowLane({id: "authoring", number: "①", title: "Private authoring", invariant: "Assigned source bytes remain private; acceptance is human and hash-bound.", nodes: [
@@ -57,7 +58,11 @@ export function renderExecutionGraph(input: ExecutionGraphInput): string {
       ["Read-only plan", "local + remote drift", state("release-ops plan")], ["Begin + apply", "plan-bound upload", state("release-ops begin")], ["Worker verification", "actual R2 bytes", state("release-ops verify-target")], ["Activate + verify", "Pages + live + chat", state("release-ops verify-live")], ["Live / rollback closure", "immutable terminal", state("release-ops close")],
     ]}),
     flowLane({id: "rollout", number: "④", title: "29-book rollout", invariant: "Infrastructure closes before cohort mutation; authoring fans out only after both canaries.", nodes: [
-      ["Tasks 1–12", "factory remediation", input.completedTasks.length >= 12 ? "operational" : "in-progress"], ["Register 29", "reviewed successor seed", "planned"], ["Private canary", "Communist Manifesto", "planned"], ["Release + rollback", "Why We Sleep", "planned"], ["28-book enrollment", "authorized 4+1 batch", "planned"],
+      ["Tasks 1–12", "factory remediation", completed(12) ? "operational" : "in-progress"],
+      ["Register 29", "reviewed successor seed", completed(13) ? "operational" : "planned"],
+      ["Private canary", "Communist Manifesto", completed(14) ? "operational" : completed(13) ? "in-progress" : "planned"],
+      ["Release + rollback", "Why We Sleep", completed(15) ? "operational" : completed(13) ? "human-gated" : "planned"],
+      ["28-book enrollment", "authorized 4+1 batch", completed(16) ? "operational" : "planned"],
     ]}),
   ].join("\n");
 
