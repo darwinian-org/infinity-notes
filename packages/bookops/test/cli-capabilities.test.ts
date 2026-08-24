@@ -94,6 +94,25 @@ describe("operator capability catalog", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("applies only an exact reviewed runtime reconciliation plan", () => {
+    const root = repo();
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-runtime-reconcile-"));
+    const planPath = join(inputs, "reconcile-plan.json");
+    try {
+      const planned = run(root, "runtime", "reconcile", "--out", planPath);
+      expect(planned.status, planned.stderr).toBe(0);
+      expect(existsSync(planPath)).toBe(true);
+      expect(JSON.parse(planned.stdout)).toMatchObject({kind: "runtime/reconciliation-plan", apply_required: true});
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+      const applied = run(root, "runtime", "reconcile", "--plan", planPath, "--apply");
+      expect(applied.status, applied.stderr).toBe(0);
+      expect(JSON.parse(applied.stdout)).toMatchObject({status: "reconciled", unhealthy_chains: []});
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+      rmSync(inputs, {recursive: true, force: true});
+    }
+  });
+
   it("requires the exact reviewed history plan at the mutation boundary", () => {
     const root = repo();
     try {

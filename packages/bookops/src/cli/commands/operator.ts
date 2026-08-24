@@ -42,6 +42,7 @@ import {applyCheckpointRestore, planCheckpointRestore} from "../../checkpoints/o
 import {resolveRepositoryPath} from "../operator-paths.ts";
 import {releaseHttpClient} from "@infinity-notes/release-ops/http-client";
 import {listEventsForScope} from "../../stores/events.ts";
+import {applyRuntimeReconciliation, planRuntimeReconciliation} from "../../coordinator/reconcile.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -104,7 +105,26 @@ const runtimeCommand: BookOpsCommand = {
         JSON.parse(readFileSync(resolveRepositoryPath(context, reviewedPlanPath), "utf8")), context.now().toISOString()));
       return 0;
     }
-    if (subcommand === "reconcile") { json({mode: "read-only", status: "no journal adapter selected"}); return 0; }
+    if (subcommand === "reconcile") {
+      if (!argv.includes("--apply")) {
+        const plan = planRuntimeReconciliation(context.runtimeRoot, context.now().toISOString());
+        const out = option(argv, "--out");
+        if (out) writeFileSync(resolveRepositoryPath(context, out), `${JSON.stringify(plan, null, 2)}\n`,
+          {flag: "wx", mode: 0o600});
+        json(plan); return 0;
+      }
+      const reviewedPlanPath = option(argv, "--plan");
+      if (!reviewedPlanPath) throw new Error("runtime reconcile --apply requires --plan <reviewed-reconciliation-plan.json>");
+      assertMutationRuntime(context);
+      const report = await applyRuntimeReconciliation(context.runtimeRoot,
+        JSON.parse(readFileSync(resolveRepositoryPath(context, reviewedPlanPath), "utf8")));
+      json({status: "reconciled", replayed_operations: report.replayedOperations,
+        removed_temporary_aliases: report.removedTempAliases,
+        completed_checkpoints: report.completedCheckpoints,
+        quarantined_checkpoints: report.quarantinedCheckpoints,
+        unhealthy_chains: report.unhealthyChains});
+      return 0;
+    }
     return help("runtime") || 2;
   },
 };

@@ -3,12 +3,14 @@
 // chain. Reconciliation is idempotent and read-only toward editorial
 // workspaces.
 import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import {createHash} from "node:crypto";
 import { runOperation, listOperations, type DurableOperation } from "../stores/operations.ts";
 import { reconcileOrphanTemps } from "../filesystem/durable-fs.ts";
 import { verifyChain } from "../stores/events.ts";
 import { reconcileIncompleteCheckpoint } from "../checkpoints/checkpoints.ts";
 import { runtimeChild } from "../filesystem/paths.ts";
+import {canonicalJson} from "../evidence/fingerprint.ts";
 
 export interface ReconciliationEffects {
   replayOperation(operation: {operation_type: string; operation_id: string; state: "committed" | "reconciled"}): Promise<void> | void;
@@ -20,6 +22,87 @@ export interface ReconciliationReport {
   completedCheckpoints: string[];
   quarantinedCheckpoints: string[];
   unhealthyChains: {scope: string; detail: string}[];
+}
+
+export interface RuntimeReconciliationPlan {
+  schema_version: 1;
+  kind: "runtime/reconciliation-plan";
+  generated_at: string;
+  committed_operations: string[];
+  temporary_aliases: string[];
+  incomplete_checkpoints: string[];
+  unhealthy_chains: {scope: string; detail: string}[];
+  plan_sha256: string;
+  apply_required: true;
+}
+
+function runtimeReconciliationFacts(runtimeRoot: string) {
+  const committedOperations = listOperations(runtimeRoot)
+    .filter((operation) => operation.state === "committed").map((operation) => operation.operation_id).sort();
+  const temporaryAliases: string[] = [];
+  const walk = (directory: string) => {
+    if (!existsSync(directory)) return;
+    for (const entry of readdirSync(directory, {withFileTypes: true})) {
+      const path = join(directory, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.startsWith(".bookops-tmp-")) temporaryAliases.push(relative(runtimeRoot, path));
+    }
+  };
+  walk(runtimeRoot);
+  const incompleteCheckpoints: string[] = [];
+  const recoveryRoot = runtimeChild(runtimeRoot, "recovery");
+  if (existsSync(recoveryRoot)) {
+    for (const presentationId of readdirSync(recoveryRoot).sort()) {
+      const presentationRoot = join(recoveryRoot, presentationId);
+      for (const entry of readdirSync(presentationRoot).sort()) {
+        const directory = join(presentationRoot, entry);
+        if (entry.startsWith(".stage-") || (existsSync(join(directory, "files"))
+          && !existsSync(join(directory, "manifest.json")))) {
+          incompleteCheckpoints.push(`${presentationId}/${entry}`);
+        }
+      }
+    }
+  }
+  const unhealthyChains: {scope: string; detail: string}[] = [];
+  const eventsRoot = join(runtimeRoot, "events");
+  if (existsSync(eventsRoot)) {
+    for (const family of readdirSync(eventsRoot).sort()) {
+      const familyRoot = join(eventsRoot, family);
+      for (const id of readdirSync(familyRoot).sort()) {
+        const scope = `${family}/${id}`;
+        for (const problem of verifyChain(runtimeRoot, scope).problems) {
+          unhealthyChains.push({scope, detail: problem.detail});
+        }
+      }
+    }
+  }
+  return {committed_operations: committedOperations, temporary_aliases: temporaryAliases.sort(),
+    incomplete_checkpoints: incompleteCheckpoints.sort(), unhealthy_chains: unhealthyChains};
+}
+
+export function planRuntimeReconciliation(runtimeRoot: string, generatedAt: string): RuntimeReconciliationPlan {
+  const facts = runtimeReconciliationFacts(runtimeRoot);
+  const planSha256 = createHash("sha256").update(canonicalJson(facts)).digest("hex");
+  return {schema_version: 1, kind: "runtime/reconciliation-plan", generated_at: generatedAt,
+    ...facts, plan_sha256: planSha256, apply_required: true};
+}
+
+export async function applyRuntimeReconciliation(runtimeRoot: string, reviewed: RuntimeReconciliationPlan): Promise<ReconciliationReport> {
+  if (reviewed?.schema_version !== 1 || reviewed.kind !== "runtime/reconciliation-plan"
+    || Number.isNaN(Date.parse(reviewed.generated_at)) || reviewed.apply_required !== true) {
+    throw new Error("runtime reconciliation requires a valid reviewed plan");
+  }
+  const current = planRuntimeReconciliation(runtimeRoot, reviewed.generated_at);
+  if (current.plan_sha256 !== reviewed.plan_sha256
+    || canonicalJson({...current, generated_at: null}) !== canonicalJson({...reviewed, generated_at: null})) {
+    throw new Error("runtime reconciliation plan drifted after review");
+  }
+  if (reviewed.committed_operations.length > 0) {
+    throw new Error("runtime reconciliation has committed operations requiring a typed replay adapter");
+  }
+  return reconcileRuntime(runtimeRoot, {replayOperation(operation) {
+    if (operation.state === "committed") throw new Error(`missing replay adapter for ${operation.operation_type}`);
+  }});
 }
 
 export async function reconcileRuntime(runtimeRoot: string, effects: ReconciliationEffects): Promise<ReconciliationReport> {
