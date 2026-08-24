@@ -1,4 +1,5 @@
-import {existsSync, readFileSync, readdirSync} from "node:fs";
+import {existsSync, readFileSync, readdirSync, writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {resolve} from "node:path";
 import {BOOKOPS_CAPABILITIES} from "../capabilities.ts";
 import {assertMutationRuntime} from "../runtime-context.ts";
@@ -36,6 +37,7 @@ import {planAuthoringAssignmentSettlement, quarantineAuthoringAssignment,
 import {composePaneIdentity} from "../../integrations/herdr/identity.ts";
 import {macProcessStartEpoch} from "../../integrations/process-inspector.ts";
 import {writeStatusViews} from "../../views/project.ts";
+import {applyCheckpointRestore, planCheckpointRestore} from "../../checkpoints/operator.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -229,6 +231,29 @@ const statusCommands: BookOpsCommand[] = [
         presentationId, stage, restorable: !argv.includes("--identity-only"), operationId,
         createdAt: context.now().toISOString()});
       json({status: "created", checkpoint_id: created.checkpointId, stage});
+      return 0;
+    }
+    if (argv[0] === "restore") {
+      const presentationId = option(argv, "--presentation"), workspaceRoot = option(argv, "--workspace");
+      const checkpointId = option(argv, "--checkpoint"), batchId = option(argv, "--batch");
+      const coordinatorInstanceId = option(argv, "--coordinator");
+      if (!presentationId || !workspaceRoot || !checkpointId || !batchId || !coordinatorInstanceId) {
+        throw new Error("checkpoint restore requires --presentation, --workspace, --checkpoint, --batch, and --coordinator");
+      }
+      if (!argv.includes("--apply")) {
+        const plan = planCheckpointRestore({runtimeRoot: context.runtimeRoot, workspaceRoot: resolve(workspaceRoot),
+          presentationId, checkpointId, batchId, coordinatorInstanceId, plannedAt: context.now().toISOString()});
+        const out = option(argv, "--out");
+        if (out) writeFileSync(resolve(out), `${JSON.stringify(plan, null, 2)}\n`, {flag: "wx", mode: 0o600});
+        json({status: "planned", checkpoint_id: checkpointId, plan_sha256: createHash("sha256").update(JSON.stringify(plan)).digest("hex")});
+        return 0;
+      }
+      const planPath = option(argv, "--plan");
+      if (!planPath) throw new Error("checkpoint restore --apply requires --plan <reviewed-restore-plan.json>");
+      assertMutationRuntime(context);
+      json(applyCheckpointRestore({runtimeRoot: context.runtimeRoot, workspaceRoot: resolve(workspaceRoot),
+        presentationId, checkpointId, batchId, coordinatorInstanceId,
+        plan: JSON.parse(readFileSync(planPath, "utf8")), inspector: osProcessInspector(), now: context.now}));
       return 0;
     }
     json({status: "planned", apply_required: true, command: argv[0]}); return 0;

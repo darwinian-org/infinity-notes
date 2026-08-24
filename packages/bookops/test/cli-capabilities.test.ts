@@ -258,4 +258,39 @@ describe("operator capability catalog", () => {
       rmSync(inputs, {recursive: true, force: true});
     }
   });
+
+  it("plans and applies a checkpoint restore under a new fenced recovery attempt", async () => {
+    const root = repo();
+    const runtimeRoot = join(root, ".infinity-notes", "bookops");
+    const workspaceRoot = join(root, "examples", "book-restore");
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-checkpoint-restore-"));
+    const planPath = join(inputs, "restore-plan.json");
+    try {
+      mkdirSync(join(workspaceRoot, "book-build"), {recursive: true});
+      writeFileSync(join(workspaceRoot, "meta.json"), "{\"id\":\"book-restore\"}\n");
+      const {createCheckpoint} = await import("../src/checkpoints/checkpoints.ts");
+      const {createBatch} = await import("../src/stores/batches.ts");
+      createBatch(runtimeRoot, {batch_id: "batch-restore", created_at: "2026-08-23T00:00:00.000Z",
+        author_slots: 4, flex_verifier_slots: 1, no_worktrees: true, status: "open",
+        immutable_since: null, presentations: ["book-restore"], authorization_id: null,
+        authorization_sha256: null});
+      const checkpoint = createCheckpoint({runtimeRoot, workspaceRoot, presentationId: "book-restore",
+        stage: "source-frozen", restorable: true, operationId: "checkpoint-op",
+        createdAt: "2026-08-23T00:00:00.000Z"});
+      const planned = run(root, "checkpoint", "restore", "--presentation", "book-restore",
+        "--workspace", workspaceRoot, "--checkpoint", checkpoint.checkpointId,
+        "--batch", "batch-restore", "--coordinator", "coord-restore", "--out", planPath);
+      expect(planned.status, planned.stderr).toBe(0);
+      expect(existsSync(planPath)).toBe(true);
+      expect(JSON.parse(planned.stdout)).toMatchObject({status: "planned", checkpoint_id: checkpoint.checkpointId});
+      const restored = run(root, "checkpoint", "restore", "--presentation", "book-restore",
+        "--workspace", workspaceRoot, "--checkpoint", checkpoint.checkpointId,
+        "--batch", "batch-restore", "--coordinator", "coord-restore", "--plan", planPath, "--apply");
+      expect(restored.status, restored.stderr).toBe(0);
+      expect(JSON.parse(restored.stdout)).toMatchObject({status: "restored", presentation_id: "book-restore"});
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+      rmSync(inputs, {recursive: true, force: true});
+    }
+  });
 });
