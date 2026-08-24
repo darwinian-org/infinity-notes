@@ -399,6 +399,7 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
   for (const duplicate of duplicateValues(manifestIds)) errors.push(`source manifest: duplicate source unit ${duplicate}`);
 
   requireSchemaOne(sourceUnitMap, "source-unit-map.json", errors);
+  if (sourceUnitMap?.stage !== "mapped") errors.push("source-unit-map.json: stage must be mapped");
   const mapped = Array.isArray(sourceUnitMap?.units) ? sourceUnitMap.units : [];
   const mappedIds = mapped.map((unit) => unit?.source_unit_id);
   for (const duplicate of duplicateValues(mappedIds)) errors.push(`source-unit-map.json: duplicate source unit ${duplicate}`);
@@ -422,6 +423,9 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
       errors.push(`source-unit-map.json: ${unit.source_unit_id} requires visual_references and cross_unit_relationships arrays`);
     }
     if (!meaningful(unit.mapping_status)) errors.push(`source-unit-map.json: ${unit.source_unit_id} requires mapping_status`);
+    else if (!["mapped", "independently_reviewed"].includes(unit.mapping_status)) {
+      errors.push(`source-unit-map.json: ${unit.source_unit_id} mapping_status must be mapped or independently_reviewed`);
+    }
   }
   return { manifestIds, manifestById, mappedIds };
 }

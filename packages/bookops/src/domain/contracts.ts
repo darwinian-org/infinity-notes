@@ -323,6 +323,43 @@ export const BLOCKER: RecordContract = {
   },
 };
 
+export const REVIEW_PACKET: RecordContract = {
+  kind: "review/packet",
+  schemaVersion: 1,
+  fields: {
+    packet_id: {type: "sha256"},
+    presentation_id: {type: "nonblank"},
+    review_type: {type: "nonblank"},
+    lead_identity: {type: "nonblank", nullable: true},
+    generated_at: {type: "iso8601"},
+    artifacts: {type: "array", unique: true, items: {type: "record", fields: {
+      path: {type: "relative-path"}, sha256: {type: "sha256"}, bytes: {type: "integer"},
+    }}},
+    decision_template: {type: "record", fields: {
+      status: {type: "enum", values: ["pending"]},
+      reviewer: {type: "record", nullable: true, fields: {}},
+      reviewed_at: {type: "iso8601", nullable: true},
+      rationale: {type: "nonblank", nullable: true},
+      scores: {type: "array", items: {type: "record", closed: false, fields: {}}},
+    }},
+  },
+};
+
+export const REVIEW_DECISION: RecordContract = {
+  kind: "review/decision",
+  schemaVersion: 1,
+  fields: {
+    packet_id: {type: "sha256"},
+    status: {type: "enum", values: ["approved", "changes_requested", "rejected"]},
+    reviewer: {type: "record", fields: {
+      identity: {type: "nonblank"}, role: {type: "nonblank"},
+    }},
+    reviewed_at: {type: "iso8601"},
+    rationale: {type: "nonblank"},
+    scores: {type: "array", items: {type: "record", closed: false, fields: {}}},
+  },
+};
+
 export const CHECKPOINT: RecordContract = {
   kind: "checkpoint",
   schemaVersion: 1,

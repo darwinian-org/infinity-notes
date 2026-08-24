@@ -1,5 +1,5 @@
-import {existsSync, readdirSync} from "node:fs";
-import {join} from "node:path";
+import {existsSync, readFileSync, readdirSync} from "node:fs";
+import {resolve} from "node:path";
 import {BOOKOPS_CAPABILITIES} from "../capabilities.ts";
 import {assertMutationRuntime} from "../runtime-context.ts";
 import type {BookOpsCommand, CommandContext} from "./contracts.ts";
@@ -13,6 +13,9 @@ import {runtimeChild} from "../../filesystem/paths.ts";
 import {runCoordinator} from "../../coordinator/run.ts";
 import {restoreCheckpoint} from "../../checkpoints/restore.ts";
 import {reconcilePublication} from "../../integrations/release/client.ts";
+import {createReviewPacket} from "../../reviews/packets.ts";
+import {verifyReviewDecision} from "../../reviews/records.ts";
+import {scaffoldAuthoring} from "../../authoring/scaffold.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -105,7 +108,24 @@ const statusCommands: BookOpsCommand[] = [
   }},
   {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet|record|verify"), async run(argv) {
     if (argv.includes("--help") || argv.length === 0) return help("review");
-    json({status: "planned", task: 6, command: argv[0]}); return 0;
+    const bookRoot = option(argv, "--book");
+    if (!bookRoot) throw new Error("review command requires --book");
+    if (argv[0] === "packet") {
+      const artifacts = (option(argv, "--artifacts") ?? "").split(",").filter(Boolean);
+      json(createReviewPacket({bookRoot, presentationId: option(argv, "--presentation") ?? resolve(bookRoot).split("/").pop()!,
+        reviewType: option(argv, "--type") ?? "editorial", artifactPaths: artifacts,
+        leadIdentity: option(argv, "--lead") ?? null, generatedAt: new Date().toISOString()}));
+      return 0;
+    }
+    if (argv[0] === "verify" || argv[0] === "record") {
+      const packetPath = option(argv, "--packet"), decisionPath = option(argv, "--decision");
+      if (!packetPath || !decisionPath) throw new Error("review verify requires --packet and --decision");
+      const packet = JSON.parse(readFileSync(packetPath, "utf8"));
+      const decision = JSON.parse(readFileSync(decisionPath, "utf8"));
+      json(verifyReviewDecision({bookRoot, packet, decision}));
+      return 0;
+    }
+    return help("review") || 2;
   }},
   {family: "release", usage: FAMILY_USAGE.release!, capability: capability("bookops release reconcile|status"), async run(argv) {
     if (argv.includes("--help") || argv.length === 0) return help("release");
@@ -118,7 +138,7 @@ export const COMPOSED_COMMANDS: readonly BookOpsCommand[] = [runtimeCommand, mig
 
 // Retain the production implementations in the built artifact while their
 // fully effectful CLI adapters are completed in Tasks 6, 8, and 9.
-export const PRODUCTION_ENTRYPOINTS = {runCoordinator, restoreCheckpoint, reconcilePublication};
+export const PRODUCTION_ENTRYPOINTS = {runCoordinator, restoreCheckpoint, reconcilePublication, scaffoldAuthoring, createReviewPacket, verifyReviewDecision};
 
 export async function dispatchComposedCommand(argv: string[], context: CommandContext): Promise<number | null> {
   const command = COMPOSED_COMMANDS.find((candidate) => candidate.family === argv[0]);
@@ -126,5 +146,3 @@ export async function dispatchComposedCommand(argv: string[], context: CommandCo
   const result = await command.run(argv.slice(1), context);
   return Number.isNaN(result) ? null : result;
 }
-
-void join;

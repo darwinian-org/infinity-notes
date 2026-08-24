@@ -5,7 +5,7 @@ import {
   DEFAULT_SLOT_CAPACITY,
   type SchedulerCandidate,
 } from "../src/coordinator/scheduler.ts";
-import { assertPromptHygiene, buildAuthorPrompt } from "../src/coordinator/prompts.ts";
+import { assertAuthoringReport, assertPromptHygiene, buildAuthorPrompt } from "../src/coordinator/prompts.ts";
 
 function candidate(overrides: Partial<SchedulerCandidate> = {}): SchedulerCandidate {
   return {
@@ -124,5 +124,24 @@ describe("bounded prompts", () => {
     expect(() => assertPromptHygiene("read book-build/source-private/unit-1.md")).toThrow(/hygiene/);
     expect(() => assertPromptHygiene("reviewer_identity = 'Remy Kim'")).toThrow(/hygiene/);
     expect(() => assertPromptHygiene("api_key: 'abcd1234'")).toThrow(/hygiene/);
+  });
+
+  it("grants mapping one assigned read-only source capability and narrow write roots", () => {
+    const prompt = buildAuthorPrompt({...assignment, targetMilestone: "mapped"}, []);
+    expect(prompt).toContain("Allowed read-only path: examples/book-x/book-build/source-private/");
+    expect(prompt).toContain("Allowed write paths: book-build/source-unit-map.json, book-build/coverage-ledger.json");
+    expect(prompt).toContain("other books' example directories");
+    expect(prompt).toContain("Never copy source excerpts into prompts, reports, runtime records, or public notes");
+    assertPromptHygiene(prompt);
+  });
+
+  it("rejects reports with source excerpts, cross-book paths, private-source writes, or unapproved outputs", () => {
+    const base = {attempt_id: "attempt-1", epoch: 3, fencing_token_sha256: "a".repeat(64),
+      milestone_claimed: "mapped", commands_run: [], files_changed: ["book-build/source-unit-map.json"], blockers: []};
+    expect(() => assertAuthoringReport({...base, source_excerpt: "copied source"}, assignment)).toThrow(/excerpt/i);
+    expect(() => assertAuthoringReport({...base, files_changed: ["../book-y/book-build/source-unit-map.json"]}, assignment)).toThrow(/outside|path/i);
+    expect(() => assertAuthoringReport({...base, files_changed: ["book-build/source-private/unit.md"]}, assignment)).toThrow(/private source/i);
+    expect(() => assertAuthoringReport({...base, files_changed: ["notes/Welcome.md"]}, assignment)).toThrow(/approved output/i);
+    expect(() => assertAuthoringReport(base, assignment)).not.toThrow();
   });
 });
