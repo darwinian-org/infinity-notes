@@ -13,7 +13,7 @@ import { proposeMigration } from "../src/migrations/propose.ts";
 import type { MigrationProposal, SeedManifest } from "../src/migrations/contracts.ts";
 import { acquireCoordinatorOwnership } from "../src/coordinator/ownership.ts";
 import { listLocalPresentations, registerLocalPresentation, showLocalPresentation } from "../src/stores/registry.ts";
-import { listBlockers } from "../src/domain/blockers.ts";
+import { createBlocker, listBlockers } from "../src/domain/blockers.ts";
 import { verifyChain } from "../src/stores/events.ts";
 import { showLease } from "../src/stores/leases.ts";
 import { allocateEpoch, createAttempt, showAttempt } from "../src/stores/epochs.ts";
@@ -429,5 +429,20 @@ describe("runtime history repair", () => {
     } finally {
       rmSync(root, {recursive: true, force: true});
     }
+  });
+
+  it("moves unbound pre-I332 adoption blockers into recoverable quarantine", () => {
+    const {root, runtimeRoot} = setup();
+    try {
+      createBlocker(runtimeRoot, {blocker_id: "blk-adopt-book-a-mapped", presentation_id: "book-a",
+        resource_id: "book:book-a", resolver_class: "editorial-work", reason: "legacy mapping blocker",
+        unblock_evidence_sha256: "a".repeat(64), created_at: NOW.toISOString(), lease_retained: false});
+      const plan = planHistoryRepair(runtimeRoot, NOW.toISOString());
+      expect(plan.blockers.map((blocker) => blocker.blocker_id)).toEqual(["blk-adopt-book-a-mapped"]);
+      const report = applyHistoryRepair(runtimeRoot, plan, NOW.toISOString());
+      expect(report.quarantined_blockers).toBe(1);
+      expect(listBlockers(runtimeRoot)).toEqual([]);
+      expect(existsSync(join(runtimeRoot, "quarantine", "blockers", "blk-adopt-book-a-mapped.json"))).toBe(true);
+    } finally { rmSync(root, {recursive: true, force: true}); }
   });
 });
