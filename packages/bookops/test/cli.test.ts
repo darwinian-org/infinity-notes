@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,8 @@ function makeRepo(withRule: boolean): string {
   const root = mkdtempSync(join(tmpdir(), "bookops-cli-"));
   execFileSync("git", ["-C", root, "init", "-q"]);
   if (withRule) writeFileSync(join(root, ".gitignore"), "/.infinity-notes/bookops/\n");
+  mkdirSync(join(root, "examples"));
+  writeFileSync(join(root, "examples", ".keep"), "\n");
   writeFileSync(join(root, "a.txt"), "a\n");
   execFileSync("git", ["-C", root, "add", "."]);
   execFileSync("git", ["-C", root, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "init"]);
@@ -86,6 +88,65 @@ describe("bookops cli", () => {
       const result = run(root, "definitely-not-a-command");
       expect(result.status).toBe(2);
       expect(result.stderr).toMatch(/unknown or missing command/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps migration plan mode byte-for-byte read-only toward the runtime", () => {
+    const root = makeRepo(true);
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-cli-migration-"));
+    try {
+      const proposalPath = join(inputs, "proposal.json");
+      const seedPath = join(inputs, "seed.json");
+      const proposal = run(
+        root,
+        "migrate", "propose",
+        "--examples", join(root, "examples"),
+        "--out", proposalPath,
+      );
+      expect(proposal.status).toBe(0);
+      writeFileSync(seedPath, `${JSON.stringify({
+        schema_version: 1,
+        kind: "migration/seed",
+        reviewed_by: "Test Reviewer",
+        reviewed_at: "2026-08-24T00:00:00.000Z",
+        entries: [],
+      }, null, 2)}\n`);
+
+      const runtimeRoot = join(root, ".infinity-notes", "bookops");
+      const result = run(
+        root,
+        "migrate", "apply",
+        "--proposal", proposalPath,
+        "--seed", seedPath,
+      );
+
+      expect(result.status).toBe(0);
+      expect(JSON.parse(result.stdout)).toMatchObject({status: "planned"});
+      expect(existsSync(runtimeRoot)).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+      rmSync(inputs, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses an adoption apply before touching an unsafe runtime", () => {
+    const root = makeRepo(false);
+    try {
+      const workspace = join(root, "examples", "empty-book");
+      mkdirSync(join(workspace, "book-build"), {recursive: true});
+      const result = run(
+        root,
+        "migrate", "adopt",
+        "--presentation", "empty-book",
+        "--workspace", workspace,
+        "--apply",
+      );
+
+      expect(result.status).toBe(1);
+      expect(result.stderr).toMatch(/runtime root is not ignored/);
+      expect(existsSync(join(root, ".infinity-notes", "bookops"))).toBe(false);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

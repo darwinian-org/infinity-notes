@@ -9,6 +9,8 @@ dist/
 .wrangler/
 **/.wrangler/
 
+/.infinity-notes/bookops/
+
 .env
 .env.*
 !.env.example

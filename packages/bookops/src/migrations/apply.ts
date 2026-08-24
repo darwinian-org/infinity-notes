@@ -38,11 +38,6 @@ function migrationResultPath(runtimeRoot: string, migrationId: string): string {
 export function applyMigration({
   runtimeRoot, proposal, seed, currentRepositoryFingerprint, coordinatorInstanceId, apply,
 }: ApplyMigrationInput): ApplyMigrationReport {
-  // Coordinator ownership is mandatory before any migration mutation.
-  const ownership = showCoordinatorOwnership(runtimeRoot);
-  if (ownership === null || ownership.coordinator_instance_id !== coordinatorInstanceId) {
-    throw contractViolation("migration apply requires the requesting coordinator to own the store");
-  }
   // Drift guard: the proposal must bind to the exact current inventory.
   if (proposal.repository_fingerprint !== currentRepositoryFingerprint) {
     throw contractViolation(
@@ -61,6 +56,13 @@ export function applyMigration({
 
   if (!apply) {
     return {status: "planned", result: null, planned_actions: planned};
+  }
+
+  // Coordinator ownership is mandatory only at the explicit mutation
+  // boundary. Planning is read-only and must not initialize runtime state.
+  const ownership = showCoordinatorOwnership(runtimeRoot);
+  if (ownership === null || ownership.coordinator_instance_id !== coordinatorInstanceId) {
+    throw contractViolation("migration apply requires the requesting coordinator to own the store");
   }
 
   // Idempotence: an existing bound result means this exact proposal+seed

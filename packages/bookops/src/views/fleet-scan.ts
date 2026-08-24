@@ -2,9 +2,10 @@
 // caches results as a rebuildable projection in the BookOps runtime views.
 // This is the data layer the work queue and dashboard consume.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { canonicalJson, sha256Hex } from "../evidence/fingerprint.ts";
+import {atomicReplaceRecord, ensureDirectory} from "../filesystem/durable-fs.ts";
 
 export interface FleetBookStatus {
   book: string;
@@ -191,10 +192,8 @@ export function scanFleet({
 
   // Cache as a rebuildable projection
   const viewsDir = join(runtimeRoot, "views");
-  if (!existsSync(viewsDir)) {
-    mkdirSync(viewsDir, { recursive: true, mode: 0o700 });
-  }
-  writeFileSync(fleetStatusPath(runtimeRoot), `${JSON.stringify(result, null, 2)}\n`, { mode: 0o600 });
+  ensureDirectory(viewsDir);
+  atomicReplaceRecord(fleetStatusPath(runtimeRoot), result);
 
   return result;
 }

@@ -2,41 +2,16 @@
 // require an explicit --apply; they additionally refuse to run before the
 // private runtime boundary is verified.
 import { existsSync } from "node:fs";
-import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import {
-  assertPrivateRuntimeBoundary,
-  resolveBookOpsRoot,
-  type GitInspector,
-} from "../filesystem/paths.ts";
+import {assertMutationRuntime, resolveRuntimeContext} from "./runtime-context.ts";
 import { proposeMigration, proposalSha256, assertSeedCoversProposal } from "../migrations/propose.ts";
 import { applyMigration } from "../migrations/apply.ts";
 import { adoptBaseline } from "../migrations/adopt.ts";
 import { deriveMilestoneRunner } from "../evidence/scanner.ts";
 
 const VERSION = "0.1.0";
-
-function gitInspectorFor(repositoryRoot: string): GitInspector {
-  const git = (...args: string[]) =>
-    spawnSync("git", ["-C", repositoryRoot, ...args], { encoding: "utf8" });
-  return {
-    ignoreSource(path: string) {
-      const result = git("check-ignore", "-v", "--no-index", path);
-      if (result.status !== 0 || !result.stdout.trim()) return null;
-      const [source, line] = result.stdout.trim().split(":");
-      return `${source}:${line ?? "?"}`;
-    },
-    isTracked(path: string) {
-      return git("ls-files", "--error-unmatch", path).status === 0;
-    },
-    isStaged(path: string) {
-      const result = git("diff", "--cached", "--name-only", "--", path);
-      return result.status === 0 && result.stdout.trim().length > 0;
-    },
-  };
-}
 
 function implementationFingerprint(): string {
   try {
@@ -45,22 +20,6 @@ function implementationFingerprint(): string {
   } catch {
     return "unknown";
   }
-}
-
-function findRepositoryRoot(start: string): string {
-  let current = resolve(start);
-  for (;;) {
-    if (existsSync(joinDir(current, ".git"))) return current;
-    const parent = resolve(current, "..");
-    if (parent === current) {
-      throw new Error(`bookops: no repository root above ${start}`);
-    }
-    current = parent;
-  }
-}
-
-function joinDir(directory: string, name: string): string {
-  return `${directory}/${name}`;
 }
 
 function usage(): string {
@@ -92,15 +51,11 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         return 0;
       }
       case "doctor": {
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({ repositoryRoot });
+        const context = resolveRuntimeContext();
+        const {repositoryRoot, runtimeRoot} = context;
         const boundary = (() => {
           try {
-            assertPrivateRuntimeBoundary({
-              repositoryRoot,
-              runtimeRoot,
-              gitInspector: gitInspectorFor(repositoryRoot),
-            });
+            assertMutationRuntime(context);
             return { ready: true, reason: null as string | null };
           } catch (error) {
             return { ready: false, reason: (error as Error).message };
@@ -120,8 +75,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       }
       case "status": {
         const json = rest.includes("--json");
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({ repositoryRoot });
+        const {runtimeRoot} = resolveRuntimeContext();
         const exists = existsSync(runtimeRoot);
         const report = {
           command: "status",
@@ -145,8 +99,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           process.stderr.write("usage: bookops scan <workspaceDir>\n");
           return 2;
         }
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {repositoryRoot} = resolveRuntimeContext();
         const {scanPresentation} = await import("../evidence/scanner.ts");
         const presentationId = rest[rest.indexOf("--presentation") + 1] ?? workspace.split("/").pop() ?? "unknown";
         const result = scanPresentation({
@@ -157,8 +110,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         return 0;
       }
       case "fleet": {
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {repositoryRoot, runtimeRoot} = resolveRuntimeContext();
         const {scanFleet} = await import("../views/fleet-scan.ts");
         const forceRefresh = rest.includes("--refresh");
         const result = scanFleet({repositoryRoot, runtimeRoot, forceRefresh});
@@ -178,8 +130,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         return 0;
       }
       case "work": {
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {repositoryRoot, runtimeRoot} = resolveRuntimeContext();
         const {readCachedFleetScan} = await import("../views/fleet-scan.ts");
         const {generateWorkQueue} = await import("../views/work-queue.ts");
         const fleet = readCachedFleetScan(runtimeRoot);
@@ -200,8 +151,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         return 0;
       }
       case "dashboard": {
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const {repositoryRoot, runtimeRoot} = resolveRuntimeContext();
         const {readCachedFleetScan, scanFleet} = await import("../views/fleet-scan.ts");
         const {generateWorkQueue} = await import("../views/work-queue.ts");
         const {renderDashboard, writeDashboard} = await import("../views/dashboard.ts");
@@ -221,8 +171,8 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       }
       case "migrate": {
         const [subcommand, ...migrateRest] = rest;
-        const repositoryRoot = findRepositoryRoot(process.cwd());
-        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const context = resolveRuntimeContext();
+        const {repositoryRoot, runtimeRoot} = context;
         const flag = (name: string): string | undefined => {
           const index = migrateRest.indexOf(name);
           return index === -1 ? undefined : migrateRest[index + 1];
@@ -259,7 +209,20 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
           assertSeedCoversProposal(proposal, seed);
           const {repositoryFingerprint} = await import("../migrations/propose.ts");
           const instanceId = flag("--coordinator") ?? "coord-cli";
-          // CLI apply requires an owning coordinator: acquire it now.
+          const apply = migrateRest.includes("--apply");
+          if (!apply) {
+            const report = applyMigration({
+              runtimeRoot, proposal, seed,
+              currentRepositoryFingerprint: repositoryFingerprint(repositoryRoot),
+              coordinatorInstanceId: instanceId,
+              apply: false,
+            });
+            process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+            return 0;
+          }
+          assertMutationRuntime(context);
+          // CLI apply requires an owning coordinator, acquired only after the
+          // private runtime boundary and explicit apply intent are proven.
           const {acquireCoordinatorOwnership} = await import("../coordinator/ownership.ts");
           const inspector = (await import("../integrations/process-inspector.ts")).osProcessInspector();
           acquireCoordinatorOwnership({
@@ -276,16 +239,19 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
             },
             inspector,
           });
-          const report = applyMigration({
-            runtimeRoot, proposal, seed,
-            currentRepositoryFingerprint: repositoryFingerprint(repositoryRoot),
-            coordinatorInstanceId: instanceId,
-            apply: migrateRest.includes("--apply"),
-          });
           const {releaseCoordinatorOwnership} = await import("../coordinator/ownership.ts");
-          releaseCoordinatorOwnership(runtimeRoot, {coordinatorInstanceId: instanceId});
-          process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-          return 0;
+          try {
+            const report = applyMigration({
+              runtimeRoot, proposal, seed,
+              currentRepositoryFingerprint: repositoryFingerprint(repositoryRoot),
+              coordinatorInstanceId: instanceId,
+              apply: true,
+            });
+            process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+            return 0;
+          } finally {
+            releaseCoordinatorOwnership(runtimeRoot, {coordinatorInstanceId: instanceId});
+          }
         }
         if (subcommand === "adopt") {
           const presentationId = flag("--presentation");
@@ -294,17 +260,39 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
             process.stderr.write("usage: bookops migrate adopt --presentation <id> --workspace <dir> --apply\n");
             return 2;
           }
-          const report = adoptBaseline({
-            runtimeRoot, repositoryRoot,
-            presentationId, workspaceRoot: resolve(workspaceRoot),
-            coordinatorInstanceId: flag("--coordinator") ?? "coord-cli",
-            batchId: flag("--batch") ?? "migration-baseline",
-            inspector: (await import("../integrations/process-inspector.ts")).osProcessInspector(),
-            runner: deriveMilestoneRunner(repositoryRoot),
-            now: () => new Date(),
+          assertMutationRuntime(context);
+          const coordinatorInstanceId = flag("--coordinator") ?? "coord-cli";
+          const inspector = (await import("../integrations/process-inspector.ts")).osProcessInspector();
+          const {acquireCoordinatorOwnership, releaseCoordinatorOwnership} = await import("../coordinator/ownership.ts");
+          acquireCoordinatorOwnership({
+            runtimeRoot,
+            ownership: {
+              host: inspector.host(),
+              coordinator_instance_id: coordinatorInstanceId,
+              pid: process.pid,
+              process_started_at: new Date().toISOString(),
+              herdr_session_id: null,
+              heartbeat_at: new Date().toISOString(),
+              expires_at: new Date(Date.now() + 60_000).toISOString(),
+              implementation_version: `bookops ${VERSION}`,
+            },
+            inspector,
           });
-          process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-          return report.status === "adopted" ? 0 : 1;
+          try {
+            const report = adoptBaseline({
+              runtimeRoot, repositoryRoot,
+              presentationId, workspaceRoot: resolve(workspaceRoot),
+              coordinatorInstanceId,
+              batchId: flag("--batch") ?? "migration-baseline",
+              inspector,
+              runner: deriveMilestoneRunner(repositoryRoot),
+              now: () => new Date(),
+            });
+            process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+            return report.status === "adopted" ? 0 : 1;
+          } finally {
+            releaseCoordinatorOwnership(runtimeRoot, {coordinatorInstanceId});
+          }
         }
         process.stderr.write("usage: bookops migrate <propose|apply|adopt> [options]\n");
         return 2;

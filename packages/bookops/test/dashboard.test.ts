@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { generateWorkQueue, type WorkItem } from "../src/views/work-queue.ts";
 import { renderDashboard, writeDashboard } from "../src/views/dashboard.ts";
-import type { FleetScanResult, FleetBookStatus } from "../src/views/fleet-scan.ts";
+import { scanFleet, type FleetScanResult, type FleetBookStatus } from "../src/views/fleet-scan.ts";
 
 function fleetBook(overrides: Partial<FleetBookStatus> = {}): FleetBookStatus {
   return {
@@ -112,6 +112,32 @@ describe("dashboard renderer", () => {
       expect(written).toContain("Work Queue Dashboard");
     } finally {
       rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("fleet scan cache", () => {
+  it("replaces an existing permissive cache with an owner-only record", () => {
+    const root = mkdtempSync(join(tmpdir(), "fleet-cache-mode-"));
+    try {
+      const runtimeRoot = join(root, ".infinity-notes", "bookops");
+      const cachePath = join(runtimeRoot, "views", "fleet-status.json");
+      const examplesRoot = join(root, "examples");
+      mkdirSync(join(runtimeRoot, "views"), {recursive: true, mode: 0o700});
+      mkdirSync(examplesRoot, {recursive: true});
+      writeFileSync(cachePath, "{}\n", {mode: 0o644});
+      chmodSync(cachePath, 0o644);
+
+      scanFleet({
+        repositoryRoot: root,
+        runtimeRoot,
+        examplesRoot,
+        forceRefresh: true,
+      });
+
+      expect(statSync(cachePath).mode & 0o777).toBe(0o600);
+    } finally {
+      rmSync(root, {recursive: true, force: true});
     }
   });
 });
