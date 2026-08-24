@@ -36,6 +36,17 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       process.stdout.write(`${usage()}\n`);
       return 0;
     }
+    if (rest.includes("--help") && ["scan", "fleet", "work", "dashboard", "capabilities"].includes(command ?? "")) {
+      const help: Record<string, string> = {
+        scan: "usage: bookops scan <workspace> [--presentation <id>]",
+        fleet: "usage: bookops fleet [--refresh] [--summary]",
+        work: "usage: bookops work [--summary]",
+        dashboard: "usage: bookops dashboard",
+        capabilities: "usage: bookops capabilities [--json]",
+      };
+      process.stdout.write(`${help[command!]!}\n`);
+      return 0;
+    }
     if (command === "capabilities") {
       process.stdout.write(`${JSON.stringify(BOOKOPS_CAPABILITIES, null, 2)}\n`);
       return 0;
@@ -133,7 +144,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         const {generateWorkQueue} = await import("../views/work-queue.ts");
         const fleet = readCachedFleetScan(runtimeRoot);
         if (fleet === null) {
-          process.stderr.write("No cached fleet scan. Run: pnpm bookops fleet scan --refresh\n");
+          process.stderr.write("No cached fleet scan. Run: pnpm bookops fleet --refresh\n");
           return 1;
         }
         const queue = generateWorkQueue({fleetScan: fleet, runtimeRoot});

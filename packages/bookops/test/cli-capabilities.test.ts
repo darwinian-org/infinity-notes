@@ -49,6 +49,20 @@ describe("operator capability catalog", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("provides read-only help for projection commands without scanning or writing", () => {
+    const root = repo();
+    try {
+      const before = readdirSync(root).sort();
+      for (const command of ["scan", "fleet", "work", "dashboard", "capabilities"]) {
+        const result = run(root, command, "--help");
+        expect(result.status, `${command}: ${result.stderr}`).toBe(0);
+        expect(result.stdout).toContain(`bookops ${command}`);
+      }
+      expect(readdirSync(root).sort()).toEqual(before);
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("exposes machine-readable capability proof matching CLI help", () => {
     const root = repo();
     try {
