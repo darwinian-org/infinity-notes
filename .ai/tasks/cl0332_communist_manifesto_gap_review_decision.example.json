@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kind": "review/decision",
+  "packet_id": "9e0787be50b3131501577cc7a4d8b09b47cd496a62cad8023979279c0a5b0111",
+  "status": "REPLACE_WITH_APPROVED_OR_CHANGES_REQUESTED",
+  "reviewer": {
+    "identity": "",
+    "role": ""
+  },
+  "reviewed_at": "REPLACE_WITH_ISO_TIMESTAMP",
+  "rationale": "",
+  "scores": []
+}

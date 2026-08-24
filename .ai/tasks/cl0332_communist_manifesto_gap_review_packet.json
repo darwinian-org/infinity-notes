@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "review/packet",
+  "packet_id": "9e0787be50b3131501577cc7a4d8b09b47cd496a62cad8023979279c0a5b0111",
+  "presentation_id": "the-communist-manifesto",
+  "review_type": "gap-review",
+  "lead_identity": "i332-authoring-lead",
+  "generated_at": "2026-08-24T04:49:50.509Z",
+  "artifacts": [
+    {
+      "path": "book-build/coverage-ledger.json",
+      "sha256": "736eba21c69b9a9a5e8d07f0fbea740d58a6ebe4441c1bc1c94900b8004a09c9",
+      "bytes": 19760
+    },
+    {
+      "path": "book-build/source-unit-map.json",
+      "sha256": "71a5e2e2e37c5b11dbf64e5cc362654d81f42ca790d8d867d93c11b36f67851a",
+      "bytes": 10455
+    }
+  ],
+  "decision_template": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_at": null,
+    "rationale": null,
+    "scores": []
+  }
+}
