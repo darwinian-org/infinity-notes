@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {createCoordinatorEffects} from "../src/coordinator/effects.ts";
 import {showAttempt} from "../src/stores/epochs.ts";
+import {showLease} from "../src/stores/leases.ts";
 
 const NOW = new Date("2026-08-18T00:00:00.000Z");
 const FUTURE = "2030-01-01T00:00:00.000Z";
@@ -66,6 +67,7 @@ describe("coordinator tick", () => {
       expect(report.assignments).toHaveLength(1);
       expect(report.assignments[0]?.epoch).toBe(1);
       expect(showAttempt(runtimeRoot, report.assignments[0]!.attempt_id)?.state).toBe("allocated");
+      expect(showLease(runtimeRoot, "book:book-a")?.attempt_id).toBe(report.assignments[0]!.attempt_id);
       expect(dispatched).toHaveLength(1);
     } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
   });

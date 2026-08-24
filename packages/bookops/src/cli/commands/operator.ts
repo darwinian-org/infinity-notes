@@ -16,6 +16,16 @@ import {reconcilePublication} from "../../integrations/release/client.ts";
 import {createReviewPacket} from "../../reviews/packets.ts";
 import {verifyReviewDecision} from "../../reviews/records.ts";
 import {scaffoldAuthoring} from "../../authoring/scaffold.ts";
+import {readCachedFleetScan} from "../../views/fleet-scan.ts";
+import {generateWorkQueue} from "../../views/work-queue.ts";
+import {buildReadyQueue, type SchedulerCandidate} from "../../coordinator/scheduler.ts";
+import {createCoordinatorEffects} from "../../coordinator/effects.ts";
+import {runCoordinator as runCoordinatorLoop} from "../../coordinator/run.ts";
+import {osProcessInspector} from "../../integrations/process-inspector.ts";
+import {herdrClient} from "../../integrations/herdr/client.ts";
+import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
+import {buildAuthorPrompt} from "../../coordinator/prompts.ts";
+import {showLease} from "../../stores/leases.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -104,7 +114,45 @@ const statusCommands: BookOpsCommand[] = [
   {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run|step|status"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("coordinator");
     if (argv[0] === "status") { json(showCoordinatorOwnership(context.runtimeRoot)); return 0; }
-    json({status: "planned", apply_required: true, command: argv[0]}); return 0;
+    if (argv[0] === "step" || argv[0] === "run") {
+      const fleet = readCachedFleetScan(context.runtimeRoot);
+      const queue = fleet ? generateWorkQueue({fleetScan: fleet, runtimeRoot: context.runtimeRoot}) : null;
+      const candidates: SchedulerCandidate[] = (queue?.items ?? []).filter((item) => item.action_status === "ready" && item.blocker_milestone)
+        .map((item) => ({presentationId: item.book, resourceId: `book:${item.book}`,
+          targetMilestone: item.blocker_milestone!, priority: item.priority, retries: 0,
+          requiresSharedPlatform: false, requiresSharedCuration: false,
+          requiresVerifier: item.type === "W2", checkpointSupportsStage: true, blocked: false}));
+      const schedulerState = {heldResources: new Set(candidates.filter((candidate) => showLease(context.runtimeRoot, candidate.resourceId)).map((candidate) => candidate.resourceId)),
+        sharedPlatformHeld: showLease(context.runtimeRoot, "shared:platform") !== null,
+        sharedCurationHeld: showLease(context.runtimeRoot, "shared:curation") !== null,
+        verifierBusy: false};
+      const planned = buildReadyQueue(candidates, schedulerState).assignments;
+      if (!argv.includes("--apply")) { json({status: "planned", assignments: planned}); return 0; }
+      assertMutationRuntime(context);
+      const batchId = option(argv, "--batch"), sessionName = option(argv, "--session"), parentPane = option(argv, "--parent-pane");
+      if (!batchId || !sessionName || !parentPane) throw new Error("coordinator apply requires --batch, --session, and --parent-pane");
+      const inspector = osProcessInspector();
+      const client = herdrClient(shellHerdrExecutor({cwd: context.repositoryRoot, sessionName}), process.env);
+      const effects = createCoordinatorEffects({runtimeRoot: context.runtimeRoot, batchId,
+        coordinatorInstanceId: option(argv, "--instance") ?? "coord-cli", inspector, now: context.now,
+        candidates: () => candidates, schedulerState: () => schedulerState,
+        dispatch: (assignments) => dispatchHerdrAssignments({client, reviewedSessionName: sessionName, parentPaneId: parentPane,
+          assignments: assignments.map((assignment) => {
+            const lease = showLease(context.runtimeRoot, assignment.resource_id)!;
+            return {name: `${assignment.presentation_id}-${assignment.target_milestone}`,
+              prompt: buildAuthorPrompt({presentationId: assignment.presentation_id,
+                canonicalRoot: `examples/${assignment.presentation_id}`, targetMilestone: assignment.target_milestone,
+                attemptId: assignment.attempt_id, epoch: assignment.epoch,
+                fencingTokenSha256: lease.fencing_token_sha256}, [])};
+          })}), regenerate: () => {}});
+      const maxTicks = argv[0] === "step" ? 1 : Number(option(argv, "--max-ticks") ?? 1);
+      json(await runCoordinatorLoop({runtimeRoot: context.runtimeRoot, batchId,
+        instanceId: option(argv, "--instance") ?? "coord-cli", implementationVersion: "bookops 0.1.0",
+        inspector, effects, clock: {now: context.now, sleep: async () => {}}, pollIntervalMs: 1000,
+        signals: [], maxTicks}));
+      return 0;
+    }
+    return help("coordinator") || 2;
   }},
   {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet|record|verify"), async run(argv) {
     if (argv.includes("--help") || argv.length === 0) return help("review");

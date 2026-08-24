@@ -96,4 +96,16 @@ describe("operator capability catalog", () => {
       expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
+
+  it("keeps bounded coordinator step and run in read-only plan mode by default", () => {
+    const root = repo();
+    try {
+      for (const args of [["coordinator", "step"], ["coordinator", "run", "--max-ticks", "2"]]) {
+        const result = run(root, ...args);
+        expect(result.status).toBe(0);
+        expect(JSON.parse(result.stdout)).toMatchObject({status: "planned", assignments: []});
+      }
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
 });

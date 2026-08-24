@@ -3,6 +3,7 @@ import {buildReadyQueue, type SchedulerCandidate, type SchedulerState} from "./s
 import type {TickEffects, Assignment} from "./tick.ts";
 import type {ProcessInspector} from "../integrations/process-inspector.ts";
 import {allocateEpoch, createAttempt} from "../stores/epochs.ts";
+import {acquireResourceLease, makeFencingToken} from "../stores/leases.ts";
 
 export interface CoordinatorEffectsInput {
   runtimeRoot: string;
@@ -38,6 +39,16 @@ export function createCoordinatorEffects(input: CoordinatorEffectsInput): TickEf
         const epoch = allocateEpoch(input.runtimeRoot, {
           resource_id: assignment.resourceId, attempt_id: attemptId, allocated_at: input.now().toISOString(),
         });
+        const fencingTokenSha256 = makeFencingToken({attemptId, epoch, coordinator: input.coordinatorInstanceId});
+        acquireResourceLease({runtimeRoot: input.runtimeRoot, inspector: input.inspector, lease: {
+          resource_id: assignment.resourceId, batch_id: input.batchId,
+          presentation_id: assignment.presentationId, attempt_id: attemptId, epoch,
+          fencing_token_sha256: fencingTokenSha256, coordinator_instance_id: input.coordinatorInstanceId,
+          herdr: null, milestone: assignment.targetMilestone,
+          allowed_root: `examples/${assignment.presentationId}`,
+          acquired_at: input.now().toISOString(),
+          expires_at: new Date(input.now().getTime() + 120_000).toISOString(),
+        }});
         return {presentation_id: assignment.presentationId, resource_id: assignment.resourceId,
           target_milestone: assignment.targetMilestone, attempt_id: attemptId, epoch, slot: assignment.slot};
       });
