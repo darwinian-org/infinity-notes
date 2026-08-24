@@ -84,14 +84,22 @@ export interface LiveCatalogProblem {
   remediation?: ["curate-and-retain", "controlled-retirement"];
 }
 
-const validLiveCatalogDecision = (decision: LiveCatalogDecision): boolean =>
-  decision.schema_version === 1 &&
-  (decision.decision === "curate-and-retain" || decision.decision === "controlled-retirement") &&
-  decision.decided_by.length > 0 &&
-  decision.reviewed_by.length > 0 &&
-  decision.decided_by !== decision.reviewed_by &&
-  !Number.isNaN(Date.parse(decision.decided_at)) &&
-  decision.rationale.trim().length >= 20;
+const DECISION_KEYS = ["schema_version", "book_id", "decision", "decided_by", "reviewed_by", "decided_at", "rationale"];
+
+const validLiveCatalogDecision = (decision: LiveCatalogDecision): boolean => {
+  if (!decision || typeof decision !== "object" || Array.isArray(decision)
+    || Object.keys(decision).some((key) => !DECISION_KEYS.includes(key))
+    || Object.keys(decision).length !== DECISION_KEYS.length) return false;
+  const decidedAt = Date.parse(decision.decided_at);
+  return decision.schema_version === 1 &&
+    /^[a-z0-9][a-z0-9-]{0,127}$/u.test(decision.book_id) &&
+    (decision.decision === "curate-and-retain" || decision.decision === "controlled-retirement") &&
+    decision.decided_by.trim().length > 0 &&
+    decision.reviewed_by.trim().length > 0 &&
+    decision.decided_by.trim() !== decision.reviewed_by.trim() &&
+    !Number.isNaN(decidedAt) && decidedAt <= Date.now() &&
+    decision.rationale.trim().length >= 20;
+};
 
 export function reconcileLiveCatalog(
   localIds: readonly string[],
@@ -101,6 +109,10 @@ export function reconcileLiveCatalog(
   const local = new Set(localIds);
   const live = new Set(liveIds);
   const decisionByBook = new Map(decisions.map((decision) => [decision.book_id, decision]));
+  const decisionCounts = new Map<string, number>();
+  for (const decision of decisions) {
+    decisionCounts.set(decision.book_id, (decisionCounts.get(decision.book_id) ?? 0) + 1);
+  }
   const problems: LiveCatalogProblem[] = [];
 
   for (const bookId of [...live].filter((id) => !local.has(id)).sort()) {
@@ -109,6 +121,9 @@ export function reconcileLiveCatalog(
       problems.push({rule: "legacy-live-unverified", bookId,
         detail: `live catalog id '${bookId}' has no matching reviewed local curation record`,
         remediation: ["curate-and-retain", "controlled-retirement"]});
+    } else if ((decisionCounts.get(bookId) ?? 0) !== 1) {
+      problems.push({rule: "decision-invalid", bookId,
+        detail: `owner decision for '${bookId}' is duplicated; exactly one reviewed decision is required`});
     } else if (!validLiveCatalogDecision(decision)) {
       problems.push({rule: "decision-invalid", bookId,
         detail: `owner decision for '${bookId}' lacks independent review, timestamp, or specific rationale`});

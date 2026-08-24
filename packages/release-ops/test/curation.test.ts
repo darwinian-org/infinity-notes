@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,6 +49,26 @@ describe("curation validation", () => {
     expect(reconcileLiveCatalog(local, ["book-a"], [decision]).ok).toBe(true);
   });
 
+  it("rejects non-closed, duplicate, future, blank, or non-independent owner decisions", () => {
+    const local = ["book-a"], live = ["book-a", "total-freedom"];
+    const valid = {schema_version: 1 as const, book_id: "total-freedom",
+      decision: "curate-and-retain" as const, decided_by: "owner-user-id",
+      reviewed_by: "independent-reviewer-id", decided_at: "2026-08-23T00:00:00.000Z",
+      rationale: "Retain the existing presentation through reviewed tracked curation."};
+    for (const invalid of [
+      {...valid, mystery: true},
+      {...valid, decided_at: "2999-01-01T00:00:00.000Z"},
+      {...valid, decided_by: "   "},
+      {...valid, reviewed_by: valid.decided_by},
+      {...valid, rationale: "too short"},
+    ]) {
+      expect(reconcileLiveCatalog(local, live, [invalid]).problems)
+        .toContainEqual(expect.objectContaining({rule: "decision-invalid", bookId: "total-freedom"}));
+    }
+    expect(reconcileLiveCatalog(local, live, [valid, {...valid, rationale: `${valid.rationale} duplicate`}]).problems)
+      .toContainEqual(expect.objectContaining({rule: "decision-invalid", detail: expect.stringMatching(/duplicate/i)}));
+  });
+
   it("accepts the real repository curation data with a full inventory", () => {
     const {problems, inventory} = validateCuration(realCurationRoot);
     expect(problems).toEqual([]);
@@ -60,6 +80,25 @@ describe("curation validation", () => {
     const again = validateCuration(realCurationRoot);
     expect(again.inventory!.aggregateSha256).toBe(inventory!.aggregateSha256);
     expect(curationFileStats(realCurationRoot).length).toBeGreaterThanOrEqual(120);
+  });
+
+  it("validates the exact proposed total-freedom curation record as a 118th tracked identity", () => {
+    const root = mkdtempSync(join(tmpdir(), "release-ops-total-freedom-"));
+    try {
+      cpSync(realCurationRoot, root, {recursive: true});
+      const repoRoot = resolve(packageRoot, "../..");
+      const proposed = readFileSync(resolve(repoRoot,
+        ".ai/tasks/cl0332_total_freedom_curation_record.proposed.json"), "utf8");
+      writeFileSync(join(root, "books", "total-freedom.json"), proposed);
+      const catalogPath = join(root, "published-catalog.json");
+      const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as {schema_version: 1; catalog_ids: string[]};
+      catalog.catalog_ids.push("total-freedom");
+      writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
+      const result = validateCuration(root);
+      expect(result.problems).toEqual([]);
+      expect(result.inventory?.catalogIds).toHaveLength(118);
+      expect(result.inventory?.catalogIds.filter((id) => id === "total-freedom")).toHaveLength(1);
+    } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
   it("rejects unknown keys, duplicates, dangling kindred, and uncategorized published ids", () => {
