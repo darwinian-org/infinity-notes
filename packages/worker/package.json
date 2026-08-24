@@ -17,6 +17,7 @@
     "@ai-sdk/anthropic": "^4.0.12",
     "@infinity-notes/markdown": "workspace:*",
     "@infinity-notes/note-processor": "workspace:*",
+    "@infinity-notes/release-ops": "workspace:*",
     "ai": "^7.0.22",
     "hono": "^4.6.0",
     "zod": "^4.4.3"

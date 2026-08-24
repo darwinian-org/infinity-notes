@@ -519,7 +519,7 @@ describe('worker API', () => {
     expect(bucket.objects.has('books/bayesians/_previews.json')).toBe(false)
   })
 
-  it('exposes exact inactive-release inventory and validates a single pointer activation', async () => {
+  it('exposes exact inactive-release inventory and refuses activation without immutable predecessors', async () => {
     const bucket = new FakeR2Bucket()
     const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
     await bucket.put(`${releasePrefix}/bayesians/notes/Welcome.md`, '# Welcome\n')
@@ -587,8 +587,8 @@ describe('worker API', () => {
       },
       body: JSON.stringify({pointer, lock}),
     }, env)
-    expect(activated.status).toBe(200)
-    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(pointer)
+    expect(activated.status).toBe(409)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(activePointer)
   })
 
   it('serializes release mutations with a private lock bound to the planned pointer version', async () => {
@@ -680,7 +680,7 @@ describe('worker API', () => {
         closure: {disposition: 'rollback-verified', plan_sha256: 'c'.repeat(64)},
       }),
     }, env)
-    expect(wrongRelease.status).toBe(409)
+    expect(wrongRelease.status).toBe(410)
 
     const prematureRelease = await request('/api/releases/lock/release', bucket, {
       method: 'POST',
@@ -690,7 +690,7 @@ describe('worker API', () => {
       },
       body: JSON.stringify({lock}),
     }, env)
-    expect(prematureRelease.status).toBe(400)
+    expect(prematureRelease.status).toBe(410)
 
     const released = await request('/api/releases/lock/release', bucket, {
       method: 'POST',
@@ -706,12 +706,11 @@ describe('worker API', () => {
         },
       }),
     }, env)
-    expect(released.status).toBe(200)
+    expect(released.status).toBe(410)
     expect(JSON.parse(bucket.objects.get('infinity-notes/releases/_private/active-release.lock.json')!))
       .toMatchObject({
         ...lock,
-        state: 'released',
-        closure: {disposition: 'rollback-verified', plan_sha256: lock.plan_sha256},
+        state: 'held',
       })
   })
 

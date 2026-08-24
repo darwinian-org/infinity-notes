@@ -244,6 +244,9 @@ importers:
       '@infinity-notes/note-processor':
         specifier: workspace:*
         version: link:../note-processor
+      '@infinity-notes/release-ops':
+        specifier: workspace:*
+        version: link:../release-ops
       ai:
         specifier: ^7.0.22
         version: 7.0.22(zod@4.4.3)

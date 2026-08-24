@@ -57,6 +57,20 @@ export const PLATFORM_CONFIG: ConfigKey[] = [
     description: 'Token required for non-reader release operations',
   },
   {
+    name: 'WORKER_BUILD_SHA',
+    scope: 'core',
+    requirement: 'optional',
+    kind: 'var',
+    description: 'Full reviewed source commit embedded by the deployment command',
+  },
+  {
+    name: 'WORKER_BUILD_ID',
+    scope: 'core',
+    requirement: 'optional',
+    kind: 'var',
+    description: 'Immutable Worker deployment/build identifier',
+  },
+  {
     name: 'ALLOWED_ORIGINS',
     scope: 'core',
     requirement: 'production',

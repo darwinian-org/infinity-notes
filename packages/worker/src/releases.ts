@@ -117,8 +117,7 @@ export const resolveReleaseView = async (env: Env): Promise<ReleaseView> => {
   return view
 }
 
-export const prefixForBook = async (env: Env, bookId: string): Promise<string> => {
-  const view = await resolveReleaseView(env)
+export const prefixForBookInView = async (env: Env, view: ReleaseView, bookId: string): Promise<string> => {
   for (const layer of [...view.layers].reverse()) {
     const layerEnv = withR2Prefix(env, layer.prefix)
     if (await getObject(layerEnv.NOTES_BUCKET, r2Key(layerEnv, bookId, 'meta.json'))) {
@@ -127,6 +126,9 @@ export const prefixForBook = async (env: Env, bookId: string): Promise<string> =
   }
   return view.basePrefix
 }
+
+export const prefixForBook = async (env: Env, bookId: string): Promise<string> =>
+  prefixForBookInView(env, await resolveReleaseView(env), bookId)
 
 export const contentEnvForBook = async (env: Env, bookId: string): Promise<Env> =>
   withR2Prefix(env, await prefixForBook(env, bookId))
@@ -144,8 +146,7 @@ const catalogAtPrefix = async (env: Env, prefix: string): Promise<BookMeta[] | n
   return (catalog as CatalogRecord).books
 }
 
-export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
-  const view = await resolveReleaseView(env)
+export const mergedCatalogForView = async (env: Env, view: ReleaseView): Promise<CatalogRecord> => {
   const prefixes = [view.basePrefix, ...view.layers.map((layer) => layer.prefix)]
   const books = new Map<string, BookMeta>()
 
@@ -160,3 +161,6 @@ export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
 
   return {books: [...books.values()].sort((a, b) => a.title.localeCompare(b.title))}
 }
+
+export const mergedCatalog = async (env: Env): Promise<CatalogRecord> =>
+  mergedCatalogForView(env, await resolveReleaseView(env))
