@@ -51,6 +51,17 @@ pnpm bookops migrate repair-history
 pnpm bookops runtime repair
 ```
 
+Runtime reconciliation is also plan-bound. It inventories committed operations,
+temporary aliases, incomplete checkpoints, and unhealthy event chains without
+writing. Apply refuses drift and refuses a committed operation for which no
+typed replay adapter exists:
+
+```bash
+pnpm bookops runtime reconcile --out <new-reconciliation-plan.json>
+pnpm bookops runtime reconcile \
+  --plan <reviewed-reconciliation-plan.json> --apply
+```
+
 After reviewing the exact JSON plan, apply that file (never a freshly
 recomputed implicit plan):
 
