@@ -81,8 +81,10 @@ const runtimeCommand: BookOpsCommand = {
     if (subcommand === "repair") {
       const plan = planHistoryRepair(context.runtimeRoot, context.now().toISOString());
       if (!argv.includes("--apply")) { json(plan); return 0; }
+      const reviewedPlanPath = option(argv, "--plan");
+      if (!reviewedPlanPath) throw new Error("runtime repair --apply requires --plan <reviewed-plan.json>");
       assertMutationRuntime(context);
-      json(applyHistoryRepair(context.runtimeRoot, plan, context.now().toISOString()));
+      json(applyHistoryRepair(context.runtimeRoot, JSON.parse(readFileSync(reviewedPlanPath, "utf8")), context.now().toISOString()));
       return 0;
     }
     if (subcommand === "reconcile") { json({mode: "read-only", status: "no journal adapter selected"}); return 0; }
@@ -97,8 +99,10 @@ const migrateSupplement: BookOpsCommand = {
     if (argv[0] !== "repair-history") return Number.NaN;
     const plan = planHistoryRepair(context.runtimeRoot, context.now().toISOString());
     if (!argv.includes("--apply")) { json(plan); return 0; }
+    const reviewedPlanPath = option(argv, "--plan");
+    if (!reviewedPlanPath) throw new Error("repair-history --apply requires --plan <reviewed-plan.json>");
     assertMutationRuntime(context);
-    json(applyHistoryRepair(context.runtimeRoot, plan, context.now().toISOString()));
+    json(applyHistoryRepair(context.runtimeRoot, JSON.parse(readFileSync(reviewedPlanPath, "utf8")), context.now().toISOString()));
     return 0;
   },
 };

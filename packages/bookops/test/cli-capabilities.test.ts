@@ -94,6 +94,16 @@ describe("operator capability catalog", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("requires the exact reviewed history plan at the mutation boundary", () => {
+    const root = repo();
+    try {
+      const result = run(root, "migrate", "repair-history", "--apply");
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toMatch(/--plan <reviewed-plan\.json>/);
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("exposes read-only status surfaces for batches, assignments, blockers, checkpoints, coordinator, and release", () => {
     const root = repo();
     try {

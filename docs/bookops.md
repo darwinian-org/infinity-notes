@@ -51,6 +51,14 @@ pnpm bookops migrate repair-history
 pnpm bookops runtime repair
 ```
 
+After reviewing the exact JSON plan, apply that file (never a freshly
+recomputed implicit plan):
+
+```bash
+pnpm bookops migrate repair-history \
+  --plan <reviewed-history-repair-plan.json> --apply
+```
+
 When moving from a pre-I332 worktree, import its durable history through a
 reviewed no-clobber plan. Views, coordinator ownership, and leases are excluded:
 
