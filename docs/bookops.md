@@ -109,13 +109,42 @@ epochs.
 
 ## Batches, coordinator, and reviews
 
-The batch, assignment-settle, and coordinator families are currently
+Batch authorization, creation, inspection, and revocation are operational.
+Authorization is an immutable, private record that binds the exact cohort,
+effective interval, revocation state, named human author/reviewer topology,
+canonical public-identity scan, one repair per presentation, serialized
+production, and the fixed four-author-plus-one-verifier capacity. A batch
+cannot dispatch without that binding.
+
+Plan and then record the independently reviewed authorization:
+
+```bash
+pnpm bookops batch authorize --input <reviewed-batch-authorization.json>
+pnpm bookops batch authorize --input <reviewed-batch-authorization.json> --apply
+
+pnpm bookops batch create --input <reviewed-batch.json> \
+  --authorization <authorization-id>
+pnpm bookops batch create --input <reviewed-batch.json> \
+  --authorization <authorization-id> --apply
+
+pnpm bookops batch show --id <batch-id>
+pnpm bookops batch show-authorization --id <authorization-id>
+```
+
+An owner stop is a separate reviewed, immutable revocation. Every later
+coordinator apply fails closed:
+
+```bash
+pnpm bookops batch revoke --input <reviewed-batch-revocation.json>
+pnpm bookops batch revoke --input <reviewed-batch-revocation.json> --apply
+```
+
+The assignment-settle and coordinator execution families remain
 capability-labeled `code-ready`, not operational. Their default planning paths
 are read-only and may be inspected, but do not treat a planned response as a
 completed mutation:
 
 ```bash
-pnpm bookops batch show --id <batch-id>
 pnpm bookops coordinator run --batch <batch-id> --max-ticks <count>
 ```
 
@@ -130,7 +159,9 @@ pnpm bookops coordinator run --batch <batch-id> --max-ticks <count> \
 
 Inspect exact assignments; never infer ownership from UI order. Settlement is
 still code-ready and must not be used as operational evidence until its
-integration flag advances:
+integration flag advances. The coordinator considers only presentations in the
+bound batch, counts quarantined attempts against the one-repair budget, and
+rechecks authorization expiry and revocation at every effectful entry:
 
 ```bash
 pnpm bookops coordinator status
