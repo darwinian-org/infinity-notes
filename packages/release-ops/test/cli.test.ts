@@ -10,7 +10,7 @@ describe("release-ops CLI", () => {
   it("exposes the one supported immutable protocol grammar", () => {
     const result = spawnSync(process.execPath, [cli, "--help"], {encoding: "utf8"});
     expect(result.status).toBe(0);
-    for (const command of ["plan", "begin", "apply", "verify-target", "activate", "verify-pages", "verify-live", "close", "rollback", "abort-before-apply", "status"]) {
+    for (const command of ["plan", "begin", "apply", "verify-target", "activate", "verify-pages", "verify-live", "close", "rollback", "abort-before-apply", "status", "curation"]) {
       expect(result.stdout).toMatch(new RegExp(`\\b${command}\\b`));
     }
   });

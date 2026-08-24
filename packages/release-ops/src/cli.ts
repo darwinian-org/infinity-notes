@@ -2,8 +2,9 @@ import {releaseHttpClient} from "./http-client.ts";
 import {createHash} from "node:crypto";
 import {readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
+import {reconcileLiveCatalog, validateCuration, type LiveCatalogDecision} from "./curation.ts";
 
-const COMMANDS = ["plan", "begin", "apply", "verify-target", "activate", "verify-pages", "verify-live", "close", "rollback", "abort-before-apply", "status"];
+const COMMANDS = ["plan", "begin", "apply", "verify-target", "activate", "verify-pages", "verify-live", "close", "rollback", "abort-before-apply", "status", "curation"];
 
 function usage(): string {
   return `usage: release-ops <${COMMANDS.join("|")}> [options]\n\nPlan is read-only. Every remote mutation is a separate reviewed command.`;
@@ -19,6 +20,28 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
   if (argv.includes("--token")) throw new Error("release token is accepted only from the INFINITY_NOTES_RELEASE_TOKEN environment variable");
   const command = argv[0];
   if (!command || !COMMANDS.includes(command)) throw new Error(usage());
+  if (command === "curation") {
+    if (argv[1] !== "check") throw new Error("usage: release-ops curation check --root <curation-dir> --live <worker-url> [--decisions <reviewed-json>]");
+    const root = option(argv, "--root");
+    const live = option(argv, "--live");
+    if (!root || !live) throw new Error("curation check requires --root and --live");
+    const local = validateCuration(resolve(root));
+    if (!local.inventory) {
+      process.stdout.write(`${JSON.stringify({ok: false, problems: local.problems}, null, 2)}\n`);
+      return 1;
+    }
+    const response = await fetch(`${live.replace(/\/+$/u, "")}/api/books`);
+    if (!response.ok) throw new Error(`live catalog request failed ${response.status}`);
+    const catalog = await response.json() as {books?: Array<{id?: unknown}>};
+    const liveIds = (catalog.books ?? []).map((book) => book.id).filter((id): id is string => typeof id === "string");
+    const decisionsPath = option(argv, "--decisions");
+    const decisions = decisionsPath
+      ? JSON.parse(readFileSync(resolve(decisionsPath), "utf8")) as LiveCatalogDecision[]
+      : [];
+    const report = reconcileLiveCatalog(local.inventory.catalogIds, liveIds, decisions);
+    process.stdout.write(`${JSON.stringify({...report, local_count: local.inventory.catalogIds.length, live_count: liveIds.length}, null, 2)}\n`);
+    return report.ok ? 0 : 1;
+  }
   const worker = option(argv, "--worker");
   const token = process.env.INFINITY_NOTES_RELEASE_TOKEN;
   if (!worker || !token) throw new Error("release commands require --worker and INFINITY_NOTES_RELEASE_TOKEN environment credential");

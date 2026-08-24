@@ -1,10 +1,21 @@
 import {spawn} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {readFileSync, writeFileSync} from 'node:fs'
 import {mkdtemp, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 
+const args = process.argv.slice(2)
+const option = (name) => {
+  const index = args.indexOf(name)
+  return index === -1 ? undefined : args[index + 1]
+}
+const configPath = option('--config')
+const genericConfig = configPath ? JSON.parse(readFileSync(configPath, 'utf8')) : null
+const evidenceOut = option('--evidence-out')
 const baseUrl = (
-  process.argv.slice(2).find((argument) => /^https?:\/\//.test(argument)) ||
+  args.find((argument) => /^https?:\/\//.test(argument)) ||
+  genericConfig?.frontendUrl ||
   'http://127.0.0.1:4173'
 ).replace(/\/+$/, '')
 const chromeBin =
@@ -188,6 +199,8 @@ const inspect = async (route, width, height = 844) => {
       bodyClientWidth: document.body.clientWidth
     }
   }))()`)
+  const screenshot = await page.send('Page.captureScreenshot', {format: 'png', fromSurface: true})
+  data.screenshotSha256 = createHash('sha256').update(Buffer.from(screenshot.result.data, 'base64')).digest('hex')
   page.close()
   return data
 }
@@ -205,6 +218,40 @@ const assertNoHorizontalOverflow = (route, width, data) => {
 try {
   chrome.stderr.on('data', () => {})
   await waitForDebugger()
+
+  if (genericConfig) {
+    if (
+      typeof genericConfig.bookId !== 'string' ||
+      typeof genericConfig.shelfLabel !== 'string' ||
+      !Array.isArray(genericConfig.representativeRoutes) ||
+      !Array.isArray(genericConfig.searchTerms)
+    ) throw new Error('parameterized smoke config requires bookId, shelfLabel, representativeRoutes, and searchTerms')
+
+    const routesToInspect = [...new Set(['/', `/books/${genericConfig.bookId}`, ...genericConfig.representativeRoutes])]
+    const screenshots = {}
+    const observations = []
+    for (const width of genericConfig.widths ?? [320, 390, 430]) {
+      for (const route of routesToInspect) {
+        const data = await inspect(route, width)
+        assertNoHorizontalOverflow(route, width, data)
+        if (width === 390) screenshots[route] = data.screenshotSha256
+        observations.push({route, width, mode: data.mode, screenshotSha256: data.screenshotSha256})
+      }
+    }
+    const homepage = await inspect('/', 390)
+    if (!homepage.text.includes(genericConfig.shelfLabel)) throw new Error('configured shelf label is absent from the homepage')
+    for (const term of genericConfig.searchTerms) {
+      if (!homepage.text.toLowerCase().includes(String(term).toLowerCase())) {
+        throw new Error(`configured search term is absent from the homepage: ${term}`)
+      }
+    }
+    const evidence = {schema_version: 1, observed_at: new Date().toISOString(), frontend_url: baseUrl,
+      book_id: genericConfig.bookId, screenshots, observations}
+    if (evidenceOut) writeFileSync(evidenceOut, `${JSON.stringify(evidence, null, 2)}\n`, {flag: 'wx', mode: 0o600})
+    console.log(JSON.stringify(evidence))
+    await cleanup()
+    process.exit(0)
+  }
 
   const homepage = await inspect('/', 390)
   if (

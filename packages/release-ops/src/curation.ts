@@ -67,6 +67,67 @@ export interface CurationInventory {
   aggregateSha256: string;
 }
 
+export interface LiveCatalogDecision {
+  schema_version: 1;
+  book_id: string;
+  decision: "curate-and-retain" | "controlled-retirement";
+  decided_by: string;
+  reviewed_by: string;
+  decided_at: string;
+  rationale: string;
+}
+
+export interface LiveCatalogProblem {
+  rule: "legacy-live-unverified" | "decision-invalid" | "decision-not-applied" | "local-not-live";
+  bookId: string;
+  detail: string;
+  remediation?: ["curate-and-retain", "controlled-retirement"];
+}
+
+const validLiveCatalogDecision = (decision: LiveCatalogDecision): boolean =>
+  decision.schema_version === 1 &&
+  (decision.decision === "curate-and-retain" || decision.decision === "controlled-retirement") &&
+  decision.decided_by.length > 0 &&
+  decision.reviewed_by.length > 0 &&
+  decision.decided_by !== decision.reviewed_by &&
+  !Number.isNaN(Date.parse(decision.decided_at)) &&
+  decision.rationale.trim().length >= 20;
+
+export function reconcileLiveCatalog(
+  localIds: readonly string[],
+  liveIds: readonly string[],
+  decisions: readonly LiveCatalogDecision[] = [],
+): {ok: boolean; problems: LiveCatalogProblem[]} {
+  const local = new Set(localIds);
+  const live = new Set(liveIds);
+  const decisionByBook = new Map(decisions.map((decision) => [decision.book_id, decision]));
+  const problems: LiveCatalogProblem[] = [];
+
+  for (const bookId of [...live].filter((id) => !local.has(id)).sort()) {
+    const decision = decisionByBook.get(bookId);
+    if (!decision) {
+      problems.push({rule: "legacy-live-unverified", bookId,
+        detail: `live catalog id '${bookId}' has no matching reviewed local curation record`,
+        remediation: ["curate-and-retain", "controlled-retirement"]});
+    } else if (!validLiveCatalogDecision(decision)) {
+      problems.push({rule: "decision-invalid", bookId,
+        detail: `owner decision for '${bookId}' lacks independent review, timestamp, or specific rationale`});
+    } else {
+      problems.push({rule: "decision-not-applied", bookId,
+        detail: decision.decision === "curate-and-retain"
+          ? `curate-and-retain for '${bookId}' is not applied to tracked curation`
+          : `controlled-retirement for '${bookId}' is not applied to the live catalog`});
+    }
+  }
+  for (const bookId of [...local].filter((id) => !live.has(id)).sort()) {
+    const decision = decisionByBook.get(bookId);
+    if (decision?.decision === "controlled-retirement" && validLiveCatalogDecision(decision)) continue;
+    problems.push({rule: "local-not-live", bookId,
+      detail: `tracked published catalog id '${bookId}' is absent from the live catalog`});
+  }
+  return {ok: problems.length === 0, problems};
+}
+
 export function validateCuration(curationRoot: string): {problems: CurationProblem[]; inventory: CurationInventory | null} {
   const problems: CurationProblem[] = [];
   if (!existsSync(curationRoot)) {

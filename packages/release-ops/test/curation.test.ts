@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateCuration, curationFileStats } from "../src/curation.ts";
+import { validateCuration, curationFileStats, reconcileLiveCatalog } from "../src/curation.ts";
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const realCurationRoot = resolve(packageRoot, "../frontend/src/data/curation");
@@ -31,6 +31,24 @@ function scaffold(): string {
 }
 
 describe("curation validation", () => {
+  it("blocks the 117-local/118-live legacy book until an owner decision is applied and reviewed", () => {
+    const local = ["book-a"];
+    const live = ["book-a", "total-freedom"];
+    const unresolved = reconcileLiveCatalog(local, live);
+    expect(unresolved.ok).toBe(false);
+    expect(unresolved.problems).toContainEqual(expect.objectContaining({
+      rule: "legacy-live-unverified", bookId: "total-freedom",
+      remediation: ["curate-and-retain", "controlled-retirement"],
+    }));
+
+    const decision = {schema_version: 1 as const, book_id: "total-freedom",
+      decision: "controlled-retirement" as const, decided_by: "owner-user-id",
+      reviewed_by: "independent-reviewer-id", decided_at: "2026-08-23T00:00:00.000Z",
+      rationale: "Retire the unregistered legacy presentation through a reviewed release."};
+    expect(reconcileLiveCatalog(local, live, [decision]).ok).toBe(false);
+    expect(reconcileLiveCatalog(local, ["book-a"], [decision]).ok).toBe(true);
+  });
+
   it("accepts the real repository curation data with a full inventory", () => {
     const {problems, inventory} = validateCuration(realCurationRoot);
     expect(problems).toEqual([]);

@@ -12,6 +12,7 @@
     "build": "tsup --config tsup.config.ts",
     "release-ops": "node dist/cli.js",
     "curation": "node dist/curation.js",
+    "verify:production": "node dist/production-verify.js",
     "pretest": "pnpm build",
     "test": "vitest run"
   },

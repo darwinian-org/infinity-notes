@@ -17,6 +17,7 @@
     "bookops:views": "pnpm --filter @infinity-notes/bookops build --silent && pnpm --filter @infinity-notes/bookops views",
     "test:bookops": "pnpm --filter @infinity-notes/bookops test",
     "test:release-ops": "pnpm --filter @infinity-notes/release-ops test",
+    "verify:production": "pnpm --filter @infinity-notes/release-ops build --silent && pnpm --filter @infinity-notes/release-ops verify:production",
     "release-ops": "pnpm --filter @infinity-notes/release-ops build --silent && pnpm --filter @infinity-notes/release-ops release-ops"
   },
   "devDependencies": {

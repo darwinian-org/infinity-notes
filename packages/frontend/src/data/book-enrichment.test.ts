@@ -655,6 +655,7 @@ describe('published catalog curation', () => {
 
   it('records the complete currently-published catalog explicitly', () => {
     expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
+    expect(PUBLISHED_CATALOG_IDS).not.toContain('total-freedom')
   })
 
   it('assigns every production catalog record to its approved primary shelf', () => {
