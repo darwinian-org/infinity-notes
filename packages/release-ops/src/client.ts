@@ -71,6 +71,58 @@ export interface PersistedPlan {
   recordSha256: string;
 }
 
+export interface LocalReleasePlan {
+  status: "planned";
+  planSha256: string;
+  entries: InventoryEntry[];
+  pointerKey: string;
+  expectedPointer: string | null;
+}
+
+export async function planRelease(
+  _context: ReleaseOperationContext,
+  entries: InventoryEntry[],
+  observation: {pointerKey: string; expectedPointer: string | null},
+): Promise<LocalReleasePlan> {
+  return {status: "planned", planSha256: planSha256For(entries), entries: [...entries],
+    pointerKey: observation.pointerKey, expectedPointer: observation.expectedPointer};
+}
+
+export async function beginRelease(context: ReleaseOperationContext, local: LocalReleasePlan): Promise<{local: LocalReleasePlan; plan: PersistedPlan; lock: AcquiredLock}> {
+  const current = await context.remote.get(local.pointerKey);
+  if (current !== local.expectedPointer) fail("remote-drift", "release begin refused: active pointer drifted after planning");
+  const plan = await persistPlan(context, local.entries);
+  if (plan.planSha256 !== local.planSha256) fail("plan-drift", "persisted plan differs from reviewed local plan");
+  const lock = await acquireLock(context, plan);
+  return {local, plan, lock};
+}
+
+export async function abortBeforeApply(
+  context: ReleaseOperationContext,
+  begun: {local: LocalReleasePlan; plan: PersistedPlan; lock: AcquiredLock},
+  evidence: {targetMutationCount: number; restoredPointerSha256: string},
+): Promise<ReleaseClosureReference> {
+  if (evidence.targetMutationCount !== 0) fail("abort-after-mutation", "abort-before-apply requires proof of zero target mutation");
+  const rollback = await appendRecord(context, "release/rollback-verification", [begun.plan.recordSha256], {
+    plan_sha256: begun.plan.planSha256,
+    restored_pointer_sha256: evidence.restoredPointerSha256,
+    target_mutation_count: 0,
+  });
+  const closure = await appendRecord(context, "release/closure", [rollback.recordSha256], {
+    plan_sha256: begun.plan.planSha256,
+    rollback_verification_sha256: rollback.recordSha256,
+    disposition: "rollback-verified",
+  });
+  const released = await context.remote.compareAndSwapPointer(context.activeLockKey,
+    await context.remote.get(context.activeLockKey), serialize({state: "free", last_closed_release: context.releaseId}));
+  if (!released) fail("lock-release-failed", "rollback closure could not release the active lock pointer");
+  return {releaseId: context.releaseId, planSha256: begun.plan.planSha256,
+    targetVerificationSha256: "", activationSha256: "", resolvedRoutingSha256: "",
+    resolvedCatalogSha256: "", pagesVerificationSha256: "",
+    liveOrRollbackVerificationSha256: rollback.recordSha256,
+    closureSha256: closure.recordSha256, disposition: "rollback-verified"};
+}
+
 // Phase 1: persist the immutable plan and read it back through protected
 // inspection. The plan is the anchor every later record hash-binds to.
 export async function persistPlan(
@@ -314,16 +366,31 @@ export async function reconstructClosure(
 ): Promise<ReleaseClosureReference> {
   const kinds = ["release/plan", "release/target-verification", "release/activation", "release/pages-verification", "release/live-verification", "release/closure"];
   const records: Record<string, Record<string, unknown>> = {};
+  const recordHashes: Record<string, string> = {};
   for (const kind of kinds) {
     const body = await remote.get(recordKey(releasesRoot, releaseId, kind));
     if (body === null) {
       fail("chain-incomplete", `release ${releaseId} is missing ${kind}`);
     }
-    const {problems, record} = validateReleaseRecord(JSON.parse(body));
+    const {problems, record} = validateReleaseRecord(JSON.parse(body!));
     if (problems.length > 0 || record === null) {
       fail("chain-invalid", `release ${releaseId} ${kind}: ${problems.map((p) => p.detail).join("; ")}`);
     }
-    records[kind] = record;
+    records[kind] = record!;
+    recordHashes[kind] = sha256(body!);
+  }
+  const expectedPredecessors: Record<string, string[]> = {
+    "release/plan": [],
+    "release/target-verification": [recordHashes["release/plan"]!],
+    "release/activation": [recordHashes["release/target-verification"]!],
+    "release/pages-verification": [recordHashes["release/activation"]!],
+    "release/live-verification": [recordHashes["release/activation"]!],
+    "release/closure": [recordHashes["release/pages-verification"]!, recordHashes["release/live-verification"]!],
+  };
+  for (const kind of kinds) {
+    if (JSON.stringify(records[kind]!.predecessor_sha256s) !== JSON.stringify(expectedPredecessors[kind])) {
+      fail("chain-predecessor", `release ${releaseId} ${kind} predecessor hash mismatch`);
+    }
   }
   const closure = records["release/closure"]!;
   return {

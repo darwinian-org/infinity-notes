@@ -93,19 +93,17 @@ export function validateReleaseRecord(value: unknown): {problems: ReleaseRecordP
       requireSha("chat_response_sha256");
       break;
     case "release/rollback-verification":
-      requireSha("closure_sha256");
+      requireSha("plan_sha256");
       requireSha("restored_pointer_sha256");
       break;
     case "release/closure":
       requireSha("plan_sha256");
-      requireSha("target_verification_sha256");
-      requireSha("activation_sha256");
-      requireSha("resolved_routing_sha256");
-      requireSha("resolved_catalog_sha256");
-      requireSha("pages_verification_sha256");
-      requireSha("live_verification_sha256");
       if (record.disposition !== "live-verified" && record.disposition !== "rollback-verified") {
         problems.push({rule: "disposition", detail: "must be live-verified or rollback-verified"});
+      } else if (record.disposition === "live-verified") {
+        for (const key of ["target_verification_sha256", "activation_sha256", "resolved_routing_sha256", "resolved_catalog_sha256", "pages_verification_sha256", "live_verification_sha256"]) requireSha(key);
+      } else {
+        requireSha("rollback_verification_sha256");
       }
       break;
     default:

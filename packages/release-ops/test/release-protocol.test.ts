@@ -9,6 +9,9 @@ import {
   recordTargetVerification,
   verifyLive,
   verifyPages,
+  planRelease,
+  beginRelease,
+  abortBeforeApply,
   type ReleaseRemote,
 } from "../src/client.ts";
 import { inventoryEntry } from "../src/artifact-builder.ts";
@@ -59,6 +62,38 @@ function entries() {
 }
 
 describe("release protocol", () => {
+  it("keeps planning read-only and begins only after rechecking remote drift", async () => {
+    const remote = new MemoryRemote();
+    const ctx = context(remote);
+    await remote.put("active-pointer", "pointer-v1");
+    const before = new Map(remote.store);
+    const local = await planRelease(ctx, entries(), {pointerKey: "active-pointer", expectedPointer: "pointer-v1"});
+    expect(remote.store).toEqual(before);
+    expect(local.status).toBe("planned");
+    const begun = await beginRelease(ctx, local);
+    expect(begun.plan.planSha256).toBe(local.planSha256);
+    expect(await remote.get(ctx.activeLockKey)).toContain(local.planSha256);
+
+    const drifted = context(new MemoryRemote(), "release-2");
+    await drifted.remote.put("active-pointer", "pointer-v2");
+    const stale = await planRelease(drifted, entries(), {pointerKey: "active-pointer", expectedPointer: "pointer-v1"});
+    await expect(beginRelease(drifted, stale)).rejects.toThrow(/drift/i);
+    expect(await drifted.remote.get(`${drifted.releasesRoot}/_private/releases/release-2/release/plan.json`)).toBeNull();
+  });
+
+  it("aborts before apply only after proving no target mutation and writes rollback closure", async () => {
+    const remote = new MemoryRemote();
+    const ctx = context(remote);
+    await remote.put("active-pointer", "pointer-v1");
+    const local = await planRelease(ctx, entries(), {pointerKey: "active-pointer", expectedPointer: "pointer-v1"});
+    const begun = await beginRelease(ctx, local);
+    const closed = await abortBeforeApply(ctx, begun, {targetMutationCount: 0, restoredPointerSha256: "f".repeat(64)});
+    expect(closed.disposition).toBe("rollback-verified");
+    expect(JSON.parse((await remote.get(ctx.activeLockKey))!).state).toBe("free");
+    await expect(abortBeforeApply(ctx, begun, {targetMutationCount: 1, restoredPointerSha256: "f".repeat(64)}))
+      .rejects.toThrow(/mutation/i);
+  });
+
   it("runs the complete chain and reconstructs the exact closure from immutable records", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
@@ -150,5 +185,22 @@ describe("release protocol", () => {
     const {validateReleaseRecord} = await import("../src/contracts.ts");
     expect(validateReleaseRecord(record).problems.some((p) => p.rule === "source")).toBe(true);
     await expect(recordTargetVerification(ctx, {targetInventorySha256: ""}, plan)).rejects.toThrow();
+  });
+
+  it("reconstruction rejects a shape-valid record whose predecessor hash was altered", async () => {
+    const remote = new MemoryRemote();
+    const ctx = context(remote);
+    const plan = await persistPlan(ctx, entries());
+    await acquireLock(ctx, plan);
+    const target = await recordTargetVerification(ctx, {targetInventorySha256: "a".repeat(64)}, plan);
+    const activation = await activate(ctx, plan, target, {routing: {}, catalog: {books: []}});
+    const pages = await verifyPages(ctx, activation, {deploymentUrl: "https://x", frontendCommitSha256: "f".repeat(64)});
+    const live = await verifyLive(ctx, activation, {liveMatrixSha256: "d".repeat(64), chatProbeBookId: "book-a", chatResponseSha256: "e".repeat(64)});
+    await closeRelease(ctx, {plan, target, activation, pages, live});
+    const key = `${ctx.releasesRoot}/_private/releases/release-1/release/closure.json`;
+    const closure = JSON.parse(remote.store.get(key)!);
+    closure.predecessor_sha256s = ["0".repeat(64), closure.predecessor_sha256s[1]];
+    remote.store.set(key, `${JSON.stringify(closure, null, 2)}\n`);
+    await expect(reconstructClosure(remote, ctx.releasesRoot, "release-1")).rejects.toThrow(/predecessor/i);
   });
 });
