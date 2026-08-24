@@ -51,6 +51,15 @@ pnpm bookops migrate repair-history
 pnpm bookops runtime repair
 ```
 
+When moving from a pre-I332 worktree, import its durable history through a
+reviewed no-clobber plan. Views, coordinator ownership, and leases are excluded:
+
+```bash
+pnpm bookops runtime import --source <legacy-runtime-root>
+pnpm bookops runtime import --source <legacy-runtime-root> \
+  --plan <reviewed-import-plan.json> --apply
+```
+
 Apply only reviewed repair inputs. Then create a complete inventory proposal,
 review a successor seed with one explicit disposition per presentation, and
 register it:

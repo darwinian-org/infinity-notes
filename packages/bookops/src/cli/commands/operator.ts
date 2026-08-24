@@ -26,6 +26,7 @@ import {herdrClient} from "../../integrations/herdr/client.ts";
 import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
 import {buildAuthorPrompt} from "../../coordinator/prompts.ts";
 import {showLease} from "../../stores/leases.ts";
+import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -63,6 +64,18 @@ const runtimeCommand: BookOpsCommand = {
         initialized: existsSync(context.runtimeRoot),
         unsettled_attempts: attempts.filter((attempt) => attempt.state === "allocated" || attempt.state === "verified").length,
         blocker_records: listBlockers(context.runtimeRoot).length});
+      return 0;
+    }
+    if (subcommand === "import") {
+      const sourceRoot = option(argv, "--source");
+      if (!sourceRoot) throw new Error("runtime import requires --source <legacy-runtime-root>");
+      const plan = planRuntimeImport({sourceRoot: resolve(sourceRoot), targetRoot: context.runtimeRoot});
+      if (!argv.includes("--apply")) { json(plan); return plan.conflicts.length === 0 ? 0 : 1; }
+      const reviewedPlanPath = option(argv, "--plan");
+      if (!reviewedPlanPath) throw new Error("runtime import --apply requires --plan <reviewed-plan.json>");
+      assertMutationRuntime(context);
+      const reviewedPlan = JSON.parse(readFileSync(reviewedPlanPath, "utf8"));
+      json(applyRuntimeImport({sourceRoot: resolve(sourceRoot), targetRoot: context.runtimeRoot, reviewedPlan}));
       return 0;
     }
     if (subcommand === "repair") {
