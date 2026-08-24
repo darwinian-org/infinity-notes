@@ -64,12 +64,17 @@ changes:
 ```text
 FAIL packages/release-ops/test/artifact-builder.test.ts
 Cannot find package '@infinity-notes/note-processor'
+
+FAIL packages/bookops/test/cli.test.ts
+ENOENT packages/bookops/dist/index.js
 ```
 
 Root cause: `packages/release-ops/test/artifact-builder.test.ts` imports the
 workspace package, but `packages/release-ops/package.json` declares no
-dependency on it. Task 1 restores a reproducible green baseline before any
-behavioral change.
+dependency on it. Independently, BookOps CLI tests execute the built entry but
+the package test lifecycle does not build it first; the dirty primary workspace
+masked this with pre-existing `dist/` bytes. Task 1 restores both dependency
+edges and a reproducible green baseline before any behavioral change.
 
 ## Testing strategy (TDD contract)
 
@@ -330,8 +335,10 @@ Residual risks:
 **Files:**
 
 - Modify: `packages/release-ops/package.json`
+- Modify: `packages/bookops/package.json`
 - Verify: `pnpm-lock.yaml` only if `pnpm install` changes it
 - Test: `packages/release-ops/test/artifact-builder.test.ts`
+- Test: `packages/bookops/test/cli.test.ts`
 
 **Step 1: Reproduce RED**
 
@@ -358,21 +365,46 @@ Add:
 
 Do not add a root-level resolution workaround.
 
-**Step 3: Verify GREEN**
+**Step 3: Reproduce the independent BookOps lifecycle RED**
+
+From a clean worktree with no `packages/bookops/dist/`:
+
+```bash
+pnpm --filter @infinity-notes/bookops test
+```
+
+Expected: CLI tests fail because `dist/index.js` is absent.
+
+**Step 4: Declare the BookOps test build dependency**
+
+Add a package-local pretest build:
+
+```json
+{
+  "scripts": {
+    "pretest": "pnpm build"
+  }
+}
+```
+
+Do not depend on a root command or pre-existing untracked build output.
+
+**Step 5: Verify GREEN**
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm --filter @infinity-notes/release-ops test
+pnpm --filter @infinity-notes/bookops test
 pnpm verify
 ```
 
 Expected: all pass.
 
-**Step 4: Commit**
+**Step 6: Commit**
 
 ```bash
-git add packages/release-ops/package.json pnpm-lock.yaml
-git commit -m "[build] declare release inventory dependency"
+git add packages/release-ops/package.json packages/bookops/package.json pnpm-lock.yaml
+git commit -m "[build] make clean-worktree verification reproducible"
 ```
 
 ### Task 2: Enforce the private runtime boundary for every mutation
