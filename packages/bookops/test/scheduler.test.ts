@@ -179,8 +179,8 @@ describe("bounded prompts", () => {
     const rendered = {...assignment, targetMilestone: "rendered"};
     const report = {attempt_id: "attempt-1", epoch: 3, fencing_token_sha256: "a".repeat(64),
       milestone_claimed: "rendered", commands_run: [], files_changed: [
-        "book-build/book-config.json", "book-build/validation-report.json", "notes/Welcome.md",
-        "notes/concepts/Commodity.md", "book-build/sections/canonical-sections.json", "images/.keep",
+        "book-build/book-config.json", "book-build/validation-report.json", "notes/",
+        "book-build/sections/canonical-sections.json", "book-build/images/",
         "meta.json",
       ], blockers: []};
     expect(() => assertAuthoringReport(report, rendered)).not.toThrow();

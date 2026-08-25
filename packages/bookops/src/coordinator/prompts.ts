@@ -37,6 +37,7 @@ function assignmentOutputs(targetMilestone: string): string[] {
       "book-build/book-config.json",
       "book-build/quote-review.json",
       "book-build/validation-report.json",
+      "book-build/images/",
       "notes/",
       "images/",
       "meta.json",
@@ -51,7 +52,9 @@ function assignmentOutputs(targetMilestone: string): string[] {
 }
 
 function outputAllowed(path: string, outputs: readonly string[]): boolean {
-  return outputs.some((output) => output.endsWith("/") ? path.startsWith(output) && path.length > output.length : path === output);
+  return outputs.some((output) => output.endsWith("/")
+    ? path === output || path.startsWith(output)
+    : path === output);
 }
 
 export function canonicalCommandsForAssignment(canonicalRoot: string, targetMilestone: string): string[] {
