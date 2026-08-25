@@ -25,8 +25,17 @@ describe("Wrangler preview lifecycle", () => {
   it("treats an already absent exact deployment as idempotently closed", () => {
     const runner = vi.fn((_args: string[], _env: Record<string, string | undefined>) =>
       ({status: 1, stdout: "", stderr: "Worker not found"}));
-    expect(closePreviewDeployment({deploymentName: "infinity-notes-review-book-a-aaaaaaaaaa", env: {}, runner}))
+    expect(closePreviewDeployment({deploymentName: "infinity-notes-review-book-a-aaaaaaaaaa",
+      env: {CLOUDFLARE_API_TOKEN: "secret-value"}, runner}))
       .toMatchObject({status: "closed", already_absent: true});
+  });
+
+  it("rejects preview deletion without the environment credential", () => {
+    const runner = vi.fn((_args: string[], _env: Record<string, string | undefined>) =>
+      ({status: 0, stdout: "", stderr: ""}));
+    expect(() => closePreviewDeployment({deploymentName: "infinity-notes-review-book-a-aaaaaaaaaa",
+      env: {}, runner})).toThrow(/CLOUDFLARE_API_TOKEN/);
+    expect(runner).not.toHaveBeenCalled();
   });
 
   it("rejects unsafe deployment names before invoking Wrangler", () => {

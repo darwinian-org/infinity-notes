@@ -60,6 +60,7 @@ export function closePreviewDeployment({deploymentName, env, runner = defaultRun
   if (!safeName(deploymentName) || !deploymentName.startsWith("infinity-notes-review-")) {
     throw new Error("preview deployment name is unsafe");
   }
+  if (!env.CLOUDFLARE_API_TOKEN?.trim()) throw new Error("preview deletion requires CLOUDFLARE_API_TOKEN in the environment");
   const result = runner(["delete", "--name", deploymentName, "--force"], {...env});
   const absent = result.status !== 0 && /not found|does not exist|unknown worker/iu.test(result.stderr);
   if (result.status !== 0 && !absent) throw new Error(`Wrangler preview close failed: ${result.stderr.trim() || "unknown error"}`);
