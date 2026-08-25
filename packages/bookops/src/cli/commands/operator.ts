@@ -511,9 +511,6 @@ const statusCommands: BookOpsCommand[] = [
       if (argv.includes("--stage") && !prepared.session.public_preview_eligible) {
         throw new Error(`review staging is unavailable before a public-safe rendered bundle (${prepared.session.gate_id})`);
       }
-      if (argv.includes("--stage") && !process.env.CLOUDFLARE_API_TOKEN?.trim()) {
-        throw new Error("review staging requires CLOUDFLARE_API_TOKEN in the environment");
-      }
       ensureReviewBuilds(context.repositoryRoot, argv.includes("--stage"));
       assertMutationRuntime(context);
       const binding = recordReviewSession({runtimeRoot: context.runtimeRoot, bookRoot,
@@ -574,7 +571,6 @@ const statusCommands: BookOpsCommand[] = [
       const preview = reviewPreview(context.runtimeRoot, presentationId);
       let remote = null;
       if (preview?.status === "active") {
-        if (!process.env.CLOUDFLARE_API_TOKEN?.trim()) throw new Error("closing a staged preview requires CLOUDFLARE_API_TOKEN in the environment");
         remote = closePreviewDeployment({deploymentName: preview.deployment_name, env: process.env});
         settleReviewPreview(context.runtimeRoot, presentationId, context.now().toISOString());
       }

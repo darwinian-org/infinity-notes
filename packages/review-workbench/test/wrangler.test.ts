@@ -22,6 +22,14 @@ describe("Wrangler preview lifecycle", () => {
     expect(runner.mock.calls[0]?.[1].CLOUDFLARE_API_TOKEN).toBe("secret-value");
   });
 
+  it("uses Wrangler's configured credential provider when no environment secret is supplied", () => {
+    const runner = vi.fn((_args: string[], _env: Record<string, string | undefined>) =>
+      ({status: 0, stdout: "https://preview.example", stderr: ""}));
+    expect(runPreviewDeployment({plan: planPreviewDeployment({snapshot, configPath: "wrangler.toml"}),
+      env: {}, runner})).toMatchObject({status: "deployed", url: "https://preview.example"});
+    expect(runner).toHaveBeenCalledOnce();
+  });
+
   it("treats an already absent exact deployment as idempotently closed", () => {
     const runner = vi.fn((_args: string[], _env: Record<string, string | undefined>) =>
       ({status: 1, stdout: "", stderr: "Worker not found"}));
@@ -30,12 +38,12 @@ describe("Wrangler preview lifecycle", () => {
       .toMatchObject({status: "closed", already_absent: true});
   });
 
-  it("rejects preview deletion without the environment credential", () => {
+  it("uses Wrangler's configured credential provider for deletion", () => {
     const runner = vi.fn((_args: string[], _env: Record<string, string | undefined>) =>
       ({status: 0, stdout: "", stderr: ""}));
-    expect(() => closePreviewDeployment({deploymentName: "infinity-notes-review-book-a-aaaaaaaaaa",
-      env: {}, runner})).toThrow(/CLOUDFLARE_API_TOKEN/);
-    expect(runner).not.toHaveBeenCalled();
+    expect(closePreviewDeployment({deploymentName: "infinity-notes-review-book-a-aaaaaaaaaa",
+      env: {}, runner})).toMatchObject({status: "closed", already_absent: false});
+    expect(runner).toHaveBeenCalledOnce();
   });
 
   it("rejects unsafe deployment names before invoking Wrangler", () => {

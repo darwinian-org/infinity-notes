@@ -300,9 +300,11 @@ Rendered books may also receive an unauthenticated, public-safe review preview.
 The staging preflight excludes source-private bytes, absolute private paths,
 review identities, secrets, pending-rights assets, and quotations whose
 publication scope remains pending. Wrangler receives its Cloudflare credential
-only from the environment. The preview expires after 72 hours and is visual
-evidence only: it is never gate acceptance, curation, production publication,
-or release closure.
+only through its configured credential provider: cached Wrangler OAuth or the
+`CLOUDFLARE_API_TOKEN` environment variable. Credentials are never accepted in
+arguments or written to BookOps. The preview expires after 72 hours and is
+visual evidence only: it is never gate acceptance, curation, production
+publication, or release closure.
 
 ```bash
 pnpm bookops review open --presentation <book-id> --stage
