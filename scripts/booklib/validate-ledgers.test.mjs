@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { notesInventoryHash } from "./validate-ledgers.mjs";
+import { validateSchema } from "./schema-runtime.mjs";
 
 const CLI = new URL("./validate-ledgers.mjs", import.meta.url);
 const SCHEMA = new URL("./ledger-schema.json", import.meta.url);
@@ -525,6 +526,47 @@ function fixture() {
   };
   return result;
 }
+
+test("ledger schema admits exact accountable-v2 records and rejects mixed review vocabularies", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  const schema = JSON.parse(readFileSync(SCHEMA, "utf8"));
+  const policy = "c".repeat(64);
+  const decisionPath = "book-build/reviews/graph-approved-aaaaaaaaaaaaaaaa.json";
+  const accountable = (approval) => ({...approval, method: "human_accountable_review",
+    review_policy_sha256: policy, review_record_path: approval.status === "approved" ? decisionPath : null});
+
+  const coverage = f.read("coverage-ledger.json");
+  coverage.schema_version = 2;
+  coverage.units = coverage.units.map((unit) => ({...unit, review_status: "accountably_reviewed"}));
+  coverage.aggregate_review = accountable(coverage.aggregate_review);
+
+  const claims = f.read("claim-ledger.json");
+  claims.schema_version = 2;
+  claims.claims = claims.claims.map(({independent_review_outcome, ...claim}) => ({...claim,
+    accountable_review_outcome: accountable(independent_review_outcome)}));
+  claims.semantic_distinctness_review = accountable(claims.semantic_distinctness_review);
+
+  const skeleton = f.read("thread-skeleton.json");
+  skeleton.schema_version = 2;
+
+  const profile = f.read("book-profile.json");
+  const {editorial_approval: _editorial, independent_approval, ...profileCore} = profile;
+  const accountableProfile = {...profileCore, schema_version: 2, review_policy_sha256: policy,
+    accountable_approval: accountable(independent_approval)};
+
+  for (const [definition, value] of [
+    ["coverageLedgerV2", coverage], ["claimLedgerV2", claims],
+    ["threadSkeletonV2", skeleton], ["bookProfileV2", accountableProfile],
+  ]) assert.deepEqual(validateSchema(value, {$ref: `#/$defs/${definition}`}, schema), [], definition);
+
+  coverage.units[0].review_status = "independently_reviewed";
+  assert.notDeepEqual(validateSchema(coverage, {$ref: "#/$defs/coverageLedgerV2"}, schema), []);
+  claims.claims[0].independent_review_outcome = claims.claims[0].accountable_review_outcome;
+  assert.notDeepEqual(validateSchema(claims, {$ref: "#/$defs/claimLedgerV2"}, schema), []);
+  accountableProfile.independent_approval = accountableProfile.accountable_approval;
+  assert.notDeepEqual(validateSchema(accountableProfile, {$ref: "#/$defs/bookProfileV2"}, schema), []);
+});
 
 function run(book, ...args) {
   return spawnSync(process.execPath, [CLI.pathname, "--book", book, "--release", ...args], { encoding: "utf8" });

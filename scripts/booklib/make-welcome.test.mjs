@@ -17,6 +17,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import {ACCOUNTABLE_HUMAN_GATES, reviewPolicySha256} from "../../packages/review-contracts/src/index.mjs";
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
@@ -513,6 +514,37 @@ test("release mode consumes only exact approved claim-bound Welcome paths", (t) 
   );
   assert.deepEqual(updated.welcome, approved.welcome);
   assert.equal(existsSync(join(book, "notes", "Welcome.md")), false);
+});
+
+test("accountable-v2 Welcome review must use the designated policy human", async (t) => {
+  for (const [label, reviewerIdentity, expectedStatus] of [
+    ["designated reviewer", "Human Reviewer", 0],
+    ["different reviewer", "Another Human", 1],
+  ]) await t.test(label, () => {
+    const book = fixture();
+    t.after(() => rmSync(book, {recursive: true, force: true}));
+    const config = installApprovedWelcome(book);
+    config.welcome.semantic_distinctness_review.reviewer = {
+      identity: reviewerIdentity, role: "accountable editor",
+    };
+    writeJson(join(book, "book-build", "book-config.json"), config);
+    const policy = {schema_version: 1, kind: "review/policy",
+      mode: "single_accountable_human_v1", presentation_id: "example",
+      reviewer: {identity: "Human Reviewer", role: "accountable editor"},
+      scope: [...ACCOUNTABLE_HUMAN_GATES], effective_at: "2026-08-03T00:00:00.000Z",
+      authorization: {basis: "Owner-approved BookOps governance", reference: "architecture://I332-AHR-A1/v1.0"}};
+    const policySha = reviewPolicySha256(policy);
+    writeJson(join(book, "book-build", "book-profile.json"), {
+      schema_version: 2, review_policy_sha256: policySha,
+      accountable_approval: {status: "approved", reviewer: {identity: "Human Reviewer", role: "accountable editor"}},
+    });
+    const policyDir = join(book, "book-build", "reviews", "policies");
+    mkdirSync(policyDir, {recursive: true});
+    writeJson(join(policyDir, `${policySha}.json`), policy);
+    const result = spawnSync(process.execPath, [script, book, "--release"], {encoding: "utf8"});
+    assert.equal(result.status, expectedStatus, `${label}: ${result.stderr}`);
+    if (expectedStatus !== 0) assert.match(result.stderr, /designated accountable human/i);
+  });
 });
 
 test("release Welcome rejects unknown claims and unsigned semantic distinctness", async (t) => {

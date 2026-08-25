@@ -100,7 +100,9 @@ export function deriveMilestone({ book, release = false }) {
   const gapErrors = [];
   requirePresent(context, ["coverageLedger"], gapErrors);
   drainLoadProblems(context, ["coverageLedger"], gapErrors);
-  const gap = stageGapAccepted(context.values, mapped, gapErrors);
+  const gap = stageGapAccepted(context.values, mapped, gapErrors, {
+    reviewPolicy: context.reviewPolicy, bookDirectory: context.bookDirectory,
+  });
   if (!run("gap-accepted", gapErrors)) return finish(stages);
 
   // graph-approved (release strictness only at the release-eligible boundary)
@@ -131,6 +133,7 @@ export function deriveMilestone({ book, release = false }) {
     conceptRecords: sections.conceptRecords,
     threadRecords: sections.threadRecords,
     sectionHash: sections.sectionHash,
+    reviewPolicy: context.values.bookProfile?.schema_version === 2 ? context.reviewPolicy.value : null,
   }, acceptanceErrors);
   if (!run("decoder-accepted", acceptanceErrors)) return finish(stages);
 

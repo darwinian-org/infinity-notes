@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateSchema } from "./schema-runtime.mjs";
+import {reviewableCore, reviewPolicySha256, validateReviewPolicy} from "../../packages/review-contracts/src/index.mjs";
 
 const SHA256 = /^[a-f0-9]{64}$/u;
 const LEDGER_SCHEMA = JSON.parse(
@@ -268,6 +269,16 @@ function requireSchemaOne(value, label, errors) {
   if (value?.schema_version !== 1) errors.push(`${label}: schema_version must be exact numeric 1`);
 }
 
+function requireReviewSchema(value, label, errors) {
+  if (![1, 2].includes(value?.schema_version)) {
+    errors.push(`${label}: schema_version must be exact numeric 1 or 2`);
+  }
+}
+
+function reviewSchemaDefinition(value, legacyDefinition) {
+  return value?.schema_version === 2 ? `${legacyDefinition}V2` : legacyDefinition;
+}
+
 // The concept inventory is the upstream planning artifact; the coverage
 // ledger must consume every planned concept before mapping can stand.
 function checkInventoryReconciliation(inventory, coverageLedger, errors) {
@@ -385,6 +396,37 @@ function validateApproval(approval, label, {
   }
 }
 
+function validateAccountableApproval(approval, label, {
+  errors,
+  release,
+  notBefore,
+  expectedHashes,
+  reviewPolicy,
+  reviewPolicyHash,
+  bookDirectory,
+}) {
+  validateApproval(approval, label, {
+    errors, release, differentFrom: null, notBefore, expectedHashes, requireMethod: false,
+  });
+  if (approval?.method !== "human_accountable_review") {
+    errors.push(`${label}: method must be human_accountable_review`);
+  }
+  if (!reviewPolicy || approval?.review_policy_sha256 !== reviewPolicyHash) {
+    errors.push(`${label}: review policy hash mismatch`);
+  }
+  if (reviewPolicy && (approval?.reviewer?.identity !== reviewPolicy.reviewer.identity
+    || approval?.reviewer?.role !== reviewPolicy.reviewer.role)) {
+    errors.push(`${label}: reviewer must match the designated accountable human`);
+  }
+  const decisionPath = approval?.review_record_path;
+  if (!nonBlank(decisionPath) || decisionPath.startsWith("/") || decisionPath.includes("..")
+    || !decisionPath.startsWith("book-build/reviews/")) {
+    errors.push(`${label}: review_record_path must identify a private immutable decision`);
+  } else if (bookDirectory && !existsSync(join(bookDirectory, decisionPath))) {
+    errors.push(`${label}: review decision record is missing`);
+  }
+}
+
 // Stage: mapped — the finalized source manifest is exactly reconciled with
 // the source-unit map. Returns the shared manifest index for later stages.
 export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
@@ -438,8 +480,10 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
 
 // Stage: gap-accepted — every mapped unit has reasoned, independently
 // reviewed editorial coverage.
-export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors) {
-  requireSchemaOne(coverageLedger, "coverage-ledger.json", errors);
+export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors, {
+  reviewPolicy = {value: null, sha256: null, problems: []}, bookDirectory = null,
+} = {}) {
+  requireReviewSchema(coverageLedger, "coverage-ledger.json", errors);
   const coverage = Array.isArray(coverageLedger?.units) ? coverageLedger.units : [];
   const coverageIds = coverage.map((unit) => unit?.source_unit_id);
   for (const duplicate of duplicateValues(coverageIds)) errors.push(`coverage-ledger.json: duplicate source unit ${duplicate}`);
@@ -458,18 +502,29 @@ export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors) {
         errors.push(`coverage-ledger.json: ${unit.source_unit_id} has an unreasoned exclusion`);
       }
     }
-    if (unit.review_status !== "independently_reviewed") {
-      errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be independently_reviewed`);
+    const expectedReviewStatus = coverageLedger?.schema_version === 2
+      ? "accountably_reviewed" : "independently_reviewed";
+    if (unit.review_status !== expectedReviewStatus) {
+      errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be ${expectedReviewStatus}`);
     }
   }
-  validateApproval(coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
-    errors, release: false, differentFrom: null, notBefore: null,
-  });
+  if (coverageLedger?.schema_version === 2) {
+    errors.push(...reviewPolicy.problems);
+    validateAccountableApproval(coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
+      errors, release: false, notBefore: null, reviewPolicy: reviewPolicy.value,
+      reviewPolicyHash: reviewPolicy.sha256, bookDirectory,
+    });
+  } else {
+    validateApproval(coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
+      errors, release: false, differentFrom: null, notBefore: null,
+    });
+  }
   return { coverage };
 }
 
-function validateClaims({ claimLedger, coverage, manifestById, manifestIds, sourceDirectory, release, errors }) {
-  requireSchemaOne(claimLedger, "claim-ledger.json", errors);
+function validateClaims({ claimLedger, coverage, manifestById, manifestIds, sourceDirectory, release, errors,
+  reviewPolicy, reviewPolicyHash, bookDirectory }) {
+  requireReviewSchema(claimLedger, "claim-ledger.json", errors);
   const claims = Array.isArray(claimLedger?.claims) ? claimLedger.claims : [];
   const claimIds = claims.map((claim) => claim?.claim_id);
   for (const duplicate of duplicateValues(claimIds)) errors.push(`claim-ledger.json: duplicate claim ID ${duplicate}`);
@@ -519,9 +574,16 @@ function validateClaims({ claimLedger, coverage, manifestById, manifestIds, sour
     } else if (form.disposition !== claim.disposition) {
       errors.push(`claim-ledger.json: ${label} editorial form disposition must match claim disposition`);
     }
-    validateApproval(claim?.independent_review_outcome, `claim-ledger.json: ${label} independent review`, {
-      errors, release, differentFrom: null, notBefore: null,
-    });
+    if (claimLedger?.schema_version === 2) {
+      validateAccountableApproval(claim?.accountable_review_outcome,
+        `claim-ledger.json: ${label} accountable review`, {
+          errors, release, notBefore: null, reviewPolicy, reviewPolicyHash, bookDirectory,
+        });
+    } else {
+      validateApproval(claim?.independent_review_outcome, `claim-ledger.json: ${label} independent review`, {
+        errors, release, differentFrom: null, notBefore: null,
+      });
+    }
   }
 
   const known = new Set(claimIds);
@@ -541,24 +603,31 @@ function validateClaims({ claimLedger, coverage, manifestById, manifestIds, sour
   return { claims, claimIds, acceptedClaims: claims.filter((claim) => claim.disposition === "accepted") };
 }
 
-function validThreadException(profile, expectedHashes, leadIdentity, release, errors, reason) {
+function validThreadException(profile, expectedHashes, leadIdentity, release, errors, reason,
+  {reviewPolicy, reviewPolicyHash, bookDirectory} = {}) {
   const exception = profile?.thread_exception;
   if (!record(exception) || !meaningful(exception.rationale) || !meaningful(exception.source_scale_rationale)) {
     errors.push(`book-profile.json: ${reason} requires a written source-specific thread_exception`);
     return false;
   }
-  validateApproval(exception.independent_approval, "book-profile.json: thread exception independent approval", {
-    errors,
-    release,
-    differentFrom: leadIdentity,
-    notBefore: approvalTime(profile.generated_at),
-    expectedHashes,
-  });
+  if (profile?.schema_version === 2) {
+    validateAccountableApproval(exception.accountable_approval,
+      "book-profile.json: thread exception accountable approval", {
+        errors, release, notBefore: approvalTime(profile.generated_at), expectedHashes,
+        reviewPolicy, reviewPolicyHash, bookDirectory,
+      });
+  } else {
+    validateApproval(exception.independent_approval, "book-profile.json: thread exception independent approval", {
+      errors, release, differentFrom: leadIdentity,
+      notBefore: approvalTime(profile.generated_at), expectedHashes,
+    });
+  }
   return true;
 }
 
-function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes, release, errors }) {
-  requireSchemaOne(threadSkeleton, "thread-skeleton.json", errors);
+function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes, release, errors,
+  reviewPolicy, reviewPolicyHash, bookDirectory }) {
+  requireReviewSchema(threadSkeleton, "thread-skeleton.json", errors);
   const threads = Array.isArray(threadSkeleton?.threads) ? threadSkeleton.threads : [];
   const threadIds = threads.map((thread) => thread?.thread_id);
   const threadNames = threads.map((thread) => thread?.thread_name);
@@ -622,10 +691,12 @@ function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes
   const topLevelCount = roots.length === 1 ? threads.filter((thread) => thread.parent_thread_id === roots[0].thread_id).length : 0;
   const leadIdentity = profile?.editorial_approval?.reviewer?.identity;
   if (topLevelCount < 6 || topLevelCount > 9) {
-    validThreadException(profile, expectedHashes, leadIdentity, release, errors, `top-level count ${topLevelCount} outside 6–9`);
+    validThreadException(profile, expectedHashes, leadIdentity, release, errors,
+      `top-level count ${topLevelCount} outside 6–9`, {reviewPolicy, reviewPolicyHash, bookDirectory});
   }
   if (threads.length < 30) {
-    validThreadException(profile, expectedHashes, leadIdentity, release, errors, `below-30 graph (${threads.length} threads)`);
+    validThreadException(profile, expectedHashes, leadIdentity, release, errors,
+      `below-30 graph (${threads.length} threads)`, {reviewPolicy, reviewPolicyHash, bookDirectory});
   }
   const band = profile?.thread_planning_band;
   if (band !== null) {
@@ -642,6 +713,7 @@ function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes
         release,
         errors,
         `thread count ${threads.length} outside approved planning band ${band.minimum}–${band.maximum}`,
+        {reviewPolicy, reviewPolicyHash, bookDirectory},
       );
     }
   }
@@ -716,7 +788,8 @@ function validateVisuals({ visualInventory, sourceManifest, imageManifest, image
   return { candidates, selected: candidates.filter((candidate) => candidate.disposition === "selected") };
 }
 
-function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentity, release, errors }) {
+function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentity, release, errors,
+  reviewPolicy }) {
   const paths = Array.isArray(config?.welcome?.reading_paths) ? config.welcome.reading_paths : [];
   const approved = paths.filter((path) => path?.status === "approved");
   const minimum = Math.max(7, Number.isSafeInteger(profile?.welcome_path_minimum) ? profile.welcome_path_minimum : 7);
@@ -748,6 +821,11 @@ function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentit
   validateApproval(distinctness, "book-config.json: Welcome semantic distinctness review", {
     errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
   });
+  if (profile?.schema_version === 2 && reviewPolicy
+    && (distinctness?.reviewer?.identity !== reviewPolicy.reviewer.identity
+      || distinctness?.reviewer?.role !== reviewPolicy.reviewer.role)) {
+    errors.push("book-config.json: Welcome semantic distinctness reviewer must match the designated accountable human");
+  }
   if ((release || distinctness?.status === "approved") && distinctness?.reviewed_paths_sha256 !== pathsFingerprint) {
     errors.push("book-config.json: Welcome semantic distinctness review hash mismatch");
   }
@@ -942,6 +1020,7 @@ export function stageDecoderAccepted({
   conceptRecords,
   threadRecords,
   sectionHash,
+  reviewPolicy = null,
 }, errors) {
   const validationReport = loadJson(
     join(buildDirectory, "validation-report.json"),
@@ -964,6 +1043,10 @@ export function stageDecoderAccepted({
   }
   if (!record(review?.reviewer) || !meaningful(review?.reviewer?.identity) || !meaningful(review?.reviewer?.role)) {
     errors.push("validation-report.json: decoder acceptance reviewer identity and role are required");
+  }
+  if (reviewPolicy && (review?.reviewer?.identity !== reviewPolicy.reviewer.identity
+    || review?.reviewer?.role !== reviewPolicy.reviewer.role)) {
+    errors.push("validation-report.json: decoder acceptance reviewer must match the designated accountable human");
   }
   const reviewedAt = approvalTime(review?.reviewed_at);
   if (reviewedAt === null || reviewedAt > Date.now()) {
@@ -1090,7 +1173,30 @@ export function loadCanonicalContext({ book }) {
       }
     })()
     : { value: null, sha256: null, missing: true };
-  return { bookDirectory, buildDirectory, values, hashes, missing, loadProblems, imageManifest };
+  const reviewPolicy = {value: null, sha256: null, problems: []};
+  if (values.bookProfile?.schema_version === 2) {
+    const expected = values.bookProfile.review_policy_sha256;
+    if (!SHA256.test(expected ?? "")) {
+      reviewPolicy.problems.push("book-profile.json: review policy hash is missing or invalid");
+    } else {
+      const path = join(buildDirectory, "reviews", "policies", `${expected}.json`);
+      if (!existsSync(path)) reviewPolicy.problems.push("book-profile.json: active review policy record is missing");
+      else try {
+        const policy = validateReviewPolicy(JSON.parse(readFileSync(path, "utf8")));
+        const actual = reviewPolicySha256(policy);
+        if (actual !== expected) reviewPolicy.problems.push("book-profile.json: active review policy hash mismatch");
+        else if (policy.presentation_id !== values.sourceManifest?.presentation_id) {
+          reviewPolicy.problems.push("book-profile.json: review policy presentation mismatch");
+        } else {
+          reviewPolicy.value = policy;
+          reviewPolicy.sha256 = actual;
+        }
+      } catch {
+        reviewPolicy.problems.push("book-profile.json: active review policy record is invalid");
+      }
+    }
+  }
+  return { bookDirectory, buildDirectory, values, hashes, missing, loadProblems, imageManifest, reviewPolicy };
 }
 
 export function drainLoadProblems(context, keys, errors) {
@@ -1119,13 +1225,16 @@ function schemaProblems(value, filename, definition, errors, prefix) {
 // Stage: graph-approved — claims, planning profile, approvals, and the
 // approved thread graph over accepted claims.
 export function stageGraphApproved(context, { mapped, coverage, release }) {
-  const { values, hashes, buildDirectory } = context;
+  const { values, hashes, buildDirectory, bookDirectory, reviewPolicy } = context;
   const errors = [];
   requirePresent(context, ["claimLedger", "threadSkeleton", "bookProfile"], errors);
   drainLoadProblems(context, ["claimLedger", "threadSkeleton", "bookProfile"], errors);
-  schemaProblems(values.claimLedger, "claim-ledger.json", "claimLedger", errors);
-  schemaProblems(values.threadSkeleton, "thread-skeleton.json", "threadSkeleton", errors);
-  schemaProblems(values.bookProfile, "book-profile.json", "bookProfile", errors);
+  schemaProblems(values.claimLedger, "claim-ledger.json",
+    reviewSchemaDefinition(values.claimLedger, "claimLedger"), errors);
+  schemaProblems(values.threadSkeleton, "thread-skeleton.json",
+    reviewSchemaDefinition(values.threadSkeleton, "threadSkeleton"), errors);
+  schemaProblems(values.bookProfile, "book-profile.json",
+    reviewSchemaDefinition(values.bookProfile, "bookProfile"), errors);
   for (const [key, label] of [
     ["claimLedger", "claim-ledger.json"],
     ["threadSkeleton", "thread-skeleton.json"],
@@ -1143,9 +1252,14 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
     sourceDirectory: join(buildDirectory, "source-private"),
     release,
     errors,
+    reviewPolicy: reviewPolicy.value,
+    reviewPolicyHash: reviewPolicy.sha256,
+    bookDirectory,
   });
 
-  const profileFingerprint = hashObject(planningCore(values.bookProfile));
+  const profileFingerprint = values.bookProfile?.schema_version === 2
+    ? hashObject(reviewableCore("book-build/book-profile.json", values.bookProfile))
+    : hashObject(planningCore(values.bookProfile));
   if (values.bookProfile?.profile_fingerprint !== profileFingerprint) errors.push("book-profile.json: planning profile fingerprint mismatch");
   if (values.bookProfile?.thread_planning_band === null && values.bookProfile?.thread_exception === null) {
     errors.push("book-profile.json: thread_planning_band or thread_exception is required");
@@ -1175,19 +1289,33 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
     profile_fingerprint: profileFingerprint,
   };
   const generatedAt = approvalTime(values.bookProfile?.generated_at);
-  const leadIdentity = values.bookProfile?.editorial_approval?.reviewer?.identity;
-  validateApproval(values.bookProfile?.editorial_approval, "book-profile.json: editorial approval", {
-    errors, release, notBefore: generatedAt, expectedHashes,
-  });
-  validateApproval(values.bookProfile?.independent_approval, "book-profile.json: independent approval", {
-    errors, release, differentFrom: leadIdentity, notBefore: generatedAt, expectedHashes,
-  });
-  validateApproval(values.coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
-    errors, release, differentFrom: leadIdentity, notBefore: null,
-  });
-  validateApproval(values.claimLedger?.semantic_distinctness_review, "claim-ledger.json: semantic distinctness review", {
-    errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
-  });
+  const leadIdentity = values.bookProfile?.schema_version === 2
+    ? null : values.bookProfile?.editorial_approval?.reviewer?.identity;
+  if (values.bookProfile?.schema_version === 2) {
+    errors.push(...reviewPolicy.problems);
+    validateAccountableApproval(values.bookProfile?.accountable_approval,
+      "book-profile.json: accountable approval", {errors, release, notBefore: generatedAt,
+        expectedHashes, reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
+    validateAccountableApproval(values.coverageLedger?.aggregate_review,
+      "coverage-ledger.json: aggregate review", {errors, release, notBefore: null,
+        reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
+    validateAccountableApproval(values.claimLedger?.semantic_distinctness_review,
+      "claim-ledger.json: semantic distinctness review", {errors, release, notBefore: null,
+        reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
+  } else {
+    validateApproval(values.bookProfile?.editorial_approval, "book-profile.json: editorial approval", {
+      errors, release, notBefore: generatedAt, expectedHashes,
+    });
+    validateApproval(values.bookProfile?.independent_approval, "book-profile.json: independent approval", {
+      errors, release, differentFrom: leadIdentity, notBefore: generatedAt, expectedHashes,
+    });
+    validateApproval(values.coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
+      errors, release, differentFrom: leadIdentity, notBefore: null,
+    });
+    validateApproval(values.claimLedger?.semantic_distinctness_review, "claim-ledger.json: semantic distinctness review", {
+      errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
+    });
+  }
 
   const graph = validateGraph({
     threadSkeleton: values.threadSkeleton,
@@ -1196,8 +1324,12 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
     expectedHashes,
     release,
     errors,
+    reviewPolicy: reviewPolicy.value,
+    reviewPolicyHash: reviewPolicy.sha256,
+    bookDirectory,
   });
-  return { errors, claim, graph, profileFingerprint, expectedHashes, leadIdentity };
+  return { errors, claim, graph, profileFingerprint, expectedHashes, leadIdentity,
+    accountableReviewerIdentity: reviewPolicy.value?.reviewer?.identity ?? null };
 }
 
 // Stage: private-authoring-complete — visual obligations, identity, and
@@ -1235,6 +1367,7 @@ export function stageAuthoringComplete(context, { claim, graph, leadIdentity, re
     leadIdentity,
     release,
     errors,
+    reviewPolicy: context.reviewPolicy.value,
   });
   schemaProblems(values.bookConfig?.welcome, "book-config.json", "approvedWelcome", errors, "welcome");
   return { errors, visual, welcome };
@@ -1440,12 +1573,13 @@ export function validateLedgers({ book, release = false, through = null }) {
 
   requirePresent(context, ["coverageLedger"], errors);
   drainLoadProblems(context, ["coverageLedger"], errors);
-  schemaProblems(values.coverageLedger, "coverage-ledger.json", "coverageLedger", errors);
+  schemaProblems(values.coverageLedger, "coverage-ledger.json",
+    reviewSchemaDefinition(values.coverageLedger, "coverageLedger"), errors);
   if (values.coverageLedger !== null) {
     requireHashBinding(values.coverageLedger, "coverage-ledger.json", hashes.sourceManifest, values.sourceManifest?.corpus_sha256, errors);
   }
   reconcileConceptInventory(buildDirectory, values, release, errors);
-  const gap = stageGapAccepted(values, mapped, errors);
+  const gap = stageGapAccepted(values, mapped, errors, {reviewPolicy: context.reviewPolicy, bookDirectory});
   const coverage = gap.coverage;
   if (targetRank === 1) return finish({mapped});
 
@@ -1472,6 +1606,7 @@ export function validateLedgers({ book, release = false, through = null }) {
   const decoder = stageDecoderAccepted({
     bookDirectory, buildDirectory, conceptRecords: sections.conceptRecords,
     threadRecords: sections.threadRecords, sectionHash: sections.sectionHash,
+    reviewPolicy: values.bookProfile?.schema_version === 2 ? context.reviewPolicy.value : null,
   }, errors);
   decoder.sectionHash = sections.sectionHash;
   if (targetRank === 5) return finish({mapped, claim, graph, profileFingerprint, decoder});

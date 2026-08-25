@@ -39,6 +39,25 @@ candidate set and intended presentation already exist in a complete build,
 verify and reuse that presentation; record the idempotent skip instead of
 creating a duplicate directory, catalog ID, graph, or release.
 
+### Single accountable human review
+
+New and eligible in-flight BookOps use
+`single_accountable_human_v1`. One designated human reviews every human gate.
+The same designated human may review all gates, but each gate requires a
+separate decision over its exact packet, artifact hashes, material questions,
+timestamp, role, and rationale. Agents may author, map, render, and repair the
+book, but they never sign or manufacture a human decision.
+
+The first valid human decision establishes the private review-policy identity.
+Later decisions must match it. Current evidence uses
+`accountable_review_outcome`, `accountably_reviewed`, and
+`accountable_approval`; it never writes one identity into both lead and
+independent fields. Completed dual-person evidence remains valid under legacy
+schema v1. An eligible gap-only book may migrate derived ledger projections
+while preserving its immutable decision bytes. Reviewer identity remains
+private and must not enter notes, metadata, assets, staging, dashboards, or
+release payloads.
+
 ### Project-authorized batch fast track
 
 When the project owner explicitly authorizes a time-bounded batch fast track,
@@ -90,12 +109,10 @@ owner, reviewer, signer, or approval-role identity in public Markdown,
 metadata, or assets.
 
 Project-owner authorization is a private governance authorization, not a
-fabricated independent-editorial signature. Where the current executable schema
-requires a distinct human reviewer, the project owner must designate a real
-private reviewer with a truthful, schema-valid record; fast track removes
-repeated review rounds, not that schema requirement. If the owner also led the
-authoring and no distinct reviewer is available, the book stays at the current
-approval boundary. The private acceptance record must also list the literal
+fabricated accountable-human signature. The designated human must still
+inspect and decide the exact dossier; fast track removes repeated review
+rounds, not the human evidence requirement. The private acceptance record must
+also list the literal
 names and role labels that the public identity scan must exclude from notes,
 metadata, and assets.
 
@@ -110,12 +127,12 @@ the tracked public repository.
 | BOOK-ARTIFACT-SOURCE-MANIFEST | `source-manifest.json` | REQUIRED | Schema v2 staged multi-source identity: ordered candidates with scoped authorizations; pre-extraction null byte-derived fields; extraction tool, rules, review evidence and normalized candidate/unit bindings; finalized deterministic source paths, sizes, hashes, corpus, classifications, edition/volume identity, and rights/handling constraints. |
 | BOOK-ARTIFACT-SOURCE-UNIT-MAP | `source-unit-map.json` | REQUIRED | Ordered source units, headings, textual roles, visual references, cross-unit relationships, and mapping status. |
 | BOOK-ARTIFACT-COVERAGE-LEDGER | `coverage-ledger.json` | REQUIRED | Per-unit concepts, claims, reasoning, qualifications, objections, examples, evidence, note coverage, exclusions, gaps, and review_status. |
-| BOOK-ARTIFACT-CLAIM-LEDGER | `claim-ledger.json` | REQUIRED | Stable claim_id, canonical claim, evidence, qualifications, parent relationship, distinction from neighbors, reasoning steps, concepts, disposition, independent_review_outcome, and status. |
+| BOOK-ARTIFACT-CLAIM-LEDGER | `claim-ledger.json` | REQUIRED | Stable claim_id, canonical claim, evidence, qualifications, parent relationship, distinction from neighbors, reasoning steps, concepts, disposition, accountable_review_outcome under the current policy, legacy independent_review_outcome only under schema v1, and status. |
 | BOOK-ARTIFACT-VISUAL-INVENTORY | `visual-inventory.json` | REQUIRED | Every candidate visual's source location, order, context, dimensions, MIME, hash, argumentative role, rights decision, target notes, and disposition. |
 | BOOK-ARTIFACT-CHAPTER-MAP | `chapter-map.md` | REQUIRED | Human-readable whole-book map and source-order audit linked to frozen source-unit identities. |
 | BOOK-ARTIFACT-CONCEPT-INVENTORY | `concept-inventory.json` | REQUIRED | Stable concept identity, definition, boundaries, source units, recurrence, neighboring concepts, merge/split questions, disposition, and review outcome. |
 | BOOK-ARTIFACT-THREAD-SKELETON | `thread-skeleton.json` | REQUIRED | Stable claim IDs in a one-root argument tree with source support, explicit parent-edge relationships, depth, and approval status. |
-| BOOK-ARTIFACT-BOOK-PROFILE | `book-profile.json` | REQUIRED | source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, and independent_approval. |
+| BOOK-ARTIFACT-BOOK-PROFILE | `book-profile.json` | REQUIRED | source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, review-policy binding, and accountable_approval under the current policy; legacy editorial_approval and independent_approval remain schema-v1 evidence. |
 | BOOK-ARTIFACT-BOOK-CONFIG | `book-config.json` | REQUIRED | Publication metadata, language, root thread, approved Welcome paths, About context, generator inputs, and book-profile reference. |
 | BOOK-ARTIFACT-SECTIONS | `sections/` | REQUIRED | Deterministic source-backed decoder records with stable IDs, roles, definitions or claims, typed reasoning, boundaries, anchors, qualifications, consequences, relationship roles, evidence locators, and source bindings. |
 | BOOK-ARTIFACT-QUOTE-REVIEW | `quote-review.json` | REQUIRED | Specific quote-integrity warning resolutions, reviewer, rationale, and disposition; no blanket waivers. |
@@ -137,7 +154,7 @@ acceptable substitute. Do not defer this check until publication:
 node scripts/booklib/validate-ledgers.mjs --book examples/<book-id>
 ```
 
-This command must pass before the Pass 1 packet can receive independent
+This command must pass before the Pass 1 packet can receive accountable human
 approval. After final approvals, deterministic authoring, and reader-facing
 metadata are in place, the release form must also pass before a remote-aware
 publication plan is prepared:
@@ -149,7 +166,7 @@ node scripts/booklib/validate-ledgers.mjs --book examples/<book-id> --release
 Treat every diagnostic as a schema, evidence, or approval defect. Do not
 silence it, invent a parallel validator, or treat a custom audit as an
 equivalent release gate. A migration that changes approved mapping artifacts
-returns the book to the affected mapping and independent-review gates.
+returns the book to the affected mapping and accountable-review gates.
 
 Where the canonical schema requires `method: human_editorial_review`, record
 that only after an identified human has reviewed the exact hash-bound dossier.
@@ -162,7 +179,8 @@ source fingerprint. Initialize unknown values explicitly as pending; never
 infer approval from a count or later publication. `coverage-ledger.json` uses
 `review_status` per source unit and for aggregate coverage. Every claim receives
 a stable `claim_id`, an explicit `disposition` such as accepted, merged,
-rejected, or deferred, and an `independent_review_outcome` tied to the reviewer.
+rejected, or deferred, and an `accountable_review_outcome` tied to the current
+review policy. Legacy schema-v1 records retain `independent_review_outcome`.
 
 ### Legacy remediation and workspace handoff
 
@@ -191,7 +209,7 @@ candidate IDs; for a multi-volume work, use volume-scoped IDs such as `v1` and
 
 ### Authorization before source access
 
-For every exact candidate, record all four independent authorization scopes:
+For every exact candidate, record all four separate authorization scopes:
 `private_processing`, `quotation_publication`, `source_visual_publication`, and
 `derived_diagram_publication`. Each record includes a stable authorization ID,
 candidate ID and path, status, evidence basis and reference, authorizer or
@@ -325,8 +343,8 @@ For each unit, update the source-unit map and coverage ledger with:
 - cross-unit dependencies and unresolved questions;
 - deliberate exclusions with source-specific editorial reasons.
 
-Set each unit's `review_status` as it moves from mapped to independently
-reviewed, and maintain an aggregate status that cannot pass while any
+Set each unit's `review_status` as it moves from mapped to
+`accountably_reviewed`, and maintain an aggregate status that cannot pass while any
 substantive unit remains pending, disputed, or weakly covered.
 
 Maintain two book-wide synthesis artifacts in parallel:
@@ -351,7 +369,7 @@ For every parent-child edge, write the relationship explicitly: the child must
 support, qualify, operationalize, counter, or elaborate the parent. Mere
 thematic similarity belongs in contextual links, not in the hierarchy.
 
-## Lead synthesis and claim ledger
+## Authoring synthesis and claim ledger
 
 After the mapping read, synthesize all candidate claims into
 `claim-ledger.json`:
@@ -372,14 +390,14 @@ After the mapping read, synthesize all candidate claims into
    planning band or source-specific exception, Welcome minimum, visual and
    formal-content obligations, and primary shelf proposal.
 
-The lead synthesis owns coherence across units. It must not erase important
+The synthesis owns coherence across units. It must not erase important
 minority claims, counterarguments, or late-book qualifications simply because
 they complicate the central story.
 
-## Independent gap review
+## Accountable human gap review
 
-After mapping and before authoring, give a reviewer who did not lead the map the
-source manifest, book profile, source-unit map, coverage ledger, concept
+After mapping and before authoring, give the designated accountable human the
+source manifest, review-policy record, book profile, source-unit map, coverage ledger, concept
 inventory, claim ledger, thread skeleton, and visual inventory.
 
 The reviewer must challenge:
@@ -398,15 +416,16 @@ Record findings and dispositions. In the default path, repair the ledgers and
 repeat review until no material gap is unresolved. Under an explicit
 project-authorized batch fast track, use the bounded acceptance rule above:
 one focused repair pass, dependency-scoped revalidation, and an advisory
-backlog for non-material polish. The lead author cannot self-approve this gate;
-the project owner's explicit private batch acceptance may authorize an exact
-hash-bound dossier.
-Write the outcome for every claim to `independent_review_outcome`. Record the
-lead editor's decision in `book-profile.json.editorial_approval` and the
-non-lead review decision in `book-profile.json.independent_approval`; both must
-name the reviewed artifact hashes and any approved exception. Existing schemas
-that require a human-review field must record the project-authorized private
-acceptance accurately; they must not invent an AI or public reviewer identity.
+backlog for non-material polish. The project owner's private batch
+authorization names the accountable human but never substitutes for that
+person's exact hash-bound decision.
+Write the outcome for every claim to `accountable_review_outcome`. Record the
+same gate decision in `book-profile.json.accountable_approval`; it must name
+the review-policy hash, immutable decision record, reviewed artifact hashes,
+and any approved exception. Legacy schema-v1 books retain their completed lead
+and independent fields without conversion. Every schema generation must record
+private human acceptance accurately; it must not invent an AI or public
+reviewer identity.
 
 Run the canonical ledger-schema gate after each repair. A Pass 1 packet is not
 eligible for authoring if its current `validate-ledgers.mjs` result fails, even
@@ -461,9 +480,9 @@ in project-authorized batch fast track.
 
 ## Graph approval and note generation
 
-Only an appropriately gap-accepted claim ledger may become notes: independently
-approved in the default path, or accepted through the explicitly authorized
-fast-track boundary.
+Only an appropriately gap-accepted claim ledger may become notes: approved by
+the designated accountable human in the default path, or accepted through the
+explicitly authorized fast-track boundary.
 
 - A concept note defines one reusable idea, gives source-backed examples,
   explains why it matters, links only genuine dependencies, and lists its
@@ -555,7 +574,8 @@ Before publication, audit the complete generated graph:
    cycles, meaningful depth, and compressed understanding at each level.
 3. **Coverage:** reconcile every substantive source unit and every approved
    claim with its note coverage or reviewed exclusion, then close all
-   `review_status` and `independent_review_outcome` fields.
+   `review_status` and `accountable_review_outcome` fields for the current
+   policy. Legacy schema-v1 records retain their independent outcomes.
 4. **Links:** resolve every link, remove loose associations, confirm backlinks
    are useful, and prove every concept is used by an argument.
 5. **Evidence:** rerun source, quotation, citation, visual, and rendered-output
@@ -580,8 +600,8 @@ Repair an existing book without discarding sound work:
    keeping approvals pending until the new review completes.
 4. Preserve valid claims, wording, evidence, identifiers, and links unless a
    recorded defect requires change.
-5. Run the whole-book mapping and the appropriate independent or fast-track
-   bounded acceptance against the source.
+5. Run the whole-book mapping and the appropriate accountable-human or
+   fast-track bounded acceptance against the source.
 6. Add only distinct missing coverage; remove or merge duplication and padding.
 7. Reconcile changed Welcome paths, About inventories, editorial metadata,
    stale R2 objects, and exact local/public parity.

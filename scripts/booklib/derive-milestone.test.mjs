@@ -7,6 +7,7 @@ import test from "node:test";
 import { deriveMilestone } from "./derive-milestone.mjs";
 import { renderNotes } from "./render-notes.mjs";
 import { notesInventoryHash } from "./validate-ledgers.mjs";
+import {ACCOUNTABLE_HUMAN_GATES, reviewableCoreSha256, reviewPolicySha256} from "../../packages/review-contracts/src/index.mjs";
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const normalizedQuote = (value) => value.replace(/\r\n?/g, "\n").replace(/\s+/gu, " ").trim();
@@ -604,6 +605,89 @@ test("a complete book derives every milestone up to release-eligible", () => {
     assert.equal(release.firstBlocker, null);
   } finally {
     rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("one accountable human can satisfy every v2 editorial gate while another reviewer is rejected", () => {
+  const fixture = buildMilestoneBook();
+  try {
+    fixture.buildAll();
+    const reviewerRecord = {identity: "Human Reviewer", role: "accountable editor"};
+    const policy = {schema_version: 1, kind: "review/policy", mode: "single_accountable_human_v1",
+      presentation_id: "milestone-book", reviewer: reviewerRecord, scope: [...ACCOUNTABLE_HUMAN_GATES],
+      effective_at: "2026-08-01T11:30:00.000Z",
+      authorization: {basis: "Owner-approved BookOps governance", reference: "architecture://I332-AHR-A1/v1.0"}};
+    const policySha = reviewPolicySha256(policy);
+    const policyDir = join(fixture.build, "reviews", "policies");
+    mkdirSync(policyDir, {recursive: true});
+    writeFileSync(join(policyDir, `${policySha}.json`), json(policy));
+    const graphDecisionPath = "book-build/reviews/graph-approved-aaaaaaaaaaaaaaaa.json";
+    const gapDecisionPath = "book-build/reviews/gap-accepted-bbbbbbbbbbbbbbbb.json";
+    writeFileSync(join(fixture.book, graphDecisionPath), json({schema_version: 1, kind: "review/decision",
+      packet_id: "a".repeat(64), status: "approved", reviewer: reviewerRecord,
+      reviewed_at: "2026-08-01T12:00:00.000Z",
+      rationale: "I reviewed every claim, distinction, graph edge, exception, and qualification in the exact dossier.", scores: []}));
+    writeFileSync(join(fixture.book, gapDecisionPath), json({schema_version: 1, kind: "review/decision",
+      packet_id: "b".repeat(64), status: "approved", reviewer: reviewerRecord,
+      reviewed_at: "2026-08-01T11:45:00.000Z",
+      rationale: "I reviewed every mapped unit, exclusion, qualification, and material gap in the exact dossier.", scores: []}));
+    const accountable = (approval, reviewPath = graphDecisionPath) => ({...approval, reviewer: reviewerRecord,
+      method: "human_accountable_review", review_policy_sha256: policySha, review_record_path: reviewPath});
+
+    const coverage = JSON.parse(readFileSync(join(fixture.build, "coverage-ledger.json"), "utf8"));
+    coverage.schema_version = 2;
+    coverage.units = coverage.units.map((unit) => ({...unit, review_status: "accountably_reviewed"}));
+    coverage.aggregate_review = accountable(coverage.aggregate_review, gapDecisionPath);
+    writeFileSync(join(fixture.build, "coverage-ledger.json"), json(coverage));
+
+    const claims = JSON.parse(readFileSync(join(fixture.build, "claim-ledger.json"), "utf8"));
+    claims.schema_version = 2;
+    claims.claims = claims.claims.map(({independent_review_outcome, ...claim}) => ({...claim,
+      accountable_review_outcome: accountable(independent_review_outcome)}));
+    claims.semantic_distinctness_review = accountable(claims.semantic_distinctness_review);
+    writeFileSync(join(fixture.build, "claim-ledger.json"), json(claims));
+
+    const skeleton = JSON.parse(readFileSync(join(fixture.build, "thread-skeleton.json"), "utf8"));
+    skeleton.schema_version = 2;
+    writeFileSync(join(fixture.build, "thread-skeleton.json"), json(skeleton));
+
+    const legacyProfile = JSON.parse(readFileSync(join(fixture.build, "book-profile.json"), "utf8"));
+    const {editorial_approval: _editorial, independent_approval, profile_fingerprint: _fingerprint,
+      ...profileCore} = legacyProfile;
+    const {independent_approval: exceptionApproval, ...exceptionCore} = profileCore.thread_exception;
+    const profileBeforeApproval = {...profileCore, schema_version: 2, review_policy_sha256: policySha,
+      thread_exception: {...exceptionCore}};
+    const profileFingerprint = reviewableCoreSha256("book-build/book-profile.json", profileBeforeApproval);
+    const hashes = {source_manifest: sha256(readFileSync(join(fixture.build, "source-manifest.json"))),
+      source_unit_map: sha256(readFileSync(join(fixture.build, "source-unit-map.json"))),
+      coverage_ledger: sha256(readFileSync(join(fixture.build, "coverage-ledger.json"))),
+      claim_ledger: sha256(readFileSync(join(fixture.build, "claim-ledger.json"))),
+      thread_skeleton: sha256(readFileSync(join(fixture.build, "thread-skeleton.json"))),
+      visual_inventory: sha256(readFileSync(join(fixture.build, "visual-inventory.json"))),
+      image_manifest: sha256(readFileSync(join(fixture.build, "image-manifest.json"))), profile_fingerprint: profileFingerprint};
+    const profile = {...profileBeforeApproval, profile_fingerprint: profileFingerprint,
+      thread_exception: {...exceptionCore, accountable_approval: accountable({...exceptionApproval,
+        reviewed_artifact_hashes: hashes})},
+      accountable_approval: accountable({...independent_approval, reviewed_artifact_hashes: hashes})};
+    writeFileSync(join(fixture.build, "book-profile.json"), json(profile));
+
+    const validationReport = JSON.parse(readFileSync(join(fixture.build, "validation-report.json"), "utf8"));
+    validationReport.decoder_acceptance.review.reviewer = reviewerRecord;
+    writeFileSync(join(fixture.build, "validation-report.json"), json(validationReport));
+    const bookConfig = JSON.parse(readFileSync(join(fixture.build, "book-config.json"), "utf8"));
+    bookConfig.welcome.semantic_distinctness_review.reviewer = reviewerRecord;
+    writeFileSync(join(fixture.build, "book-config.json"), json(bookConfig));
+    const result = deriveMilestone({book: fixture.book});
+    assert.equal(result.milestone, "private-authoring-complete", JSON.stringify(result.firstBlocker, null, 2));
+
+    validationReport.decoder_acceptance.review.reviewer = {identity: "Another Human", role: "decoder reviewer"};
+    writeFileSync(join(fixture.build, "validation-report.json"), json(validationReport));
+    const rejected = deriveMilestone({book: fixture.book});
+    assert.equal(rejected.milestone, "rendered");
+    assert.equal(rejected.firstBlocker?.milestone, "decoder-accepted");
+    assert.match(rejected.firstBlocker.errors.join("\n"), /designated accountable human/i);
+  } finally {
+    rmSync(fixture.root, {recursive: true, force: true});
   }
 });
 

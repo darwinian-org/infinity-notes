@@ -7,6 +7,30 @@ stop at the current state, repair the evidence or artifact, and rerun the gate;
 schedule pressure, sunk effort, a passing count, and a successful upload do not
 weaken the requirement.
 
+## Accountable human review policy
+
+New and eligible in-flight BookOps use
+`single_accountable_human_v1`. One designated human is the accountable review
+authority for every human gate in the project. The same designated human may
+sign every gate, but each gate still requires a separate current decision with
+its own exact packet, artifact hashes, timestamp, role, rationale, and material
+judgment. Agents may author or repair artifacts but never sign, approve, or
+manufacture human evidence.
+
+Current evidence uses truthful `accountably_reviewed`,
+`accountable_review_outcome`, and `accountable_approval` fields and never
+writes one identity into both lead and independent roles. Completed dual-person evidence
+remains legacy-valid under schema v1 and is not rewritten. A gap-only legacy
+book may use its immutable human gap decision as the policy identity anchor
+while derived ledger projections migrate to accountable vocabulary; the
+decision bytes remain immutable. Ambiguous reviewer history or completed
+dual-person graph-or-later evidence blocks automatic migration.
+
+The review policy changes reviewer topology only. It never grants a
+publication scope, weakens source or semantic quality, converts validator
+output into acceptance, authorizes production mutation, or relaxes immutable
+release and rollback requirements.
+
 ## Canonical blocking requirements
 
 These rows are the normative release contract.
@@ -17,23 +41,24 @@ These rows are the normative release contract.
 | BOOK-AUTH-01 | BLOCKING | MUST record all four authorization scopes for every exact candidate using only admissible evidence; missing, hollow, expired, or ambiguous private_processing approval blocks every source-byte read. |
 | BOOK-STAGE-01 | BLOCKING | MUST enforce pre-extraction → extraction_validated → finalized source-manifest stages; byte-derived fields before extraction validation or finalization before deterministic build validation blocks advancement. |
 | BOOK-IDENTITY-01 | BLOCKING | MUST bind canonical absolute candidate paths and normalized units without traversal, symlink, hardlink, realpath aliases, duplicates, or unbound candidates; any identity ambiguity blocks intake. |
-| BOOK-RIGHTS-01 | BLOCKING | MUST independently gate public quotations, source visuals, and derived diagrams by their corresponding current approved scope; private_processing approval never authorizes publication. |
+| BOOK-RIGHTS-01 | BLOCKING | MUST separately gate public quotations, source visuals, and derived diagrams by their corresponding current approved scope; private_processing approval never authorizes publication. |
 | BOOK-SOURCE-01 | BLOCKING | MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement. |
 | BOOK-MAP-01 | BLOCKING | MUST complete two-pass mapping before authoring; missing pass-one structure mapping or pass-two deep extraction blocks advancement. |
 | BOOK-LEDGER-01 | BLOCKING | MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement. |
-| BOOK-LEDGER-SCHEMA-01 | BLOCKING | MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before independent Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute. |
+| BOOK-LEDGER-SCHEMA-01 | BLOCKING | MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before accountable Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute. |
 | BOOK-DEPTH-01 | BLOCKING | MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement. |
 | BOOK-DECODER-01 | BLOCKING | MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound semantic acceptance per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes. |
 | BOOK-VISUAL-01 | BLOCKING | MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement. |
 | BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
-| BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement. |
-| BOOK-FAST-TRACK-01 | BLOCKING | MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated independent-review signature. |
+| BOOK-GAP-01 | BLOCKING | MUST pass an accountable human gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative re-review. Unresolved material gaps block advancement. |
+| BOOK-GRAPH-01 | BLOCKING | MUST preserve exactly one root, one valid parent for every other thread, complete accepted-claim coverage, explicit logical parent relationships, source-grounded distinctness, and no cycles or unreachable nodes; any graph-integrity defect blocks advancement. |
+| BOOK-FAST-TRACK-01 | BLOCKING | MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid accountable reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated accountable-human signature. |
 | BOOK-WELCOME-01 | BLOCKING | MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not. |
 | BOOK-CURATION-01 | BLOCKING | MUST complete editorial homepage curation before publication; a direct URL alone never advances the book. |
 | BOOK-PARITY-01 | BLOCKING | MUST prove exact local/public parity for every reviewed public artifact; missing or mismatched parity blocks release closure. |
 | BOOK-PAGES-01 | BLOCKING | MUST deploy the reviewed frontend through Cloudflare Pages after content publication; an undeployed catalog blocks completion. |
 | BOOK-CHAT-01 | BLOCKING | MUST verify live chat for the published book; failed or unverified live chat blocks completion. |
-| BOOK-PLAN-01 | BLOCKING | MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
+| BOOK-PLAN-01 | BLOCKING | MUST persist and obtain an accountable human review of a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation. |
 | BOOK-WAVE-01 | BLOCKING | When versioned release support is configured, MUST publish through an immutable inactive release prefix and a persisted release manifest. The manifest book IDs, curated catalog additions, local inventory, remote plan, exact post-write inventory, active-pointer delta, and rollback pointer MUST be set-equal and hash-bound. Public content endpoints MUST not cache a response across an active-pointer change. Direct application to the active content prefix is prohibited for a planned wave. |
 | BOOK-WORKSPACE-01 | BLOCKING | MUST hand off an ignored or untracked private book workspace through a canonical-path and hash-reconciled private transfer, never a Git merge; moving its normalized private source root invalidates the previous binding and requires the staged intake and finalization boundary to be rerun before any release plan. |
 | BOOK-ROLLING-01 | BLOCKING | MUST serialize production release as one book, one immutable target, one remote-aware plan, one rollback boundary, and one verified live closure at a time; no subsequent book may cross the production boundary until the current release is closed or rolled back and verified. |
@@ -43,7 +68,7 @@ These rows are the normative release contract.
 These rows are normative applications of the blocking requirements. A scenario
 has exactly one decision; prose elsewhere cannot negate, swap, or broaden it.
 `ALLOW_PRIVATE_MAPPING` authorizes only private mapping from the finalized
-source and never weakens an independently pending publication scope.
+source and never weakens a separately pending publication scope.
 
 | Scenario ID | Decision | Blocking IDs | Rationale | Publication gate |
 |---|---|---|---|---|
@@ -61,7 +86,7 @@ Depth responds to the source rather than to a quota:
 - Large, multilayered, multi-volume, or unusually synthetic works normally
   support 45–70 or more when the source's reasoning warrants it.
 - A short or tightly focused source may support fewer than 30 only with a
-  written source-specific justification and independent gap approval.
+  written source-specific justification and accountable human approval.
 - Use one central root, normally 6–9 top-level arguments, and a meaningful
   hierarchy two to four levels deep.
 - `Welcome.md` uses a source-specific path minimum sufficient to decode its
@@ -69,14 +94,15 @@ Depth responds to the source rather than to a quota:
 
 These are diagnostic bands, not targets to hit mechanically. If the source
 supports more distinct reasoning, include it. If it supports less, explain and
-independently review the exception. Never split one claim, rename a chapter,
+record the exception in the accountable human decision. Never split one claim, rename a chapter,
 promote examples, or retain duplicates to satisfy a number.
 
 Record the source scale, adaptive rationale, planning band or exception,
 Welcome minimum, visual and formal-content obligations, primary shelf proposal,
-and both editorial and independent approvals in `book-profile.json`. A profile
-with pending approvals or an exception that lacks artifact-bound reviewer
-evidence cannot approve the graph.
+review-policy binding, and `accountable_approval` in `book-profile.json`. A
+profile with pending approval or an exception that lacks artifact-bound human
+evidence cannot approve the graph. Legacy schema-v1 profiles retain their
+completed editorial and independent approvals without conversion.
 
 ### Thread distinctness test
 
@@ -300,7 +326,7 @@ their reports. The validation evidence must cover:
 
 - the canonical closed-schema command
   `node scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` before
-  independent Pass 1 approval, and its exact `--release` form before a
+  accountable Pass 1 approval, and its exact `--release` form before a
   production plan;
 
 - ordered candidate completeness for every edition and volume, four scoped
@@ -315,7 +341,7 @@ their reports. The validation evidence must cover:
   candidates with no normalized unit;
 - source-manifest integrity and substantive-unit coverage;
 - complete coverage and claim ledgers with reviewed exclusions;
-- independent gap-review disposition;
+- accountable human gap-review disposition;
 - adaptive depth, distinctness, hierarchy depth, one root, parent validity,
   and absence of cycles;
 - stable safe slugs, unique titles, resolved links, useful backlinks, and no
@@ -336,7 +362,8 @@ Inspect the current scripts and their tests before invoking them. Never infer
 that a validator checks a contract merely because its name sounds relevant.
 Where automation does not yet enforce a requirement, perform and record the
 equivalent proportionate review; missing tooling is not a waiver. The default
-path uses independent review. Project-authorized batch fast track uses its
+path uses the designated accountable human through a separate decision at each
+gate. Project-authorized batch fast track uses its
 bounded acceptance sample plus full deterministic and public-safety checks;
 it never treats a missing mechanical check as advisory.
 

@@ -20,17 +20,27 @@ const pinnedSkillRoot = resolve(
   infinityNotesCard.treeSha.slice(0, 12),
   'skills',
 );
+const canonicalSkillRoot = resolve(
+  projectRoot,
+  'packages/infinity-notes-skills/skills',
+);
 const skillRoots = {
-  setup: resolve(pinnedSkillRoot, 'setup-infinity-notes-project'),
-  author: resolve(pinnedSkillRoot, 'author-infinity-notes-book'),
-  audit: resolve(pinnedSkillRoot, 'audit-infinity-notes-book'),
-  publish: resolve(pinnedSkillRoot, 'publish-infinity-notes-book'),
+  setup: resolve(canonicalSkillRoot, 'setup-infinity-notes-project'),
+  author: resolve(canonicalSkillRoot, 'author-infinity-notes-book'),
+  audit: resolve(canonicalSkillRoot, 'audit-infinity-notes-book'),
+  publish: resolve(canonicalSkillRoot, 'publish-infinity-notes-book'),
 };
 const agentsSkillRoots = {
   setup: resolve(projectRoot, '.agents/skills/setup-infinity-notes-project'),
   author: resolve(projectRoot, '.agents/skills/author-infinity-notes-book'),
   audit: resolve(projectRoot, '.agents/skills/audit-infinity-notes-book'),
   publish: resolve(projectRoot, '.agents/skills/publish-infinity-notes-book'),
+};
+const cardSkillRoots = {
+  setup: resolve(projectRoot, 'packages/infinity-notes-skills/cards/infinity-notes/skills/setup-infinity-notes-project'),
+  author: resolve(projectRoot, 'packages/infinity-notes-skills/cards/infinity-notes/skills/author-infinity-notes-book'),
+  audit: resolve(projectRoot, 'packages/infinity-notes-skills/cards/infinity-notes/skills/audit-infinity-notes-book'),
+  publish: resolve(projectRoot, 'packages/infinity-notes-skills/cards/infinity-notes/skills/publish-infinity-notes-book'),
 };
 
 const references = [
@@ -68,7 +78,7 @@ const blockingRequirements = [
   ],
   [
     'BOOK-RIGHTS-01',
-    'MUST independently gate public quotations, source visuals, and derived diagrams by their corresponding current approved scope; private_processing approval never authorizes publication.',
+    'MUST separately gate public quotations, source visuals, and derived diagrams by their corresponding current approved scope; private_processing approval never authorizes publication.',
   ],
   [
     'BOOK-SOURCE-01',
@@ -81,6 +91,10 @@ const blockingRequirements = [
   [
     'BOOK-LEDGER-01',
     'MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement.',
+  ],
+  [
+    'BOOK-LEDGER-SCHEMA-01',
+    'MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before accountable Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute.',
   ],
   [
     'BOOK-DEPTH-01',
@@ -100,7 +114,15 @@ const blockingRequirements = [
   ],
   [
     'BOOK-GAP-01',
-    'MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement.',
+    'MUST pass an accountable human gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative re-review. Unresolved material gaps block advancement.',
+  ],
+  [
+    'BOOK-GRAPH-01',
+    'MUST preserve exactly one root, one valid parent for every other thread, complete accepted-claim coverage, explicit logical parent relationships, source-grounded distinctness, and no cycles or unreachable nodes; any graph-integrity defect blocks advancement.',
+  ],
+  [
+    'BOOK-FAST-TRACK-01',
+    'MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid accountable reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated accountable-human signature.',
   ],
   [
     'BOOK-WELCOME-01',
@@ -124,7 +146,7 @@ const blockingRequirements = [
   ],
   [
     'BOOK-PLAN-01',
-    'MUST persist and independently review a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation.',
+    'MUST persist and obtain an accountable human review of a remote-aware publication plan before apply; a local-only dry run, bootstrap workaround, or unknown previews, stale keys, recovery marker, or metadata hash blocks mutation.',
   ],
   [
     'BOOK-WAVE-01',
@@ -221,7 +243,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-CLAIM-LEDGER',
     '`claim-ledger.json`',
-    'Stable claim_id, canonical claim, evidence, qualifications, parent relationship, distinction from neighbors, reasoning steps, concepts, disposition, independent_review_outcome, and status.',
+    'Stable claim_id, canonical claim, evidence, qualifications, parent relationship, distinction from neighbors, reasoning steps, concepts, disposition, accountable_review_outcome under the current policy, legacy independent_review_outcome only under schema v1, and status.',
   ],
   [
     'BOOK-ARTIFACT-VISUAL-INVENTORY',
@@ -246,7 +268,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-BOOK-PROFILE',
     '`book-profile.json`',
-    'source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, and independent_approval.',
+    'source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, review-policy binding, and accountable_approval under the current policy; legacy editorial_approval and independent_approval remain schema-v1 evidence.',
   ],
   [
     'BOOK-ARTIFACT-BOOK-CONFIG',
@@ -527,9 +549,30 @@ test('the decoder reference defines elastic source-grounded decompression and bo
   assert.match(decoder, /A strong Welcome never excuses thin threads or concepts/);
 });
 
+test('one accountable human is the canonical BookOps review authority', () => {
+  const quality = read(referencePath('references/book-quality-contract.md'));
+  const recipe = read(referencePath('references/book-authoring-recipe.md'));
+  const publication = read(referencePath('references/book-publication-runbook.md'));
+
+  for (const text of [quality, recipe, publication]) {
+    const normalized = text.replace(/\s+/gu, ' ');
+    assert.match(text, /single_accountable_human_v1/u);
+    assert.match(normalized, /same designated human/iu);
+    assert.match(normalized, /each gate[^.]*separate[^.]*decision|separate[^.]*decision[^.]*each gate/iu);
+    assert.match(normalized, /agents?[^.]*author[^.]*never[^.]*sign/iu);
+  }
+  assert.match(quality, /completed dual-person evidence[^.]*legacy[^.]*valid/iu);
+  assert.match(quality, /accountable_review_outcome/iu);
+  assert.match(quality, /accountable_approval/iu);
+  assert.match(recipe, /schema-v?1[^.]*`independent_review_outcome`|`independent_review_outcome`[^.]*schema v1/iu);
+  assert.match(publication, /review policy[^.]*cannot[^.]*authorize[^.]*publication scope/iu);
+});
+
 test('the routed skill bundle marks every canonical requirement as blocking', () => {
   const rows = tableRows(bundleText());
   const contractErrors = [];
+
+  assert.equal(blockingRequirements.length, 25);
 
   for (const [id, canonicalStatement] of blockingRequirements) {
     const matchingRows = rows.filter(([rowId]) => rowId === id);
@@ -706,19 +749,22 @@ test('the staged multi-source intake guidance covers every decision rationale', 
   );
 });
 
-test('Claude and Codex projections are drwn-owned, not package materialized', () => {
-  // After the CL-21 follow-up cutover the package owns only .agents/skills;
-  // drwn owns .claude and .codex materialization. The package must not
-  // write those trees, and parity is asserted against the agents projection.
+test('canonical skills project exactly to the package-owned agents and card surfaces', () => {
+  // The package owns its canonical skills, the bundled card source, and the
+  // .agents projection. drwn owns its immutable vendor pin plus .claude and
+  // .codex materialization; this test never rewrites or treats those as source.
   assert.equal(activeParityScope.length, 4);
 
   const mismatches = [];
   for (const {skill, path} of activeParityScope) {
-    const pinned = readFileSync(resolve(skillRoots[skill], path));
+    const canonical = readFileSync(resolve(skillRoots[skill], path));
     const projected = readFileSync(resolve(agentsSkillRoots[skill], path));
-    if (!pinned.equals(projected)) {
+    const bundled = readFileSync(resolve(cardSkillRoots[skill], path));
+    if (!canonical.equals(projected)) {
       mismatches.push(`agents/${skill}/${path}`);
     }
+    if (!canonical.equals(bundled)) mismatches.push(`card/${skill}/${path}`);
   }
-  assert.deepEqual(mismatches, [], `Agents projection differs from the pin: ${mismatches.join(', ')}`);
+  assert.deepEqual(mismatches, [], `Owned skill projection differs from canonical source: ${mismatches.join(', ')}`);
+  assert.ok(existsSync(pinnedSkillRoot), 'drwn-owned immutable vendor pin remains present');
 });

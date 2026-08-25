@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {reviewPolicySha256, validateReviewPolicy} from "../../packages/review-contracts/src/index.mjs";
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -87,7 +88,24 @@ function validateApprovedPaths(config, inventory, buildDirectory) {
   const profilePath = join(buildDirectory, "book-profile.json");
   if (existsSync(profilePath)) {
     const profile = readJson(profilePath);
-    if (review.reviewer.identity === profile.editorial_approval?.reviewer?.identity) {
+    if (profile.schema_version === 2) {
+      const policySha = profile.review_policy_sha256;
+      const policyPath = typeof policySha === "string" && /^[a-f0-9]{64}$/u.test(policySha)
+        ? join(buildDirectory, "reviews", "policies", `${policySha}.json`) : null;
+      if (!policyPath || !existsSync(policyPath)) throw new Error("Welcome review requires the active accountable policy record");
+      let policy;
+      try {
+        policy = validateReviewPolicy(readJson(policyPath));
+      } catch {
+        throw new Error("Welcome review requires a valid accountable policy record");
+      }
+      if (reviewPolicySha256(policy) !== policySha || policy.presentation_id !== config.meta?.id) {
+        throw new Error("Welcome review policy identity does not match the book");
+      }
+      if (review.reviewer.identity !== policy.reviewer.identity || review.reviewer.role !== policy.reviewer.role) {
+        throw new Error("Welcome path semantic distinctness reviewer must match the designated accountable human");
+      }
+    } else if (review.reviewer.identity === profile.editorial_approval?.reviewer?.identity) {
       throw new Error("Welcome path semantic distinctness reviewer must be independent from the lead editor");
     }
   }

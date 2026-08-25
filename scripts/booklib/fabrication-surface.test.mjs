@@ -41,6 +41,18 @@ test("build-acceptance cannot fabricate passing all-score-2 semantic evidence", 
   }
 });
 
+test("legacy schema migration cannot fabricate accountable or independent approvals", () => {
+  const root = mkdtempSync(join(tmpdir(), "legacy-migration-"));
+  try {
+    const result = spawnSync(process.execPath, [new URL("./migrate-legacy-schema.mjs", LIB).pathname, root], {encoding: "utf8"});
+    assert.notEqual(result.status, 0);
+    assert.match(`${result.stdout}\n${result.stderr}`,
+      /removed as an evidence-fabrication path|must be authored through human review/i);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
+});
+
 test("make-workflow no longer generates executable workflow output", () => {
   const root = mkdtempSync(join(tmpdir(), "fabrication-"));
   try {
