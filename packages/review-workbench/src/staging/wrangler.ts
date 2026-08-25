@@ -29,8 +29,10 @@ export function planPreviewDeployment({snapshot, configPath, assetsPath}: {
 }): PreviewDeploymentPlan {
   if (!safeId(snapshot.book_id) || !/^[a-f0-9]{64}$/u.test(snapshot.snapshot_id) ||
     Number.isNaN(Date.parse(snapshot.expires_at))) throw new Error("preview snapshot identity is invalid");
-  const book = snapshot.book_id.slice(0, 30).replace(/-+$/u, "");
-  const deploymentName = `infinity-notes-review-${book}-${snapshot.snapshot_id.slice(0, 10)}`;
+  const prefix = "infinity-notes-review-", digest = snapshot.snapshot_id.slice(0, 10);
+  const bookBudget = 54 - prefix.length - 1 - digest.length;
+  const book = snapshot.book_id.slice(0, bookBudget).replace(/-+$/u, "");
+  const deploymentName = `${prefix}${book}-${digest}`;
   if (!safeName(deploymentName)) throw new Error("preview deployment name is invalid");
   return {schema_version: 1, status: "planned", deployment_name: deploymentName,
     snapshot_id: snapshot.snapshot_id, expires_at: snapshot.expires_at,

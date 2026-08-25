@@ -12,6 +12,13 @@ describe("Wrangler preview lifecycle", () => {
     expect(plan.args.join(" ")).not.toMatch(/token|authorization|bearer/i);
   });
 
+  it("keeps long book preview names within Cloudflare's 54-character limit", () => {
+    const plan = planPreviewDeployment({snapshot: {...snapshot,
+      book_id: "the-communist-manifesto-with-a-long-edition-name"}, configPath: "wrangler.toml"});
+    expect(plan.deployment_name.length).toBeLessThanOrEqual(54);
+    expect(plan.deployment_name).toMatch(/^infinity-notes-review-[a-z0-9-]+-[a-f0-9]{10}$/);
+  });
+
   it("inherits the environment token without putting it in arguments", () => {
     const runner = vi.fn((_args: string[], _env: Record<string, string | undefined>) =>
       ({status: 0, stdout: "https://preview.example", stderr: ""}));
