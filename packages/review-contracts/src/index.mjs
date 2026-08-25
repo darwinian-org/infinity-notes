@@ -18,6 +18,9 @@ export const ACCOUNTABLE_HUMAN_GATES = Object.freeze([
 
 const FABRICATED_IDENTITY = /(?:\bai\b|codex|chatgpt|assistant|language model|default reviewer|unknown|pending)/iu;
 const PRESENTATION_ID = /^[a-z0-9][a-z0-9-]{0,127}$/u;
+const ATTEMPT_ID = /^[a-z0-9][a-z0-9-]{0,191}$/u;
+const SHA256 = /^[a-f0-9]{64}$/u;
+const GENERIC_EVIDENCE = /^(?:looks? good|approved|lgtm|fine|passes?)\.?$/iu;
 const POLICY_KEYS = [
   "schema_version", "kind", "mode", "presentation_id", "reviewer", "scope",
   "effective_at", "authorization",
@@ -37,6 +40,122 @@ function exactKeys(value, keys, label) {
   if (actual.length !== expected.length || actual.some((key, index) => key !== expected[index])) {
     throw new Error(`${label} has unknown or missing fields`);
   }
+}
+
+function meaningfulEvidence(value) {
+  return nonBlank(value) && value.trim().length >= 20 && !GENERIC_EVIDENCE.test(value.trim());
+}
+
+function validateAgentEnvelope(value, {
+  label, kind, presentationId, attemptId, epoch, verifiedAt, now = new Date(),
+}) {
+  if (value.schema_version !== 1 || value.kind !== kind) {
+    throw new Error(`${label} schema or kind is invalid`);
+  }
+  if (!PRESENTATION_ID.test(value.presentation_id ?? "")) {
+    throw new Error(`${label} presentation identity is invalid`);
+  }
+  if (!ATTEMPT_ID.test(value.attempt_id ?? "") || !Number.isSafeInteger(value.epoch) || value.epoch < 1) {
+    throw new Error(`${label} attempt and epoch are invalid`);
+  }
+  if (presentationId !== undefined && value.presentation_id !== presentationId) {
+    throw new Error(`${label} presentation identity does not match canonical metadata`);
+  }
+  if (attemptId !== undefined && value.attempt_id !== attemptId) {
+    throw new Error(`${label} attempt does not match accepted authority`);
+  }
+  if (epoch !== undefined && value.epoch !== epoch) {
+    throw new Error(`${label} epoch does not match accepted authority`);
+  }
+  if (verifiedAt !== undefined && value.verified_at !== verifiedAt) {
+    throw new Error(`${label} timestamp does not match accepted evidence`);
+  }
+  const timestamp = Date.parse(value.verified_at ?? "");
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  if (!Number.isFinite(timestamp) || !Number.isFinite(nowMs) || timestamp > nowMs) {
+    throw new Error(`${label} timestamp is invalid or future`);
+  }
+  if (value.status !== "passed" || !Array.isArray(value.blockers) || value.blockers.length !== 0) {
+    throw new Error(`${label} cannot pass with blockers or a non-passed status`);
+  }
+}
+
+export function validateCoverageVerificationRecord(value, context = {}) {
+  const label = "coverage verification";
+  exactKeys(value, ["schema_version", "kind", "presentation_id", "attempt_id", "epoch", "verified_at",
+    "source_manifest_sha256", "source_unit_map_sha256", "coverage_ledger_sha256", "status", "blockers",
+    "aggregate_rationale", "units"], label);
+  validateAgentEnvelope(value, {...context, label, kind: "agent/coverage-verification"});
+  for (const field of ["source_manifest_sha256", "source_unit_map_sha256", "coverage_ledger_sha256"]) {
+    if (!SHA256.test(value[field] ?? "")) throw new Error(`${label} ${field} must be a SHA-256 digest`);
+  }
+  if (!meaningfulEvidence(value.aggregate_rationale)) {
+    throw new Error(`${label} requires a specific aggregate rationale`);
+  }
+  if (!Array.isArray(value.units) || value.units.length === 0) {
+    throw new Error(`${label} requires at least one substantive unit result`);
+  }
+  const seen = new Set();
+  for (const unit of value.units) {
+    exactKeys(unit, ["source_unit_id", "status", "rationale"], "coverage unit verification");
+    if (!nonBlank(unit.source_unit_id) || seen.has(unit.source_unit_id)) {
+      throw new Error(`${label} has a missing or duplicate substantive unit`);
+    }
+    seen.add(unit.source_unit_id);
+    if (unit.status !== "passed" || !meaningfulEvidence(unit.rationale)) {
+      throw new Error(`${label} requires a passed status and specific rationale for ${unit.source_unit_id}`);
+    }
+  }
+  return value;
+}
+
+export function validateDecoderVerificationRecord(value, context = {}) {
+  const label = "decoder verification";
+  exactKeys(value, ["schema_version", "kind", "presentation_id", "attempt_id", "epoch", "verified_at",
+    "section_records_sha256", "rendered_notes_sha256", "status", "blockers", "notes"], label);
+  validateAgentEnvelope(value, {...context, label, kind: "agent/decoder-verification"});
+  for (const field of ["section_records_sha256", "rendered_notes_sha256"]) {
+    if (!SHA256.test(value[field] ?? "")) throw new Error(`${label} ${field} must be a SHA-256 digest`);
+  }
+  if (!Array.isArray(value.notes) || value.notes.length === 0) {
+    throw new Error(`${label} requires at least one decoder note`);
+  }
+  const seen = new Set();
+  const seenPaths = new Set();
+  for (const note of value.notes) {
+    exactKeys(note, ["kind", "id", "name", "path", "note_sha256", "disposition", "dimensions"], "decoder note");
+    const key = `${String(note.kind)}:${String(note.id)}`;
+    const expectedDimensions = note.kind === "concept"
+      ? ["definition", "operation", "source_grounding", "boundaries", "book_role"]
+      : note.kind === "thread"
+        ? ["claim", "reasoning", "source_grounding", "qualification", "consequence", "connections"]
+        : null;
+    if (!expectedDimensions || !nonBlank(note.id) || !nonBlank(note.name) || seen.has(key)) {
+      throw new Error(`${label} has an invalid or duplicate decoder identity`);
+    }
+    seen.add(key);
+    const pathPrefix = note.kind === "concept" ? "concepts/" : "threads/";
+    if (!nonBlank(note.path) || !note.path.startsWith(pathPrefix) || note.path.includes("..")
+      || seenPaths.has(note.path) || !SHA256.test(note.note_sha256 ?? "") || note.disposition !== "accepted") {
+      throw new Error(`${label} has invalid decoder path, hash, or disposition for ${note.id}`);
+    }
+    seenPaths.add(note.path);
+    if (!Array.isArray(note.dimensions) || note.dimensions.length !== expectedDimensions.length) {
+      throw new Error(`${label} dimension coverage mismatch for ${note.id}`);
+    }
+    const dimensions = new Set();
+    for (const dimension of note.dimensions) {
+      exactKeys(dimension, ["dimension", "score", "rationale"], "decoder dimension");
+      if (!expectedDimensions.includes(dimension.dimension) || dimensions.has(dimension.dimension)) {
+        throw new Error(`${label} has a duplicate or unknown dimension for ${note.id}`);
+      }
+      dimensions.add(dimension.dimension);
+      if (dimension.score !== 2 || !meaningfulEvidence(dimension.rationale)) {
+        throw new Error(`${label} requires explicit score 2 and specific rationale for ${note.id} ${dimension.dimension}`);
+      }
+    }
+  }
+  return value;
 }
 
 function canonical(value) {

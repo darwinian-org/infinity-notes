@@ -7,8 +7,8 @@ import {releaseResourceLease, showLease} from "../stores/leases.ts";
 import {scanPresentation, type ScanRunner, type ScanResult} from "../evidence/scanner.ts";
 import {acceptObservationForAttempt} from "../evidence/observations.ts";
 import {milestoneRank} from "../evidence/invalidation.ts";
-import {listActiveBlockers, resolveBlockerFromObservation} from "../domain/blockers.ts";
-import {writeHandoffProjection} from "../views/handoff.ts";
+import {listActiveBlockers, resolveBlockerFromObservation, type BlockerRecord} from "../domain/blockers.ts";
+import {writeHandoffProjection, type HandoffInput} from "../views/handoff.ts";
 import {applyAgentVerificationProjection, planAgentVerification,
   restoreAgentVerificationProjection, type AgentVerificationMode,
   type AgentVerificationPlan} from "../verifications/agent.ts";
@@ -25,7 +25,20 @@ export interface AssignmentSettlementInput {
   coordinatorInstanceId: string;
   now?: () => Date;
   runner?: ScanRunner;
+  effects?: Partial<AssignmentSettlementEffects>;
 }
+
+interface AssignmentSettlementEffects {
+  listActiveBlockers(runtimeRoot: string, presentationId?: string): BlockerRecord[];
+  resolveBlockerFromObservation(input: Parameters<typeof resolveBlockerFromObservation>[0]): void;
+  writeHandoffProjection(input: HandoffInput): Record<string, unknown>;
+}
+
+const DEFAULT_SETTLEMENT_EFFECTS: AssignmentSettlementEffects = {
+  listActiveBlockers,
+  resolveBlockerFromObservation,
+  writeHandoffProjection,
+};
 
 const verificationMode = (milestone: string): AgentVerificationMode | null =>
   milestone === "gap-accepted" ? "coverage" : milestone === "decoder-accepted" ? "decoder" : null;
@@ -112,6 +125,7 @@ export function settleAuthoringAssignment(input: AssignmentSettlementInput): {
   milestone: string;
   observation_id: string;
   acceptance_event_id: string;
+  reconciliation_warnings: string[];
 } {
   const now = input.now ?? (() => new Date());
   const {attempt, lease, assignment} = assignmentState(input);
@@ -120,6 +134,7 @@ export function settleAuthoringAssignment(input: AssignmentSettlementInput): {
   let terminalReason = "assignment settlement failed after canonical acceptance began";
   let projection: ReturnType<typeof applyAgentVerificationProjection> | null = null;
   let acceptanceCommitted = false;
+  const effects = {...DEFAULT_SETTLEMENT_EFFECTS, ...input.effects};
   try {
     if (agentPlan) projection = applyAgentVerificationProjection({bookRoot: resolve(input.workspaceRoot), plan: agentPlan});
     const observation = agentPlan
@@ -140,32 +155,55 @@ export function settleAuthoringAssignment(input: AssignmentSettlementInput): {
         batch_id: lease.batch_id, attempt_id: lease.attempt_id, epoch: lease.epoch,
         fencing_token_sha256: lease.fencing_token_sha256}, now: now()});
     acceptanceCommitted = true;
-    for (const blocker of listActiveBlockers(input.runtimeRoot, input.presentationId)) {
+    terminalReason = `canonical milestone ${observation.proven_milestone} accepted`;
+    const reconciliationWarnings: string[] = [];
+    let activeBlockers: BlockerRecord[] = [];
+    try {
+      activeBlockers = effects.listActiveBlockers(input.runtimeRoot, input.presentationId);
+    } catch (error) {
+      reconciliationWarnings.push(`blocker inventory requires reconciliation: ${(error as Error).message}`);
+    }
+    for (const blocker of activeBlockers) {
       if (blocker.minimum_milestone
         && milestoneRank(observation.proven_milestone) >= milestoneRank(blocker.minimum_milestone)) {
-        resolveBlockerFromObservation({runtimeRoot: input.runtimeRoot, blocker,
-          observation, scopeId: `presentations/${input.presentationId}`,
-          predecessor: null, recordedAt: now().toISOString()});
+        try {
+          effects.resolveBlockerFromObservation({runtimeRoot: input.runtimeRoot, blocker,
+            observation, scopeId: `presentations/${input.presentationId}`,
+            predecessor: null, recordedAt: now().toISOString()});
+        } catch (error) {
+          reconciliationWarnings.push(`blocker ${blocker.blocker_id} requires reconciliation: ${(error as Error).message}`);
+        }
       }
     }
-    writeHandoffProjection({runtimeRoot: input.runtimeRoot, presentationId: input.presentationId,
-      workspaceRoot: resolve(input.workspaceRoot), workspaceRelativeRoot: `examples/${input.presentationId}`,
-      milestone: observation.proven_milestone!, acceptedObservationIds: [observation.observation_id],
-      acceptanceEventIds: [accepted.event_id], checkpointId: null,
-      authority: {resource_id: lease.resource_id, coordinator_instance_id: lease.coordinator_instance_id,
-        batch_id: lease.batch_id, attempt_id: lease.attempt_id, epoch: lease.epoch,
-        fencing_token_sha256: lease.fencing_token_sha256},
-      blockers: listActiveBlockers(input.runtimeRoot, input.presentationId).map((blocker) => blocker.blocker_id),
-      nextTransition: nextTransition(observation.proven_milestone), decoderBindingSha256: null,
-      publicationReference: null, implementationVersion: "bookops 0.1.0", generatedAt: now().toISOString()});
-    terminalReason = `canonical milestone ${observation.proven_milestone} accepted`;
+    let remainingBlockers = activeBlockers.map((blocker) => blocker.blocker_id);
+    try {
+      remainingBlockers = effects.listActiveBlockers(input.runtimeRoot, input.presentationId)
+        .map((blocker) => blocker.blocker_id);
+    } catch (error) {
+      reconciliationWarnings.push(`post-acceptance blocker inventory requires reconciliation: ${(error as Error).message}`);
+    }
+    try {
+      effects.writeHandoffProjection({runtimeRoot: input.runtimeRoot, presentationId: input.presentationId,
+        workspaceRoot: resolve(input.workspaceRoot), workspaceRelativeRoot: `examples/${input.presentationId}`,
+        milestone: observation.proven_milestone!, acceptedObservationIds: [observation.observation_id],
+        acceptanceEventIds: [accepted.event_id], checkpointId: null,
+        authority: {resource_id: lease.resource_id, coordinator_instance_id: lease.coordinator_instance_id,
+          batch_id: lease.batch_id, attempt_id: lease.attempt_id, epoch: lease.epoch,
+          fencing_token_sha256: lease.fencing_token_sha256},
+        blockers: remainingBlockers,
+        nextTransition: nextTransition(observation.proven_milestone), decoderBindingSha256: null,
+        publicationReference: null, implementationVersion: "bookops 0.1.0", generatedAt: now().toISOString()});
+    } catch (error) {
+      reconciliationWarnings.push(`handoff projection requires reconciliation: ${(error as Error).message}`);
+    }
     return {status: "settled", attempt_id: input.attemptId,
       milestone: observation.proven_milestone!, observation_id: observation.observation_id,
-      acceptance_event_id: accepted.event_id};
+      acceptance_event_id: accepted.event_id, reconciliation_warnings: reconciliationWarnings};
   } catch (error) {
     if (projection && !acceptanceCommitted) {
       restoreAgentVerificationProjection({bookRoot: resolve(input.workspaceRoot), projection});
     }
+    if (acceptanceCommitted) terminalReason = "canonical milestone accepted; post-acceptance reconciliation failed";
     throw error;
   } finally {
     releaseResourceLease(input.runtimeRoot, {resource_id: lease.resource_id,

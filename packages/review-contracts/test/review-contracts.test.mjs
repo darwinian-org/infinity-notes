@@ -126,3 +126,33 @@ test("reviewable core fails closed on unknown artifacts and record shapes", asyn
   assert.throws(() => reviewableCoreSha256("book-build/unknown.json", {}), /unsupported reviewable artifact/i);
   assert.throws(() => reviewableCoreSha256("book-build/claim-ledger.json", []), /record/i);
 });
+
+test("agent verification records have one shared closed evidence contract", async () => {
+  const {validateCoverageVerificationRecord, validateDecoderVerificationRecord} = await subject();
+  const context = {presentationId: "book-a", attemptId: "attempt-1", epoch: 3,
+    verifiedAt: "2026-08-25T14:00:00.000Z", now: new Date("2026-08-25T14:05:00.000Z")};
+  const coverage = {schema_version: 1, kind: "agent/coverage-verification", presentation_id: "book-a",
+    attempt_id: "attempt-1", epoch: 3, verified_at: context.verifiedAt,
+    source_manifest_sha256: "a".repeat(64), source_unit_map_sha256: "b".repeat(64),
+    coverage_ledger_sha256: "c".repeat(64), status: "passed", blockers: [],
+    aggregate_rationale: "Every substantive unit is explicitly reconciled against the canonical coverage ledger.",
+    units: [{source_unit_id: "unit-1", status: "passed",
+      rationale: "This substantive unit has explicit reasoning and no unresolved material coverage gap."}]};
+  const decoder = {schema_version: 1, kind: "agent/decoder-verification", presentation_id: "book-a",
+    attempt_id: "attempt-1", epoch: 3, verified_at: context.verifiedAt,
+    section_records_sha256: "d".repeat(64), rendered_notes_sha256: "e".repeat(64),
+    status: "passed", blockers: [], notes: [{kind: "concept", id: "concept-1", name: "Concept One",
+      path: "concepts/Concept One.md", note_sha256: "f".repeat(64), disposition: "accepted",
+      dimensions: ["definition", "operation", "source_grounding", "boundaries", "book_role"]
+        .map((dimension) => ({dimension, score: 2,
+          rationale: `The ${dimension} evidence is source-specific, coherent, and explicit in the rendered note.`}))}]};
+  assert.deepEqual(validateCoverageVerificationRecord(coverage, context), coverage);
+  assert.deepEqual(validateDecoderVerificationRecord(decoder, context), decoder);
+  assert.throws(() => validateCoverageVerificationRecord({...coverage, units: []}, context),
+    /substantive unit/i);
+  assert.throws(() => validateDecoderVerificationRecord({...decoder,
+    notes: [{...decoder.notes[0], dimensions: decoder.notes[0].dimensions.slice(1)}]}, context),
+  /dimension coverage/i);
+  assert.throws(() => validateDecoderVerificationRecord({...decoder, unexpected: true}, context),
+    /unknown or missing fields/i);
+});

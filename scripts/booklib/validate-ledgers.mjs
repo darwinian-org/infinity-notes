@@ -5,7 +5,13 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateSchema } from "./schema-runtime.mjs";
-import {reviewableCore, reviewPolicySha256, validateReviewPolicy} from "../../packages/review-contracts/src/index.mjs";
+import {
+  reviewableCore,
+  reviewPolicySha256,
+  validateCoverageVerificationRecord,
+  validateDecoderVerificationRecord,
+  validateReviewPolicy,
+} from "../../packages/review-contracts/src/index.mjs";
 
 const SHA256 = /^[a-f0-9]{64}$/u;
 const LEDGER_SCHEMA = JSON.parse(
@@ -427,28 +433,32 @@ function validateAccountableApproval(approval, label, {
   }
 }
 
-function validateAgentRecord({bookDirectory, recordPath, recordSha256, kind, attemptId, epoch, label, errors}) {
+function validateAgentRecord({bookDirectory, recordPath, recordSha256, kind, attemptId, epoch,
+  verifiedAt, label, errors}) {
   if (recordPath !== `book-build/${kind}-verification.json`) {
     errors.push(`${label}: verification record path must be book-build/${kind}-verification.json`);
-    return;
+    return null;
   }
   const absolute = join(bookDirectory, recordPath);
   if (!existsSync(absolute)) {
     errors.push(`${label}: verification record is missing`);
-    return;
+    return null;
   }
   const bytes = readFileSync(absolute);
   if (!SHA256.test(recordSha256 ?? "") || sha256(bytes) !== recordSha256) {
     errors.push(`${label}: verification record hash mismatch`);
-    return;
+    return null;
   }
-  let value;
-  try { value = JSON.parse(bytes); } catch {
-    errors.push(`${label}: verification record is invalid JSON`);
-    return;
-  }
-  if (value?.kind !== `agent/${kind}-verification` || value?.attempt_id !== attemptId || value?.epoch !== epoch) {
-    errors.push(`${label}: verification record authority binding mismatch`);
+  try {
+    const value = JSON.parse(bytes);
+    const meta = JSON.parse(readFileSync(join(bookDirectory, "meta.json"), "utf8"));
+    const context = {presentationId: meta.id, attemptId, epoch, verifiedAt};
+    return kind === "coverage"
+      ? validateCoverageVerificationRecord(value, context)
+      : validateDecoderVerificationRecord(value, context);
+  } catch (error) {
+    errors.push(`${label}: ${(error instanceof Error ? error.message : String(error))}`);
+    return null;
   }
 }
 
@@ -466,11 +476,49 @@ function validateAgentCoverageVerification(verification, label, {errors, bookDir
   const verifiedAt = approvalTime(verification.verified_at);
   if (verifiedAt === null || verifiedAt > Date.now()) errors.push(`${label}: verified_at must be a valid non-future timestamp`);
   if (!meaningful(verification.rationale)) errors.push(`${label}: a meaningful rationale is required`);
-  validateAgentRecord({bookDirectory, recordPath: verification.verification_record_path,
-    recordSha256: verification.verification_record_sha256, kind: "coverage", attemptId, epoch, label, errors});
+  const value = validateAgentRecord({bookDirectory, recordPath: verification.verification_record_path,
+    recordSha256: verification.verification_record_sha256, kind: "coverage", attemptId, epoch,
+    verifiedAt: verification.verified_at, label, errors});
+  if (!value) return;
+  const build = join(bookDirectory, "book-build");
+  let sourceManifestBytes, sourceMapBytes, sourceMap, coverageLedger;
+  try {
+    sourceManifestBytes = readFileSync(join(build, "source-manifest.json"));
+    sourceMapBytes = readFileSync(join(build, "source-unit-map.json"));
+    sourceMap = JSON.parse(sourceMapBytes);
+    coverageLedger = JSON.parse(readFileSync(join(build, "coverage-ledger.json"), "utf8"));
+  } catch (error) {
+    errors.push(`${label}: canonical coverage inputs are unreadable (${error.message})`);
+    return;
+  }
+  if (value.source_manifest_sha256 !== sha256(sourceManifestBytes)
+    || value.source_unit_map_sha256 !== sha256(sourceMapBytes)) {
+    errors.push(`${label}: verification artifact hash mismatch`);
+  }
+  if (value.aggregate_rationale !== verification.rationale) {
+    errors.push(`${label}: verification rationale mismatch`);
+  }
+  const substantiveIds = (sourceMap.units ?? [])
+    .filter((unit) => unit?.classification === "substantive")
+    .map((unit) => unit?.source_unit_id)
+    .sort();
+  const verifiedIds = value.units.map((unit) => unit.source_unit_id).sort();
+  if (substantiveIds.length !== verifiedIds.length
+    || substantiveIds.some((id, index) => id !== verifiedIds[index])) {
+    errors.push(`${label}: verification must cover every substantive source unit exactly once`);
+  }
+  const coverageById = new Map((coverageLedger.units ?? []).map((unit) => [unit?.source_unit_id, unit]));
+  for (const unit of value.units) {
+    const covered = coverageById.get(unit.source_unit_id);
+    if (!covered || !Array.isArray(covered.reasoning) || covered.reasoning.length === 0
+      || !Array.isArray(covered.gaps) || covered.gaps.length > 0) {
+      errors.push(`${label}: verified unit ${unit.source_unit_id} has unresolved canonical coverage`);
+    }
+  }
 }
 
-function validateAgentDecoderVerification(verification, label, {errors, bookDirectory}) {
+function validateAgentDecoderVerification(verification, label, {errors, bookDirectory, acceptance = null,
+  sectionHash = null}) {
   if (!record(verification) || verification.method !== "independent_agent_decoder_verification") {
     errors.push(`${label}: independent agent decoder verification is required`);
     return;
@@ -482,8 +530,43 @@ function validateAgentDecoderVerification(verification, label, {errors, bookDire
   }
   const verifiedAt = approvalTime(verification.verified_at);
   if (verifiedAt === null || verifiedAt > Date.now()) errors.push(`${label}: verified_at must be a valid non-future timestamp`);
-  validateAgentRecord({bookDirectory, recordPath: verification.record_path,
-    recordSha256: verification.record_sha256, kind: "decoder", attemptId, epoch, label, errors});
+  const value = validateAgentRecord({bookDirectory, recordPath: verification.record_path,
+    recordSha256: verification.record_sha256, kind: "decoder", attemptId, epoch,
+    verifiedAt: verification.verified_at, label, errors});
+  if (!value) return;
+  const build = join(bookDirectory, "book-build");
+  let currentAcceptance = acceptance;
+  if (!currentAcceptance) {
+    try {
+      currentAcceptance = JSON.parse(readFileSync(join(build, "validation-report.json"), "utf8"))?.decoder_acceptance;
+    } catch (error) {
+      errors.push(`${label}: canonical decoder acceptance is unreadable (${error.message})`);
+      return;
+    }
+  }
+  let currentSectionHash = sectionHash;
+  if (!currentSectionHash) {
+    try {
+      const sectionRoot = join(build, "sections");
+      const files = readdirSync(sectionRoot).filter((name) => name.endsWith(".json")).sort()
+        .map((name) => ({name, bytes: readFileSync(join(sectionRoot, name))}));
+      currentSectionHash = sectionRecordsHash(files);
+    } catch (error) {
+      errors.push(`${label}: canonical section records are unreadable (${error.message})`);
+      return;
+    }
+  }
+  if (value.section_records_sha256 !== currentSectionHash) {
+    errors.push(`${label}: verification section-record hash mismatch`);
+  }
+  if (JSON.stringify(canonical(value.notes)) !== JSON.stringify(canonical(currentAcceptance?.notes))) {
+    errors.push(`${label}: accepted decoder notes do not match the verification record`);
+  }
+  const inventory = value.notes.map((note) => ({name: note.path, bytes: Buffer.from(note.note_sha256)}))
+    .sort((left, right) => left.name.localeCompare(right.name, "en"));
+  if (value.rendered_notes_sha256 !== sectionRecordsHash(inventory)) {
+    errors.push(`${label}: rendered-note inventory hash mismatch`);
+  }
 }
 
 // Stage: mapped — the finalized source manifest is exactly reconciled with
@@ -539,7 +622,7 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
 
 // Stage: gap-accepted — every mapped unit has reasoned, independently
 // reviewed editorial coverage.
-export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors, {
+export function stageGapAccepted({ coverageLedger }, { manifestIds, manifestById }, errors, {
   reviewPolicy = {value: null, sha256: null, problems: []}, bookDirectory = null,
 } = {}) {
   requireReviewSchema(coverageLedger, "coverage-ledger.json", errors);
@@ -562,9 +645,11 @@ export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors, {
         errors.push(`coverage-ledger.json: ${unit.source_unit_id} has an unreasoned exclusion`);
       }
     }
-    const expectedReviewStatus = agentVerified ? "agent_verified"
-      : coverageLedger?.schema_version === 2 ? "accountably_reviewed" : "independently_reviewed";
-    if (unit.review_status !== expectedReviewStatus) {
+    const substantive = manifestById?.get(unit?.source_unit_id)?.classification === "substantive";
+    const expectedReviewStatus = agentVerified && substantive ? "agent_verified"
+      : !agentVerified && coverageLedger?.schema_version === 2 ? "accountably_reviewed"
+        : !agentVerified ? "independently_reviewed" : null;
+    if (expectedReviewStatus && unit.review_status !== expectedReviewStatus) {
       errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be ${expectedReviewStatus}`);
     }
   }
@@ -1106,7 +1191,7 @@ export function stageDecoderAccepted({
   if (verification?.method === "independent_agent_decoder_verification") {
     if (review !== undefined) errors.push("validation-report.json: decoder acceptance cannot mix human review and agent verification");
     validateAgentDecoderVerification(verification, "validation-report.json: decoder acceptance", {
-      errors, bookDirectory,
+      errors, bookDirectory, acceptance, sectionHash,
     });
   } else {
     if (review?.method !== "human_decoder_review") {

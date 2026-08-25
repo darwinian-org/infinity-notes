@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { notesInventoryHash } from "./validate-ledgers.mjs";
+import { notesInventoryHash, stageGapAccepted } from "./validate-ledgers.mjs";
 import { validateSchema } from "./schema-runtime.mjs";
 
 const CLI = new URL("./validate-ledgers.mjs", import.meta.url);
@@ -583,6 +583,79 @@ function rejectMutation(t, label, mutate, expected) {
   });
 }
 
+function renderedNotesHash(notes) {
+  const hash = createHash("sha256");
+  for (const note of [...notes].sort((left, right) => left.path.localeCompare(right.path, "en"))) {
+    hash.update(note.path);
+    hash.update("\0");
+    hash.update(note.note_sha256);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
+function installAgentDecoderVerification(f) {
+  const report = f.read("validation-report.json");
+  const notes = report.decoder_acceptance.notes.map((note) => ({
+    ...note,
+    name: note.kind === "concept"
+      ? f.conceptRecord.name
+      : f.threadRecords.find((record) => record.claim_id === note.id).name,
+  }));
+  const recordPath = join(f.build, "decoder-verification.json");
+  writeJson(recordPath, {schema_version: 1, kind: "agent/decoder-verification",
+    presentation_id: "synthetic-large-book", attempt_id: "attempt-decoder-1", epoch: 2,
+    verified_at: "2026-08-03T13:00:00.000Z",
+    section_records_sha256: report.decoder_acceptance.section_records_sha256,
+    rendered_notes_sha256: renderedNotesHash(notes), status: "passed", blockers: [], notes});
+  delete report.decoder_acceptance.review;
+  report.decoder_acceptance.notes = notes;
+  report.decoder_acceptance.verification = {
+    method: "independent_agent_decoder_verification",
+    attempt_id: "attempt-decoder-1",
+    epoch: 2,
+    verified_at: "2026-08-03T13:00:00.000Z",
+    record_path: "book-build/decoder-verification.json",
+    record_sha256: sha256(readFileSync(recordPath)),
+  };
+  f.write("validation-report.json", report);
+  return recordPath;
+}
+
+function installAgentCoverageVerification(f) {
+  const manifestPath = join(f.build, "source-manifest.json");
+  const mapPath = join(f.build, "source-unit-map.json");
+  const ledgerPath = join(f.build, "coverage-ledger.json");
+  const map = f.read("source-unit-map.json");
+  const beforeBytes = readFileSync(ledgerPath);
+  const recordPath = join(f.build, "coverage-verification.json");
+  const substantiveIds = map.units
+    .filter((unit) => unit.classification === "substantive")
+    .map((unit) => unit.source_unit_id);
+  writeJson(recordPath, {schema_version: 1, kind: "agent/coverage-verification",
+    presentation_id: "synthetic-large-book", attempt_id: "attempt-coverage-1", epoch: 1,
+    verified_at: "2026-08-03T11:30:00.000Z",
+    source_manifest_sha256: sha256(readFileSync(manifestPath)),
+    source_unit_map_sha256: sha256(readFileSync(mapPath)),
+    coverage_ledger_sha256: sha256(beforeBytes), status: "passed", blockers: [],
+    aggregate_rationale: "Every substantive source unit and its material coverage fields were independently verified.",
+    units: substantiveIds.map((sourceUnitId) => ({source_unit_id: sourceUnitId, status: "passed",
+      rationale: `The substantive source unit ${sourceUnitId} has explicit reasoning and no unresolved material gap.`}))});
+  const coverage = JSON.parse(beforeBytes.toString("utf8"));
+  coverage.schema_version = 2;
+  coverage.units = coverage.units.map((unit) => substantiveIds.includes(unit.source_unit_id)
+    ? {...unit, review_status: "agent_verified"} : unit);
+  coverage.aggregate_review = {status: "approved", method: "independent_agent_coverage_verification",
+    verifier: {attempt_id: "attempt-coverage-1", epoch: 1}, verified_at: "2026-08-03T11:30:00.000Z",
+    rationale: "Every substantive source unit and its material coverage fields were independently verified.",
+    verification_record_path: "book-build/coverage-verification.json",
+    verification_record_sha256: sha256(readFileSync(recordPath))};
+  f.write("coverage-ledger.json", coverage);
+  f.refreshProfileBindings();
+  f.refreshHandoffFingerprint();
+  return recordPath;
+}
+
 test("accepts a complete large-book release fixture", (t) => {
   const f = fixture();
   t.after(() => rmSync(f.root, { recursive: true, force: true }));
@@ -597,21 +670,7 @@ test("accepts a complete large-book release fixture", (t) => {
 test("accepts independent agent decoder verification without a human semantic signature", (t) => {
   const f = fixture();
   t.after(() => rmSync(f.root, {recursive: true, force: true}));
-  const recordPath = join(f.build, "decoder-verification.json");
-  writeJson(recordPath, {schema_version: 1, kind: "agent/decoder-verification",
-    presentation_id: "synthetic-large-book", attempt_id: "attempt-decoder-1", epoch: 2,
-    verified_at: "2026-08-03T13:00:00.000Z"});
-  const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
-  delete report.decoder_acceptance.review;
-  report.decoder_acceptance.verification = {
-    method: "independent_agent_decoder_verification",
-    attempt_id: "attempt-decoder-1",
-    epoch: 2,
-    verified_at: "2026-08-03T13:00:00.000Z",
-    record_path: "book-build/decoder-verification.json",
-    record_sha256: sha256(readFileSync(recordPath)),
-  };
-  writeJson(f.validationReportPath, report);
+  installAgentDecoderVerification(f);
   const result = run(f.book);
   assert.equal(result.status, 0, result.stderr);
 });
@@ -619,23 +678,64 @@ test("accepts independent agent decoder verification without a human semantic si
 test("accepts independent agent coverage verification without creating human review evidence", (t) => {
   const f = fixture();
   t.after(() => rmSync(f.root, {recursive: true, force: true}));
-  const recordPath = join(f.build, "coverage-verification.json");
-  writeJson(recordPath, {schema_version: 1, kind: "agent/coverage-verification",
-    presentation_id: "synthetic-large-book", attempt_id: "attempt-coverage-1", epoch: 1,
-    verified_at: "2026-08-03T11:30:00.000Z"});
-  const coverage = f.read("coverage-ledger.json");
-  coverage.schema_version = 2;
-  coverage.units = coverage.units.map((unit) => ({...unit, review_status: "agent_verified"}));
-  coverage.aggregate_review = {status: "approved", method: "independent_agent_coverage_verification",
-    verifier: {attempt_id: "attempt-coverage-1", epoch: 1}, verified_at: "2026-08-03T11:30:00.000Z",
-    rationale: "Every substantive source unit and its material coverage fields were independently verified.",
-    verification_record_path: "book-build/coverage-verification.json",
-    verification_record_sha256: sha256(readFileSync(recordPath))};
-  f.write("coverage-ledger.json", coverage);
-  f.refreshProfileBindings();
-  f.refreshHandoffFingerprint();
+  installAgentCoverageVerification(f);
   const result = run(f.book);
   assert.equal(result.status, 0, result.stderr);
+});
+
+test("rejects reduced agent records even when the acceptance hash is current", async (t) => {
+  await t.test("decoder record", () => {
+    const f = fixture();
+    t.after(() => rmSync(f.root, {recursive: true, force: true}));
+    const recordPath = installAgentDecoderVerification(f);
+    writeJson(recordPath, {schema_version: 1, kind: "agent/decoder-verification",
+      presentation_id: "synthetic-large-book", attempt_id: "attempt-decoder-1", epoch: 2,
+      verified_at: "2026-08-03T13:00:00.000Z"});
+    const report = f.read("validation-report.json");
+    report.decoder_acceptance.verification.record_sha256 = sha256(readFileSync(recordPath));
+    f.write("validation-report.json", report);
+    const result = run(f.book);
+    assert.notEqual(result.status, 0, result.stdout);
+    assert.match(result.stderr, /decoder verification.*unknown or missing fields/i);
+  });
+
+  await t.test("coverage record", () => {
+    const f = fixture();
+    t.after(() => rmSync(f.root, {recursive: true, force: true}));
+    const recordPath = installAgentCoverageVerification(f);
+    writeJson(recordPath, {schema_version: 1, kind: "agent/coverage-verification",
+      presentation_id: "synthetic-large-book", attempt_id: "attempt-coverage-1", epoch: 1,
+      verified_at: "2026-08-03T11:30:00.000Z"});
+    const coverage = f.read("coverage-ledger.json");
+    coverage.aggregate_review.verification_record_sha256 = sha256(readFileSync(recordPath));
+    f.write("coverage-ledger.json", coverage);
+    f.refreshProfileBindings();
+    f.refreshHandoffFingerprint();
+    const result = run(f.book);
+    assert.notEqual(result.status, 0, result.stdout);
+    assert.match(result.stderr, /coverage verification.*unknown or missing fields/i);
+  });
+});
+
+test("agent coverage requires verification only for substantive source units", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, {recursive: true, force: true}));
+  const manifest = f.read("source-manifest.json");
+  manifest.files[1].classification = "apparatus";
+  f.write("source-manifest.json", manifest);
+  const map = f.read("source-unit-map.json");
+  map.units[1].classification = "apparatus";
+  f.write("source-unit-map.json", map);
+  installAgentCoverageVerification(f);
+  const coverage = f.read("coverage-ledger.json");
+  assert.equal(coverage.units[0].review_status, "agent_verified");
+  assert.equal(coverage.units[1].review_status, "independently_reviewed");
+  const errors = [];
+  stageGapAccepted({coverageLedger: coverage}, {
+    manifestIds: manifest.files.map((unit) => unit.source_unit_id),
+    manifestById: new Map(manifest.files.map((unit) => [unit.source_unit_id, unit])),
+  }, errors, {bookDirectory: f.book});
+  assert.deepEqual(errors, []);
 });
 
 test("runtime validation executes the closed ledger schemas", (t) => {

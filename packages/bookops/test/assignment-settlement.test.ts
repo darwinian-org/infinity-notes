@@ -142,6 +142,53 @@ describe("assignment settlement", () => {
     } finally { rmSync(state.storageRoot, {recursive: true, force: true}); }
   });
 
+  it("settles accepted agent evidence when handoff projection requires reconciliation", () => {
+    const state = setupDecoder();
+    try {
+      const result = settleAuthoringAssignment({runtimeRoot: state.runtimeRoot,
+        repositoryRoot: state.repositoryRoot, workspaceRoot: state.workspaceRoot,
+        presentationId: "book-a", attemptId: state.authority.attempt_id, report: state.report,
+        coordinatorInstanceId: "coord-1", now: () => NOW,
+        runner: () => ({failed: false, report: {book: "book-a", release: false, milestone: "decoder-accepted",
+          first_blocker: {milestone: "private-authoring-complete", errors: ["reader architecture pending"]}}}),
+        effects: {writeHandoffProjection: () => { throw new Error("injected handoff failure"); }}});
+      expect(result).toMatchObject({status: "settled", milestone: "decoder-accepted",
+        reconciliation_warnings: [expect.stringMatching(/handoff.*injected handoff failure/i)]});
+      expect(JSON.parse(readFileSync(state.validationPath, "utf8")).decoder_acceptance.verification)
+        .toMatchObject({attempt_id: state.authority.attempt_id, epoch: state.authority.epoch});
+      expect(showAttempt(state.runtimeRoot, state.authority.attempt_id)?.state).toBe("settled");
+      expect(showLease(state.runtimeRoot, "book:book-a")).toBeNull();
+      expect(verifyChain(state.runtimeRoot, "presentations/book-a").head?.payload_type).toBe("gate-accepted");
+    } finally { rmSync(state.storageRoot, {recursive: true, force: true}); }
+  });
+
+  it("settles accepted evidence while leaving a failed blocker resolution active for reconciliation", () => {
+    const state = setup();
+    try {
+      const report = {attempt_id: "attempt-1", epoch: 1,
+        fencing_token_sha256: state.authority.fencing_token_sha256, milestone_claimed: "mapped",
+        commands_run: ["derive mapped"], files_changed: ["book-build/source-unit-map.json"], blockers: []};
+      const blocker = {schema_version: 1 as const, kind: "blocker" as const, blocker_id: "blk-mapped",
+        presentation_id: "book-a", resource_id: "book:book-a", resolver_class: "mapping",
+        reason: "mapping pending", unblock_evidence_sha256: "c".repeat(64), gate_id: "mapped",
+        blocked_observation_id: null, blocked_artifact_fingerprint: null, blocked_attempt_id: null,
+        blocked_epoch: null, minimum_milestone: "mapped", created_at: NOW.toISOString(), lease_retained: false};
+      const result = settleAuthoringAssignment({runtimeRoot: state.runtimeRoot,
+        repositoryRoot: state.repositoryRoot, workspaceRoot: state.workspaceRoot,
+        presentationId: "book-a", attemptId: "attempt-1", report,
+        coordinatorInstanceId: "coord-1", now: () => NOW,
+        runner: () => ({failed: false, report: {book: "book-a", release: false, milestone: "mapped",
+          first_blocker: {milestone: "gap-accepted", errors: ["verification pending"]}}}),
+        effects: {listActiveBlockers: () => [blocker],
+          resolveBlockerFromObservation: () => { throw new Error("injected blocker failure"); }}});
+      expect(result).toMatchObject({status: "settled", milestone: "mapped",
+        reconciliation_warnings: [expect.stringMatching(/blocker blk-mapped.*injected blocker failure/i)]});
+      expect(showAttempt(state.runtimeRoot, "attempt-1")?.state).toBe("settled");
+      expect(showLease(state.runtimeRoot, "book:book-a")).toBeNull();
+      expect(verifyChain(state.runtimeRoot, "presentations/book-a").head?.payload_type).toBe("gate-accepted");
+    } finally { rmSync(state.storageRoot, {recursive: true, force: true}); }
+  });
+
   it("rolls back projected agent evidence when the canonical scan cannot prove the target", () => {
     const state = setupDecoder();
     try {

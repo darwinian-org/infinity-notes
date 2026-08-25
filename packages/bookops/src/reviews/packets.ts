@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join, resolve} from "node:path";
 import {canonicalJson} from "../evidence/fingerprint.ts";
 import {REVIEW_PACKET, REVIEW_PACKET_V2, validateRecord} from "../domain/contracts.ts";
-import {reviewableCoreSha256, reviewPolicySha256, type ReviewPolicyV1} from "@infinity-notes/review-contracts";
+import {reviewableCoreSha256, reviewPolicySha256, type ReviewPolicy} from "@infinity-notes/review-contracts";
 
 const sha256 = (value: Buffer | string) => createHash("sha256").update(value).digest("hex");
 
@@ -36,7 +36,7 @@ export type ReviewPacket = LegacyReviewPacket | AccountableReviewPacket;
 
 export function createReviewPacket({bookRoot, presentationId, reviewType, artifactPaths, leadIdentity, reviewPolicy, generatedAt}: {
   bookRoot: string; presentationId: string; reviewType: string; artifactPaths: string[];
-  leadIdentity?: string | null; reviewPolicy?: ReviewPolicyV1 | null; generatedAt: string;
+  leadIdentity?: string | null; reviewPolicy?: ReviewPolicy | null; generatedAt: string;
 }): ReviewPacket {
   const root = resolve(bookRoot);
   const rawArtifacts = [...new Set(artifactPaths)].sort().map((path) => {

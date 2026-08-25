@@ -1,6 +1,7 @@
 import {createHash} from "node:crypto";
 import {existsSync, readFileSync, readdirSync, renameSync, writeFileSync} from "node:fs";
 import {join, relative, resolve} from "node:path";
+import {validateCoverageVerificationRecord, validateDecoderVerificationRecord} from "@infinity-notes/review-contracts";
 
 type JsonRecord = Record<string, any>;
 export type AgentVerificationMode = "coverage" | "decoder";
@@ -23,38 +24,12 @@ export interface AppliedAgentVerificationProjection {
   afterSha256: string;
 }
 
-const generic = /^(?:looks? good|approved|lgtm|fine|passes?)\.?$/iu;
-const record = (value: unknown): value is JsonRecord => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const sha256 = (value: Buffer | string): string => createHash("sha256").update(value).digest("hex");
-const meaningful = (value: unknown): value is string => typeof value === "string"
-  && value.trim().length >= 20 && !generic.test(value.trim());
-
-function exactKeys(value: unknown, keys: string[], label: string): asserts value is JsonRecord {
-  if (!record(value)) throw new Error(`${label} must be a record`);
-  const actual = Object.keys(value).sort(), expected = [...keys].sort();
-  if (actual.length !== expected.length || actual.some((key, index) => key !== expected[index])) {
-    throw new Error(`${label} has unknown or missing fields`);
-  }
-}
 
 function aggregateHash(entries: Array<{name: string; bytes: Buffer}>): string {
   const hash = createHash("sha256");
   for (const {name, bytes} of entries) hash.update(name).update("\0").update(bytes).update("\0");
   return hash.digest("hex");
-}
-
-function safeAuthority(value: JsonRecord, authority: VerificationAuthority, now: Date, label: string): void {
-  if (value.attempt_id !== authority.attemptId || value.epoch !== authority.epoch) {
-    throw new Error(`${label} authority does not match the held attempt and epoch`);
-  }
-  if (!/^[a-z0-9][a-z0-9-]{0,191}$/u.test(authority.attemptId)
-    || !Number.isSafeInteger(authority.epoch) || authority.epoch < 1) {
-    throw new Error(`${label} authority is invalid`);
-  }
-  const verifiedAt = Date.parse(String(value.verified_at ?? ""));
-  if (!Number.isFinite(verifiedAt) || verifiedAt > now.getTime()) {
-    throw new Error(`${label} timestamp is invalid or future`);
-  }
 }
 
 function decoderPlan({bookRoot, inputPath, authority, now}: {
@@ -66,17 +41,10 @@ function decoderPlan({bookRoot, inputPath, authority, now}: {
     throw new Error("decoder verification input must be book-build/decoder-verification.json");
   }
   const inputBytes = readFileSync(canonicalInput);
-  const input = JSON.parse(inputBytes.toString("utf8")) as unknown;
-  exactKeys(input, ["schema_version", "kind", "presentation_id", "attempt_id", "epoch", "verified_at",
-    "section_records_sha256", "rendered_notes_sha256", "status", "blockers", "notes"], "decoder verification");
+  const parsed = JSON.parse(inputBytes.toString("utf8")) as unknown;
   const meta = JSON.parse(readFileSync(join(root, "meta.json"), "utf8")) as JsonRecord;
-  if (input.schema_version !== 1 || input.kind !== "agent/decoder-verification" || input.presentation_id !== meta.id) {
-    throw new Error("decoder verification identity is invalid");
-  }
-  safeAuthority(input, authority, now, "decoder verification");
-  if (input.status !== "passed" || !Array.isArray(input.blockers) || input.blockers.length !== 0) {
-    throw new Error("decoder verification cannot pass with blockers or a non-passed status");
-  }
+  const input = validateDecoderVerificationRecord(parsed, {presentationId: String(meta.id),
+    attemptId: authority.attemptId, epoch: authority.epoch, now}) as JsonRecord;
   const sectionsRoot = join(build, "sections");
   const sectionFiles = readdirSync(sectionsRoot).filter((name) => name.endsWith(".json")).sort()
     .map((name) => ({name, bytes: readFileSync(join(sectionsRoot, name))}));
@@ -108,7 +76,6 @@ function decoderPlan({bookRoot, inputPath, authority, now}: {
   }
   const seen = new Set<string>(), inventory: Array<{name: string; bytes: Buffer}> = [];
   for (const note of input.notes) {
-    exactKeys(note, ["kind", "id", "name", "path", "note_sha256", "disposition", "dimensions"], "decoder note");
     const key = `${String(note.kind)}:${String(note.id)}`, expected = expectedByKey.get(key);
     if (!expected || seen.has(key)) throw new Error(`decoder verification has unexpected or duplicate decoder ${String(note.id)}`);
     seen.add(key);
@@ -128,12 +95,8 @@ function decoderPlan({bookRoot, inputPath, authority, now}: {
     }
     const dimensions = new Set<string>();
     for (const dimension of note.dimensions) {
-      exactKeys(dimension, ["dimension", "score", "rationale"], "decoder dimension");
       if (dimensions.has(dimension.dimension) || !expected.dimensions.includes(dimension.dimension)) {
         throw new Error(`decoder verification has duplicate or unknown dimension for ${expected.id}`);
-      }
-      if (dimension.score !== 2 || !meaningful(dimension.rationale)) {
-        throw new Error(`decoder verification requires explicit score 2 and specific rationale for ${expected.id} ${String(dimension.dimension)}`);
       }
       dimensions.add(dimension.dimension);
     }
@@ -161,19 +124,10 @@ function coveragePlan({bookRoot, inputPath, authority, now}: {
   if (relative(root, canonicalInput) !== "book-build/coverage-verification.json") {
     throw new Error("coverage verification input must be book-build/coverage-verification.json");
   }
-  const inputBytes = readFileSync(canonicalInput), input = JSON.parse(inputBytes.toString("utf8")) as unknown;
-  exactKeys(input, ["schema_version", "kind", "presentation_id", "attempt_id", "epoch", "verified_at",
-    "source_manifest_sha256", "source_unit_map_sha256", "coverage_ledger_sha256", "status", "blockers",
-    "aggregate_rationale", "units"], "coverage verification");
+  const inputBytes = readFileSync(canonicalInput), parsed = JSON.parse(inputBytes.toString("utf8")) as unknown;
   const meta = JSON.parse(readFileSync(join(root, "meta.json"), "utf8")) as JsonRecord;
-  if (input.schema_version !== 1 || input.kind !== "agent/coverage-verification" || input.presentation_id !== meta.id) {
-    throw new Error("coverage verification identity is invalid");
-  }
-  safeAuthority(input, authority, now, "coverage verification");
-  if (input.status !== "passed" || !Array.isArray(input.blockers) || input.blockers.length !== 0) {
-    throw new Error("coverage verification cannot pass with blockers or a non-passed status");
-  }
-  if (!meaningful(input.aggregate_rationale)) throw new Error("coverage verification requires a specific aggregate rationale");
+  const input = validateCoverageVerificationRecord(parsed, {presentationId: String(meta.id),
+    attemptId: authority.attemptId, epoch: authority.epoch, now}) as JsonRecord;
   const manifestPath = join(build, "source-manifest.json"), mapPath = join(build, "source-unit-map.json");
   const targetPath = "book-build/coverage-ledger.json", absoluteTarget = join(root, targetPath);
   const manifestBytes = readFileSync(manifestPath), mapBytes = readFileSync(mapPath), beforeBytes = readFileSync(absoluteTarget);
@@ -192,15 +146,11 @@ function coveragePlan({bookRoot, inputPath, authority, now}: {
   const coverageById = new Map((ledger.units ?? []).map((unit: JsonRecord) => [String(unit.source_unit_id), unit]));
   const seen = new Set<string>();
   for (const unit of input.units) {
-    exactKeys(unit, ["source_unit_id", "status", "rationale"], "coverage unit verification");
     const id = String(unit.source_unit_id);
     if (!substantiveIds.includes(id) || seen.has(id)) {
       throw new Error(`coverage verification has unexpected or duplicate source unit ${id}`);
     }
     seen.add(id);
-    if (unit.status !== "passed" || !meaningful(unit.rationale)) {
-      throw new Error(`coverage verification requires a passed status and specific rationale for ${id}`);
-    }
     const covered = coverageById.get(id);
     if (!covered || !Array.isArray(covered.reasoning) || covered.reasoning.length === 0
       || (Array.isArray(covered.gaps) && covered.gaps.length > 0)) {

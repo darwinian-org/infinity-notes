@@ -599,6 +599,17 @@ function sectionRecordsHash(sectionsDirectory, files) {
   return hash.digest("hex");
 }
 
+function verificationNotesHash(notes) {
+  const hash = createHash("sha256");
+  for (const note of [...notes].sort((left, right) => left.path.localeCompare(right.path, "en"))) {
+    hash.update(note.path);
+    hash.update("\0");
+    hash.update(note.note_sha256);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
+
 test("a complete book derives every milestone up to release-eligible", () => {
   const fixture = buildMilestoneBook();
   try {
@@ -638,12 +649,19 @@ test("agents verify editorial evidence while one accountable human owns every v2
     const coverageRecordPath = join(fixture.build, "coverage-verification.json");
     writeFileSync(coverageRecordPath, json({schema_version: 1, kind: "agent/coverage-verification",
       presentation_id: "milestone-book", attempt_id: "attempt-coverage-1", epoch: 1,
-      verified_at: "2026-08-01T11:45:00.000Z"}));
+      verified_at: "2026-08-01T11:45:00.000Z",
+      source_manifest_sha256: sha256(readFileSync(join(fixture.build, "source-manifest.json"))),
+      source_unit_map_sha256: sha256(readFileSync(join(fixture.build, "source-unit-map.json"))),
+      coverage_ledger_sha256: sha256(readFileSync(join(fixture.build, "coverage-ledger.json"))),
+      status: "passed", blockers: [],
+      aggregate_rationale: "Every substantive source unit and its material coverage fields were independently verified.",
+      units: [{source_unit_id: "unit-1", status: "passed",
+        rationale: "The substantive unit has explicit reasoning and no unresolved material coverage gap."}]}));
     coverage.schema_version = 2;
     coverage.units = coverage.units.map((unit) => ({...unit, review_status: "agent_verified"}));
     coverage.aggregate_review = {status: "approved", method: "independent_agent_coverage_verification",
       verifier: {attempt_id: "attempt-coverage-1", epoch: 1}, verified_at: "2026-08-01T11:45:00.000Z",
-      rationale: "Every source unit and its material coverage fields were independently verified.",
+      rationale: "Every substantive source unit and its material coverage fields were independently verified.",
       verification_record_path: "book-build/coverage-verification.json",
       verification_record_sha256: sha256(readFileSync(coverageRecordPath))};
     writeFileSync(join(fixture.build, "coverage-ledger.json"), json(coverage));
@@ -683,7 +701,10 @@ test("agents verify editorial evidence while one accountable human owns every v2
     const decoderRecordPath = join(fixture.build, "decoder-verification.json");
     writeFileSync(decoderRecordPath, json({schema_version: 1, kind: "agent/decoder-verification",
       presentation_id: "milestone-book", attempt_id: "attempt-decoder-1", epoch: 2,
-      verified_at: "2026-08-01T13:00:00.000Z"}));
+      verified_at: "2026-08-01T13:00:00.000Z",
+      section_records_sha256: validationReport.decoder_acceptance.section_records_sha256,
+      rendered_notes_sha256: verificationNotesHash(validationReport.decoder_acceptance.notes),
+      status: "passed", blockers: [], notes: validationReport.decoder_acceptance.notes}));
     delete validationReport.decoder_acceptance.review;
     validationReport.decoder_acceptance.verification = {
       method: "independent_agent_decoder_verification", attempt_id: "attempt-decoder-1", epoch: 2,
