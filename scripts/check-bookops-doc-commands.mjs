@@ -26,6 +26,12 @@ const FORBIDDEN = [
   [/--bootstrap\b/giu, 'bootstrap publication escape hatch'],
   [/--force(?:-unlock|-pointer|\b)/giu, 'forced release state mutation'],
   [/pnpm\s+release-ops[^\n`]*--token\b/giu, 'release token on command line'],
+  [/pnpm\s+bookops\s+review\s+open[^\n`]*--(?:token|host)\b/giu, 'review preview credential or network bind override'],
+  [/pnpm\s+bookops\s+review\s+open[^\n`]*source-private/giu, 'private source used as a remote preview input'],
+  [/named human author\/reviewer topology|independently reviewed authorization|independently verifies[^.]*role separation|AI\/default\/same-person approvals are rejected/giu,
+    'superseded dual-person reviewer topology in current guidance'],
+  [/accountable[^.\n]{0,80}(?:independent_approval|independent_review_outcome)|(?:independent_approval|independent_review_outcome)[^.\n]{0,80}accountable/giu,
+    'mixed accountable and independent evidence vocabulary'],
   [/\b(?:publish-book\.sh|release-ops\s+apply)\s+examples\//giu, 'directory used as book identity'],
   [/\/Users\/[A-Za-z0-9._-]+\//gu, 'absolute user-home path'],
 ]

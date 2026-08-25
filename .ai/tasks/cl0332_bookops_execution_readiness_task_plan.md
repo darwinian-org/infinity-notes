@@ -23,6 +23,14 @@ HerdR 0.8.0, Notion Issue Tracker v0.4.
 **Current gate state:** G1 artifact committed; Reviewer unassigned; G2 planning
 is provisional and may not be submitted before G1 passes.
 
+> **Reviewer-governance execution amendment — approved 2026-08-25:**
+> `.ai/tasks/cl0332_bookops_single_accountable_human_task_plan.html` supersedes
+> every implementation step, fixture, denial case, batch field, canary
+> precondition, and reviewer-topology statement below that requires a lead plus
+> a different independent reviewer. The amendment introduces one designated
+> accountable human, one separate decision per gate, truthful v2 evidence, and
+> explicit legacy-v1 compatibility. No other I332 task authority is changed.
+
 ---
 
 ## Delivery constraints

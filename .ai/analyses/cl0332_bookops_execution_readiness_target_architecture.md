@@ -6,6 +6,16 @@
 **Status:** Approved in the originating design discussion; Notion reviewer assignment and formal G1 review remain pending  
 **Repository:** `/Users/pureicis/dev/infinity-notes`
 
+> **Reviewer-governance amendment A1 — approved 2026-08-25:**
+> `.ai/analyses/cl0332_bookops_single_accountable_human_target_architecture.html`
+> supersedes every lead/non-lead, dual-person, independent-reviewer topology,
+> and same-person-rejection decision in this document. New and eligible
+> in-flight BookOps use one designated accountable human through separate
+> hash-bound decisions at every human gate. Completed dual-person evidence
+> remains legacy-valid. All source, semantic-quality, privacy, rights,
+> release, recovery, and production-serialization decisions below remain in
+> force.
+
 ## Executive decision
 
 Infinity Notes will retain its existing source-intake, closed-schema, milestone,

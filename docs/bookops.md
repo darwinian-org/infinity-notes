@@ -12,8 +12,9 @@ immutable release closure.
 - A plan is read-only. Local mutation requires `--apply`, coordinator ownership,
   and the private-runtime guard.
 - Registration precedes baseline adoption. Adoption never registers a book.
-- Agents cannot manufacture human approvals. Review decisions are named,
-  independent, specific, and hash-bound.
+- Agents cannot manufacture human approvals. Under
+  `single_accountable_human_v1`, one designated human may review every human
+  gate, but each gate requires its own specific, current, hash-bound decision.
 - Source-private bytes stay in the assigned canonical workspace and never enter
   prompts, reports, public notes, dashboards, or release records.
 - Production bytes move only through the authenticated, plan-bound Worker
@@ -122,12 +123,14 @@ epochs.
 
 Batch authorization, creation, inspection, and revocation are operational.
 Authorization is an immutable, private record that binds the exact cohort,
-effective interval, revocation state, named human author/reviewer topology,
+effective interval, revocation state, agent author identities and one
+accountable human reviewer,
 canonical public-identity scan, one repair per presentation, serialized
 production, and the fixed four-author-plus-one-verifier capacity. A batch
 cannot dispatch without that binding.
 
-Plan and then record the independently reviewed authorization:
+Plan and then record the accountable-human authorization. Schema v2 permits
+agent authors but exactly one non-synthetic human signer:
 
 ```bash
 pnpm bookops batch authorize --input <reviewed-batch-authorization.json>
@@ -214,8 +217,84 @@ pnpm bookops checkpoint restore --presentation <book-id> \
   --plan <reviewed-restore-plan.json> --apply
 ```
 
+Before a canonical restore, prove that the verified checkpoint can reconstruct
+an absent disposable tree without writing BookOps history or copying
+identity-only private source roots:
+
+```bash
+pnpm bookops checkpoint rehearse --presentation <book-id> \
+  --checkpoint <checkpoint-id> --target <absent-temporary-target> \
+  --out <new-rehearsal-plan.json>
+pnpm bookops checkpoint rehearse --presentation <book-id> \
+  --checkpoint <checkpoint-id> --target <absent-temporary-target> \
+  --plan <reviewed-rehearsal-plan.json> --apply
+```
+
 Human review uses exact artifact hashes. The packet command emits JSON to
 stdout; the human-authored decision is a separate file:
+
+New and eligible in-flight books use `single_accountable_human_v1`. The first
+approved human decision creates the private policy identity; later decisions
+must match it. Completed dual-person books remain on legacy schema v1. A
+gap-only legacy book may preserve its immutable decision while BookOps
+atomically translates derived ledger projections to accountable-v2 vocabulary.
+Ambiguous reviewer history or completed graph-or-later dual evidence blocks
+automatic migration.
+
+### Focused visual review — normal path
+
+The review workbench is the default human path. It detects the earliest pending
+human gate, derives current evidence, creates the exact packet, starts a
+loopback-only local server, and opens the focused review. The browser can inspect
+and download a decision; it cannot record evidence or advance BookOps.
+
+```bash
+pnpm bookops review open --presentation <book-id>
+```
+
+When a private workspace is transferred outside the active Git worktree, name
+its canonical book root explicitly. A path never substitutes for the
+presentation identity:
+
+```bash
+pnpm bookops review open --presentation <book-id> --book <private-book-root>
+```
+
+The normal interface leads with the decision, changed artifacts, first material
+questions, and blocking findings. Source-bearing mapping and graph evidence is
+served only from `127.0.0.1`, with no-store responses and no write endpoints.
+Draft form state is local browser convenience keyed to the packet hash; it is
+not review evidence.
+
+After downloading the decision, one command verifies the packet, designated
+policy identity, time, rationale, raw artifact hashes, and reviewable-core
+hashes. Plan mode
+is read-only; `--apply` records the decision before applying the exact gate
+adapter and then reruns the canonical milestone oracle:
+
+```bash
+pnpm bookops review finish --decision <downloaded-review-decision.json>
+pnpm bookops review finish --decision <downloaded-review-decision.json> --apply
+```
+
+Rendered books may also receive an unauthenticated, public-safe review preview.
+The staging preflight excludes source-private bytes, absolute private paths,
+review identities, secrets, pending-rights assets, and quotations whose
+publication scope remains pending. Wrangler receives its Cloudflare credential
+only from the environment. The preview expires after 72 hours and is visual
+evidence only: it is never gate acceptance, curation, production publication,
+or release closure.
+
+```bash
+pnpm bookops review open --presentation <book-id> --stage
+pnpm bookops review status --presentation <book-id>
+pnpm bookops review close --presentation <book-id>
+pnpm bookops review close --presentation <book-id> --apply
+```
+
+Use the lower-level packet commands below for diagnosis, automation, or recovery
+when the one-command path cannot be used. They do not create a parallel review
+authority.
 
 ```bash
 pnpm bookops review packet --book examples/<book-id> \

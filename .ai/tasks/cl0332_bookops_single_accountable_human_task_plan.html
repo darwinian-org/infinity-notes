@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-plan-version="1.0" data-source-commit="c9db5f7999b875943704adda902fe57fc45360c7">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>I332 · Single Accountable Human Review · Execution Plan</title>
+  <style>
+    :root{--bg:#090b0e;--grid:rgba(255,255,255,.022);--panel:#11151a;--panel2:#171c23;--line:#2a333e;--line2:#3b4755;--ink:#eef3f8;--dim:#a2adba;--faint:#6f7c8c;--amber:#f2b84b;--green:#72d39a;--blue:#6bb6ff;--purple:#b99cf6;--red:#e67b6c;--display:"Avenir Next Condensed","DIN Condensed","Helvetica Neue",sans-serif;--body:"Avenir Next","Helvetica Neue",sans-serif;--mono:"SFMono-Regular","Cascadia Code",Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;overflow-x:hidden;color:var(--ink);font:15px/1.58 var(--body);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}code,pre{font-family:var(--mono)}
+    .skip{position:fixed;left:-9999px;top:10px;z-index:100;padding:10px 14px;background:var(--amber);color:#111;font-weight:700}.skip:focus{left:10px}
+    nav{position:sticky;top:0;z-index:20;overflow-x:auto;border-bottom:1px solid var(--line);background:rgba(9,11,14,.95);backdrop-filter:blur(14px)}nav .inner{display:flex;width:max-content;min-width:100%;max-width:1580px;margin:auto;gap:7px;padding:10px 24px;font:700 10px var(--mono)}nav a,.brand{white-space:nowrap;padding:5px 8px}.brand{color:var(--amber);margin-right:10px}
+    main{max-width:1580px;margin:auto;padding:38px 28px 96px}section{margin-top:68px;scroll-margin-top:60px}.titleblock{display:grid;grid-template-columns:minmax(420px,2fr) repeat(3,minmax(150px,1fr));border:1px solid var(--line2);background:linear-gradient(135deg,rgba(107,182,255,.07),transparent 45%),var(--panel)}.titleblock>div{padding:19px;border-right:1px solid var(--line)}.titleblock>div:last-child{border-right:0}.label,.sec-num,.kicker,.task-number{color:var(--faint);font:700 9.5px var(--mono);letter-spacing:.13em;text-transform:uppercase}h1{margin:6px 0 10px;font:700 clamp(33px,4.4vw,61px)/.96 var(--display);letter-spacing:-.025em;text-transform:uppercase}h2{margin:0;font:700 26px var(--display);text-transform:uppercase}h3{margin:0 0 9px;font:700 13px var(--mono)}h4{margin:19px 0 8px;font:700 11px var(--mono);letter-spacing:.05em;text-transform:uppercase}.deck,.dim{color:var(--dim)}.meta{font:11px/1.5 var(--mono);overflow-wrap:anywhere}.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:17px}.sec-num,.glyph{color:var(--amber)}
+    .grid2,.grid3,.grid4{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.panel,.card{min-width:0;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.017),transparent),var(--panel);padding:16px 18px}.panel p,.card p,.panel li,.card li{color:var(--dim);overflow-wrap:anywhere}.panel ul,.card ul{padding-left:18px}.callout{margin-top:14px;border-left:3px solid var(--amber);background:linear-gradient(90deg,rgba(242,184,75,.1),transparent 75%);padding:14px 17px;color:var(--dim)}.callout strong{color:var(--ink)}.callout.green{border-color:var(--green);background:linear-gradient(90deg,rgba(114,211,154,.1),transparent 75%)}.callout.red{border-color:var(--red);background:linear-gradient(90deg,rgba(230,123,108,.1),transparent 75%)}
+    .table-wrap,.diagram-scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;background:var(--panel)}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--faint);font:700 9px var(--mono);letter-spacing:.09em;text-transform:uppercase}td{color:var(--dim);font-size:12px}td:first-child{color:var(--ink)}tr:last-child td{border-bottom:0}
+    .tag{display:inline-block;border:1px solid var(--line2);padding:2px 6px;color:var(--dim);font:700 9px var(--mono);text-transform:uppercase;letter-spacing:.06em}.tag.create{border-color:var(--green);color:var(--green)}.tag.modify{border-color:var(--amber);color:var(--amber)}.tag.generated{border-color:var(--purple);color:var(--purple)}.tag.private{border-color:var(--blue);color:var(--blue)}
+    .diagram{border:1px solid var(--line2);background:#0d1014;padding:17px}.diagram svg{display:block;width:1500px;height:auto;margin:auto}.diagram figcaption{padding:12px 2px 0;color:var(--faint);font:10.5px var(--mono);text-align:center}
+    pre.code{margin:10px 0 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#080a0d;border:1px solid var(--line);padding:14px 16px;color:#cbd5e1;font:11px/1.62 var(--mono)}
+    .task-tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.task-tools button{border:1px solid var(--line2);background:var(--panel2);color:var(--dim);padding:7px 10px;cursor:pointer;font:10px var(--mono)}.task-tools button:hover,.task-tools button:focus{border-color:var(--blue);color:var(--blue);outline:none}
+    details.task{margin:11px 0;border:1px solid var(--line2);background:var(--panel)}details.task>summary{cursor:pointer;list-style:none;padding:16px 17px;display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;font:700 13px var(--mono)}details.task>summary::-webkit-details-marker{display:none}details.task>summary::before{content:"＋";position:absolute;color:var(--blue)}details.task[open]>summary::before{content:"−"}.task-number{padding-left:20px;color:var(--amber)}.task-title{display:block;color:var(--ink)}.task-summary{display:block;margin-top:4px;color:var(--faint);font:400 11px/1.5 var(--body)}.task-dep{color:var(--blue);font:700 9px var(--mono);white-space:nowrap}.task-body{padding:0 18px 18px;border-top:1px solid var(--line)}.steps{list-style:none;padding:0;counter-reset:step}.steps li{position:relative;margin:0;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line);color:var(--dim)}.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:10px;width:21px;height:21px;border:1px solid var(--line2);border-radius:50%;text-align:center;font:700 9px/20px var(--mono);color:var(--blue)}.steps strong{color:var(--ink)}
+    .case-id{color:var(--amber);font:700 10px var(--mono)}footer{margin-top:72px;padding-top:17px;border-top:1px solid var(--line);color:var(--faint);font:10.5px/1.65 var(--mono)}
+    @media(min-width:1550px){.diagram svg{width:100%}}@media(max-width:1000px){main{padding:26px 16px 72px}.titleblock{grid-template-columns:1fr 1fr}.titleblock>div:first-child{grid-column:1/-1}.grid2,.grid3,.grid4{grid-template-columns:1fr}details.task>summary{grid-template-columns:1fr}.task-dep{white-space:normal}}
+    @media(max-width:620px){.titleblock{grid-template-columns:1fr}.titleblock>div:first-child{grid-column:auto}.titleblock>div{border-right:0;border-bottom:1px solid var(--line)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{nav,.task-tools{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.panel,.card,.table-wrap,details.task,.titleblock,.diagram{background:#fff;border-color:#bbb}details.task{break-inside:auto}details.task:not([open]) .task-body{display:block}.diagram svg{width:100%}section{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to execution plan</a>
+  <nav aria-label="Plan sections"><div class="inner"><span class="brand">I332 / ACCOUNTABLE HUMAN / G2</span><a href="#authority">Authority</a><a href="#strategy">Strategy</a><a href="#files">Files</a><a href="#testing">TDD</a><a href="#tasks">Tasks</a><a href="#gates">Gates</a><a href="#traceability">Traceability</a><a href="#handoff">Handoff</a></div></nav>
+  <main id="content">
+    <header class="titleblock">
+      <div><div class="label">Implementation handoff · TDD execution plan</div><h1>Single accountable human review</h1><p class="deck">Version BookOps review governance without rewriting historical decisions, preserve the two-command workbench, and prove the new policy on the Communist Manifesto before enrolling the remaining political-philosophy cohort.</p></div>
+      <div><div class="label">Goal</div><div class="meta">One human identity<br>One decision per gate<br>Zero synthetic signatures</div></div>
+      <div><div class="label">Authority</div><div class="meta"><a href="../analyses/cl0332_bookops_single_accountable_human_target_architecture.html">I332-AHR-A1 v1.0</a><br>Approved design</div></div>
+      <div><div class="label">Status</div><div class="meta">G2 draft<br>Implementation evidence not implied<br>Prepared 2026-08-25</div></div>
+    </header>
+
+    <section id="authority"><div class="sec-head"><span class="sec-num">00</span><h2>Authority, outcome and scope</h2></div>
+      <div class="grid3"><div class="panel"><h3>Target outcome</h3><p><code>single_accountable_human_v1</code> is the canonical policy for new and eligible in-flight BookOps. The same designated human may approve all sequential human gates through separate hash-bound decisions.</p></div><div class="panel"><h3>Implementation boundary</h3><p>Version review evidence, ledgers, policy, packets, finish adapters, validators, batch authorization, workbench UX, skills, docs, and generated views. Preserve source, rights, release, and production protocols.</p></div><div class="panel"><h3>Non-goals</h3><p>No automatic decision, no same-person evidence under fields called independent, no migration of completed dual-person graph evidence, no rights expansion, no production deployment, and no bulk semantic approval.</p></div></div>
+      <div class="callout"><strong>Execution prerequisite:</strong> work only in the dedicated I332 worktree; retain the current review-workbench changes; capture a private canary checkpoint before any policy migration; never hand-edit the downloaded human decision or private evidence to make a gate pass.</div>
+      <div class="callout red"><strong>Evidence honesty:</strong> this plan describes future work. The repository currently enforces dual-person graph review and the Communist Manifesto currently derives only <code>gap-accepted</code>.</div>
+    </section>
+
+    <section id="strategy"><div class="sec-head"><span class="sec-num">01</span><h2>Strategy and dependency shape</h2></div>
+      <div class="grid4"><article class="card"><h3>Reuse</h3><p>Keep decision schema, durable filesystem primitives, milestone order, read-only workbench, packet reuse, privacy scanner, checkpoint recovery, and ReleaseOps separation.</p></article><article class="card"><h3>Build</h3><p>Add a shared review-contract package, versioned policy and packet contracts, truthful schema-v2 evidence, legacy classifier, and accountable gate adapters.</p></article><article class="card"><h3>Integrate</h3><p>Branch validators explicitly by schema/policy, bind batch authorization to one human, and teach the workbench to prefill and lock the anchored reviewer locally.</p></article><article class="card"><h3>Roll out</h3><p>Prove fixtures, then the Communist Manifesto, then exact 29-book batch authorization. Keep completed dual-person books on legacy v1.</p></article></div>
+      <figure class="diagram" style="margin:14px 0 0"><div class="diagram-scroll"><svg viewBox="0 0 1500 500" role="img" aria-labelledby="dep-title dep-desc">
+        <title id="dep-title">Implementation dependency graph</title><desc id="dep-desc">A left-to-right dependency graph from normative contract and shared evidence primitives through schemas, BookOps, validators, UI, documentation, canary, and cohort rollout.</desc>
+        <defs><marker id="dep-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6bb6ff"/></marker><marker id="dep-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#72d39a"/></marker></defs>
+        <style>.b{fill:#14191f;stroke:#3b4755;stroke-width:1.4}.t{fill:#eef3f8;font:700 11px SFMono-Regular,monospace}.x{fill:#9eabb8;font:9px SFMono-Regular,monospace}.e{fill:none;stroke:#6bb6ff;stroke-width:1.8}.g{fill:none;stroke:#72d39a;stroke-width:2}.n{fill:#0d1014;stroke:#eef3f8}.q{fill:#eef3f8;font:700 8px SFMono-Regular,monospace;text-anchor:middle}</style>
+        <text class="x" x="48" y="35">READ LEFT → RIGHT · EACH ARROW IS A HARD DEPENDENCY · GREEN EDGES CROSS INTO REAL EVIDENCE</text>
+        <rect class="b" x="45" y="95" width="205" height="105" rx="7"/><text class="t" x="64" y="126">T1 · NORMATIVE CONTRACT</text><text class="x" x="64" y="151">vocabulary + projections</text><text class="x" x="64" y="170">contract tests</text>
+        <rect class="b" x="300" y="95" width="205" height="105" rx="7"/><text class="t" x="319" y="126">T2 · SHARED PRIMITIVES</text><text class="x" x="319" y="151">policy / raw / core hashes</text><text class="x" x="319" y="170">golden vectors</text>
+        <rect class="b" x="555" y="95" width="205" height="105" rx="7"/><text class="t" x="574" y="126">T3 · SCHEMA + MIGRATION</text><text class="x" x="574" y="151">legacy classifier</text><text class="x" x="574" y="170">v1 / v2 shapes</text>
+        <rect class="b" x="810" y="95" width="205" height="105" rx="7"/><text class="t" x="829" y="126">T4 · PACKET + POLICY</text><text class="x" x="829" y="151">identity anchor</text><text class="x" x="829" y="170">packet v2</text>
+        <rect class="b" x="1065" y="95" width="205" height="105" rx="7"/><text class="t" x="1084" y="126">T5 · ATOMIC APPLY</text><text class="x" x="1084" y="151">gap / graph adapters</text><text class="x" x="1084" y="170">derive or rollback</text>
+        <rect class="b" x="1315" y="95" width="145" height="105" rx="7"/><text class="t" x="1334" y="126">T6 · ORACLES</text><text class="x" x="1334" y="151">dual-mode</text><text class="x" x="1334" y="170">batch auth v2</text>
+        <path class="e" d="M250 147H300" marker-end="url(#dep-a)"/><path class="e" d="M505 147H555" marker-end="url(#dep-a)"/><path class="e" d="M760 147H810" marker-end="url(#dep-a)"/><path class="e" d="M1015 147H1065" marker-end="url(#dep-a)"/><path class="e" d="M1270 147H1315" marker-end="url(#dep-a)"/>
+        <rect class="b" x="555" y="300" width="205" height="105" rx="7"/><text class="t" x="574" y="331">T7 · WORKBENCH UX</text><text class="x" x="574" y="356">policy-aware identity</text><text class="x" x="574" y="375">privacy / a11y</text>
+        <rect class="b" x="810" y="300" width="205" height="105" rx="7"/><text class="t" x="829" y="331">T8 · CURRENT GUIDANCE</text><text class="x" x="829" y="356">skills / docs / views</text><text class="x" x="829" y="375">stale-term checker</text>
+        <rect class="b" x="1065" y="300" width="205" height="105" rx="7"/><text class="t" x="1084" y="331">T9 · REAL CANARY</text><text class="x" x="1084" y="356">Communist Manifesto</text><text class="x" x="1084" y="375">graph-approved</text>
+        <rect class="b" x="1315" y="300" width="145" height="105" rx="7"/><text class="t" x="1334" y="331">T10 · COHORT</text><text class="x" x="1334" y="356">29 exact IDs</text><text class="x" x="1334" y="375">serial release</text>
+        <path class="e" d="M912 200V250H657V300" marker-end="url(#dep-a)"/><path class="e" d="M1387 200V250H912V300" marker-end="url(#dep-a)"/><path class="e" d="M760 352H810" marker-end="url(#dep-a)"/><path class="g" d="M1015 352H1065" marker-end="url(#dep-g)"/><path class="g" d="M1270 352H1315" marker-end="url(#dep-g)"/>
+      </svg></div><figcaption>The canary cannot begin until contracts, applications, validators, UI, and current guidance agree. Fleet enrollment consumes real canary evidence.</figcaption></figure>
+    </section>
+
+    <section id="files"><div class="sec-head"><span class="sec-num">02</span><h2>Repository placement</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Path / dependency</th><th>Action</th><th>Reason</th><th>Owner / gate</th></tr></thead><tbody>
+        <tr><td><code>packages/review-contracts/</code></td><td><span class="tag create">Create</span></td><td>One plain-ESM implementation of policy hashing, reviewable-core projection, and shared types for BookOps and booklib.</td><td>T2 / contract green</td></tr>
+        <tr><td><code>scripts/booklib/ledger-schema.json</code>, <code>validate-ledgers.mjs</code>, <code>derive-milestone*</code></td><td><span class="tag modify">Modify</span></td><td>Explicit legacy-v1 and accountable-v2 shapes and predicates.</td><td>T3 + T6 / oracle green</td></tr>
+        <tr><td><code>packages/bookops/src/reviews/</code>, <code>domain/contracts.ts</code></td><td><span class="tag modify">Modify</span></td><td>Policy resolution, packet v2, verification, migration, atomic application.</td><td>T3–T5 / CLI integration</td></tr>
+        <tr><td><code>packages/bookops/src/stores/batch-authorizations.ts</code></td><td><span class="tag modify">Modify</span></td><td>One accountable human, agent authoring permitted, synthetic approvals forbidden.</td><td>T6 / batch integration</td></tr>
+        <tr><td><code>packages/review-workbench/src/</code>, <code>test/</code>, <code>e2e/</code></td><td><span class="tag modify">Modify</span></td><td>Prefilled/locked anchored identity, truthful copy, policy state, privacy and accessibility.</td><td>T7 / E2E</td></tr>
+        <tr><td><code>packages/infinity-notes-skills/skills/</code></td><td><span class="tag modify">Canonical</span></td><td>Normative quality and authoring guidance. Package owns card and <code>.agents</code> projections.</td><td>T1 + T8 / skill contract</td></tr>
+        <tr><td><code>.agents/skills/</code>, <code>packages/infinity-notes-skills/cards/</code></td><td><span class="tag generated">Project</span></td><td>Generated from canonical skills; never edit independently.</td><td>T1 + T8 / projection check</td></tr>
+        <tr><td><code>.codex/skills/</code>, <code>.agents/drwn/vendor/</code></td><td><span class="tag private">Exclude</span></td><td>drwn-owned materialization/vendor state; refresh through its owner outside this patch if required.</td><td>Not an implementation writer</td></tr>
+        <tr><td><code>docs/bookops.md</code>, capability-backed BookOps views</td><td><span class="tag generated">Update</span></td><td>Remove current dual-person instructions and expose the unchanged two-command UX.</td><td>T8 / docs checker</td></tr>
+        <tr><td><code>examples/the-communist-manifesto/book-build/</code></td><td><span class="tag private">Private canary</span></td><td>Ignored policy, checkpoint, immutable decision, and ledger projection evidence.</td><td>T9 / human + oracle</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="testing"><div class="sec-head"><span class="sec-num">03</span><h2>Testing strategy (TDD contract)</h2></div>
+      <div class="grid4"><div class="panel"><h3>Behaviors & invariants</h3><p>One human may sign all sequential gates; each gate stays separate; agents never sign; v1 history stays valid; v2 never claims independence; policy/raw/core hashes are exact; finish is atomic; rights and release remain separate.</p></div><div class="panel"><h3>Unit</h3><p>Policy validation, fabricated identity rejection, schema discrimination, core-hash exclusion allowlist, classifier outcomes, packet identity, docs vocabulary, and pure migration plans.</p></div><div class="panel"><h3>Integration</h3><p>Real temporary book trees, CLI subprocesses, durable policy/decision records, crash injection, dual-mode milestone derivation, projection synchronization, and canary plan mode.</p></div><div class="panel"><h3>Smoke / E2E</h3><p>Workbench keyboard/mobile flows, local private identity prefill, public snapshot redaction, exact canary review round-trip, and complete <code>pnpm verify</code>.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Case</th><th>Positive</th><th>Negative / RED</th><th>Owning tier</th></tr></thead><tbody>
+        <tr><td><span class="case-id">AHR-POL-01</span></td><td>First valid decision establishes one policy.</td><td>AI, blank, changed, revoked, expired, or cross-book identity.</td><td>Unit + file integration</td></tr>
+        <tr><td><span class="case-id">AHR-POL-02</span></td><td>Same designated identity signs later gates.</td><td>Another human attempts a decision under the active policy.</td><td>BookOps integration</td></tr>
+        <tr><td><span class="case-id">AHR-SCH-01</span></td><td>Legacy v1 and accountable v2 validate independently.</td><td>Mixed <code>independent_*</code>/<code>accountable_*</code> vocabulary.</td><td>Ledger schema</td></tr>
+        <tr><td><span class="case-id">AHR-HASH-01</span></td><td>Only review metadata changes preserve core hash.</td><td>Claim, evidence, parent, rationale source, visual, or planning content changes hash.</td><td>Shared-contract unit</td></tr>
+        <tr><td><span class="case-id">AHR-MIG-01</span></td><td>No-review and gap-only states migrate deterministically.</td><td>Completed graph+, malformed, ambiguous, or differing reviewer evidence.</td><td>Real filesystem integration</td></tr>
+        <tr><td><span class="case-id">AHR-PKT-01</span></td><td>Packet v2 binds policy, raw bytes, and core hashes.</td><td>Policy drift, stale time, unknown gate, directory escape, missing artifact.</td><td>BookOps unit + CLI</td></tr>
+        <tr><td><span class="case-id">AHR-APP-01</span></td><td>One gap decision writes accountable coverage.</td><td>Same decision replay, wrong packet, partial write, post-derive mismatch.</td><td>Durable integration</td></tr>
+        <tr><td><span class="case-id">AHR-APP-02</span></td><td>One graph decision covers all claims, distinctness, threads, and profile.</td><td>Missing claim/thread, graph defect, incomplete hashes, non-policy reviewer.</td><td>Ledger + BookOps integration</td></tr>
+        <tr><td><span class="case-id">AHR-BAT-01</span></td><td>Agent authors plus one human reviewer are authorized.</td><td>Synthetic reviewer, missing human, multi-reviewer ambiguity, cohort drift.</td><td>BookOps integration</td></tr>
+        <tr><td><span class="case-id">AHR-UI-01</span></td><td>Anchored identity is clear and low-friction locally.</td><td>Browser edits policy, changes locked identity, or advances BookOps.</td><td>Component + E2E</td></tr>
+        <tr><td><span class="case-id">AHR-PRV-01</span></td><td>Private workbench may display reviewer policy.</td><td>Identity/policy appears in staged snapshot, docs, dashboard, release bundle.</td><td>Integration + static scan</td></tr>
+        <tr><td><span class="case-id">AHR-CAN-01</span></td><td>Communist Manifesto gap anchor reaches graph-approved.</td><td>Manual JSON evidence, fabricated signer, skipped milestone, private staging.</td><td>Real local canary</td></tr>
+      </tbody></table></div>
+      <h3 style="margin-top:22px">Ordered RED → GREEN increments</h3>
+      <div class="table-wrap"><table><thead><tr><th>Increment</th><th>RED first</th><th>Minimal GREEN</th><th>Verification</th></tr></thead><tbody>
+        <tr><td>Contract vocabulary</td><td>Quality-contract test rejects the approved accountable wording.</td><td>Update canonical source and projection contract.</td><td><code>pnpm test:book-skill</code></td></tr>
+        <tr><td>Shared evidence</td><td>Golden vectors expose hash drift or excluded semantic fields.</td><td>Single ESM policy/core implementation.</td><td><code>pnpm --filter @infinity-notes/review-contracts test</code></td></tr>
+        <tr><td>Schema compatibility</td><td>v2 accountable fixture fails; mixed fixture passes unexpectedly.</td><td>Explicit one-of version branches.</td><td><code>pnpm test:book-ledgers</code></td></tr>
+        <tr><td>Policy and packet</td><td>Different reviewer currently passes without a policy; same lead is rejected.</td><td>Policy-bound packet v2 and decision verification.</td><td><code>pnpm test:bookops</code></td></tr>
+        <tr><td>Atomic application</td><td>Current graph adapter requires a second human and retains stale hashes.</td><td>Accountable adapter plus migration and rollback.</td><td><code>pnpm test:bookops &amp;&amp; pnpm test:booklib</code></td></tr>
+        <tr><td>Human UX</td><td>Current graph session blocks and UI asks for free-form identity every time.</td><td>Policy-aware readiness and locally anchored identity.</td><td>Workbench tests + E2E</td></tr>
+        <tr><td>Canary</td><td>Canonical derive stops at graph-approved blocker.</td><td>Real reviewed decision applied through CLI.</td><td>Exact derive + checkpoint comparison</td></tr>
+      </tbody></table></div>
+      <div class="callout green"><strong>Definition of local green:</strong> focused RED evidence retained in task notes; all targeted suites pass; <code>pnpm verify</code> passes from the dedicated worktree; the real canary is a separate human evidence checkpoint, not a fixture.</div>
+    </section>
+
+    <section id="tasks"><div class="sec-head"><span class="sec-num">04</span><h2>Implementation tasks</h2></div>
+      <div class="task-tools"><button type="button" id="expand-all">Expand all tasks</button><button type="button" id="collapse-all">Collapse all tasks</button></div>
+
+      <details class="task" open><summary><span class="task-number">Task 01</span><span><span class="task-title">Amend the normative review contract and owned projections</span><span class="task-summary">Make accountable-human language the reviewed authority before code begins.</span></span><span class="task-dep">Depends: approved A1</span></summary><div class="task-body">
+        <pre class="code">Modify: packages/infinity-notes-skills/skills/audit-infinity-notes-book/references/book-quality-contract.md
+Modify: packages/infinity-notes-skills/skills/author-infinity-notes-book/references/book-authoring-recipe.md
+Modify: packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md
+Modify: scripts/book-skill-contract.test.mjs
+Generate: packages/infinity-notes-skills/cards/infinity-notes/skills/**
+Generate: .agents/skills/**
+Do not edit: .codex/skills/** or .agents/drwn/vendor/**</pre>
+        <ol class="steps"><li><strong>RED:</strong> Add contract assertions for <code>single_accountable_human_v1</code>, one human per gate, separate gate decisions, no synthetic signer, truthful vocabulary, and legacy dual-person compatibility. Preserve all 25 blocking requirements by changing reviewer topology rather than semantic quality.</li><li><strong>Run:</strong> <code>pnpm test:book-skill</code> — expected failure: accountable policy is absent and old independent-review wording remains normative.</li><li><strong>GREEN:</strong> Amend BOOK-GAP-01, graph/profile approval guidance, decoder/Welcome review language, fast-track wording, deterministic validation, and red flags. Define “accountable” on first use.</li><li><strong>Project:</strong> run <code>pnpm --filter infinity-notes-skills sync:cards</code> and <code>pnpm --filter infinity-notes-skills sync:projections</code>; then both commands with <code>--check</code> where supported.</li><li><strong>Verify:</strong> <code>pnpm test:book-skill &amp;&amp; pnpm --filter infinity-notes-skills test</code>.</li><li><strong>Checkpoint:</strong> review the diff for accidental rights, release, or semantic-gate weakening. Suggested commit: <code>[docs] define accountable-human BookOps review</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 02</span><span><span class="task-title">Create shared policy and reviewable-evidence primitives</span><span class="task-summary">Give BookOps and booklib one deterministic implementation instead of parallel hashing rules.</span></span><span class="task-dep">Depends: 01</span></summary><div class="task-body">
+        <pre class="code">Create: packages/review-contracts/package.json
+Create: packages/review-contracts/src/index.mjs
+Create: packages/review-contracts/src/index.d.ts
+Create: packages/review-contracts/test/review-contracts.test.mjs
+Modify: packages/bookops/package.json
+Modify: package.json
+Modify: pnpm-lock.yaml</pre>
+        <ol class="steps"><li><strong>RED:</strong> Add golden vectors for policy canonicalization, SHA-256 identity, reviewable-core extraction for coverage/claims/profile/thread records, and forbidden unknown schema versions.</li><li><strong>Run:</strong> <code>pnpm --filter @infinity-notes/review-contracts test</code> — expected failure: package and exports do not exist.</li><li><strong>GREEN:</strong> Implement plain ESM plus declarations so Node booklib scripts and TypeScript BookOps import the same bytes. The exclusion allowlist contains only review metadata; every semantic field remains hash material.</li><li><strong>Regress:</strong> mutate every excluded and included path in parameterized fixtures. Only declared review metadata may preserve the core hash.</li><li><strong>Verify:</strong> <code>pnpm --filter @infinity-notes/review-contracts test &amp;&amp; pnpm --filter @infinity-notes/bookops build</code>.</li><li><strong>Checkpoint:</strong> inspect the published package file list and lockfile. Suggested commit: <code>[other] share accountable review evidence contracts</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 03</span><span><span class="task-title">Version ledger schemas and classify legacy evidence</span><span class="task-summary">Add truthful v2 records without weakening or heuristically reinterpreting v1.</span></span><span class="task-dep">Depends: 02</span></summary><div class="task-body">
+        <pre class="code">Modify: scripts/booklib/ledger-schema.json
+Create: packages/bookops/src/reviews/policy.ts
+Create: packages/bookops/src/reviews/migrate-policy.ts
+Modify: packages/bookops/src/domain/contracts.ts
+Modify: packages/bookops/src/checkpoints/checkpoints.ts
+Modify: scripts/booklib/migrate-legacy-schema.mjs
+Modify: scripts/booklib/rebind-source-root.mjs
+Test: scripts/booklib/validate-ledgers.test.mjs
+Create: packages/bookops/test/review-policy.test.ts
+Create: packages/bookops/test/review-policy-migration.test.ts</pre>
+        <ol class="steps"><li><strong>RED:</strong> Add legacy-v1, accountable-v2, mixed-shape, no-review, gap-only, completed-graph, malformed, reviewer-ambiguous, and <code>gap-accepted</code> checkpoint fixtures.</li><li><strong>Run:</strong> <code>pnpm test:book-ledgers &amp;&amp; pnpm --filter @infinity-notes/bookops exec vitest run test/review-policy*.test.ts test/checkpoints.test.ts</code> — expected: v2 is unknown, current logic cannot classify safely, and the checkpoint stage is unsupported.</li><li><strong>GREEN:</strong> Add explicit schema-version branches for coverage, claim ledger, book profile, and thread exception. Define immutable <code>review/policy</code> and a pure migration plan with before/after raw and core hashes. Add <code>gap-accepted</code> as a truthful restorable checkpoint stage without copying private reviewer records into runtime state.</li><li><strong>Migration rule:</strong> completed graph-or-later dual evidence returns <code>retain-legacy</code>; gap-only may import the immutable decision reviewer as anchor; ambiguity returns <code>blocked</code>. Retire the hard-coded identity writer in <code>migrate-legacy-schema.mjs</code>; update source-root rebind invalidation for both policy generations.</li><li><strong>Verify:</strong> targeted tests plus <code>pnpm test:bookops</code>.</li><li><strong>Checkpoint:</strong> no policy migration write exists yet. Suggested commit: <code>[other] version accountable review schemas</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 04</span><span><span class="task-title">Bind review preparation and decisions to the policy</span><span class="task-summary">Replace the misleading lead-identity shortcut with an exact accountable-human anchor.</span></span><span class="task-dep">Depends: 03</span></summary><div class="task-body">
+        <pre class="code">Modify: packages/bookops/src/reviews/packets.ts
+Modify: packages/bookops/src/reviews/prepare.ts
+Modify: packages/bookops/src/reviews/records.ts
+Modify: packages/bookops/src/reviews/session-store.ts
+Modify: packages/bookops/src/domain/contracts.ts
+Test: packages/bookops/test/review-packets.test.ts
+Test: packages/bookops/test/review-prepare.test.ts
+Test: packages/bookops/test/review-session-store.test.ts</pre>
+        <ol class="steps"><li><strong>RED:</strong> Prove packet v2 binds policy hash, expected reviewer, raw hashes, and reviewable-core hashes; the same anchored reviewer passes; another reviewer and stale policy fail; first-decision mode has no invented identity.</li><li><strong>Run:</strong> focused Vitest files — expected: packets expose <code>lead_identity</code>, graph preparation blocks, and same-person decisions are rejected.</li><li><strong>GREEN:</strong> Add packet-v2 compatibility, policy-aware preparation, exact identity matching, and local-only expected-reviewer projection. Retain packet-v1 verification for immutable history only.</li><li><strong>Safety:</strong> reject path traversal, symlinks, duplicate artifacts, unknown gate, unknown policy, policy/presentation mismatch, and policy record outside the private book workspace.</li><li><strong>Verify:</strong> <code>pnpm --filter @infinity-notes/bookops exec vitest run test/review-packets.test.ts test/review-prepare.test.ts test/review-session-store.test.ts</code>.</li><li><strong>Checkpoint:</strong> packet creation stays read-only. Suggested commit: <code>[other] bind BookOps review packets to accountable policy</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 05</span><span><span class="task-title">Apply accountable evidence as one durable transaction</span><span class="task-summary">Create policy, migrate eligible projections, write the decision, apply one gate, and derive—or restore everything.</span></span><span class="task-dep">Depends: 04</span></summary><div class="task-body">
+        <pre class="code">Modify: packages/bookops/src/reviews/applications.ts
+Modify: packages/bookops/src/reviews/finish.ts
+Modify: packages/bookops/src/reviews/records.ts
+Modify: packages/bookops/src/filesystem/durable-fs.ts only if transaction helper is required
+Test: packages/bookops/test/review-applications.test.ts
+Test: packages/bookops/test/review-finish.test.ts
+Test: packages/bookops/test/durable-fs.test.ts</pre>
+        <ol class="steps"><li><strong>RED:</strong> Add first-policy, gap-v2, graph-v2, gap-only migration, same-decision replay, stale hash, write fault at every target, and post-derive mismatch cases. Assert exact byte restoration and no surviving decision/policy on failure.</li><li><strong>Run:</strong> focused tests — expected: current graph adapter requires a lead, writes independent fields, preserves stale profile hashes, and finish cannot include policy migration.</li><li><strong>GREEN:</strong> Extend the plan to enumerate policy and migration paths. Apply gap to <code>accountably_reviewed</code>; apply graph across all claims, distinctness, threads, and <code>accountable_approval</code>; write final raw/core bindings deterministically.</li><li><strong>Changes requested:</strong> record the immutable decision only; create no policy from a non-approved first decision and advance no milestone.</li><li><strong>Verify:</strong> <code>pnpm --filter @infinity-notes/bookops exec vitest run test/review-applications.test.ts test/review-finish.test.ts test/durable-fs.test.ts</code>.</li><li><strong>Checkpoint:</strong> inspect changed-path plans for every gate. Suggested commit: <code>[other] apply accountable BookOps reviews atomically</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 06</span><span><span class="task-title">Teach milestone and batch authorities both policy generations</span><span class="task-summary">Make schema selection explicit and allow agent authors with one real human decision authority.</span></span><span class="task-dep">Depends: 05</span></summary><div class="task-body">
+        <pre class="code">Modify: scripts/booklib/validate-ledgers.mjs
+Modify: scripts/booklib/derive-milestone.mjs
+Modify: scripts/booklib/make-welcome.mjs
+Modify: packages/bookops/src/stores/batch-authorizations.ts
+Modify: packages/bookops/src/domain/contracts.ts
+Modify: packages/bookops/src/reviews/gate-adapters.ts
+Modify: .ai/tasks/cl0332_29_book_batch_authorization.example.json
+Test: scripts/booklib/validate-ledgers.test.mjs
+Test: scripts/booklib/derive-milestone.test.mjs
+Test: scripts/booklib/make-welcome.test.mjs
+Test: packages/bookops/test/cli-capabilities.test.ts
+Create: packages/bookops/test/batch-authorization.test.ts if not already isolated</pre>
+        <ol class="steps"><li><strong>RED:</strong> Add full graph-approved and Welcome fixtures for both policy generations; reject mixed fields, wrong policy hash, different reviewer, stale raw/core binding, synthetic human, multi-reviewer ambiguity, and cohort drift.</li><li><strong>Run:</strong> <code>pnpm test:book-ledgers &amp;&amp; pnpm test:booklib &amp;&amp; pnpm test:bookops</code> — expected: accountable fixtures fail, Welcome rejects the policy reviewer as the old lead, and batch contracts require independent human sets.</li><li><strong>GREEN:</strong> Dispatch validators by exact schema/policy version. Preserve v1 <code>differentFrom</code>; v2 requires policy identity equality. Make Welcome and reviewed-operation adapters policy-aware. Replace batch <code>reviewer_identities[]</code> with one accountable reviewer record in schema v2; agent authors remain non-signing actors.</li><li><strong>Compatibility:</strong> existing v1 authorizations remain readable but cannot be silently converted; new 29-book authorization uses v2.</li><li><strong>Verify:</strong> all three suites and exact CLI authorization plan tests.</li><li><strong>Checkpoint:</strong> generated work views contain no reviewer identity. Suggested commit: <code>[other] validate accountable BookOps milestones and batches</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 07</span><span><span class="task-title">Make the workbench policy-aware and low-friction</span><span class="task-summary">Show truthful authority locally, prefill the anchored reviewer, and preserve the one-download interaction.</span></span><span class="task-dep">Depends: 04, 06</span></summary><div class="task-body">
+        <pre class="code">Modify: packages/review-workbench/src/components/decision-builder.tsx
+Modify: packages/review-workbench/src/session-client.ts
+Modify: packages/review-workbench/src/app.tsx
+Modify: packages/review-workbench/src/views/argument-graph-view.tsx
+Modify: packages/review-workbench/src/styles.css
+Test: packages/review-workbench/src/components/decision-builder.test.tsx
+Test: packages/review-workbench/src/app.test.tsx
+Test: packages/review-workbench/src/accessibility.test.tsx
+Test: packages/review-workbench/e2e/gate-flows.spec.ts
+Test: packages/review-workbench/test/staging-privacy.test.ts</pre>
+        <ol class="steps"><li><strong>RED:</strong> Assert that anchored identity is displayed, prefilled, and immutable locally; first-decision identity remains editable; copy says accountable rather than independent; staging never contains identity or policy bytes.</li><li><strong>Run:</strong> component tests — expected: identity is always free-form and graph sessions are blocked by lead precondition.</li><li><strong>GREEN:</strong> Add a compact “Decision authority” strip, policy state, anchored identity fields, and one material confirmation. Do not add another setup screen or migration form.</li><li><strong>E2E:</strong> keyboard-only approval/changes-requested, 390px mobile, long role/identity, packet refresh, localStorage packet isolation, and public snapshot redaction.</li><li><strong>Verify:</strong> workbench unit tests, E2E, build, server build, and static checker.</li><li><strong>Checkpoint:</strong> visually inspect desktop/mobile; no browser mutation endpoints. Suggested commit: <code>[ui] support accountable-human BookOps review</code>.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 08</span><span><span class="task-title">Reconcile current guidance, skills, capability views, and stale terminology</span><span class="task-summary">Ensure a cold operator sees one supported reviewer model without rewriting historical records.</span></span><span class="task-dep">Depends: 06, 07</span></summary><div class="task-body">
+        <pre class="code">Modify: docs/bookops.md
+Modify: packages/bookops/src/views/factory-blueprint.ts
+Modify: packages/bookops/src/cli/capabilities.ts only if evidence status changes
+Modify: scripts/check-bookops-doc-commands.mjs
+Modify: scripts/check-bookops-doc-commands.test.mjs
+Modify: .ai/analyses/cl0332_bookops_execution_readiness_target_architecture.md (authority pointer)
+Modify: .ai/tasks/cl0332_bookops_execution_readiness_task_plan.md (authority pointer)
+Modify: .ai/tasks/cl0332_bookops_review_workbench_task_plan.html (supersession notice)
+Generate: .ai/tasks/bookops_dashboard.html
+Generate: .ai/tasks/bookops_operations_execution_graph.html</pre>
+        <ol class="steps"><li><strong>RED:</strong> Extend docs checks to reject current guidance requiring a second/non-lead reviewer, same-person dual fields, <code>independent_*</code> output under accountable mode, or claims that legacy books migrated automatically.</li><li><strong>Classify:</strong> current runbooks and generated views must change; approved/historical plans retain history but receive an explicit supersession notice; obsolete legacy plans remain historical and are not batch-rewritten.</li><li><strong>GREEN:</strong> Document the same two-command UX, private identity boundary, first-decision anchor, reviewer succession, v1 compatibility, and exact migration failure modes.</li><li><strong>Generate:</strong> run capability-backed view generators only after a committed source identity exists. Before that, validate generators in temporary output and mark tracked views pending regeneration.</li><li><strong>Verify:</strong> <code>pnpm test:book-skill &amp;&amp; pnpm test:bookops-doc-commands &amp;&amp; pnpm check:bookops-doc-commands</code>.</li><li><strong>Checkpoint:</strong> security scan for identities, absolute private paths, credentials, and source excerpts. Suggested commits: <code>[docs] document accountable-human BookOps review</code> and a separate explicitly authorized <code>.ai</code> commit.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 09</span><span><span class="task-title">Run the Communist Manifesto accountable-graph canary</span><span class="task-summary">Use the existing immutable gap decision as policy anchor and prove the exact real transaction.</span></span><span class="task-dep">Depends: 01–08</span></summary><div class="task-body">
+        <pre class="code">Private workspace: examples/the-communist-manifesto/
+Private runtime: .infinity-notes/bookops/
+No tracked decision or reviewer identity
+Expected start: gap-accepted
+Expected finish: graph-approved</pre>
+        <ol class="steps"><li><strong>Preflight:</strong> run full local suites, derive the current milestone, verify the immutable gap record, and produce a policy-migration plan. Confirm no completed graph approval and exactly one anchor identity.</li><li><strong>Checkpoint:</strong> <code>pnpm bookops checkpoint create --presentation the-communist-manifesto --workspace examples/the-communist-manifesto --stage gap-accepted --operation ahr-canary-pregraph --apply</code>. Record the checkpoint ID privately.</li><li><strong>Open:</strong> <code>pnpm bookops review open --presentation the-communist-manifesto</code>. Inspect the exact 13-unit, 35-claim graph dossier and policy/migration summary locally.</li><li><strong>Human step:</strong> the designated reviewer downloads one artifact-specific graph decision. The agent does not supply identity, rationale, or approval.</li><li><strong>Plan:</strong> <code>pnpm bookops review finish --decision &lt;private-downloaded-decision.json&gt;</code>. Confirm policy path, eligible coverage projection, claim/thread/profile paths, and expected <code>graph-approved</code>.</li><li><strong>Apply:</strong> rerun with <code>--apply</code>. Then run <code>node scripts/booklib/derive-milestone.mjs examples/the-communist-manifesto</code> and the stage-local ledger validator.</li><li><strong>Recovery rehearsal:</strong> restore the checkpoint only into a verified temporary tree under a new fenced recovery attempt; compare pre/post inventories. Do not overwrite the canonical successful canary.</li><li><strong>Exit:</strong> immutable policy and decision exist privately; canonical derive reports <code>graph-approved</code>; no reviewer identity or private source appears in tracked/public output.</li></ol>
+      </div></details>
+
+      <details class="task"><summary><span class="task-number">Task 10</span><span><span class="task-title">Authorize and enroll the exact 29-book accountable-review cohort</span><span class="task-summary">Propagate the proven reviewer policy without bulk-signing any semantic gate.</span></span><span class="task-dep">Depends: 09</span></summary><div class="task-body">
+        <pre class="code">Modify example: .ai/tasks/cl0332_29_book_batch_authorization.example.json
+Runtime apply: .infinity-notes/bookops/ through supported CLI only
+Private books: examples/&lt;29 exact IDs&gt;/book-build/reviews/
+Completion: .ai/tasks/cl0332_bookops_execution_readiness_completion.md</pre>
+        <ol class="steps"><li><strong>Authorize:</strong> create a reviewed batch-authorization v2 for the exact 29 IDs, one accountable human, explicit effective/review dates, revocation, one-repair budget, and public identity-scan terms. Agent author identities are operators, never signers.</li><li><strong>Plan:</strong> audit all 29 policy classifications without source reads outside authorized assignments. Expect no completed dual-person graph evidence; stop on any exception.</li><li><strong>Enroll:</strong> create policy only at each book’s first approved human decision. Do not pre-sign, copy the canary decision, or use one approval across books/gates.</li><li><strong>Operate:</strong> retain 4+1 private authoring capacity and one production release at a time. The same human may review each gate, but each book/gate gets a fresh packet and decision.</li><li><strong>Observe:</strong> regenerate fleet/work/dashboard views after settled cohorts; scan public outputs for reviewer identity before every release.</li><li><strong>Verify:</strong> <code>pnpm verify</code>, exact batch/runtime audit, capability-backed docs, and the applicable book milestones. Record skipped rights/release actions explicitly.</li><li><strong>Complete:</strong> update the I332 completion artifact with contract versions, canary evidence, migration counts, legacy-retained counts, test deltas, and remaining public-scope decisions.</li></ol>
+      </div></details>
+    </section>
+
+    <section id="gates"><div class="sec-head"><span class="sec-num">05</span><h2>Gates, rollout and rollback</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Checkpoint</th><th>Must be true</th><th>Evidence</th><th>Blocks</th></tr></thead><tbody>
+        <tr><td>G0 · Authority</td><td>Architecture approved; quality contract and projections state one truthful policy.</td><td>Contract diff + skill tests.</td><td>Schema implementation</td></tr>
+        <tr><td>G1 · Compatibility</td><td>Legacy v1, accountable v2, and mixed denial fixtures pass exact expectations.</td><td>Ledger/booklib results and golden hashes.</td><td>BookOps mutation</td></tr>
+        <tr><td>G2 · Transaction</td><td>Policy, packet, migration, decision, application, derive, and rollback pass real-filesystem integration.</td><td>BookOps focused + full suite.</td><td>Workbench integration</td></tr>
+        <tr><td>G3 · Experience</td><td>One-download UX is keyboard/mobile accessible and public-safe.</td><td>Workbench unit/E2E/screenshots/privacy scan.</td><td>Real canary</td></tr>
+        <tr><td>G4 · Canary</td><td>Communist Manifesto reaches graph-approved through a real human decision and verified transaction.</td><td>Private immutable record, changed-path plan, canonical derive, checkpoint rehearsal.</td><td>29-book enrollment</td></tr>
+        <tr><td>G5 · Cohort</td><td>Exact 29-book authorization uses v2; no book is bulk-signed; runtime and docs remain current.</td><td>Batch authorization hash, fleet/runtime audit, generated views, full verify.</td><td>Continued factory operation</td></tr>
+      </tbody></table></div>
+      <div class="grid2" style="margin-top:12px"><div class="panel"><h3>Rollout</h3><p>Ship contract and code together behind exact schema/policy discrimination. Run synthetic fixtures first, then one real private canary, then the exact 29-book authorization. Completed dual-person books never need migration merely to adopt the new default.</p></div><div class="panel"><h3>Rollback</h3><p>Before canary mutation, retain a checkpoint. Code rollback keeps v1 validation and refuses unknown v2 rather than reinterpreting it. A partially written v2 book transaction restores all prior bytes. Once a v2 human decision is accepted, revert by reviewed successor policy/evidence migration—not by deleting history.</p></div></div>
+    </section>
+
+    <section id="traceability"><div class="sec-head"><span class="sec-num">06</span><h2>Decision → task → evidence</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Architecture decisions</th><th>Tasks</th><th>Primary cases</th><th>Exit evidence</th></tr></thead><tbody>
+        <tr><td>AHR-01, 02, 04</td><td>1, 3, 4, 6</td><td>AHR-POL-01/02, AHR-BAT-01</td><td>One exact human policy; another identity denied.</td></tr>
+        <tr><td>AHR-03, 09</td><td>4, 5, 7</td><td>AHR-PKT-01, AHR-UI-01</td><td>Separate packet/decision per gate; browser write-free.</td></tr>
+        <tr><td>AHR-05, 10</td><td>2, 5</td><td>AHR-HASH-01, AHR-APP-01/02</td><td>Golden hashes and injected-failure rollback.</td></tr>
+        <tr><td>AHR-06, 07, 08</td><td>1, 3, 6, 8</td><td>AHR-SCH-01, AHR-MIG-01</td><td>v1 retained; eligible v2 migrated; mixed vocabulary denied.</td></tr>
+        <tr><td>AHR-11, 12</td><td>7, 8, 10</td><td>AHR-PRV-01</td><td>No identity leak; rights/release boundaries unchanged.</td></tr>
+        <tr><td>All</td><td>9, 10</td><td>AHR-CAN-01</td><td>Real graph-approved canary, then exact cohort authorization.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="handoff"><div class="sec-head"><span class="sec-num">07</span><h2>Execution handoff</h2></div>
+      <div class="grid3"><div class="panel"><h3>First checkpoint</h3><p>Start Task 1 with the quality-contract RED test. Do not edit validators or BookOps until the normative vocabulary is exact and projections are understood.</p></div><div class="panel"><h3>Review checkpoints</h3><p>Re-review after Task 3 (schema/migration contract), Task 5 (atomic application plan), Task 7 (human UX), and before the real Task 9 decision.</p></div><div class="panel"><h3>Residual risk</h3><p>The main risk is compatibility drift across duplicated skill projections and dual schema generations. The canary also depends on a real human decision and therefore cannot be made hermetic.</p></div></div>
+      <div class="callout"><strong>Execution method:</strong> use <code>executing-plans</code> in this dedicated worktree. Follow one RED → GREEN increment at a time. Do not use bulk mechanical replacement for independent/accountable terminology; each occurrence must be classified as current authority, legacy compatibility, historical record, or unrelated independence (for example rights scopes).</div>
+      <div class="callout green"><strong>Definition of complete:</strong> all task evidence is green, the canary reaches <code>graph-approved</code>, the exact 29-book reviewer authorization exists privately, no current operator guidance requires a second human, and no completed legacy evidence or external authority was weakened.</div>
+    </section>
+
+    <footer><p><b>Artifact:</b> <code>.ai/tasks/cl0332_bookops_single_accountable_human_task_plan.html</code> · v1.0 · G2 draft</p><p><b>Governing architecture:</b> <code>.ai/analyses/cl0332_bookops_single_accountable_human_target_architecture.html</code> · I332-AHR-A1 v1.0</p><p><b>Evidence state:</b> this plan defines future proof. It does not assert implementation, CI, canary, staging, deployment, commit, or workflow success.</p><p><b>Git policy:</b> commit subjects are handoff guidance only; no commit or <code>.ai</code> staging is authorized by this document.</p></footer>
+  </main>
+  <script>
+    (() => {
+      const tasks = [...document.querySelectorAll("details.task")];
+      document.getElementById("expand-all").addEventListener("click", () => tasks.forEach((task) => { task.open = true; }));
+      document.getElementById("collapse-all").addEventListener("click", () => tasks.forEach((task) => { task.open = false; }));
+    })();
+  </script>
+</body>
+</html>

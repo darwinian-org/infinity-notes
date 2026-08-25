@@ -1,4 +1,6 @@
 {
+  "schema_version": 2,
+  "kind": "batch/authorization",
   "authorization_id": "i332-29-book-private-authoring-authorization",
   "batch_id": "i332-29-book-private-authoring",
   "authorized_at": "REPLACE_WITH_ISO_TIMESTAMP",
@@ -7,11 +9,16 @@
   "authorized_by": "REPLACE_WITH_OWNER_EVIDENCE_REFERENCE",
   "revocation_state": "not-revoked",
   "revoked_at": null,
-  "author_identities": [],
-  "reviewer_identities": [],
+  "author_identities": [
+    "REPLACE_WITH_AGENT_AUTHOR_IDENTITY"
+  ],
+  "accountable_reviewer": {
+    "identity": "REPLACE_WITH_HUMAN_REVIEWER_IDENTITY",
+    "role": "accountable editor"
+  },
   "reviewer_truth": {
     "human_only": true,
-    "independent_from_authors": true,
+    "single_accountable_reviewer": true,
     "synthetic_approvals_prohibited": true
   },
   "public_identity_scan": {
