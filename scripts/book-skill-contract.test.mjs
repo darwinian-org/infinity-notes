@@ -94,7 +94,7 @@ const blockingRequirements = [
   ],
   [
     'BOOK-LEDGER-SCHEMA-01',
-    'MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before accountable Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute.',
+    'MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before agent coverage verification and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute.',
   ],
   [
     'BOOK-DEPTH-01',
@@ -102,7 +102,7 @@ const blockingRequirements = [
   ],
   [
     'BOOK-DECODER-01',
-    'MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound semantic acceptance per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes.',
+    'MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound independent-agent verification per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes.',
   ],
   [
     'BOOK-VISUAL-01',
@@ -114,7 +114,7 @@ const blockingRequirements = [
   ],
   [
     'BOOK-GAP-01',
-    'MUST pass an accountable human gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative re-review. Unresolved material gaps block advancement.',
+    'MUST pass an independent-agent coverage verification after mapping and before graph approval; the verifier record is supporting non-operative input bound to its exact attempt, epoch, source, map, and ledger hashes. BookOps alone projects it under the held lease and rolls back on failed canonical re-scan. Unresolved material gaps block advancement.',
   ],
   [
     'BOOK-GRAPH-01',
@@ -293,7 +293,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-VALIDATION-REPORT',
     '`validation-report.json`',
-    'Deterministic validation results plus private hash-bound decoder acceptance: rubric version, section-record hash, one exact note hash per stable decoder, required 0/1/2 dimension scores, rationales, and final dispositions.',
+    'Deterministic validation results plus private hash-bound independent-agent decoder verification: rubric version, section-record hash, one exact note hash per stable decoder, required 0/1/2 dimension scores, rationales, final dispositions, attempt, and epoch.',
   ],
 ];
 
@@ -549,22 +549,22 @@ test('the decoder reference defines elastic source-grounded decompression and bo
   assert.match(decoder, /A strong Welcome never excuses thin threads or concepts/);
 });
 
-test('one accountable human is the canonical BookOps review authority', () => {
+test('agents verify evidence while one accountable human owns architecture decisions', () => {
   const quality = read(referencePath('references/book-quality-contract.md'));
   const recipe = read(referencePath('references/book-authoring-recipe.md'));
   const publication = read(referencePath('references/book-publication-runbook.md'));
 
   for (const text of [quality, recipe, publication]) {
     const normalized = text.replace(/\s+/gu, ' ');
-    assert.match(text, /single_accountable_human_v1/u);
-    assert.match(normalized, /same designated human/iu);
-    assert.match(normalized, /each gate[^.]*separate[^.]*decision|separate[^.]*decision[^.]*each gate/iu);
-    assert.match(normalized, /agents?[^.]*author[^.]*never[^.]*sign/iu);
+    assert.match(text, /single_accountable_human_v2/u);
+    assert.match(normalized, /graph-approved[^.]*private-authoring-complete|graph architecture[^.]*reader architecture/iu);
+    assert.match(normalized, /agents?[^.]*verif[^.]*never[^.]*approv|verification[^.]*supporting[^.]*non-operative/iu);
   }
-  assert.match(quality, /completed dual-person evidence[^.]*legacy[^.]*valid/iu);
+  assert.match(quality, /historical[^.]*single_accountable_human_v1|completed dual-person evidence[^.]*legacy[^.]*valid/iu);
   assert.match(quality, /accountable_review_outcome/iu);
   assert.match(quality, /accountable_approval/iu);
-  assert.match(recipe, /schema-v?1[^.]*`independent_review_outcome`|`independent_review_outcome`[^.]*schema v1/iu);
+  assert.match(recipe, /independent_agent_coverage_verification/iu);
+  assert.match(recipe, /independent_agent_decoder_verification/iu);
   assert.match(publication, /review policy[^.]*cannot[^.]*authorize[^.]*publication scope/iu);
 });
 

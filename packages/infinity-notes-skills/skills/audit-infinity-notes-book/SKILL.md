@@ -15,7 +15,7 @@ description: Use when auditing, repairing, quality-checking, or remediating a bo
 - Legitimate remediation edits the artifact and re-runs the gate.
   Fabricating or editing evidence records (approvals, acceptance,
   audits) to make a gate pass is never remediation.
-- Human review and semantic acceptance require provenance-bound evidence;
+- Human architecture review and independent-agent semantic verification require provenance-bound evidence;
   a schema-valid record with matching hashes alone admits nothing.
 
 ## Mandatory references

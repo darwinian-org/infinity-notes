@@ -7,24 +7,23 @@ stop at the current state, repair the evidence or artifact, and rerun the gate;
 schedule pressure, sunk effort, a passing count, and a successful upload do not
 weaken the requirement.
 
-## Accountable human review policy
+## Human architecture and agent verification policy
 
-New and eligible in-flight BookOps use
-`single_accountable_human_v1`. One designated human is the accountable review
-authority for every human gate in the project. The same designated human may
-sign every gate, but each gate still requires a separate current decision with
-its own exact packet, artifact hashes, timestamp, role, rationale, and material
-judgment. Agents may author or repair artifacts but never sign, approve, or
-manufacture human evidence.
+New and eligible in-flight BookOps use `single_accountable_human_v2`. One
+designated human decides only the two editorial architecture gates:
+`graph-approved` and `private-authoring-complete`. Each requires a separate,
+current, hash-bound decision. Source coverage and decoder realization use
+independent agent verification instead. Agent records are supporting,
+non-operative input; they never approve or apply canonical state. BookOps is
+the single writer and projects them only under the exact held attempt and epoch,
+then reruns the canonical oracle and rolls back on failure.
 
-Current evidence uses truthful `accountably_reviewed`,
-`accountable_review_outcome`, and `accountable_approval` fields and never
-writes one identity into both lead and independent roles. Completed dual-person evidence
-remains legacy-valid under schema v1 and is not rewritten. A gap-only legacy
-book may use its immutable human gap decision as the policy identity anchor
-while derived ledger projections migrate to accountable vocabulary; the
-decision bytes remain immutable. Ambiguous reviewer history or completed
-dual-person graph-or-later evidence blocks automatic migration.
+Graph evidence uses truthful `accountable_review_outcome` and
+`accountable_approval` fields. Coverage uses `agent_verified` plus
+`independent_agent_coverage_verification`; decoder acceptance uses
+`independent_agent_decoder_verification`. Historical
+`single_accountable_human_v1` and completed dual-person schema-v1 evidence
+remain legacy-valid and are not silently rewritten.
 
 The review policy changes reviewer topology only. It never grants a
 publication scope, weakens source or semantic quality, converts validator
@@ -45,12 +44,12 @@ These rows are the normative release contract.
 | BOOK-SOURCE-01 | BLOCKING | MUST freeze and fingerprint every source before mapping; missing source freeze evidence blocks advancement. |
 | BOOK-MAP-01 | BLOCKING | MUST complete two-pass mapping before authoring; missing pass-one structure mapping or pass-two deep extraction blocks advancement. |
 | BOOK-LEDGER-01 | BLOCKING | MUST maintain both coverage ledger and claim ledger; incomplete ledgers block advancement. |
-| BOOK-LEDGER-SCHEMA-01 | BLOCKING | MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before accountable Pass 1 approval and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute. |
+| BOOK-LEDGER-SCHEMA-01 | BLOCKING | MUST pass the current `scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` closed-schema gate before agent coverage verification and its exact `--release` form before the remote publication plan; bespoke or legacy artifact schemas do not substitute. |
 | BOOK-DEPTH-01 | BLOCKING | MUST apply adaptive depth without duplicate, weak, or filler claims; unsupported shallowness or padding blocks advancement. |
-| BOOK-DECODER-01 | BLOCKING | MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound semantic acceptance per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes. |
+| BOOK-DECODER-01 | BLOCKING | MUST represent every covered concept and accepted claim as exactly one stable source-grounded decoder, render every required concept or thread function, and record one exact hash-bound independent-agent verification per public note using the required 0/1/2 rubric. Every required dimension MUST score 2. Missing records, source/graph drift, hollow sections, stale hashes, scores 0 or 1, or transit pages block release; a strong Welcome never substitutes. |
 | BOOK-VISUAL-01 | BLOCKING | MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement. |
 | BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
-| BOOK-GAP-01 | BLOCKING | MUST pass an accountable human gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative re-review. Unresolved material gaps block advancement. |
+| BOOK-GAP-01 | BLOCKING | MUST pass an independent-agent coverage verification after mapping and before graph approval; the verifier record is supporting non-operative input bound to its exact attempt, epoch, source, map, and ledger hashes. BookOps alone projects it under the held lease and rolls back on failed canonical re-scan. Unresolved material gaps block advancement. |
 | BOOK-GRAPH-01 | BLOCKING | MUST preserve exactly one root, one valid parent for every other thread, complete accepted-claim coverage, explicit logical parent relationships, source-grounded distinctness, and no cycles or unreachable nodes; any graph-integrity defect blocks advancement. |
 | BOOK-FAST-TRACK-01 | BLOCKING | MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid accountable reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated accountable-human signature. |
 | BOOK-WELCOME-01 | BLOCKING | MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not. |
@@ -148,7 +147,7 @@ Apply `note-decoder-contract.md` after graph approval and before release. Source
 records must contain the complete explanatory state; deterministic rendering
 must expose that state; mechanical validation must reject missing metadata,
 missing sections, or sections containing only labels, links, quotations, or
-images; and semantic acceptance must grade the exact rendered hashes.
+images; and independent-agent semantic verification must grade the exact rendered hashes.
 
 Concepts require score 2 for definition, operation, source grounding,
 boundaries, and book role. Threads require score 2 for claim, reasoning, source
@@ -161,7 +160,7 @@ least four typed reasoning moves and two concrete anchors; major threads three
 and one; supporting and leaf threads two and one; central concepts at least two
 source-backed examples; supporting concepts at least one. Add more whenever the
 source needs more state to decode faithfully. Complete the first draft, one
-focused semantic acceptance, and at most one repair iteration; defer
+focused semantic verification, and at most one repair iteration; defer
 non-material polish after the second iteration.
 
 ## Concept quality
@@ -326,7 +325,7 @@ their reports. The validation evidence must cover:
 
 - the canonical closed-schema command
   `node scripts/booklib/validate-ledgers.mjs --book examples/<book-id>` before
-  accountable Pass 1 approval, and its exact `--release` form before a
+  agent coverage verification, and its exact `--release` form before a
   production plan;
 
 - ordered candidate completeness for every edition and volume, four scoped
@@ -341,7 +340,7 @@ their reports. The validation evidence must cover:
   candidates with no normalized unit;
 - source-manifest integrity and substantive-unit coverage;
 - complete coverage and claim ledgers with reviewed exclusions;
-- accountable human gap-review disposition;
+- independent-agent coverage verification bound to source, map, ledger, attempt, and epoch;
 - adaptive depth, distinctness, hierarchy depth, one root, parent validity,
   and absence of cycles;
 - stable safe slugs, unique titles, resolved links, useful backlinks, and no
@@ -361,11 +360,11 @@ implicit rights state keeps the book below `rendered`.
 Inspect the current scripts and their tests before invoking them. Never infer
 that a validator checks a contract merely because its name sounds relevant.
 Where automation does not yet enforce a requirement, perform and record the
-equivalent proportionate review; missing tooling is not a waiver. The default
-path uses the designated accountable human through a separate decision at each
-gate. Project-authorized batch fast track uses its
-bounded acceptance sample plus full deterministic and public-safety checks;
-it never treats a missing mechanical check as advisory.
+equivalent proportionate verification; missing tooling is not a waiver. Agents
+verify coverage and decoder realization; the designated accountable human
+decides graph and reader architecture. Rights and production mutations remain
+separate human authority. Project-authorized batch fast track never treats a
+missing mechanical check as advisory.
 
 ## Red flags: stop and repair
 

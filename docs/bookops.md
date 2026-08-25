@@ -12,9 +12,11 @@ immutable release closure.
 - A plan is read-only. Local mutation requires `--apply`, coordinator ownership,
   and the private-runtime guard.
 - Registration precedes baseline adoption. Adoption never registers a book.
-- Agents cannot manufacture human approvals. Under
-  `single_accountable_human_v1`, one designated human may review every human
-  gate, but each gate requires its own specific, current, hash-bound decision.
+- Agents verify coverage and decoder realization but never approve or apply
+  canonical state. Their records are supporting, non-operative input; BookOps
+  projects them only under a held attempt/epoch lease and rolls back on failed
+  canonical re-scan. Under `single_accountable_human_v2`, one designated human
+  decides graph and reader architecture through separate hash-bound records.
 - Source-private bytes stay in the assigned canonical workspace and never enter
   prompts, reports, public notes, dashboards, or release records.
 - Production bytes move only through the authenticated, plan-bound Worker
@@ -175,10 +177,12 @@ pnpm bookops fleet --refresh --examples <canonical-examples-root>
 pnpm bookops coordinator step --batch <batch-id> --presentation <book-id>
 ```
 
-Only mechanical authoring targets are agent-ready. Gap, graph, decoder,
-private-completion, and release-eligibility gates remain human-gated and are
-handled through `bookops review`; the coordinator never dispatches them to an
-author.
+Mapping, source-coverage verification, section authoring, rendering, and
+decoder verification are agent-ready. Gap and decoder verifier assignments use
+the flex-verifier slot and may write only `book-build/coverage-verification.json`
+or `book-build/decoder-verification.json`. Graph and private-completion remain
+human architecture gates. Rights and production mutations remain separate
+human authority.
 
 When the capability catalog reports non-fake integration proof, effectful
 bounded execution additionally names the reviewed HerdR session and parent
@@ -210,10 +214,12 @@ pnpm bookops assignment settle --attempt <attempt-id> \
   --coordinator <coordinator-id> --apply
 ```
 
-The report is only a bounded claim. Settlement reruns the canonical oracle,
-requires the achieved milestone to reach the lease target, accepts the fresh
-observation under the exact attempt/epoch/token, updates the coordinator-owned
-handoff, then releases and settles. A reviewed failure disposition is explicit:
+The report is only a bounded claim. For verifier targets, its proposal is
+supporting input: settlement validates the exact attempt and epoch, projects
+canonical evidence transactionally, reruns the oracle, and restores prior bytes
+if the target is not proven. Only then may it accept the fresh observation,
+update the coordinator-owned handoff, release, and settle. A reviewed failure
+disposition is explicit:
 
 ```bash
 pnpm bookops assignment settle --attempt <attempt-id> \
@@ -252,20 +258,20 @@ pnpm bookops checkpoint rehearse --presentation <book-id> \
 Human review uses exact artifact hashes. The packet command emits JSON to
 stdout; the human-authored decision is a separate file:
 
-New and eligible in-flight books use `single_accountable_human_v1`. The first
-approved human decision creates the private policy identity; later decisions
-must match it. Completed dual-person books remain on legacy schema v1. A
-gap-only legacy book may preserve its immutable decision while BookOps
-atomically translates derived ledger projections to accountable-v2 vocabulary.
-Ambiguous reviewer history or completed graph-or-later dual evidence blocks
-automatic migration.
+New and eligible in-flight books use `single_accountable_human_v2`. The first
+approved graph decision creates the private policy identity; the later reader
+architecture decision must match it. Historical five-gate v1 policies and
+completed dual-person books remain valid. Agent coverage evidence is never
+rewritten as human approval during policy migration.
 
 ### Focused visual review — normal path
 
-The review workbench is the default human path. It detects the earliest pending
-human gate, derives current evidence, creates the exact packet, starts a
-loopback-only local server, and opens the focused review. The browser can inspect
-and download a decision; it cannot record evidence or advance BookOps.
+The review workbench is the default local evidence path. It detects the earliest
+pending gate, derives current evidence, creates the exact packet, starts a
+loopback-only local server, and opens the focused view. Agent gates are
+read-only and show no human decision controls. Graph and reader-architecture
+gates can download a human decision; the browser cannot record evidence or
+advance BookOps.
 
 ```bash
 pnpm bookops review open --presentation <book-id>

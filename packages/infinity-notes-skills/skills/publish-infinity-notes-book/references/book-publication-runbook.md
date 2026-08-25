@@ -4,10 +4,11 @@ Publication is a synchronized, immutable release across R2 content, Worker
 routing, tracked curation, a reviewed Pages build, and the live reader/chat
 experience. A successful request, HTTP 200, or local render is not publication.
 
-BookOps human decisions use `single_accountable_human_v1`: the same designated
-human may review all sequential human gates, but each gate and release
-transition requires a separate current, specific, hash-bound decision. Agents
-may author and prepare plans but never sign. The review policy cannot authorize
+BookOps human architecture decisions use `single_accountable_human_v2`: the
+same designated human decides graph architecture and reader architecture through separate
+current, hash-bound records. Independent agents verify source coverage and
+decoder realization but never approve or apply state. Release transitions and
+rights remain separate human authority. The review policy cannot authorize
 a publication scope, supply a release credential, mutate production, or turn a
 preview or validator result into acceptance. Completed dual-person evidence
 remains legacy-valid and is not rewritten for release.
@@ -20,8 +21,9 @@ Do not plan production until:
    reports `release-eligible` with no blocker;
 2. source, image, mapping, claim, thread, section, decoder, Welcome, quote,
    identity, and curation evidence binds the final hashes;
-3. all required decisions are signed by the designated accountable human under
-   separate gate-bound records;
+3. graph and reader architecture are signed by the designated accountable
+   human, agent coverage and decoder verification are current, and every
+   production transition has its own reviewed operator input;
 4. publication scopes explicitly authorize the intended content and identity;
 5. `book-build/image-manifest.json` is the sole approved visual authority;
 6. `pnpm verify` passes from the reviewed commit;

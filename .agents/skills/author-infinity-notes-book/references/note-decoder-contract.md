@@ -14,7 +14,7 @@ the book's definitions, reasoning, evidence, limits, and consequences.
 5. [Concept decoder rubric](#concept-decoder-rubric)
 6. [Evidence, mathematics, and visuals](#evidence-mathematics-and-visuals)
 7. [Deterministic rendering](#deterministic-rendering)
-8. [Bounded semantic acceptance](#bounded-semantic-acceptance)
+8. [Bounded semantic verification](#bounded-semantic-verification)
 9. [Welcome-to-decoder test](#welcome-to-decoder-test)
 10. [Two-iteration ceiling](#two-iteration-ceiling)
 11. [Batch and model allocation](#batch-and-model-allocation)
@@ -187,9 +187,10 @@ bytes.
 Never hand-edit generated notes. Correct the canonical record, revalidate, and
 regenerate atomically.
 
-## Bounded semantic acceptance
+## Bounded semantic verification
 
-After mechanical validation, perform one focused semantic acceptance pass over
+After mechanical validation, dispatch a fresh independent agent for one focused
+semantic verification pass over
 every generated decoder. Score each required dimension:
 
 | Score | Meaning | Disposition |
@@ -202,20 +203,25 @@ Score concepts on `definition`, `operation`, `source_grounding`, `boundaries`,
 and `book_role`. Score threads on `claim`, `reasoning`, `source_grounding`,
 `qualification`, `consequence`, and `connections`. Every required dimension
 must score 2 before release. Record a meaningful source-specific rationale;
-never infer semantic acceptance from word count, link count, embeddings, or a
+never infer semantic verification from word count, link count, embeddings, or a
 mechanical validator.
 
-Store acceptance privately in
+Store the supporting agent record privately in
+`book-build/decoder-verification.json`, then let BookOps settlement validate its
+attempt, epoch, hashes, completeness, and rationales before projecting
 `book-build/validation-report.json.decoder_acceptance` with:
 
 - exact `rubric_version: 1` and `status: passed`;
 - `section_records_sha256` for the complete sorted canonical section set;
 - one record per stable decoder ID with kind, public path, exact note SHA-256,
   `disposition: accepted`, and the required dimension records;
+- `method: independent_agent_decoder_verification` with the exact attempt,
+  epoch, record path, record hash, and verification timestamp;
 - no reviewer, signer, owner, or approval-role identity in public Markdown.
 
-Any record, note, or section change invalidates the affected hashes and returns
-that decoder to acceptance. The canonical release-ledger validator must
+The agent record is supporting, non-operative input; it cannot approve or apply
+canonical state. Any record, note, or section change invalidates the affected
+hashes and returns that decoder to verification. The canonical release-ledger validator must
 reconcile accepted claims, covered concepts, source bindings, rendered hashes,
 and all score-2 dispositions before publication planning.
 
@@ -259,7 +265,7 @@ books only when explicitly authorized and keep one canonical workspace per
 presentation. Do not replace repeated execution with a weaker bulk summarizer.
 
 Allocate the strongest available source-synthesis capability to canonical
-decoder records and semantic acceptance. Use deterministic code for rendering,
+decoder records and independent-agent semantic verification. Use deterministic code for rendering,
 hashing, reconciliation, and mechanical checks. A faster model may handle
 clerical extraction only when its output is source-bound and later consumed by
 the strong authoring pass. Never let a low-detail draft become public merely

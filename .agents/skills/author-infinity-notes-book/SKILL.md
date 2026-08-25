@@ -27,7 +27,7 @@ description: Use when authoring, drafting, mapping, or writing book notes — no
 Before inspecting or transforming a source, drafting notes, approving a graph, or describing a book as authored, you MUST read these two references completely:
 
 1. `references/book-authoring-recipe.md` — the state-machine authoring workflow (source frozen → mapped → gap-audited → graph approved → authored → evidence validated → rendered → curated → published → live verified), durable `book-build/` artifacts, the canonical ledger-schema gate, and the decoder allocation process.
-2. `references/note-decoder-contract.md` — concept and thread note quality, decoder roles (root/major/supporting/leaf; central/supporting), elastic depth floors, the bounded semantic acceptance rubric (all dimensions must score 2), and the two-iteration ceiling.
+2. `references/note-decoder-contract.md` — concept and thread note quality, decoder roles (root/major/supporting/leaf; central/supporting), elastic depth floors, the bounded independent-agent semantic verification rubric (all dimensions must score 2), and the two-iteration ceiling.
 
 This is a blocking prerequisite. Their requirements supersede abbreviated examples and checklists in this file.
 

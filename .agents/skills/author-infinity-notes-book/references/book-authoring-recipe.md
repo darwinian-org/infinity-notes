@@ -39,24 +39,22 @@ candidate set and intended presentation already exist in a complete build,
 verify and reuse that presentation; record the idempotent skip instead of
 creating a duplicate directory, catalog ID, graph, or release.
 
-### Single accountable human review
+### Human architecture and agent verification
 
-New and eligible in-flight BookOps use
-`single_accountable_human_v1`. One designated human reviews every human gate.
-The same designated human may review all gates, but each gate requires a
-separate decision over its exact packet, artifact hashes, material questions,
-timestamp, role, and rationale. Agents may author, map, render, and repair the
-book, but they never sign or manufacture a human decision.
+New and eligible in-flight BookOps use `single_accountable_human_v2`. One
+designated human decides graph architecture at `graph-approved` and reader
+architecture at `private-authoring-complete`. Agents independently verify
+coverage and decoder realization but never approve or apply state. Their proposal records are supporting,
+non-operative input and never become human approval or direct mutation.
+BookOps alone projects them under an exact attempt, epoch, and held lease,
+reruns the canonical oracle, and restores prior bytes on failure.
 
-The first valid human decision establishes the private review-policy identity.
-Later decisions must match it. Current evidence uses
-`accountable_review_outcome`, `accountably_reviewed`, and
-`accountable_approval`; it never writes one identity into both lead and
-independent fields. Completed dual-person evidence remains valid under legacy
-schema v1. An eligible gap-only book may migrate derived ledger projections
-while preserving its immutable decision bytes. Reviewer identity remains
-private and must not enter notes, metadata, assets, staging, dashboards, or
-release payloads.
+The first graph decision establishes the private review-policy identity; the
+reader-architecture decision must match it. Coverage records use
+`independent_agent_coverage_verification`, and decoder records use
+`independent_agent_decoder_verification`. Historical
+`single_accountable_human_v1` and completed dual-person evidence remain valid.
+Human and agent identities remain private and must not enter public artifacts.
 
 ### Project-authorized batch fast track
 
@@ -109,10 +107,9 @@ owner, reviewer, signer, or approval-role identity in public Markdown,
 metadata, or assets.
 
 Project-owner authorization is a private governance authorization, not a
-fabricated accountable-human signature. The designated human must still
-inspect and decide the exact dossier; fast track removes repeated review
-rounds, not the human evidence requirement. The private acceptance record must
-also list the literal
+fabricated accountable-human signature or agent verification. The designated
+human still decides graph and reader architecture; independent agents verify
+coverage and decoder realization. The private acceptance record must also list the literal
 names and role labels that the public identity scan must exclude from notes,
 metadata, and assets.
 
@@ -137,7 +134,7 @@ the tracked public repository.
 | BOOK-ARTIFACT-SECTIONS | `sections/` | REQUIRED | Deterministic source-backed decoder records with stable IDs, roles, definitions or claims, typed reasoning, boundaries, anchors, qualifications, consequences, relationship roles, evidence locators, and source bindings. |
 | BOOK-ARTIFACT-QUOTE-REVIEW | `quote-review.json` | REQUIRED | Specific quote-integrity warning resolutions, reviewer, rationale, and disposition; no blanket waivers. |
 | BOOK-ARTIFACT-IMAGE-MANIFEST | `image-manifest.json` | REQUIRED | Publishable asset hashes, bytes, MIME, dimensions, provenance, rights, accessibility text, placement, and explicit publication decisions. |
-| BOOK-ARTIFACT-VALIDATION-REPORT | `validation-report.json` | REQUIRED | Deterministic validation results plus private hash-bound decoder acceptance: rubric version, section-record hash, one exact note hash per stable decoder, required 0/1/2 dimension scores, rationales, and final dispositions. |
+| BOOK-ARTIFACT-VALIDATION-REPORT | `validation-report.json` | REQUIRED | Deterministic validation results plus private hash-bound independent-agent decoder verification: rubric version, section-record hash, one exact note hash per stable decoder, required 0/1/2 dimension scores, rationales, final dispositions, attempt, and epoch. |
 
 Do not manufacture a record after the fact merely to justify work that already
 advanced. Update it at the stage where the evidence is discovered.
@@ -154,8 +151,8 @@ acceptable substitute. Do not defer this check until publication:
 node scripts/booklib/validate-ledgers.mjs --book examples/<book-id>
 ```
 
-This command must pass before the Pass 1 packet can receive accountable human
-approval. After final approvals, deterministic authoring, and reader-facing
+This command must pass before independent-agent coverage verification. After
+graph and reader-architecture approvals, deterministic authoring, and reader-facing
 metadata are in place, the release form must also pass before a remote-aware
 publication plan is prepared:
 
@@ -394,13 +391,15 @@ The synthesis owns coherence across units. It must not erase important
 minority claims, counterarguments, or late-book qualifications simply because
 they complicate the central story.
 
-## Accountable human gap review
+## Independent-agent coverage verification
 
-After mapping and before authoring, give the designated accountable human the
-source manifest, review-policy record, book profile, source-unit map, coverage ledger, concept
-inventory, claim ledger, thread skeleton, and visual inventory.
+After mapping and before graph approval, dispatch a fresh verifier assignment
+with the source manifest, book profile, source-unit map, coverage ledger,
+concept inventory, claim ledger, thread skeleton, and visual inventory. The
+verifier may read the frozen private source but never modify it or copy excerpts
+into its record.
 
-The reviewer must challenge:
+The verifier must challenge:
 
 - uncovered or weakly covered substantive units;
 - claims missing a premise, qualification, objection, or conclusion;
@@ -412,20 +411,18 @@ The reviewer must challenge:
 - underrepresented perspectives, periods, volumes, dialogues, or formal work;
 - proposed exclusions and any below-normal depth or Welcome-path exception.
 
-Record findings and dispositions. In the default path, repair the ledgers and
-repeat review until no material gap is unresolved. Under an explicit
+Record findings and dispositions in `book-build/coverage-verification.json`,
+bound to the exact attempt, epoch, source, map, and ledger hashes. The record is
+supporting, non-operative input. BookOps settlement alone projects
+`agent_verified` state and `independent_agent_coverage_verification`, reruns the
+canonical oracle, and rolls back on failure. Repair the ledgers until no
+material gap is unresolved. Under an explicit
 project-authorized batch fast track, use the bounded acceptance rule above:
 one focused repair pass, dependency-scoped revalidation, and an advisory
-backlog for non-material polish. The project owner's private batch
-authorization names the accountable human but never substitutes for that
-person's exact hash-bound decision.
-Write the outcome for every claim to `accountable_review_outcome`. Record the
-same gate decision in `book-profile.json.accountable_approval`; it must name
-the review-policy hash, immutable decision record, reviewed artifact hashes,
-and any approved exception. Legacy schema-v1 books retain their completed lead
-and independent fields without conversion. Every schema generation must record
-private human acceptance accurately; it must not invent an AI or public
-reviewer identity.
+backlog for non-material polish. This verification never approves claim
+hierarchy or reader architecture. The later human graph decision writes
+`accountable_review_outcome` and `book-profile.json.accountable_approval`.
+Legacy human gap evidence remains valid but is not required for new books.
 
 Run the canonical ledger-schema gate after each repair. A Pass 1 packet is not
 eligible for authoring if its current `validate-ledgers.mjs` result fails, even
@@ -480,9 +477,8 @@ in project-authorized batch fast track.
 
 ## Graph approval and note generation
 
-Only an appropriately gap-accepted claim ledger may become notes: approved by
-the designated accountable human in the default path, or accepted through the
-explicitly authorized fast-track boundary.
+Only an agent-verified gap-accepted dossier plus a human-approved graph may
+become notes.
 
 - A concept note defines one reusable idea, gives source-backed examples,
   explains why it matters, links only genuine dependencies, and lists its
@@ -542,8 +538,9 @@ Welcome content.
 
 Draft the complete concept and thread decoder set in no more than two editorial
 iterations. Iteration one authors complete canonical section records and
-renders them deterministically. Perform one hash-bound semantic acceptance pass
-using the required 0/1/2 dimensions in `note-decoder-contract.md`; iteration two
+renders them deterministically. A fresh independent agent performs one
+hash-bound semantic verification using the required 0/1/2 dimensions in
+`note-decoder-contract.md`; iteration two
 repairs only score-0 or score-1 functions and their direct dependencies. After
 iteration two, defer non-material polish instead of reopening a whole-book
 review. Objective source, integrity, rights, privacy, and release failures still

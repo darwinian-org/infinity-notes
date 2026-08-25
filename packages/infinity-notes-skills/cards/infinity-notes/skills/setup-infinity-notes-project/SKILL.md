@@ -15,8 +15,8 @@ validators. For any production-facing operation:
   and the first exact blocker. Treat its output as the only milestone truth.
 - Release mode rejects direct production mutation: `validate-ledgers.mjs
   --release` enforces closure gates (quotation publication authority, a
-  current persisted quote audit, public identity binding, and human decoder
-  review provenance) plus a current schema-v2 handoff projection.
+  current persisted quote audit, public identity binding, and independent-agent
+  decoder verification provenance) plus a current schema-v2 handoff projection.
 - Never recommend `upload.sh`, a raw Worker rebuild, or any
   not-yet-implemented command as a production path; scaffolding and local
   development flows remain valid for new projects.
