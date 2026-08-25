@@ -8,6 +8,7 @@ import { join } from "node:path";
 
 export interface GateDefinition {
   gateId: string;
+  reviewAdapterId: string;
   prerequisite: string | null;
   predicate: string;
   validatorBundlePaths: string[];
@@ -19,6 +20,7 @@ export interface GateDefinition {
 export const GATE_CATALOG: GateDefinition[] = [
   {
     gateId: "mapped",
+    reviewAdapterId: "mapped",
     prerequisite: null,
     predicate: "booklib:derive-milestone/mapped",
     validatorBundlePaths: [
@@ -33,6 +35,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "gap-accepted",
+    reviewAdapterId: "gap-accepted",
     prerequisite: "mapped",
     predicate: "booklib:derive-milestone/gap-accepted",
     validatorBundlePaths: [
@@ -47,6 +50,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "graph-approved",
+    reviewAdapterId: "graph-approved",
     prerequisite: "gap-accepted",
     predicate: "booklib:derive-milestone/graph-approved",
     validatorBundlePaths: [
@@ -65,6 +69,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "sections-authored",
+    reviewAdapterId: "sections-authored",
     prerequisite: "graph-approved",
     predicate: "booklib:derive-milestone/sections-authored",
     validatorBundlePaths: [
@@ -78,6 +83,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "rendered",
+    reviewAdapterId: "rendered",
     prerequisite: "sections-authored",
     predicate: "booklib:derive-milestone/rendered",
     validatorBundlePaths: [
@@ -92,6 +98,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "decoder-accepted",
+    reviewAdapterId: "decoder-accepted",
     prerequisite: "rendered",
     predicate: "booklib:derive-milestone/decoder-accepted",
     validatorBundlePaths: [
@@ -104,6 +111,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "private-authoring-complete",
+    reviewAdapterId: "private-authoring-complete",
     prerequisite: "decoder-accepted",
     predicate: "booklib:derive-milestone/private-authoring-complete",
     validatorBundlePaths: [
@@ -122,6 +130,7 @@ export const GATE_CATALOG: GateDefinition[] = [
   },
   {
     gateId: "release-eligible",
+    reviewAdapterId: "release-eligible",
     prerequisite: "private-authoring-complete",
     predicate: "booklib:derive-milestone/release-eligible",
     validatorBundlePaths: [

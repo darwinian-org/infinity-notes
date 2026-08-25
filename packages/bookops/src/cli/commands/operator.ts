@@ -1,4 +1,5 @@
-import {existsSync, readFileSync, readdirSync, writeFileSync} from "node:fs";
+import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {resolve} from "node:path";
 import {BOOKOPS_CAPABILITIES} from "../capabilities.ts";
@@ -36,14 +37,75 @@ import {composePaneIdentity} from "../../integrations/herdr/identity.ts";
 import {macProcessStartEpoch} from "../../integrations/process-inspector.ts";
 import {writeStatusViews} from "../../views/project.ts";
 import {applyCheckpointRestore, planCheckpointRestore} from "../../checkpoints/operator.ts";
+import {applyCheckpointRehearsal, planCheckpointRehearsal} from "../../checkpoints/rehearse.ts";
+import {checkpointDirectory} from "../../checkpoints/checkpoints.ts";
 import {resolveRepositoryPath} from "../operator-paths.ts";
 import {releaseHttpClient} from "@infinity-notes/release-ops/http-client";
 import {listEventsForScope} from "../../stores/events.ts";
 import {applyRuntimeReconciliation, planRuntimeReconciliation} from "../../coordinator/reconcile.ts";
+import {prepareReviewSession, type ReviewSession} from "../../reviews/prepare.ts";
+import {findReviewSession, latestReviewSession, recordReviewSession, reusableReviewSession} from "../../reviews/session-store.ts";
+import {closeLocalReview, launchLocalReview, localReviewStatus} from "../../reviews/workbench-client.ts";
+import {finishReview} from "../../reviews/finish.ts";
+import type {ReviewPacket} from "../../reviews/packets.ts";
+import {recordReviewPreview, reviewPreview, settleReviewPreview} from "../../reviews/preview-store.ts";
+import {buildPublicPreviewSnapshot} from "@infinity-notes/review-workbench/staging/build-snapshot";
+import {materializePreviewBundle} from "@infinity-notes/review-workbench/staging/materialize";
+import {closePreviewDeployment, planPreviewDeployment, runPreviewDeployment} from "@infinity-notes/review-workbench/staging/wrangler";
 
 function option(argv: string[], name: string): string | undefined {
   const index = argv.indexOf(name);
   return index === -1 ? undefined : argv[index + 1];
+}
+
+function assertStrictOptions(argv: string[], flags: Record<string, "value" | "boolean">): void {
+  const seen = new Set<string>();
+  for (let index = 1; index < argv.length; index += 1) {
+    const flag = argv[index]!;
+    const kind = flags[flag];
+    if (!kind) throw new Error(`unknown review option: ${flag}`);
+    if (seen.has(flag)) throw new Error(`duplicate review option: ${flag}`);
+    seen.add(flag);
+    if (kind === "value") {
+      const value = argv[index + 1];
+      if (!value || value.startsWith("--")) throw new Error(`review option requires a value: ${flag}`);
+      index += 1;
+    }
+  }
+}
+
+function privateReviewerIdentities(bookRoot: string): string[] {
+  const identities = new Set<string>();
+  const visit = (value: unknown, parentKey = ""): void => {
+    if (Array.isArray(value)) { for (const item of value) visit(item, parentKey); return; }
+    if (!value || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+      if (key === "identity" && typeof child === "string" && /review|approval|acceptance/iu.test(parentKey)) {
+        identities.add(child);
+      }
+      visit(child, key === "reviewer" ? "reviewer" : parentKey || key);
+    }
+  };
+  for (const name of ["coverage-ledger.json", "claim-ledger.json", "book-profile.json", "validation-report.json"]) {
+    const path = resolve(bookRoot, "book-build", name);
+    if (existsSync(path)) visit(JSON.parse(readFileSync(path, "utf8")));
+  }
+  return [...identities].sort();
+}
+
+function ensureReviewBuilds(repositoryRoot: string, includeReader: boolean): void {
+  const workbenchIndex = resolve(repositoryRoot, "packages", "review-workbench", "dist", "index.html");
+  const serverCli = resolve(repositoryRoot, "packages", "review-workbench", "dist-server", "server-cli.js");
+  const commands: string[][] = [];
+  if (!existsSync(workbenchIndex)) commands.push(["--filter", "@infinity-notes/review-workbench", "build"]);
+  if (!existsSync(serverCli)) commands.push(["--filter", "@infinity-notes/review-workbench", "build:server"]);
+  if (includeReader && !existsSync(resolve(repositoryRoot, "packages", "frontend", "dist", "index.html"))) {
+    commands.push(["--filter", "@infinity-notes/frontend", "build"]);
+  }
+  for (const args of commands) {
+    const result = spawnSync("pnpm", args, {cwd: repositoryRoot, encoding: "utf8"});
+    if (result.status !== 0) throw new Error(`review build failed: ${result.stderr.trim() || result.stdout.trim()}`);
+  }
 }
 
 function json(value: unknown): void {
@@ -283,6 +345,31 @@ const statusCommands: BookOpsCommand[] = [
         plan: JSON.parse(readFileSync(resolveRepositoryPath(context, planPath), "utf8")), inspector: osProcessInspector(), now: context.now}));
       return 0;
     }
+    if (argv[0] === "rehearse") {
+      const presentationId = option(argv, "--presentation"), checkpointId = option(argv, "--checkpoint");
+      const targetRoot = option(argv, "--target");
+      if (!presentationId || !checkpointId || !targetRoot) {
+        throw new Error("checkpoint rehearse requires --presentation, --checkpoint, and --target");
+      }
+      const checkpointRoot = checkpointDirectory(context.runtimeRoot, presentationId, checkpointId);
+      const target = resolveRepositoryPath(context, targetRoot);
+      if (!argv.includes("--apply")) {
+        const plan = planCheckpointRehearsal({checkpointDirectory: checkpointRoot, targetRoot: target});
+        const out = option(argv, "--out");
+        if (out) writeFileSync(resolveRepositoryPath(context, out), `${JSON.stringify(plan, null, 2)}\n`,
+          {flag: "wx", mode: 0o600});
+        json({status: "planned", checkpoint_id: checkpointId,
+          checkpoint_manifest_sha256: plan.checkpoint_manifest_sha256,
+          expected_inventory_sha256: plan.expected_inventory_sha256});
+        return 0;
+      }
+      const planPath = option(argv, "--plan");
+      if (!planPath) throw new Error("checkpoint rehearse --apply requires --plan <reviewed-rehearsal-plan.json>");
+      assertMutationRuntime(context);
+      json(applyCheckpointRehearsal({checkpointDirectory: checkpointRoot, targetRoot: target,
+        plan: JSON.parse(readFileSync(resolveRepositoryPath(context, planPath), "utf8"))}));
+      return 0;
+    }
     return help("checkpoint") || 2;
   }},
   {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run"), async run(argv, context) {
@@ -364,7 +451,122 @@ const statusCommands: BookOpsCommand[] = [
   }},
   {family: "review", usage: FAMILY_USAGE.review!, capability: capability("bookops review packet"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("review");
-    if (!["packet", "verify", "record", "apply-gap"].includes(argv[0]!)) return help("review") || 2;
+    if (!["open", "status", "close", "finish", "packet", "verify", "record", "apply-gap"].includes(argv[0]!)) return help("review") || 2;
+    if (argv[0] === "open") {
+      assertStrictOptions(argv, {"--presentation": "value", "--book": "value", "--gate": "value",
+        "--lead": "value", "--plan": "boolean", "--no-browser": "boolean", "--stage": "boolean"});
+      const presentationId = option(argv, "--presentation");
+      if (!presentationId || !/^[a-z0-9][a-z0-9-]{0,127}$/u.test(presentationId)) {
+        throw new Error("review open requires --presentation <slug-id>");
+      }
+      const bookRoot = resolveRepositoryPath(context, option(argv, "--book") ?? `examples/${presentationId}`);
+      if (!existsSync(bookRoot)) throw new Error(`review book workspace is missing: ${bookRoot}`);
+      const derived = deriveMilestoneRunner(context.repositoryRoot)({book: bookRoot, release: false});
+      if (derived.failed || !derived.report) throw new Error(`review preparation failed: ${derived.detail ?? "milestone report unavailable"}`);
+      const generatedAt = context.now().toISOString();
+      let prepared = prepareReviewSession({repositoryRoot: context.repositoryRoot, bookRoot,
+        presentationId, report: derived.report, generatedAt, gateId: option(argv, "--gate"),
+        leadIdentity: option(argv, "--lead") ?? "bookops-authoring-lead"});
+      const reusable = reusableReviewSession(context.runtimeRoot, {presentationId, bookRoot,
+        gateId: prepared.session.gate_id, validatorFingerprint: prepared.session.validator_fingerprint,
+        ...(prepared.packet.schema_version === 2
+          ? {reviewPolicySha256: prepared.packet.review_policy_sha256} : {}),
+        artifacts: prepared.packet.artifacts});
+      if (reusable) prepared = {session: reusable.session as unknown as ReviewSession,
+        packet: reusable.packet as unknown as ReviewPacket};
+      if (argv.includes("--plan")) { json({status: "planned", ...prepared}); return 0; }
+      if (argv.includes("--stage") && !prepared.session.public_preview_eligible) {
+        throw new Error(`review staging is unavailable before a public-safe rendered bundle (${prepared.session.gate_id})`);
+      }
+      if (argv.includes("--stage") && !process.env.CLOUDFLARE_API_TOKEN?.trim()) {
+        throw new Error("review staging requires CLOUDFLARE_API_TOKEN in the environment");
+      }
+      ensureReviewBuilds(context.repositoryRoot, argv.includes("--stage"));
+      assertMutationRuntime(context);
+      const binding = recordReviewSession({runtimeRoot: context.runtimeRoot, bookRoot,
+        session: prepared.session as unknown as Record<string, unknown>,
+        packet: prepared.packet as unknown as Record<string, unknown>, recordedAt: generatedAt});
+      const bindingPath = resolve(context.runtimeRoot, "review-sessions", `${prepared.packet.packet_id}.json`);
+      const processStatus = await launchLocalReview({repositoryRoot: context.repositoryRoot,
+        runtimeRoot: context.runtimeRoot, presentationId, sessionId: prepared.session.session_id,
+        packetId: prepared.packet.packet_id, bindingPath});
+      let preview = reviewPreview(context.runtimeRoot, presentationId);
+      if (argv.includes("--stage")) {
+        if (preview?.status !== "active") {
+          const expiresAt = new Date(context.now().getTime() + 72 * 60 * 60 * 1000).toISOString();
+          const snapshot = buildPublicPreviewSnapshot({bookRoot, bookId: presentationId,
+            packetId: prepared.packet.packet_id, gateId: prepared.session.gate_id,
+            createdAt: generatedAt, expiresAt,
+            privateIdentities: [option(argv, "--lead") ?? "bookops-authoring-lead", ...privateReviewerIdentities(bookRoot)]});
+          const stagingParent = resolve(context.runtimeRoot, "review-staging");
+          mkdirSync(stagingParent, {recursive: true, mode: 0o700});
+          const assetsPath = resolve(stagingParent, snapshot.snapshot_id);
+          materializePreviewBundle({snapshot,
+            frontendDist: resolve(context.repositoryRoot, "packages", "frontend", "dist"), outputRoot: assetsPath});
+          const deploymentPlan = planPreviewDeployment({snapshot,
+            configPath: resolve(context.repositoryRoot, "packages", "review-workbench", "wrangler.toml"), assetsPath});
+          const deployed = runPreviewDeployment({plan: deploymentPlan, env: process.env});
+          if (!deployed.url) throw new Error("Wrangler deployed the preview without reporting a URL");
+          preview = recordReviewPreview(context.runtimeRoot, {presentation_id: presentationId,
+            packet_id: prepared.packet.packet_id, snapshot_id: snapshot.snapshot_id,
+            deployment_name: deployed.deployment_name, url: deployed.url, expires_at: expiresAt,
+            created_at: generatedAt});
+        }
+      }
+      const browserUrl = preview?.status === "active" ? preview.url : processStatus.url;
+      if (!argv.includes("--no-browser")) spawnSync("open", [browserUrl], {stdio: "ignore"});
+      json({status: "open", presentation_id: presentationId, gate_id: prepared.session.gate_id,
+        packet_id: prepared.packet.packet_id, session_id: binding.session_id, url: processStatus.url,
+        preview_url: preview?.status === "active" ? preview.url : null,
+        preview_expires_at: preview?.status === "active" ? preview.expires_at : null});
+      return 0;
+    }
+    if (argv[0] === "status") {
+      assertStrictOptions(argv, {"--presentation": "value"});
+      const presentationId = option(argv, "--presentation");
+      if (!presentationId) throw new Error("review status requires --presentation <id>");
+      json({binding: latestReviewSession(context.runtimeRoot, presentationId),
+        process: localReviewStatus(context.runtimeRoot, presentationId),
+        preview: reviewPreview(context.runtimeRoot, presentationId)});
+      return 0;
+    }
+    if (argv[0] === "close") {
+      assertStrictOptions(argv, {"--presentation": "value", "--apply": "boolean"});
+      const presentationId = option(argv, "--presentation");
+      if (!presentationId) throw new Error("review close requires --presentation <id>");
+      if (!argv.includes("--apply")) { json({status: "planned", presentation_id: presentationId,
+        process: localReviewStatus(context.runtimeRoot, presentationId),
+        preview: reviewPreview(context.runtimeRoot, presentationId)}); return 0; }
+      assertMutationRuntime(context);
+      const preview = reviewPreview(context.runtimeRoot, presentationId);
+      let remote = null;
+      if (preview?.status === "active") {
+        if (!process.env.CLOUDFLARE_API_TOKEN?.trim()) throw new Error("closing a staged preview requires CLOUDFLARE_API_TOKEN in the environment");
+        remote = closePreviewDeployment({deploymentName: preview.deployment_name, env: process.env});
+        settleReviewPreview(context.runtimeRoot, presentationId, context.now().toISOString());
+      }
+      json({local: closeLocalReview(context.runtimeRoot, presentationId), remote});
+      return 0;
+    }
+    if (argv[0] === "finish") {
+      assertStrictOptions(argv, {"--decision": "value", "--apply": "boolean"});
+      const decisionPath = option(argv, "--decision");
+      if (!decisionPath) throw new Error("review finish requires --decision <downloaded-json>");
+      const decision = JSON.parse(readFileSync(resolveRepositoryPath(context, decisionPath), "utf8"));
+      const binding = findReviewSession(context.runtimeRoot, String(decision.packet_id ?? ""));
+      if (!binding) throw new Error("review decision has no matching private session binding");
+      if (argv.includes("--apply")) assertMutationRuntime(context);
+      const result = finishReview({bookRoot: binding.book_root,
+        session: binding.session as unknown as ReviewSession,
+        packet: binding.packet as unknown as ReviewPacket, decision, apply: argv.includes("--apply"),
+        derive: () => {
+          const derived = deriveMilestoneRunner(context.repositoryRoot)({book: binding.book_root, release: false});
+          if (derived.failed) throw new Error(`post-review milestone derivation failed: ${derived.detail ?? "unknown"}`);
+          return derived.report?.milestone ?? null;
+        }});
+      json(result);
+      return 0;
+    }
     const bookRootArgument = option(argv, "--book");
     if (!bookRootArgument) throw new Error("review command requires --book");
     const bookRoot = resolveRepositoryPath(context, bookRootArgument);

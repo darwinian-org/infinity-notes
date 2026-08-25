@@ -1,0 +1,132 @@
+import {createHash} from "node:crypto";
+import {basename} from "node:path";
+
+export const ACCOUNTABLE_REVIEW_MODE = "single_accountable_human_v1";
+
+export const ACCOUNTABLE_HUMAN_GATES = Object.freeze([
+  "gap-accepted",
+  "graph-approved",
+  "decoder-accepted",
+  "private-authoring-complete",
+  "release-eligible",
+]);
+
+const FABRICATED_IDENTITY = /(?:\bai\b|codex|chatgpt|assistant|language model|default reviewer|unknown|pending)/iu;
+const PRESENTATION_ID = /^[a-z0-9][a-z0-9-]{0,127}$/u;
+const POLICY_KEYS = [
+  "schema_version", "kind", "mode", "presentation_id", "reviewer", "scope",
+  "effective_at", "authorization",
+];
+
+function record(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function nonBlank(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function exactKeys(value, keys, label) {
+  const actual = Object.keys(value).sort();
+  const expected = [...keys].sort();
+  if (actual.length !== expected.length || actual.some((key, index) => key !== expected[index])) {
+    throw new Error(`${label} has unknown or missing fields`);
+  }
+}
+
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!record(value)) return value;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]));
+}
+
+export function canonicalJson(value) {
+  return JSON.stringify(canonical(value));
+}
+
+export function sha256Hex(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+export function validateReviewPolicy(value) {
+  if (!record(value)) throw new Error("review policy must be a record");
+  exactKeys(value, POLICY_KEYS, "review policy");
+  if (value.schema_version !== 1 || value.kind !== "review/policy" || value.mode !== ACCOUNTABLE_REVIEW_MODE) {
+    throw new Error("review policy has an unsupported schema, kind, or mode");
+  }
+  if (!nonBlank(value.presentation_id) || !PRESENTATION_ID.test(value.presentation_id)) {
+    throw new Error("review policy presentation_id must be a slug identity");
+  }
+  if (!record(value.reviewer)) throw new Error("review policy reviewer must be a record");
+  exactKeys(value.reviewer, ["identity", "role"], "review policy reviewer");
+  if (!nonBlank(value.reviewer.identity) || !nonBlank(value.reviewer.role)
+    || FABRICATED_IDENTITY.test(value.reviewer.identity) || FABRICATED_IDENTITY.test(value.reviewer.role)) {
+    throw new Error("review policy requires a truthful human reviewer identity and role");
+  }
+  if (!Array.isArray(value.scope) || value.scope.length !== ACCOUNTABLE_HUMAN_GATES.length
+    || new Set(value.scope).size !== value.scope.length
+    || [...value.scope].sort().some((gate, index) => gate !== [...ACCOUNTABLE_HUMAN_GATES].sort()[index])) {
+    throw new Error("review policy scope must contain every accountable human gate exactly once");
+  }
+  if (!nonBlank(value.effective_at) || !Number.isFinite(Date.parse(value.effective_at))) {
+    throw new Error("review policy effective_at must be an ISO-8601 timestamp");
+  }
+  if (!record(value.authorization)) throw new Error("review policy authorization must be a record");
+  exactKeys(value.authorization, ["basis", "reference"], "review policy authorization");
+  if (!nonBlank(value.authorization.basis) || !nonBlank(value.authorization.reference)) {
+    throw new Error("review policy authorization requires a basis and reference");
+  }
+  return value;
+}
+
+export function reviewPolicySha256(value) {
+  return sha256Hex(canonicalJson(validateReviewPolicy(value)));
+}
+
+function cloneRecord(value) {
+  if (!record(value)) throw new Error("reviewable artifact must be a record");
+  return structuredClone(value);
+}
+
+export function reviewableCore(path, value) {
+  const core = cloneRecord(value);
+  switch (basename(path)) {
+    case "coverage-ledger.json":
+      delete core.aggregate_review;
+      if (Array.isArray(core.units)) for (const unit of core.units) {
+        if (record(unit)) delete unit.review_status;
+      }
+      break;
+    case "claim-ledger.json":
+      delete core.semantic_distinctness_review;
+      if (Array.isArray(core.claims)) for (const claim of core.claims) {
+        if (!record(claim)) continue;
+        delete claim.accountable_review_outcome;
+        delete claim.independent_review_outcome;
+      }
+      break;
+    case "thread-skeleton.json":
+      if (Array.isArray(core.threads)) for (const thread of core.threads) {
+        if (record(thread)) delete thread.approval_status;
+      }
+      break;
+    case "book-profile.json":
+      delete core.review_policy_sha256;
+      delete core.profile_fingerprint;
+      delete core.accountable_approval;
+      delete core.editorial_approval;
+      delete core.independent_approval;
+      if (record(core.thread_exception)) {
+        delete core.thread_exception.accountable_approval;
+        delete core.thread_exception.independent_approval;
+      }
+      break;
+    default:
+      throw new Error(`unsupported reviewable artifact: ${path}`);
+  }
+  return core;
+}
+
+export function reviewableCoreSha256(path, value) {
+  return sha256Hex(canonicalJson(reviewableCore(path, value)));
+}

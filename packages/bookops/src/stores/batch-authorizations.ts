@@ -1,9 +1,9 @@
 // Immutable owner authorization for bounded parallel authoring. Dispatch is
 // permitted only while the exact authorization is effective and unrevoked.
-import {existsSync} from "node:fs";
+import {existsSync, readFileSync} from "node:fs";
 import {canonicalJson, sha256Hex} from "../evidence/fingerprint.ts";
 import {contractViolation} from "../domain/errors.ts";
-import {BATCH, BATCH_AUTHORIZATION, BATCH_AUTHORIZATION_REVOCATION, validateRecord} from "../domain/contracts.ts";
+import {BATCH, BATCH_AUTHORIZATION, BATCH_AUTHORIZATION_V2, BATCH_AUTHORIZATION_REVOCATION, validateRecord} from "../domain/contracts.ts";
 import {exclusiveCreateRecord, readValidatedRecord} from "../filesystem/durable-fs.ts";
 import {runtimeChild} from "../filesystem/paths.ts";
 
@@ -25,7 +25,7 @@ function exactSet(left: unknown[], right: unknown[]): boolean {
 }
 
 function fullAuthorization(record: RecordValue): RecordValue {
-  return {schema_version: 1, kind: BATCH_AUTHORIZATION.kind, ...record};
+  return {schema_version: record.schema_version ?? 1, kind: BATCH_AUTHORIZATION.kind, ...record};
 }
 
 export function batchAuthorizationSha256(record: RecordValue): string {
@@ -34,20 +34,35 @@ export function batchAuthorizationSha256(record: RecordValue): string {
 
 function assertAuthorizationSemantics(record: RecordValue): void {
   const authors = record.author_identities as string[];
-  const reviewers = record.reviewer_identities as string[];
-  if (authors.length === 0 || reviewers.length === 0) {
-    throw contractViolation("batch authorization must designate at least one human author and independent reviewer");
-  }
-  if ([...authors, ...reviewers].some((identity) => FABRICATED_IDENTITY.test(identity))) {
-    throw contractViolation("AI, pending, unknown, or fabricated batch identities are forbidden");
-  }
-  if (authors.some((identity) => reviewers.includes(identity))) {
-    throw contractViolation("batch reviewer identities must be independent from author identities");
-  }
-  if (record.reviewer_truth.human_only !== true
-    || record.reviewer_truth.independent_from_authors !== true
-    || record.reviewer_truth.synthetic_approvals_prohibited !== true) {
-    throw contractViolation("batch reviewer truth must require human, independent, non-synthetic approvals");
+  if (record.schema_version === 2) {
+    const reviewer = record.accountable_reviewer as {identity: string; role: string};
+    if (authors.length === 0 || !reviewer?.identity || !reviewer?.role) {
+      throw contractViolation("batch authorization must designate authors and one accountable human reviewer");
+    }
+    if (FABRICATED_IDENTITY.test(reviewer.identity) || FABRICATED_IDENTITY.test(reviewer.role)) {
+      throw contractViolation("AI, pending, unknown, or synthetic accountable reviewers are forbidden");
+    }
+    if (record.reviewer_truth.human_only !== true
+      || record.reviewer_truth.single_accountable_reviewer !== true
+      || record.reviewer_truth.synthetic_approvals_prohibited !== true) {
+      throw contractViolation("batch reviewer truth must require one human, accountable, non-synthetic signer");
+    }
+  } else {
+    const reviewers = record.reviewer_identities as string[];
+    if (authors.length === 0 || reviewers.length === 0) {
+      throw contractViolation("batch authorization must designate at least one human author and independent reviewer");
+    }
+    if ([...authors, ...reviewers].some((identity) => FABRICATED_IDENTITY.test(identity))) {
+      throw contractViolation("AI, pending, unknown, or fabricated batch identities are forbidden");
+    }
+    if (authors.some((identity) => reviewers.includes(identity))) {
+      throw contractViolation("batch reviewer identities must be independent from author identities");
+    }
+    if (record.reviewer_truth.human_only !== true
+      || record.reviewer_truth.independent_from_authors !== true
+      || record.reviewer_truth.synthetic_approvals_prohibited !== true) {
+      throw contractViolation("batch reviewer truth must require human, independent, non-synthetic approvals");
+    }
   }
   if (record.public_identity_scan.required_before_each_release !== true
     || record.public_identity_scan.comparison !== "tracked-curation-vs-live-catalog"
@@ -77,7 +92,7 @@ function assertAuthorizationSemantics(record: RecordValue): void {
 
 export function validateBatchAuthorization(record: RecordValue): RecordValue & {authorization_sha256: string} {
   const full = fullAuthorization(record);
-  validateRecord(full, BATCH_AUTHORIZATION);
+  validateRecord(full, full.schema_version === 2 ? BATCH_AUTHORIZATION_V2 : BATCH_AUTHORIZATION);
   assertAuthorizationSemantics(full);
   return {...full, authorization_sha256: batchAuthorizationSha256(full)};
 }
@@ -92,7 +107,9 @@ export function recordBatchAuthorization(runtimeRoot: string, record: RecordValu
 export function showBatchAuthorization(runtimeRoot: string, authorizationId: string): RecordValue | null {
   const path = authorizationPath(runtimeRoot, authorizationId);
   if (!existsSync(path)) return null;
-  return readValidatedRecord<RecordValue>(path, BATCH_AUTHORIZATION);
+  const value = JSON.parse(readFileSync(path, "utf8")) as RecordValue;
+  validateRecord(value, value.schema_version === 2 ? BATCH_AUTHORIZATION_V2 : BATCH_AUTHORIZATION);
+  return value;
 }
 
 export function revokeBatchAuthorization(runtimeRoot: string, record: RecordValue): void {

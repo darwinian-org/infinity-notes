@@ -16,6 +16,7 @@ import { runtimeChild } from "../filesystem/paths.ts";
 
 export const REQUIRED_CHECKPOINT_STAGES = [
   "source-frozen",
+  "gap-accepted",
   "graph-approved",
   "sections-authored",
   "private-authoring-complete",

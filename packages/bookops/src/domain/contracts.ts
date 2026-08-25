@@ -232,6 +232,38 @@ export const BATCH_AUTHORIZATION: RecordContract = {
   },
 };
 
+export const BATCH_AUTHORIZATION_V2: RecordContract = {
+  kind: "batch/authorization",
+  schemaVersion: 2,
+  fields: {
+    authorization_id: {type: "nonblank"},
+    batch_id: {type: "nonblank"},
+    authorized_at: {type: "iso8601"},
+    effective_from: {type: "iso8601"},
+    effective_until: {type: "iso8601"},
+    authorized_by: {type: "nonblank"},
+    revocation_state: {type: "enum", values: ["not-revoked", "revoked"]},
+    revoked_at: {type: "iso8601", nullable: true},
+    author_identities: {type: "array", unique: true, items: {type: "nonblank"}},
+    accountable_reviewer: {type: "record", fields: {
+      identity: {type: "nonblank"}, role: {type: "nonblank"},
+    }},
+    reviewer_truth: {type: "record", fields: {
+      human_only: {type: "boolean"},
+      single_accountable_reviewer: {type: "boolean"},
+      synthetic_approvals_prohibited: {type: "boolean"},
+    }},
+    public_identity_scan: {type: "record", fields: {
+      required_before_each_release: {type: "boolean"},
+      comparison: {type: "enum", values: ["tracked-curation-vs-live-catalog"]},
+      owner_disposition_on_mismatch: {type: "boolean"},
+    }},
+    repair_budget_per_presentation: {type: "integer"},
+    max_parallel_production_releases: {type: "integer"},
+    presentations: {type: "array", unique: true, items: {type: "nonblank"}},
+  },
+};
+
 export const BATCH_AUTHORIZATION_REVOCATION: RecordContract = {
   kind: "batch/authorization-revocation",
   schemaVersion: 1,
@@ -392,6 +424,32 @@ export const REVIEW_PACKET: RecordContract = {
   },
 };
 
+export const REVIEW_PACKET_V2: RecordContract = {
+  kind: "review/packet",
+  schemaVersion: 2,
+  fields: {
+    packet_id: {type: "sha256"},
+    presentation_id: {type: "nonblank"},
+    review_type: {type: "nonblank"},
+    review_policy_sha256: {type: "sha256", nullable: true},
+    expected_reviewer: {type: "record", nullable: true, fields: {
+      identity: {type: "nonblank"}, role: {type: "nonblank"},
+    }},
+    generated_at: {type: "iso8601"},
+    artifacts: {type: "array", unique: true, items: {type: "record", fields: {
+      path: {type: "relative-path"}, sha256: {type: "sha256"}, bytes: {type: "integer"},
+      reviewable_core_sha256: {type: "sha256", nullable: true},
+    }}},
+    decision_template: {type: "record", fields: {
+      status: {type: "enum", values: ["pending"]},
+      reviewer: {type: "record", nullable: true, fields: {}},
+      reviewed_at: {type: "iso8601", nullable: true},
+      rationale: {type: "nonblank", nullable: true},
+      scores: {type: "array", items: {type: "record", closed: false, fields: {}}},
+    }},
+  },
+};
+
 export const REVIEW_DECISION: RecordContract = {
   kind: "review/decision",
   schemaVersion: 1,
@@ -404,6 +462,31 @@ export const REVIEW_DECISION: RecordContract = {
     reviewed_at: {type: "iso8601"},
     rationale: {type: "nonblank"},
     scores: {type: "array", items: {type: "record", closed: false, fields: {}}},
+  },
+};
+
+export const REVIEW_SESSION: RecordContract = {
+  kind: "review/session",
+  schemaVersion: 1,
+  fields: {
+    session_id: {type: "sha256"},
+    presentation_id: {type: "nonblank"},
+    gate_id: {type: "nonblank"},
+    prerequisite_gate: {type: "nonblank", nullable: true},
+    view: {type: "enum", values: [
+      "source-map", "coverage", "graph", "sections", "reader-preview",
+      "decoder", "whole-book", "release", "operation",
+    ]},
+    packet_id: {type: "sha256"},
+    validator_fingerprint: {type: "sha256"},
+    artifact_manifest_sha256: {type: "sha256"},
+    generated_at: {type: "iso8601"},
+    remote_policy: {type: "enum", values: ["forbidden", "public-safe-render-only"]},
+    public_preview_eligible: {type: "boolean"},
+    material_questions: {type: "array", unique: true, items: {type: "nonblank"}},
+    changed_artifacts: {type: "array", unique: true, items: {type: "relative-path"}},
+    status: {type: "enum", values: ["ready", "blocked"]},
+    blockers: {type: "array", unique: true, items: {type: "nonblank"}},
   },
 };
 
@@ -489,6 +572,9 @@ export const RECORD_CONTRACTS: Record<string, RecordContract> = {
   [EPOCH_HEAD.kind]: EPOCH_HEAD,
   [LEASE.kind]: LEASE,
   [BLOCKER.kind]: BLOCKER,
+  [REVIEW_PACKET.kind]: REVIEW_PACKET,
+  [REVIEW_DECISION.kind]: REVIEW_DECISION,
+  [REVIEW_SESSION.kind]: REVIEW_SESSION,
   [CHECKPOINT.kind]: CHECKPOINT,
   [HANDOFF.kind]: HANDOFF,
   [MIGRATION.kind]: MIGRATION,

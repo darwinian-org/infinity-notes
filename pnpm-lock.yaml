@@ -20,6 +20,12 @@ importers:
       '@infinity-notes/release-ops':
         specifier: workspace:*
         version: link:../release-ops
+      '@infinity-notes/review-contracts':
+        specifier: workspace:*
+        version: link:../review-contracts
+      '@infinity-notes/review-workbench':
+        specifier: workspace:*
+        version: link:../review-workbench
     devDependencies:
       '@types/node':
         specifier: ^22.10.0
@@ -236,6 +242,72 @@ importers:
       vitest:
         specifier: ^3.0.0
         version: 3.2.4(@types/debug@4.1.13)(@types/node@22.20.1)(jiti@1.21.7)(jsdom@29.0.2)
+
+  packages/review-contracts: {}
+
+  packages/review-workbench:
+    dependencies:
+      '@infinity-notes/markdown':
+        specifier: workspace:*
+        version: link:../markdown
+      '@infinity-notes/note-processor':
+        specifier: workspace:*
+        version: link:../note-processor
+      '@infinity-notes/release-ops':
+        specifier: workspace:*
+        version: link:../release-ops
+      katex:
+        specifier: ^0.16.27
+        version: 0.16.27
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      react-markdown:
+        specifier: ^10.1.0
+        version: 10.1.0(@types/react@18.3.28)(react@18.3.1)
+    devDependencies:
+      '@testing-library/jest-dom':
+        specifier: ^6.9.1
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@testing-library/user-event':
+        specifier: ^14.6.1
+        version: 14.6.1(@testing-library/dom@10.4.1)
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.1
+      '@types/react':
+        specifier: ^18.3.18
+        version: 18.3.28
+      '@types/react-dom':
+        specifier: ^18.3.5
+        version: 18.3.7(@types/react@18.3.28)
+      '@vitejs/plugin-react':
+        specifier: ^4.3.4
+        version: 4.7.0(vite@6.4.2(@types/node@22.20.1)(jiti@1.21.7))
+      jsdom:
+        specifier: ^29.0.2
+        version: 29.0.2
+      tsup:
+        specifier: ^8.3.5
+        version: 8.5.1(jiti@1.21.7)(postcss@8.5.10)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.0
+        version: 6.4.2(@types/node@22.20.1)(jiti@1.21.7)
+      vitest:
+        specifier: ^3.2.4
+        version: 3.2.4(@types/debug@4.1.13)(@types/node@22.20.1)(jiti@1.21.7)(jsdom@29.0.2)
+      wrangler:
+        specifier: ^4.110.0
+        version: 4.110.0(@cloudflare/workers-types@5.20260712.1)
 
   packages/worker:
     dependencies:

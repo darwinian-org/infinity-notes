@@ -4,8 +4,39 @@ import {join} from "node:path";
 import {describe, expect, it} from "vitest";
 import {createReviewPacket} from "../src/reviews/packets.ts";
 import {applyGapReviewDecision, recordReviewDecision, verifyReviewDecision} from "../src/reviews/records.ts";
+import {reviewPolicySha256, type ReviewPolicyV1} from "@infinity-notes/review-contracts";
+
+const accountablePolicy: ReviewPolicyV1 = {
+  schema_version: 1, kind: "review/policy", mode: "single_accountable_human_v1",
+  presentation_id: "book-a", reviewer: {identity: "Human Reviewer", role: "accountable editor"},
+  scope: ["gap-accepted", "graph-approved", "decoder-accepted", "private-authoring-complete", "release-eligible"],
+  effective_at: "2026-08-23T00:00:00.000Z",
+  authorization: {basis: "Owner-approved BookOps governance", reference: "architecture://I332-AHR-A1/v1.0"},
+};
 
 describe("hash-bound review packets", () => {
+  it("binds accountable packet v2 to policy, expected reviewer, raw bytes, and reviewable core", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-review-"));
+    try {
+      mkdirSync(join(root, "book-build"));
+      writeFileSync(join(root, "book-build", "coverage-ledger.json"), JSON.stringify({schema_version: 2,
+        units: [{source_unit_id: "u1", reasoning: ["reason"], review_status: "mapped"}],
+        aggregate_review: {status: "pending"}}));
+      const packet = createReviewPacket({bookRoot: root, presentationId: "book-a", reviewType: "gap-accepted",
+        artifactPaths: ["book-build/coverage-ledger.json"], reviewPolicy: accountablePolicy,
+        generatedAt: "2026-08-23T00:00:00.000Z"});
+      expect(packet).toMatchObject({schema_version: 2, review_policy_sha256: reviewPolicySha256(accountablePolicy),
+        expected_reviewer: accountablePolicy.reviewer});
+      expect(packet.artifacts[0]?.reviewable_core_sha256).toMatch(/^[a-f0-9]{64}$/u);
+      const decision = {schema_version: 1, kind: "review/decision", packet_id: packet.packet_id,
+        status: "approved", reviewer: accountablePolicy.reviewer, reviewed_at: "2026-08-23T01:00:00.000Z",
+        rationale: "I reviewed the exact accountable coverage dossier and found no unresolved material gap.", scores: []};
+      expect(verifyReviewDecision({bookRoot: root, packet, decision})).toMatchObject({status: "approved"});
+      expect(() => verifyReviewDecision({bookRoot: root, packet, decision: {...decision,
+        reviewer: {identity: "Another Human", role: "accountable editor"}}})).toThrow(/policy|designated|accountable/i);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("binds exact artifacts and leaves every human field pending", () => {
     const root = mkdtempSync(join(tmpdir(), "bookops-review-"));
     try {

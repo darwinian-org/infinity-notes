@@ -10,6 +10,7 @@ import {
   checkpointSupportsStage,
   REQUIRED_CHECKPOINT_STAGES,
 } from "../src/checkpoints/checkpoints.ts";
+import {applyCheckpointRehearsal, planCheckpointRehearsal} from "../src/checkpoints/rehearse.ts";
 import { createBlocker, listActiveBlockers, listBlockers, resolveBlockerFromObservation } from "../src/domain/blockers.ts";
 import { verifyChain } from "../src/stores/events.ts";
 
@@ -99,6 +100,26 @@ describe("blockers", () => {
 });
 
 describe("checkpoints", () => {
+  it("rehearses a verified checkpoint into an absent disposable tree without runtime history", () => {
+    const {runtimeRoot, workspaceRoot} = workspace();
+    const targetRoot = join(runtimeRoot, "rehearsal-target");
+    try {
+      const created = createCheckpoint({runtimeRoot, workspaceRoot, presentationId: "book-x",
+        stage: "gap-accepted", restorable: true, operationId: "op-rehearse", createdAt: NOW});
+      const beforeRuntimeEntries = readdirSync(runtimeRoot).sort();
+      const plan = planCheckpointRehearsal({checkpointDirectory: created.directory, targetRoot});
+      expect(existsSync(targetRoot)).toBe(false);
+      const result = applyCheckpointRehearsal({checkpointDirectory: created.directory, targetRoot, plan});
+      expect(result).toMatchObject({status: "rehearsed", checkpoint_id: created.checkpointId});
+      expect(result.target_inventory_sha256).toMatch(/^[a-f0-9]{64}$/u);
+      expect(existsSync(join(targetRoot, "meta.json"))).toBe(true);
+      expect(existsSync(join(targetRoot, "book-build", "source-private"))).toBe(false);
+      expect(readdirSync(runtimeRoot).filter((name) => name !== "rehearsal-target").sort()).toEqual(beforeRuntimeEntries);
+      expect(() => applyCheckpointRehearsal({checkpointDirectory: created.directory, targetRoot, plan}))
+        .toThrow(/absent/i);
+    } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
+  });
+
   it("creates required-stage checkpoints copying only approved roots with identity-only source material", () => {
     const {runtimeRoot, workspaceRoot} = workspace();
     try {
@@ -137,6 +158,7 @@ describe("checkpoints", () => {
         });
         expect(verifyCheckpoint(created.directory).problems).toEqual([]);
       }
+      expect(REQUIRED_CHECKPOINT_STAGES).toContain("gap-accepted");
       const material = createCheckpoint({
         runtimeRoot, workspaceRoot, presentationId: "book-x", stage: "sections-authored",
         restorable: false, operationId: "op-identity", createdAt: NOW,

@@ -12,7 +12,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@infinity-notes/release-ops": "workspace:*"
+    "@infinity-notes/release-ops": "workspace:*",
+    "@infinity-notes/review-contracts": "workspace:*",
+    "@infinity-notes/review-workbench": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

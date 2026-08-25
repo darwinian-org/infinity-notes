@@ -86,6 +86,8 @@ describe("operator capability catalog", () => {
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops runtime audit", status: "operational", integration_tested: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops coordinator run", cli_exposed: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops review verify", cli_exposed: true}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops review open", status: "operational"}));
+      expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops review finish", integration_tested: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "bookops release reconcile", cli_exposed: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "release-ops rollback", implemented: true, cli_exposed: true}));
       expect(capabilities).toContainEqual(expect.objectContaining({command: "release-ops curation check", target_task: 11}));
@@ -151,6 +153,23 @@ describe("operator capability catalog", () => {
         expect(result.status, `${args.join(" ")}: ${result.stderr}`).toBe(0);
         expect(JSON.parse(result.stdout)).toEqual(expected);
       }
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
+  it("keeps review lifecycle help and empty status read-only while rejecting loose options", () => {
+    const root = repo();
+    try {
+      const status = run(root, "review", "status", "--presentation", "book-a");
+      expect(status.status).toBe(0);
+      expect(JSON.parse(status.stdout)).toEqual({binding: null, process: null, preview: null});
+      const close = run(root, "review", "close", "--presentation", "book-a");
+      expect(close.status).toBe(0);
+      expect(JSON.parse(close.stdout)).toMatchObject({status: "planned", presentation_id: "book-a"});
+      const loose = run(root, "review", "open", "--presentation", "book-a", "--token", "secret");
+      expect(loose.status).not.toBe(0);
+      expect(loose.stderr).toMatch(/unknown review option.*--token/i);
+      expect(loose.stderr).not.toContain("secret");
       expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
@@ -319,6 +338,38 @@ describe("operator capability catalog", () => {
         "--batch", "batch-restore", "--coordinator", "coord-restore", "--plan", planPath, "--apply");
       expect(restored.status, restored.stderr).toBe(0);
       expect(JSON.parse(restored.stdout)).toMatchObject({status: "restored", presentation_id: "book-restore"});
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+      rmSync(inputs, {recursive: true, force: true});
+    }
+  });
+
+  it("rehearses a checkpoint into a disposable target without appending runtime history", async () => {
+    const root = repo();
+    const runtimeRoot = join(root, ".infinity-notes", "bookops");
+    const workspaceRoot = join(root, "examples", "book-rehearse");
+    const inputs = mkdtempSync(join(tmpdir(), "bookops-checkpoint-rehearse-"));
+    const targetRoot = join(inputs, "restored");
+    const planPath = join(inputs, "rehearsal-plan.json");
+    try {
+      mkdirSync(join(workspaceRoot, "book-build"), {recursive: true});
+      writeFileSync(join(workspaceRoot, "meta.json"), "{\"id\":\"book-rehearse\"}\n");
+      const {createCheckpoint} = await import("../src/checkpoints/checkpoints.ts");
+      const checkpoint = createCheckpoint({runtimeRoot, workspaceRoot, presentationId: "book-rehearse",
+        stage: "gap-accepted", restorable: true, operationId: "checkpoint-rehearse",
+        createdAt: "2026-08-25T00:00:00.000Z"});
+      const before = readdirSync(runtimeRoot).sort();
+      const planned = run(root, "checkpoint", "rehearse", "--presentation", "book-rehearse",
+        "--checkpoint", checkpoint.checkpointId, "--target", targetRoot, "--out", planPath);
+      expect(planned.status, planned.stderr).toBe(0);
+      expect(JSON.parse(planned.stdout)).toMatchObject({status: "planned", checkpoint_id: checkpoint.checkpointId});
+      expect(existsSync(targetRoot)).toBe(false);
+      const applied = run(root, "checkpoint", "rehearse", "--presentation", "book-rehearse",
+        "--checkpoint", checkpoint.checkpointId, "--target", targetRoot, "--plan", planPath, "--apply");
+      expect(applied.status, applied.stderr).toBe(0);
+      expect(JSON.parse(applied.stdout)).toMatchObject({status: "rehearsed", checkpoint_id: checkpoint.checkpointId});
+      expect(existsSync(join(targetRoot, "meta.json"))).toBe(true);
+      expect(readdirSync(runtimeRoot).sort()).toEqual(before);
     } finally {
       rmSync(root, {recursive: true, force: true});
       rmSync(inputs, {recursive: true, force: true});

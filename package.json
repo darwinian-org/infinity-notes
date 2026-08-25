@@ -14,10 +14,12 @@
     "test:bookops-doc-commands": "node --test scripts/check-bookops-doc-commands.test.mjs",
     "check:bookops-doc-commands": "pnpm --filter @infinity-notes/bookops build --silent && pnpm --filter @infinity-notes/release-ops build --silent && node scripts/check-bookops-doc-commands.mjs",
     "pack:check": "node scripts/check-release-files.mjs",
-    "verify": "pnpm --filter @infinity-notes/markdown build && pnpm --filter @infinity-notes/note-processor build && pnpm -r --filter './packages/*' test && pnpm --filter @infinity-notes/worker build && pnpm --filter @infinity-notes/frontend build && pnpm --filter create-infinity-notes build && pnpm test:bookops && pnpm test:release-ops && pnpm test:book-rewrite && pnpm test:release-files && pnpm test:book-skill && pnpm test:book-ledgers && pnpm test:booklib && pnpm test:bookops-doc-commands && pnpm check:bookops-doc-commands",
+    "verify": "pnpm --filter @infinity-notes/markdown build && pnpm --filter @infinity-notes/note-processor build && pnpm -r --filter './packages/*' test && pnpm --filter @infinity-notes/worker build && pnpm --filter @infinity-notes/frontend build && pnpm --filter @infinity-notes/review-workbench build && pnpm --filter @infinity-notes/review-workbench build:server && pnpm --filter create-infinity-notes build && pnpm test:bookops && pnpm test:release-ops && pnpm test:book-rewrite && pnpm test:release-files && pnpm test:book-skill && pnpm test:book-ledgers && pnpm test:booklib && pnpm test:bookops-doc-commands && pnpm check:bookops-doc-commands && pnpm check:review-workbench",
     "bookops": "pnpm --filter @infinity-notes/bookops build --silent && pnpm --filter @infinity-notes/bookops bookops",
     "bookops:views": "pnpm --filter @infinity-notes/bookops build --silent && pnpm --filter @infinity-notes/bookops views",
     "test:bookops": "pnpm --filter @infinity-notes/bookops test",
+    "test:review-workbench": "pnpm --filter @infinity-notes/review-workbench test",
+    "check:review-workbench": "node scripts/check-review-workbench.mjs",
     "test:release-ops": "pnpm --filter @infinity-notes/release-ops test",
     "verify:production": "pnpm --filter @infinity-notes/release-ops build --silent && pnpm --filter @infinity-notes/release-ops verify:production",
     "release-ops": "pnpm --filter @infinity-notes/release-ops build --silent && pnpm --filter @infinity-notes/release-ops release-ops"

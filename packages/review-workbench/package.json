@@ -1,0 +1,41 @@
+{
+  "name": "@infinity-notes/review-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./staging/build-snapshot": "./src/staging/build-snapshot.ts",
+    "./staging/materialize": "./src/staging/materialize.ts",
+    "./staging/wrangler": "./src/staging/wrangler.ts"
+  },
+  "dependencies": {
+    "@infinity-notes/markdown": "workspace:*",
+    "@infinity-notes/note-processor": "workspace:*",
+    "@infinity-notes/release-ops": "workspace:*",
+    "katex": "^0.16.27",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^29.0.2",
+    "typescript": "^5.7.2",
+    "tsup": "^8.3.5",
+    "vite": "^6.0.0",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.110.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:server": "tsup --config tsup.config.ts",
+    "test": "vitest run"
+  }
+}
