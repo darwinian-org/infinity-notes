@@ -56,6 +56,39 @@ describe('api cache', () => {
     expect(fetchNote).toHaveBeenCalledTimes(1)
   })
 
+  it('resolves a unique flat wiki-link target to its canonical nested note path', async () => {
+    vi.spyOn(client, 'fetchPreviews').mockResolvedValue([
+      {
+        path: 'threads/Class Struggle Organizes Written History',
+        title: 'Class Struggle Organizes Written History',
+        snippet: '',
+        type: 'thread',
+      },
+    ])
+    const fetchNote = vi.spyOn(client, 'fetchNote').mockImplementation(
+      async (_bookId, path) =>
+        path.startsWith('threads/')
+          ? {
+              path: 'threads/Class Struggle Organizes Written History',
+              title: 'Class Struggle Organizes Written History',
+              snippet: '',
+              markdown: '# Class Struggle Organizes Written History',
+              linkedFromNotes: [],
+            }
+          : null,
+    )
+
+    await expect(
+      getCachedNote('the-communist-manifesto', 'Class Struggle Organizes Written History'),
+    ).resolves.toMatchObject({
+      path: 'threads/Class Struggle Organizes Written History',
+    })
+    expect(fetchNote).toHaveBeenCalledWith(
+      'the-communist-manifesto',
+      'threads/Class Struggle Organizes Written History',
+    )
+  })
+
   it('fetches the catalog once while selecting metadata for multiple books', async () => {
     const fetchBooks = vi.spyOn(client, 'fetchBooks').mockResolvedValue(books)
 

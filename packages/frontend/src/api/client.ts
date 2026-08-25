@@ -4,12 +4,17 @@ const PRODUCTION_API_BASE = 'https://infinity-notes-api.dev-726.workers.dev/api'
 
 export const resolveApiBase = (
   env: Pick<ImportMetaEnv, 'PROD'> & Partial<Pick<ImportMetaEnv, 'VITE_API_URL'>>,
+  runtimeApiBase?: string,
 ): string => {
+  if (runtimeApiBase) return runtimeApiBase.replace(/\/+$/, '')
   if (env.VITE_API_URL) return env.VITE_API_URL.replace(/\/+$/, '')
   return env.PROD ? PRODUCTION_API_BASE : '/api'
 }
 
-export const API_BASE = resolveApiBase(import.meta.env)
+export const API_BASE = resolveApiBase(
+  import.meta.env,
+  globalThis.__INFINITY_NOTES_API_BASE__,
+)
 
 const requireOk = async (response: Response): Promise<Response> => {
   if (!response.ok) {

@@ -28,6 +28,10 @@ describe('api client', () => {
     )
   })
 
+  it('should allow a staged reader to select its same-origin preview API at runtime', () => {
+    expect(resolveApiBase({PROD: true}, '/api')).toBe('/api')
+  })
+
   it('should keep the local API proxy in development', () => {
     expect(resolveApiBase({PROD: false})).toBe('/api')
   })

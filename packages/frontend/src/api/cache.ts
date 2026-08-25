@@ -1,4 +1,9 @@
-import {BookMeta, Note, NotePreview} from '@infinity-notes/note-processor'
+import {
+  BookMeta,
+  Note,
+  NotePreview,
+  resolveNotePath,
+} from '@infinity-notes/note-processor'
 import {fetchBooks, fetchNote, fetchPreviews} from './client'
 
 let booksPromise: Promise<BookMeta[]> | undefined
@@ -36,7 +41,16 @@ export const getCachedNote = async (
   notesCache[bookId] ||= {}
 
   if (!notesCache[bookId][notePath]) {
-    const note = await fetchNote(bookId, notePath)
+    let note = await fetchNote(bookId, notePath)
+    if (!note) {
+      const canonicalPath = resolveNotePath(
+        notePath,
+        await getCachedPreviews(bookId),
+      )
+      if (canonicalPath && canonicalPath !== notePath) {
+        note = await fetchNote(bookId, canonicalPath)
+      }
+    }
     if (!note) return null
     notesCache[bookId][note.path] = note
     notesCache[bookId][notePath] = note

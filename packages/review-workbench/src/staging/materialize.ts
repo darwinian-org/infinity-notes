@@ -1,4 +1,4 @@
-import {cpSync, existsSync, lstatSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync} from "node:fs";
+import {cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync} from "node:fs";
 import {dirname, join, relative, resolve} from "node:path";
 import type {PublicPreviewSnapshot} from "./snapshot-contract.ts";
 
@@ -20,6 +20,14 @@ function inspectTree(root: string): string[] {
   return files;
 }
 
+function bindSameOriginPreviewApi(html: string): string {
+  const head = /<head(?:\s[^>]*)?>/iu.exec(html);
+  if (!head || head.index === undefined) throw new Error("preview frontend index is missing a head element");
+  const offset = head.index + head[0].length;
+  const binding = '\n    <script>globalThis.__INFINITY_NOTES_API_BASE__ = "/api";</script>';
+  return `${html.slice(0, offset)}${binding}${html.slice(offset)}`;
+}
+
 export function materializePreviewBundle({snapshot, frontendDist, outputRoot}: {
   snapshot: PublicPreviewSnapshot;
   frontendDist: string;
@@ -33,6 +41,8 @@ export function materializePreviewBundle({snapshot, frontendDist, outputRoot}: {
   if (existsSync(staging)) throw new Error("preview bundle staging path already exists");
   try {
     cpSync(frontend, staging, {recursive: true, dereference: false, errorOnExist: true});
+    const indexPath = join(staging, "index.html");
+    writeFileSync(indexPath, bindSameOriginPreviewApi(readFileSync(indexPath, "utf8")));
     const snapshotPath = join(staging, "__review", "snapshot.json");
     mkdirSync(dirname(snapshotPath), {recursive: true});
     writeFileSync(snapshotPath, `${JSON.stringify(snapshot)}\n`, {mode: 0o600});

@@ -10,17 +10,31 @@ const snapshot = {schema_version: 1, kind: "review/public-preview-snapshot", sna
   manifest_sha256: "c".repeat(64), bundle_sha256: "d".repeat(64), files: []} as const;
 
 describe("preview bundle materialization", () => {
-  it("copies the exact frontend build and installs one snapshot record", () => {
+  it("copies the frontend assets and installs one snapshot record", () => {
     const root = mkdtempSync(join(tmpdir(), "review-materialize-"));
     const frontend = join(root, "frontend"), output = join(root, "output");
     mkdirSync(join(frontend, "assets"), {recursive: true});
-    writeFileSync(join(frontend, "index.html"), "<!doctype html>\n");
+    writeFileSync(join(frontend, "index.html"), "<!doctype html><html><head></head><body></body></html>\n");
     writeFileSync(join(frontend, "assets", "app.js"), "export {};\n");
     try {
       const result = materializePreviewBundle({snapshot, frontendDist: frontend, outputRoot: output});
       expect(result.file_count).toBe(3);
-      expect(readFileSync(join(output, "index.html"), "utf8")).toBe("<!doctype html>\n");
+      expect(readFileSync(join(output, "assets", "app.js"), "utf8")).toBe("export {};\n");
       expect(JSON.parse(readFileSync(join(output, "__review", "snapshot.json"), "utf8"))).toEqual(snapshot);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
+  it("binds the staged reader to the preview worker's same-origin API", () => {
+    const root = mkdtempSync(join(tmpdir(), "review-materialize-"));
+    const frontend = join(root, "frontend"), output = join(root, "output");
+    mkdirSync(join(frontend, "assets"), {recursive: true});
+    writeFileSync(join(frontend, "index.html"), "<!doctype html><html><head><script type=\"module\" src=\"/assets/app.js\"></script></head></html>\n");
+    writeFileSync(join(frontend, "assets", "app.js"), "export {};\n");
+    try {
+      materializePreviewBundle({snapshot, frontendDist: frontend, outputRoot: output});
+      const html = readFileSync(join(output, "index.html"), "utf8");
+      expect(html).toContain('globalThis.__INFINITY_NOTES_API_BASE__ = "/api";');
+      expect(html.indexOf("__INFINITY_NOTES_API_BASE__")).toBeLessThan(html.indexOf('type="module"'));
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
