@@ -408,8 +408,9 @@ export function validateBook({
   const bookDirectory = resolve(book);
   const notesRoot = join(bookDirectory, "notes");
   const manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8"));
-  const imageManifest = imageManifestPath
-    ? JSON.parse(readFileSync(resolve(imageManifestPath), "utf8"))
+  const resolvedImageManifestPath = imageManifestPath ? resolve(imageManifestPath) : null;
+  const imageManifest = resolvedImageManifestPath
+    ? JSON.parse(readFileSync(resolvedImageManifestPath, "utf8"))
     : null;
   const errors = [];
   const warnings = [];
@@ -957,7 +958,7 @@ export function validateBook({
 
   if (imageManifest) {
     const inventoryRoot = typeof imageManifest.asset_root === "string"
-      ? resolve(imageManifest.asset_root)
+      ? resolve(dirname(resolvedImageManifestPath), imageManifest.asset_root)
       : null;
     if (!inventoryRoot || !existsSync(inventoryRoot)) {
       errors.push(issue(

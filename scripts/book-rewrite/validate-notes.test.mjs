@@ -277,6 +277,20 @@ test("validates manifest-backed images and records image metrics", () => {
   assert.equal(note.images, 1);
 });
 
+test("resolves a relative image inventory root from the manifest directory", () => {
+  const f = fixture();
+  const imageManifest = join(f.book, "book-build", "image-manifest.json");
+  mkdirSync(join(dirname(imageManifest), "images"), {recursive: true});
+  write(imageManifest, `${JSON.stringify({
+    schema_version: 1,
+    asset_root: "images",
+    files: [],
+  }, null, 2)}\n`);
+  const result = run(f, imageManifest);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(!codes(reportFor(f).errors).includes("missing-image-inventory-root"));
+});
+
 test("requires an image manifest for every publishable local image", () => {
   const f = fixture();
   addImageFixture(f);
