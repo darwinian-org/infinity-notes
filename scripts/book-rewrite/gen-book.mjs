@@ -654,7 +654,7 @@ export function commitGeneratedTree(
   }
 
   const backupRoot = mkdtempSync(
-    join(parent, `.${basename(bookDirectory)}-rewrite-backup-`),
+    join(bookDirectory, ".book-rewrite-backup-"),
   );
   const backups = [];
   const installed = [];

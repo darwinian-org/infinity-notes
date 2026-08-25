@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 
@@ -623,10 +623,11 @@ test("preserves and reports the backup when rollback restore renames fail", () =
     },
   );
 
-  const backups = readdirSync(f.root)
+  const backups = readdirSync(f.bookDir)
     .filter((entry) => entry.startsWith(".book-rewrite-backup-"));
   assert.equal(backups.length, 1);
-  const backupRoot = join(f.root, backups[0]);
+  const backupRoot = join(f.bookDir, backups[0]);
+  assert.ok(!relative(f.bookDir, backupRoot).startsWith(".."));
   assert.equal(
     readFileSync(join(backupRoot, "notes", "concepts", "Old.md"), "utf8"),
     "old notes",
@@ -650,6 +651,7 @@ test("reports committed output separately when backup cleanup fails", () => {
   assert.match(result.warning, /output was committed/i);
   assert.match(result.warning, /backup cleanup failed/i);
   assert.ok(result.backup_path.includes("-rewrite-backup-"));
+  assert.ok(!relative(f.bookDir, result.backup_path).startsWith(".."));
   assert.equal(
     readFileSync(join(f.bookDir, "notes", "concepts", "New.md"), "utf8"),
     "new notes",
