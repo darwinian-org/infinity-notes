@@ -35,6 +35,7 @@ export function shellHerdrExecutor({run, sleep = defaultSleep, cwd, sessionName}
   const prefix = ["--session", sessionName];
   return {
     snapshot: () => execute([...prefix, "api", "snapshot"]),
+    processInfo: (paneId) => execute([...prefix, "pane", "process-info", "--pane", paneId]),
     sendKeys(paneId, text) {
       execute([...prefix, "agent", "prompt", paneId, text]);
     },

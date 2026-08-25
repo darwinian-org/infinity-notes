@@ -453,7 +453,7 @@ const statusCommands: BookOpsCommand[] = [
           for (let index = 0; index < assignments.length; index += 1) {
             const assignment = assignments[index]!;
             const paneId = dispatched[index]!.paneId;
-            const pane = client.findPaneById(paneId);
+            const pane = client.findLivePaneById(paneId);
             if (!pane) throw new Error(`dispatched HerdR pane is absent from the reviewed session snapshot: ${paneId}`);
             const identity = composePaneIdentity(pane, {processStart: macProcessStartEpoch});
             if (!identity) throw new Error(`dispatched HerdR pane has no exact live process identity: ${paneId}`);

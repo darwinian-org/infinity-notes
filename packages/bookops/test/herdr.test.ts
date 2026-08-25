@@ -37,9 +37,10 @@ function pane(overrides: Partial<HerdrPane> = {}): HerdrPane {
   };
 }
 
-function fakeExecutor(raw: string, records: string[] = []): HerdrExecutor {
+function fakeExecutor(raw: string, records: string[] = [], processInfo?: string): HerdrExecutor {
   return {
     snapshot: () => raw,
+    ...(processInfo ? {processInfo: () => processInfo} : {}),
     sendKeys: (paneId, text) => records.push(`keys:${paneId}:${text}`),
     newPane: (sessionId, command) => {
       records.push(`pane:${sessionId}:${command.join(" ")}`);
@@ -86,6 +87,20 @@ describe("herdr client", () => {
     const client = herdrClient(fakeExecutor(raw), {});
     expect(client.findPaneById("w1:p1")).toMatchObject({session_id: "w1", pane_id: "w1:p1"});
     expect(client.findPane("i332-bookops", "w1:p1")).toBeUndefined();
+  });
+
+  it("hydrates the live pane PID from HerdR process-info instead of inventing it in snapshots", () => {
+    const raw = JSON.stringify({id: "snapshot", result: {snapshot: {
+      version: "0.8.0", protocol: 19, schema: 1,
+      panes: [{workspace_id: "w1", pane_id: "w1:p2", terminal_id: "term-2",
+        agent_status: "idle", state_change_sequence: 3, revision: 5}],
+    }}});
+    const processInfo = JSON.stringify({id: "process", result: {process_info: {
+      pane_id: "w1:p2", shell_pid: 40000,
+      foreground_processes: [{name: "codex", pid: 42573, argv: ["codex"]}],
+    }}});
+    const client = herdrClient(fakeExecutor(raw, [], processInfo), {});
+    expect(client.findLivePaneById("w1:p2")).toMatchObject({pane_id: "w1:p2", pid: 42573});
   });
 });
 

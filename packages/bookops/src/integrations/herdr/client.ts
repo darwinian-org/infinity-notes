@@ -14,6 +14,23 @@ export interface HerdrExecutor {
   sendKeys(paneId: string, text: string): void;
   /** Control operation: open a new pane in a named session. */
   newPane(sessionId: string, command: string[]): string;
+  /** Authoritative OS process information for one live pane. */
+  processInfo?(paneId: string): string;
+}
+
+function processPid(raw: string, paneId: string): number | null {
+  try {
+    const parsed = JSON.parse(raw) as {result?: {process_info?: {
+      pane_id?: unknown; foreground_processes?: Array<{pid?: unknown}>;
+    }}};
+    const info = parsed.result?.process_info;
+    if (info?.pane_id !== paneId || !Array.isArray(info.foreground_processes)) return null;
+    const pids = info.foreground_processes.map((process) => process.pid)
+      .filter((pid): pid is number => typeof pid === "number" && pid > 0);
+    return pids.length === 1 ? pids[0]! : null;
+  } catch {
+    return null;
+  }
 }
 
 export class HerdrOfflineError extends Error {
@@ -86,6 +103,14 @@ export function herdrClient(executor: HerdrExecutor, env: NodeJS.ProcessEnv) {
     },
     findPaneById(paneId: string) {
       return this.snapshot().panes.find((pane) => pane.pane_id === paneId);
+    },
+    findLivePaneById(paneId: string) {
+      const pane = this.snapshot().panes.find((candidate) => candidate.pane_id === paneId);
+      if (!pane || pane.state === "unknown") return undefined;
+      if (typeof pane.pid === "number" && pane.pid > 0) return pane;
+      if (!executor.processInfo) return pane;
+      const pid = processPid(executor.processInfo(paneId), paneId);
+      return pid === null ? undefined : {...pane, pid};
     },
     sendKeys(paneId: string, text: string): void {
       control("send-keys");
