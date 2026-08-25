@@ -6,8 +6,16 @@ import { contractViolation } from "./errors.ts";
 import { canonicalJson } from "../evidence/fingerprint.ts";
 
 const SHA256 = /^[a-f0-9]{64}$/;
-const RELATIVE_PATH = /^(?!\/)(?!\.\.(?:\/|$))(?:[\w.\-]+\/)*[\w.\-]+$/;
 const ISO8601 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+function safeRelativePath(value: unknown): boolean {
+  if (typeof value !== "string" || value.length === 0 || value.startsWith("/")
+    || value.includes("\\") || /[\u0000-\u001f\u007f]/u.test(value)) return false;
+  const segments = value.split("/");
+  if (/^[A-Za-z]:$/u.test(segments[0] ?? "")) return false;
+  return segments.every((segment) => segment.length > 0 && segment !== "." && segment !== ".."
+    && segment === segment.trim() && !segment.endsWith("."));
+}
 
 type FieldType =
   | "string"
@@ -69,7 +77,7 @@ function validateField(value: unknown, spec: FieldSpec, label: string, errors: s
       if (typeof value !== "string" || !SHA256.test(value)) errors.push(`${label} must be a lowercase sha256 digest`);
       return;
     case "relative-path":
-      if (typeof value !== "string" || !RELATIVE_PATH.test(value)) errors.push(`${label} must be a safe relative path`);
+      if (!safeRelativePath(value)) errors.push(`${label} must be a safe relative path`);
       return;
     case "enum":
       if (!spec.values?.includes(String(value))) errors.push(`${label} must be one of ${spec.values?.join("|")}`);

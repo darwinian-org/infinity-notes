@@ -51,6 +51,22 @@ describe("hash-bound review packets", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("accepts safe human-readable Unicode note paths while rejecting traversal", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-review-paths-"));
+    try {
+      mkdirSync(join(root, "notes", "threads"), {recursive: true});
+      const readable = "notes/threads/Class struggle — history’s motor.md";
+      writeFileSync(join(root, readable), "# Thread\n");
+      const packet = createReviewPacket({bookRoot: root, presentationId: "book-a", reviewType: "decoder-accepted",
+        artifactPaths: [readable], reviewPolicy: accountablePolicy,
+        generatedAt: "2026-08-23T00:00:00.000Z"});
+      expect(packet.artifacts[0]?.path).toBe(readable);
+      expect(() => createReviewPacket({bookRoot: root, presentationId: "book-a", reviewType: "decoder-accepted",
+        artifactPaths: ["notes/../outside.md"], reviewPolicy: accountablePolicy,
+        generatedAt: "2026-08-23T00:00:00.000Z"})).toThrow();
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("accepts a specific independent decision and rejects fabrication, generic rationale, sameness, and drift", () => {
     const root = mkdtempSync(join(tmpdir(), "bookops-review-"));
     try {
