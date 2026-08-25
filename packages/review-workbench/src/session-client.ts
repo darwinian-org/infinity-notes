@@ -11,6 +11,8 @@ interface RawSession {
   changed_artifacts: string[];
   material_questions: string[];
   public_preview_eligible: boolean;
+  human_decision_required: boolean;
+  agent_verification_required: boolean;
   review_policy_state?: "anchored" | "unanchored" | "legacy";
   review_policy_sha256?: string | null;
   expected_reviewer?: {identity: string; role: string} | null;
@@ -25,7 +27,8 @@ export function toReviewSessionViewModel(value: unknown): ReviewSessionViewModel
     typeof raw.gate_id !== "string" || typeof raw.packet_id !== "string" ||
     (raw.status !== "ready" && raw.status !== "blocked") || !Array.isArray(raw.blockers) ||
     !Array.isArray(raw.changed_artifacts) || !Array.isArray(raw.material_questions) ||
-    typeof raw.public_preview_eligible !== "boolean") throw new Error("review session shape is invalid");
+    typeof raw.public_preview_eligible !== "boolean" || typeof raw.human_decision_required !== "boolean"
+    || typeof raw.agent_verification_required !== "boolean") throw new Error("review session shape is invalid");
   if (raw.review_policy_state !== undefined && !["anchored", "unanchored", "legacy"].includes(raw.review_policy_state)) {
     throw new Error("review policy state is invalid");
   }
@@ -37,6 +40,7 @@ export function toReviewSessionViewModel(value: unknown): ReviewSessionViewModel
     prerequisiteGate: raw.prerequisite_gate ?? null, packetId: raw.packet_id, status: raw.status,
     blockers: raw.blockers, changedArtifacts: raw.changed_artifacts,
     materialQuestions: raw.material_questions, publicPreviewEligible: raw.public_preview_eligible,
+    humanDecisionRequired: raw.human_decision_required, agentVerificationRequired: raw.agent_verification_required,
     ...(raw.review_policy_state ? {reviewPolicyState: raw.review_policy_state} : {}),
     ...(raw.review_policy_sha256 !== undefined ? {reviewPolicySha256: raw.review_policy_sha256} : {}),
     ...(raw.expected_reviewer !== undefined ? {expectedReviewer: raw.expected_reviewer} : {}),

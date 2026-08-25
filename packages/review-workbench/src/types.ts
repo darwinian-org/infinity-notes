@@ -9,6 +9,8 @@ export interface ReviewSessionViewModel {
   changedArtifacts: string[];
   materialQuestions: string[];
   publicPreviewEligible: boolean;
+  humanDecisionRequired: boolean;
+  agentVerificationRequired: boolean;
   reviewPolicyState?: "anchored" | "unanchored" | "legacy";
   reviewPolicySha256?: string | null;
   expectedReviewer?: {identity: string; role: string} | null;

@@ -83,7 +83,7 @@ export function buildReviewViewData(bookRoot: string, gateId: string): Record<st
   const profile = readJson(bookRoot, "book-profile.json") as {primary_shelf_proposal?: {shelf_id?: unknown}} | null;
   if (gateId === "private-authoring-complete" || gateId === "release-eligible") {
     return {wholeBook: {welcomePaths: config?.welcome?.reading_paths?.length ?? 0,
-      concepts: sourceUnits.reduce((sum, unit) => sum + unit.concepts.length, 0), threads: threads.length,
+      concepts: new Set(sourceUnits.flatMap((unit) => unit.concepts)).size, threads: threads.length,
       primaryShelf: String(profile?.primary_shelf_proposal?.shelf_id ?? "pending"),
       identityLeaks: [], visualProblems: [], navigationProblems: config?.root_thread ? [] : ["Root thread is missing"]}};
   }
@@ -103,6 +103,8 @@ export function projectBrowserSession(session: Record<string, unknown>, title: s
     changed_artifacts: session.changed_artifacts ?? [],
     material_questions: session.material_questions ?? [],
     public_preview_eligible: session.public_preview_eligible ?? false,
+    human_decision_required: session.human_decision_required ?? false,
+    agent_verification_required: session.agent_verification_required ?? false,
     view: session.view ?? "source-map",
     view_data: viewData,
     ...(packet?.schema_version === 2 ? {

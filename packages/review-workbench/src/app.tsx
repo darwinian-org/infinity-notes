@@ -1,4 +1,3 @@
-import {useState} from "react";
 import {DecisionBuilder, type ReviewDecision} from "./components/decision-builder";
 import {GateSummary} from "./components/gate-summary";
 import {MaterialQuestions} from "./components/material-questions";
@@ -20,7 +19,7 @@ function downloadDecision(decision: ReviewDecision): void {
   URL.revokeObjectURL(url);
 }
 
-function EvidenceRouter({session, onScoresChange}: {session: ReviewSessionViewModel; onScoresChange: (scores: unknown[]) => void}) {
+function EvidenceRouter({session}: {session: ReviewSessionViewModel}) {
   const data = session.viewData ?? {};
   const sourceUnits = Array.isArray(data.sourceUnits) ? data.sourceUnits as SourceUnitViewModel[] : [];
   const threads = Array.isArray(data.threads) ? data.threads as ThreadViewModel[] : [];
@@ -29,7 +28,7 @@ function EvidenceRouter({session, onScoresChange}: {session: ReviewSessionViewMo
     {threads.length > 0 ? <ArgumentGraphView threads={threads} claims={claims} /> : null}</>;
   if (session.view === "source-map") return <SourceMapView units={sourceUnits} />;
   if (session.view === "graph") return <ArgumentGraphView threads={threads} claims={claims} />;
-  if (session.view === "decoder" && Array.isArray(data.decoders)) return <DecoderReviewView decoders={data.decoders as never[]} onScoresChange={onScoresChange} />;
+  if (session.view === "decoder" && Array.isArray(data.decoders)) return <DecoderReviewView decoders={data.decoders as never[]} />;
   if ((session.view === "whole-book" || session.view === "release") && data.wholeBook) {
     return <WholeBookView evidence={data.wholeBook as never} />;
   }
@@ -40,14 +39,13 @@ export function App({session, onDecision = downloadDecision}: {
   session: ReviewSessionViewModel;
   onDecision?: (decision: ReviewDecision) => void;
 }) {
-  const [decisionScores, setDecisionScores] = useState<unknown[]>([]);
   return <main className="review-shell">
     <GateSummary session={session} />
     {session.status === "blocked" ? <section className="blocker-panel" role="alert">
-      <p className="eyebrow">Review blocked</p><h2>The dossier is not ready for human acceptance.</h2>
+      <p className="eyebrow">Evidence blocked</p><h2>The dossier is not ready for {session.humanDecisionRequired ? "human architecture review" : "agent verification"}.</h2>
       <ul>{session.blockers.map((blocker) => <li key={blocker}>{blocker}</li>)}</ul>
     </section> : <>
-      {session.reviewPolicyState ? <section className="authority-panel" aria-label="Decision authority">
+      {session.humanDecisionRequired && session.reviewPolicyState ? <section className="authority-panel" aria-label="Decision authority">
         <p className="eyebrow">Decision authority</p>
         <div><strong>{session.reviewPolicyState === "anchored" ? "Anchored accountable reviewer"
           : session.reviewPolicyState === "unanchored" ? "First accountable decision" : "Legacy review policy"}</strong>
@@ -57,14 +55,18 @@ export function App({session, onDecision = downloadDecision}: {
             ? "This approved decision will establish the private reviewer policy."
             : "This book retains its historical reviewer contract."}</span></div>
       </section> : null}
+      {session.agentVerificationRequired ? <section className="authority-panel" aria-label="Agent verification authority">
+        <p className="eyebrow">Verification authority</p><div><strong>No human decision required</strong>
+          <span>An independent agent supplies supporting evidence. BookOps alone projects it under the held lease, re-scans the canonical state, and rolls back on failure.</span></div>
+      </section> : null}
       <MaterialQuestions questions={session.materialQuestions} />
-      <EvidenceRouter session={session} onScoresChange={setDecisionScores} />
+      <EvidenceRouter session={session} />
       {session.changedArtifacts.length > 0 ? <section className="change-panel" aria-label="Changed evidence">
         <p className="eyebrow">What changed</p><ul>{session.changedArtifacts.map((path) => <li key={path}><code>{path}</code></li>)}</ul>
       </section> : null}
-      <DecisionBuilder packetId={session.packetId} materialQuestionCount={session.materialQuestions.length}
-        onDecision={onDecision} scores={decisionScores} expectedReviewer={session.expectedReviewer ?? null}
-        requireScores={session.view === "decoder"} />
+      {session.humanDecisionRequired ? <DecisionBuilder packetId={session.packetId} materialQuestionCount={session.materialQuestions.length}
+        onDecision={onDecision} scores={[]} expectedReviewer={session.expectedReviewer ?? null}
+        requireScores={false} /> : null}
     </>}
   </main>;
 }
