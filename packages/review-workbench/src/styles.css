@@ -84,6 +84,14 @@ h1 {font: 500 clamp(54px, 9vw, 104px)/.9 "Iowan Old Style", Palatino, Georgia, s
 .claim-inspector dd {margin: 3px 0 0;}
 .edge-role {border-bottom: 1px solid #3c4d45; padding-bottom: 11px;}
 .decoder-list {display: grid; gap: 12px;}
+.decoder-bulk {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:10px 22px;align-items:end;margin:0 0 18px;padding:20px;border:1px solid #8eb29f;border-left:6px solid var(--green);background:#e4eee8;}
+.decoder-bulk h3 {grid-column:1;margin:0;font:500 25px/1.05 "Iowan Old Style",Palatino,Georgia,serif;}
+.decoder-bulk p {grid-column:1;margin:0;color:#52665c;font-size:12px;line-height:1.55;}
+.decoder-bulk label {grid-column:2;grid-row:1 / span 2;font:700 9px/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#39795c;}
+.decoder-bulk textarea {display:block;width:100%;min-height:102px;margin-top:7px;padding:10px;border:1px solid #8eb29f;background:#f8fbf8;color:var(--ink);resize:vertical;text-transform:none;letter-spacing:normal;font:12px/1.5 Avenir,"Avenir Next","Segoe UI",sans-serif;}
+.decoder-bulk textarea:focus {outline:3px solid var(--green);outline-offset:1px;}
+.decoder-bulk button {grid-column:2;padding:11px 14px;border:1px solid var(--green);background:var(--green);color:white;font-weight:700;cursor:pointer;}
+.decoder-bulk button:disabled {cursor:not-allowed;opacity:.38;}
 .decoder-card {border: 1px solid var(--line); padding: 16px;}
 .decoder-card > header {display: flex; justify-content: space-between; gap: 16px;}
 .decoder-card header span, .decoder-card header code {font: 9px "SFMono-Regular", Consolas, monospace; text-transform: uppercase; color: var(--muted);}
@@ -127,6 +135,8 @@ h1 {font: 500 clamp(54px, 9vw, 104px)/.9 "Iowan Old Style", Palatino, Georgia, s
   .section-heading {flex-direction: column;}
   .source-unit {grid-template-columns: 1fr;}
   .graph-review {grid-template-columns: 1fr;}
+  .decoder-bulk {grid-template-columns:1fr;align-items:stretch;}
+  .decoder-bulk h3,.decoder-bulk p,.decoder-bulk label,.decoder-bulk button {grid-column:1;grid-row:auto;}
   .claim-inspector {position: static;}
   .whole-book-metrics, .operation-grid {grid-template-columns: 1fr;}
   .release-step div {grid-template-columns: 1fr;}

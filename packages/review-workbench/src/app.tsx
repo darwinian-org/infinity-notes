@@ -63,7 +63,8 @@ export function App({session, onDecision = downloadDecision}: {
         <p className="eyebrow">What changed</p><ul>{session.changedArtifacts.map((path) => <li key={path}><code>{path}</code></li>)}</ul>
       </section> : null}
       <DecisionBuilder packetId={session.packetId} materialQuestionCount={session.materialQuestions.length}
-        onDecision={onDecision} scores={decisionScores} expectedReviewer={session.expectedReviewer ?? null} />
+        onDecision={onDecision} scores={decisionScores} expectedReviewer={session.expectedReviewer ?? null}
+        requireScores={session.view === "decoder"} />
     </>}
   </main>;
 }

@@ -57,4 +57,21 @@ describe("DecisionBuilder", () => {
     expect(onDecision).toHaveBeenCalledWith(expect.objectContaining({reviewer: {
       identity: "Human Reviewer", role: "accountable editor"}}));
   });
+
+  it("keeps decoder approval disabled until every required score and rationale is accepted", async () => {
+    const user = userEvent.setup();
+    const props = {packetId: "c".repeat(64), materialQuestionCount: 1, onDecision: vi.fn(),
+      expectedReviewer: {identity: "Human Reviewer", role: "accountable editor"}, requireScores: true};
+    const {rerender} = render(<DecisionBuilder {...props} scores={[{dimensions: [
+      {dimension: "claim", score: 0, rationale: ""},
+    ]}]} />);
+    await user.type(screen.getByLabelText("Review rationale"),
+      "I reviewed the bounded decoder sample and the complete score record against the rendered dossier.");
+    await user.click(screen.getByRole("checkbox", {name: /material questions/i}));
+    expect(screen.getByRole("button", {name: "Approve review"})).toBeDisabled();
+    rerender(<DecisionBuilder {...props} scores={[{dimensions: [
+      {dimension: "claim", score: 2, rationale: "The claim is source-specific and sufficient for this decoder role."},
+    ]}]} />);
+    expect(screen.getByRole("button", {name: "Approve review"})).toBeEnabled();
+  });
 });
