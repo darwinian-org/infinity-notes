@@ -27,7 +27,7 @@ import {herdrClient} from "../../integrations/herdr/client.ts";
 import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
 import {buildAuthorPrompt, canonicalCommandsForAssignment} from "../../coordinator/prompts.ts";
 import {acquireResourceLease, attachLeaseProcessIdentity, makeFencingToken,
-  releaseResourceLease, showLease} from "../../stores/leases.ts";
+  releaseResourceLease, renewResourceLease, showLease} from "../../stores/leases.ts";
 import {deriveMilestoneRunner} from "../../evidence/scanner.ts";
 import {createCheckpoint} from "../../checkpoints/checkpoints.ts";
 import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
@@ -465,6 +465,11 @@ const statusCommands: BookOpsCommand[] = [
               terminal_id: identity.terminalId, state_change_sequence: identity.stateChangeSequence,
               pane_revision: identity.paneRevision, pid: identity.pid,
               process_started_at: identity.processStartedAt,
+            });
+            renewResourceLease(context.runtimeRoot, {resource_id: lease.resource_id,
+              coordinator_instance_id: lease.coordinator_instance_id, attempt_id: lease.attempt_id,
+              epoch: lease.epoch, fencing_token_sha256: lease.fencing_token_sha256}, {
+              until: new Date(context.now().getTime() + 120_000).toISOString(),
             });
           }
         }, agentSnapshot: () => client.snapshot(), regenerate: () => { writeStatusViews(context.runtimeRoot); }});

@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {createCoordinatorEffects} from "../src/coordinator/effects.ts";
 import {createAttempt, listAttempts, showAttempt} from "../src/stores/epochs.ts";
-import {showLease} from "../src/stores/leases.ts";
+import {attachLeaseProcessIdentity, showLease} from "../src/stores/leases.ts";
 
 const NOW = new Date("2026-08-18T00:00:00.000Z");
 const FUTURE = "2030-01-01T00:00:00.000Z";
@@ -61,7 +61,19 @@ describe("coordinator tick", () => {
           priority: 1, retries: 0, requiresSharedPlatform: false, requiresSharedCuration: false,
           requiresVerifier: false, checkpointSupportsStage: true, blocked: false}],
         schedulerState: () => ({heldResources: new Set(), sharedPlatformHeld: false, sharedCurationHeld: false, verifierBusy: false}),
-        dispatch: (assignments) => { dispatched.push(...assignments); }, regenerate: () => {},
+        dispatch: (assignments) => {
+          dispatched.push(...assignments);
+          for (const assignment of assignments) {
+            const lease = showLease(runtimeRoot, assignment.resource_id)!;
+            attachLeaseProcessIdentity(runtimeRoot, {resource_id: lease.resource_id,
+              coordinator_instance_id: lease.coordinator_instance_id, attempt_id: lease.attempt_id,
+              epoch: lease.epoch, fencing_token_sha256: lease.fencing_token_sha256}, {
+              agent_session_id: "w1", pane_id: "w1:p2", terminal_id: "term-1",
+              state_change_sequence: 1, pane_revision: 1, pid: 4321,
+              process_started_at: NOW.toISOString(),
+            });
+          }
+        }, regenerate: () => {},
       });
       const report = await runCoordinatorTick(effects);
       expect(report.assignments).toHaveLength(1);
@@ -71,6 +83,35 @@ describe("coordinator tick", () => {
       expect(dispatched).toHaveLength(1);
       const repeated = await runCoordinatorTick(effects);
       expect(repeated.assignments).toEqual([]);
+      expect(listAttempts(runtimeRoot)).toHaveLength(1);
+    } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
+  });
+
+  it("redispatches the same fenced attempt when a crash left it allocated before agent attachment", async () => {
+    const runtimeRoot = mkdtempSync(join(tmpdir(), "bookops-effects-resume-dispatch-"));
+    try {
+      createAttempt(runtimeRoot, {attempt_id: "attempt-resume", resource_id: "book:book-a",
+        batch_id: "batch-1", presentation_id: "book-a", purpose: "author-sections-authored",
+        state: "allocated", created_at: NOW.toISOString(), settled_at: null});
+      const {acquireResourceLease} = await import("../src/stores/leases.ts");
+      acquireResourceLease({runtimeRoot, inspector: deadInspector, lease: {
+        resource_id: "book:book-a", batch_id: "batch-1", presentation_id: "book-a",
+        attempt_id: "attempt-resume", epoch: 4, fencing_token_sha256: "c".repeat(64),
+        coordinator_instance_id: "coord-1", milestone: "sections-authored", allowed_root: "examples/book-a",
+        herdr: null, acquired_at: NOW.toISOString(), expires_at: "2026-08-18T00:00:01.000Z",
+      }});
+      const dispatched: unknown[] = [];
+      const effects = createCoordinatorEffects({runtimeRoot, batchId: "batch-1",
+        coordinatorInstanceId: "coord-1", inspector: deadInspector, now: () => NOW,
+        candidates: () => [{presentationId: "book-a", resourceId: "book:book-a",
+          targetMilestone: "sections-authored", priority: 1, retries: 0, requiresSharedPlatform: false,
+          requiresSharedCuration: false, requiresVerifier: false, checkpointSupportsStage: true, blocked: false}],
+        schedulerState: () => ({heldResources: new Set(["book:book-a"]), sharedPlatformHeld: false,
+          sharedCurationHeld: false, verifierBusy: false}),
+        dispatch: (assignments) => { dispatched.push(...assignments); }, regenerate: () => {}});
+      const report = await runCoordinatorTick(effects);
+      expect(report.assignments).toEqual([expect.objectContaining({attempt_id: "attempt-resume", epoch: 4})]);
+      expect(dispatched).toEqual(report.assignments);
       expect(listAttempts(runtimeRoot)).toHaveLength(1);
     } finally { rmSync(runtimeRoot, {recursive: true, force: true}); }
   });

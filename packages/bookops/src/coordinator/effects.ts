@@ -78,11 +78,28 @@ export function createCoordinatorEffects(input: CoordinatorEffectsInput): TickEf
       return renewals;
     },
     deriveReadyQueue: () => {
-      const active = new Set(listAttempts(input.runtimeRoot)
+      const candidates = input.candidates();
+      const attempts = listAttempts(input.runtimeRoot);
+      const candidatesByPresentation = new Map(candidates.map((candidate) => [candidate.presentationId, candidate]));
+      const leasesByAttempt = new Map(listLeases(input.runtimeRoot).map((lease) => [lease.attempt_id, lease]));
+      const pendingDispatches = attempts
+        .filter((attempt) => attempt.batch_id === input.batchId && attempt.state === "allocated")
+        .map((attempt) => ({attempt, lease: leasesByAttempt.get(attempt.attempt_id),
+          candidate: candidatesByPresentation.get(String(attempt.presentation_id))}))
+        .filter(({lease, candidate}) => lease?.coordinator_instance_id === input.coordinatorInstanceId
+          && lease.herdr === null && Boolean(lease.milestone) && Boolean(candidate))
+        .sort((left, right) => String(left.attempt.presentation_id).localeCompare(String(right.attempt.presentation_id)))
+        .slice(0, 4)
+        .map(({attempt, lease}, index) => ({presentation_id: String(attempt.presentation_id),
+          resource_id: String(attempt.resource_id), target_milestone: String(lease!.milestone),
+          attempt_id: String(attempt.attempt_id), epoch: lease!.epoch,
+          slot: `author-${index + 1}` as Assignment["slot"]}));
+      if (pendingDispatches.length > 0) return pendingDispatches;
+      const active = new Set(attempts
         .filter((attempt) => attempt.batch_id === input.batchId
           && (attempt.state === "allocated" || attempt.state === "verified"))
         .map((attempt) => String(attempt.presentation_id)));
-      const {assignments} = buildReadyQueue(input.candidates().filter((candidate) => !active.has(candidate.presentationId)), input.schedulerState());
+      const {assignments} = buildReadyQueue(candidates.filter((candidate) => !active.has(candidate.presentationId)), input.schedulerState());
       return assignments.map((assignment, index) => {
         const attemptId = `attempt-${createHash("sha256").update(JSON.stringify({
           batch: input.batchId, presentation: assignment.presentationId,

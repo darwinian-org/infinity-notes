@@ -66,6 +66,29 @@ describe("lifecycle with a fake executor", () => {
     ]);
   });
 
+  it("waits for a newly split pane to become an available shell before starting its agent", () => {
+    const calls: string[][] = [];
+    const waits: number[] = [];
+    let starts = 0;
+    const run = (args: string[]) => {
+      calls.push(args);
+      if (args.includes("pane") && args.includes("split")) {
+        return JSON.stringify({id: "x", result: {pane_id: "w1:p2"}});
+      }
+      if (args.includes("agent") && args.includes("start") && starts++ === 0) {
+        throw new Error("agent_pane_busy: target pane is not an available shell");
+      }
+      return JSON.stringify({id: "x", result: {success: true}});
+    };
+    const executor = shellHerdrExecutor({run, sleep: (milliseconds) => waits.push(milliseconds),
+      cwd: "/repo", sessionName: "bookops-i332"});
+    expect(executor.newPane("w1:p1", ["the-communist-manifesto-sections-authored"]))
+      .toBe("w1:p2");
+    expect(starts).toBe(2);
+    expect(waits).toEqual([50]);
+    expect(calls.filter((args) => args.includes("start"))).toHaveLength(2);
+  });
+
   it("walks start → working → settled → verification without ever advancing editorial evidence", () => {
     const executor = new ScriptedExecutor();
     const client = herdrClient(executor, {HERDR_ENV: "1"});
