@@ -107,6 +107,20 @@ describe("work queue generator", () => {
     expect(queue.items.every((i) => i.type === "W1")).toBe(true);
   });
 
+  it("keeps accountable human gates out of the agent-ready queue", () => {
+    const scan = fleetScan([
+      fleetBook({book: "needs-graph", milestone: "gap-accepted", blockerMilestone: "graph-approved"}),
+      fleetBook({book: "needs-sections", milestone: "graph-approved", blockerMilestone: "sections-authored"}),
+      fleetBook({book: "needs-decoder", milestone: "rendered", blockerMilestone: "decoder-accepted"}),
+      fleetBook({book: "needs-private-review", milestone: "decoder-accepted", blockerMilestone: "private-authoring-complete"}),
+    ]);
+    const queue = generateWorkQueue({fleetScan: scan, runtimeRoot: "/tmp/nonexistent"});
+    expect(queue.items.find((item) => item.book === "needs-sections")?.action_status).toBe("ready");
+    for (const book of ["needs-graph", "needs-decoder", "needs-private-review"]) {
+      expect(queue.items.find((item) => item.book === book)?.action_status).toBe("human-gated");
+    }
+  });
+
   it("every work item carries a verify command and skill", () => {
     const scan = fleetScan([
       fleetBook({ book: "a", milestone: "release-eligible" }),

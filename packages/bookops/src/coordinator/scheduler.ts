@@ -39,6 +39,21 @@ export interface SchedulerState {
 // One initial attempt plus one explicitly authorized repair attempt.
 const MAX_RETRIES = 1;
 
+export function selectBoundedPresentation(
+  candidates: SchedulerCandidate[],
+  presentationId: string | null,
+  batchPresentations: readonly string[],
+): SchedulerCandidate[] {
+  if (presentationId === null) return candidates;
+  if (!/^[a-z0-9][a-z0-9-]{0,127}$/u.test(presentationId)) {
+    throw new Error("bounded presentation must be a slug identity");
+  }
+  if (!batchPresentations.includes(presentationId)) {
+    throw new Error(`presentation ${presentationId} is outside the reviewed batch`);
+  }
+  return candidates.filter((candidate) => candidate.presentationId === presentationId);
+}
+
 export function buildReadyQueue(
   candidates: SchedulerCandidate[],
   state: SchedulerState,

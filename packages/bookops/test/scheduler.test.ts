@@ -3,9 +3,11 @@ import {
   assertCapacityUnchanged,
   buildReadyQueue,
   DEFAULT_SLOT_CAPACITY,
+  selectBoundedPresentation,
   type SchedulerCandidate,
 } from "../src/coordinator/scheduler.ts";
-import { assertAuthoringReport, assertPromptHygiene, buildAuthorPrompt } from "../src/coordinator/prompts.ts";
+import { assertAuthoringReport, assertPromptHygiene, buildAuthorPrompt,
+  canonicalCommandsForAssignment } from "../src/coordinator/prompts.ts";
 
 function candidate(overrides: Partial<SchedulerCandidate> = {}): SchedulerCandidate {
   return {
@@ -95,13 +97,23 @@ describe("ready queue", () => {
       DEFAULT_SLOT_CAPACITY,
     )).not.toThrow();
   });
+
+  it("selects exactly one canary presentation only when it belongs to the reviewed batch", () => {
+    const candidates = [candidate({presentationId: "book-a"}), candidate({presentationId: "book-b"})];
+    expect(selectBoundedPresentation(candidates, "book-b", ["book-a", "book-b"]))
+      .toEqual([candidates[1]]);
+    expect(() => selectBoundedPresentation(candidates, "book-c", ["book-a", "book-b"]))
+      .toThrow(/reviewed batch/);
+    expect(() => selectBoundedPresentation(candidates, "../book-a", ["book-a"]))
+      .toThrow(/slug/);
+  });
 });
 
 describe("bounded prompts", () => {
   const assignment = {
     presentationId: "book-x",
     canonicalRoot: "examples/book-x",
-    targetMilestone: "gap-accepted",
+    targetMilestone: "mapped",
     attemptId: "attempt-1",
     epoch: 3,
     fencingTokenSha256: "a".repeat(64),
@@ -133,6 +145,46 @@ describe("bounded prompts", () => {
     expect(prompt).toContain("other books' example directories");
     expect(prompt).toContain("Never copy source excerpts into prompts, reports, runtime records, or public notes");
     assertPromptHygiene(prompt);
+  });
+
+  it("grants a sections canary its exact external root, private source read, and section-only writes", () => {
+    const sections = {...assignment, canonicalRoot: "/private/library/examples/book-x",
+      targetMilestone: "sections-authored"};
+    const prompt = buildAuthorPrompt(sections, [
+      "node scripts/booklib/validate-ledgers.mjs --book /private/library/examples/book-x --through sections-authored",
+    ]);
+    expect(prompt).toContain("Your canonical book root is exactly: /private/library/examples/book-x.");
+    expect(prompt).toContain("Allowed read-only path: /private/library/examples/book-x/book-build/source-private/");
+    expect(prompt).toContain("Allowed write paths: book-build/sections/");
+    expect(prompt).toContain("--through sections-authored");
+    expect(() => assertAuthoringReport({attempt_id: "attempt-1", epoch: 3,
+      fencing_token_sha256: "a".repeat(64), milestone_claimed: "sections-authored", commands_run: [],
+      files_changed: ["book-build/sections/unit-001.json"], blockers: []}, sections)).not.toThrow();
+    expect(() => assertAuthoringReport({attempt_id: "attempt-1", epoch: 3,
+      fencing_token_sha256: "a".repeat(64), milestone_claimed: "sections-authored", commands_run: [],
+      files_changed: ["notes/Welcome.md"], blockers: []}, sections)).toThrow(/approved output/);
+  });
+
+  it("derives target-specific canonical validation commands from the exact assigned root", () => {
+    const sections = canonicalCommandsForAssignment("/private/library/examples/book-x", "sections-authored");
+    expect(sections.join("\n")).toContain("validate-sections.mjs");
+    expect(sections.join("\n")).toContain("--through sections-authored");
+    expect(sections.join("\n")).toContain("/private/library/examples/book-x");
+    const rendered = canonicalCommandsForAssignment("/private/library/examples/book-x", "rendered");
+    expect(rendered.join("\n")).toContain('render-notes.mjs "/private/library/examples/book-x"');
+    expect(rendered.join("\n")).toContain('derive-milestone.mjs "/private/library/examples/book-x"');
+  });
+
+  it("permits deterministic render outputs but refuses to dispatch a human review gate", () => {
+    const rendered = {...assignment, targetMilestone: "rendered"};
+    const report = {attempt_id: "attempt-1", epoch: 3, fencing_token_sha256: "a".repeat(64),
+      milestone_claimed: "rendered", commands_run: [], files_changed: [
+        "book-build/book-config.json", "book-build/validation-report.json", "notes/Welcome.md",
+        "notes/concepts/Commodity.md", "meta.json",
+      ], blockers: []};
+    expect(() => assertAuthoringReport(report, rendered)).not.toThrow();
+    expect(() => buildAuthorPrompt({...assignment, targetMilestone: "decoder-accepted"}, []))
+      .toThrow(/human-gated/);
   });
 
   it("rejects reports with source excerpts, cross-book paths, private-source writes, or unapproved outputs", () => {

@@ -20,14 +20,64 @@ const PROHIBITED_PATHS = [
   "other books' example directories",
 ];
 
+const HUMAN_GATED_TARGETS = new Set([
+  "gap-accepted",
+  "graph-approved",
+  "decoder-accepted",
+  "private-authoring-complete",
+  "release-eligible",
+]);
+
+function assignmentOutputs(targetMilestone: string): string[] {
+  switch (targetMilestone) {
+    case "mapped": return ["book-build/source-unit-map.json", "book-build/coverage-ledger.json"];
+    case "sections-authored": return ["book-build/sections/"];
+    case "rendered": return [
+      "book-build/book-config.json",
+      "book-build/quote-review.json",
+      "book-build/validation-report.json",
+      "notes/",
+      "meta.json",
+    ];
+    default: return [
+      "book-build/coverage-ledger.json",
+      "book-build/claim-ledger.json",
+      "book-build/thread-skeleton.json",
+      "book-build/book-profile.json",
+    ];
+  }
+}
+
+function outputAllowed(path: string, outputs: readonly string[]): boolean {
+  return outputs.some((output) => output.endsWith("/") ? path.startsWith(output) && path.length > output.length : path === output);
+}
+
+export function canonicalCommandsForAssignment(canonicalRoot: string, targetMilestone: string): string[] {
+  const root = JSON.stringify(canonicalRoot);
+  if (targetMilestone === "sections-authored") return [
+    `node scripts/book-rewrite/validate-sections.mjs --manifest ${root}/book-build/source-manifest.json --dir ${root}/book-build/sections --image-manifest ${root}/book-build/image-manifest.json --language en`,
+    `node scripts/booklib/validate-ledgers.mjs --book ${root} --through sections-authored`,
+    `node scripts/booklib/derive-milestone.mjs ${root}`,
+  ];
+  if (targetMilestone === "rendered") return [
+    `node scripts/booklib/render-notes.mjs ${root}`,
+    `node scripts/booklib/derive-milestone.mjs ${root}`,
+  ];
+  return [
+    `node scripts/booklib/validate-ledgers.mjs --book ${root} --through ${targetMilestone}`,
+    `node scripts/booklib/derive-milestone.mjs ${root}`,
+  ];
+}
+
 export function buildAuthorPrompt(
   assignment: PromptAssignment,
   canonicalCommands: string[],
 ): string {
-  const sourceReadAllowed = ["mapped", "gap-accepted", "graph-approved"].includes(assignment.targetMilestone);
-  const allowedWrites = assignment.targetMilestone === "mapped"
-    ? ["book-build/source-unit-map.json", "book-build/coverage-ledger.json"]
-    : ["book-build/coverage-ledger.json", "book-build/claim-ledger.json", "book-build/thread-skeleton.json", "book-build/book-profile.json"];
+  if (HUMAN_GATED_TARGETS.has(assignment.targetMilestone)) {
+    throw new Error(`human-gated target cannot be dispatched to an author: ${assignment.targetMilestone}`);
+  }
+  const sourceReadAllowed = ["mapped", "sections-authored"].includes(assignment.targetMilestone);
+  const allowedWrites = assignmentOutputs(assignment.targetMilestone);
   const lines = [
     `You are authoring Infinity Notes book "${assignment.presentationId}".`,
     `Your canonical book root is exactly: ${assignment.canonicalRoot}.`,
@@ -86,13 +136,11 @@ export function assertAuthoringReport(report: unknown, assignment: PromptAssignm
   if (value.attempt_id !== assignment.attemptId || value.epoch !== assignment.epoch || value.fencing_token_sha256 !== assignment.fencingTokenSha256) {
     throw new Error("authoring report authority binding mismatch");
   }
-  const outputs = assignment.targetMilestone === "mapped"
-    ? new Set(["book-build/source-unit-map.json", "book-build/coverage-ledger.json"])
-    : new Set(["book-build/source-unit-map.json", "book-build/coverage-ledger.json", "book-build/claim-ledger.json", "book-build/thread-skeleton.json", "book-build/book-profile.json"]);
+  const outputs = assignmentOutputs(assignment.targetMilestone);
   if (!Array.isArray(value.files_changed)) throw new Error("authoring report files_changed must be an array");
   for (const path of value.files_changed) {
     if (typeof path !== "string" || path.startsWith("/") || path.includes("..")) throw new Error("authoring report path is outside the canonical root");
     if (path.startsWith("book-build/source-private/")) throw new Error("private source modification is forbidden");
-    if (!outputs.has(path)) throw new Error(`authoring report path is not an approved output: ${path}`);
+    if (!outputAllowed(path, outputs)) throw new Error(`authoring report path is not an approved output: ${path}`);
   }
 }

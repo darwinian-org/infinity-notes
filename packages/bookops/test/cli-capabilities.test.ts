@@ -204,6 +204,49 @@ describe("operator capability catalog", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("plans exactly one reviewed canary presentation from an external canonical workspace", () => {
+    const root = repo();
+    const runtime = join(root, ".infinity-notes", "bookops");
+    try {
+      mkdirSync(join(runtime, "batches"), {recursive: true});
+      mkdirSync(join(runtime, "views"), {recursive: true});
+      writeFileSync(join(runtime, "batches", "batch-canary.json"), `${JSON.stringify({
+        schema_version: 1, kind: "batch", batch_id: "batch-canary", created_at: "2026-08-25T00:00:00.000Z",
+        author_slots: 4, flex_verifier_slots: 1, no_worktrees: true, status: "open", immutable_since: null,
+        closed_at: null, closed_by: null, closure_reason: null,
+        presentations: ["book-a", "book-b"], authorization_id: null, authorization_sha256: null,
+      })}\n`);
+      writeFileSync(join(runtime, "views", "fleet-status.json"), `${JSON.stringify({
+        schema_version: 1, kind: "view/fleet-status", scanned_at: "2026-08-25T00:00:00.000Z",
+        repository_root: root, total_books: 2, milestone_counts: {"graph-approved": 1, null: 1},
+        release_milestone_counts: {"graph-approved": 1, null: 1}, scan_duration_ms: 1,
+        books: [
+          {book: "book-a", milestone: "graph-approved", blockerMilestone: "sections-authored",
+            blockerErrors: ["decoder sections are required"], releaseMilestone: "graph-approved",
+            releaseBlockerMilestone: "sections-authored", releaseBlockerErrors: ["decoder sections are required"],
+            workspaceRoot: "/private/library/examples/book-a", hasNotes: false, hasManifest: true, manifestSchema: 2},
+          {book: "book-b", milestone: null, blockerMilestone: "mapped", blockerErrors: ["map missing"],
+            releaseMilestone: null, releaseBlockerMilestone: "mapped", releaseBlockerErrors: ["map missing"],
+            workspaceRoot: "/private/library/examples/book-b", hasNotes: false, hasManifest: true, manifestSchema: 2},
+        ],
+      })}\n`);
+      const planned = run(root, "coordinator", "step", "--batch", "batch-canary",
+        "--presentation", "book-a");
+      expect(planned.status, planned.stderr).toBe(0);
+      expect(JSON.parse(planned.stdout).assignments).toEqual([expect.objectContaining({
+        presentationId: "book-a", targetMilestone: "sections-authored",
+        canonicalRoot: "/private/library/examples/book-a",
+      })]);
+      const outsider = run(root, "coordinator", "step", "--batch", "batch-canary",
+        "--presentation", "book-c");
+      expect(outsider.status).not.toBe(0);
+      expect(outsider.stderr).toMatch(/outside the reviewed batch/);
+      const loose = run(root, "coordinator", "step", "--batch", "batch-canary", "--unknown");
+      expect(loose.status).not.toBe(0);
+      expect(loose.stderr).toMatch(/unknown coordinator option.*--unknown/);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("records reviewed batch authority before creating its exact immutable 4+1 batch", () => {
     const root = repo();
     const inputs = mkdtempSync(join(tmpdir(), "bookops-batch-authority-"));

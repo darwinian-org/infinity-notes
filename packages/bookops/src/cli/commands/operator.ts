@@ -19,13 +19,13 @@ import {createReviewPacket} from "../../reviews/packets.ts";
 import {applyGapReviewDecision, recordReviewDecision, verifyReviewDecision} from "../../reviews/records.ts";
 import {readCachedFleetScan} from "../../views/fleet-scan.ts";
 import {generateWorkQueue} from "../../views/work-queue.ts";
-import {buildReadyQueue, type SchedulerCandidate} from "../../coordinator/scheduler.ts";
+import {buildReadyQueue, selectBoundedPresentation, type SchedulerCandidate} from "../../coordinator/scheduler.ts";
 import {createCoordinatorEffects} from "../../coordinator/effects.ts";
 import {runCoordinator as runCoordinatorLoop} from "../../coordinator/run.ts";
 import {osProcessInspector} from "../../integrations/process-inspector.ts";
 import {herdrClient} from "../../integrations/herdr/client.ts";
 import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
-import {buildAuthorPrompt} from "../../coordinator/prompts.ts";
+import {buildAuthorPrompt, canonicalCommandsForAssignment} from "../../coordinator/prompts.ts";
 import {acquireResourceLease, attachLeaseProcessIdentity, makeFencingToken,
   releaseResourceLease, showLease} from "../../stores/leases.ts";
 import {deriveMilestoneRunner} from "../../evidence/scanner.ts";
@@ -383,15 +383,23 @@ const statusCommands: BookOpsCommand[] = [
   }},
   {family: "coordinator", usage: FAMILY_USAGE.coordinator!, capability: capability("bookops coordinator run"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("coordinator");
-    if (argv[0] === "status") { json(showCoordinatorOwnership(context.runtimeRoot)); return 0; }
+    if (argv[0] === "status") {
+      assertStrictOptions(argv, {}, "coordinator");
+      json(showCoordinatorOwnership(context.runtimeRoot)); return 0;
+    }
     if (argv[0] === "step" || argv[0] === "run") {
+      assertStrictOptions(argv, {"--batch": "value", "--presentation": "value", "--max-ticks": "value",
+        "--session": "value", "--parent-pane": "value", "--instance": "value", "--apply": "boolean"},
+      "coordinator");
       const batchId = option(argv, "--batch");
       const batch = batchId ? showBatch(context.runtimeRoot, batchId) : null;
-      const batchPresentations = new Set((batch?.presentations ?? []) as string[]);
+      const batchPresentationList = (batch?.presentations ?? []) as string[];
+      const batchPresentations = new Set(batchPresentationList);
       const fleet = readCachedFleetScan(context.runtimeRoot);
       const queue = fleet ? generateWorkQueue({fleetScan: fleet, runtimeRoot: context.runtimeRoot}) : null;
+      const workspaceRoots = new Map((fleet?.books ?? []).map((book) => [book.book, book.workspaceRoot]));
       const attempts = listAttempts(context.runtimeRoot);
-      const candidates: SchedulerCandidate[] = (queue?.items ?? [])
+      const candidates = selectBoundedPresentation((queue?.items ?? [])
         .filter((item) => item.action_status === "ready" && item.blocker_milestone
           && (!batchId || batchPresentations.has(item.book)))
         .map((item) => ({presentationId: item.book, resourceId: `book:${item.book}`,
@@ -399,13 +407,21 @@ const statusCommands: BookOpsCommand[] = [
           retries: attempts.filter((attempt) => attempt.batch_id === batchId
             && attempt.presentation_id === item.book && attempt.state === "quarantined").length,
           requiresSharedPlatform: false, requiresSharedCuration: false,
-          requiresVerifier: item.type === "W2", checkpointSupportsStage: true, blocked: false}));
+          requiresVerifier: item.type === "W2", checkpointSupportsStage: true, blocked: false})),
+      option(argv, "--presentation") ?? null, batchPresentationList);
       const schedulerState = () => ({heldResources: new Set(candidates.filter((candidate) => showLease(context.runtimeRoot, candidate.resourceId)).map((candidate) => candidate.resourceId)),
         sharedPlatformHeld: showLease(context.runtimeRoot, "shared:platform") !== null,
         sharedCurationHeld: showLease(context.runtimeRoot, "shared:curation") !== null,
         verifierBusy: false});
       const planned = buildReadyQueue(candidates, schedulerState()).assignments;
-      if (!argv.includes("--apply")) { json({status: "planned", assignments: planned}); return 0; }
+      if (!argv.includes("--apply")) {
+        const assignments = planned.map((assignment) => {
+          const canonicalRoot = workspaceRoots.get(assignment.presentationId);
+          if (!canonicalRoot) throw new Error(`canonical workspace is absent from the current fleet scan: ${assignment.presentationId}`);
+          return {...assignment, canonicalRoot};
+        });
+        json({status: "planned", assignments}); return 0;
+      }
       assertMutationRuntime(context);
       const sessionName = option(argv, "--session"), parentPane = option(argv, "--parent-pane");
       if (!batchId || !sessionName || !parentPane) throw new Error("coordinator apply requires --batch, --session, and --parent-pane");
@@ -425,11 +441,14 @@ const statusCommands: BookOpsCommand[] = [
           const dispatched = dispatchHerdrAssignments({client, reviewedSessionName: sessionName, parentPaneId: parentPane,
             assignments: assignments.map((assignment) => {
             const lease = showLease(context.runtimeRoot, assignment.resource_id)!;
+            const canonicalRoot = workspaceRoots.get(assignment.presentation_id);
+            if (!canonicalRoot) throw new Error(`canonical workspace is absent from the current fleet scan: ${assignment.presentation_id}`);
             return {name: `${assignment.presentation_id}-${assignment.target_milestone}`,
               prompt: buildAuthorPrompt({presentationId: assignment.presentation_id,
-                canonicalRoot: `examples/${assignment.presentation_id}`, targetMilestone: assignment.target_milestone,
+                canonicalRoot, targetMilestone: assignment.target_milestone,
                 attemptId: assignment.attempt_id, epoch: assignment.epoch,
-                fencingTokenSha256: lease.fencing_token_sha256}, [])};
+                fencingTokenSha256: lease.fencing_token_sha256},
+              canonicalCommandsForAssignment(canonicalRoot, assignment.target_milestone))};
             })});
           for (let index = 0; index < assignments.length; index += 1) {
             const assignment = assignments[index]!;

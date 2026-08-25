@@ -164,12 +164,31 @@ planned response as a completed mutation:
 pnpm bookops coordinator run --batch <batch-id> --max-ticks <count>
 ```
 
+For a one-book canary or a private library rooted outside the active code
+worktree, refresh the fleet from the exact canonical examples directory and
+select one presentation that is already a member of the reviewed batch. The
+plan prints the absolute canonical root and must contain exactly one
+assignment:
+
+```bash
+pnpm bookops fleet --refresh --examples <canonical-examples-root>
+pnpm bookops coordinator step --batch <batch-id> --presentation <book-id>
+```
+
+Only mechanical authoring targets are agent-ready. Gap, graph, decoder,
+private-completion, and release-eligibility gates remain human-gated and are
+handled through `bookops review`; the coordinator never dispatches them to an
+author.
+
 When the capability catalog reports non-fake integration proof, effectful
 bounded execution additionally names the reviewed HerdR session and parent
 pane:
 
 ```bash
 pnpm bookops coordinator run --batch <batch-id> --max-ticks <count> \
+  --session <herdr-session> --parent-pane <pane-id> --apply
+
+pnpm bookops coordinator step --batch <batch-id> --presentation <book-id> \
   --session <herdr-session> --parent-pane <pane-id> --apply
 ```
 

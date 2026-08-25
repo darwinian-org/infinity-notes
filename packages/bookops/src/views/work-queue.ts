@@ -79,6 +79,13 @@ const EDITORIAL_BLOCKERS = new Set([
   "decoder-accepted",
   "private-authoring-complete",
 ]);
+const HUMAN_GATED_BLOCKERS = new Set([
+  "gap-accepted",
+  "graph-approved",
+  "decoder-accepted",
+  "private-authoring-complete",
+  "release-eligible",
+]);
 
 function makeWorkItem(
   type: WorkItemType,
@@ -222,7 +229,8 @@ export function generateWorkQueue({
       const priority = milestoneToPriority(milestone);
       items.push(makeWorkItem("W1", priority, book,
         `Advance ${book} from ${milestone ?? "none"} past ${blockerMilestone}`,
-        fleetBook));
+        fleetBook, HUMAN_GATED_BLOCKERS.has(blockerMilestone)
+          ? {action_status: "human-gated"} : {}));
       continue;
     }
 
