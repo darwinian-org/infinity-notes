@@ -157,6 +157,24 @@ describe("operator capability catalog", () => {
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 
+  it("rejects loose, duplicate, and incomplete batch inspection options", () => {
+    const root = repo();
+    try {
+      for (const subcommand of ["show", "show-authorization"]) {
+        const loose = run(root, "batch", subcommand, "--batch", "missing");
+        expect(loose.status).not.toBe(0);
+        expect(loose.stderr).toMatch(/unknown batch option.*--batch/i);
+        const incomplete = run(root, "batch", subcommand);
+        expect(incomplete.status).not.toBe(0);
+        expect(incomplete.stderr).toMatch(new RegExp(`batch ${subcommand} requires --id`));
+      }
+      const duplicate = run(root, "batch", "show", "--id", "missing", "--id", "other");
+      expect(duplicate.status).not.toBe(0);
+      expect(duplicate.stderr).toMatch(/duplicate batch option.*--id/i);
+      expect(existsSync(join(root, ".infinity-notes"))).toBe(false);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("keeps review lifecycle help and empty status read-only while rejecting loose options", () => {
     const root = repo();
     try {

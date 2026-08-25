@@ -58,17 +58,18 @@ function option(argv: string[], name: string): string | undefined {
   return index === -1 ? undefined : argv[index + 1];
 }
 
-function assertStrictOptions(argv: string[], flags: Record<string, "value" | "boolean">): void {
+function assertStrictOptions(argv: string[], flags: Record<string, "value" | "boolean">,
+  family = "review"): void {
   const seen = new Set<string>();
   for (let index = 1; index < argv.length; index += 1) {
     const flag = argv[index]!;
     const kind = flags[flag];
-    if (!kind) throw new Error(`unknown review option: ${flag}`);
-    if (seen.has(flag)) throw new Error(`duplicate review option: ${flag}`);
+    if (!kind) throw new Error(`unknown ${family} option: ${flag}`);
+    if (seen.has(flag)) throw new Error(`duplicate ${family} option: ${flag}`);
     seen.add(flag);
     if (kind === "value") {
       const value = argv[index + 1];
-      if (!value || value.startsWith("--")) throw new Error(`review option requires a value: ${flag}`);
+      if (!value || value.startsWith("--")) throw new Error(`${family} option requires a value: ${flag}`);
       index += 1;
     }
   }
@@ -207,9 +208,17 @@ const migrateSupplement: BookOpsCommand = {
 const statusCommands: BookOpsCommand[] = [
   {family: "batch", usage: FAMILY_USAGE.batch!, capability: capability("bookops batch create"), async run(argv, context) {
     if (argv.includes("--help") || argv.length === 0) return help("batch");
-    if (argv[0] === "show") { json(showBatch(context.runtimeRoot, option(argv, "--id") ?? "")); return 0; }
+    if (argv[0] === "show") {
+      assertStrictOptions(argv, {"--id": "value"}, "batch");
+      const id = option(argv, "--id");
+      if (!id) throw new Error("batch show requires --id <batch-id>");
+      json(showBatch(context.runtimeRoot, id)); return 0;
+    }
     if (argv[0] === "show-authorization") {
-      json(showBatchAuthorization(context.runtimeRoot, option(argv, "--id") ?? "")); return 0;
+      assertStrictOptions(argv, {"--id": "value"}, "batch");
+      const id = option(argv, "--id");
+      if (!id) throw new Error("batch show-authorization requires --id <authorization-id>");
+      json(showBatchAuthorization(context.runtimeRoot, id)); return 0;
     }
     if (argv[0] === "authorize") {
       const inputPath = option(argv, "--input");
