@@ -1,8 +1,19 @@
 import {execFileSync} from "node:child_process";
+import {createHash} from "node:crypto";
 import {assertReviewedNamedSession} from "./identity.ts";
 import type {HerdrExecutor} from "./client.ts";
 
 type Runner = (args: string[]) => string;
+
+export function boundedHerdrAgentName(value: string): string {
+  let normalized = value.toLowerCase().replace(/[^a-z0-9_-]+/gu, "-")
+    .replace(/^-+/u, "").replace(/-+$/u, "");
+  if (!/^[a-z]/u.test(normalized)) normalized = `agent-${normalized}`;
+  if (normalized.length <= 32) return normalized;
+  const digest = createHash("sha256").update(value).digest("hex").slice(0, 8);
+  const prefix = normalized.slice(0, 23).replace(/[-_]+$/u, "") || "agent";
+  return `${prefix}-${digest}`;
+}
 
 function responsePaneId(raw: string): string {
   const parsed = JSON.parse(raw) as {result?: {pane_id?: string; pane?: {pane_id?: string}}};
@@ -22,8 +33,9 @@ export function shellHerdrExecutor({run, cwd, sessionName}: {run?: Runner; cwd: 
     },
     newPane(parentPaneId, command) {
       assertReviewedNamedSession(sessionName, parentPaneId);
-      const name = command[0];
-      if (!name) throw new Error("HerdR agent dispatch requires an explicit reviewed agent name");
+      const requestedName = command[0];
+      if (!requestedName) throw new Error("HerdR agent dispatch requires an explicit reviewed agent name");
+      const name = boundedHerdrAgentName(requestedName);
       const paneId = responsePaneId(execute([...prefix, "pane", "split", "--pane", parentPaneId,
         "--direction", "right", "--cwd", cwd, "--no-focus"]));
       execute([...prefix, "agent", "start", name, "--kind", "codex", "--pane", paneId,

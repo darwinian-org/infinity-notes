@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { herdrClient, type HerdrExecutor } from "../src/integrations/herdr/client.ts";
 import { classifyPane, detectStall, type HerdrPane, type HerdrSnapshot } from "../src/integrations/herdr/contracts.ts";
 import { assertReviewedNamedSession, composePaneIdentity } from "../src/integrations/herdr/identity.ts";
-import {dispatchHerdrAssignments, shellHerdrExecutor} from "../src/integrations/herdr/shell-executor.ts";
+import {boundedHerdrAgentName, dispatchHerdrAssignments, shellHerdrExecutor} from "../src/integrations/herdr/shell-executor.ts";
 
 // Fake executor scripted by test cases: every snapshot() returns the
 // current scripted state, exactly like a recorded herdr session.
@@ -36,6 +36,16 @@ function stepPane(executor: ScriptedExecutor, index: number, overrides: Partial<
 }
 
 describe("lifecycle with a fake executor", () => {
+  it("derives deterministic collision-resistant agent names within HerdR's 32-character limit", () => {
+    const first = boundedHerdrAgentName("the-communist-manifesto-sections-authored");
+    const second = boundedHerdrAgentName("the-communist-manifesto-rendered");
+    expect(first).toMatch(/^[a-z][a-z0-9_-]{0,31}$/);
+    expect(first.length).toBeLessThanOrEqual(32);
+    expect(first).toBe(boundedHerdrAgentName("the-communist-manifesto-sections-authored"));
+    expect(second).not.toBe(first);
+    expect(boundedHerdrAgentName("book-a-map")).toBe("book-a-map");
+  });
+
   it("binds dispatch to the real HerdR 0.8 pane, agent-start, and prompt grammar", () => {
     const calls: string[][] = [];
     const run = (args: string[]) => {
