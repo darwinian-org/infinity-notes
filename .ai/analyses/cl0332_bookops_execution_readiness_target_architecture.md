@@ -1,9 +1,9 @@
 # I332 BookOps Execution Readiness Target Architecture
 
-**Issue:** [I332] Restore BookOps execution readiness for 29-book pipeline  
-**Issue Tracker:** https://app.notion.com/p/3c5f1fbef8c281fd876fec010f0ecc4b  
-**Gate:** G1 — Target Architecture  
-**Status:** Approved in the originating design discussion; Notion reviewer assignment and formal G1 review remain pending  
+**Issue:** [I332] Restore BookOps execution readiness for 29-book pipeline<br>
+**Issue Tracker:** https://app.notion.com/p/3c5f1fbef8c281fd876fec010f0ecc4b<br>
+**Gate:** G1 — Target Architecture<br>
+**Status:** Approved in the originating design discussion; Notion reviewer assignment and formal G1 review remain pending<br>
 **Repository:** `/Users/pureicis/dev/infinity-notes`
 
 > **Reviewer-governance amendment A1 — approved 2026-08-25:**

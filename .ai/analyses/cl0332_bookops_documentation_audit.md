@@ -1,6 +1,6 @@
 # I332 BookOps documentation audit
 
-**Audited:** 2026-08-23  
+**Audited:** 2026-08-23<br>
 **Scope:** Current BookOps/ReleaseOps operator docs, generated HTML, active
 knowledge docs, compatibility publishers, and projected setup/publication
 skills.

@@ -17,9 +17,9 @@ wrappers rather than independent state machines.
 runner, Hono, Cloudflare Workers/R2/Pages, filesystem-backed BookOps runtime,
 HerdR 0.8.0, Notion Issue Tracker v0.4.
 
-**Issue:** [I332](https://app.notion.com/p/3c5f1fbef8c281fd876fec010f0ecc4b)  
-**G1 artifact:** `.ai/analyses/cl0332_bookops_execution_readiness_target_architecture.md`  
-**Branch:** `codex/i332-bookops-execution-readiness`  
+**Issue:** [I332](https://app.notion.com/p/3c5f1fbef8c281fd876fec010f0ecc4b)<br>
+**G1 artifact:** `.ai/analyses/cl0332_bookops_execution_readiness_target_architecture.md`<br>
+**Branch:** `codex/i332-bookops-execution-readiness`<br>
 **Current gate state:** G1 artifact committed; Reviewer unassigned; G2 planning
 is provisional and may not be submitted before G1 passes.
 
