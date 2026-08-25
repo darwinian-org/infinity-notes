@@ -218,13 +218,13 @@ describe("operator capability catalog", () => {
       })}\n`);
       writeFileSync(join(runtime, "views", "fleet-status.json"), `${JSON.stringify({
         schema_version: 1, kind: "view/fleet-status", scanned_at: "2026-08-25T00:00:00.000Z",
-        repository_root: root, total_books: 2, milestone_counts: {"graph-approved": 1, null: 1},
-        release_milestone_counts: {"graph-approved": 1, null: 1}, scan_duration_ms: 1,
+        repository_root: root, total_books: 2, milestone_counts: {rendered: 1, null: 1},
+        release_milestone_counts: {rendered: 1, null: 1}, scan_duration_ms: 1,
         books: [
-          {book: "book-a", milestone: "graph-approved", blockerMilestone: "sections-authored",
-            blockerErrors: ["decoder sections are required"], releaseMilestone: "graph-approved",
-            releaseBlockerMilestone: "sections-authored", releaseBlockerErrors: ["decoder sections are required"],
-            workspaceRoot: "/private/library/examples/book-a", hasNotes: false, hasManifest: true, manifestSchema: 2},
+          {book: "book-a", milestone: "rendered", blockerMilestone: "decoder-accepted",
+            blockerErrors: ["agent decoder verification is required"], releaseMilestone: "rendered",
+            releaseBlockerMilestone: "decoder-accepted", releaseBlockerErrors: ["agent decoder verification is required"],
+            workspaceRoot: "/private/library/examples/book-a", hasNotes: true, hasManifest: true, manifestSchema: 2},
           {book: "book-b", milestone: null, blockerMilestone: "mapped", blockerErrors: ["map missing"],
             releaseMilestone: null, releaseBlockerMilestone: "mapped", releaseBlockerErrors: ["map missing"],
             workspaceRoot: "/private/library/examples/book-b", hasNotes: false, hasManifest: true, manifestSchema: 2},
@@ -234,9 +234,20 @@ describe("operator capability catalog", () => {
         "--presentation", "book-a");
       expect(planned.status, planned.stderr).toBe(0);
       expect(JSON.parse(planned.stdout).assignments).toEqual([expect.objectContaining({
-        presentationId: "book-a", targetMilestone: "sections-authored",
+        presentationId: "book-a", targetMilestone: "decoder-accepted", slot: "flex-verifier",
+        agentName: expect.stringMatching(/^book-a-decoder-accepted-[a-f0-9]{8}$/),
         canonicalRoot: "/private/library/examples/book-a",
       })]);
+      const repair = run(root, "coordinator", "step", "--batch", "batch-canary",
+        "--presentation", "book-a", "--target", "rendered");
+      expect(repair.status, repair.stderr).toBe(0);
+      expect(JSON.parse(repair.stdout).assignments).toEqual([expect.objectContaining({
+        presentationId: "book-a", targetMilestone: "rendered", slot: "author-1",
+      })]);
+      const unsafeRepair = run(root, "coordinator", "step", "--batch", "batch-canary",
+        "--presentation", "book-a", "--target", "mapped");
+      expect(unsafeRepair.status).not.toBe(0);
+      expect(unsafeRepair.stderr).toMatch(/repair target must equal the current proven milestone/i);
       const outsider = run(root, "coordinator", "step", "--batch", "batch-canary",
         "--presentation", "book-c");
       expect(outsider.status).not.toBe(0);

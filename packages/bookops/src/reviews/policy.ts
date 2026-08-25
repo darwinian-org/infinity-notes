@@ -5,7 +5,8 @@ import {
   ACCOUNTABLE_REVIEW_MODE,
   reviewPolicySha256,
   validateReviewPolicy,
-  type ReviewPolicyV1,
+  type ReviewPolicy,
+  type ReviewPolicyV2,
 } from "@infinity-notes/review-contracts";
 
 type JsonRecord = Record<string, any>;
@@ -14,7 +15,7 @@ export type ReviewPolicyState = "accountable" | "eligible-unanchored" | "eligibl
 
 export interface ReviewPolicyClassification {
   state: ReviewPolicyState;
-  policy: ReviewPolicyV1 | null;
+  policy: ReviewPolicy | null;
   policy_sha256: string | null;
   policy_path: string | null;
   anchor_decision_path: string | null;
@@ -45,9 +46,9 @@ function hasCompletedDualEvidence(bookRoot: string): boolean {
 export function buildReviewPolicy(presentationId: string, decision: {
   reviewer: {identity: string; role: string};
   reviewed_at: string;
-}): ReviewPolicyV1 {
+}): ReviewPolicyV2 {
   return validateReviewPolicy({
-    schema_version: 1,
+    schema_version: 2,
     kind: "review/policy",
     mode: ACCOUNTABLE_REVIEW_MODE,
     presentation_id: presentationId,

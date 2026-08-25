@@ -9,7 +9,7 @@ import {recordReviewDecision, verifyReviewDecision} from "./records.ts";
 import {buildReviewPolicy, classifyReviewPolicy, policyPath as reviewPolicyPath} from "./policy.ts";
 import {planAccountablePolicyMigration} from "./migrate-policy.ts";
 import {atomicReplaceRecord, exclusiveCreateRecord} from "../filesystem/durable-fs.ts";
-import {reviewPolicySha256 as hashReviewPolicy, type ReviewPolicyV1} from "@infinity-notes/review-contracts";
+import {reviewPolicySha256 as hashReviewPolicy, type ReviewPolicy} from "@infinity-notes/review-contracts";
 
 export interface ReviewFinishPlan {
   schema_version: 1;
@@ -31,6 +31,17 @@ export interface ReviewFinishResult extends Omit<ReviewFinishPlan, "status"> {
   derived_milestone: string | null;
 }
 
+function sessionApplyAdapter(session: ReviewSession, configured: string | null): string | null {
+  if (configured) return configured;
+  if (session.human_decision_required === false) return null;
+  if (session.human_decision_required === undefined) {
+    if (session.gate_id === "gap-accepted") return "gap-review";
+    if (session.gate_id === "decoder-accepted") return "decoder-review";
+    if (session.gate_id === "release-eligible") return "release-eligibility-review";
+  }
+  return null;
+}
+
 function relativeDecisionPath(session: ReviewSession, packet: ReviewPacket): string {
   return `book-build/reviews/${session.gate_id}-${packet.packet_id.slice(0, 16)}.json`;
 }
@@ -47,7 +58,8 @@ export function planReviewFinish({bookRoot, session, packet, decision}: {
   }
   if (session.packet_id !== packet.packet_id) throw new Error("review session packet binding mismatch");
   const adapter = REVIEW_GATE_ADAPTERS[session.gate_id];
-  if (!adapter?.decisionContract || !adapter.applyAdapter) {
+  const applyAdapter = adapter ? sessionApplyAdapter(session, adapter.applyAdapter) : null;
+  if (!adapter || !applyAdapter) {
     throw new Error(`review gate does not accept a human decision: ${session.gate_id}`);
   }
   const verified = verifyReviewDecision({bookRoot, packet, decision}) as Record<string, unknown>;
@@ -85,7 +97,7 @@ export function planReviewFinish({bookRoot, session, packet, decision}: {
       }
     }
   }
-  const adapterPaths = status === "approved" ? reviewApplicationPaths(adapter.applyAdapter) : [];
+  const adapterPaths = status === "approved" ? reviewApplicationPaths(applyAdapter) : [];
   const changedPaths = status === "approved"
     ? [...(policyPath && !existsSync(join(resolve(bookRoot), policyPath)) ? [policyPath] : []),
       ...new Set([...migrationPaths, ...adapterPaths])]
@@ -127,7 +139,7 @@ export function finishReview({bookRoot, session, packet, decision, apply, derive
     const classification = packet.schema_version === 2
       ? classifyReviewPolicy({bookRoot: root, presentationId: session.presentation_id}) : null;
     const verified = decision as {reviewer: {identity: string; role: string}; reviewed_at: string};
-    let policy: ReviewPolicyV1 | null = classification?.policy ?? null;
+    let policy: ReviewPolicy | null = classification?.policy ?? null;
     if (packet.schema_version === 2 && classification?.state === "eligible-unanchored"
       && plan.decision_status === "approved") {
       policy = buildReviewPolicy(session.presentation_id, verified);
@@ -157,7 +169,9 @@ export function finishReview({bookRoot, session, packet, decision, apply, derive
       for (const path of plan.migration_paths) atomicReplaceRecord(join(root, path), migration.next_records[path]);
     }
     const adapter = REVIEW_GATE_ADAPTERS[session.gate_id]!;
-    applyReviewDecision({applyAdapter: adapter.applyAdapter!, bookRoot: root, packet, decision,
+    const applyAdapter = sessionApplyAdapter(session, adapter.applyAdapter);
+    if (!applyAdapter) throw new Error(`review gate does not accept a human decision: ${session.gate_id}`);
+    applyReviewDecision({applyAdapter, bookRoot: root, packet, decision,
       decisionPath: plan.decision_path,
       ...(plan.review_policy_sha256 ? {reviewPolicySha256: plan.review_policy_sha256} : {}),
       decisionVerified: true});

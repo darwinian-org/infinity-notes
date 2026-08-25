@@ -80,11 +80,8 @@ const EDITORIAL_BLOCKERS = new Set([
   "private-authoring-complete",
 ]);
 const HUMAN_GATED_BLOCKERS = new Set([
-  "gap-accepted",
   "graph-approved",
-  "decoder-accepted",
   "private-authoring-complete",
-  "release-eligible",
 ]);
 
 function makeWorkItem(

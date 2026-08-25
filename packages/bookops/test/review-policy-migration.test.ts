@@ -3,6 +3,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {describe, expect, it} from "vitest";
 import {planAccountablePolicyMigration} from "../src/reviews/migrate-policy.ts";
+import {buildReviewPolicy} from "../src/reviews/policy.ts";
 
 function fixture(): string {
   const root = mkdtempSync(join(tmpdir(), "bookops-policy-migration-"));
@@ -73,6 +74,27 @@ describe("accountable policy migration planning", () => {
       expect(planAccountablePolicyMigration({bookRoot: root, presentationId: "book-a"})).toMatchObject({
         status: "retain-legacy", mutations: [], next_records: {},
       });
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
+  it("preserves agent coverage evidence when the first graph decision establishes human policy", () => {
+    const root = fixture();
+    try {
+      rmSync(join(root, "book-build", "reviews", "gap-accepted-aaaaaaaaaaaaaaaa.json"));
+      const coveragePath = join(root, "book-build", "coverage-ledger.json");
+      const agentCoverage = {schema_version: 2, units: [{source_unit_id: "u1", reasoning: ["reason"],
+        review_status: "agent_verified"}], aggregate_review: {status: "approved",
+        method: "independent_agent_coverage_verification", verifier: {attempt_id: "attempt-gap-1", epoch: 1},
+        verified_at: "2026-08-25T00:30:00.000Z", rationale: "Every substantive unit was independently verified.",
+        verification_record_path: "book-build/coverage-verification.json",
+        verification_record_sha256: "f".repeat(64)}};
+      writeFileSync(coveragePath, JSON.stringify(agentCoverage));
+      const policy = buildReviewPolicy("book-a", {reviewer: {identity: "Human Reviewer", role: "accountable editor"},
+        reviewed_at: "2026-08-25T01:00:00.000Z"});
+      const plan = planAccountablePolicyMigration({bookRoot: root, presentationId: "book-a", policy,
+        anchorDecisionPath: "book-build/reviews/graph-approved-bbbbbbbbbbbbbbbb.json"});
+      expect(plan.mutations.map((mutation) => mutation.path)).not.toContain("book-build/coverage-ledger.json");
+      expect(plan.next_records["book-build/coverage-ledger.json"]).toEqual(agentCoverage);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 });

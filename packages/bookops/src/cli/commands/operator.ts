@@ -24,11 +24,12 @@ import {createCoordinatorEffects} from "../../coordinator/effects.ts";
 import {runCoordinator as runCoordinatorLoop} from "../../coordinator/run.ts";
 import {osProcessInspector} from "../../integrations/process-inspector.ts";
 import {herdrClient} from "../../integrations/herdr/client.ts";
-import {dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
+import {assignmentAgentName, dispatchHerdrAssignments, shellHerdrExecutor} from "../../integrations/herdr/shell-executor.ts";
 import {buildAuthorPrompt, canonicalCommandsForAssignment} from "../../coordinator/prompts.ts";
 import {acquireResourceLease, attachLeaseProcessIdentity, makeFencingToken,
   releaseResourceLease, renewResourceLease, showLease} from "../../stores/leases.ts";
 import {deriveMilestoneRunner} from "../../evidence/scanner.ts";
+import {GATE_CATALOG} from "../../evidence/gate-catalog.ts";
 import {createCheckpoint} from "../../checkpoints/checkpoints.ts";
 import {applyRuntimeImport, planRuntimeImport} from "../../migrations/import-runtime.ts";
 import {planAuthoringAssignmentSettlement, quarantineAuthoringAssignment,
@@ -389,7 +390,8 @@ const statusCommands: BookOpsCommand[] = [
     }
     if (argv[0] === "step" || argv[0] === "run") {
       assertStrictOptions(argv, {"--batch": "value", "--presentation": "value", "--max-ticks": "value",
-        "--session": "value", "--parent-pane": "value", "--instance": "value", "--apply": "boolean"},
+        "--session": "value", "--parent-pane": "value", "--instance": "value", "--target": "value",
+        "--apply": "boolean"},
       "coordinator");
       const batchId = option(argv, "--batch");
       const batch = batchId ? showBatch(context.runtimeRoot, batchId) : null;
@@ -399,16 +401,26 @@ const statusCommands: BookOpsCommand[] = [
       const queue = fleet ? generateWorkQueue({fleetScan: fleet, runtimeRoot: context.runtimeRoot}) : null;
       const workspaceRoots = new Map((fleet?.books ?? []).map((book) => [book.book, book.workspaceRoot]));
       const attempts = listAttempts(context.runtimeRoot);
+      const requestedPresentation = option(argv, "--presentation") ?? null;
+      const repairTarget = option(argv, "--target") ?? null;
       const candidates = selectBoundedPresentation((queue?.items ?? [])
         .filter((item) => item.action_status === "ready" && item.blocker_milestone
-          && (!batchId || batchPresentations.has(item.book)))
-        .map((item) => ({presentationId: item.book, resourceId: `book:${item.book}`,
-          targetMilestone: item.blocker_milestone!, priority: item.priority,
+          && (!batchId || batchPresentations.has(item.book))
+          && (!requestedPresentation || item.book === requestedPresentation))
+        .map((item) => {
+          if (repairTarget && repairTarget !== item.current_milestone) {
+            throw new Error(`repair target must equal the current proven milestone ${String(item.current_milestone)}`);
+          }
+          const targetMilestone = repairTarget ?? item.blocker_milestone!;
+          return {presentationId: item.book, resourceId: `book:${item.book}`,
+          targetMilestone, priority: item.priority,
           retries: attempts.filter((attempt) => attempt.batch_id === batchId
             && attempt.presentation_id === item.book && attempt.state === "quarantined").length,
           requiresSharedPlatform: false, requiresSharedCuration: false,
-          requiresVerifier: item.type === "W2", checkpointSupportsStage: true, blocked: false})),
-      option(argv, "--presentation") ?? null, batchPresentationList);
+          requiresVerifier: GATE_CATALOG.find((gate) => gate.gateId === targetMilestone)
+            ?.agentVerificationRequired === true,
+          checkpointSupportsStage: true, blocked: false};
+        }), requestedPresentation, batchPresentationList);
       const schedulerState = () => ({heldResources: new Set(candidates.filter((candidate) => showLease(context.runtimeRoot, candidate.resourceId)).map((candidate) => candidate.resourceId)),
         sharedPlatformHeld: showLease(context.runtimeRoot, "shared:platform") !== null,
         sharedCurationHeld: showLease(context.runtimeRoot, "shared:curation") !== null,
@@ -418,7 +430,8 @@ const statusCommands: BookOpsCommand[] = [
         const assignments = planned.map((assignment) => {
           const canonicalRoot = workspaceRoots.get(assignment.presentationId);
           if (!canonicalRoot) throw new Error(`canonical workspace is absent from the current fleet scan: ${assignment.presentationId}`);
-          return {...assignment, canonicalRoot};
+          return {...assignment, canonicalRoot,
+            agentName: assignmentAgentName(assignment.presentationId, assignment.targetMilestone, assignment.attemptId)};
         });
         json({status: "planned", assignments}); return 0;
       }
@@ -443,7 +456,8 @@ const statusCommands: BookOpsCommand[] = [
             const lease = showLease(context.runtimeRoot, assignment.resource_id)!;
             const canonicalRoot = workspaceRoots.get(assignment.presentation_id);
             if (!canonicalRoot) throw new Error(`canonical workspace is absent from the current fleet scan: ${assignment.presentation_id}`);
-            return {name: `${assignment.presentation_id}-${assignment.target_milestone}`, writableRoot: canonicalRoot,
+            return {name: assignmentAgentName(assignment.presentation_id, assignment.target_milestone,
+              assignment.attempt_id), writableRoot: canonicalRoot,
               prompt: buildAuthorPrompt({presentationId: assignment.presentation_id,
                 canonicalRoot, targetMilestone: assignment.target_milestone,
                 attemptId: assignment.attempt_id, epoch: assignment.epoch,

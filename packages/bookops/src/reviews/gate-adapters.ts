@@ -46,7 +46,7 @@ export const REVIEW_GATE_ADAPTERS: Readonly<Record<string, ReviewGateAdapter>> =
       "Does every source unit have adequate and accurately attributed coverage?",
       "Do the proposed claims, concepts, exclusions, and gaps preserve material qualifications?",
     ],
-    decisionContract: "review/decision", applyAdapter: "gap-review"}),
+    decisionContract: null, applyAdapter: null}),
   "graph-approved": gate({gateId: "graph-approved", view: "graph",
     localArtifactPaths: [
       "book-build/source-manifest.json", "book-build/source-unit-map.json",
@@ -82,7 +82,7 @@ export const REVIEW_GATE_ADAPTERS: Readonly<Record<string, ReviewGateAdapter>> =
       "Does every rendered decoder explain its required functions at score 2?",
       "Do sampled root, branch, deep-thread, concept, Welcome, and About paths decompress faithfully?",
     ],
-    decisionContract: "review/decision", applyAdapter: "decoder-review"}),
+    decisionContract: null, applyAdapter: null}),
   "private-authoring-complete": gate({gateId: "private-authoring-complete", view: "whole-book",
     localArtifactPaths: [
       "notes/Welcome.md", "notes/About.md", "book-build/book-config.json", "meta.json",
@@ -105,7 +105,7 @@ export const REVIEW_GATE_ADAPTERS: Readonly<Record<string, ReviewGateAdapter>> =
       "Are every public byte, quotation, visual, diagram, identity, and curation decision authorized?",
       "Does the release dossier match the exact deterministic public bundle?",
     ],
-    decisionContract: "review/decision", applyAdapter: "release-eligibility-review"}),
+    decisionContract: null, applyAdapter: null}),
 });
 
 export const OPERATION_REVIEW_ADAPTERS: Readonly<Record<string, ReviewGateAdapter>> = Object.freeze({

@@ -9,6 +9,9 @@ import {acceptObservationForAttempt} from "../evidence/observations.ts";
 import {milestoneRank} from "../evidence/invalidation.ts";
 import {listActiveBlockers, resolveBlockerFromObservation} from "../domain/blockers.ts";
 import {writeHandoffProjection} from "../views/handoff.ts";
+import {applyAgentVerificationProjection, planAgentVerification,
+  restoreAgentVerificationProjection, type AgentVerificationMode,
+  type AgentVerificationPlan} from "../verifications/agent.ts";
 
 type RecordValue = Record<string, any>;
 
@@ -22,6 +25,18 @@ export interface AssignmentSettlementInput {
   coordinatorInstanceId: string;
   now?: () => Date;
   runner?: ScanRunner;
+}
+
+const verificationMode = (milestone: string): AgentVerificationMode | null =>
+  milestone === "gap-accepted" ? "coverage" : milestone === "decoder-accepted" ? "decoder" : null;
+
+function verificationPlan(input: AssignmentSettlementInput, assignment: PromptAssignment): AgentVerificationPlan | null {
+  const mode = verificationMode(assignment.targetMilestone);
+  if (!mode) return null;
+  return planAgentVerification({mode, bookRoot: resolve(input.workspaceRoot),
+    inputPath: resolve(input.workspaceRoot, "book-build", `${mode}-verification.json`),
+    authority: {attemptId: assignment.attemptId, epoch: assignment.epoch},
+    now: (input.now ?? (() => new Date()))()});
 }
 
 function assignmentState(input: AssignmentSettlementInput): {
@@ -60,9 +75,16 @@ export function planAuthoringAssignmentSettlement(input: AssignmentSettlementInp
   status: "planned";
   attempt_id: string;
   target_milestone: string;
-  observation: ScanResult;
+  observation: ScanResult | null;
+  verification_projection: null | {mode: AgentVerificationMode; target_path: string; before_sha256: string; after_sha256: string};
 } {
   const {assignment} = assignmentState(input);
+  const verification = verificationPlan(input, assignment);
+  if (verification) {
+    return {status: "planned", attempt_id: input.attemptId, target_milestone: assignment.targetMilestone,
+      observation: null, verification_projection: {mode: verification.mode, target_path: verification.targetPath,
+        before_sha256: verification.beforeSha256, after_sha256: verification.afterSha256}};
+  }
   const observation = scanPresentation({repositoryRoot: input.repositoryRoot,
     presentationId: input.presentationId, workspaceRoot: resolve(input.workspaceRoot),
     ...(input.runner ? {runner: input.runner} : {}), now: () => (input.now ?? (() => new Date()))().toISOString()});
@@ -74,7 +96,7 @@ export function planAuthoringAssignmentSettlement(input: AssignmentSettlementInp
     throw new Error(`canonical evidence does not reach ${assignment.targetMilestone}`);
   }
   return {status: "planned", attempt_id: input.attemptId,
-    target_milestone: assignment.targetMilestone, observation};
+    target_milestone: assignment.targetMilestone, observation, verification_projection: null};
 }
 
 function nextTransition(milestone: string | null): string {
@@ -92,37 +114,59 @@ export function settleAuthoringAssignment(input: AssignmentSettlementInput): {
   acceptance_event_id: string;
 } {
   const now = input.now ?? (() => new Date());
-  const planned = planAuthoringAssignmentSettlement({...input, now});
-  const {attempt, lease} = assignmentState(input);
+  const {attempt, lease, assignment} = assignmentState(input);
+  const agentPlan = verificationPlan({...input, now}, assignment);
+  const planned = agentPlan ? null : planAuthoringAssignmentSettlement({...input, now});
   let terminalReason = "assignment settlement failed after canonical acceptance began";
+  let projection: ReturnType<typeof applyAgentVerificationProjection> | null = null;
+  let acceptanceCommitted = false;
   try {
+    if (agentPlan) projection = applyAgentVerificationProjection({bookRoot: resolve(input.workspaceRoot), plan: agentPlan});
+    const observation = agentPlan
+      ? scanPresentation({repositoryRoot: input.repositoryRoot, presentationId: input.presentationId,
+        workspaceRoot: resolve(input.workspaceRoot), ...(input.runner ? {runner: input.runner} : {}),
+        now: () => now().toISOString()})
+      : planned!.observation!;
+    const claimed = (input.report as RecordValue).milestone_claimed;
+    if (claimed !== observation.proven_milestone) {
+      throw new Error(`authoring report milestone claim ${String(claimed)} disagrees with canonical ${String(observation.proven_milestone)}`);
+    }
+    if (milestoneRank(observation.proven_milestone) < milestoneRank(assignment.targetMilestone)) {
+      throw new Error(`canonical evidence does not reach ${assignment.targetMilestone}`);
+    }
     const accepted = acceptObservationForAttempt({runtimeRoot: input.runtimeRoot,
-      repositoryRoot: input.repositoryRoot, observation: planned.observation, fresh: planned.observation,
+      repositoryRoot: input.repositoryRoot, observation, fresh: observation,
       authority: {resource_id: lease.resource_id, coordinator_instance_id: lease.coordinator_instance_id,
         batch_id: lease.batch_id, attempt_id: lease.attempt_id, epoch: lease.epoch,
         fencing_token_sha256: lease.fencing_token_sha256}, now: now()});
+    acceptanceCommitted = true;
     for (const blocker of listActiveBlockers(input.runtimeRoot, input.presentationId)) {
       if (blocker.minimum_milestone
-        && milestoneRank(planned.observation.proven_milestone) >= milestoneRank(blocker.minimum_milestone)) {
+        && milestoneRank(observation.proven_milestone) >= milestoneRank(blocker.minimum_milestone)) {
         resolveBlockerFromObservation({runtimeRoot: input.runtimeRoot, blocker,
-          observation: planned.observation, scopeId: `presentations/${input.presentationId}`,
+          observation, scopeId: `presentations/${input.presentationId}`,
           predecessor: null, recordedAt: now().toISOString()});
       }
     }
     writeHandoffProjection({runtimeRoot: input.runtimeRoot, presentationId: input.presentationId,
       workspaceRoot: resolve(input.workspaceRoot), workspaceRelativeRoot: `examples/${input.presentationId}`,
-      milestone: planned.observation.proven_milestone!, acceptedObservationIds: [planned.observation.observation_id],
+      milestone: observation.proven_milestone!, acceptedObservationIds: [observation.observation_id],
       acceptanceEventIds: [accepted.event_id], checkpointId: null,
       authority: {resource_id: lease.resource_id, coordinator_instance_id: lease.coordinator_instance_id,
         batch_id: lease.batch_id, attempt_id: lease.attempt_id, epoch: lease.epoch,
         fencing_token_sha256: lease.fencing_token_sha256},
       blockers: listActiveBlockers(input.runtimeRoot, input.presentationId).map((blocker) => blocker.blocker_id),
-      nextTransition: nextTransition(planned.observation.proven_milestone), decoderBindingSha256: null,
+      nextTransition: nextTransition(observation.proven_milestone), decoderBindingSha256: null,
       publicationReference: null, implementationVersion: "bookops 0.1.0", generatedAt: now().toISOString()});
-    terminalReason = `canonical milestone ${planned.observation.proven_milestone} accepted`;
+    terminalReason = `canonical milestone ${observation.proven_milestone} accepted`;
     return {status: "settled", attempt_id: input.attemptId,
-      milestone: planned.observation.proven_milestone!, observation_id: planned.observation.observation_id,
+      milestone: observation.proven_milestone!, observation_id: observation.observation_id,
       acceptance_event_id: accepted.event_id};
+  } catch (error) {
+    if (projection && !acceptanceCommitted) {
+      restoreAgentVerificationProjection({bookRoot: resolve(input.workspaceRoot), projection});
+    }
+    throw error;
   } finally {
     releaseResourceLease(input.runtimeRoot, {resource_id: lease.resource_id,
       coordinator_instance_id: lease.coordinator_instance_id, attempt_id: lease.attempt_id,

@@ -159,6 +159,37 @@ describe("review finish", () => {
     } finally { rmSync(f.root, {recursive: true, force: true}); }
   });
 
+  it("establishes human graph policy after agent coverage without rewriting verification evidence", () => {
+    const f = accountableGraphFixture();
+    try {
+      rmSync(join(f.build, "reviews", "gap-accepted-aaaaaaaaaaaaaaaa.json"));
+      const coveragePath = join(f.build, "coverage-ledger.json");
+      const agentCoverage = {schema_version: 2, units: [{source_unit_id: "u1", reasoning: ["reason"],
+        review_status: "agent_verified"}], aggregate_review: {status: "approved",
+        method: "independent_agent_coverage_verification", verifier: {attempt_id: "attempt-gap-1", epoch: 1},
+        verified_at: "2026-08-24T00:00:00.000Z", rationale: "Every substantive unit was independently verified.",
+        verification_record_path: "book-build/coverage-verification.json",
+        verification_record_sha256: "f".repeat(64)}};
+      writeFileSync(coveragePath, `${JSON.stringify(agentCoverage)}\n`);
+      const packet = createReviewPacket({bookRoot: f.root, presentationId: "book-a", reviewType: "graph-approved",
+        artifactPaths: f.packet.artifacts.map((artifact) => artifact.path), reviewPolicy: null,
+        generatedAt: "2026-08-25T00:00:00.000Z"});
+      const session: ReviewSession = {...f.session, packet_id: packet.packet_id,
+        human_decision_required: true, agent_verification_required: false};
+      const decision = {...f.decision, packet_id: packet.packet_id};
+      const beforeCoverage = readFileSync(coveragePath);
+      const plan = planReviewFinish({bookRoot: f.root, session, packet, decision});
+      expect(plan.review_policy_sha256).toMatch(/^[a-f0-9]{64}$/u);
+      expect(plan.migration_paths).not.toContain("book-build/coverage-ledger.json");
+      const result = finishReview({bookRoot: f.root, session, packet, decision, apply: true,
+        derive: () => "graph-approved"});
+      expect(result).toMatchObject({status: "applied", derived_milestone: "graph-approved"});
+      expect(readFileSync(coveragePath)).toEqual(beforeCoverage);
+      const policy = JSON.parse(readFileSync(join(f.root, result.policy_path!), "utf8"));
+      expect(policy).toMatchObject({schema_version: 2, scope: ["graph-approved", "private-authoring-complete"]});
+    } finally { rmSync(f.root, {recursive: true, force: true}); }
+  });
+
   it("restores every migrated byte and removes new immutable targets when post-derive fails", () => {
     const f = accountableGraphFixture();
     try {

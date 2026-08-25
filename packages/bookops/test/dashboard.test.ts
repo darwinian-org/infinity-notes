@@ -109,6 +109,7 @@ describe("work queue generator", () => {
 
   it("keeps accountable human gates out of the agent-ready queue", () => {
     const scan = fleetScan([
+      fleetBook({book: "needs-gap", milestone: "mapped", blockerMilestone: "gap-accepted"}),
       fleetBook({book: "needs-graph", milestone: "gap-accepted", blockerMilestone: "graph-approved"}),
       fleetBook({book: "needs-sections", milestone: "graph-approved", blockerMilestone: "sections-authored"}),
       fleetBook({book: "needs-decoder", milestone: "rendered", blockerMilestone: "decoder-accepted"}),
@@ -116,7 +117,9 @@ describe("work queue generator", () => {
     ]);
     const queue = generateWorkQueue({fleetScan: scan, runtimeRoot: "/tmp/nonexistent"});
     expect(queue.items.find((item) => item.book === "needs-sections")?.action_status).toBe("ready");
-    for (const book of ["needs-graph", "needs-decoder", "needs-private-review"]) {
+    expect(queue.items.find((item) => item.book === "needs-gap")?.action_status).toBe("ready");
+    expect(queue.items.find((item) => item.book === "needs-decoder")?.action_status).toBe("ready");
+    for (const book of ["needs-graph", "needs-private-review"]) {
       expect(queue.items.find((item) => item.book === book)?.action_status).toBe("human-gated");
     }
   });

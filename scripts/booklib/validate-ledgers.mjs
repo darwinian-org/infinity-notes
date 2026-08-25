@@ -427,6 +427,65 @@ function validateAccountableApproval(approval, label, {
   }
 }
 
+function validateAgentRecord({bookDirectory, recordPath, recordSha256, kind, attemptId, epoch, label, errors}) {
+  if (recordPath !== `book-build/${kind}-verification.json`) {
+    errors.push(`${label}: verification record path must be book-build/${kind}-verification.json`);
+    return;
+  }
+  const absolute = join(bookDirectory, recordPath);
+  if (!existsSync(absolute)) {
+    errors.push(`${label}: verification record is missing`);
+    return;
+  }
+  const bytes = readFileSync(absolute);
+  if (!SHA256.test(recordSha256 ?? "") || sha256(bytes) !== recordSha256) {
+    errors.push(`${label}: verification record hash mismatch`);
+    return;
+  }
+  let value;
+  try { value = JSON.parse(bytes); } catch {
+    errors.push(`${label}: verification record is invalid JSON`);
+    return;
+  }
+  if (value?.kind !== `agent/${kind}-verification` || value?.attempt_id !== attemptId || value?.epoch !== epoch) {
+    errors.push(`${label}: verification record authority binding mismatch`);
+  }
+}
+
+function validateAgentCoverageVerification(verification, label, {errors, bookDirectory}) {
+  if (!record(verification) || verification.status !== "approved"
+    || verification.method !== "independent_agent_coverage_verification") {
+    errors.push(`${label}: independent agent coverage verification is required`);
+    return;
+  }
+  const attemptId = verification.verifier?.attempt_id;
+  const epoch = verification.verifier?.epoch;
+  if (!/^[a-z0-9][a-z0-9-]{0,191}$/u.test(attemptId ?? "") || !Number.isSafeInteger(epoch) || epoch < 1) {
+    errors.push(`${label}: verifier attempt and epoch are invalid`);
+  }
+  const verifiedAt = approvalTime(verification.verified_at);
+  if (verifiedAt === null || verifiedAt > Date.now()) errors.push(`${label}: verified_at must be a valid non-future timestamp`);
+  if (!meaningful(verification.rationale)) errors.push(`${label}: a meaningful rationale is required`);
+  validateAgentRecord({bookDirectory, recordPath: verification.verification_record_path,
+    recordSha256: verification.verification_record_sha256, kind: "coverage", attemptId, epoch, label, errors});
+}
+
+function validateAgentDecoderVerification(verification, label, {errors, bookDirectory}) {
+  if (!record(verification) || verification.method !== "independent_agent_decoder_verification") {
+    errors.push(`${label}: independent agent decoder verification is required`);
+    return;
+  }
+  const attemptId = verification.attempt_id;
+  const epoch = verification.epoch;
+  if (!/^[a-z0-9][a-z0-9-]{0,191}$/u.test(attemptId ?? "") || !Number.isSafeInteger(epoch) || epoch < 1) {
+    errors.push(`${label}: verifier attempt and epoch are invalid`);
+  }
+  const verifiedAt = approvalTime(verification.verified_at);
+  if (verifiedAt === null || verifiedAt > Date.now()) errors.push(`${label}: verified_at must be a valid non-future timestamp`);
+  validateAgentRecord({bookDirectory, recordPath: verification.record_path,
+    recordSha256: verification.record_sha256, kind: "decoder", attemptId, epoch, label, errors});
+}
+
 // Stage: mapped — the finalized source manifest is exactly reconciled with
 // the source-unit map. Returns the shared manifest index for later stages.
 export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
@@ -484,6 +543,7 @@ export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors, {
   reviewPolicy = {value: null, sha256: null, problems: []}, bookDirectory = null,
 } = {}) {
   requireReviewSchema(coverageLedger, "coverage-ledger.json", errors);
+  const agentVerified = coverageLedger?.aggregate_review?.method === "independent_agent_coverage_verification";
   const coverage = Array.isArray(coverageLedger?.units) ? coverageLedger.units : [];
   const coverageIds = coverage.map((unit) => unit?.source_unit_id);
   for (const duplicate of duplicateValues(coverageIds)) errors.push(`coverage-ledger.json: duplicate source unit ${duplicate}`);
@@ -502,13 +562,17 @@ export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors, {
         errors.push(`coverage-ledger.json: ${unit.source_unit_id} has an unreasoned exclusion`);
       }
     }
-    const expectedReviewStatus = coverageLedger?.schema_version === 2
-      ? "accountably_reviewed" : "independently_reviewed";
+    const expectedReviewStatus = agentVerified ? "agent_verified"
+      : coverageLedger?.schema_version === 2 ? "accountably_reviewed" : "independently_reviewed";
     if (unit.review_status !== expectedReviewStatus) {
       errors.push(`coverage-ledger.json: ${unit?.source_unit_id} review_status must be ${expectedReviewStatus}`);
     }
   }
-  if (coverageLedger?.schema_version === 2) {
+  if (agentVerified) {
+    validateAgentCoverageVerification(coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
+      errors, bookDirectory,
+    });
+  } else if (coverageLedger?.schema_version === 2) {
     errors.push(...reviewPolicy.problems);
     validateAccountableApproval(coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
       errors, release: false, notBefore: null, reviewPolicy: reviewPolicy.value,
@@ -1038,19 +1102,28 @@ export function stageDecoderAccepted({
     errors.push("validation-report.json: decoder acceptance section-record hash mismatch");
   }
   const review = acceptance?.review;
-  if (review?.method !== "human_decoder_review") {
-    errors.push("validation-report.json: decoder acceptance must record method human_decoder_review");
-  }
-  if (!record(review?.reviewer) || !meaningful(review?.reviewer?.identity) || !meaningful(review?.reviewer?.role)) {
-    errors.push("validation-report.json: decoder acceptance reviewer identity and role are required");
-  }
-  if (reviewPolicy && (review?.reviewer?.identity !== reviewPolicy.reviewer.identity
-    || review?.reviewer?.role !== reviewPolicy.reviewer.role)) {
-    errors.push("validation-report.json: decoder acceptance reviewer must match the designated accountable human");
-  }
-  const reviewedAt = approvalTime(review?.reviewed_at);
-  if (reviewedAt === null || reviewedAt > Date.now()) {
-    errors.push("validation-report.json: decoder acceptance reviewed_at must be a valid non-future timestamp");
+  const verification = acceptance?.verification;
+  if (verification?.method === "independent_agent_decoder_verification") {
+    if (review !== undefined) errors.push("validation-report.json: decoder acceptance cannot mix human review and agent verification");
+    validateAgentDecoderVerification(verification, "validation-report.json: decoder acceptance", {
+      errors, bookDirectory,
+    });
+  } else {
+    if (review?.method !== "human_decoder_review") {
+      errors.push("validation-report.json: decoder acceptance requires legacy human review or independent agent verification");
+    }
+    if (!record(review?.reviewer) || !meaningful(review?.reviewer?.identity) || !meaningful(review?.reviewer?.role)) {
+      errors.push("validation-report.json: decoder acceptance reviewer identity and role are required for legacy human evidence");
+    }
+    if (reviewPolicy?.mode === "single_accountable_human_v1"
+      && (review?.reviewer?.identity !== reviewPolicy.reviewer.identity
+        || review?.reviewer?.role !== reviewPolicy.reviewer.role)) {
+      errors.push("validation-report.json: legacy decoder reviewer must match the designated accountable human");
+    }
+    const reviewedAt = approvalTime(review?.reviewed_at);
+    if (reviewedAt === null || reviewedAt > Date.now()) {
+      errors.push("validation-report.json: decoder acceptance reviewed_at must be a valid non-future timestamp");
+    }
   }
   const acceptanceNotes = Array.isArray(acceptance?.notes) ? acceptance.notes : [];
   const acceptanceByKey = new Map();
@@ -1296,9 +1369,14 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
     validateAccountableApproval(values.bookProfile?.accountable_approval,
       "book-profile.json: accountable approval", {errors, release, notBefore: generatedAt,
         expectedHashes, reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
-    validateAccountableApproval(values.coverageLedger?.aggregate_review,
-      "coverage-ledger.json: aggregate review", {errors, release, notBefore: null,
-        reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
+    if (values.coverageLedger?.aggregate_review?.method === "independent_agent_coverage_verification") {
+      validateAgentCoverageVerification(values.coverageLedger.aggregate_review,
+        "coverage-ledger.json: aggregate review", {errors, bookDirectory});
+    } else {
+      validateAccountableApproval(values.coverageLedger?.aggregate_review,
+        "coverage-ledger.json: aggregate review", {errors, release, notBefore: null,
+          reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
+    }
     validateAccountableApproval(values.claimLedger?.semantic_distinctness_review,
       "claim-ledger.json: semantic distinctness review", {errors, release, notBefore: null,
         reviewPolicy: reviewPolicy.value, reviewPolicyHash: reviewPolicy.sha256, bookDirectory});
@@ -1309,9 +1387,14 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
     validateApproval(values.bookProfile?.independent_approval, "book-profile.json: independent approval", {
       errors, release, differentFrom: leadIdentity, notBefore: generatedAt, expectedHashes,
     });
-    validateApproval(values.coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
-      errors, release, differentFrom: leadIdentity, notBefore: null,
-    });
+    if (values.coverageLedger?.aggregate_review?.method === "independent_agent_coverage_verification") {
+      validateAgentCoverageVerification(values.coverageLedger.aggregate_review,
+        "coverage-ledger.json: aggregate review", {errors, bookDirectory});
+    } else {
+      validateApproval(values.coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
+        errors, release, differentFrom: leadIdentity, notBefore: null,
+      });
+    }
     validateApproval(values.claimLedger?.semantic_distinctness_review, "claim-ledger.json: semantic distinctness review", {
       errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
     });
@@ -1476,7 +1559,8 @@ export function stageReleaseClosure(context) {
     findings.push(closureFinding("public-identity", "meta.json", null, detail));
   }
 
-  // decoder-realization: acceptance carries explicit human review provenance.
+  // decoder-realization: acceptance carries explicit legacy-human or current
+  // independent-agent provenance bound to the exact private evidence record.
   let acceptance = null;
   const reportPath = join(context.buildDirectory, "validation-report.json");
   if (existsSync(reportPath)) {
@@ -1486,17 +1570,20 @@ export function stageReleaseClosure(context) {
       acceptance = null;
     }
   }
-  const review = acceptance?.review;
   const realizationProblems = [];
-  if (review?.method !== "human_decoder_review") {
-    realizationProblems.push("acceptance must record method human_decoder_review");
-  }
-  if (!record(review?.reviewer) || !meaningful(review?.reviewer?.identity) || !meaningful(review?.reviewer?.role)) {
-    realizationProblems.push("acceptance must record a named reviewer with a role");
-  }
-  const reviewedAt = approvalTime(review?.reviewed_at);
-  if (reviewedAt === null || reviewedAt > Date.now()) {
-    realizationProblems.push("acceptance must record a valid non-future reviewed_at");
+  const verification = acceptance?.verification;
+  if (verification?.method === "independent_agent_decoder_verification") {
+    validateAgentDecoderVerification(verification, "acceptance", {
+      errors: realizationProblems, bookDirectory: context.bookDirectory,
+    });
+  } else {
+    const review = acceptance?.review;
+    if (review?.method !== "human_decoder_review") realizationProblems.push("acceptance requires legacy human review or independent agent verification");
+    if (!record(review?.reviewer) || !meaningful(review?.reviewer?.identity) || !meaningful(review?.reviewer?.role)) {
+      realizationProblems.push("legacy acceptance must record a named reviewer with a role");
+    }
+    const reviewedAt = approvalTime(review?.reviewed_at);
+    if (reviewedAt === null || reviewedAt > Date.now()) realizationProblems.push("legacy acceptance must record a valid non-future reviewed_at");
   }
   if (realizationProblems.length > 0) {
     const detail = `decoder-realization: ${realizationProblems.join("; ")}`;

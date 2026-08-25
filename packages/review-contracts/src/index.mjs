@@ -1,14 +1,19 @@
 import {createHash} from "node:crypto";
 import {basename} from "node:path";
 
-export const ACCOUNTABLE_REVIEW_MODE = "single_accountable_human_v1";
+export const LEGACY_ACCOUNTABLE_REVIEW_MODE = "single_accountable_human_v1";
+export const ACCOUNTABLE_REVIEW_MODE = "single_accountable_human_v2";
 
-export const ACCOUNTABLE_HUMAN_GATES = Object.freeze([
+export const LEGACY_ACCOUNTABLE_HUMAN_GATES = Object.freeze([
   "gap-accepted",
   "graph-approved",
   "decoder-accepted",
   "private-authoring-complete",
   "release-eligible",
+]);
+export const ACCOUNTABLE_HUMAN_GATES = Object.freeze([
+  "graph-approved",
+  "private-authoring-complete",
 ]);
 
 const FABRICATED_IDENTITY = /(?:\bai\b|codex|chatgpt|assistant|language model|default reviewer|unknown|pending)/iu;
@@ -51,7 +56,9 @@ export function sha256Hex(value) {
 export function validateReviewPolicy(value) {
   if (!record(value)) throw new Error("review policy must be a record");
   exactKeys(value, POLICY_KEYS, "review policy");
-  if (value.schema_version !== 1 || value.kind !== "review/policy" || value.mode !== ACCOUNTABLE_REVIEW_MODE) {
+  const legacy = value.schema_version === 1 && value.mode === LEGACY_ACCOUNTABLE_REVIEW_MODE;
+  const current = value.schema_version === 2 && value.mode === ACCOUNTABLE_REVIEW_MODE;
+  if ((!legacy && !current) || value.kind !== "review/policy") {
     throw new Error("review policy has an unsupported schema, kind, or mode");
   }
   if (!nonBlank(value.presentation_id) || !PRESENTATION_ID.test(value.presentation_id)) {
@@ -63,9 +70,10 @@ export function validateReviewPolicy(value) {
     || FABRICATED_IDENTITY.test(value.reviewer.identity) || FABRICATED_IDENTITY.test(value.reviewer.role)) {
     throw new Error("review policy requires a truthful human reviewer identity and role");
   }
-  if (!Array.isArray(value.scope) || value.scope.length !== ACCOUNTABLE_HUMAN_GATES.length
+  const expectedScope = legacy ? LEGACY_ACCOUNTABLE_HUMAN_GATES : ACCOUNTABLE_HUMAN_GATES;
+  if (!Array.isArray(value.scope) || value.scope.length !== expectedScope.length
     || new Set(value.scope).size !== value.scope.length
-    || [...value.scope].sort().some((gate, index) => gate !== [...ACCOUNTABLE_HUMAN_GATES].sort()[index])) {
+    || [...value.scope].sort().some((gate, index) => gate !== [...expectedScope].sort()[index])) {
     throw new Error("review policy scope must contain every accountable human gate exactly once");
   }
   if (!nonBlank(value.effective_at) || !Number.isFinite(Date.parse(value.effective_at))) {

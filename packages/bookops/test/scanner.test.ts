@@ -81,13 +81,16 @@ describe("gate catalog", () => {
     expect(validatorBundleFingerprint(repositoryRoot, GATE_CATALOG[0]!)).toMatch(/^[a-f0-9]{64}$/);
   });
 
-  it("marks acceptance-named gates as requiring current human evidence", () => {
+  it("separates human architecture gates from agent-verifiable evidence gates", () => {
     const byId = Object.fromEntries(GATE_CATALOG.map((gate) => [gate.gateId, gate]));
-    for (const id of ["gap-accepted", "graph-approved", "decoder-accepted", "private-authoring-complete"]) {
+    for (const id of ["graph-approved", "private-authoring-complete"]) {
       expect(byId[id]?.humanEvidenceRequired, id).toBe(true);
     }
-    for (const id of ["mapped", "sections-authored", "rendered"]) {
+    for (const id of ["mapped", "gap-accepted", "sections-authored", "rendered", "decoder-accepted", "release-eligible"]) {
       expect(byId[id]?.humanEvidenceRequired, id).toBe(false);
+    }
+    for (const id of ["gap-accepted", "decoder-accepted"]) {
+      expect(byId[id]?.agentVerificationRequired, id).toBe(true);
     }
   });
 });

@@ -54,6 +54,8 @@ describe("review gate adapters", () => {
       generated_at: "2026-08-25T00:00:00.000Z",
       remote_policy: "forbidden",
       public_preview_eligible: false,
+      human_decision_required: false,
+      agent_verification_required: true,
       material_questions: ["Does every source unit have adequate coverage?"],
       changed_artifacts: [],
       status: "ready",

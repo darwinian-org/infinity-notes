@@ -30,7 +30,7 @@ function fixture(): string {
 }
 
 describe("review session preparation", () => {
-  it("prepares the earliest pending human gate with the exact declared dossier", () => {
+  it("prepares the earliest pending agent-verification gate with the exact declared dossier", () => {
     const bookRoot = fixture();
     try {
       const prepared = prepareReviewSession({
@@ -48,6 +48,8 @@ describe("review session preparation", () => {
       expect(prepared.session.blockers).toEqual([]);
       expect(prepared.session.public_preview_eligible).toBe(false);
       expect(prepared.session.remote_policy).toBe("forbidden");
+      expect(prepared.session.human_decision_required).toBe(false);
+      expect(prepared.session.agent_verification_required).toBe(true);
     } finally { rmSync(bookRoot, {recursive: true, force: true}); }
   });
 
@@ -125,6 +127,8 @@ describe("review session preparation", () => {
       });
       expect(prepared.session.status).toBe("ready");
       expect(prepared.session.blockers).toEqual([]);
+      expect(prepared.session.human_decision_required).toBe(true);
+      expect(prepared.session.agent_verification_required).toBe(false);
       expect(prepared.packet).toMatchObject({schema_version: 2, expected_reviewer: reviewer});
     } finally { rmSync(bookRoot, {recursive: true, force: true}); }
   });

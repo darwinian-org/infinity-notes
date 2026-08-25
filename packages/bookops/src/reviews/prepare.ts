@@ -23,6 +23,8 @@ export interface ReviewSession {
   generated_at: string;
   remote_policy: "forbidden" | "public-safe-render-only";
   public_preview_eligible: boolean;
+  human_decision_required?: boolean;
+  agent_verification_required?: boolean;
   material_questions: string[];
   changed_artifacts: string[];
   status: "ready" | "blocked";
@@ -150,6 +152,8 @@ export function prepareReviewSession(input: PrepareReviewSessionInput): Prepared
     generated_at: input.generatedAt,
     remote_policy: adapter.remotePolicy,
     public_preview_eligible: previewEligible,
+    human_decision_required: adapter.decisionContract !== null,
+    agent_verification_required: gate.agentVerificationRequired,
     material_questions: [...adapter.materialQuestions],
     changed_artifacts: changedArtifacts,
     status: (blockers.length === 0 ? "ready" : "blocked") as "ready" | "blocked",

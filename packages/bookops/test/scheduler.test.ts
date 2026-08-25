@@ -175,7 +175,7 @@ describe("bounded prompts", () => {
     expect(rendered.join("\n")).toContain('derive-milestone.mjs "/private/library/examples/book-x"');
   });
 
-  it("permits deterministic render outputs but refuses to dispatch a human review gate", () => {
+  it("dispatches decoder verification as supporting input while retaining human architecture gates", () => {
     const rendered = {...assignment, targetMilestone: "rendered"};
     const report = {attempt_id: "attempt-1", epoch: 3, fencing_token_sha256: "a".repeat(64),
       milestone_claimed: "rendered", commands_run: [], files_changed: [
@@ -184,8 +184,35 @@ describe("bounded prompts", () => {
         "meta.json",
       ], blockers: []};
     expect(() => assertAuthoringReport(report, rendered)).not.toThrow();
-    expect(() => buildAuthorPrompt({...assignment, targetMilestone: "decoder-accepted"}, []))
+    const decoder = {...assignment, targetMilestone: "decoder-accepted"};
+    const verifierPrompt = buildAuthorPrompt(decoder, []);
+    expect(verifierPrompt).toContain("independently verifying");
+    expect(verifierPrompt).toContain("supporting, non-operative input");
+    expect(verifierPrompt).toContain("Allowed write paths: book-build/decoder-verification.json");
+    expect(verifierPrompt).toContain('"kind": "agent/decoder-verification"');
+    expect(verifierPrompt).toContain('"section_records_sha256"');
+    expect(verifierPrompt).toContain('definition, operation, source_grounding, boundaries, book_role');
+    expect(verifierPrompt).toContain('claim, reasoning, source_grounding, qualification, consequence, connections');
+    expect(() => assertAuthoringReport({...report, milestone_claimed: "decoder-accepted",
+      files_changed: ["book-build/decoder-verification.json"]}, decoder)).not.toThrow();
+    expect(() => assertAuthoringReport({...report, milestone_claimed: "rendered",
+      files_changed: ["book-build/decoder-verification.json"]}, decoder)).toThrow(/target milestone/i);
+    expect(() => assertAuthoringReport({...report, milestone_claimed: "rendered", files_changed: [],
+      blockers: ["Decoder verification found a material repair scope."]}, decoder)).not.toThrow();
+    expect(() => buildAuthorPrompt({...assignment, targetMilestone: "graph-approved"}, []))
       .toThrow(/human-gated/);
+  });
+
+  it("dispatches coverage verification with source read and proposal-only writes", () => {
+    const gap = {...assignment, targetMilestone: "gap-accepted"};
+    const prompt = buildAuthorPrompt(gap, []);
+    expect(prompt).toContain("independently verifying");
+    expect(prompt).toContain("Allowed read-only path: examples/book-x/book-build/source-private/");
+    expect(prompt).toContain("Allowed write paths: book-build/coverage-verification.json");
+    expect(prompt).toContain("cannot approve or apply canonical state");
+    expect(prompt).toContain('"kind": "agent/coverage-verification"');
+    expect(prompt).toContain('"source_manifest_sha256"');
+    expect(prompt).toContain('"coverage_ledger_sha256"');
   });
 
   it("rejects reports with source excerpts, cross-book paths, private-source writes, or unapproved outputs", () => {

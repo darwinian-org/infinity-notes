@@ -15,6 +15,7 @@ export interface GateDefinition {
   invalidationInputs: string[];
   checkpointRequired: boolean;
   humanEvidenceRequired: boolean;
+  agentVerificationRequired: boolean;
 }
 
 export const GATE_CATALOG: GateDefinition[] = [
@@ -32,6 +33,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     invalidationInputs: ["book-build/source-manifest.json", "book-build/source-unit-map.json"],
     checkpointRequired: false,
     humanEvidenceRequired: false,
+    agentVerificationRequired: false,
   },
   {
     gateId: "gap-accepted",
@@ -46,7 +48,8 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/coverage-ledger.json", "book-build/concept-inventory.json"],
     checkpointRequired: false,
-    humanEvidenceRequired: true,
+    humanEvidenceRequired: false,
+    agentVerificationRequired: true,
   },
   {
     gateId: "graph-approved",
@@ -66,6 +69,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     checkpointRequired: true,
     humanEvidenceRequired: true,
+    agentVerificationRequired: false,
   },
   {
     gateId: "sections-authored",
@@ -80,6 +84,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     invalidationInputs: ["book-build/sections", "book-build/chapters.json"],
     checkpointRequired: true,
     humanEvidenceRequired: false,
+    agentVerificationRequired: false,
   },
   {
     gateId: "rendered",
@@ -95,6 +100,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     invalidationInputs: ["notes"],
     checkpointRequired: false,
     humanEvidenceRequired: false,
+    agentVerificationRequired: false,
   },
   {
     gateId: "decoder-accepted",
@@ -107,7 +113,8 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/validation-report.json", "notes"],
     checkpointRequired: false,
-    humanEvidenceRequired: true,
+    humanEvidenceRequired: false,
+    agentVerificationRequired: true,
   },
   {
     gateId: "private-authoring-complete",
@@ -127,6 +134,7 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     checkpointRequired: true,
     humanEvidenceRequired: true,
+    agentVerificationRequired: false,
   },
   {
     gateId: "release-eligible",
@@ -140,7 +148,8 @@ export const GATE_CATALOG: GateDefinition[] = [
     ],
     invalidationInputs: ["book-build/quote-review.json", "meta.json"],
     checkpointRequired: true,
-    humanEvidenceRequired: true,
+    humanEvidenceRequired: false,
+    agentVerificationRequired: false,
   },
 ];
 

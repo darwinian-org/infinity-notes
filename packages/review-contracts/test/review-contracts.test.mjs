@@ -10,20 +10,31 @@ async function subject() {
 }
 
 const policy = {
-  schema_version: 1,
+  schema_version: 2,
   kind: "review/policy",
-  mode: "single_accountable_human_v1",
+  mode: "single_accountable_human_v2",
   presentation_id: "book-a",
   reviewer: {identity: "Human Reviewer", role: "accountable editor"},
-  scope: ["gap-accepted", "graph-approved", "decoder-accepted", "private-authoring-complete", "release-eligible"],
+  scope: ["graph-approved", "private-authoring-complete"],
   effective_at: "2026-08-25T00:00:00.000Z",
   authorization: {basis: "Owner-approved BookOps governance", reference: "conversation://review-policy"},
 };
 
+const legacyPolicy = {
+  ...policy,
+  schema_version: 1,
+  mode: "single_accountable_human_v1",
+  scope: ["gap-accepted", "graph-approved", "decoder-accepted", "private-authoring-complete", "release-eligible"],
+};
+
 test("canonical policy validation and hashing are deterministic", async () => {
-  const {validateReviewPolicy, reviewPolicySha256} = await subject();
+  const {ACCOUNTABLE_HUMAN_GATES, ACCOUNTABLE_REVIEW_MODE, validateReviewPolicy, reviewPolicySha256} = await subject();
+  assert.equal(ACCOUNTABLE_REVIEW_MODE, "single_accountable_human_v2");
+  assert.deepEqual(ACCOUNTABLE_HUMAN_GATES, ["graph-approved", "private-authoring-complete"]);
   assert.deepEqual(validateReviewPolicy(policy), policy);
+  assert.deepEqual(validateReviewPolicy(legacyPolicy), legacyPolicy);
   assert.match(reviewPolicySha256(policy), /^[a-f0-9]{64}$/u);
+  assert.notEqual(reviewPolicySha256(policy), reviewPolicySha256(legacyPolicy));
   assert.equal(reviewPolicySha256(policy), reviewPolicySha256({
     reviewer: policy.reviewer,
     mode: policy.mode,

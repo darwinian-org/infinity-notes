@@ -48,7 +48,8 @@ describe("accountable review policy classification", () => {
           reviewed_at: decision.reviewed_at, rationale: decision.rationale}}));
       const result = classifyReviewPolicy({bookRoot: root, presentationId: "book-a"});
       expect(result.state).toBe("eligible-anchored");
-      expect(result.policy).toMatchObject({mode: "single_accountable_human_v1", reviewer: decision.reviewer});
+      expect(result.policy).toMatchObject({schema_version: 2, mode: "single_accountable_human_v2",
+        scope: ["graph-approved", "private-authoring-complete"], reviewer: decision.reviewer});
       expect(result.policy_sha256).toMatch(/^[a-f0-9]{64}$/u);
       expect(result.policy_path).toBe(policyPath(result.policy_sha256!));
     } finally { rmSync(root, {recursive: true, force: true}); }

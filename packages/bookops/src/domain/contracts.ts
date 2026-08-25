@@ -491,6 +491,8 @@ export const REVIEW_SESSION: RecordContract = {
     generated_at: {type: "iso8601"},
     remote_policy: {type: "enum", values: ["forbidden", "public-safe-render-only"]},
     public_preview_eligible: {type: "boolean"},
+    human_decision_required: {type: "boolean", nullable: true},
+    agent_verification_required: {type: "boolean", nullable: true},
     material_questions: {type: "array", unique: true, items: {type: "nonblank"}},
     changed_artifacts: {type: "array", unique: true, items: {type: "relative-path"}},
     status: {type: "enum", values: ["ready", "blocked"]},

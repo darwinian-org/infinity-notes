@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {join, resolve} from "node:path";
 import {canonicalJson, reviewableCoreSha256, sha256Hex} from "@infinity-notes/review-contracts";
 import {classifyReviewPolicy, type ReviewPolicyState} from "./policy.ts";
-import {reviewPolicySha256, type ReviewPolicyV1} from "@infinity-notes/review-contracts";
+import {reviewPolicySha256, type ReviewPolicy} from "@infinity-notes/review-contracts";
 
 type JsonRecord = Record<string, any>;
 
@@ -48,6 +48,7 @@ function accountableApproval(value: JsonRecord | undefined, policySha256: string
 }
 
 function nextCoverage(value: JsonRecord, policySha256: string, anchorDecisionPath: string): JsonRecord {
+  if (value.aggregate_review?.method === "independent_agent_coverage_verification") return value;
   return {...value, schema_version: 2,
     units: (value.units ?? []).map((unit: JsonRecord) => ({...unit,
       review_status: unit.review_status === "independently_reviewed" ? "accountably_reviewed" : unit.review_status})),
@@ -84,7 +85,7 @@ export function planAccountablePolicyMigration({bookRoot, presentationId, policy
   anchorDecisionPath: proposedAnchorDecisionPath}: {
   bookRoot: string;
   presentationId: string;
-  policy?: ReviewPolicyV1;
+  policy?: ReviewPolicy;
   anchorDecisionPath?: string;
 }): AccountablePolicyMigrationPlan {
   const root = resolve(bookRoot);
@@ -110,7 +111,7 @@ export function planAccountablePolicyMigration({bookRoot, presentationId, policy
       classification.policy_sha256, classification.anchor_decision_path),
     "book-build/thread-skeleton.json": nextSkeleton(before["book-build/thread-skeleton.json"]!),
   };
-  const mutations = PATHS.map((path) => {
+  const mutations = PATHS.filter((path) => canonicalJson(before[path]) !== canonicalJson(nextRecords[path])).map((path) => {
     const beforeBytes = readFileSync(join(root, path));
     const afterBytes = `${canonicalJson(nextRecords[path])}\n`;
     return {path, before_sha256: sha256Hex(beforeBytes), after_sha256: sha256Hex(afterBytes),

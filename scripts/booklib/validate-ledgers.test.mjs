@@ -594,6 +594,50 @@ test("accepts a complete large-book release fixture", (t) => {
   assert.match(report.fingerprints.source_manifest_sha256, HASH);
 });
 
+test("accepts independent agent decoder verification without a human semantic signature", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, {recursive: true, force: true}));
+  const recordPath = join(f.build, "decoder-verification.json");
+  writeJson(recordPath, {schema_version: 1, kind: "agent/decoder-verification",
+    presentation_id: "synthetic-large-book", attempt_id: "attempt-decoder-1", epoch: 2,
+    verified_at: "2026-08-03T13:00:00.000Z"});
+  const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
+  delete report.decoder_acceptance.review;
+  report.decoder_acceptance.verification = {
+    method: "independent_agent_decoder_verification",
+    attempt_id: "attempt-decoder-1",
+    epoch: 2,
+    verified_at: "2026-08-03T13:00:00.000Z",
+    record_path: "book-build/decoder-verification.json",
+    record_sha256: sha256(readFileSync(recordPath)),
+  };
+  writeJson(f.validationReportPath, report);
+  const result = run(f.book);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("accepts independent agent coverage verification without creating human review evidence", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, {recursive: true, force: true}));
+  const recordPath = join(f.build, "coverage-verification.json");
+  writeJson(recordPath, {schema_version: 1, kind: "agent/coverage-verification",
+    presentation_id: "synthetic-large-book", attempt_id: "attempt-coverage-1", epoch: 1,
+    verified_at: "2026-08-03T11:30:00.000Z"});
+  const coverage = f.read("coverage-ledger.json");
+  coverage.schema_version = 2;
+  coverage.units = coverage.units.map((unit) => ({...unit, review_status: "agent_verified"}));
+  coverage.aggregate_review = {status: "approved", method: "independent_agent_coverage_verification",
+    verifier: {attempt_id: "attempt-coverage-1", epoch: 1}, verified_at: "2026-08-03T11:30:00.000Z",
+    rationale: "Every substantive source unit and its material coverage fields were independently verified.",
+    verification_record_path: "book-build/coverage-verification.json",
+    verification_record_sha256: sha256(readFileSync(recordPath))};
+  f.write("coverage-ledger.json", coverage);
+  f.refreshProfileBindings();
+  f.refreshHandoffFingerprint();
+  const result = run(f.book);
+  assert.equal(result.status, 0, result.stderr);
+});
+
 test("runtime validation executes the closed ledger schemas", (t) => {
   const cases = [
     ["unknown top-level ledger field", (f) => {
@@ -660,11 +704,11 @@ test("release closure gates reject unauthorized, unevidenced, or misbound releas
     ["public identity drift", (f) => {
       writeFileSync(join(f.book, "meta.json"), json({ id: "synthetic-large-book", title: "A Different Title" }));
     }, /public-identity: root meta\.json identity does not match/i],
-    ["acceptance without human decoder provenance", (f) => {
+    ["acceptance without decoder verification provenance", (f) => {
       const report = JSON.parse(readFileSync(f.validationReportPath, "utf8"));
       delete report.decoder_acceptance.review;
       writeJson(f.validationReportPath, report);
-    }, /decoder-realization: acceptance must record method human_decoder_review/i],
+    }, /decoder-realization: acceptance requires legacy human review or independent agent verification/i],
   ];
   for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
 });

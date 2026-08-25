@@ -21,6 +21,10 @@ export function boundedHerdrAgentName(value: string): string {
   return `${prefix}-${digest}`;
 }
 
+export function assignmentAgentName(presentationId: string, targetMilestone: string, attemptId: string): string {
+  return boundedHerdrAgentName(`${presentationId}-${targetMilestone}-${attemptId}`);
+}
+
 function responsePaneId(raw: string): string {
   const parsed = JSON.parse(raw) as {result?: {pane_id?: string; pane?: {pane_id?: string}}};
   const paneId = parsed.result?.pane_id ?? parsed.result?.pane?.pane_id;

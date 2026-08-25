@@ -103,6 +103,29 @@
         "review_record_path": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] }
       }
     },
+    "agentVerifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_id", "epoch"],
+      "properties": {
+        "attempt_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,191}$"},
+        "epoch": {"type": "integer", "minimum": 1}
+      }
+    },
+    "agentCoverageVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "verifier", "verified_at", "rationale", "verification_record_path", "verification_record_sha256"],
+      "properties": {
+        "status": {"const": "approved"},
+        "method": {"const": "independent_agent_coverage_verification"},
+        "verifier": {"$ref": "#/$defs/agentVerifier"},
+        "verified_at": {"type": "string", "format": "date-time"},
+        "rationale": {"$ref": "#/$defs/nonBlank"},
+        "verification_record_path": {"const": "book-build/coverage-verification.json"},
+        "verification_record_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
     "accountableArtifactApproval": {
       "type": "object",
       "additionalProperties": false,
@@ -489,11 +512,14 @@
                     }
                   },
                   "gaps": { "$ref": "#/$defs/stringList" },
-                  "review_status": { "enum": ["candidate", "mapped", "accountably_reviewed"] }
+                  "review_status": { "enum": ["candidate", "mapped", "accountably_reviewed", "agent_verified"] }
                 }
               }
             },
-            "aggregate_review": { "$ref": "#/$defs/accountableApproval" }
+            "aggregate_review": {"oneOf": [
+              { "$ref": "#/$defs/accountableApproval" },
+              { "$ref": "#/$defs/agentCoverageVerification" }
+            ]}
           }
         }
       ]
