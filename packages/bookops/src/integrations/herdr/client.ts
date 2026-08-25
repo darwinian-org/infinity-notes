@@ -84,6 +84,9 @@ export function herdrClient(executor: HerdrExecutor, env: NodeJS.ProcessEnv) {
       return this.snapshot().panes.find((pane) =>
         pane.session_id === sessionId && pane.pane_id === paneId);
     },
+    findPaneById(paneId: string) {
+      return this.snapshot().panes.find((pane) => pane.pane_id === paneId);
+    },
     sendKeys(paneId: string, text: string): void {
       control("send-keys");
       executor.sendKeys(paneId, text);

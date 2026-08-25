@@ -76,6 +76,17 @@ describe("herdr client", () => {
     online.newPane("bookops-canary", ["codex"]);
     expect(records).toEqual(["keys:pane-1:hello", "pane:bookops-canary:codex"]);
   });
+
+  it("finds a reviewed parent pane by globally unique pane ID without conflating server and workspace identity", () => {
+    const raw = JSON.stringify({id: "snapshot", result: {snapshot: {
+      version: "0.8.0", protocol: 19, schema: 1,
+      panes: [{workspace_id: "w1", pane_id: "w1:p1", terminal_id: "term-1",
+        agent_status: "unknown", state_change_sequence: 0, revision: 0, pid: 4321}],
+    }}});
+    const client = herdrClient(fakeExecutor(raw), {});
+    expect(client.findPaneById("w1:p1")).toMatchObject({session_id: "w1", pane_id: "w1:p1"});
+    expect(client.findPane("i332-bookops", "w1:p1")).toBeUndefined();
+  });
 });
 
 describe("pane identity", () => {

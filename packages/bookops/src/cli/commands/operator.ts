@@ -431,7 +431,7 @@ const statusCommands: BookOpsCommand[] = [
       }
       const inspector = osProcessInspector();
       const client = herdrClient(shellHerdrExecutor({cwd: context.repositoryRoot, sessionName}), process.env);
-      if (!client.findPane(sessionName, parentPane)) {
+      if (!client.findPaneById(parentPane)) {
         throw new Error(`reviewed parent pane is absent from the named HerdR session: ${parentPane}`);
       }
       const effects = createCoordinatorEffects({runtimeRoot: context.runtimeRoot, batchId,
@@ -453,7 +453,7 @@ const statusCommands: BookOpsCommand[] = [
           for (let index = 0; index < assignments.length; index += 1) {
             const assignment = assignments[index]!;
             const paneId = dispatched[index]!.paneId;
-            const pane = client.findPane(sessionName, paneId);
+            const pane = client.findPaneById(paneId);
             if (!pane) throw new Error(`dispatched HerdR pane is absent from the reviewed session snapshot: ${paneId}`);
             const identity = composePaneIdentity(pane, {processStart: macProcessStartEpoch});
             if (!identity) throw new Error(`dispatched HerdR pane has no exact live process identity: ${paneId}`);
