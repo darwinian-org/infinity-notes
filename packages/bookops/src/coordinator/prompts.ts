@@ -33,10 +33,12 @@ function assignmentOutputs(targetMilestone: string): string[] {
     case "mapped": return ["book-build/source-unit-map.json", "book-build/coverage-ledger.json"];
     case "sections-authored": return ["book-build/sections/"];
     case "rendered": return [
+      "book-build/sections/",
       "book-build/book-config.json",
       "book-build/quote-review.json",
       "book-build/validation-report.json",
       "notes/",
+      "images/",
       "meta.json",
     ];
     default: return [
@@ -61,6 +63,7 @@ export function canonicalCommandsForAssignment(canonicalRoot: string, targetMile
   ];
   if (targetMilestone === "rendered") return [
     `node scripts/booklib/render-notes.mjs ${root}`,
+    `node scripts/booklib/validate-ledgers.mjs --book ${root} --through rendered`,
     `node scripts/booklib/derive-milestone.mjs ${root}`,
   ];
   return [
