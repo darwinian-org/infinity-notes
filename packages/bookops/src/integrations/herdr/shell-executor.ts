@@ -1,5 +1,6 @@
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
+import {isAbsolute} from "node:path";
 import {assertReviewedNamedSession} from "./identity.ts";
 import type {HerdrExecutor} from "./client.ts";
 
@@ -43,11 +44,15 @@ export function shellHerdrExecutor({run, sleep = defaultSleep, cwd, sessionName}
       assertReviewedNamedSession(sessionName, parentPaneId);
       const requestedName = command[0];
       if (!requestedName) throw new Error("HerdR agent dispatch requires an explicit reviewed agent name");
+      const writableRoot = command[1];
+      if (!writableRoot || !isAbsolute(writableRoot)) {
+        throw new Error("HerdR agent dispatch requires an absolute reviewed writable root");
+      }
       const name = boundedHerdrAgentName(requestedName);
       const paneId = responsePaneId(execute([...prefix, "pane", "split", "--pane", parentPaneId,
         "--direction", "right", "--cwd", cwd, "--no-focus"]));
       const startArgs = [...prefix, "agent", "start", name, "--kind", "codex", "--pane", paneId,
-        "--", "--ask-for-approval", "never"];
+        "--", "--ask-for-approval", "never", "--add-dir", writableRoot];
       for (let attempt = 0; ; attempt += 1) {
         try {
           execute(startArgs);
@@ -66,12 +71,12 @@ export function dispatchHerdrAssignments({client, reviewedSessionName, parentPan
   client: {newPane(parent: string, command: string[]): string; sendKeys(pane: string, text: string): void};
   reviewedSessionName: string;
   parentPaneId: string;
-  assignments: Array<{name: string; prompt: string}>;
+  assignments: Array<{name: string; prompt: string; writableRoot: string}>;
 }): Array<{name: string; paneId: string}> {
   assertReviewedNamedSession(reviewedSessionName, parentPaneId);
   const dispatched: Array<{name: string; paneId: string}> = [];
   for (const assignment of assignments) {
-    const paneId = client.newPane(parentPaneId, [assignment.name]);
+    const paneId = client.newPane(parentPaneId, [assignment.name, assignment.writableRoot]);
     client.sendKeys(paneId, assignment.prompt);
     dispatched.push({name: assignment.name, paneId});
   }

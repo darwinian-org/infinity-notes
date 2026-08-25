@@ -443,7 +443,7 @@ const statusCommands: BookOpsCommand[] = [
             const lease = showLease(context.runtimeRoot, assignment.resource_id)!;
             const canonicalRoot = workspaceRoots.get(assignment.presentation_id);
             if (!canonicalRoot) throw new Error(`canonical workspace is absent from the current fleet scan: ${assignment.presentation_id}`);
-            return {name: `${assignment.presentation_id}-${assignment.target_milestone}`,
+            return {name: `${assignment.presentation_id}-${assignment.target_milestone}`, writableRoot: canonicalRoot,
               prompt: buildAuthorPrompt({presentationId: assignment.presentation_id,
                 canonicalRoot, targetMilestone: assignment.target_milestone,
                 attemptId: assignment.attempt_id, epoch: assignment.epoch,

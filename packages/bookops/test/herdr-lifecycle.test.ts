@@ -57,11 +57,11 @@ describe("lifecycle with a fake executor", () => {
     const executor = shellHerdrExecutor({run, cwd: "/repo", sessionName: "bookops-i332"});
     const client = herdrClient(executor, {HERDR_ENV: "1"});
     const dispatched = dispatchHerdrAssignments({client, reviewedSessionName: "bookops-i332", parentPaneId: "w1:p1",
-      assignments: [{name: "book-a-map", prompt: "Map book-a"}]});
+      assignments: [{name: "book-a-map", prompt: "Map book-a", writableRoot: "/private/library/examples/book-a"}]});
     expect(dispatched).toEqual([{name: "book-a-map", paneId: "w1:p2"}]);
     expect(calls).toEqual([
       ["--session", "bookops-i332", "pane", "split", "--pane", "w1:p1", "--direction", "right", "--cwd", "/repo", "--no-focus"],
-      ["--session", "bookops-i332", "agent", "start", "book-a-map", "--kind", "codex", "--pane", "w1:p2", "--", "--ask-for-approval", "never"],
+      ["--session", "bookops-i332", "agent", "start", "book-a-map", "--kind", "codex", "--pane", "w1:p2", "--", "--ask-for-approval", "never", "--add-dir", "/private/library/examples/book-a"],
       ["--session", "bookops-i332", "agent", "prompt", "w1:p2", "Map book-a"],
     ]);
   });
@@ -82,7 +82,7 @@ describe("lifecycle with a fake executor", () => {
     };
     const executor = shellHerdrExecutor({run, sleep: (milliseconds) => waits.push(milliseconds),
       cwd: "/repo", sessionName: "bookops-i332"});
-    expect(executor.newPane("w1:p1", ["the-communist-manifesto-sections-authored"]))
+    expect(executor.newPane("w1:p1", ["the-communist-manifesto-sections-authored", "/private/library/examples/book-a"]))
       .toBe("w1:p2");
     expect(starts).toBe(2);
     expect(waits).toEqual([50]);
