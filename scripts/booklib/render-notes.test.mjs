@@ -448,9 +448,13 @@ function assertOldGeneration(f) {
 }
 
 function temporaryResidue(f) {
-  return readdirSync(f.root).filter((entry) =>
-    entry.startsWith(".book-booklib-") || entry.startsWith(".book-rewrite-backup-")
+  const bookResidue = readdirSync(f.book).filter((entry) =>
+    entry.startsWith(".booklib-stage-") || entry.startsWith(".book-rewrite-backup-")
   );
+  const buildResidue = readdirSync(join(f.book, "book-build"))
+    .filter((entry) => entry.startsWith(".booklib-sections-"))
+    .map((entry) => `book-build/${entry}`);
+  return [...bookResidue, ...buildResidue];
 }
 
 test("report staging failure leaves the prior generation untouched without residue", (t) => {
@@ -522,7 +526,7 @@ test("report rollback failure preserves the recovery backup and reports its path
   );
   assert.equal(backups.length, 1);
   assert.equal(
-    readFileSync(join(f.root, backups[0], "validation-report.json"), "utf8"),
+    readFileSync(join(f.book, backups[0], "validation-report.json"), "utf8"),
     "old report\n",
   );
 });

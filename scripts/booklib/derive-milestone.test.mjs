@@ -7,7 +7,12 @@ import test from "node:test";
 import { deriveMilestone } from "./derive-milestone.mjs";
 import { renderNotes } from "./render-notes.mjs";
 import { notesInventoryHash } from "./validate-ledgers.mjs";
-import {ACCOUNTABLE_HUMAN_GATES, reviewableCoreSha256, reviewPolicySha256} from "../../packages/review-contracts/src/index.mjs";
+import {
+  ACCOUNTABLE_HUMAN_GATES,
+  ACCOUNTABLE_REVIEW_MODE,
+  reviewableCoreSha256,
+  reviewPolicySha256,
+} from "../../packages/review-contracts/src/index.mjs";
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const normalizedQuote = (value) => value.replace(/\r\n?/g, "\n").replace(/\s+/gu, " ").trim();
@@ -608,12 +613,12 @@ test("a complete book derives every milestone up to release-eligible", () => {
   }
 });
 
-test("one accountable human can satisfy every v2 editorial gate while another reviewer is rejected", () => {
+test("agents verify editorial evidence while one accountable human owns every v2 architecture gate", () => {
   const fixture = buildMilestoneBook();
   try {
     fixture.buildAll();
     const reviewerRecord = {identity: "Human Reviewer", role: "accountable editor"};
-    const policy = {schema_version: 1, kind: "review/policy", mode: "single_accountable_human_v1",
+    const policy = {schema_version: 2, kind: "review/policy", mode: ACCOUNTABLE_REVIEW_MODE,
       presentation_id: "milestone-book", reviewer: reviewerRecord, scope: [...ACCOUNTABLE_HUMAN_GATES],
       effective_at: "2026-08-01T11:30:00.000Z",
       authorization: {basis: "Owner-approved BookOps governance", reference: "architecture://I332-AHR-A1/v1.0"}};
@@ -622,22 +627,25 @@ test("one accountable human can satisfy every v2 editorial gate while another re
     mkdirSync(policyDir, {recursive: true});
     writeFileSync(join(policyDir, `${policySha}.json`), json(policy));
     const graphDecisionPath = "book-build/reviews/graph-approved-aaaaaaaaaaaaaaaa.json";
-    const gapDecisionPath = "book-build/reviews/gap-accepted-bbbbbbbbbbbbbbbb.json";
     writeFileSync(join(fixture.book, graphDecisionPath), json({schema_version: 1, kind: "review/decision",
       packet_id: "a".repeat(64), status: "approved", reviewer: reviewerRecord,
       reviewed_at: "2026-08-01T12:00:00.000Z",
       rationale: "I reviewed every claim, distinction, graph edge, exception, and qualification in the exact dossier.", scores: []}));
-    writeFileSync(join(fixture.book, gapDecisionPath), json({schema_version: 1, kind: "review/decision",
-      packet_id: "b".repeat(64), status: "approved", reviewer: reviewerRecord,
-      reviewed_at: "2026-08-01T11:45:00.000Z",
-      rationale: "I reviewed every mapped unit, exclusion, qualification, and material gap in the exact dossier.", scores: []}));
     const accountable = (approval, reviewPath = graphDecisionPath) => ({...approval, reviewer: reviewerRecord,
       method: "human_accountable_review", review_policy_sha256: policySha, review_record_path: reviewPath});
 
     const coverage = JSON.parse(readFileSync(join(fixture.build, "coverage-ledger.json"), "utf8"));
+    const coverageRecordPath = join(fixture.build, "coverage-verification.json");
+    writeFileSync(coverageRecordPath, json({schema_version: 1, kind: "agent/coverage-verification",
+      presentation_id: "milestone-book", attempt_id: "attempt-coverage-1", epoch: 1,
+      verified_at: "2026-08-01T11:45:00.000Z"}));
     coverage.schema_version = 2;
-    coverage.units = coverage.units.map((unit) => ({...unit, review_status: "accountably_reviewed"}));
-    coverage.aggregate_review = accountable(coverage.aggregate_review, gapDecisionPath);
+    coverage.units = coverage.units.map((unit) => ({...unit, review_status: "agent_verified"}));
+    coverage.aggregate_review = {status: "approved", method: "independent_agent_coverage_verification",
+      verifier: {attempt_id: "attempt-coverage-1", epoch: 1}, verified_at: "2026-08-01T11:45:00.000Z",
+      rationale: "Every source unit and its material coverage fields were independently verified.",
+      verification_record_path: "book-build/coverage-verification.json",
+      verification_record_sha256: sha256(readFileSync(coverageRecordPath))};
     writeFileSync(join(fixture.build, "coverage-ledger.json"), json(coverage));
 
     const claims = JSON.parse(readFileSync(join(fixture.build, "claim-ledger.json"), "utf8"));
@@ -672,7 +680,16 @@ test("one accountable human can satisfy every v2 editorial gate while another re
     writeFileSync(join(fixture.build, "book-profile.json"), json(profile));
 
     const validationReport = JSON.parse(readFileSync(join(fixture.build, "validation-report.json"), "utf8"));
-    validationReport.decoder_acceptance.review.reviewer = reviewerRecord;
+    const decoderRecordPath = join(fixture.build, "decoder-verification.json");
+    writeFileSync(decoderRecordPath, json({schema_version: 1, kind: "agent/decoder-verification",
+      presentation_id: "milestone-book", attempt_id: "attempt-decoder-1", epoch: 2,
+      verified_at: "2026-08-01T13:00:00.000Z"}));
+    delete validationReport.decoder_acceptance.review;
+    validationReport.decoder_acceptance.verification = {
+      method: "independent_agent_decoder_verification", attempt_id: "attempt-decoder-1", epoch: 2,
+      verified_at: "2026-08-01T13:00:00.000Z", record_path: "book-build/decoder-verification.json",
+      record_sha256: sha256(readFileSync(decoderRecordPath)),
+    };
     writeFileSync(join(fixture.build, "validation-report.json"), json(validationReport));
     const bookConfig = JSON.parse(readFileSync(join(fixture.build, "book-config.json"), "utf8"));
     bookConfig.welcome.semantic_distinctness_review.reviewer = reviewerRecord;
@@ -680,11 +697,11 @@ test("one accountable human can satisfy every v2 editorial gate while another re
     const result = deriveMilestone({book: fixture.book});
     assert.equal(result.milestone, "private-authoring-complete", JSON.stringify(result.firstBlocker, null, 2));
 
-    validationReport.decoder_acceptance.review.reviewer = {identity: "Another Human", role: "decoder reviewer"};
-    writeFileSync(join(fixture.build, "validation-report.json"), json(validationReport));
+    bookConfig.welcome.semantic_distinctness_review.reviewer = {identity: "Another Human", role: "accountable editor"};
+    writeFileSync(join(fixture.build, "book-config.json"), json(bookConfig));
     const rejected = deriveMilestone({book: fixture.book});
-    assert.equal(rejected.milestone, "rendered");
-    assert.equal(rejected.firstBlocker?.milestone, "decoder-accepted");
+    assert.equal(rejected.milestone, "decoder-accepted");
+    assert.equal(rejected.firstBlocker?.milestone, "private-authoring-complete");
     assert.match(rejected.firstBlocker.errors.join("\n"), /designated accountable human/i);
   } finally {
     rmSync(fixture.root, {recursive: true, force: true});

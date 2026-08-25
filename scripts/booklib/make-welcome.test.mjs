@@ -17,7 +17,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import {ACCOUNTABLE_HUMAN_GATES, reviewPolicySha256} from "../../packages/review-contracts/src/index.mjs";
+import {
+  ACCOUNTABLE_HUMAN_GATES,
+  ACCOUNTABLE_REVIEW_MODE,
+  reviewPolicySha256,
+} from "../../packages/review-contracts/src/index.mjs";
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
@@ -528,8 +532,8 @@ test("accountable-v2 Welcome review must use the designated policy human", async
       identity: reviewerIdentity, role: "accountable editor",
     };
     writeJson(join(book, "book-build", "book-config.json"), config);
-    const policy = {schema_version: 1, kind: "review/policy",
-      mode: "single_accountable_human_v1", presentation_id: "example",
+    const policy = {schema_version: 2, kind: "review/policy",
+      mode: ACCOUNTABLE_REVIEW_MODE, presentation_id: "example",
       reviewer: {identity: "Human Reviewer", role: "accountable editor"},
       scope: [...ACCOUNTABLE_HUMAN_GATES], effective_at: "2026-08-03T00:00:00.000Z",
       authorization: {basis: "Owner-approved BookOps governance", reference: "architecture://I332-AHR-A1/v1.0"}};
