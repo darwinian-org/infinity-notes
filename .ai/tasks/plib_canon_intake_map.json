@@ -1,0 +1,452 @@
+{
+ "attestation": {
+  "evidence_basis": "documented_lawful_copy_user_or_organization_attestation",
+  "evidence_reference": "conversation://2026-08-21/plib-canon-private-processing-approval",
+  "reviewer": {
+   "identity": "project owner",
+   "role": "lawful copy holder and private-processing authorizer"
+  },
+  "confirmed_at": "2026-08-21",
+  "expires_at": "2027-08-21",
+  "constraints": [
+   "Private processing only for this exact copy within Infinity Notes; redistribution is prohibited."
+  ]
+ },
+ "books": [
+  {
+   "book_id": "republic",
+   "plib_slug": "plato-republic",
+   "title": "Republic",
+   "authors": [
+    "Plato"
+   ],
+   "found_title": "The Republic of Plato",
+   "year": "",
+   "publisher": "",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/plato-republic.epub",
+   "ext": "epub",
+   "bytes": 560867
+  },
+  {
+   "book_id": "politics",
+   "plib_slug": "aristotle-politics",
+   "title": "Politics",
+   "authors": [
+    "Aristotle"
+   ],
+   "found_title": "Aristotle\u2019s \"Politics\"",
+   "year": "2013",
+   "publisher": "University Of Chicago Press",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/aristotle-politics.epub",
+   "ext": "epub",
+   "bytes": 2019563
+  },
+  {
+   "book_id": "on-the-republic",
+   "plib_slug": "cicero-on-the-republic",
+   "title": "On the Republic",
+   "authors": [
+    "Cicero"
+   ],
+   "found_title": "On the Republic and \"On the Laws\"",
+   "year": "2013",
+   "publisher": "Lightning Source Inc. (Tier 3)",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/cicero-on-the-republic.epub",
+   "ext": "epub",
+   "bytes": 343981
+  },
+  {
+   "book_id": "the-city-of-god",
+   "plib_slug": "augustine-the-city-of-god",
+   "title": "The City of God",
+   "authors": [
+    "Augustine"
+   ],
+   "found_title": "The city of God",
+   "year": "2000",
+   "publisher": "Modern Library",
+   "language": "English;Latin",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/augustine-the-city-of-god.epub",
+   "ext": "epub",
+   "bytes": 3214411
+  },
+  {
+   "book_id": "the-prince",
+   "plib_slug": "machiavelli-the-prince",
+   "title": "The Prince",
+   "authors": [
+    "Niccol\u00f2 Machiavelli"
+   ],
+   "found_title": "The Prince",
+   "year": "1513",
+   "publisher": "Feedbooks",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/machiavelli-the-prince.epub",
+   "ext": "epub",
+   "bytes": 871029
+  },
+  {
+   "book_id": "discourses-on-livy",
+   "plib_slug": "machiavelli-discourses-on-livy",
+   "title": "Discourses on Livy",
+   "authors": [
+    "Niccol\u00f2 Machiavelli"
+   ],
+   "found_title": "Discourses on Livy",
+   "year": "1998",
+   "publisher": "University of Chicago Press",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/machiavelli-discourses-on-livy.epub",
+   "ext": "epub",
+   "bytes": 2619155
+  },
+  {
+   "book_id": "leviathan",
+   "plib_slug": "hobbes-leviathan",
+   "title": "Leviathan",
+   "authors": [
+    "Thomas Hobbes"
+   ],
+   "found_title": "Leviathan 1,2,3",
+   "year": "1993",
+   "publisher": "Yap\u0131 Kredi Yay\u0131nlar\u0131",
+   "language": "en",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/hobbes-leviathan.pdf",
+   "ext": "pdf",
+   "bytes": 15182522
+  },
+  {
+   "book_id": "two-treatises-of-government",
+   "plib_slug": "locke-two-treatises-of-government",
+   "title": "Two Treatises of Government",
+   "authors": [
+    "John Locke"
+   ],
+   "found_title": "Two treatises of government",
+   "year": "",
+   "publisher": "for Whitmore and Fenn, and C. Brown",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/locke-two-treatises-of-government.epub",
+   "ext": "epub",
+   "bytes": 452718
+  },
+  {
+   "book_id": "the-spirit-of-the-laws",
+   "plib_slug": "montesquieu-the-spirit-of-the-laws",
+   "title": "The Spirit of the Laws",
+   "authors": [
+    "Montesquieu"
+   ],
+   "found_title": "The Spirit of the Laws",
+   "year": "",
+   "publisher": "",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/montesquieu-the-spirit-of-the-laws.epub",
+   "ext": "epub",
+   "bytes": 959728
+  },
+  {
+   "book_id": "republicanism",
+   "plib_slug": "pettit-republicanism-a-theory-of-freedom-and",
+   "title": "Republicanism: A Theory of Freedom and Government",
+   "authors": [
+    "Philip Pettit"
+   ],
+   "found_title": "Republicanism: A Theory of Freedom and Government",
+   "year": "2000",
+   "publisher": "Oxford University Press, USA",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/pettit-republicanism-a-theory-of-freedom-and.pdf",
+   "ext": "pdf",
+   "bytes": 19247183
+  },
+  {
+   "book_id": "the-social-contract",
+   "plib_slug": "rousseau-the-social-contract",
+   "title": "The Social Contract",
+   "authors": [
+    "Jean-Jacques Rousseau"
+   ],
+   "found_title": "On the Social Contract",
+   "year": "2019;2018",
+   "publisher": "Hackett Publishing Company, Incorporated",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/rousseau-the-social-contract.epub",
+   "ext": "epub",
+   "bytes": 757808
+  },
+  {
+   "book_id": "discourse-on-the-origin-of-inequality",
+   "plib_slug": "rousseau-discourse-on-the-origin-of-inequality",
+   "title": "Discourse on the Origin of Inequality",
+   "authors": [
+    "Jean-Jacques Rousseau"
+   ],
+   "found_title": "Discourse on the Origin of Inequality",
+   "year": "2009 Apr",
+   "publisher": "OUP Oxford",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/rousseau-discourse-on-the-origin-of-inequality.epub",
+   "ext": "epub",
+   "bytes": 759867
+  },
+  {
+   "book_id": "the-federalist-papers",
+   "plib_slug": "hamilton-the-federalist-papers",
+   "title": "The Federalist Papers",
+   "authors": [
+    "Hamilton, Madison, Jay"
+   ],
+   "found_title": "",
+   "year": "",
+   "publisher": "",
+   "language": "en",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/hamilton-the-federalist-papers.epub",
+   "ext": "epub",
+   "bytes": 2297596
+  },
+  {
+   "book_id": "democracy-in-america",
+   "plib_slug": "tocqueville-democracy-in-america",
+   "title": "Democracy in America",
+   "authors": [
+    "Alexis de Tocqueville"
+   ],
+   "found_title": "Democracy in America",
+   "year": "2017",
+   "publisher": "Dover Publications",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/tocqueville-democracy-in-america.epub",
+   "ext": "epub",
+   "bytes": 17526900
+  },
+  {
+   "book_id": "reflections-on-the-revolution-in-france",
+   "plib_slug": "burke-reflections-on-the-revolution-in-france",
+   "title": "Reflections on the Revolution in France",
+   "authors": [
+    "Edmund Burke"
+   ],
+   "found_title": "Reflections on the Revolution in France",
+   "year": "2004",
+   "publisher": "Penguin Books Ltd",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/burke-reflections-on-the-revolution-in-france.epub",
+   "ext": "epub",
+   "bytes": 2075590
+  },
+  {
+   "book_id": "on-liberty",
+   "plib_slug": "mill-on-liberty",
+   "title": "On Liberty",
+   "authors": [
+    "John Stuart Mill"
+   ],
+   "found_title": "On Liberty",
+   "year": "2017",
+   "publisher": "Standard Ebooks",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/mill-on-liberty.epub",
+   "ext": "epub",
+   "bytes": 810929
+  },
+  {
+   "book_id": "the-communist-manifesto",
+   "plib_slug": "engels-the-communist-manifesto",
+   "title": "The Communist Manifesto",
+   "authors": [
+    "Karl Marx and Friedrich Engels"
+   ],
+   "found_title": "The Communist Manifesto",
+   "year": "2004",
+   "publisher": "Bantam Classic",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/engels-the-communist-manifesto.epub",
+   "ext": "epub",
+   "bytes": 234510
+  },
+  {
+   "book_id": "capital-volume-i",
+   "plib_slug": "engels-capital-volume-i",
+   "title": "Capital, Volume I",
+   "authors": [
+    "Karl Marx and Friedrich Engels"
+   ],
+   "found_title": "Marx-Engels Collected Works,Volume 35 - Marx: Capital I",
+   "year": "1996",
+   "publisher": "",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/engels-capital-volume-i.pdf",
+   "ext": "pdf",
+   "bytes": 17364417
+  },
+  {
+   "book_id": "state-and-revolution",
+   "plib_slug": "lenin-state-and-revolution",
+   "title": "State and Revolution",
+   "authors": [
+    "Vladimir Lenin"
+   ],
+   "found_title": "State and revolution",
+   "year": "2015,1906",
+   "publisher": "Haymarket Books",
+   "language": "English;Russian",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/lenin-state-and-revolution.epub",
+   "ext": "epub",
+   "bytes": 412104
+  },
+  {
+   "book_id": "the-constitution-of-liberty",
+   "plib_slug": "hayek-the-constitution-of-liberty",
+   "title": "The Constitution of Liberty",
+   "authors": [
+    "Friedrich Hayek"
+   ],
+   "found_title": "The Constitution of Liberty",
+   "year": "",
+   "publisher": "University of Chicago Press",
+   "language": "en",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/hayek-the-constitution-of-liberty.epub",
+   "ext": "epub",
+   "bytes": 912475
+  },
+  {
+   "book_id": "anarchy-state-and-utopia",
+   "plib_slug": "nozick-anarchy-state-and-utopia",
+   "title": "Anarchy, State, and Utopia",
+   "authors": [
+    "Robert Nozick"
+   ],
+   "found_title": "Anarchy, State, and Utopia",
+   "year": "2013",
+   "publisher": "Basic Books",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/nozick-anarchy-state-and-utopia.epub",
+   "ext": "epub",
+   "bytes": 756856
+  },
+  {
+   "book_id": "a-theory-of-justice",
+   "plib_slug": "rawls-a-theory-of-justice",
+   "title": "A Theory of Justice",
+   "authors": [
+    "John Rawls"
+   ],
+   "found_title": "A theory of justice",
+   "year": "1999",
+   "publisher": "Belknap Press of Harvard University Press",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/rawls-a-theory-of-justice.pdf",
+   "ext": "pdf",
+   "bytes": 7980257
+  },
+  {
+   "book_id": "after-virtue",
+   "plib_slug": "macintyre-after-virtue",
+   "title": "After Virtue",
+   "authors": [
+    "Alasdair MacIntyre"
+   ],
+   "found_title": "After Virtue",
+   "year": "",
+   "publisher": "Bloomsbury Publishing",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/macintyre-after-virtue.epub",
+   "ext": "epub",
+   "bytes": 1266971
+  },
+  {
+   "book_id": "between-facts-and-norms",
+   "plib_slug": "habermas-between-facts-and-norms",
+   "title": "Between Facts and Norms",
+   "authors": [
+    "J\u00fcrgen Habermas"
+   ],
+   "found_title": "Between Facts and Norms: Contributions to a Discourse Theory of Law and Democracy",
+   "year": "1996",
+   "publisher": "MIT Press",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/habermas-between-facts-and-norms.pdf",
+   "ext": "pdf",
+   "bytes": 5712799
+  },
+  {
+   "book_id": "on-the-genealogy-of-morality",
+   "plib_slug": "nietzsche-on-the-genealogy-of-morality",
+   "title": "On the Genealogy of Morality",
+   "authors": [
+    "Friedrich Nietzsche"
+   ],
+   "found_title": "On the genealogy of morality: a polemic",
+   "year": "2009;2011",
+   "publisher": "Hackett Publishing Company, Inc.",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/nietzsche-on-the-genealogy-of-morality.epub",
+   "ext": "epub",
+   "bytes": 922652
+  },
+  {
+   "book_id": "politics-as-a-vocation",
+   "plib_slug": "weber-politics-as-a-vocation",
+   "title": "Politics as a Vocation",
+   "authors": [
+    "Max Weber"
+   ],
+   "found_title": "Politics As a Vocation",
+   "year": "1946",
+   "publisher": "Oxford University Press, New York",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/weber-politics-as-a-vocation.epub",
+   "ext": "epub",
+   "bytes": 306134
+  },
+  {
+   "book_id": "the-origins-of-totalitarianism",
+   "plib_slug": "arendt-the-origins-of-totalitarianism",
+   "title": "The Origins of Totalitarianism",
+   "authors": [
+    "Hannah Arendt"
+   ],
+   "found_title": "The Origins of Totalitarianism",
+   "year": "1973",
+   "publisher": "Harcourt, Brace, Jovanovich",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/arendt-the-origins-of-totalitarianism.epub",
+   "ext": "epub",
+   "bytes": 848901
+  },
+  {
+   "book_id": "discipline-and-punish",
+   "plib_slug": "foucault-discipline-and-punish",
+   "title": "Discipline and Punish",
+   "authors": [
+    "Michel Foucault"
+   ],
+   "found_title": "Discipline and Punish: The Birth of the Prison",
+   "year": "2019",
+   "publisher": "Penguin Books Ltd",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/foucault-discipline-and-punish.epub",
+   "ext": "epub",
+   "bytes": 9062020
+  },
+  {
+   "book_id": "theological-political-treatise",
+   "plib_slug": "spinoza-theological-political-treatise",
+   "title": "Theological-Political Treatise",
+   "authors": [
+    "Spinoza"
+   ],
+   "found_title": "Theological-Political Treatise (Cambridge Texts in the History of Philosophy)",
+   "year": "2007",
+   "publisher": "Cambridge University Press",
+   "language": "English",
+   "candidate_path": "/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/spinoza-theological-political-treatise.epub",
+   "ext": "epub",
+   "bytes": 481494
+  }
+ ]
+}
