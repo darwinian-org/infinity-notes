@@ -13,14 +13,14 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const booklibDirectory = dirname(fileURLToPath(import.meta.url));
 const script = join(booklibDirectory, "render-notes.mjs");
 const linkCheckScript = join(booklibDirectory, "link-check.mjs");
-const { renderNotes } = await import("./render-notes.mjs");
+const { renderNotes, stageGeneration } = await import("./render-notes.mjs");
 
 function quoteHash(value) {
   return createHash("sha256")
@@ -306,6 +306,21 @@ test("renders current rich records only after section and note validation", (t) 
   );
   assert.equal(linkCheck.status, 0, linkCheck.stderr);
   assert.match(linkCheck.stdout, /resolved.*unresolved:0/i);
+});
+
+test("stages deterministic rendering entirely inside the assigned canonical book root", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  const staged = stageGeneration(f.book);
+  try {
+    for (const directory of [staged.stagingBook, staged.rendererInput]) {
+      const local = relative(f.book, directory);
+      assert.ok(local && local !== ".." && !local.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`));
+    }
+  } finally {
+    rmSync(staged.stagingBook, {recursive: true, force: true});
+    rmSync(staged.rendererInput, {recursive: true, force: true});
+  }
 });
 
 test("accepts a separate derived render config without modifying canonical book-config", (t) => {

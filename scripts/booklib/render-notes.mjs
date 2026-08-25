@@ -13,7 +13,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   commitGeneratedTree,
@@ -199,12 +199,11 @@ export function stageGeneration(book, { configPath: configuredConfigPath } = {})
     throw new Error(`image manifest is required: ${paths.imageManifest}`);
   }
 
-  const parent = dirname(bookDirectory);
   const stagingBook = mkdtempSync(
-    join(parent, `.${basename(bookDirectory)}-booklib-stage-`),
+    join(bookDirectory, ".booklib-stage-"),
   );
   const rendererInput = mkdtempSync(
-    join(parent, `.${basename(bookDirectory)}-booklib-sections-`),
+    join(paths.buildDirectory, ".booklib-sections-"),
   );
   try {
     for (const { file, value } of sections) {
