@@ -2,7 +2,7 @@ import {existsSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {join, resolve} from "node:path";
 import {REVIEW_SESSION, validateRecord} from "../domain/contracts.ts";
 import {REVIEW_GATE_ADAPTERS} from "./gate-adapters.ts";
-import {applyReviewDecision, reviewApplicationPaths} from "./applications.ts";
+import {applyReviewDecision, assertPrivateCompletionReviewReady, reviewApplicationPaths} from "./applications.ts";
 import type {ReviewPacket} from "./packets.ts";
 import type {ReviewSession} from "./prepare.ts";
 import {recordReviewDecision, verifyReviewDecision} from "./records.ts";
@@ -64,6 +64,9 @@ export function planReviewFinish({bookRoot, session, packet, decision}: {
   }
   const verified = verifyReviewDecision({bookRoot, packet, decision}) as Record<string, unknown>;
   const status = verified.status as "approved" | "changes_requested" | "rejected";
+  if (status === "approved" && applyAdapter === "private-completion-review") {
+    assertPrivateCompletionReviewReady(bookRoot);
+  }
   const decisionPath = relativeDecisionPath(session, packet);
   let reviewPolicySha256: string | null = null;
   let policyPath: string | null = null;

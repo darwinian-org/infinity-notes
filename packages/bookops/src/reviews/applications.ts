@@ -109,6 +109,7 @@ export function applyReviewDecision({applyAdapter, bookRoot, packet, decision, d
     return;
   }
   if (applyAdapter === "private-completion-review") {
+    assertPrivateCompletionReviewReady(bookRoot);
     const configPath = join(bookRoot, "book-build", "book-config.json");
     const config = JSON.parse(readFileSync(configPath, "utf8")) as Record<string, any>;
     if (!config.welcome?.paths_fingerprint) throw new Error("Welcome paths fingerprint is required before review application");
@@ -125,3 +126,109 @@ import {readFileSync, readdirSync} from "node:fs";
 import {join} from "node:path";
 import {atomicReplaceRecord} from "../filesystem/durable-fs.ts";
 import {canonicalJson} from "@infinity-notes/review-contracts";
+
+const meaningful = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+const record = (value: unknown): value is Record<string, any> => Boolean(value)
+  && typeof value === "object" && !Array.isArray(value);
+const exactKeys = (value: unknown, expected: string[]): boolean => record(value)
+  && Object.keys(value).sort().join("\0") === [...expected].sort().join("\0");
+
+export function privateCompletionReviewBlockers(bookRoot: string): string[] {
+  const build = join(bookRoot, "book-build");
+  let config: Record<string, any>, profile: Record<string, any>, skeleton: Record<string, any>;
+  try {
+    config = JSON.parse(readFileSync(join(build, "book-config.json"), "utf8"));
+    profile = JSON.parse(readFileSync(join(build, "book-profile.json"), "utf8"));
+    skeleton = JSON.parse(readFileSync(join(build, "thread-skeleton.json"), "utf8"));
+  } catch (error) {
+    return [`Welcome review prerequisites are unreadable: ${(error as Error).message}`];
+  }
+  const blockers: string[] = [];
+  const paths = config.welcome?.reading_paths;
+  if (!Number.isSafeInteger(profile.welcome_path_minimum) || profile.welcome_path_minimum < 7) {
+    blockers.push("Welcome path minimum must be an integer of at least 7");
+  }
+  const minimum = Math.max(7, Number.isSafeInteger(profile.welcome_path_minimum)
+    ? profile.welcome_path_minimum : 7);
+  if (!exactKeys(config.welcome, ["summary", "reading_paths", "paths_fingerprint", "semantic_distinctness_review"])) {
+    blockers.push("Welcome record has unknown or missing fields before architecture review");
+  }
+  if (!exactKeys(config.welcome?.semantic_distinctness_review,
+    ["status", "reviewer", "reviewed_at", "rationale"])
+    || config.welcome.semantic_distinctness_review.status !== "pending"
+    || config.welcome.semantic_distinctness_review.reviewer !== null
+    || config.welcome.semantic_distinctness_review.reviewed_at !== null
+    || config.welcome.semantic_distinctness_review.rationale !== null) {
+    blockers.push("Welcome semantic distinctness review must be an exact pending record before human review");
+  }
+  if (!Array.isArray(config.welcome?.summary) || config.welcome.summary.length === 0
+    || !config.welcome.summary.every(meaningful)) {
+    blockers.push("Welcome review requires a non-empty summary");
+  }
+  if (!Array.isArray(paths) || paths.length < minimum) {
+    blockers.push(`Welcome review requires at least ${minimum} canonical reading paths`);
+    return blockers;
+  }
+  const approvedThreads = new Map((skeleton.threads ?? [])
+    .filter((thread: Record<string, unknown>) => thread.approval_status === "approved")
+    .map((thread: Record<string, unknown>) => [thread.thread_name, thread.claim_id]));
+  const approvedClaims = new Set(approvedThreads.values());
+  const pathIds = new Set<string>();
+  const graphRoots = (skeleton.threads ?? [])
+    .filter((thread: Record<string, unknown>) => thread.parent_thread_id === null);
+  if (graphRoots.length !== 1) blockers.push("Welcome review requires exactly one approved graph root");
+  const graphRoot = graphRoots[0]?.thread_name;
+  if (!meaningful(config.root_thread) || config.root_thread !== graphRoot) {
+    blockers.push("Welcome configured root must equal the graph root");
+  }
+  let includesRoot = false;
+  for (const [index, path] of paths.entries()) {
+    const label = `Welcome path ${index + 1}`;
+    if (!exactKeys(path, ["path_id", "label", "status", "rationale", "representative_claim_ids", "items"])) {
+      blockers.push(`${label} has unknown or missing fields`);
+    }
+    if (!meaningful(path?.path_id) || pathIds.has(path.path_id)) {
+      blockers.push(`${label} requires a unique path_id`);
+    } else pathIds.add(path.path_id);
+    if (!meaningful(path?.label)) blockers.push(`${label} requires a label`);
+    if (path?.status !== "approved") blockers.push(`${label} status must be approved before architecture review`);
+    if (!meaningful(path?.rationale)) blockers.push(`${label} requires a source-specific rationale`);
+    if (!Array.isArray(path?.representative_claim_ids) || path.representative_claim_ids.length === 0) {
+      blockers.push(`${label} requires representative claim IDs`);
+    } else {
+      if (new Set(path.representative_claim_ids).size !== path.representative_claim_ids.length) {
+        blockers.push(`${label} has duplicate representative claim IDs`);
+      }
+      for (const claimId of path.representative_claim_ids) {
+        if (!approvedClaims.has(claimId)) blockers.push(`${label} references unknown or unapproved claim ${String(claimId)}`);
+      }
+    }
+    if (!Array.isArray(path?.items) || path.items.length === 0) {
+      blockers.push(`${label} requires at least one route item`);
+      continue;
+    }
+    for (const item of path.items) {
+      if (!exactKeys(item, ["thread", "description"])) {
+        blockers.push(`${label} route item has unknown or missing fields`);
+      }
+      if (!approvedThreads.has(item?.thread)) {
+        blockers.push(`${label} references unknown or unapproved thread ${String(item?.thread)}`);
+      }
+      if (!meaningful(item?.description)) blockers.push(`${label} route item requires a description`);
+      if (item?.thread === config.root_thread) includesRoot = true;
+    }
+  }
+  if (!includesRoot) {
+    blockers.push("Welcome paths must include the configured root thread");
+  }
+  const fingerprint = createHash("sha256").update(canonicalJson(paths)).digest("hex");
+  if (config.welcome?.paths_fingerprint !== fingerprint) {
+    blockers.push("Welcome paths fingerprint must match the exact canonical reading paths");
+  }
+  return blockers;
+}
+
+export function assertPrivateCompletionReviewReady(bookRoot: string): void {
+  const blockers = privateCompletionReviewBlockers(bookRoot);
+  if (blockers.length > 0) throw new Error(blockers[0]);
+}

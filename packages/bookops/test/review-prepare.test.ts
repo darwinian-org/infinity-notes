@@ -1,8 +1,10 @@
 import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 import {describe, expect, it} from "vitest";
 import {prepareReviewSession} from "../src/reviews/prepare.ts";
+import {canonicalJson} from "@infinity-notes/review-contracts";
 
 const REPOSITORY_ROOT = resolve(import.meta.dirname, "../../..");
 const GAP_FILES = [
@@ -96,6 +98,57 @@ describe("review session preparation", () => {
       expect(prepared.session.status).toBe("blocked");
       expect(prepared.session.blockers).toContain("required review artifact is missing: book-build/thread-skeleton.json");
       expect(prepared.packet.artifacts.map((item) => item.path)).not.toContain("book-build/thread-skeleton.json");
+    } finally { rmSync(bookRoot, {recursive: true, force: true}); }
+  });
+
+  it("blocks reader-architecture review until Welcome paths are canonical", () => {
+    const bookRoot = fixture();
+    try {
+      mkdirSync(join(bookRoot, "notes"), {recursive: true});
+      writeFileSync(join(bookRoot, "notes", "Welcome.md"), "# Welcome\n");
+      writeFileSync(join(bookRoot, "notes", "About.md"), "# About\n");
+      writeFileSync(join(bookRoot, "book-build", "validation-report.json"), "{}\n");
+      writeFileSync(join(bookRoot, "book-build", "book-config.json"), JSON.stringify({root_thread: "Root",
+        welcome: {summary: ["A proposed map."], reading_paths: [{label: "Root route",
+          items: [{thread: "Root", description: "Decode the root."}]}]}}));
+      const prepared = prepareReviewSession({repositoryRoot: REPOSITORY_ROOT, bookRoot,
+        presentationId: "book-a", gateId: "private-authoring-complete",
+        report: {book: bookRoot, release: false, milestone: "decoder-accepted",
+          first_blocker: {milestone: "private-authoring-complete", errors: ["reader architecture pending"]}},
+        generatedAt: "2026-08-25T00:00:00.000Z"});
+      expect(prepared.session.status).toBe("blocked");
+      expect(prepared.session.blockers.join("\n")).toMatch(/Welcome review requires at least 7 canonical reading paths/i);
+    } finally { rmSync(bookRoot, {recursive: true, force: true}); }
+  });
+
+  it("opens reader-architecture review when only the human decision remains pending", () => {
+    const bookRoot = fixture();
+    try {
+      mkdirSync(join(bookRoot, "notes"), {recursive: true});
+      writeFileSync(join(bookRoot, "notes", "Welcome.md"), "# Welcome\n");
+      writeFileSync(join(bookRoot, "notes", "About.md"), "# About\n");
+      writeFileSync(join(bookRoot, "book-build", "validation-report.json"), "{}\n");
+      const paths = Array.from({length: 7}, (_, index) => ({path_id: `path-${index + 1}`,
+        label: `Route ${index + 1}`, status: "approved",
+        rationale: `Route ${index + 1} preserves a distinct source-grounded entrance into the root argument.`,
+        representative_claim_ids: ["C1"], items: [{thread: "Root", description: "Decode the root claim."}]}));
+      const fingerprint = createHash("sha256").update(canonicalJson(paths)).digest("hex");
+      writeFileSync(join(bookRoot, "book-build", "book-config.json"), JSON.stringify({root_thread: "Root",
+        welcome: {summary: ["A complete map."], reading_paths: paths, paths_fingerprint: fingerprint,
+          semantic_distinctness_review: {status: "pending", reviewer: null, reviewed_at: null, rationale: null}}}));
+      writeFileSync(join(bookRoot, "book-build", "book-profile.json"), JSON.stringify({welcome_path_minimum: 7}));
+      writeFileSync(join(bookRoot, "book-build", "claim-ledger.json"), JSON.stringify({claims: [],
+        semantic_distinctness_review: {status: "pending"}}));
+      writeFileSync(join(bookRoot, "book-build", "thread-skeleton.json"), JSON.stringify({threads: [
+        {thread_name: "Root", claim_id: "C1", parent_thread_id: null, approval_status: "approved"},
+      ]}));
+      const prepared = prepareReviewSession({repositoryRoot: REPOSITORY_ROOT, bookRoot,
+        presentationId: "book-a", gateId: "private-authoring-complete",
+        report: {book: bookRoot, release: false, milestone: "decoder-accepted",
+          first_blocker: {milestone: "private-authoring-complete", errors: ["human review pending"]}},
+        generatedAt: "2026-08-25T00:00:00.000Z"});
+      expect(prepared.session).toMatchObject({status: "ready", gate_id: "private-authoring-complete",
+        blockers: [], human_decision_required: true, agent_verification_required: false});
     } finally { rmSync(bookRoot, {recursive: true, force: true}); }
   });
 

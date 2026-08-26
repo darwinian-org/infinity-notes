@@ -3,12 +3,14 @@ import {createHash} from "node:crypto";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {describe, expect, it} from "vitest";
-import {applyReviewDecision} from "../src/reviews/applications.ts";
+import {canonicalJson} from "@infinity-notes/review-contracts";
+import {applyReviewDecision, privateCompletionReviewBlockers} from "../src/reviews/applications.ts";
 
 const reviewer = {identity: "Independent Human", role: "independent editor"};
 const decision = {status: "approved", reviewer, reviewed_at: "2026-08-25T01:00:00.000Z",
   rationale: "I reviewed the exact bound evidence and found the material requirements satisfied.", scores: []};
 const packet = {review_type: "graph-approved"} as never;
+const hashObject = (value: unknown) => createHash("sha256").update(canonicalJson(value)).digest("hex");
 
 describe("gate-specific review applications", () => {
   it("applies one accountable graph decision and binds profile hashes to final bytes", () => {
@@ -108,13 +110,74 @@ describe("gate-specific review applications", () => {
 
   it("binds Welcome distinctness to the exact paths fingerprint", () => {
     const root = mkdtempSync(join(tmpdir(), "review-app-welcome-")); mkdirSync(join(root, "book-build"));
-    writeFileSync(join(root, "book-build", "book-config.json"), JSON.stringify({welcome: {
-      paths_fingerprint: "a".repeat(64), semantic_distinctness_review: {status: "pending"}}}));
+    const paths = Array.from({length: 7}, (_, index) => ({path_id: `path-${index + 1}`,
+      label: `Route ${index + 1}`, status: "approved",
+      rationale: `Route ${index + 1} preserves a distinct source-grounded entrance into the central argument.`,
+      representative_claim_ids: ["C1"], items: [{thread: "Root", description: "Decode the central claim."}]}));
+    const fingerprint = hashObject(paths);
+    writeFileSync(join(root, "book-build", "thread-skeleton.json"), JSON.stringify({threads: [
+      {thread_name: "Root", claim_id: "C1", parent_thread_id: null, approval_status: "approved"},
+    ]}));
+    writeFileSync(join(root, "book-build", "book-profile.json"), JSON.stringify({welcome_path_minimum: 7}));
+    writeFileSync(join(root, "book-build", "book-config.json"), JSON.stringify({root_thread: "Root", welcome: {
+      summary: ["A complete map."], reading_paths: paths, paths_fingerprint: fingerprint,
+      semantic_distinctness_review: {status: "pending", reviewer: null, reviewed_at: null, rationale: null}}}));
     try {
+      expect(privateCompletionReviewBlockers(root)).toEqual([]);
       applyReviewDecision({applyAdapter: "private-completion-review", bookRoot: root, packet, decision});
       const config = JSON.parse(readFileSync(join(root, "book-build", "book-config.json"), "utf8"));
       expect(config.welcome.semantic_distinctness_review).toMatchObject({status: "approved", reviewer,
-        method: "human_editorial_review", reviewed_paths_sha256: "a".repeat(64)});
+        method: "human_editorial_review", reviewed_paths_sha256: fingerprint});
+      delete config.welcome.reading_paths[0].path_id;
+      writeFileSync(join(root, "book-build", "book-config.json"), JSON.stringify(config));
+      expect(privateCompletionReviewBlockers(root).join("\n")).toMatch(/path_id/i);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
+  it("matches canonical Welcome structure for minimum, graph root, and closed fields", () => {
+    const root = mkdtempSync(join(tmpdir(), "review-app-welcome-parity-"));
+    const build = join(root, "book-build");
+    mkdirSync(build);
+    const paths = Array.from({length: 7}, (_, index) => ({path_id: `path-${index + 1}`,
+      label: `Route ${index + 1}`, status: "approved",
+      rationale: `Route ${index + 1} preserves a distinct source-grounded entrance into the argument graph.`,
+      representative_claim_ids: ["C1"], items: [{thread: "Root", description: "Decode the root claim."}]}));
+    const config = {root_thread: "Root", welcome: {summary: ["A complete map."], reading_paths: paths,
+      paths_fingerprint: hashObject(paths), semantic_distinctness_review: {
+        status: "pending", reviewer: null, reviewed_at: null, rationale: null}}};
+    const write = () => {
+      writeFileSync(join(build, "book-config.json"), JSON.stringify(config));
+    };
+    writeFileSync(join(build, "thread-skeleton.json"), JSON.stringify({threads: [
+      {thread_name: "Root", claim_id: "C1", parent_thread_id: null, approval_status: "approved"},
+      {thread_name: "Branch", claim_id: "C2", parent_thread_id: "T1", approval_status: "approved"},
+    ]}));
+    writeFileSync(join(build, "book-profile.json"), JSON.stringify({welcome_path_minimum: 1}));
+    write();
+    try {
+      expect(privateCompletionReviewBlockers(root).join("\n")).toMatch(/minimum.*at least 7/i);
+
+      writeFileSync(join(build, "book-profile.json"), JSON.stringify({welcome_path_minimum: 7}));
+      config.root_thread = "Branch";
+      config.welcome.reading_paths[0].items[0].thread = "Branch";
+      config.welcome.reading_paths[0].representative_claim_ids = ["C2"];
+      config.welcome.paths_fingerprint = hashObject(config.welcome.reading_paths);
+      write();
+      expect(privateCompletionReviewBlockers(root).join("\n")).toMatch(/configured root.*graph root/i);
+
+      config.root_thread = "Root";
+      config.welcome.reading_paths[0].items[0].thread = "Root";
+      config.welcome.reading_paths[0].representative_claim_ids = ["C1"];
+      (config.welcome.reading_paths[0] as Record<string, unknown>).unexpected = true;
+      config.welcome.paths_fingerprint = hashObject(config.welcome.reading_paths);
+      write();
+      expect(privateCompletionReviewBlockers(root).join("\n")).toMatch(/unknown or missing fields/i);
+
+      delete (config.welcome.reading_paths[0] as Record<string, unknown>).unexpected;
+      (config.welcome.reading_paths[0].items[0] as Record<string, unknown>).unexpected = true;
+      config.welcome.paths_fingerprint = hashObject(config.welcome.reading_paths);
+      write();
+      expect(privateCompletionReviewBlockers(root).join("\n")).toMatch(/route item.*unknown or missing fields/i);
     } finally { rmSync(root, {recursive: true, force: true}); }
   });
 });

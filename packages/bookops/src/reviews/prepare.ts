@@ -6,6 +6,7 @@ import {GATE_CATALOG, validatorBundleFingerprint} from "../evidence/gate-catalog
 import {milestoneRank} from "../evidence/invalidation.ts";
 import type {MilestoneReport} from "../evidence/scanner.ts";
 import {REVIEW_GATE_ADAPTERS} from "./gate-adapters.ts";
+import {privateCompletionReviewBlockers} from "./applications.ts";
 import {createReviewPacket, type ReviewPacket} from "./packets.ts";
 import {classifyReviewPolicy, type ReviewPolicyClassification} from "./policy.ts";
 
@@ -120,6 +121,9 @@ export function prepareReviewSession(input: PrepareReviewSessionInput): Prepared
       anchor_decision_path: null, blockers: ["review policy could not be classified from the current dossier"]};
   }
   blockers.push(...policy.blockers);
+  if (gateId === "private-authoring-complete") {
+    blockers.push(...privateCompletionReviewBlockers(bookRoot));
+  }
   if (policy.state === "retain-legacy") blockers.push(...legacyGatePrerequisiteBlockers(bookRoot, gateId));
   if (input.gateId && input.report.first_blocker &&
     milestoneRank(gateId) > milestoneRank(input.report.first_blocker.milestone)) {

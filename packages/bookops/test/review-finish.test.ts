@@ -1,7 +1,9 @@
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
+import {createHash} from "node:crypto";
 import {join} from "node:path";
 import {describe, expect, it} from "vitest";
+import {canonicalJson} from "@infinity-notes/review-contracts";
 import {createReviewPacket} from "../src/reviews/packets.ts";
 import {finishReview, planReviewFinish} from "../src/reviews/finish.ts";
 import type {ReviewSession} from "../src/reviews/prepare.ts";
@@ -110,6 +112,72 @@ function accountableGapFixture() {
 }
 
 describe("review finish", () => {
+  it("plans reader-architecture approval for a canonical pending-human dossier", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-review-finish-welcome-ready-"));
+    const build = join(root, "book-build");
+    mkdirSync(build, {recursive: true});
+    const paths = Array.from({length: 7}, (_, index) => ({path_id: `path-${index + 1}`,
+      label: `Route ${index + 1}`, status: "approved",
+      rationale: `Route ${index + 1} preserves a distinct source-grounded entrance into the root argument.`,
+      representative_claim_ids: ["C1"], items: [{thread: "Root", description: "Decode the root claim."}]}));
+    const fingerprint = createHash("sha256").update(canonicalJson(paths)).digest("hex");
+    writeFileSync(join(build, "book-config.json"), JSON.stringify({root_thread: "Root", welcome: {
+      summary: ["A complete map."], reading_paths: paths, paths_fingerprint: fingerprint,
+      semantic_distinctness_review: {status: "pending", reviewer: null, reviewed_at: null, rationale: null}}}));
+    writeFileSync(join(build, "book-profile.json"), JSON.stringify({welcome_path_minimum: 7}));
+    writeFileSync(join(build, "thread-skeleton.json"), JSON.stringify({threads: [
+      {thread_name: "Root", claim_id: "C1", parent_thread_id: null, approval_status: "approved"},
+    ]}));
+    const packet = createReviewPacket({bookRoot: root, presentationId: "book-a",
+      reviewType: "private-authoring-complete", artifactPaths: ["book-build/book-config.json"],
+      leadIdentity: "Lead Editor", generatedAt: "2026-08-25T00:00:00.000Z"});
+    const session: ReviewSession = {schema_version: 1, kind: "review/session", session_id: "b".repeat(64),
+      presentation_id: "book-a", gate_id: "private-authoring-complete", prerequisite_gate: "decoder-accepted",
+      view: "whole-book", packet_id: packet.packet_id, validator_fingerprint: "c".repeat(64),
+      artifact_manifest_sha256: "d".repeat(64), generated_at: "2026-08-25T00:00:00.000Z",
+      remote_policy: "public-safe-render-only", public_preview_eligible: true,
+      material_questions: ["Is reader architecture complete?"], changed_artifacts: [], status: "ready", blockers: []};
+    const decision = {schema_version: 1, kind: "review/decision", packet_id: packet.packet_id,
+      status: "approved", reviewer: {identity: "Human Reviewer", role: "accountable editor"},
+      reviewed_at: "2026-08-25T01:00:00.000Z",
+      rationale: "I reviewed the exact reader architecture and its decode paths.", scores: []};
+    try {
+      expect(planReviewFinish({bookRoot: root, session, packet, decision}))
+        .toMatchObject({status: "planned", gate_id: "private-authoring-complete",
+          changed_paths: ["book-build/book-config.json"]});
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
+  it("refuses to plan reader-architecture approval for non-canonical Welcome paths", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-review-finish-welcome-"));
+    const build = join(root, "book-build");
+    mkdirSync(build, {recursive: true});
+    writeFileSync(join(build, "book-config.json"), JSON.stringify({root_thread: "Root", welcome: {
+      summary: ["A proposed map."], reading_paths: [{label: "Root route",
+        items: [{thread: "Root", description: "Decode the root."}]}]}}));
+    writeFileSync(join(build, "book-profile.json"), JSON.stringify({welcome_path_minimum: 7}));
+    writeFileSync(join(build, "thread-skeleton.json"), JSON.stringify({threads: [
+      {thread_name: "Root", claim_id: "C1", approval_status: "approved"},
+    ]}));
+    const packet = createReviewPacket({bookRoot: root, presentationId: "book-a",
+      reviewType: "private-authoring-complete", artifactPaths: ["book-build/book-config.json"],
+      leadIdentity: "Lead Editor", generatedAt: "2026-08-25T00:00:00.000Z"});
+    const session: ReviewSession = {schema_version: 1, kind: "review/session", session_id: "b".repeat(64),
+      presentation_id: "book-a", gate_id: "private-authoring-complete", prerequisite_gate: "decoder-accepted",
+      view: "whole-book", packet_id: packet.packet_id, validator_fingerprint: "c".repeat(64),
+      artifact_manifest_sha256: "d".repeat(64), generated_at: "2026-08-25T00:00:00.000Z",
+      remote_policy: "public-safe-render-only", public_preview_eligible: true,
+      material_questions: ["Is reader architecture complete?"], changed_artifacts: [], status: "ready", blockers: []};
+    const decision = {schema_version: 1, kind: "review/decision", packet_id: packet.packet_id,
+      status: "approved", reviewer: {identity: "Human Reviewer", role: "accountable editor"},
+      reviewed_at: "2026-08-25T01:00:00.000Z",
+      rationale: "I reviewed the exact reader architecture and its decode paths.", scores: []};
+    try {
+      expect(() => planReviewFinish({bookRoot: root, session, packet, decision}))
+        .toThrow(/Welcome.*unknown or missing|path_id|at least 7/i);
+    } finally { rmSync(root, {recursive: true, force: true}); }
+  });
+
   it("uses the first approved gap decision to create policy and accountable v2 evidence", () => {
     const f = accountableGapFixture();
     try {
