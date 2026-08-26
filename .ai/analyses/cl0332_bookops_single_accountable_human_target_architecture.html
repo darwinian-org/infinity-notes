@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-architecture-version="1.0" data-source-commit="c9db5f7999b875943704adda902fe57fc45360c7">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I332 · Single Accountable Human Review · Target Architecture</title>
+  <style>
+    :root {
+      --bg:#090b0e; --grid:rgba(255,255,255,.023); --panel:#11151a; --panel2:#171c23;
+      --line:#29323c; --line2:#3b4755; --ink:#eef3f8; --dim:#a5b0bc; --faint:#718091;
+      --amber:#f2b84b; --green:#72d39a; --blue:#6bb6ff; --purple:#b99cf6; --red:#e67b6c;
+      --display:"Avenir Next Condensed","DIN Condensed","Helvetica Neue",sans-serif;
+      --body:"Avenir Next","Helvetica Neue",sans-serif;
+      --mono:"SFMono-Regular","Cascadia Code",Consolas,monospace;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;overflow-x:hidden}
+    body{margin:0;overflow-x:hidden;color:var(--ink);font:15px/1.6 var(--body);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+    a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline} code,pre{font-family:var(--mono)}
+    .skip{position:fixed;left:-9999px;top:10px;z-index:100;padding:10px 14px;background:var(--amber);color:#111;font-weight:700}.skip:focus{left:10px}
+    nav{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,11,14,.95);backdrop-filter:blur(16px);overflow-x:auto}
+    nav .inner{width:max-content;min-width:100%;max-width:1580px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:6px}
+    .brand{margin-right:14px;color:var(--amber);font:700 10px var(--mono);letter-spacing:.14em;white-space:nowrap} nav a{color:var(--faint);font:600 10.5px var(--mono);padding:5px 8px;white-space:nowrap}
+    main{max-width:1580px;min-width:0;margin:auto;padding:38px 28px 100px} section{min-width:0;margin-top:72px;scroll-margin-top:62px}
+    .titleblock{display:grid;grid-template-columns:minmax(420px,1.8fr) repeat(3,minmax(130px,.5fr));border:1px solid var(--line2);background:linear-gradient(135deg,rgba(242,184,75,.09),transparent 44%),var(--panel)}
+    .titleblock>div{padding:19px 20px;border-right:1px solid var(--line)} .titleblock>div:last-child{border-right:0}
+    h1{margin:5px 0 12px;font:700 clamp(34px,4.5vw,64px)/.94 var(--display);letter-spacing:-.028em;text-transform:uppercase}.deck{max-width:860px;color:var(--dim)}
+    .tb-label,.sec-num,.kicker{color:var(--faint);font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}.tb-value{margin-top:8px;font:600 11.5px/1.48 var(--mono);overflow-wrap:anywhere}
+    .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:17px}.sec-num{color:var(--amber)} h2{margin:0;font:700 27px/1 var(--display);text-transform:uppercase} h3{margin:0 0 9px;font:700 13px var(--mono)}
+    .grid2,.grid3,.grid4{display:grid;gap:12px;min-width:0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .panel,.card{min-width:0;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent),var(--panel);padding:17px 19px}.panel p,.card p,.panel li,.card li{color:var(--dim);overflow-wrap:anywhere}.panel ul,.card ul{padding-left:18px;margin-bottom:0}.kicker{color:var(--amber)}.card b{display:block;margin:6px 0 4px;font:700 12.5px var(--mono)}
+    .callout{margin-top:17px;border-left:3px solid var(--amber);background:linear-gradient(90deg,rgba(242,184,75,.1),transparent 76%);padding:15px 18px;color:var(--dim)}.callout strong{color:var(--ink)}
+    .callout.green{border-color:var(--green);background:linear-gradient(90deg,rgba(114,211,154,.1),transparent 76%)}.callout.red{border-color:var(--red);background:linear-gradient(90deg,rgba(230,123,108,.1),transparent 76%)}
+    .baseline{display:grid;grid-template-columns:1fr 54px 1fr;gap:12px;align-items:stretch}.baseline .arrow{display:grid;place-items:center;color:var(--amber);font:700 24px var(--mono)}
+    .decision-id{display:inline-block;color:var(--amber);font:700 10px var(--mono);margin-bottom:8px}.decision-card{border-top:2px solid var(--amber)}
+    .diagram-card{border:1px solid var(--line2);background:#0d1014;padding:17px}.diagram-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}.diagram-top p{margin:0;max-width:760px;color:var(--faint);font:11px/1.55 var(--mono)}
+    .flow-controls{display:flex;flex-wrap:wrap;gap:7px}.flow-controls button{border:1px solid var(--line2);background:var(--panel2);color:var(--dim);padding:7px 10px;cursor:pointer;font:10px var(--mono)}.flow-controls button:hover,.flow-controls button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}.flow-controls button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+    .diagram-scroll,.table-wrap,.edge-key{overflow-x:auto}.diagram-scroll{border:1px solid var(--line);background:#0a0d10}.diagram-card svg{display:block;width:1500px;height:auto;margin:auto}.diagram-card figcaption{padding:12px 2px 0;color:var(--faint);font:10.5px var(--mono);text-align:center}
+    .figure .el{transition:opacity .16s ease}.figure.mode-prepare .el:not(.f1),.figure.mode-decide .el:not(.f2),.figure.mode-apply .el:not(.f3),.figure.mode-legacy .el:not(.f4){opacity:.1}
+    .table-wrap,.edge-key{margin-top:12px;border:1px solid var(--line);background:var(--panel)} table{width:100%;border-collapse:collapse} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--faint);font:700 9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase}td{color:var(--dim);font-size:12px}td:first-child{color:var(--ink)}tr:last-child td{border-bottom:0}
+    .tag{display:inline-block;border:1px solid var(--line2);padding:2px 6px;color:var(--dim);font:700 9px var(--mono);text-transform:uppercase;letter-spacing:.06em}.tag.create{border-color:var(--green);color:var(--green)}.tag.change{border-color:var(--amber);color:var(--amber)}.tag.retain{border-color:var(--blue);color:var(--blue)}.tag.forbid{border-color:var(--red);color:var(--red)}
+    pre.code{min-width:0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#080a0d;border:1px solid var(--line);padding:15px 17px;color:#cbd5e1;font:11px/1.65 var(--mono)}
+    .lifecycle{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px}.state{position:relative;border:1px solid var(--line);background:var(--panel);padding:14px;min-height:112px}.state:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:42%;z-index:2;color:var(--amber);font:700 15px var(--mono)}.state b{display:block;font:700 11px var(--mono)}.state span{display:block;margin-top:6px;color:var(--faint);font-size:11px}
+    .status-row{display:grid;grid-template-columns:170px 30px minmax(0,1fr);gap:7px;align-items:center;margin:7px 0;font:11px var(--mono)}.status{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--panel2);padding:7px 9px}.arr{text-align:center;color:var(--amber)}.why{color:var(--faint)}
+    footer{margin-top:78px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font:10.5px/1.65 var(--mono)}
+    @media(min-width:1550px){.diagram-card svg{width:100%}}@media(max-width:1050px){main{padding:25px 16px 72px}.titleblock{grid-template-columns:1fr 1fr}.titleblock>div:first-child{grid-column:1/-1}.grid2,.grid3,.grid4{grid-template-columns:1fr}.baseline{grid-template-columns:1fr}.baseline .arrow{transform:rotate(90deg)}.lifecycle{grid-template-columns:1fr 1fr}.state::after{display:none}}
+    @media(max-width:620px){.titleblock{grid-template-columns:1fr}.titleblock>div:first-child{grid-column:auto}.titleblock>div{border-right:0;border-bottom:1px solid var(--line)}.lifecycle{grid-template-columns:1fr}.status-row{grid-template-columns:1fr}.arr{text-align:left}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.figure .el{transition:none}}
+    @media print{body{background:#fff;color:#111}nav,.flow-controls{display:none}main{max-width:none;padding:0}.titleblock,.panel,.card,.diagram-card,.edge-key,.table-wrap,.state{background:#fff;border-color:#bbb}.diagram-card svg{width:100%}section{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to architecture</a>
+  <nav aria-label="Architecture sections"><div class="inner"><span class="brand">I332 / ACCOUNTABLE HUMAN / A1</span><a href="#orientation">Start</a><a href="#authority">Authority</a><a href="#decisions">Decisions</a><a href="#baseline">Current → target</a><a href="#system">Transaction</a><a href="#contracts">Contracts</a><a href="#lifecycle">Lifecycle</a><a href="#migration">Migration</a><a href="#recovery">Recovery</a><a href="#verification">Verification</a><a href="#handoff">Handoff</a></div></nav>
+  <main id="content">
+    <header class="titleblock">
+      <div><div class="tb-label">Target architecture · master-seam amendment</div><h1>Single accountable human review</h1><div class="deck">Replace BookOps’ dual-person editorial topology with one truthful, hash-bound human decision authority per project while preserving every semantic, privacy, rights, staging, and release boundary.</div></div>
+      <div><div class="tb-label">Authority</div><div class="tb-value">I332 G1 amendment A1<br>Reviewer-governance seam</div></div>
+      <div><div class="tb-label">Revision</div><div class="tb-value">v1.0<br>Approved design; formal workflow update not performed</div></div>
+      <div><div class="tb-label">Prepared</div><div class="tb-value">2026-08-25<br>Branch codex/i332-bookops-execution-readiness</div></div>
+    </header>
+
+    <section id="orientation">
+      <div class="sec-head"><span class="sec-num">00</span><h2>Orientation</h2></div>
+      <div class="grid4">
+        <article class="panel"><h3>Situation</h3><p>The approved I332 architecture requires human-only, hash-bound review at gap, graph, decoder, whole-book, operational, and release gates. The in-progress workbench makes canonical book decisions fast and locally inspectable.</p></article>
+        <article class="panel"><h3>Complication</h3><p>The current ledger and BookOps contracts require a lead plus a different independent reviewer at the graph boundary. The owner has approved one designated human for all BookOps human gates.</p></article>
+        <article class="panel"><h3>Question</h3><p>How can one person remain the truthful decision authority without fabricating “independent” evidence, weakening artifact binding, or breaking completed legacy books?</p></article>
+        <article class="panel"><h3>Answer</h3><p>Introduce <code>single_accountable_human_v1</code>, version the evidence vocabulary and schemas, preserve legacy dual-person validation, and migrate only eligible pending or derived projections.</p></article>
+      </div>
+      <div class="callout"><strong>Primary invariant:</strong> one named human may sign every BookOps human gate, but every gate still requires a separate current decision over exact evidence. Agents may author or repair artifacts; they may never sign or manufacture approval.</div>
+      <div class="callout green"><strong>Canary state:</strong> <code>the-communist-manifesto</code> has a verified <code>gap-accepted</code> decision and is blocked at <code>graph-approved</code>. That immutable decision becomes its accountable-reviewer anchor; no second identity is invented.</div>
+    </section>
+
+    <section id="authority">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Authority and precedence</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Rank</th><th>Artifact or system</th><th>Authority after approval</th><th>Explicit limit</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>This amendment</td><td>Reviewer topology, truthful vocabulary, policy identity, compatibility, and review evidence contracts.</td><td>Does not redefine source, rights, curation, release, or milestone ordering.</td></tr>
+          <tr><td>2</td><td><a href="cl0332_bookops_execution_readiness_target_architecture.md">I332 execution-readiness target architecture</a></td><td>All unchanged BookOps runtime, coordinator, release, recovery, and rollout decisions.</td><td>Its lead/independent wording is superseded by this amendment.</td></tr>
+          <tr><td>3</td><td><code>book-quality-contract.md</code></td><td>Normative blocking quality requirements after the implementation task updates canonical source and projections.</td><td>Current bytes describe the pre-amendment two-person policy.</td></tr>
+          <tr><td>4</td><td>Running code and validators</td><td>Current-state evidence used to plan migration and RED tests.</td><td>Implementation state is not target authority.</td></tr>
+          <tr><td>5</td><td>Notion Issue Tracker</td><td>Live workflow status and formal G1/G2/G3 review state.</td><td>This document does not mutate workflow state.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid3" style="margin-top:12px">
+        <article class="card"><span class="kicker">Classification</span><b>Master seam</b><p>The change alters actor identity, trusted evidence, cross-component contracts, validator predicates, and the batch-authorization boundary.</p></article>
+        <article class="card"><span class="kicker">Accepted with modification</span><b>Single human, truthful records</b><p>The requested one-person workflow is accepted by removing independence claims, not by putting one identity into two contradictory fields.</p></article>
+        <article class="card"><span class="kicker">Historical rule</span><b>Legacy remains legacy</b><p>Completed dual-person books continue under their original validator. No approved decision bytes are rewritten or relabeled.</p></article>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Decisions, scope and invariants</h2></div>
+      <div class="grid4">
+        <article class="card decision-card"><span class="decision-id">AHR-01</span><b>One canonical mode</b><p>New and eligible in-flight BookOps use <code>single_accountable_human_v1</code>; per-batch selection is not introduced.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-02</span><b>Human-only signer</b><p>The policy names exactly one human reviewer. AI, default, unknown, pending, or synthetic identities remain forbidden.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-03</span><b>Separate gate decisions</b><p>The same person may sign sequential gates, but each gate requires its own packet, rationale, timestamp, decision, and current evidence.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-04</span><b>Identity anchor</b><p>The first valid human decision establishes the private reviewer-policy record; all later decisions must match it until a reviewed successor policy invalidates downstream evidence.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-05</span><b>Raw plus core hashes</b><p>Raw hashes prevent decision-time drift. Reviewable-core hashes exclude only review metadata so post-approval validation is non-circular.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-06</span><b>Versioned evidence</b><p>Accountable mode uses truthful fields such as <code>accountable_review</code>; it never writes <code>independent_*</code> evidence.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-07</span><b>Legacy compatibility</b><p>Schema-v1 dual-person books remain valid. Migration is denied when completed graph-or-later dual-person evidence exists.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-08</span><b>Derived projection migration</b><p>An immutable gap decision may anchor policy while its mutable ledger projection is translated to accountable vocabulary; the decision bytes remain unchanged.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-09</span><b>Read-only browser</b><p>The workbench still only downloads decisions. Browser, loopback server, and unauthenticated staging have no canonical write edge.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-10</span><b>Atomic finish</b><p>Policy creation, eligible migration, gate evidence, immutable decision, and milestone derivation commit or roll back as one book-local transaction.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-11</span><b>Private identity</b><p>Reviewer identity stays in private policy and decision records and is prohibited from public notes, snapshots, dashboards, generated docs, or release payloads.</p></article>
+        <article class="card decision-card"><span class="decision-id">AHR-12</span><b>Authorities do not collapse</b><p>The reviewer cannot grant publication rights, mutate production, release a lock, or turn preview/validation into acceptance.</p></article>
+      </div>
+      <div class="callout red"><strong>Forbidden shortcut:</strong> setting <code>editorial_approval.reviewer</code> and <code>independent_approval.reviewer</code> to the same person. Accountable review is a new truthful contract, not a relaxed interpretation of “independent.”</div>
+    </section>
+
+    <section id="baseline">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Current → target baseline</h2></div>
+      <div class="baseline">
+        <article class="panel"><span class="tag change">Current</span><h3 style="margin-top:12px">Dual-person schema-v1</h3><ul><li><code>editorial_approval</code> plus <code>independent_approval</code></li><li><code>independent_review_outcome</code> on every claim</li><li><code>independently_reviewed</code> coverage status</li><li>packet <code>lead_identity</code> rejects the same reviewer</li><li>batch author/reviewer set-disjointness</li><li>graph workbench blocks until lead approval exists</li></ul></article>
+        <div class="arrow" aria-hidden="true">→</div>
+        <article class="panel"><span class="tag create">Target</span><h3 style="margin-top:12px">Accountable schema-v2</h3><ul><li>one private reviewer policy plus <code>accountable_approval</code></li><li><code>accountable_review_outcome</code> on claims</li><li><code>accountably_reviewed</code> coverage status</li><li>packet binds policy hash and expected reviewer</li><li>batch names one human reviewer; agents may author but never sign</li><li>one graph decision covers profile, claims, distinctness, and threads</li></ul></article>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Concern</th><th>Retain</th><th>Change</th><th>Never infer</th></tr></thead>
+        <tbody>
+          <tr><td>Gate quality</td><td>Material questions, semantic rubric, exact milestone order.</td><td>Who may sign and how evidence is named.</td><td>One person means fewer or weaker semantic checks.</td></tr>
+          <tr><td>Evidence</td><td>Identity, role, timestamp, rationale, packet and artifact binding.</td><td>Policy hash and stable reviewable-core hashes.</td><td>A passing validator equals acceptance.</td></tr>
+          <tr><td>History</td><td>Immutable decisions, legacy approved books, checkpoints.</td><td>Eligible mutable projections and pending fields.</td><td>Historical “independent” evidence can be rewritten.</td></tr>
+          <tr><td>Operations</td><td>Private runtime, exact batch scope, one repair budget, serial production.</td><td>Reviewer topology and batch truth fields.</td><td>Reviewer authority grants rights or production credentials.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="system">
+      <div class="sec-head"><span class="sec-num">04</span><h2>One gate transaction</h2></div>
+      <div class="diagram-card">
+        <div class="diagram-top"><div><span class="kicker">Question answered</span><h3>How does one accountable decision advance exactly one gate?</h3><p>The invariant lane is physically separate: browser and staging remain non-authoritative, while rights and production authorities are unchanged.</p></div><div class="flow-controls" role="group" aria-label="Isolate transaction phase"><button type="button" data-figure="review-flow" data-mode="all" aria-pressed="true">All</button><button type="button" data-figure="review-flow" data-mode="prepare" aria-pressed="false">F1 · Prepare</button><button type="button" data-figure="review-flow" data-mode="decide" aria-pressed="false">F2 · Decide</button><button type="button" data-figure="review-flow" data-mode="apply" aria-pressed="false">F3 · Apply</button><button type="button" data-figure="review-flow" data-mode="legacy" aria-pressed="false">F4 · Legacy</button></div></div>
+        <figure class="figure" id="review-flow" style="margin:0">
+          <div class="diagram-scroll"><svg viewBox="0 0 1500 530" role="img" aria-labelledby="review-flow-title review-flow-desc">
+            <title id="review-flow-title">Single accountable human review transaction</title><desc id="review-flow-desc">A left-to-right flow from BookOps preparation through a read-only workbench and human decision to verified atomic application and milestone derivation, with a legacy compatibility branch.</desc>
+            <defs>
+              <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b84b"/></marker>
+              <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#72d39a"/></marker>
+              <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6bb6ff"/></marker>
+            </defs>
+            <style>.box{fill:#14191f;stroke:#3b4755;stroke-width:1.4}.lane{fill:#121820;stroke:#2a333e}.title{fill:#eef3f8;font:700 12px SFMono-Regular,monospace}.text{fill:#9eabb8;font:10px SFMono-Regular,monospace}.small{fill:#718091;font:9px SFMono-Regular,monospace}.edge-a{fill:none;stroke:#f2b84b;stroke-width:2}.edge-g{fill:none;stroke:#72d39a;stroke-width:2}.edge-b{fill:none;stroke:#6bb6ff;stroke-width:1.8}.edge-d{fill:none;stroke:#718091;stroke-width:1.5;stroke-dasharray:7 6}.badge{fill:#0d1014;stroke:#eef3f8}.num{fill:#eef3f8;font:700 9px SFMono-Regular,monospace;text-anchor:middle}</style>
+            <rect class="lane" x="38" y="28" width="1424" height="74" rx="8"/><text class="small" x="62" y="53">NON-MUTATING / NON-DELEGABLE INVARIANT LANE</text><text class="title" x="62" y="77">Preview ≠ acceptance · validation ≠ acceptance · reviewer ≠ rights authority · reviewer ≠ production mutation authority</text>
+            <g class="el f1"><rect class="box" x="55" y="175" width="200" height="140" rx="7"/><text class="title" x="76" y="206">BOOKOPS REVIEW OPEN</text><text class="text" x="76" y="232">derive earliest gate</text><text class="text" x="76" y="251">resolve policy / legacy</text><text class="text" x="76" y="270">read-only preparation</text></g>
+            <g class="el f1"><rect class="box" x="315" y="175" width="200" height="140" rx="7"/><text class="title" x="336" y="206">PACKET V2</text><text class="text" x="336" y="232">policy SHA-256</text><text class="text" x="336" y="251">raw artifact hashes</text><text class="text" x="336" y="270">reviewable-core hashes</text></g>
+            <g class="el f1 f2"><rect class="box" x="575" y="175" width="200" height="140" rx="7"/><text class="title" x="596" y="206">LOCAL WORKBENCH</text><text class="text" x="596" y="232">read-only dossier</text><text class="text" x="596" y="251">material questions</text><text class="text" x="596" y="270">download only</text></g>
+            <g class="el f2"><rect class="box" x="835" y="175" width="200" height="140" rx="7"/><text class="title" x="856" y="206">HUMAN DECISION</text><text class="text" x="856" y="232">same policy identity</text><text class="text" x="856" y="251">specific rationale</text><text class="text" x="856" y="270">terminal disposition</text></g>
+            <g class="el f3"><rect class="box" x="1095" y="175" width="200" height="140" rx="7"/><text class="title" x="1116" y="206">BOOKOPS FINISH</text><text class="text" x="1116" y="232">verify exact packet</text><text class="text" x="1116" y="251">plan before apply</text><text class="text" x="1116" y="270">transaction boundary</text></g>
+            <g class="el f3"><rect class="box" x="1340" y="175" width="125" height="140" rx="7"/><text class="title" x="1357" y="206">ORACLE</text><text class="text" x="1357" y="232">derive</text><text class="text" x="1357" y="251">one gate</text><text class="text" x="1357" y="270">or rollback</text></g>
+            <g class="el f1"><path class="edge-b" d="M255 245H315" marker-end="url(#a-blue)"/><circle class="badge" cx="285" cy="245" r="10"/><text class="num" x="285" y="248">1</text></g>
+            <g class="el f1"><path class="edge-b" d="M515 245H575" marker-end="url(#a-blue)"/><circle class="badge" cx="545" cy="245" r="10"/><text class="num" x="545" y="248">2</text></g>
+            <g class="el f2"><path class="edge-a" d="M775 245H835" marker-end="url(#a-amber)"/><circle class="badge" cx="805" cy="245" r="10"/><text class="num" x="805" y="248">3</text></g>
+            <g class="el f3"><path class="edge-g" d="M1035 245H1095" marker-end="url(#a-green)"/><circle class="badge" cx="1065" cy="245" r="10"/><text class="num" x="1065" y="248">4</text></g>
+            <g class="el f3"><path class="edge-g" d="M1295 245H1340" marker-end="url(#a-green)"/><circle class="badge" cx="1317" cy="245" r="10"/><text class="num" x="1317" y="248">5</text></g>
+            <g class="el f4"><rect class="box" x="315" y="385" width="460" height="92" rx="7"/><text class="title" x="336" y="416">LEGACY CLASSIFIER</text><text class="text" x="336" y="440">completed dual-person graph+ → retain v1 · eligible pending/derived projection → plan v2</text></g>
+            <g class="el f4"><path class="edge-d" d="M155 315V431H315" marker-end="url(#a-blue)"/><circle class="badge" cx="226" cy="431" r="10"/><text class="num" x="226" y="434">6</text><path class="edge-d" d="M775 431H1195V315" marker-end="url(#a-blue)"/><circle class="badge" cx="985" cy="431" r="10"/><text class="num" x="985" y="434">7</text></g>
+          </svg></div>
+          <figcaption>Three active phases share one transaction; the compatibility branch classifies evidence without mutating during <code>open</code>.</figcaption>
+        </figure>
+        <div class="edge-key"><table><thead><tr><th>Edge</th><th>Contract / meaning</th><th>Trust</th></tr></thead><tbody>
+          <tr><td>①</td><td>Preparation emits a deterministic packet containing policy and evidence fingerprints.</td><td>Read-only BookOps authority</td></tr>
+          <tr><td>②</td><td>The workbench receives only declared dossier artifacts; server methods and paths are allowlisted.</td><td>Loopback-only reader</td></tr>
+          <tr><td>③</td><td>The designated human downloads one approved or changes-requested decision.</td><td>Human semantic authority</td></tr>
+          <tr><td>④</td><td><code>review finish</code> re-verifies policy, identity, time, rationale, raw bytes, and decision binding.</td><td>Mutation admission</td></tr>
+          <tr><td>⑤</td><td>After bounded writes, the independent milestone oracle must derive the expected gate or the transaction rolls back.</td><td>Postcondition authority</td></tr>
+          <tr><td>⑥</td><td>Existing book evidence is classified before packet creation.</td><td>Compatibility, read-only</td></tr>
+          <tr><td>⑦</td><td>Eligible migration is included in the reviewed finish plan; completed dual-person evidence stays on v1.</td><td>Atomic migration</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <section id="contracts">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Contracts, stores and writers</h2></div>
+      <div class="grid2">
+        <pre class="code">interface AccountableReviewPolicyV1 {
+  schema_version: 1
+  kind: "review/policy"
+  mode: "single_accountable_human_v1"
+  presentation_id: string
+  reviewer: { identity: string; role: string }
+  scope: HumanGateId[]
+  effective_at: ISO8601
+  authorization: {
+    basis: string
+    reference: string
+  }
+}
+
+// Stored privately at:
+// book-build/reviews/policies/&lt;policy-sha256&gt;.json</pre>
+        <pre class="code">interface ReviewPacketV2 {
+  schema_version: 2
+  kind: "review/packet"
+  packet_id: SHA256
+  presentation_id: string
+  review_type: HumanGateId
+  review_policy_sha256: SHA256 | null
+  expected_reviewer: Reviewer | null
+  artifacts: Array&lt;{
+    path: RelativePath
+    sha256: SHA256
+    bytes: number
+    reviewable_core_sha256: SHA256 | null
+  }&gt;
+  generated_at: ISO8601
+  decision_template: PendingDecision
+}</pre>
+      </div>
+      <div class="callout"><strong>First-decision rule:</strong> when no policy exists, the first valid human decision supplies the identity used to build the immutable policy record inside the same finish transaction. When a policy exists, the packet exposes the expected reviewer only on the private local surface and verification requires an exact match.</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Store / projection</th><th>Key</th><th>Writer</th><th>Critical constraint</th></tr></thead>
+        <tbody>
+          <tr><td>Private policy record</td><td><code>policies/&lt;sha256&gt;.json</code></td><td><code>bookops review finish</code></td><td>No-clobber, presentation-bound, human identity only; successor policy invalidates later evidence.</td></tr>
+          <tr><td>Immutable decision</td><td><code>&lt;gate&gt;-&lt;packet-prefix&gt;.json</code></td><td><code>recordReviewDecision</code></td><td>Exact packet binding; browser cannot write it.</td></tr>
+          <tr><td>Coverage ledger v2</td><td>source-unit ID</td><td>gap review adapter</td><td><code>accountably_reviewed</code>; decision and policy hashes retained.</td></tr>
+          <tr><td>Claim ledger v2</td><td>claim ID</td><td>graph review adapter</td><td><code>accountable_review_outcome</code>; semantic distinctness remains signed human evidence.</td></tr>
+          <tr><td>Book profile v2</td><td>presentation</td><td>policy migration + graph adapter</td><td>One <code>accountable_approval</code>; no dual-role fields.</td></tr>
+          <tr><td>Thread skeleton</td><td>thread ID</td><td>graph review adapter</td><td>Structural approval remains bound to the same graph decision.</td></tr>
+          <tr><td>Decoder acceptance</td><td>rendered note hash</td><td>decoder adapter</td><td>Every required 0/1/2 dimension still scores 2; reviewer must match policy.</td></tr>
+          <tr><td>Batch authorization v2</td><td>authorization ID</td><td>reviewed BookOps apply</td><td>Exactly one accountable human; agent authors allowed; synthetic signers forbidden; production remains serial.</td></tr>
+          <tr><td>Public snapshot</td><td>snapshot ID</td><td>review staging builder</td><td>No policy record, reviewer identity, source bytes, credentials, or unauthorized rights scope.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid3" style="margin-top:12px">
+        <article class="panel"><h3>Raw artifact hash</h3><p>Hashes exact bytes in the packet. Any edit between opening and finishing invalidates the decision before mutation.</p></article>
+        <article class="panel"><h3>Reviewable-core hash</h3><p>Hashes canonical semantic content after removing only declared review metadata. It remains stable when an approval projection is applied.</p></article>
+        <article class="panel"><h3>Decision record hash</h3><p>Proves which immutable human decision authorized the projection. Validators never synthesize this link from identity alone.</p></article>
+      </div>
+    </section>
+
+    <section id="lifecycle">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Review lifecycle</h2></div>
+      <div class="lifecycle" aria-label="Accountable review lifecycle">
+        <article class="state"><b>UNANCHORED</b><span>No policy yet. First human gate may establish it.</span></article>
+        <article class="state"><b>PACKET READY</b><span>Raw and reviewable-core evidence is fixed.</span></article>
+        <article class="state"><b>HUMAN DECISION</b><span>Approved or changes requested; browser writes only a download.</span></article>
+        <article class="state"><b>VERIFIED</b><span>Policy, identity, hashes, time, rationale, and scope pass.</span></article>
+        <article class="state"><b>APPLYING</b><span>Immutable decision plus bounded projections in one transaction.</span></article>
+        <article class="state"><b>DERIVED</b><span>Oracle reaches exactly the expected milestone.</span></article>
+        <article class="state"><b>CLOSED</b><span>Session closes; next gate requires a new packet and decision.</span></article>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="panel"><h3>Changes requested</h3><p>The immutable outcome is retained, no acceptance projection is written, and the milestone does not advance. Any repair changes hashes and therefore requires a new packet.</p></div>
+        <div class="panel"><h3>Reviewer succession</h3><p>A reviewer change requires a reviewed successor policy. It never edits the old policy and invalidates every still-pending or downstream approval whose policy hash differs.</p></div>
+      </div>
+    </section>
+
+    <section id="migration">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Compatibility and migration</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Observed book state</th><th>Classification</th><th>Action</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>No human review evidence</td><td><span class="tag create">Eligible</span></td><td>First decision creates policy and writes v2 accountable projections.</td><td>No historical semantic claim exists to preserve.</td></tr>
+          <tr><td>Valid gap decision; graph/profile approvals pending</td><td><span class="tag change">Eligible with import</span></td><td>Use immutable gap reviewer as policy anchor; translate mutable coverage projection; preserve decision bytes.</td><td>Supports the Communist Manifesto without inventing or deleting evidence.</td></tr>
+          <tr><td>Completed dual-person graph or later approval</td><td><span class="tag retain">Legacy v1</span></td><td>Continue validating with legacy predicates; no automatic conversion.</td><td>Rewriting completed independence evidence would change history.</td></tr>
+          <tr><td>Malformed, stale, missing, or ambiguous legacy evidence</td><td><span class="tag forbid">Blocked</span></td><td>Stop; produce a read-only diagnostic and explicit remediation plan.</td><td>Migration is not an evidence-repair shortcut.</td></tr>
+          <tr><td>Reviewer identity differs across eligible pre-graph decisions</td><td><span class="tag forbid">Blocked</span></td><td>Require an explicit reviewed policy-selection decision; do not guess.</td><td>Identity ambiguity changes authority.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>No extra happy-path command:</strong> <code>review open</code> classifies without writing. <code>review finish --apply</code> presents migration in its plan and performs it only alongside a valid human decision. Separate migration tooling remains available for fleet audit and exceptional remediation. Before the canary, BookOps adds an honest <code>gap-accepted</code> checkpoint stage; review identities remain in the private book, not copied into runtime views or checkpoint manifests.</div>
+    </section>
+
+    <section id="recovery">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Failure, recovery and rollback</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Failure</th><th>Detection</th><th>Durable protection</th><th>Recovery / visible result</th></tr></thead>
+        <tbody>
+          <tr><td>Wrong reviewer</td><td>Decision identity differs from policy.</td><td>Verification runs before decision record or ledger write.</td><td>Reject with expected role; preserve downloaded file for correction.</td></tr>
+          <tr><td>AI or fabricated signer</td><td>Identity/role fails human truth rules.</td><td>Policy and decision validation both fail closed.</td><td>No write; never downgrade to “operator.”</td></tr>
+          <tr><td>Artifact drift</td><td>Raw bytes/hash/length mismatch.</td><td>Packet is content-addressed.</td><td>Refresh review; old decision cannot bind new bytes.</td></tr>
+          <tr><td>Reviewable-core drift</td><td>Post-apply core hash differs.</td><td>Only declared review metadata may change.</td><td>Rollback all projections and delete uncommitted decision target.</td></tr>
+          <tr><td>Ineligible legacy book</td><td>Completed dual evidence or ambiguous history.</td><td>Classifier is read-only and version-aware.</td><td>Stay on legacy validator or produce separate remediation plan.</td></tr>
+          <tr><td>Crash during multi-file apply</td><td>Durable writer/readback or derived postcondition fails.</td><td>Book-local backups and no-clobber decision path.</td><td>Restore exact prior bytes; checkpoint recovery remains available.</td></tr>
+          <tr><td>Expected milestone not reached</td><td>Canonical oracle returns another milestone.</td><td>Derivation is outside the adapter’s claimed outcome.</td><td>Rollback and surface the first canonical blocker.</td></tr>
+          <tr><td>Public identity leak</td><td>Snapshot/docs privacy scanner detects reviewer or policy material.</td><td>Staging build fails before Wrangler.</td><td>Keep review local; name exact offending public artifact.</td></tr>
+          <tr><td>Reviewer succession</td><td>New successor policy hash selected.</td><td>Old policy and decisions remain immutable.</td><td>Invalidate downstream old-policy approvals and re-open earliest affected gate.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="verification">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Security, verification and success</h2></div>
+      <div class="grid3">
+        <article class="panel"><h3>Trust boundary</h3><p>Only <code>review finish --apply</code> may convert a verified human decision into canonical evidence. Workbench, staging, validators, agents, dashboards, and generated docs remain non-authoritative.</p></article>
+        <article class="panel"><h3>Compatibility proof</h3><p>The same validator suite must pass unchanged legacy dual-person fixtures and new accountable fixtures. The schema branch is explicit; no heuristic field sniffing determines authority.</p></article>
+        <article class="panel"><h3>Success</h3><p>The designated human can traverse every human gate with one identity and one decision per gate; the Communist Manifesto reaches <code>graph-approved</code> without a fabricated second signer.</p></article>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Case family</th><th>Required positive proof</th><th>Required denial proof</th><th>Tier</th></tr></thead>
+        <tbody>
+          <tr><td>Policy</td><td>First decision anchors; later same identity passes.</td><td>Different, revoked, expired, AI, or malformed reviewer fails.</td><td>Unit + file-backed integration</td></tr>
+          <tr><td>Schema</td><td>Legacy v1 and accountable v2 each validate.</td><td>Mixed vocabulary or wrong mode fails closed.</td><td>Ledger integration</td></tr>
+          <tr><td>Hashing</td><td>Review metadata changes preserve core hash.</td><td>Any semantic change alters core hash.</td><td>Unit + property fixtures</td></tr>
+          <tr><td>Finish</td><td>One decision advances one exact gate.</td><td>Drift, wrong identity, weak rationale, or partial write leaves prior bytes.</td><td>CLI + real filesystem</td></tr>
+          <tr><td>Migration</td><td>Pending/derived eligible state migrates deterministically.</td><td>Completed dual-person or ambiguous evidence is retained/blocked.</td><td>File-backed integration</td></tr>
+          <tr><td>Privacy</td><td>Private local review may show policy state.</td><td>Public snapshot, docs, runtime views, and release bundle contain no identity.</td><td>Integration + E2E</td></tr>
+          <tr><td>Canary</td><td>Communist Manifesto gap anchor → accountable graph decision → graph-approved.</td><td>No direct JSON edit, invented signature, public staging of private source, or skipped gate.</td><td>Real local canary</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout green"><strong>Definition of realized:</strong> normative docs, schemas, validators, BookOps, workbench, batch authorization, projections, generated views, and the real canary all express one compatible answer. A passing plan or UI screenshot alone is not completion evidence.</div>
+    </section>
+
+    <section id="handoff">
+      <div class="sec-head"><span class="sec-num">10</span><h2>Implementation handoff</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Lane</th><th>Delivers</th><th>Consumes</th><th>Exit evidence</th></tr></thead>
+        <tbody>
+          <tr><td>Quality contract</td><td>Truthful accountable-human vocabulary and legacy clause across audit, authoring, and publication guidance.</td><td>AHR-01–12</td><td>Canonical skills and projections byte-aligned; contract tests pass.</td></tr>
+          <tr><td>Ledger authority</td><td>Versioned v1/v2 schemas, reviewable-core hashes, dual-mode validators.</td><td>Policy and evidence contracts</td><td>Ledger/booklib tests prove both modes and denial paths.</td></tr>
+          <tr><td>BookOps review</td><td>Policy classifier, packet v2, identity verification, atomic applications.</td><td>Ledger authority</td><td>Real CLI/file integration proves plan/apply/rollback.</td></tr>
+          <tr><td>Batch operations</td><td>One accountable human with agent authoring and no synthetic approval.</td><td>Project reviewer policy</td><td>Authorization/dispatch tests and exact cohort fixture.</td></tr>
+          <tr><td>Workbench</td><td>Policy-aware, low-friction identity UX and truthful labels.</td><td>Packet v2</td><td>Keyboard/mobile/a11y/privacy E2E.</td></tr>
+          <tr><td>Canary</td><td>Communist Manifesto graph review round-trip.</td><td>All preceding lanes</td><td>Immutable decision, exact changed paths, <code>graph-approved</code> derivation.</td></tr>
+          <tr><td>Docs and fleet</td><td>Runbook, capability views, 29-book authorization and rollout.</td><td>Canary evidence</td><td>No stale independent-review guidance in current authority.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid2" style="margin-top:12px">
+        <article class="panel"><h3>Implementation plan</h3><p><a href="../tasks/cl0332_bookops_single_accountable_human_task_plan.html">Open the TDD execution plan</a>. It owns file-level sequencing, RED/GREEN increments, rollout, rollback, and commands.</p></article>
+        <article class="panel"><h3>Workflow note</h3><p>The design is approved in conversation. No commit, Notion state transition, Slack notification, deployment, or production mutation is implied by this artifact.</p></article>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="sec-head"><span class="sec-num">11</span><h2>Evidence and change log</h2></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Evidence</th><th>Revision / locator</th><th>Establishes</th></tr></thead>
+        <tbody>
+          <tr><td>I332 target architecture</td><td><code>cl0332_bookops_execution_readiness_target_architecture.md</code></td><td>Existing authorities, rollout gates, and obsolete non-lead reviewer requirement.</td></tr>
+          <tr><td>Quality contract</td><td><code>audit-infinity-notes-book/references/book-quality-contract.md</code></td><td>Current independent gap and dual graph obligations that must be versioned.</td></tr>
+          <tr><td>Ledger schema and validator</td><td><code>scripts/booklib/ledger-schema.json</code>, <code>validate-ledgers.mjs</code></td><td>Current v1 fields, same-person rejection, and raw artifact approval hashes.</td></tr>
+          <tr><td>BookOps review implementation</td><td><code>packages/bookops/src/reviews/</code></td><td>Current packet lead identity, finish transaction, graph precondition, and gate applications.</td></tr>
+          <tr><td>Batch authorization</td><td><code>packages/bookops/src/stores/batch-authorizations.ts</code></td><td>Current set-disjoint author/reviewer rule and human-only signer protection.</td></tr>
+          <tr><td>Review workbench</td><td><code>packages/review-workbench/src/</code></td><td>Current read-only decision download UX and identity/rationale validation.</td></tr>
+          <tr><td>Canary derivation</td><td><code>examples/the-communist-manifesto</code>, observed 2026-08-25</td><td><code>gap-accepted</code> with <code>graph-approved</code> as first blocker.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <footer><p><b>Architecture:</b> I332-AHR-A1 · v1.0 · approved design / reconciliation draft</p><p><b>Change log:</b> 2026-08-25 — replaces the proposed same-person dual-role shortcut with a versioned single accountable human model; preserves immutable decisions, legacy validation, semantic gates, privacy, rights, and release separation.</p><p><b>Source state:</b> committed base <code>c9db5f7999b875943704adda902fe57fc45360c7</code> plus uncommitted I332 review-workbench implementation inspected in the dedicated worktree.</p></footer>
+  </main>
+  <script>
+    (() => {
+      const figures = ["review-flow"];
+      for (const figureId of figures) {
+        const figure = document.getElementById(figureId);
+        const buttons = [...document.querySelectorAll(`[data-figure="${figureId}"]`)];
+        for (const button of buttons) button.addEventListener("click", () => {
+          figure.classList.remove("mode-prepare", "mode-decide", "mode-apply", "mode-legacy");
+          const mode = button.dataset.mode;
+          if (mode !== "all") figure.classList.add(`mode-${mode}`);
+          for (const peer of buttons) peer.setAttribute("aria-pressed", String(peer === button));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

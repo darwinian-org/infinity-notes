@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en" data-plan-version="1" data-source-commit="c9db5f7999b875943704adda902fe57fc45360c7">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I332 · BookOps Review Workbench Implementation Plan</title>
+  <style>
+    :root {
+      --paper: #f3f0e8;
+      --paper-2: #ebe6db;
+      --card: #fbfaf5;
+      --ink: #18211d;
+      --muted: #68736d;
+      --line: #c9cec5;
+      --deep: #101815;
+      --deep-2: #17221d;
+      --mint: #3f9670;
+      --mint-soft: #dcece3;
+      --amber: #b9781d;
+      --amber-soft: #f2e6cf;
+      --blue: #477da5;
+      --blue-soft: #dce8f1;
+      --red: #a7453e;
+      --red-soft: #f1dfdc;
+      --sans: Avenir, "Avenir Next", "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", Palatino, Georgia, serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --shadow: 0 16px 45px rgba(20, 30, 25, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 93% 4%, rgba(63, 150, 112, .11), transparent 28rem),
+        var(--paper);
+      font: 15px/1.58 var(--sans);
+    }
+    a { color: inherit; text-decoration-color: var(--mint); text-underline-offset: 3px; }
+    code, pre { font-family: var(--mono); }
+    code { font-size: .88em; }
+    .skip {
+      position: fixed; left: -9999px; top: 12px; z-index: 100;
+      background: var(--deep); color: white; padding: 10px 14px;
+    }
+    .skip:focus { left: 12px; }
+    .shell { width: min(1480px, calc(100% - 40px)); margin: 0 auto; }
+    .mast {
+      min-height: 620px;
+      color: #eef4ef;
+      background:
+        linear-gradient(115deg, rgba(63, 150, 112, .12), transparent 45%),
+        var(--deep);
+      border-bottom: 5px solid var(--mint);
+    }
+    .mast-grid {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, .7fr);
+      align-items: end;
+      gap: 56px;
+      padding: 70px 0 62px;
+    }
+    .eyebrow, .kicker, .task-number, .status-chip, .label {
+      font: 700 10px/1.2 var(--mono);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: #85d5af; }
+    h1 {
+      margin: 18px 0 22px;
+      max-width: 950px;
+      font: 500 clamp(48px, 7.5vw, 104px)/.92 var(--serif);
+      letter-spacing: -.052em;
+    }
+    .lede {
+      max-width: 820px;
+      color: #c8d4cd;
+      font: 19px/1.58 var(--serif);
+    }
+    .plan-meta {
+      border: 1px solid #364840;
+      background: rgba(23, 34, 29, .8);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .plan-meta dl { margin: 0; display: grid; gap: 14px; }
+    .plan-meta div { border-bottom: 1px solid #304139; padding-bottom: 10px; }
+    .plan-meta div:last-child { border: 0; padding: 0; }
+    .plan-meta dt { color: #88a096; font: 9px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .plan-meta dd { margin: 4px 0 0; color: #f2f6f3; font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: -1px;
+    }
+    .quick-strip article { background: var(--card); padding: 22px; }
+    .quick-strip strong { display: block; font: 500 28px/1.1 var(--serif); }
+    .quick-strip span { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .11em; }
+    .toc {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(243, 240, 232, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .toc-inner { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 10px 0; }
+    .toc a { white-space: nowrap; padding: 7px 10px; border: 1px solid transparent; font: 10px var(--mono); text-decoration: none; }
+    .toc a:hover, .toc a:focus { border-color: var(--mint); background: var(--card); outline: none; }
+    section { scroll-margin-top: 70px; }
+    .section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+    .section-head h2 { margin: 3px 0 8px; font: 500 clamp(32px, 4vw, 54px)/1 var(--serif); letter-spacing: -.035em; }
+    .section-head p { max-width: 840px; margin: 0; color: var(--muted); }
+    .kicker { color: var(--mint); padding-top: 8px; }
+    .scqa, .invariant-grid, .gate-grid, .file-grid, .done-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .scqa { grid-template-columns: repeat(4, 1fr); }
+    .scqa article, .invariant, .gate-card, .file-card, .done-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+    .scqa h3, .invariant h3, .gate-card h3, .file-card h3, .done-card h3 { margin: 0 0 8px; font-size: 14px; }
+    .scqa p, .invariant p, .gate-card p, .file-card p, .done-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .scqa .answer { border-color: var(--mint); background: var(--mint-soft); }
+    .invariant-grid { grid-template-columns: repeat(3, 1fr); margin-top: 20px; }
+    .invariant b { color: var(--mint); font: 700 11px var(--mono); }
+    .diagram-card {
+      background: var(--deep);
+      color: #eef4ef;
+      border: 1px solid #2d3f37;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .diagram-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 16px; }
+    .diagram-top h3 { margin: 2px 0 0; font: 500 25px var(--serif); }
+    .diagram-top p { margin: 0; color: #9eaea6; max-width: 700px; font-size: 12px; }
+    .flow-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+    .flow-controls button {
+      border: 1px solid #3a4e45;
+      background: #18241f;
+      color: #e7eee9;
+      padding: 8px 10px;
+      cursor: pointer;
+      font: 10px var(--mono);
+    }
+    .flow-controls button:hover, .flow-controls button[aria-pressed="true"] { border-color: #85d5af; color: #85d5af; }
+    .flow-controls button:focus-visible { outline: 3px solid #85d5af; outline-offset: 2px; }
+    .diagram-scroll { overflow-x: auto; border: 1px solid #2c3c35; background: #121c18; }
+    svg { display: block; min-width: 1180px; width: 100%; height: auto; }
+    .node rect { fill: #1a2822; stroke: #465a51; stroke-width: 1.5; }
+    .node .title { fill: #f0f5f1; font: 700 12px var(--sans); }
+    .node .role { fill: #9eb0a7; font: 10px var(--mono); }
+    .lane-label { fill: #7e9389; font: 700 9px var(--mono); letter-spacing: 1.5px; }
+    .invariant-lane { fill: #21352c; stroke: #4c8a6d; }
+    .invariant-text { fill: #9fe0bd; font: 700 11px var(--mono); letter-spacing: .8px; }
+    .edge-local { stroke: #60bd8e; }
+    .edge-stage { stroke: #72a9d2; }
+    .edge-control { stroke: #e0a646; }
+    .edge { fill: none; stroke-width: 2; marker-end: url(#arrow); }
+    .badge { fill: #101815; stroke-width: 1.5; }
+    .badge-local { stroke: #60bd8e; }
+    .badge-stage { stroke: #72a9d2; }
+    .badge-control { stroke: #e0a646; }
+    .badge-text { fill: #f4f7f5; font: 700 10px var(--mono); text-anchor: middle; dominant-baseline: central; }
+    .flow-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #31433b; border: 1px solid #31433b; margin-top: 12px; }
+    .flow-key div { background: #17221d; padding: 12px; color: #acbbb3; font: 10px/1.5 var(--mono); }
+    .flow-key b { color: #f2f6f3; }
+    .diagram-card.mode-local .el:not(.f-local),
+    .diagram-card.mode-stage .el:not(.f-stage),
+    .diagram-card.mode-control .el:not(.f-control) { opacity: .1; }
+    .el { transition: opacity .18s ease; }
+    .legend { display: flex; flex-wrap: wrap; gap: 15px; color: #9eaea6; font: 10px var(--mono); margin-top: 14px; }
+    .legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 6px; }
+    .legend .local { background: #60bd8e; }
+    .legend .stage { background: #72a9d2; }
+    .legend .control { background: #e0a646; }
+    .gate-grid { grid-template-columns: repeat(4, 1fr); }
+    .gate-card { position: relative; min-height: 190px; }
+    .gate-card .status-chip { display: inline-block; margin-bottom: 12px; color: var(--amber); }
+    .gate-card ul { margin: 10px 0 0; padding-left: 17px; color: var(--muted); font-size: 12px; }
+    .gate-card.human { border-top: 4px solid var(--amber); }
+    .gate-card.mechanical { border-top: 4px solid var(--blue); }
+    .gate-card.release { border-top: 4px solid var(--mint); }
+    .happy-path {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(135px, 1fr));
+      gap: 0;
+      overflow-x: auto;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .happy-step { min-width: 135px; position: relative; padding: 12px 16px 12px 12px; border: 1px solid var(--line); background: #fff; }
+    .happy-step:not(:last-child)::after { content: ""; position: absolute; right: -1px; top: 50%; width: 18px; height: 2px; background: var(--amber); transform: translateX(100%); z-index: 2; }
+    .happy-step strong { display: block; font-size: 12px; }
+    .happy-step span { display: block; color: var(--muted); font: 9px/1.5 var(--mono); margin-top: 5px; }
+    .happy-step b { color: var(--amber); font: 700 10px var(--mono); }
+    .phase-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 20px 0 30px; }
+    .phase { border: 1px solid var(--line); background: var(--card); padding: 14px; }
+    .phase strong { display: block; font-size: 12px; }
+    .phase span { color: var(--muted); font: 9px var(--mono); }
+    .task-list { display: grid; gap: 12px; }
+    .task {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 5px 16px rgba(20, 30, 25, .035);
+    }
+    .task summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 66px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 17px 18px;
+    }
+    .task summary::-webkit-details-marker { display: none; }
+    .task summary:hover { background: #f6f3eb; }
+    .task-number { color: var(--mint); }
+    .task-title { font-weight: 700; }
+    .task-summary { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .task-dep { color: var(--muted); font: 9px var(--mono); text-align: right; }
+    .task-body { padding: 0 18px 22px 98px; border-top: 1px solid var(--line); }
+    .task-body h4 { margin: 20px 0 7px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .task-body ul, .task-body ol { margin: 7px 0; padding-left: 20px; }
+    .task-body li { margin: 4px 0; }
+    .task-body code { overflow-wrap: anywhere; }
+    pre {
+      overflow-x: auto;
+      margin: 10px 0;
+      padding: 14px;
+      color: #e8f0eb;
+      background: #16211c;
+      border-left: 3px solid var(--mint);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .expected { border-left-color: var(--amber); }
+    .commit { border-left-color: var(--blue); }
+    .tdd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tdd-card { background: var(--card); border: 1px solid var(--line); padding: 18px; }
+    .tdd-card h3 { margin: 0 0 10px; font-size: 14px; }
+    .tdd-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
+    .case-table, .command-table, .file-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+    .case-table th, .command-table th, .file-table th { text-align: left; background: var(--paper-2); color: var(--muted); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .case-table th, .case-table td, .command-table th, .command-table td, .file-table th, .file-table td { border-bottom: 1px solid var(--line); padding: 10px; vertical-align: top; }
+    .case-table td, .command-table td, .file-table td { font-size: 12px; }
+    .file-grid { grid-template-columns: repeat(3, 1fr); }
+    .file-card code { display: block; margin-top: 8px; }
+    .risk-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .risk { border: 1px solid var(--line); background: var(--card); padding: 18px; }
+    .risk strong { display: block; margin-bottom: 7px; }
+    .risk dl { margin: 0; display: grid; gap: 8px; }
+    .risk dt { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .risk dd { margin: 2px 0 0; font-size: 12px; }
+    .done-grid { grid-template-columns: repeat(3, 1fr); }
+    .done-card { border-top: 4px solid var(--mint); }
+    .callout { border: 1px solid var(--amber); background: var(--amber-soft); padding: 16px; margin-top: 20px; }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .foot { padding: 28px 0 48px; color: var(--muted); font: 10px/1.65 var(--mono); }
+    .foot code { color: var(--ink); }
+    @media (max-width: 1050px) {
+      .mast-grid, .section-head { grid-template-columns: 1fr; }
+      .quick-strip, .gate-grid { grid-template-columns: 1fr 1fr; }
+      .scqa, .invariant-grid, .file-grid, .done-grid { grid-template-columns: 1fr 1fr; }
+      .phase-list { grid-template-columns: 1fr 1fr 1fr; }
+      .task-body { padding-left: 20px; }
+    }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 24px, 1480px); }
+      .mast-grid { padding: 48px 0; }
+      .quick-strip, .scqa, .invariant-grid, .gate-grid, .file-grid, .done-grid, .tdd-grid, .risk-list { grid-template-columns: 1fr; }
+      .phase-list { grid-template-columns: 1fr 1fr; }
+      .task summary { grid-template-columns: 52px 1fr; }
+      .task-dep { grid-column: 2; text-align: left; }
+      .diagram-top { align-items: start; flex-direction: column; }
+    }
+    @media print {
+      .toc, .flow-controls { display: none; }
+      body { background: white; }
+      .mast { min-height: auto; }
+      .mast-grid { min-height: auto; padding: 30px 0; }
+      .task { break-inside: avoid; }
+      .task:not([open]) .task-body { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside style="border-bottom:1px solid #6f5322;background:#20190d;color:#f2e6cf;padding:12px 20px;font:12px/1.55 var(--mono)" aria-label="Approved reviewer-governance amendment">
+    <strong style="color:#f2b84b">Approved amendment · 2026-08-25:</strong>
+    <a style="color:#85d5af" href="../analyses/cl0332_bookops_single_accountable_human_target_architecture.html">single accountable human target architecture</a>
+    and <a style="color:#85d5af" href="cl0332_bookops_single_accountable_human_task_plan.html">execution plan</a>
+    supersede this plan’s lead/non-lead, independent-reviewer, and same-person-rejection topology. The workbench remains read-only and keeps one packet-bound decision per gate.
+  </aside>
+  <a class="skip" href="#main">Skip to implementation plan</a>
+
+  <header class="mast">
+    <div class="shell mast-grid">
+      <div>
+        <span class="eyebrow">Infinity Notes · I332 · GATE 2 implementation plan</span>
+        <h1>BookOps Review Workbench</h1>
+        <p class="lede">A focused, human-gated review system with one-command local opening, public-safe Wrangler previews, hash-bound decisions, and zero authority leakage into the browser.</p>
+      </div>
+      <aside class="plan-meta" aria-label="Plan provenance">
+        <dl>
+          <div><dt>Goal</dt><dd>Make every BookOps human gate intuitive, visual, fast, and evidence-correct.</dd></div>
+          <div><dt>Execution</dt><dd>Use executing-plans or subagent-driven-development after G2 approval.</dd></div>
+          <div><dt>Source commit</dt><dd>c9db5f7999b875943704adda902fe57fc45360c7</dd></div>
+          <div><dt>Branch</dt><dd>codex/i332-bookops-execution-readiness</dd></div>
+          <div><dt>Generated</dt><dd>2026-08-25T04:13:30Z</dd></div>
+          <div><dt>Plan path</dt><dd>.ai/tasks/cl0332_bookops_review_workbench_task_plan.html</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </header>
+
+  <div class="shell quick-strip" aria-label="Plan summary">
+    <article><strong>14</strong><span>Dependency-ordered tasks</span></article>
+    <article><strong>2</strong><span>Happy-path commands</span></article>
+    <article><strong>0</strong><span>Browser-side mutations</span></article>
+    <article><strong>72h</strong><span>Default preview lifetime</span></article>
+  </div>
+
+  <nav class="toc" aria-label="Plan sections">
+    <div class="shell toc-inner">
+      <a href="#target">Target</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#gates">Gate views</a>
+      <a href="#procedure">Procedure</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#testing">TDD contract</a>
+      <a href="#files">File map</a>
+      <a href="#risks">Risks</a>
+      <a href="#done">Definition of green</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="section shell" id="target">
+      <div class="section-head">
+        <span class="kicker">00 · Target state</span>
+        <div><h2>Review the book, not the machinery</h2><p>The reviewer sees the decision, material evidence, changed state, and blockers first. Hashes, schemas, full inventories, and operator commands stay available without dominating the experience.</p></div>
+      </div>
+
+      <div class="scqa">
+        <article><h3>Situation</h3><p>BookOps has eight canonical editorial milestones, five human-evidence boundaries, operational authority decisions, and an immutable release chain.</p></article>
+        <article><h3>Complication</h3><p>Today reviewers inspect raw JSON and manually assemble commands. The public frontend cannot render private dossiers, and staging does not encode review safety.</p></article>
+        <article><h3>Question</h3><p>How can a human open the right evidence instantly, focus on material questions, preview the real book, and make one valid decision without weakening authority?</p></article>
+        <article class="answer"><h3>Answer</h3><p>Add a separate review workbench: local for private evidence, Wrangler staging for public-safe rendered books, and existing BookOps for verification and application.</p></article>
+      </div>
+
+      <div class="invariant-grid">
+        <article class="invariant"><b>I-01</b><h3>The UI never applies</h3><p>It emits a decision file. Only BookOps verifies, records, and advances a gate.</p></article>
+        <article class="invariant"><b>I-02</b><h3>Private evidence stays local</h3><p>Source units, candidate paths, reviewer identities, and internal provenance never enter remote staging.</p></article>
+        <article class="invariant"><b>I-03</b><h3>Staging is not publication</h3><p>A preview URL supplies visual evidence only; it never changes production state or proves acceptance.</p></article>
+        <article class="invariant"><b>I-04</b><h3>The oracle remains canonical</h3><p>The workbench observes <code>derive-milestone</code> and ledger validators; it does not redefine milestone logic.</p></article>
+        <article class="invariant"><b>I-05</b><h3>One command in, one command out</h3><p><code>review open</code> prepares and opens; <code>review finish</code> verifies and advances.</p></article>
+        <article class="invariant"><b>I-06</b><h3>ReleaseOps remains exclusive</h3><p>The review feature cannot upload production content, move pointers, deploy production Pages, or close releases.</p></article>
+      </div>
+    </section>
+
+    <section class="section shell" id="architecture">
+      <div class="section-head">
+        <span class="kicker">01 · Architecture</span>
+        <div><h2>One workbench, three isolated flows</h2><p>The base diagram answers “what are the parts and who owns authority?” Use the controls to isolate local review, public staging, or decision finalization without losing spatial context.</p></div>
+      </div>
+
+      <figure class="diagram-card" id="architecture-figure">
+        <div class="diagram-top">
+          <div><span class="label">Layered system map</span><h3>Actors → control plane → evidence services → surfaces → enforcement</h3></div>
+          <div class="flow-controls" aria-label="Isolate architecture flow">
+            <button type="button" data-figure="architecture-figure" data-mode="all" aria-pressed="true">All flows</button>
+            <button type="button" data-figure="architecture-figure" data-mode="local" aria-pressed="false">Local review</button>
+            <button type="button" data-figure="architecture-figure" data-mode="stage" aria-pressed="false">Public staging</button>
+            <button type="button" data-figure="architecture-figure" data-mode="control" aria-pressed="false">Decision authority</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" tabindex="0" aria-label="Architecture diagram; scroll horizontally when needed">
+          <svg viewBox="0 0 1280 520" role="img" aria-labelledby="arch-title arch-desc">
+            <title id="arch-title">BookOps Review Workbench target architecture</title>
+            <desc id="arch-desc">A left-to-right map showing the reviewer, BookOps review CLI, packet and snapshot services, local and remote surfaces, and canonical enforcement. Local review, staging, and decision flows can be isolated.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b6c5bd"></path></marker>
+            </defs>
+
+            <rect class="invariant-lane" x="35" y="24" width="1210" height="48" rx="3"></rect>
+            <text class="invariant-text" x="640" y="53" text-anchor="middle">INVARIANT · THE BROWSER MAY EXPLAIN AND EMIT A DECISION; ONLY BOOKOPS MAY VERIFY, RECORD, OR APPLY IT</text>
+
+            <text class="lane-label" x="45" y="112">ACTOR</text>
+            <text class="lane-label" x="250" y="112">CONTROL PLANE</text>
+            <text class="lane-label" x="510" y="112">EVIDENCE SERVICES</text>
+            <text class="lane-label" x="795" y="112">REVIEW SURFACES</text>
+            <text class="lane-label" x="1060" y="112">ENFORCEMENT</text>
+
+            <g class="node el f-local f-stage f-control" transform="translate(35 175)"><rect width="155" height="88" rx="4"></rect><text class="title" x="14" y="28">Human reviewer</text><text class="role" x="14" y="50">judgment + identity</text><text class="role" x="14" y="67">one material decision</text></g>
+
+            <g class="node el f-local f-stage f-control" transform="translate(235 175)"><rect width="205" height="88" rx="4"></rect><text class="title" x="14" y="28">BookOps review CLI</text><text class="role" x="14" y="50">open · stage · close</text><text class="role" x="14" y="67">finish · status</text></g>
+
+            <g class="node el f-local f-control" transform="translate(500 135)"><rect width="225" height="82" rx="4"></rect><text class="title" x="14" y="27">Gate adapter catalog</text><text class="role" x="14" y="49">artifact selection</text><text class="role" x="14" y="65">questions + decision contract</text></g>
+            <g class="node el f-local f-control" transform="translate(500 245)"><rect width="225" height="82" rx="4"></rect><text class="title" x="14" y="27">Packet + decision services</text><text class="role" x="14" y="49">hash binding + drift</text><text class="role" x="14" y="65">verify + apply adapter</text></g>
+            <g class="node el f-stage" transform="translate(500 355)"><rect width="225" height="82" rx="4"></rect><text class="title" x="14" y="27">Public-safe snapshot</text><text class="role" x="14" y="49">privacy + rights preflight</text><text class="role" x="14" y="65">deterministic bundle</text></g>
+
+            <g class="node el f-local f-control" transform="translate(790 135)"><rect width="215" height="82" rx="4"></rect><text class="title" x="14" y="27">Local Vite workbench</text><text class="role" x="14" y="49">127.0.0.1 only</text><text class="role" x="14" y="65">private evidence, read-only</text></g>
+            <g class="node el f-stage" transform="translate(790 355)"><rect width="215" height="82" rx="4"></rect><text class="title" x="14" y="27">Wrangler preview</text><text class="role" x="14" y="49">unauthenticated, public-safe</text><text class="role" x="14" y="65">expires after 72 hours</text></g>
+
+            <g class="node el f-local f-control" transform="translate(1060 125)"><rect width="185" height="82" rx="4"></rect><text class="title" x="14" y="27">Milestone oracle</text><text class="role" x="14" y="49">canonical predicate</text><text class="role" x="14" y="65">first blocker</text></g>
+            <g class="node el f-control" transform="translate(1060 245)"><rect width="185" height="82" rx="4"></rect><text class="title" x="14" y="27">Private runtime</text><text class="role" x="14" y="49">records + events</text><text class="role" x="14" y="65">fenced mutation</text></g>
+            <g class="node el f-stage f-control" transform="translate(1060 365)"><rect width="185" height="82" rx="4"></rect><text class="title" x="14" y="27">ReleaseOps boundary</text><text class="role" x="14" y="49">production unchanged</text><text class="role" x="14" y="65">immutable closure only</text></g>
+
+            <path class="edge edge-local el f-local" d="M190 199 H212 V154 H500"></path>
+            <circle class="badge badge-local el f-local" cx="212" cy="154" r="11"></circle><text class="badge-text el f-local" x="212" y="154">①</text>
+            <path class="edge edge-local el f-local" d="M725 176 H790"></path>
+            <circle class="badge badge-local el f-local" cx="758" cy="176" r="11"></circle><text class="badge-text el f-local" x="758" y="176">②</text>
+            <path class="edge edge-local el f-local" d="M1005 176 H1030 V166 H1060"></path>
+            <circle class="badge badge-local el f-local" cx="1030" cy="166" r="11"></circle><text class="badge-text el f-local" x="1030" y="166">③</text>
+
+            <path class="edge edge-stage el f-stage" d="M440 230 H470 V396 H500"></path>
+            <circle class="badge badge-stage el f-stage" cx="470" cy="396" r="11"></circle><text class="badge-text el f-stage" x="470" y="396">④</text>
+            <path class="edge edge-stage el f-stage" d="M725 396 H790"></path>
+            <circle class="badge badge-stage el f-stage" cx="758" cy="396" r="11"></circle><text class="badge-text el f-stage" x="758" y="396">⑤</text>
+            <path class="edge edge-stage el f-stage" d="M1005 396 H1060"></path>
+            <circle class="badge badge-stage el f-stage" cx="1032" cy="396" r="11"></circle><text class="badge-text el f-stage" x="1032" y="396">⑥</text>
+
+            <path class="edge edge-control el f-control" d="M190 239 H215 V286 H500"></path>
+            <circle class="badge badge-control el f-control" cx="215" cy="286" r="11"></circle><text class="badge-text el f-control" x="215" y="286">⑦</text>
+            <path class="edge edge-control el f-control" d="M725 286 H790 V220 H1030 V286 H1060"></path>
+            <circle class="badge badge-control el f-control" cx="790" cy="286" r="11"></circle><text class="badge-text el f-control" x="790" y="286">⑧</text>
+            <path class="edge edge-control el f-control" d="M1152 245 V207"></path>
+            <circle class="badge badge-control el f-control" cx="1152" cy="226" r="11"></circle><text class="badge-text el f-control" x="1152" y="226">⑨</text>
+          </svg>
+        </div>
+        <div class="flow-key" aria-label="Architecture edge key">
+          <div><b>①–③ · Local review</b><br>Resolve gate → serve declared evidence → observe canonical state.</div>
+          <div><b>④–⑥ · Public staging</b><br>Build redacted snapshot → deploy with Wrangler → stop at preview boundary.</div>
+          <div><b>⑦–⑨ · Decision authority</b><br>Download decision → verify/apply in BookOps → derive the next truthful state.</div>
+        </div>
+        <figcaption class="legend"><span><i class="local"></i>private local flow</span><span><i class="stage"></i>public-safe staging flow</span><span><i class="control"></i>authority/control flow</span></figcaption>
+      </figure>
+
+      <div class="callout"><strong>Explicit non-goal</strong>The new package is not a second milestone engine, a production publisher, a collaborative database, or a generic workflow builder. It is a deterministic review projection over existing authorities.</div>
+    </section>
+
+    <section class="section shell" id="gates">
+      <div class="section-head">
+        <span class="kicker">02 · Gate views</span>
+        <div><h2>Adapters encode what a human must see</h2><p>One shell hosts distinct evidence models. Every human gate has exactly one registered adapter; mechanical gates remain visible but cannot request a human signature.</p></div>
+      </div>
+      <div class="gate-grid">
+        <article class="gate-card mechanical"><span class="status-chip">Mapped · mechanical</span><h3>Source map</h3><p>Unit order, headings, roles, source binding, and initial coverage.</p><ul><li>Local source drill-down</li><li>No decision contract</li><li>First blocker shown</li></ul></article>
+        <article class="gate-card human"><span class="status-chip">Gap accepted · human</span><h3>Coverage and omissions</h3><p>Unit-by-unit claims, concepts, evidence, exclusions, gaps, and planned notes.</p><ul><li>Voice/source boundary</li><li>Material findings only</li><li>Packet-level decision</li></ul></article>
+        <article class="gate-card human"><span class="status-chip">Graph approved · human</span><h3>Argument topology</h3><p>One root, parent-edge logic, depth, distinctness, evidence, and planning band.</p><ul><li>Interactive tree</li><li>Sibling comparison</li><li>Hash-bound approval</li></ul></article>
+        <article class="gate-card mechanical"><span class="status-chip">Sections authored · mechanical</span><h3>Canonical decoders</h3><p>Typed reasoning moves, anchors, boundaries, qualifications, and source bindings.</p><ul><li>Role-floor diagnostics</li><li>Missing-function focus</li><li>No signature</li></ul></article>
+        <article class="gate-card mechanical"><span class="status-chip">Rendered · mechanical</span><h3>Actual book preview</h3><p>Production reader components at desktop/mobile widths with links, images, and KaTeX.</p><ul><li>Local and staged</li><li>Exact rendered hashes</li><li>Public-safe only remotely</li></ul></article>
+        <article class="gate-card human"><span class="status-chip">Decoder accepted · human</span><h3>Semantic realization</h3><p>Per-note rubric with source-specific explanation, score-2 requirement, and focused repair.</p><ul><li>What changed first</li><li>Representative sampling</li><li>Exception findings</li></ul></article>
+        <article class="gate-card human"><span class="status-chip">Private complete · human</span><h3>Whole-book coherence</h3><p>Welcome latent map, About inventory, navigation, metadata, visuals, identity scan, and curation readiness.</p><ul><li>Reader-to-decoder paths</li><li>Inventory reconciliation</li><li>One final private decision</li></ul></article>
+        <article class="gate-card release"><span class="status-chip">Release eligible · human</span><h3>Public safety</h3><p>Rights matrix, quote review, public inventory, curation parity, deterministic evidence, and release blockers.</p><ul><li>No production apply</li><li>Public bundle diff</li><li>ReleaseOps handoff</li></ul></article>
+        <article class="gate-card release"><span class="status-chip">Operational · reviewed</span><h3>Runtime decisions</h3><p>Batch authorization, blocker resolution, checkpoint restore, runtime reconciliation, and fenced attempts.</p><ul><li>Plan vs apply clarity</li><li>Authority + epoch</li><li>Recovery impact</li></ul></article>
+        <article class="gate-card release"><span class="status-chip">Release · reviewed inputs</span><h3>Immutable chain</h3><p>Plan, begin, apply, target verification, activation, Pages/live checks, rollback, and closure.</p><ul><li>One transition at a time</li><li>Remote records visible</li><li>ReleaseOps stays authoritative</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section shell" id="procedure">
+      <div class="section-head">
+        <span class="kicker">03 · Procedure</span>
+        <div><h2>One command to open, one to finish</h2><p>Primitives remain available for diagnosis and automation. The human happy path hides packet assembly and command composition while retaining hard authority boundaries.</p></div>
+      </div>
+      <div class="happy-path" aria-label="Human review happy path">
+        <article class="happy-step"><b>①</b><strong>Open</strong><span>auto-detect earliest human gate</span></article>
+        <article class="happy-step"><b>②</b><strong>Prepare</strong><span>derive, validate, hash, select evidence</span></article>
+        <article class="happy-step"><b>③</b><strong>Focus</strong><span>material questions and changed state first</span></article>
+        <article class="happy-step"><b>④</b><strong>Inspect</strong><span>source/graph locally; reader preview optionally staged</span></article>
+        <article class="happy-step"><b>⑤</b><strong>Decide</strong><span>approve or changes requested once</span></article>
+        <article class="happy-step"><b>⑥</b><strong>Download</strong><span>closed, hash-bound decision JSON</span></article>
+        <article class="happy-step"><b>⑦</b><strong>Finish</strong><span>verify, record, apply, derive next state</span></article>
+      </div>
+      <pre><code>pnpm bookops review open --presentation the-communist-manifesto
+pnpm bookops review open --presentation the-communist-manifesto --stage
+pnpm bookops review finish --decision &lt;downloaded-file&gt; --apply</code></pre>
+      <p class="callout"><strong>Usability contract</strong>No manual artifact selection, packet IDs, JSON editing, or per-claim approval form. Item-level interaction is required only for a material exception or a changes-requested finding.</p>
+    </section>
+
+    <section class="section shell" id="tasks">
+      <div class="section-head">
+        <span class="kicker">04 · Delivery plan</span>
+        <div><h2>Fourteen red → green increments</h2><p>Each task starts with one failing behavior test, implements the smallest contract, reruns focused and dependent suites, and ends at an atomic commit boundary. Commit commands are instructions for the eventual executor; this planning turn does not commit.</p></div>
+      </div>
+
+      <div class="phase-list" aria-label="Implementation phases">
+        <article class="phase"><strong>Phase A · Authority</strong><span>Tasks 1–3</span></article>
+        <article class="phase"><strong>Phase B · Local UX</strong><span>Tasks 4–8</span></article>
+        <article class="phase"><strong>Phase C · Staging</strong><span>Tasks 9–10</span></article>
+        <article class="phase"><strong>Phase D · Ergonomics</strong><span>Tasks 11–12</span></article>
+        <article class="phase"><strong>Phase E · Adoption</strong><span>Tasks 13–14</span></article>
+      </div>
+
+      <div class="task-list">
+        <details class="task" open>
+          <summary><span class="task-number">Task 01</span><span><span class="task-title">Register the review taxonomy and adapter contract</span><span class="task-summary">Make missing, duplicated, or incorrectly human-gated views impossible.</span></span><span class="task-dep">Depends: none</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/bookops/src/reviews/gate-adapters.ts</code></li><li>Create <code>packages/bookops/src/reviews/session-contracts.ts</code></li><li>Create <code>packages/bookops/test/review-gate-adapters.test.ts</code></li><li>Modify <code>packages/bookops/src/evidence/gate-catalog.ts</code></li><li>Modify <code>packages/bookops/src/domain/contracts.ts</code></li></ul>
+            <h4>RED</h4>
+            <pre><code>it("registers exactly one adapter for every human-evidence gate", () =&gt; {
+  const human = GATE_CATALOG.filter((gate) =&gt; gate.humanEvidenceRequired)
+  expect(human.map((gate) =&gt; REVIEW_GATE_ADAPTERS[gate.gateId]?.gateId))
+    .toEqual(human.map((gate) =&gt; gate.gateId))
+})</code></pre>
+            <pre class="expected"><code>pnpm test:bookops -- review-gate-adapters
+# Expected RED: REVIEW_GATE_ADAPTERS is undefined.</code></pre>
+            <h4>GREEN</h4>
+            <pre><code>export interface ReviewGateAdapter {
+  gateId: string
+  view: "source-map" | "coverage" | "graph" | "sections" |
+    "reader-preview" | "decoder" | "whole-book" | "release" | "operation"
+  localArtifactPaths: readonly string[]
+  remotePolicy: "forbidden" | "public-safe-render-only"
+  materialQuestions: readonly string[]
+  decisionContract: string | null
+  applyAdapter: string | null
+}</code></pre>
+            <p>Populate all canonical gates plus reviewed batch, blocker, checkpoint, reconciliation, curation, and release transition adapters. Mechanical gates have <code>decisionContract: null</code>.</p>
+            <h4>Verify and commit boundary</h4>
+            <pre><code>pnpm test:bookops -- review-gate-adapters
+pnpm test:bookops -- contracts</code></pre>
+            <pre class="commit"><code>git add packages/bookops/src/evidence/gate-catalog.ts packages/bookops/src/domain/contracts.ts packages/bookops/src/reviews packages/bookops/test/review-gate-adapters.test.ts
+git commit -m "[other] register BookOps review gate adapters"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 02</span><span><span class="task-title">Prepare deterministic review sessions</span><span class="task-summary">Resolve the earliest human gate, bind exact evidence, and describe the focused review.</span></span><span class="task-dep">Depends: 01</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/bookops/src/reviews/prepare.ts</code></li><li>Create <code>packages/bookops/src/reviews/projections.ts</code></li><li>Create <code>packages/bookops/test/review-prepare.test.ts</code></li><li>Modify <code>packages/bookops/src/reviews/packets.ts</code></li></ul>
+            <h4>RED → GREEN</h4>
+            <pre><code>it("prepares the earliest pending human gate without downstream evidence", () =&gt; {
+  const session = prepareReviewSession(fixture("mapped"))
+  expect(session.gate_id).toBe("gap-accepted")
+  expect(session.artifacts.map((item) =&gt; item.path)).toEqual(expectedGapDossier)
+  expect(session.private_paths).not.toContainEqual(expect.stringContaining("source-private"))
+})</code></pre>
+            <p>Implement a closed <code>review/session</code> record containing book identity, gate, prerequisite observation, packet ID, validator fingerprint, declared artifacts, private-only source routes, public-preview eligibility, material questions, and generated time. Repeated preparation over unchanged inputs must be byte-identical except for an explicitly excluded observation timestamp.</p>
+            <pre><code>pnpm test:bookops -- review-prepare
+pnpm test:book-ledgers</code></pre>
+            <pre class="commit"><code>git commit -m "[other] prepare deterministic BookOps review sessions"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 03</span><span><span class="task-title">Verify and apply one packet-level decision</span><span class="task-summary">Translate a human decision into only the embedded evidence required by its bound gate.</span></span><span class="task-dep">Depends: 01–02</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/bookops/src/reviews/finish.ts</code></li><li>Create <code>packages/bookops/src/reviews/applications.ts</code></li><li>Create <code>packages/bookops/test/review-finish.test.ts</code></li><li>Modify <code>packages/bookops/src/reviews/records.ts</code></li></ul>
+            <h4>Required behavior</h4>
+            <ol><li>Verify closed decision schema, packet ID, identity, role separation, timestamp, rationale, scores, and all artifact bytes.</li><li>Plan the exact affected files and expected next milestone without writing.</li><li>On <code>--apply</code>, record the immutable decision first, atomically update only the gate adapter's declared fields, then derive the new milestone.</li><li>On any failure, write nothing and preserve the decision file.</li></ol>
+            <pre><code>it("applies graph approval to every bound claim without inventing unreviewed prose", () =&gt; {
+  const plan = planReviewFinish({session, packet, decision})
+  expect(plan.changed_paths).toEqual([
+    "book-build/claim-ledger.json",
+    "book-build/thread-skeleton.json",
+    "book-build/book-profile.json",
+  ])
+  expect(plan.next_milestone).toBe("graph-approved")
+})</code></pre>
+            <pre><code>pnpm test:bookops -- review-finish
+pnpm test:book-ledgers</code></pre>
+            <pre class="commit"><code>git commit -m "[other] finish hash-bound BookOps reviews atomically"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 04</span><span><span class="task-title">Scaffold the review-workbench package and test harness</span><span class="task-summary">Create a dedicated Vite/React package without coupling it to the production frontend.</span></span><span class="task-dep">Depends: 02</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/package.json</code>, <code>tsconfig.json</code>, <code>vite.config.ts</code>, <code>index.html</code></li><li>Create <code>packages/review-workbench/src/main.tsx</code>, <code>styles.css</code>, <code>test/setup.ts</code></li><li>Create <code>packages/review-workbench/src/app.test.tsx</code></li><li>Modify <code>package.json</code> and <code>pnpm-lock.yaml</code></li></ul>
+            <pre><code>{
+  "name": "@infinity-notes/review-workbench",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit &amp;&amp; vite build",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  }
+}</code></pre>
+            <p>Use React 18, Vite 6, Testing Library, Vitest, existing Markdown/KaTeX packages, and no external runtime CDN or analytics dependency.</p>
+            <pre><code>pnpm install
+pnpm --filter @infinity-notes/review-workbench test
+pnpm --filter @infinity-notes/review-workbench build</code></pre>
+            <pre class="commit"><code>git commit -m "[build] scaffold the BookOps review workbench"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 05</span><span><span class="task-title">Build the loopback-only, read-only evidence server</span><span class="task-summary">Serve only declared session artifacts and explicitly requested source units.</span></span><span class="task-dep">Depends: 02, 04</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/src/server/index.ts</code></li><li>Create <code>packages/review-workbench/src/server/path-policy.ts</code></li><li>Create <code>packages/review-workbench/src/server/api.ts</code></li><li>Create <code>packages/review-workbench/test/local-server.test.ts</code></li></ul>
+            <h4>Security tests first</h4>
+            <pre><code>it.each([
+  ["external bind", {host: "0.0.0.0"}],
+  ["traversal", {path: "/artifact/../source-manifest.json"}],
+  ["undeclared file", {path: "/artifact/.env"}],
+  ["write method", {method: "POST", path: "/artifact/book-profile.json"}],
+])("rejects %s", async (_label, request) =&gt; {
+  await expect(serveFixture(request)).rejects.toThrow()
+})</code></pre>
+            <p>Bind with strict-port semantics to <code>127.0.0.1</code>. Use canonical paths, a session allowlist, <code>GET</code>/<code>HEAD</code> only, <code>Cache-Control: no-store</code>, CSP, no directory listing, and no API that accepts decision or mutation payloads.</p>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test -- local-server</code></pre>
+            <pre class="commit"><code>git commit -m "[other] serve BookOps review evidence read-only"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 06</span><span><span class="task-title">Implement the focus-first workbench shell</span><span class="task-summary">Put the decision, changed state, and material questions ahead of schema detail.</span></span><span class="task-dep">Depends: 04–05</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/src/components/review-shell.tsx</code></li><li>Create <code>gate-summary.tsx</code>, <code>material-questions.tsx</code>, <code>finding-list.tsx</code>, <code>evidence-inspector.tsx</code>, <code>decision-builder.tsx</code></li><li>Create <code>packages/review-workbench/src/state/review-store.ts</code></li><li>Create component and store tests beside each file</li></ul>
+            <h4>Behavior</h4>
+            <ul><li>First viewport shows the exact decision, prerequisite, drift status, changed artifacts, and first material question.</li><li>Drafts live only in browser storage keyed by packet hash; a new packet cannot inherit an old decision.</li><li>Approval is one final action. Findings can attach to artifact, unit, claim, concept, note, edge, or release record.</li><li>Decision download remains disabled until identity, role, timestamp, rationale, and required dispositions are complete.</li><li>Keyboard: next/previous unresolved, open evidence, add finding, approve/changes-requested confirmation.</li></ul>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test -- review-shell decision-builder review-store</code></pre>
+            <pre class="commit"><code>git commit -m "[ui] add the focus-first BookOps review shell"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 07</span><span><span class="task-title">Implement source, coverage, and graph views</span><span class="task-summary">Make gap and graph reviews visual, comparative, and source-grounded.</span></span><span class="task-dep">Depends: 01, 06</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/src/views/source-map-view.tsx</code></li><li>Create <code>coverage-view.tsx</code>, <code>argument-graph-view.tsx</code>, <code>claim-compare.tsx</code>, <code>source-unit-panel.tsx</code></li><li>Create <code>packages/review-workbench/src/graph/layout.ts</code> and tests</li><li>Add fixture <code>packages/review-workbench/test/fixtures/communist-manifesto-pass1/</code> containing redacted synthetic equivalents, never private source bytes</li></ul>
+            <h4>Acceptance</h4>
+            <ul><li>Unit table and local source are side-by-side with claims, concepts, evidence, exclusions, gaps, and planned notes.</li><li>Graph displays exactly one root, parent relationships, depth, source coverage, and candidate/approved state.</li><li>Sibling comparison highlights duplicated canonical claims, overlapping evidence, and distinction rationale without treating heuristics as acceptance.</li><li>Pozner introduction, authorial prefaces, primary text, and later notes render as visibly distinct voices.</li></ul>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test -- source-map coverage argument-graph</code></pre>
+            <pre class="commit"><code>git commit -m "[ui] visualize BookOps coverage and argument graphs"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 08</span><span><span class="task-title">Implement decoder, whole-book, operational, and release views</span><span class="task-summary">Cover every remaining human adapter without creating bespoke mini-apps.</span></span><span class="task-dep">Depends: 01, 06</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/src/views/section-view.tsx</code>, <code>decoder-review-view.tsx</code>, <code>whole-book-view.tsx</code>, <code>release-readiness-view.tsx</code></li><li>Create <code>operation-review-view.tsx</code> and <code>release-chain-view.tsx</code></li><li>Create shared <code>rubric-grid.tsx</code>, <code>artifact-diff.tsx</code>, <code>rights-matrix.tsx</code>, <code>release-chain.tsx</code></li><li>Add view tests and gate fixtures</li></ul>
+            <p>Decoder review must display exact rendered note hashes, score dimensions, rationales, role floors, source bindings, and affected repair closure. Operational views must distinguish observation, plan, authority, mutation, and terminal evidence. Release views are strictly read-only projections of ReleaseOps inputs and remote records.</p>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test -- decoder whole-book operation release</code></pre>
+            <pre class="commit"><code>git commit -m "[ui] cover BookOps human review families"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 09</span><span><span class="task-title">Build deterministic public-safe preview snapshots</span><span class="task-summary">Create only the bytes that an unauthenticated staging URL may expose.</span></span><span class="task-dep">Depends: 02, 08</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/src/staging/build-snapshot.ts</code></li><li>Create <code>privacy-policy.ts</code>, <code>snapshot-contract.ts</code>, <code>reader-api.ts</code></li><li>Create <code>packages/review-workbench/test/staging-privacy.test.ts</code> and negative fixtures</li><li>Reuse <code>packages/release-ops/src/workspace-builder.ts</code> and canonical indexers instead of duplicating public artifact assembly</li></ul>
+            <h4>Fail-closed fixture catalog</h4>
+            <pre><code>const forbidden = [
+  "book-build/source-private/chapter.md",
+  "/Users/example/private.epub",
+  "reviewer_identity",
+  "INFINITY_NOTES_RELEASE_TOKEN",
+  "pending-rights-cover.jpg",
+  "unapproved source quotation",
+]
+</code></pre>
+            <p>The snapshot contains only public notes, public metadata, approved image-manifest files, derived reader API JSON, frontend build identity, bundle hash, book ID, gate, packet hash, creation time, and expiry. Two builds from unchanged inputs are byte-identical.</p>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test -- staging-privacy snapshot-contract
+pnpm test:release-ops</code></pre>
+            <pre class="commit"><code>git commit -m "[deploy] build public-safe BookOps review snapshots"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 10</span><span><span class="task-title">Deploy and expire previews through Wrangler</span><span class="task-summary">Provide public-safe staging without changing production Worker, R2, Pages, or release records.</span></span><span class="task-dep">Depends: 09</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/wrangler.toml</code></li><li>Create <code>packages/review-workbench/src/staging/preview-worker.ts</code></li><li>Create <code>packages/review-workbench/src/staging/wrangler.ts</code>, <code>deployment-store.ts</code>, <code>expiry.ts</code></li><li>Create staging tests and a Worker request harness</li></ul>
+            <pre><code>name = "infinity-notes-review-preview"
+main = "src/staging/preview-worker.ts"
+compatibility_date = "2026-06-01"
+
+[assets]
+directory = "./dist-preview"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true</code></pre>
+            <p>The wrapper invokes only the repository-pinned Wrangler, inherits <code>CLOUDFLARE_API_TOKEN</code> from the environment, rejects command-line credentials, records no secret, and derives a collision-safe deployment name from book ID plus bundle hash. Requests after <code>expires_at</code> return <code>410</code>. Close is idempotent and deletion targets are exact resolved deployment identities.</p>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test -- preview-worker wrangler expiry
+pnpm --filter @infinity-notes/review-workbench exec wrangler deploy --dry-run</code></pre>
+            <pre class="commit"><code>git commit -m "[deploy] stage expiring book previews with Wrangler"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 11</span><span><span class="task-title">Expose the one-command BookOps UX</span><span class="task-summary">Compose preparation, browser launch, staging, closure, and finalization behind strict commands.</span></span><span class="task-dep">Depends: 03, 05, 10</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Modify <code>packages/bookops/src/cli/commands/operator.ts</code>, <code>help.ts</code>, <code>capabilities.ts</code>, <code>index.ts</code></li><li>Create <code>packages/bookops/src/reviews/workbench-client.ts</code></li><li>Create <code>packages/bookops/test/review-cli.test.ts</code></li><li>Modify root <code>package.json</code></li></ul>
+            <h4>Command grammar</h4>
+            <pre><code>bookops review open --presentation &lt;id&gt; [--gate &lt;gate&gt;] [--stage]
+bookops review status --presentation &lt;id&gt; [--json]
+bookops review close --presentation &lt;id&gt; [--apply]
+bookops review finish --decision &lt;json&gt; [--apply]
+
+# Existing primitives remain:
+bookops review packet|verify|record|apply-gap</code></pre>
+            <p><code>open</code> auto-detects the earliest pending human gate, starts a strict-loopback server, opens the browser, and prints the URL. Explicit <code>--stage</code> performs the reversible staging deployment after preflight. Unknown/duplicate flags, directory-as-ID, non-loopback hosts, and token flags fail closed.</p>
+            <pre><code>pnpm test:bookops -- review-cli cli-capabilities
+pnpm bookops review open --presentation the-communist-manifesto --help</code></pre>
+            <pre class="commit"><code>git commit -m "[other] expose the BookOps review happy path"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 12</span><span><span class="task-title">Prove accessibility, visual behavior, and latency</span><span class="task-summary">Treat the interface and architecture diagrams as tested behavior, not decoration.</span></span><span class="task-dep">Depends: 06–11</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Create <code>packages/review-workbench/playwright.config.ts</code></li><li>Create <code>e2e/gate-flows.spec.ts</code>, <code>accessibility.spec.ts</code>, <code>visual.spec.ts</code>, <code>performance.spec.ts</code></li><li>Create stable synthetic fixtures for each view family</li><li>Add <code>scripts/check-review-workbench.mjs</code> and tests</li></ul>
+            <h4>Required evidence</h4>
+            <ul><li>Desktop and mobile screenshots for every view family; inspect clipping, hierarchy, empty states, and long source/claim names.</li><li>Keyboard-only completion of one approved and one changes-requested decision.</li><li>WCAG 2.2 AA automated scan plus manual focus-order and screen-reader landmark review.</li><li>Architecture/flow isolation tests: dim only non-member diagram elements; legends and keys remain unchanged.</li><li>Warm open under three seconds and cold open under ten seconds on the canonical canary fixture.</li></ul>
+            <pre><code>pnpm --filter @infinity-notes/review-workbench test
+pnpm --filter @infinity-notes/review-workbench test:e2e
+node scripts/check-review-workbench.mjs</code></pre>
+            <pre class="commit"><code>git commit -m "[test] verify BookOps review usability and safety"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 13</span><span><span class="task-title">Integrate capabilities, documentation, and generated views</span><span class="task-summary">Make the new surface discoverable without reviving stale commands or bypass guidance.</span></span><span class="task-dep">Depends: 11–12</span></summary>
+          <div class="task-body">
+            <h4>Files</h4>
+            <ul><li>Modify <code>docs/bookops.md</code></li><li>Modify <code>packages/bookops/src/cli/capabilities.ts</code> and generated HTML view inputs</li><li>Modify <code>scripts/check-bookops-doc-commands.mjs</code> and tests</li><li>Regenerate <code>.ai/tasks/bookops_dashboard.html</code> and <code>.ai/tasks/bookops_operations_execution_graph.html</code> only from capability-backed generators</li></ul>
+            <p>Document the two-command happy path, local/private boundary, unauthenticated public-safe staging, expiry, non-authoritative preview status, and environment-only Cloudflare credential. The docs checker must reject direct Wrangler examples outside the reviewed staging wrapper, private-source staging, token flags, external binding, and claims that preview equals acceptance.</p>
+            <pre><code>pnpm test:bookops-doc-commands
+pnpm check:bookops-doc-commands
+pnpm bookops:views</code></pre>
+            <pre class="commit"><code>git commit -m "[docs] document the BookOps review workbench"</code></pre>
+          </div>
+        </details>
+
+        <details class="task">
+          <summary><span class="task-number">Task 14</span><span><span class="task-title">Run the Communist Manifesto end-to-end canary</span><span class="task-summary">Use the real mapped canary to prove local review, decision round-trip, public-safe preview, expiry, and recovery.</span></span><span class="task-dep">Depends: 01–13</span></summary>
+          <div class="task-body">
+            <h4>Preconditions</h4>
+            <ul><li>Use the current packet or regenerate on any drift; never reuse the superseded I332 two-artifact packet.</li><li>A real independent reviewer supplies identity, role, and artifact-specific rationale.</li><li>Only public-safe rendered bytes may enter staging; if the book has not reached <code>rendered</code>, stage a synthetic fixture and keep the real review local.</li><li>The Cloudflare token is environment-only and no production release may be active.</li></ul>
+            <h4>Sequence</h4>
+            <ol><li>Run <code>review open</code> and inspect the 13-unit, 35-claim, 36-concept dossier locally.</li><li>Download an approved or changes-requested decision; verify that the UI has written nothing.</li><li>Run <code>review finish --apply</code>; prove exact decision record, affected artifact hashes, and newly derived milestone.</li><li>After rendered evidence exists, run <code>review open --stage</code>; inspect reader routes at desktop and mobile.</li><li>Prove the public bundle contains no private patterns or unauthorized assets/quotations.</li><li>Prove explicit close and simulated expiry return <code>410</code> and do not change BookOps or production release state.</li><li>Create and restore a review-stage checkpoint in a temporary verified tree; compare hashes.</li></ol>
+            <pre><code>pnpm bookops review open --presentation the-communist-manifesto
+pnpm bookops review finish --decision &lt;reviewed-decision.json&gt; --apply
+pnpm bookops review open --presentation the-communist-manifesto --stage
+pnpm bookops review close --presentation the-communist-manifesto --apply
+node scripts/booklib/derive-milestone.mjs examples/the-communist-manifesto</code></pre>
+            <h4>Final verification</h4>
+            <pre><code>pnpm verify
+git status --short --branch</code></pre>
+            <pre class="commit"><code>git commit -m "[other] prove the BookOps review canary"</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section shell" id="testing">
+      <div class="section-head">
+        <span class="kicker">05 · Testing strategy</span>
+        <div><h2>TDD contract</h2><p>Each behavior lands through a focused red test, the smallest green implementation, and refactoring only while the dependent suite remains green.</p></div>
+      </div>
+
+      <div class="tdd-grid">
+        <article class="tdd-card"><h3>Behaviors and invariants</h3><ul><li>Every human gate has one adapter.</li><li>Mechanical gates cannot emit decisions.</li><li>UI and local server cannot write.</li><li>Remote snapshot is public-safe and deterministic.</li><li>Decision drift fails before mutation.</li><li>Production authorities are unreachable from staging.</li><li>One command opens; one finishes.</li></ul></article>
+        <article class="tdd-card"><h3>Layer ownership</h3><ul><li><b>Unit:</b> contracts, path policy, redaction, graph layout, state transitions.</li><li><b>Integration:</b> BookOps packet/finish, server API, decision round-trip, snapshot builder.</li><li><b>Worker smoke:</b> static reader, API snapshot, expiry, 410, close.</li><li><b>E2E:</b> browser review, keyboard, screenshots, downloaded decision.</li><li><b>Live canary:</b> one Wrangler preview and exact cleanup.</li></ul></article>
+        <article class="tdd-card"><h3>Ordered red → green sequence</h3><ul><li>Catalog completeness.</li><li>Session preparation and drift.</li><li>Decision plan/apply atomicity.</li><li>Loopback/path/method safety.</li><li>Focus-first shell.</li><li>Gate view families.</li><li>Privacy scanner and deterministic snapshot.</li><li>Wrangler lifecycle.</li><li>CLI composition.</li><li>Accessibility, latency, and canary.</li></ul></article>
+        <article class="tdd-card"><h3>Harness and fixtures</h3><ul><li>Use synthetic, public-safe dossier fixtures.</li><li>Never copy private source text into tracked tests or snapshots.</li><li>Fake time for packet, expiry, and stale-decision cases.</li><li>Fake Wrangler process at unit tier; real pinned Wrangler only in smoke/canary.</li><li>Use temporary ignored roots with canonical-path checks.</li><li>Retain screenshots only when fixtures contain no private evidence.</li></ul></article>
+      </div>
+
+      <h3>Case catalog</h3>
+      <table class="case-table">
+        <thead><tr><th>Family</th><th>Positive cases</th><th>Negative cases</th><th>Owning tier</th></tr></thead>
+        <tbody>
+          <tr><td>Gate catalog</td><td>Five canonical human gates plus reviewed operations</td><td>Missing adapter, duplicate adapter, human decision on mechanical gate</td><td>Unit</td></tr>
+          <tr><td>Preparation</td><td>Earliest gate, explicit override, deterministic packet</td><td>Downstream gate, missing artifact, validator drift, directory-as-ID</td><td>Unit + integration</td></tr>
+          <tr><td>Local server</td><td>Declared artifact and approved source unit</td><td>Traversal, symlink, undeclared file, write verb, external bind, directory list</td><td>Integration</td></tr>
+          <tr><td>Decision</td><td>Approved and changes-requested round-trip</td><td>Generic rationale, AI identity, same lead/reviewer, stale hash/time, unknown score</td><td>Unit + integration</td></tr>
+          <tr><td>Graph UX</td><td>One root, seven branches, deep edge, voice coloring</td><td>Cycle, missing parent, duplicate claim, flat tree, long labels, empty graph</td><td>Unit + E2E</td></tr>
+          <tr><td>Rendered UX</td><td>Desktop/mobile, links, KaTeX, images, snippets</td><td>Broken link, trapped math, missing asset, unauthorized quote, overflow</td><td>E2E + visual</td></tr>
+          <tr><td>Snapshot</td><td>Exact public notes/meta/approved assets</td><td>Private path, reviewer identity, token, source bytes, pending rights, absolute path</td><td>Unit + integration</td></tr>
+          <tr><td>Wrangler</td><td>Plan, deploy, status, close, 410</td><td>Token flag, wrong account target, partial deploy, expired session, ambiguous cleanup</td><td>Unit + Worker smoke</td></tr>
+          <tr><td>Authority</td><td>Finish advances exactly one gate</td><td>UI write, preview-as-approval, production prefix/pointer change, open release collision</td><td>Integration + canary</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Commands and definition of green</h3>
+      <table class="command-table">
+        <thead><tr><th>Scope</th><th>Command</th><th>Expected</th></tr></thead>
+        <tbody>
+          <tr><td>Workbench unit/integration</td><td><code>pnpm --filter @infinity-notes/review-workbench test</code></td><td>All package tests pass; no network.</td></tr>
+          <tr><td>Workbench browser</td><td><code>pnpm --filter @infinity-notes/review-workbench test:e2e</code></td><td>All gate, accessibility, visual, and performance specs pass.</td></tr>
+          <tr><td>BookOps authority</td><td><code>pnpm test:bookops</code></td><td>Existing and new command/contract tests pass.</td></tr>
+          <tr><td>Editorial predicates</td><td><code>pnpm test:book-ledgers &amp;&amp; pnpm test:booklib</code></td><td>Milestone and ledger authority unchanged except approved adapters.</td></tr>
+          <tr><td>Reader regression</td><td><code>pnpm --filter @infinity-notes/frontend test &amp;&amp; pnpm --filter @infinity-notes/frontend build</code></td><td>Reader behavior and production build pass.</td></tr>
+          <tr><td>Release boundary</td><td><code>pnpm test:release-ops</code></td><td>No staging path can invoke production mutation.</td></tr>
+          <tr><td>Docs/commands</td><td><code>pnpm test:bookops-doc-commands &amp;&amp; pnpm check:bookops-doc-commands</code></td><td>All documented commands exist; bypass patterns rejected.</td></tr>
+          <tr><td>Repository</td><td><code>pnpm verify</code></td><td>Entire repository green from a clean reviewed commit.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>Residual manual evidence</strong>Semantic review quality, visual hierarchy judgment, real Cloudflare deployment identity, and the usefulness of material questions require human inspection even when automated checks pass.</div>
+    </section>
+
+    <section class="section shell" id="files">
+      <div class="section-head">
+        <span class="kicker">06 · File map</span>
+        <div><h2>Ownership stays explicit</h2><p>The implementation creates one package and narrowly extends BookOps. Existing frontend and ReleaseOps code are reused, not forked.</p></div>
+      </div>
+      <div class="file-grid">
+        <article class="file-card"><h3>BookOps authority</h3><p>Gate catalog, session preparation, decision verification/application, CLI composition.</p><code>packages/bookops/src/reviews/</code><code>packages/bookops/src/cli/</code><code>packages/bookops/test/review-*.test.ts</code></article>
+        <article class="file-card"><h3>Review application</h3><p>Local read-only server, React shell, gate views, browser state, accessibility.</p><code>packages/review-workbench/src/</code><code>packages/review-workbench/test/</code><code>packages/review-workbench/e2e/</code></article>
+        <article class="file-card"><h3>Staging</h3><p>Public-safe snapshot, privacy contract, preview worker, Wrangler lifecycle, expiry.</p><code>packages/review-workbench/src/staging/</code><code>packages/review-workbench/wrangler.toml</code></article>
+        <article class="file-card"><h3>Reader reuse</h3><p>Build the real frontend against the preview API; do not duplicate reader components.</p><code>packages/frontend/</code><code>packages/release-ops/src/workspace-builder.ts</code></article>
+        <article class="file-card"><h3>Operator docs</h3><p>Runbook, capability catalog, generated current-state views, command checker.</p><code>docs/bookops.md</code><code>scripts/check-bookops-doc-commands*</code><code>.ai/tasks/bookops_*.html</code></article>
+        <article class="file-card"><h3>Private books</h3><p>Packets, decisions, review records, and draft state remain ignored and book-local.</p><code>examples/&lt;id&gt;/book-build/reviews/</code><code>examples/&lt;id&gt;/book-build/review-staging/</code></article>
+      </div>
+    </section>
+
+    <section class="section shell" id="risks">
+      <div class="section-head">
+        <span class="kicker">07 · Failure strategy</span>
+        <div><h2>Fail closed without turning review into ceremony</h2><p>Every failure preserves the reviewer’s work, names the exact remediation, and leaves canonical or production state untouched.</p></div>
+      </div>
+      <div class="risk-list">
+        <article class="risk"><strong>Artifact drift</strong><dl><div><dt>Detection</dt><dd>Session/packet hash mismatch on open, download, or finish.</dd></div><div><dt>Response</dt><dd>Disable decision; one “Refresh review” action rebuilds evidence and preserves findings separately.</dd></div></dl></article>
+        <article class="risk"><strong>Privacy preflight</strong><dl><div><dt>Detection</dt><dd>Forbidden path, field, identity, secret, source bytes, quotation, or asset.</dd></div><div><dt>Response</dt><dd>Block staging and identify the exact offending artifact; never silently redact and deploy.</dd></div></dl></article>
+        <article class="risk"><strong>Wrangler/network failure</strong><dl><div><dt>Detection</dt><dd>Nonzero pinned Wrangler result or missing deployment identity.</dd></div><div><dt>Response</dt><dd>Local review remains available; exact incomplete deployment is cleaned or quarantined before retry.</dd></div></dl></article>
+        <article class="risk"><strong>Browser interruption</strong><dl><div><dt>Detection</dt><dd>Page reload, process exit, or lost tab.</dd></div><div><dt>Response</dt><dd>Restore packet-keyed local draft; never restore across packet drift.</dd></div></dl></article>
+        <article class="risk"><strong>Invalid human evidence</strong><dl><div><dt>Detection</dt><dd>Missing identity/role, non-independent reviewer, generic rationale, incomplete findings.</dd></div><div><dt>Response</dt><dd>Explain inline before download; no backend mutation or invented rationale.</dd></div></dl></article>
+        <article class="risk"><strong>Finish failure</strong><dl><div><dt>Detection</dt><dd>Decision verification, atomic write, or post-derive mismatch.</dd></div><div><dt>Response</dt><dd>Write nothing or roll back the book-local transaction; preserve decision and exact diagnostic.</dd></div></dl></article>
+        <article class="risk"><strong>Expired preview</strong><dl><div><dt>Detection</dt><dd>Worker time exceeds immutable <code>expires_at</code>.</dd></div><div><dt>Response</dt><dd>Return 410; explicit close remains idempotent; local evidence unaffected.</dd></div></dl></article>
+        <article class="risk"><strong>Authority confusion</strong><dl><div><dt>Detection</dt><dd>Code or docs imply preview, validator output, or UI state equals acceptance/publication.</dd></div><div><dt>Response</dt><dd>Contract and docs-check tests fail; only BookOps/ReleaseOps terminal evidence may advance.</dd></div></dl></article>
+      </div>
+    </section>
+
+    <section class="section shell" id="done">
+      <div class="section-head">
+        <span class="kicker">08 · Completion</span>
+        <div><h2>Definition of green</h2><p>The feature is complete only when the fast path and the hard boundaries are both proven on the real canary.</p></div>
+      </div>
+      <div class="done-grid">
+        <article class="done-card"><h3>Authority complete</h3><p>Every human gate and reviewed operation has one adapter; the UI writes nothing; one valid decision advances only its bound gate.</p></article>
+        <article class="done-card"><h3>Local experience complete</h3><p>One command opens the correct review, changed evidence is first, keyboard/mobile/a11y pass, and no manual JSON is required.</p></article>
+        <article class="done-card"><h3>Staging complete</h3><p>Wrangler serves the exact public-safe reader bundle, no private pattern appears, expiry returns 410, and close is idempotent.</p></article>
+        <article class="done-card"><h3>Regression complete</h3><p>Workbench, BookOps, ledger, booklib, frontend, Worker, ReleaseOps, docs, and full <code>pnpm verify</code> are green.</p></article>
+        <article class="done-card"><h3>Canary complete</h3><p>The Communist Manifesto review decision round-trips through the real CLI and the checkpoint recovery rehearsal reproduces canonical evidence.</p></article>
+        <article class="done-card"><h3>Production unchanged</h3><p>No production prefix, pointer, catalog, Pages deployment, release record, credential, or publication scope changes as a side effect.</p></article>
+      </div>
+      <div class="callout"><strong>Execution checkpoint</strong>After plan approval, execute Tasks 1–3 first and re-review the exact decision/application contract before opening the UI work. Do not let interface progress get ahead of authority correctness.</div>
+    </section>
+  </main>
+
+  <footer class="shell foot">
+    <p><strong>Plan authority:</strong> approved conversation design + current I332 capability catalog and code at <code>c9db5f7999b875943704adda902fe57fc45360c7</code>.</p>
+    <p><strong>Diagram method:</strong> applied from <code>/Users/pureicis/dev/darwinian-cards/cards/diagram-patterns/skills/designing-architecture-diagrams/SKILL.md</code>. Its referenced exemplar was unavailable, so the explicit rules were applied directly.</p>
+    <p><strong>Repository policy:</strong> this <code>.ai</code> plan remains uncommitted unless the user explicitly authorizes a commit.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const buttons = [...document.querySelectorAll("[data-figure][data-mode]")]
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const figure = document.getElementById(button.dataset.figure)
+          if (!figure) return
+          const mode = button.dataset.mode
+          figure.classList.remove("mode-local", "mode-stage", "mode-control")
+          if (mode !== "all") figure.classList.add(`mode-${mode}`)
+          for (const peer of buttons.filter((item) => item.dataset.figure === button.dataset.figure)) {
+            peer.setAttribute("aria-pressed", String(peer === button))
+          }
+        })
+      }
+    })()
+  </script>
+</body>
+</html>

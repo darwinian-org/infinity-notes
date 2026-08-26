@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "this-is-strategy",
+  "cluster": "decisions",
+  "essence": "Strategy chooses the system worth changing, the people worth serving, and the constraints that make the choice coherent.",
+  "synthesis": "Seth Godin treats strategy as a persistent theory of change rather than a list of tactics. Status, games, systems, empathy, time, and the smallest viable audience become tools for choosing whom to serve and which conditions can make meaningful change compound.",
+  "year": "2024",
+  "kindred": [
+    "great-mental-models",
+    "measure-what-matters",
+    "thinking-in-bets",
+    "the-book-of-elon",
+    "high-growth-handbook",
+    "trump-the-art-of-the-deal",
+    "story",
+    "hooked"
+  ]
+}

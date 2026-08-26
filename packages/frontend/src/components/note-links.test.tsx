@@ -27,5 +27,6 @@ describe('NoteLinks', () => {
     )
 
     expect(container.querySelector('.katex')).toBeInTheDocument()
+    expect(container.querySelector('[data-markdown-mode="preview"]')).toBeInTheDocument()
   })
 })

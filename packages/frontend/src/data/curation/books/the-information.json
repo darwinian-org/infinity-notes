@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "the-information",
+  "cluster": "understand-communicate",
+  "essence": "Information became measurable when meaning was set aside—and harder to govern when abundance replaced scarcity.",
+  "synthesis": "James Gleick follows information from drums, alphabets, dictionaries, and telegraphs to entropy, genes, computation, and the networked flood. The history reveals a recurring bargain: abstraction makes messages transmissible and comparable, while every new channel changes what can be known, remembered, and lost.",
+  "year": "2011",
+  "kindred": [
+    "nexus",
+    "story",
+    "godel-escher-bach",
+    "shape",
+    "surfaces-and-essences",
+    "from-signal-to-symbol"
+  ]
+}

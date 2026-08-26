@@ -5,12 +5,15 @@ markdown notes as a browsable knowledge graph.
 
 ![Infinity Notes screenshot](assets/infinity-notes-screenshot.png)
 
-It has three runtime parts:
+It has four shared packages:
 
+- `@infinity-notes/markdown` owns CommonMark/GFM parsing, math and wiki-link
+  semantics, source quotes, visible-text projection, headings, and diagnostics.
 - `@infinity-notes/note-processor` parses markdown notes, wiki links, backlinks,
-  note previews, concepts, and thread breadcrumbs.
+  note previews, search data, concepts, and thread breadcrumbs.
 - `@infinity-notes/worker` serves the note API from Cloudflare Workers and R2.
-- `@infinity-notes/frontend` renders the notes in a Vite React app.
+- `@infinity-notes/frontend` renders the notes and a streaming book-chat
+  interface in a Vite React app.
 
 The `create-infinity-notes` CLI creates a book content directory with metadata,
 starter notes, and an upload script.
@@ -97,36 +100,24 @@ my-book/
     threads/
       .gitkeep
   upload.sh
-  wrangler.toml
   README.md
 ```
 
-After scaffolding:
+After scaffolding, edit the Markdown under `notes/` and validate it locally.
+The generated upload helper is standalone-development compatibility only; it
+is not a production publication authority.
 
-1. `cd my-book`
-2. Edit the markdown files under `notes/`
-3. Upload the book content with `./upload.sh my-book`
-
-The generated `README.md` inside the book directory repeats the upload basics,
-and `upload.sh` uses the scaffolded book id by default. Passing the book id
-explicitly keeps the command obvious when you are scripting or sharing steps.
-
-To publish the book content to R2 and trigger an index rebuild:
+Repository-managed books publish through the reviewed immutable ReleaseOps
+protocol described in `docs/bookops.md`. Production planning is read-only and
+uses the environment-only release credential:
 
 ```bash
-cd my-book
-INFINITY_NOTES_BUCKET=your-r2-bucket \
-INFINITY_NOTES_R2_PREFIX=books \
-INFINITY_NOTES_WORKER_URL=https://your-worker.workers.dev \
-./upload.sh my-book
+pnpm release-ops plan --worker <worker-url> \
+  --input <reviewed-plan-input.json> --output <new-plan.json>
 ```
 
-The upload script writes `meta.json` and every `notes/**/*.md` file to R2, then
-calls the worker rebuild endpoint for that book. You can override:
-
-- `INFINITY_NOTES_BUCKET` for the target R2 bucket name
-- `INFINITY_NOTES_R2_PREFIX` for the root key prefix, such as `books` or `staging/books`
-- `INFINITY_NOTES_WORKER_URL` for the deployed worker base URL
+Do not use generated helpers against the shared production Worker or active R2
+prefix. The Worker rejects that bypass in release-configured mode.
 
 ## Note Format
 
@@ -155,17 +146,31 @@ Supported front matter:
 - `title`: display title; defaults to the note path.
 - `snippet`: short preview text; defaults to the first non-heading lines.
 - `type`: optional `concept` or `thread`.
-- `parent`: parent note path or title, used for thread breadcrumbs.
+- `parent`: exact parent note path or final path segment, used for thread
+  breadcrumbs.
 - `source_chapter`: optional numeric chapter path, such as `[1, 2]`.
 
 Link between notes with double brackets:
 
 ```md
 This note references [[Feedback Loop]].
+This label differs from its target: [[concepts/Feedback Loop|the feedback-loop note]].
 ```
 
-The processor resolves links against note paths and titles, builds backlinks,
-and emits hydrated note JSON for the frontend.
+Notes render CommonMark and GFM tables, task lists, strikethrough, autolinks,
+inline/fenced code, KaTeX math, standard Markdown images, semantic source
+quotes, and wiki-link aliases. Raw HTML, wiki fragments, embeds, MDX, and
+runtime-loaded plugins are not supported. Single-dollar currency such as `$5`
+and `$5 and $10` remains ordinary text.
+
+Book-relative images use `![Useful alt text](assets/path.png)`. A rebuild reports
+non-blocking diagnostics for missing alt text, missing local assets, unresolved
+or ambiguous wiki links, and duplicate heading IDs.
+
+The processor resolves an exact note path first, then compares final path
+segments. Ambiguous final-segment matches emit a warning and use the first
+match. The processor builds backlinks and emits hydrated note JSON for the
+frontend.
 
 ## Run Locally
 
@@ -186,7 +191,8 @@ For production builds, set `VITE_API_URL` if you need to override the default
 worker API URL:
 
 ```bash
-VITE_API_URL=https://your-worker.workers.dev/api pnpm --filter @infinity-notes/frontend build
+VITE_API_URL=https://your-worker.workers.dev/api \
+  pnpm --filter @infinity-notes/frontend build
 ```
 
 ## Package Overview
@@ -194,6 +200,7 @@ VITE_API_URL=https://your-worker.workers.dev/api pnpm --filter @infinity-notes/f
 ```text
 packages/
   create-infinity-notes/  CLI for creating book content directories
+  markdown/               Shared Markdown semantics, analysis, and render profiles
   note-processor/         Markdown parsing, links, backlinks, previews, indexing
   worker/                 Hono API for Cloudflare Workers and R2
   frontend/               Vite React frontend
@@ -203,6 +210,7 @@ Useful package commands:
 
 ```bash
 pnpm --filter create-infinity-notes build
+pnpm --filter @infinity-notes/markdown test
 pnpm --filter @infinity-notes/note-processor test
 pnpm --filter @infinity-notes/worker build
 pnpm --filter @infinity-notes/frontend build
@@ -212,11 +220,16 @@ pnpm --filter @infinity-notes/frontend build
 
 The worker exposes:
 
+- `GET /api/health`
 - `GET /api/books`
 - `GET /api/books/:bookId/previews`
 - `GET /api/books/:bookId/concepts`
 - `GET /api/books/:bookId/note/*`
-- `POST /api/books/:bookId/rebuild`
+- `POST /api/books/:bookId/chat`
+
+The chat endpoint streams answers grounded in the selected book's notes.
+`GET /api/health` reports whether chat is configured without exposing secret
+values.
 
 Book content is stored under:
 
@@ -230,37 +243,95 @@ Rebuilding a book reads markdown from R2 and writes generated JSON indexes:
 ```text
 <R2_PREFIX>/<bookId>/_previews.json
 <R2_PREFIX>/<bookId>/_notes/<notePath>.json
+<R2_PREFIX>/<bookId>/_search_index.json
 <R2_PREFIX>/_catalog.json
 ```
 
 ## Deployment Basics
 
-Configure the worker R2 binding in `packages/worker/wrangler.toml`:
+The authoritative inventory of runtime settings is `PLATFORM_CONFIG` in
+`packages/worker/src/config.ts`. `packages/worker/wrangler.toml` supplies the
+deployed non-secret values and bindings:
 
-```toml
-[[r2_buckets]]
-binding = "NOTES_BUCKET"
-bucket_name = "your-r2-bucket"
+- `NOTES_BUCKET`: R2 binding containing book content.
+- `R2_PREFIX`: optional key prefix; defaults to `books`.
+- `ALLOWED_ORIGINS`: required for production browser origins. Wildcard
+  subdomains use `*.domain` syntax. CORS is not authorization.
+- `CHAT_API_BASE_URL` and `CHAT_MODEL`: optional provider overrides with
+  manifest defaults.
+- `CHAT_API_KEY`: required chat provider secret.
+- `CHAT_RATE_LIMITER`: production rate-limit binding for paid chat requests.
+- `nodejs_compat` and a compatibility date of at least `2026-06-01`.
 
-[vars]
-R2_PREFIX = "books"
-```
-
-Deploy the worker with Wrangler:
+Set the chat secret without committing its value:
 
 ```bash
-pnpm --filter @infinity-notes/worker build
 cd packages/worker
-pnpm exec wrangler deploy
+pnpm exec wrangler secret put CHAT_API_KEY
 ```
 
-Build the frontend with the deployed worker API URL:
+For local development, copy `packages/worker/.dev.vars.example` to
+`packages/worker/.dev.vars` and replace the placeholder locally.
+
+Verify the complete workspace, then deploy the repository's top-level Worker
+environment:
 
 ```bash
-VITE_API_URL=https://your-worker.workers.dev/api pnpm --filter @infinity-notes/frontend build
+pnpm verify
+cd packages/worker
+pnpm exec wrangler deploy --env=""
 ```
 
-Deploy `packages/frontend/dist` with your static hosting provider.
+The production frontend defaults to the deployed Infinity Notes Worker. Set
+`VITE_API_URL` only when targeting another Worker:
+
+```bash
+VITE_API_URL=https://your-worker.workers.dev/api \
+  pnpm --filter @infinity-notes/frontend build
+```
+
+Deploy the current production frontend to the Cloudflare Pages project. This
+Pages project uses `production` as its configured production branch:
+
+```bash
+pnpm --filter @infinity-notes/frontend build
+cd packages/frontend
+pnpm exec wrangler pages deploy dist \
+  --project-name infinity-notes \
+  --branch production
+```
+
+Current public surfaces:
+
+- Site: `https://ohmybeliefs.com`
+- Worker: `https://infinity-notes-api.dev-726.workers.dev`
+
+After deployment or a book rebuild, verify readiness and the book search
+artifact:
+
+```bash
+WORKER_URL=https://infinity-notes-api.dev-726.workers.dev
+BOOK_ID=<book-id>
+BUCKET=<r2-bucket>
+R2_PREFIX=<r2-prefix>
+
+curl -fsS "$WORKER_URL/api/health"
+curl -fsS "https://ohmybeliefs.com"
+cd packages/worker
+pnpm exec wrangler r2 object get --remote \
+  "$BUCKET/$R2_PREFIX/$BOOK_ID/_search_index.json" --pipe > /dev/null
+```
+
+## Maintainer Knowledge
+
+The `.ai/knowledges/` directory contains the living technical references:
+
+- [Platform architecture](.ai/knowledges/01_platform_architecture.md)
+- [Chat runtime configuration](.ai/knowledges/02_chat_runtime_configuration.md)
+- [Deployment and book operations](.ai/knowledges/03_deployment_book_operations.md)
+
+Completed task plans and analyses preserve implementation history. Use the
+knowledge documents and live code for current operational behavior.
 
 ## Examples
 

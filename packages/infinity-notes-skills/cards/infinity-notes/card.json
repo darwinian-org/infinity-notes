@@ -1,0 +1,19 @@
+{
+  "name": "@darwinian-org/infinity-notes",
+  "version": "0.1.5",
+  "description": "Infinity Notes project operations: scaffolding, book authoring, publication, and quality auditing for source-grounded book notes on Cloudflare.",
+  "skills": {
+    "include": [
+      "setup-infinity-notes-project",
+      "author-infinity-notes-book",
+      "audit-infinity-notes-book",
+      "publish-infinity-notes-book"
+    ]
+  },
+  "harness": {
+    "minVersion": "0.9.0"
+  },
+  "stability": "experimental",
+  "lastValidatedWith": "1.1.0",
+  "license": "MIT"
+}

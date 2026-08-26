@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "measure-what-matters",
+  "cluster": "decisions",
+  "essence": "Ambitious goals become executable when priorities and evidence of progress are explicit.",
+  "synthesis": "John Doerr presents Objectives and Key Results as a discipline for choosing what matters, measuring progress, aligning teams, and learning in public. The method joins aspiration to accountable execution without confusing metrics with the mission itself.",
+  "year": "2018",
+  "kindred": [
+    "great-mental-models",
+    "the-book-of-elon",
+    "mastra-guidebook",
+    "thinking-in-bets",
+    "getting-more",
+    "this-is-strategy",
+    "founding-sales",
+    "high-growth-handbook"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "waivers": [
+    {
+      "issue": "notes/concepts/Korean-term.md:3:incomplete-excerpt-risk",
+      "reason": "The Korean technical term is itself the evidence under discussion."
+    },
+    {
+      "issue": "notes/concepts/Formula.md:3:incomplete-excerpt-risk",
+      "reason": "The formula itself is the primary evidence."
+    },
+    {
+      "issue": "notes/concepts/Title.md:3:incomplete-excerpt-risk",
+      "reason": "The source title is the object of analysis."
+    },
+    {
+      "issue": "notes/concepts/Title.md:3:short-english-quote",
+      "reason": "The source title is intentionally shorter than a sentence."
+    },
+    {
+      "issue": "notes/concepts/Aphorism.md:3:short-english-quote",
+      "reason": "The complete aphorism is intentionally brief."
+    },
+    {
+      "issue": "notes/concepts/Formula.md:3:attribution-longer-than-quote",
+      "reason": "The formula is necessarily shorter than its source locator."
+    },
+    {
+      "issue": "notes/concepts/Korean-term.md:3:attribution-longer-than-quote",
+      "reason": "The Korean term is necessarily shorter than its source locator."
+    }
+  ]
+}

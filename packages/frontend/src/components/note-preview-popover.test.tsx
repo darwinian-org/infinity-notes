@@ -36,6 +36,36 @@ describe('NotePreviewPopover', () => {
 
     await waitFor(() => {
       expect(container.ownerDocument.querySelector('.katex')).toBeInTheDocument()
+      expect(
+        container.ownerDocument.querySelector('[data-markdown-mode="preview"]'),
+      ).toBeInTheDocument()
+    })
+
+    referenceElement.remove()
+  })
+
+  it('does not truncate through an inline math delimiter', async () => {
+    mockedGetCachedNote.mockResolvedValue({
+      path: 'Relativity',
+      title: 'Relativity',
+      snippet: `${'a'.repeat(382)} $E = mc^2$ explains mass-energy equivalence.`,
+      markdown: '# Relativity',
+      linkedFromNotes: [],
+    })
+
+    const referenceElement = document.createElement('span')
+    document.body.append(referenceElement)
+
+    const {container} = render(
+      <NotePreviewPopover
+        bookId="test-book"
+        path="Relativity"
+        referenceElement={referenceElement}
+      />,
+    )
+
+    await waitFor(() => {
+      expect(container.ownerDocument.querySelector('.katex')).toBeInTheDocument()
     })
 
     referenceElement.remove()

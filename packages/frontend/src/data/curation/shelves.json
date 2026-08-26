@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "clusters": [
+    {
+      "id": "understand-communicate",
+      "short": "Understanding",
+      "name": "How Do We Understand and Communicate?",
+      "hue": 244,
+      "blurb": "How language, analogy, and conceptual tools make thought shareable."
+    },
+    {
+      "id": "human-potential",
+      "short": "Potential",
+      "name": "How Do We Cultivate Human Potential?",
+      "hue": 326,
+      "blurb": "How skill, discipline, and self-mastery turn capacity into capability."
+    },
+    {
+      "id": "reality",
+      "short": "Reality",
+      "name": "What Is Real?",
+      "hue": 196,
+      "blurb": "How science and philosophy explain reality, life, and consciousness."
+    },
+    {
+      "id": "history",
+      "short": "History",
+      "name": "How Did We Get Here?",
+      "hue": 34,
+      "blurb": "Long histories of the forces that made the modern world."
+    },
+    {
+      "id": "structures-power",
+      "short": "Power",
+      "name": "How Do Structures Encode and Enable Power?",
+      "hue": 352,
+      "blurb": "How networks, institutions, property, and information distribute agency and control."
+    },
+    {
+      "id": "civilization-machinery",
+      "short": "Civilization",
+      "name": "What Runs the World?",
+      "hue": 280,
+      "blurb": "The energy, resources, and macro systems that power and strain civilization."
+    },
+    {
+      "id": "value",
+      "short": "Value",
+      "name": "What Is Value — and Who Decides It?",
+      "hue": 132,
+      "blurb": "How money, credit, and markets price the world — and decide what it's worth."
+    },
+    {
+      "id": "coordination",
+      "short": "Coordination",
+      "name": "How Do We Coordinate?",
+      "hue": 92,
+      "blurb": "How markets, rules, narratives, and institutions align action at scale."
+    },
+    {
+      "id": "future-building",
+      "short": "Futures",
+      "name": "Which Future Are We Building?",
+      "hue": 158,
+      "blurb": "How technology and new infrastructure reshape collective possibilities."
+    },
+    {
+      "id": "decisions",
+      "short": "Decisions",
+      "name": "How Do We Make Better Decisions?",
+      "hue": 68,
+      "blurb": "How goals, mental models, and practical judgment improve action."
+    }
+  ],
+  "editorial_rotation": [
+    {
+      "startsOn": "2026-07-28",
+      "endsOn": "2026-08-10",
+      "bookId": "age-of-thinking",
+      "reason": "Return to five Greek tools that still shape how we reason."
+    },
+    {
+      "startsOn": "2026-08-11",
+      "endsOn": "2026-08-24",
+      "bookId": "nexus",
+      "reason": "Examine how information networks determine what a society can know."
+    },
+    {
+      "startsOn": "2026-08-25",
+      "endsOn": "2026-09-07",
+      "bookId": "great-mental-models",
+      "reason": "Build a richer latticework for seeing one problem from many angles."
+    },
+    {
+      "startsOn": "2026-09-08",
+      "endsOn": "2026-09-21",
+      "bookId": "sapiens",
+      "reason": "See how shared stories let strangers cooperate at civilizational scale."
+    },
+    {
+      "startsOn": "2026-09-22",
+      "endsOn": "2026-10-05",
+      "bookId": "fabric-of-reality",
+      "reason": "Follow the explanatory threads linking knowledge, nature, and progress."
+    },
+    {
+      "startsOn": "2026-10-06",
+      "endsOn": "2026-10-19",
+      "bookId": "capital",
+      "reason": "Make the social machinery of value and accumulation visible again."
+    }
+  ]
+}

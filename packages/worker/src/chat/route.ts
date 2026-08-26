@@ -4,6 +4,7 @@
 import type {Context} from 'hono'
 import type {UIMessage} from 'ai'
 import {missingConfig} from '../config'
+import {contentEnvForBook} from '../releases'
 import {Env} from '../types'
 import {loadBookContext} from './context'
 import {chatModel} from './model'
@@ -49,12 +50,13 @@ export const chatRoute = async (
   }
 
   const bookId = c.req.param('bookId')
-  const context = await loadBookContext(c.env, bookId)
+  const contentEnv = await contentEnvForBook(c.env, bookId)
+  const context = await loadBookContext(contentEnv, bookId)
   if (!context) return c.json({error: {message: 'unknown book'}}, 404)
 
   return runBookChat({
     model: chatModel(c.env),
-    env: c.env,
+    env: contentEnv,
     bookId,
     context,
     messages,

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "structures",
+  "cluster": "reality",
+  "essence": "Structures stand or fall by how loads travel through materials and geometry, not by how solid they appear.",
+  "synthesis": "J. E. Gordon explains how tension, compression, bending, torsion, and material toughness govern every structure from bridges to bones, and why efficiency, safety, and visible form all follow from the path that loads take through a design.",
+  "year": "1978",
+  "kindred": [
+    "shape",
+    "godel-escher-bach",
+    "surfaces-and-essences"
+  ]
+}

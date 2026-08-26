@@ -1,0 +1,36 @@
+{
+  "name": "infinity-notes-skills",
+  "owner": {
+    "name": "Remy Kim"
+  },
+  "metadata": {
+    "description": "Infinity Notes agent skills marketplace.",
+    "version": "0.1.0",
+    "pluginRoot": "."
+  },
+  "plugins": [
+    {
+      "name": "infinity-notes",
+      "description": "Infinity Notes skills: scaffold the platform, create and author books, and deploy interconnected note content to Cloudflare.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Remy Kim"
+      },
+      "homepage": "https://github.com/remyjkim/infinity-notes-skills",
+      "repository": "https://github.com/remyjkim/infinity-notes-skills",
+      "license": "MIT",
+      "keywords": [
+        "infinity-notes",
+        "create-infinity-notes",
+        "cloudflare"
+      ],
+      "category": "developer-tools",
+      "tags": [
+        "scaffolding",
+        "content-authoring",
+        "cloudflare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "uncountable",
+  "cluster": "understand-communicate",
+  "essence": "Every act of counting first decides what may be treated as the same.",
+  "synthesis": "David and Ricardo Nirenberg trace number through philosophy, theology, physics, economics, and literature to expose the choices hidden inside identity and equivalence. Their challenge is not to abandon mathematics, but to ask what each abstraction reveals, suppresses, and makes possible.",
+  "year": "2021",
+  "kindred": [
+    "surfaces-and-essences",
+    "godel-escher-bach",
+    "shape",
+    "fabric-of-reality",
+    "the-order-of-time"
+  ]
+}

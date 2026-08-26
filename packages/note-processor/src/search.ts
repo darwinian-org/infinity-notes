@@ -3,29 +3,42 @@
 
 import MiniSearch, {type Options} from 'minisearch'
 import {Note, NotePreview} from './types'
+import {analyzeMarkdown, type MarkdownAnalysis} from '@infinity-notes/markdown'
 
 export interface SearchHit extends NotePreview {
   score: number
 }
 
-const SEARCH_INDEX_OPTIONS: Options<Note> = {
+interface SearchDocument extends Note {
+  text: string
+}
+
+const SEARCH_INDEX_OPTIONS: Options<SearchDocument> = {
   idField: 'path',
-  fields: ['title', 'markdown'],
+  fields: ['title', 'text'],
   storeFields: ['path', 'title', 'snippet', 'type'],
   searchOptions: {boost: {title: 2}, fuzzy: 0.2, prefix: true},
 }
 
-export const buildSearchIndex = (notes: Note[]): string => {
+export const buildSearchIndex = (
+  notes: Note[],
+  analyses?: ReadonlyMap<string, MarkdownAnalysis>,
+): string => {
   const index = new MiniSearch(SEARCH_INDEX_OPTIONS)
-  index.addAll(notes)
+  index.addAll(
+    notes.map((note) => ({
+      ...note,
+      text: analyses?.get(note.path)?.plainText ?? analyzeMarkdown(note.markdown).plainText,
+    })),
+  )
   return JSON.stringify(index)
 }
 
-export const loadSearchIndex = (json: string): MiniSearch<Note> =>
-  MiniSearch.loadJSON<Note>(json, SEARCH_INDEX_OPTIONS)
+export const loadSearchIndex = (json: string): MiniSearch<SearchDocument> =>
+  MiniSearch.loadJSON<SearchDocument>(json, SEARCH_INDEX_OPTIONS)
 
 export const searchIndex = (
-  index: MiniSearch<Note>,
+  index: MiniSearch<SearchDocument>,
   query: string,
   limit = 8,
 ): SearchHit[] =>

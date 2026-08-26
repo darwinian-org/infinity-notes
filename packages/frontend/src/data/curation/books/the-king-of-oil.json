@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "the-king-of-oil",
+  "cluster": "civilization-machinery",
+  "essence": "One man invented the spot oil market and became the template for the rogue trader.",
+  "synthesis": "Ammann traces Rich’s life from his escape from the collapsing oil majors through the creation of the spot market, his prosecution, and decades as a fugitive, arguing that Rich’s methods — not his crimes — reshaped how the world trades oil.",
+  "year": "2009",
+  "kindred": [
+    "complexity",
+    "the-new-lombard-street",
+    "philosophy-of-science",
+    "thinking-in-systems"
+  ]
+}

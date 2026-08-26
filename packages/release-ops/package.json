@@ -1,0 +1,30 @@
+{
+  "name": "@infinity-notes/release-ops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./contracts": "./src/contracts.ts",
+    "./artifact-builder": "./src/artifact-builder.ts",
+    "./workspace-builder": "./src/workspace-builder.ts",
+    "./http-client": "./src/http-client.ts"
+  },
+  "description": "Publication orchestration for Infinity Notes: curation contracts and release operations that never replace Worker/R2 authority.",
+  "scripts": {
+    "build": "tsup --config tsup.config.ts",
+    "release-ops": "node dist/cli.js",
+    "curation": "node dist/curation.js",
+    "verify:production": "node dist/production-verify.js",
+    "pretest": "pnpm build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@infinity-notes/note-processor": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

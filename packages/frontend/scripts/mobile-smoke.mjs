@@ -1,10 +1,21 @@
 import {spawn} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {readFileSync, writeFileSync} from 'node:fs'
 import {mkdtemp, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 
+const args = process.argv.slice(2)
+const option = (name) => {
+  const index = args.indexOf(name)
+  return index === -1 ? undefined : args[index + 1]
+}
+const configPath = option('--config')
+const genericConfig = configPath ? JSON.parse(readFileSync(configPath, 'utf8')) : null
+const evidenceOut = option('--evidence-out')
 const baseUrl = (
-  process.argv.slice(2).find((argument) => /^https?:\/\//.test(argument)) ||
+  args.find((argument) => /^https?:\/\//.test(argument)) ||
+  genericConfig?.frontendUrl ||
   'http://127.0.0.1:4173'
 ).replace(/\/+$/, '')
 const chromeBin =
@@ -53,9 +64,9 @@ const waitForDebugger = async () => {
 
 let commandId = 0
 
-const openPage = async (url) => {
+const openPage = async () => {
   const target = await fetch(
-    `http://127.0.0.1:${port}/json/new?${encodeURIComponent(url)}`,
+    `http://127.0.0.1:${port}/json/new?${encodeURIComponent('about:blank')}`,
     {method: 'PUT'},
   ).then((response) => response.json())
   const ws = new WebSocket(target.webSocketDebuggerUrl)
@@ -107,7 +118,7 @@ const routes = [
 ]
 
 const inspect = async (route, width, height = 844) => {
-  const page = await openPage(routeUrl(route))
+  const page = await openPage()
   await page.send('Emulation.setDeviceMetricsOverride', {
     width,
     height,
@@ -119,7 +130,67 @@ const inspect = async (route, width, height = 844) => {
   const data = await page.evaluate(`(() => ({
     url: location.href,
     mode: document.querySelector('.browser') ? 'browser' : document.querySelector('.fallback') ? 'fallback' : 'unknown',
-    headings: Array.from(document.querySelectorAll('h1')).map((heading) => heading.textContent.trim()),
+    headings: Array.from(document.querySelectorAll('[data-note-path] h1')).map((heading) => heading.textContent.trim()),
+    stackEdges: Array.from(document.querySelectorAll('[data-mobile-stack-edge]')).map((edge) => {
+      const rect = edge.getBoundingClientRect()
+      const title = edge.querySelector('.mobile-stack-trail-edge-title')
+      const titleRect = title?.getBoundingClientRect()
+      const titleRange = title ? document.createRange() : null
+      titleRange?.selectNodeContents(title)
+      const textRect = titleRange?.getBoundingClientRect()
+      return {
+        label: edge.getAttribute('aria-label'),
+        top: rect.top,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        titleWidth: titleRect?.width ?? 0,
+        titleHeight: titleRect?.height ?? 0,
+        textTop: textRect?.top ?? 0,
+        textBottom: textRect?.bottom ?? 0,
+        boxShadow: getComputedStyle(edge).boxShadow,
+      }
+    }),
+    bookHeader: (() => {
+      const header = document.querySelector('[data-book-page-header]')
+      if (!header) return null
+      const rect = header.getBoundingClientRect()
+      const home = header.querySelector('[data-header-home]')
+      const title = header.querySelector('[data-header-title]')
+      const about = header.querySelector('[data-header-about]')
+      const homeRect = home?.getBoundingClientRect()
+      const aboutRect = about?.getBoundingClientRect()
+      const titleStyle = title ? getComputedStyle(title) : null
+      return {
+        top: rect.top,
+        bottom: rect.bottom,
+        height: rect.height,
+        boxShadow: getComputedStyle(header).boxShadow,
+        homeSize: homeRect ? Math.min(homeRect.width, homeRect.height) : 0,
+        aboutSize: aboutRect ? Math.min(aboutRect.width, aboutRect.height) : 0,
+        homeHref: home?.getAttribute('href') ?? null,
+        aboutHref: about?.getAttribute('href') ?? null,
+        title: title?.textContent?.trim() ?? null,
+        whiteSpace: titleStyle?.whiteSpace ?? null,
+        overflow: titleStyle?.overflow ?? null,
+        textOverflow: titleStyle?.textOverflow ?? null,
+      }
+    })(),
+    activeNote: (() => {
+      const note = document.querySelector('.mobile-active-note')
+      const rect = note?.getBoundingClientRect()
+      return rect ? {
+        top: rect.top,
+        bottom: rect.bottom,
+        boxShadow: getComputedStyle(note).boxShadow,
+      } : null
+    })(),
+    readerTop: document.querySelector('.fallback')?.getBoundingClientRect().top ?? null,
+    trailBackgroundImage: (() => {
+      const trail = document.querySelector('.mobile-stack-trail')
+      return trail ? getComputedStyle(trail).backgroundImage : 'none'
+    })(),
+    coverImageCount: document.querySelectorAll('.feed-cover-image').length,
     text: document.body.innerText,
     scroll: {
       documentWidth: document.documentElement.scrollWidth,
@@ -128,6 +199,8 @@ const inspect = async (route, width, height = 844) => {
       bodyClientWidth: document.body.clientWidth
     }
   }))()`)
+  const screenshot = await page.send('Page.captureScreenshot', {format: 'png', fromSurface: true})
+  data.screenshotSha256 = createHash('sha256').update(Buffer.from(screenshot.result.data, 'base64')).digest('hex')
   page.close()
   return data
 }
@@ -146,6 +219,105 @@ try {
   chrome.stderr.on('data', () => {})
   await waitForDebugger()
 
+  if (genericConfig) {
+    if (
+      typeof genericConfig.bookId !== 'string' ||
+      typeof genericConfig.shelfLabel !== 'string' ||
+      !Array.isArray(genericConfig.representativeRoutes) ||
+      !Array.isArray(genericConfig.searchTerms)
+    ) throw new Error('parameterized smoke config requires bookId, shelfLabel, representativeRoutes, and searchTerms')
+
+    const routesToInspect = [...new Set(['/', `/books/${genericConfig.bookId}`, ...genericConfig.representativeRoutes])]
+    const screenshots = {}
+    const observations = []
+    for (const width of genericConfig.widths ?? [320, 390, 430]) {
+      for (const route of routesToInspect) {
+        const data = await inspect(route, width)
+        assertNoHorizontalOverflow(route, width, data)
+        if (width === 390) screenshots[route] = data.screenshotSha256
+        observations.push({route, width, mode: data.mode, screenshotSha256: data.screenshotSha256})
+      }
+    }
+    const homepage = await inspect('/', 390)
+    if (!homepage.text.includes(genericConfig.shelfLabel)) throw new Error('configured shelf label is absent from the homepage')
+    for (const term of genericConfig.searchTerms) {
+      if (!homepage.text.toLowerCase().includes(String(term).toLowerCase())) {
+        throw new Error(`configured search term is absent from the homepage: ${term}`)
+      }
+    }
+    const evidence = {schema_version: 1, observed_at: new Date().toISOString(), frontend_url: baseUrl,
+      book_id: genericConfig.bookId, screenshots, observations,
+      ui_assertions: {
+        shelf_label_sha256: createHash('sha256').update(genericConfig.shelfLabel).digest('hex'),
+        search_term_sha256s: genericConfig.searchTerms.map((term) => createHash('sha256').update(String(term)).digest('hex')),
+      }}
+    if (evidenceOut) writeFileSync(evidenceOut, `${JSON.stringify(evidence, null, 2)}\n`, {flag: 'wx', mode: 0o600})
+    console.log(JSON.stringify(evidence))
+    await cleanup()
+    process.exit(0)
+  }
+
+  const homepage = await inspect('/', 390)
+  if (
+    !homepage.text.includes('How Do We Understand and Communicate?') ||
+    homepage.text.includes('Mind & Cognition') ||
+    homepage.coverImageCount < 1
+  ) {
+    throw new Error(`production homepage contract regressed: ${JSON.stringify(homepage)}`)
+  }
+  console.log('ok production homepage contract is preserved')
+
+  const compactStack = await inspect(
+    '/books/complete-conversations-with-god/Welcome?stacked=threads%2FFrom+personal+choice+to+shared+worlds',
+    390,
+  )
+  const compactEdge = compactStack.stackEdges[0]
+  if (
+    compactStack.stackEdges.length !== 1 ||
+    compactEdge.label !== 'Open Welcome' ||
+    compactEdge.height < 24 ||
+    compactEdge.height > 36 ||
+    compactEdge.width < 280 ||
+    compactEdge.titleWidth < 200 ||
+    compactEdge.textTop < compactEdge.top ||
+    compactEdge.textBottom > compactEdge.bottom ||
+    compactStack.readerTop === null ||
+    Math.abs(compactEdge.top - compactStack.readerTop) > 1 ||
+    !compactStack.activeNote ||
+    compactStack.activeNote.top >= 844 ||
+    compactStack.activeNote.boxShadow !== 'none' ||
+    compactStack.trailBackgroundImage !== 'none' ||
+    compactStack.stackEdges.some((edge) => edge.boxShadow !== 'none')
+  ) {
+    throw new Error(
+      `mobile stack edge is not a compact horizontal title strip: ${JSON.stringify(compactStack)}`,
+    )
+  }
+  console.log('ok mobile stack edge is a compact horizontal title strip')
+
+  const header = compactStack.bookHeader
+  if (
+    !header ||
+    header.height < 59 ||
+    header.height > 61 ||
+    header.boxShadow !== 'none' ||
+    header.homeSize < 40 ||
+    header.aboutSize < 40 ||
+    header.homeHref !== '/' ||
+    header.aboutHref !== '/books/complete-conversations-with-god/About' ||
+    header.title !== 'The Complete Conversations with God' ||
+    header.whiteSpace !== 'nowrap' ||
+    header.overflow !== 'hidden' ||
+    header.textOverflow !== 'ellipsis' ||
+    compactStack.readerTop === null ||
+    Math.abs(header.bottom - compactStack.readerTop) > 1
+  ) {
+    throw new Error(
+      `book header contract regressed: ${JSON.stringify(compactStack)}`,
+    )
+  }
+  console.log('ok book header preserves compact identity and stack alignment')
+
   for (const width of [320, 390, 430]) {
     for (const route of routes) {
       const data = await inspect(route, width)
@@ -159,16 +331,27 @@ try {
     390,
   )
   if (
-    !stacked.headings.includes('Surfaces and Essences') ||
-    !stacked.headings.includes('About These Notes')
+    stacked.headings.includes('Surfaces and Essences') ||
+    !stacked.headings.includes('About These Notes') ||
+    stacked.stackEdges.length !== 1 ||
+    stacked.stackEdges[0].label !== 'Open Welcome' ||
+    stacked.stackEdges[0].height < 24 ||
+    stacked.stackEdges[0].height > 36
   ) {
-    throw new Error(`mobile stack did not render both notes: ${stacked.headings.join(', ')}`)
+    throw new Error(`mobile stack did not render one active note: ${JSON.stringify(stacked)}`)
   }
-  console.log('ok mobile stacked route renders both notes')
+  console.log('ok mobile stack renders one active note and one edge')
 
-  const clickPage = await openPage(
-    routeUrl('/books/surfaces-and-essences/Welcome?stacked=About'),
+  const deepStacked = await inspect(
+    '/books/complete-conversations-with-god/Welcome?stacked=threads%2FFrom+personal+choice+to+shared+worlds&stacked=threads%2FDiscernment+before+deference',
+    390,
   )
+  if (deepStacked.stackEdges.length !== 2) {
+    throw new Error(`mobile three-page stack did not render two edges: ${JSON.stringify(deepStacked)}`)
+  }
+  console.log('ok mobile three-page stack renders two edges')
+
+  const clickPage = await openPage()
   await clickPage.send('Emulation.setDeviceMetricsOverride', {
     width: 390,
     height: 844,
@@ -176,33 +359,32 @@ try {
     mobile: true,
   })
   await clickPage.send('Page.navigate', {
-    url: routeUrl('/books/surfaces-and-essences/Welcome?stacked=About'),
+    url: routeUrl('/books/complete-conversations-with-god/Welcome?stacked=threads%2FFrom+personal+choice+to+shared+worlds'),
   })
   await new Promise((resolve) => setTimeout(resolve, 5000))
   const clickResult = await clickPage.evaluate(`(async () => {
-    const link = Array.from(document.querySelectorAll('a')).find((anchor) => anchor.textContent.trim() === 'Analogy as the Core of Cognition')
+    const link = Array.from(document.querySelectorAll('a')).find((anchor) => anchor.textContent.trim() === 'Discernment before deference')
     if (!link) return {clicked: false, reason: 'link missing', url: location.href, headings: []}
     link.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, view: window}))
     await new Promise((resolve) => setTimeout(resolve, 2500))
     return {
       clicked: true,
       url: location.href,
-      headings: Array.from(document.querySelectorAll('h1')).map((heading) => heading.textContent.trim())
+      headings: Array.from(document.querySelectorAll('[data-note-path] h1')).map((heading) => heading.textContent.trim())
     }
   })()`)
   clickPage.close()
   if (
     !clickResult.clicked ||
-    !clickResult.url.includes('stacked=threads%2FAnalogy') ||
-    !clickResult.headings.includes('Analogy as the Core of Cognition')
+    !clickResult.url.includes('stacked=threads%2FDiscernment+before+deference') ||
+    !clickResult.headings.includes('Discernment before deference') ||
+    clickResult.headings.includes('From personal choice to shared worlds')
   ) {
     throw new Error(`mobile backlink did not append stack: ${JSON.stringify(clickResult)}`)
   }
   console.log('ok mobile backlink appends to stack')
 
-  const desktopPage = await openPage(
-    routeUrl('/books/surfaces-and-essences/Welcome?stacked=About'),
-  )
+  const desktopPage = await openPage()
   await desktopPage.send('Emulation.setDeviceMetricsOverride', {
     width: 1400,
     height: 900,
@@ -222,9 +404,7 @@ try {
   }
   console.log('ok desktop keeps browser mode')
 
-  const dictionaryPage = await openPage(
-    routeUrl('/books/surfaces-and-essences/threads/Analogy%20as%20the%20Core%20of%20Cognition'),
-  )
+  const dictionaryPage = await openPage()
   await dictionaryPage.send('Emulation.setDeviceMetricsOverride', {
     width: 390,
     height: 844,

@@ -1,0 +1,37 @@
+{
+  "name": "infinity-notes",
+  "version": "0.1.0",
+  "description": "Agent skills for creating, authoring, and deploying Infinity Notes projects and books for Codex.",
+  "author": {
+    "name": "Remy Kim"
+  },
+  "homepage": "https://github.com/remyjkim/infinity-notes-skills",
+  "repository": "https://github.com/remyjkim/infinity-notes-skills",
+  "license": "MIT",
+  "keywords": [
+    "infinity-notes",
+    "create-infinity-notes",
+    "cloudflare",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Infinity Notes Skills",
+    "shortDescription": "Agent skills for scaffolding and authoring Infinity Notes.",
+    "longDescription": "Scaffold the Infinity Notes platform (worker + frontend), create new books for an existing platform, add book translations, author interconnected concept and thread notes, and deploy content to Cloudflare R2 through the worker API.",
+    "developerName": "Remy Kim",
+    "category": "developer-tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/remyjkim/infinity-notes-skills",
+    "defaultPrompt": [
+      "Scaffold a new Infinity Notes platform",
+      "Create a new book for my Infinity Notes platform",
+      "Add a Korean translation to an existing book",
+      "Author concept and thread notes for my book",
+      "Deploy my book to Cloudflare"
+    ]
+  }
+}

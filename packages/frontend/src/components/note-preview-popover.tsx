@@ -13,8 +13,22 @@ interface Props {
   referenceElement: HTMLElement | null
 }
 
+const INLINE_MATH_RE = /(?<!\\)\$(?![\s$])[^\n]*?[^\s$]\$(?!\d)/g
+
 const truncate = (value: string, length: number) => {
-  return value.length > length ? `${value.slice(0, length - 1)}...` : value
+  if (value.length <= length) return value
+
+  const cutoff = length - 1
+  let safeCutoff = cutoff
+  for (const match of value.matchAll(INLINE_MATH_RE)) {
+    const start = match.index ?? 0
+    const end = start + match[0].length
+    if (start < cutoff && cutoff < end) {
+      safeCutoff = end
+      break
+    }
+  }
+  return `${value.slice(0, safeCutoff)}...`
 }
 
 export const NotePreviewPopover: React.FC<Props> = ({
@@ -67,6 +81,7 @@ export const NotePreviewPopover: React.FC<Props> = ({
             <NoteMarkdown
               bookId={bookId}
               markdown={truncate(note.snippet, 390)}
+              mode="preview"
               size="sm"
             />
           )}

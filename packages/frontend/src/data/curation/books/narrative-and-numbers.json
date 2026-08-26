@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "narrative-and-numbers",
+  "cluster": "coordination",
+  "essence": "Every valuation is a story dressed in numbers.",
+  "synthesis": "Damodaran insists the storyteller and the number-cruncher need each other: a price without a narrative is brittle, a narrative without numbers is wishful. Good investing is the discipline of holding both honest at once.",
+  "year": "2017",
+  "kindred": [
+    "market-design",
+    "nexus",
+    "great-mental-models"
+  ]
+}

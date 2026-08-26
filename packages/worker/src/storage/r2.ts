@@ -23,6 +23,13 @@ export const listAllKeys = async (bucket: R2Bucket, prefix: string): Promise<str
   return keys
 }
 
+export const getObject = async (
+  bucket: R2Bucket,
+  key: string,
+): Promise<R2ObjectBody | null> => {
+  return bucket.get(key)
+}
+
 export const readText = async (bucket: R2Bucket, key: string): Promise<string | null> => {
   const object = await bucket.get(key)
   return object ? await object.text() : null
@@ -39,4 +46,15 @@ export const writeJson = async (
   value: unknown,
 ): Promise<void> => {
   await bucket.put(key, JSON.stringify(value))
+}
+
+/** No-clobber write: resolves false when the key already exists. */
+export const putIfAbsent = async (
+  bucket: R2Bucket,
+  key: string,
+  value: string,
+): Promise<boolean> => {
+  if (await bucket.head(key)) return false
+  await bucket.put(key, value)
+  return true
 }

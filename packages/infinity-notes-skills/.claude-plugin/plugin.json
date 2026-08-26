@@ -1,0 +1,21 @@
+{
+  "name": "infinity-notes",
+  "version": "0.1.0",
+  "description": "Agent skills for Infinity Notes: scaffold the platform, create and author books, and deploy interconnected note content to Cloudflare.",
+  "author": {
+    "name": "Remy Kim"
+  },
+  "homepage": "https://github.com/remyjkim/infinity-notes-skills",
+  "repository": "https://github.com/remyjkim/infinity-notes-skills",
+  "license": "MIT",
+  "keywords": [
+    "infinity-notes",
+    "create-infinity-notes",
+    "cloudflare",
+    "claude-code",
+    "codex",
+    "cursor",
+    "agent-skills"
+  ],
+  "skills": "./skills"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "complexity",
+  "cluster": "decisions",
+  "essence": "source-grounded map of complexity as the study of emergent order: how many interacting agents generate patterns, adapt through feedback, coevolve, com",
+  "synthesis": "A source-grounded map of complexity as the study of emergent order: how many interacting agents generate patterns, adapt through feedback, coevolve, compute, and resist explanation by isolated parts alone.",
+  "year": "2007",
+  "kindred": [
+    "on-war",
+    "trades-quotes-and-prices",
+    "fault-lines",
+    "thinking-in-systems"
+  ]
+}

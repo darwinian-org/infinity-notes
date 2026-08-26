@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "from-mathematics-to-generic-programming",
+  "cluster": "reality",
+  "essence": "The deepest ideas in programming — abstraction, generics, algebraic structures — are ancient mathematical discoveries in modern dress.",
+  "synthesis": "Stepanov and Rose trace one recurring algorithm — the GCD — from ancient Greek geometry through Islamic algebra, Fermat, Euler, and abstract algebra to modern generic programming, arguing that programming reaches its full power when it re-encounters the mathematical structures its pioneers discovered millennia ago.",
+  "year": "2014",
+  "kindred": [
+    "theory-and-reality",
+    "the-beginning-of-infinity",
+    "mathematical-finance",
+    "understanding-media"
+  ]
+}

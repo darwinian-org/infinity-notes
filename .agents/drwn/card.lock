@@ -1,0 +1,82 @@
+{
+  "schema": "drwn.project-lock",
+  "schemaVersion": 1,
+  "store": {
+    "minDrwnVersion": "0.9.0"
+  },
+  "workerRoots": [
+    {
+      "name": "@darwinian-org/infinity-notes-worker",
+      "requested": "@darwinian-org/infinity-notes-worker@3.0.0",
+      "kind": "blueprint",
+      "members": [
+        "@darwinian-org/infinity-notes"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "name": "@darwinian-org/infinity-notes-worker",
+      "requested": "@darwinian-org/infinity-notes-worker@3.0.0",
+      "version": "3.0.0",
+      "path": "/Users/pureicis/.agents/drwn/extracted/fd94a917bf28026d96b6117d8e4433c37203310a",
+      "integrity": "sha256-4cfd3a52c1b4a2c98dc56aee7659b1ab76c9c9057872a4283b6c1cb00ed90190",
+      "treeSha": "fd94a917bf28026d96b6117d8e4433c37203310a",
+      "manifest": {
+        "name": "@darwinian-org/infinity-notes-worker",
+        "version": "3.0.0",
+        "kind": "blueprint",
+        "composedFrom": [
+          "@darwinian-org/infinity-notes@0.1.5"
+        ],
+        "description": ""
+      },
+      "skills": [],
+      "hooks": [],
+      "registry": null,
+      "origin": "store",
+      "git": {
+        "commit": "f2c3c650390dc735c9157f0c7cfca4ce966fa903"
+      }
+    },
+    {
+      "name": "@darwinian-org/infinity-notes",
+      "requested": "@darwinian-org/infinity-notes@0.1.5",
+      "version": "0.1.5",
+      "path": "/Users/pureicis/.agents/drwn/extracted/01d7ffdbb2ad1f720c3426b8997d2d127024f1c1",
+      "integrity": "sha256-c72b5a8055430ff7c6e7ab2d155e48bebcb63ca0b7242ca49e52e089218d9745",
+      "treeSha": "01d7ffdbb2ad1f720c3426b8997d2d127024f1c1",
+      "manifest": {
+        "name": "@darwinian-org/infinity-notes",
+        "version": "0.1.5",
+        "description": "Infinity Notes project operations: scaffolding, book authoring, publication, and quality auditing for source-grounded book notes on Cloudflare.",
+        "skills": {
+          "include": [
+            "setup-infinity-notes-project",
+            "author-infinity-notes-book",
+            "audit-infinity-notes-book",
+            "publish-infinity-notes-book"
+          ]
+        },
+        "harness": {
+          "minVersion": "0.9.0"
+        },
+        "stability": "experimental",
+        "lastValidatedWith": "1.1.0",
+        "license": "MIT"
+      },
+      "skills": [
+        "setup-infinity-notes-project",
+        "author-infinity-notes-book",
+        "audit-infinity-notes-book",
+        "publish-infinity-notes-book"
+      ],
+      "hooks": [],
+      "registry": null,
+      "origin": "store",
+      "git": {
+        "commit": "5f7548ee15ac8b57ffbb2d25ac553bc47d8cb280"
+      }
+    }
+  ]
+}

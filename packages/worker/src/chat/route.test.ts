@@ -121,6 +121,56 @@ describe('chat route', () => {
     expect(response.status).toBe(404)
   })
 
+  it('should load chat context from an active release layer', async () => {
+    vi.mocked(chatModel).mockReturnValue(mockTextModel())
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(
+      `${releasePrefix}/bayesians/meta.json`,
+      JSON.stringify({
+        id: 'bayesians',
+        title: 'Bayesian Inference',
+        authors: [],
+        description: 'A formal pilot release',
+      }),
+    )
+    await bucket.put(
+      `${releasePrefix}/bayesians/notes/Welcome.md`,
+      '# Welcome\n\nPosterior belief conditions on evidence.\n',
+    )
+    await app.request(
+      'http://worker.test/api/books/bayesians/rebuild',
+      {method: 'POST'},
+      {NOTES_BUCKET: bucket as unknown as R2Bucket, R2_PREFIX: releasePrefix},
+    )
+    await bucket.put(
+      'infinity-notes/active-release.json',
+      JSON.stringify({
+        schema_version: 1,
+        base_prefix: 'books',
+        layers: [{
+          release_id: '2026-08-05-bayes',
+          prefix: releasePrefix,
+          manifest_sha256: 'a'.repeat(64),
+        }],
+      }),
+    )
+
+    const response = await app.request(
+      'http://worker.test/api/books/bayesians/chat',
+      {method: 'POST', body: userBody, headers: {'content-type': 'application/json'}},
+      {
+        NOTES_BUCKET: bucket as unknown as R2Bucket,
+        CHAT_API_KEY: 'test-key',
+        ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+        RELEASES_ROOT: 'infinity-notes/releases',
+      },
+    )
+
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain('Hello.')
+  })
+
   it('should return 429 when the rate limiter denies', async () => {
     const bucket = await seededBucket()
     const limiter = {limit: async () => ({success: false})}

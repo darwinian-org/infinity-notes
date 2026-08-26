@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "bundleName": "infinity-notes-skills",
+  "version": "0.1.0",
+  "displayName": "Infinity Notes Skills",
+  "description": "Agent skills for creating, authoring, and deploying Infinity Notes projects and books.",
+  "skills": [
+    {
+      "name": "setup-infinity-notes-project",
+      "scope": "shared",
+      "path": "skills/setup-infinity-notes-project"
+    },
+    {
+      "name": "author-infinity-notes-book",
+      "scope": "shared",
+      "path": "skills/author-infinity-notes-book"
+    },
+    {
+      "name": "audit-infinity-notes-book",
+      "scope": "shared",
+      "path": "skills/audit-infinity-notes-book"
+    },
+    {
+      "name": "publish-infinity-notes-book",
+      "scope": "shared",
+      "path": "skills/publish-infinity-notes-book"
+    }
+  ]
+}

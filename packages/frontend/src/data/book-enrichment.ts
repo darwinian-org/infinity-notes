@@ -2,6 +2,11 @@
 // ABOUTME: Frontend overlay until the worker can ship the same fields inside BookMeta.
 
 import type {BookMeta} from '@infinity-notes/note-processor'
+import type {EditorialRotationEntry} from './feed-helpers'
+import presentationsData from './curation/presentations.json'
+import catalogData from './curation/published-catalog.json'
+import shelvesRotation from './curation/shelves.json'
+import shelvesData from './curation/shelves.json'
 
 export interface ClusterDef {
   id: string
@@ -28,149 +33,82 @@ export interface EnrichedBook extends BookMeta {
   kindred: string[]
 }
 
+export interface PresentationEdition {
+  label: string
+  bookId: string
+}
+
+export interface PresentationBook extends EnrichedBook {
+  presentationGroupId?: string
+  editions?: readonly PresentationEdition[]
+  presentationSearchText?: string
+}
+
+interface PresentationGroupDefinition {
+  id: string
+  primaryBookId: string
+  editions: readonly PresentationEdition[]
+  suppressedAliases?: readonly string[]
+}
+
+export const PRESENTATION_GROUPS: readonly PresentationGroupDefinition[] = presentationsData.groups as PresentationGroupDefinition[]
+
 export const UNCATEGORIZED_CLUSTER_ID = 'uncategorized'
 
-export const CLUSTERS: ClusterDef[] = [
-  {
-    id: 'stoic',
-    short: 'Stoicism',
-    name: 'Stoicism & Self-Mastery',
-    hue: 68,
-    blurb: 'Master the inner citadel; meet fate with a steady will.',
-  },
-  {
-    id: 'exist',
-    short: 'Existence',
-    name: 'Meaning & Existence',
-    hue: 34,
-    blurb: 'Confront the void and forge meaning anyway.',
-  },
-  {
-    id: 'east',
-    short: 'Eastern Paths',
-    name: 'Eastern Paths',
-    hue: 158,
-    blurb: 'Yield, flow, and dissolve the grasping self.',
-  },
-  {
-    id: 'mind',
-    short: 'The Mind',
-    name: 'Mind & Cognition',
-    hue: 244,
-    blurb: 'How thinking really works — and how it fools us.',
-  },
-  {
-    id: 'cosmos',
-    short: 'Cosmos',
-    name: 'Cosmos & Science',
-    hue: 196,
-    blurb: 'Our place in a universe that needs no permission.',
-  },
-  {
-    id: 'power',
-    short: 'Power',
-    name: 'Power & Society',
-    hue: 352,
-    blurb: 'The mechanics of force, order and persuasion.',
-  },
-  {
-    id: 'living',
-    short: 'Living Well',
-    name: 'Practical Wisdom & Living',
-    hue: 122,
-    blurb: 'The art of an ordinary life, attended to.',
-  },
-  {
-    id: 'just',
-    short: 'Justice',
-    name: 'Justice & Freedom',
-    hue: 92,
-    blurb: 'What we owe each other, and the cost of freedom.',
-  },
-  {
-    id: UNCATEGORIZED_CLUSTER_ID,
-    short: 'Unsorted',
-    name: 'Unsorted Perspectives',
-    hue: 24,
-    blurb: 'Books still waiting for a shelf.',
-  },
-]
+// Keep this list explicit: release verification compares it with live
+// /api/books, and a newly deployed book must receive editorial curation here.
+export const PUBLISHED_CATALOG_IDS: readonly string[] = catalogData.catalog_ids
 
-const CLUSTER_BY_ID = new Map(CLUSTERS.map((c) => [c.id, c]))
+type CatalogId = (typeof PUBLISHED_CATALOG_IDS)[number] & string
+
+const PUBLISHED_CATALOG_ID_SET = new Set<string>(PUBLISHED_CATALOG_IDS)
+
+function isCatalogId(id: string): id is CatalogId {
+  return PUBLISHED_CATALOG_ID_SET.has(id)
+}
+
+// A deliberate, calendar-based recommendation sequence. The selector is pure
+// and does not use visitors' behavior; unavailable scheduled books fall back
+// to the first available entry in this editorial order.
+export const EDITORIAL_ROTATION: readonly EditorialRotationEntry[] = shelvesRotation.editorial_rotation as EditorialRotationEntry[]
+
+export const CLUSTERS = shelvesData.clusters as ClusterDef[]
+
+type ClusterId = (typeof CLUSTERS)[number]['id']
+
+type CuratedBookEnrichment = Omit<BookEnrichment, 'cluster' | 'kindred'> & {
+  cluster: ClusterId
+  kindred: CatalogId[]
+}
+
+const CLUSTER_BY_ID: ReadonlyMap<string, ClusterDef> = new Map(
+  CLUSTERS.map((c) => [c.id, c]),
+)
+const UNCATEGORIZED_CLUSTER: ClusterDef = {
+  id: UNCATEGORIZED_CLUSTER_ID,
+  short: 'Other',
+  name: 'Other Perspectives',
+  hue: 24,
+  blurb: 'A newly added perspective awaiting editorial curation.',
+}
 
 export function getCluster(id: string): ClusterDef | null {
+  if (id === UNCATEGORIZED_CLUSTER_ID) return UNCATEGORIZED_CLUSTER
   return CLUSTER_BY_ID.get(id) ?? null
 }
 
 // Curated enrichment for books currently in the catalog. Each entry mirrors the
 // shape we expect to fold into meta.json once the worker schema gains these fields.
-const ENRICHMENT: Record<string, BookEnrichment> = {
-  sapiens: {
-    cluster: 'power',
-    essence: 'Shared fictions are what let strangers cooperate at scale.',
-    synthesis:
-      "Harari reads human history as the spread of imagined orders — money, gods, nations — that make millions of strangers move as one. Cognition gave us the trick; agriculture, empire, science and capitalism are its sequels.",
-    year: '2011',
-    kindred: ['homo-deus', 'nexus', 'great-mental-models'],
-  },
-  'homo-deus': {
-    cluster: 'mind',
-    essence: 'Humanism is being quietly replaced by Dataism.',
-    synthesis:
-      'Once humanity solved famine, plague and war, its agenda turned to upgrading itself. Harari argues the algorithms that once served us are inheriting the authority to decide what is good — and what counts as human.',
-    year: '2016',
-    kindred: ['sapiens', 'nexus', 'fabric-of-reality'],
-  },
-  nexus: {
-    cluster: 'power',
-    essence: 'Information networks decide which truths a society can hold.',
-    synthesis:
-      'From oral myth to AI, every leap in how we move information has reshaped political order. Harari traces the cost of mistaking more information for more truth — and what an AI-mediated network does to both.',
-    year: '2024',
-    kindred: ['sapiens', 'homo-deus', 'narrative-and-numbers'],
-  },
-  'fabric-of-reality': {
-    cluster: 'mind',
-    essence:
-      'Reality is best explained by four interwoven strands, not one master theory.',
-    synthesis:
-      'Deutsch braids quantum physics, evolution, computation and epistemology into a single fabric: each is a deeper explanation than any can be on its own, and good explanations are the engine of human progress.',
-    year: '1997',
-    kindred: ['surfaces-and-essences', 'great-mental-models', 'homo-deus'],
-  },
-  'surfaces-and-essences': {
-    cluster: 'mind',
-    essence: 'Analogy is the engine of thought, not its decoration.',
-    synthesis:
-      'Every concept we hold is a category-in-disguise; every new thought is a leap from one analogy to another. Hofstadter and Sander argue that thinking, at every scale, is the constant mapping of essences across surfaces.',
-    year: '2013',
-    kindred: ['fabric-of-reality', 'great-mental-models', 'age-of-thinking'],
-  },
-  'great-mental-models': {
-    cluster: 'mind',
-    essence: 'Borrow models from every discipline; let them argue with each other.',
-    synthesis:
-      'A latticework of models — from physics to biology to economics — gives you more vantage points on the same situation. The argument among them is where judgement actually lives.',
-    year: '2019',
-    kindred: ['surfaces-and-essences', 'fabric-of-reality', 'narrative-and-numbers'],
-  },
-  'narrative-and-numbers': {
-    cluster: 'power',
-    essence: 'Every valuation is a story dressed in numbers.',
-    synthesis:
-      "Damodaran insists the storyteller and the number-cruncher need each other: a price without a narrative is brittle, a narrative without numbers is wishful. Good investing is the discipline of holding both honest at once.",
-    year: '2017',
-    kindred: ['nexus', 'great-mental-models'],
-  },
-  'age-of-thinking': {
-    cluster: 'mind',
-    essence: 'A handful of Greek tools — metaphor, principle, reason — built our minds.',
-    synthesis:
-      '김용규 traces civilisation back to five thinking tools the Greeks bequeathed us: metaphor, archē, logos, arithmos and dialectic. They are still the scaffolding of how any modern mind actually thinks.',
-    year: '2014',
-    kindred: ['surfaces-and-essences', 'great-mental-models'],
-  },
-}
+const bookModules = import.meta.glob('./curation/books/*.json', {eager: true}) as Record<string, {default: {schema_version: number; id: string; cluster: string; essence: string; synthesis: string; year: string; kindred: string[]}}>
+
+export const ENRICHMENT: Record<string, {cluster: string; essence: string; synthesis: string; year: string; kindred: string[]}> = Object.fromEntries(
+  Object.values(bookModules)
+    .sort((a, b) => (a.default.id < b.default.id ? -1 : 1))
+    .map((module) => {
+      const {schema_version: _v, id, ...rest} = module.default
+      return [id, rest]
+    }),
+)
 
 function firstSentence(text: string): string {
   const trimmed = text.trim()
@@ -180,7 +118,7 @@ function firstSentence(text: string): string {
 }
 
 export function enrichBook(book: BookMeta): EnrichedBook {
-  const overlay = ENRICHMENT[book.id]
+  const overlay = isCatalogId(book.id) ? ENRICHMENT[book.id] : undefined
   const clusterId = overlay?.cluster ?? UNCATEGORIZED_CLUSTER_ID
   const cluster = getCluster(clusterId) ?? getCluster(UNCATEGORIZED_CLUSTER_ID)!
   return {
@@ -196,4 +134,58 @@ export function enrichBook(book: BookMeta): EnrichedBook {
 
 export function enrichBooks(books: BookMeta[]): EnrichedBook[] {
   return books.map(enrichBook)
+}
+
+function searchableBookText(book: EnrichedBook): string {
+  return [
+    book.title,
+    book.authors.join(' '),
+    book.description,
+    book.essence,
+    book.synthesis,
+    book.clusterName,
+  ].join(' ')
+}
+
+export function toPresentationBooks(
+  books: EnrichedBook[],
+): PresentationBook[] {
+  const byId = new Map(books.map((book) => [book.id, book]))
+  const groupByMemberId = new Map(
+    PRESENTATION_GROUPS.flatMap((group) =>
+      [
+        ...group.editions.map(
+          (edition) => [edition.bookId, group] as const,
+        ),
+        ...(group.suppressedAliases ?? []).map(
+          (bookId) => [bookId, group] as const,
+        ),
+      ],
+    ),
+  )
+  const emittedGroups = new Set<string>()
+
+  return books.flatMap((book) => {
+    const group = groupByMemberId.get(book.id)
+    if (!group) return [book]
+
+    const primary = byId.get(group.primaryBookId)
+    if (!primary) return [book]
+    if (emittedGroups.has(group.id)) return []
+    emittedGroups.add(group.id)
+
+    const availableEditions = group.editions.filter((edition) =>
+      byId.has(edition.bookId),
+    )
+    const editionBooks = availableEditions.map(
+      (edition) => byId.get(edition.bookId)!,
+    )
+
+    return [{
+      ...primary,
+      presentationGroupId: group.id,
+      editions: availableEditions,
+      presentationSearchText: editionBooks.map(searchableBookText).join(' '),
+    }]
+  })
 }

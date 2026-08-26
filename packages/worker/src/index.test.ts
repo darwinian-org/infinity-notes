@@ -1,6 +1,6 @@
 import app from './index'
 import {loadSearchIndex, searchIndex} from '@infinity-notes/note-processor'
-import {describe, expect, it} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 import {FakeR2Bucket, seedBook} from './test/fakes'
 import type {Env} from './types'
 
@@ -14,6 +14,48 @@ const request = (
     NOTES_BUCKET: bucket as unknown as R2Bucket,
     ...env,
   })
+}
+
+const sha256Json = async (value: unknown): Promise<string> => {
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(JSON.stringify(value)),
+  )
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+const acquireReleaseLock = async (
+  bucket: FakeR2Bucket,
+  env: Partial<Omit<Env, 'NOTES_BUCKET'>>,
+  releaseId: string,
+  targetPrefix: string,
+) => {
+  const active = await request('/api/releases/active', bucket, {
+    headers: {'x-infinity-notes-release-token': 'pilot-token'},
+  }, env)
+  expect(active.status).toBe(200)
+  const pointer = await active.json()
+  const lock = {
+    schema_version: 1,
+    release_id: releaseId,
+    target_prefix: targetPrefix,
+    manifest_sha256: 'a'.repeat(64),
+    pointer_before_sha256: await sha256Json(pointer),
+    pointer_before_etag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
+    plan_sha256: 'b'.repeat(64),
+  }
+  const acquired = await request('/api/releases/lock/acquire', bucket, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-infinity-notes-release-token': 'pilot-token',
+    },
+    body: JSON.stringify(lock),
+  }, env)
+  expect(acquired.status).toBe(200)
+  return lock
 }
 
 describe('worker API', () => {
@@ -34,6 +76,16 @@ describe('worker API', () => {
   it('should rebuild a book into previews, hydrated notes, metadata, and catalog', async () => {
     const bucket = new FakeR2Bucket()
     await seedBook(bucket)
+    await bucket.put(
+      'books/hofstadter/meta.json',
+      JSON.stringify({
+        id: 'hofstadter',
+        title: 'Surfaces and Essences',
+        authors: ['Douglas Hofstadter', 'Emmanuel Sander'],
+        description: 'Analogy as the fuel and fire of thinking',
+        coverImage: 'assets/cover.jpg',
+      }),
+    )
 
     const response = await request('/api/books/hofstadter/rebuild', bucket, {
       method: 'POST',
@@ -60,14 +112,148 @@ describe('worker API', () => {
 
     const meta = JSON.parse(bucket.objects.get('books/hofstadter/meta.json')!)
     expect(meta.noteCount).toBe(3)
+    expect(meta.coverImage).toBe('assets/cover.jpg')
 
     const catalog = JSON.parse(bucket.objects.get('books/_catalog.json')!)
-    expect(catalog.books).toEqual([expect.objectContaining({id: 'hofstadter', noteCount: 3})])
+    expect(catalog.books).toEqual([
+      expect.objectContaining({
+        id: 'hofstadter',
+        noteCount: 3,
+        coverImage: 'assets/cover.jpg',
+      }),
+    ])
 
     const searchIndexJson = bucket.objects.get('books/hofstadter/_search_index.json')
     expect(searchIndexJson).toBeDefined()
     const searchHits = searchIndex(loadSearchIndex(searchIndexJson!), 'zeugma')
     expect(searchHits[0]).toEqual(expect.objectContaining({path: 'concepts/Zeugma'}))
+  })
+
+  it('should reject a cover image outside the book assets directory', async () => {
+    const unsafeCoverImages = [
+      '../cover.jpg',
+      'assets/../cover.jpg',
+      'https://example.com/cover.jpg',
+      'assets/%2e%2e/cover.jpg',
+      'assets/cover%2Falternate.jpg',
+      'assets/cover%5Calternate.jpg',
+      'assets/cover%',
+    ]
+
+    for (const coverImage of unsafeCoverImages) {
+      const bucket = new FakeR2Bucket()
+      await seedBook(bucket)
+      await bucket.put(
+        'books/hofstadter/meta.json',
+        JSON.stringify({
+          id: 'hofstadter',
+          title: 'Surfaces and Essences',
+          authors: [],
+          description: 'Test',
+          coverImage,
+        }),
+      )
+
+      const response = await request('/api/books/hofstadter/rebuild', bucket, {
+        method: 'POST',
+      })
+
+      expect(response.status, coverImage).toBe(400)
+      await expect(response.json()).resolves.toEqual({
+        error: {message: 'invalid cover image'},
+      })
+    }
+  })
+
+  it('should remove a previously cataloged cover after a rejected metadata update', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await bucket.put(
+      'books/hofstadter/meta.json',
+      JSON.stringify({
+        id: 'hofstadter',
+        title: 'Surfaces and Essences',
+        authors: [],
+        description: 'Test',
+        coverImage: 'assets/cover.jpg',
+      }),
+    )
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+
+    await bucket.put(
+      'books/hofstadter/meta.json',
+      JSON.stringify({
+        id: 'hofstadter',
+        title: 'Surfaces and Essences',
+        authors: [],
+        description: 'Test',
+        coverImage: 'assets/%2e%2e/cover.jpg',
+      }),
+    )
+    const rejected = await request('/api/books/hofstadter/rebuild', bucket, {
+      method: 'POST',
+    })
+
+    expect(rejected.status).toBe(400)
+    await expect((await request('/api/books', bucket)).json()).resolves.toEqual({
+      books: [],
+    })
+  })
+
+  it('reports deterministic link and asset diagnostics without blocking rebuild writes', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const bucket = new FakeR2Bucket()
+    await bucket.put(
+      'books/diagnostics/meta.json',
+      JSON.stringify({
+        id: 'diagnostics',
+        title: 'Diagnostics',
+        authors: [],
+        description: '',
+      }),
+    )
+    await bucket.put(
+      'books/diagnostics/notes/Welcome.md',
+      '# Welcome\n\n[[Missing]] [[Same]]\n\n![Existing](assets/existing.png) ![Missing image](assets/missing.png) ![](assets/no-alt.png)',
+    )
+    await bucket.put('books/diagnostics/notes/a/Same.md', '# Same A')
+    await bucket.put('books/diagnostics/notes/b/Same.md', '# Same B')
+    await bucket.put('books/diagnostics/assets/existing.png', 'image')
+
+    const response = await request('/api/books/diagnostics/rebuild', bucket, {
+      method: 'POST',
+    })
+    const result = await response.json<{
+      diagnosticCount: number
+      diagnostics: Array<{code: string; notePath: string}>
+    }>()
+
+    expect(response.status).toBe(200)
+    expect(result.diagnosticCount).toBe(result.diagnostics.length)
+    expect(result.diagnostics).toEqual([
+      expect.objectContaining({
+        code: 'markdown/wiki-unresolved',
+        notePath: 'Welcome',
+      }),
+      expect.objectContaining({
+        code: 'markdown/wiki-ambiguous',
+        notePath: 'Welcome',
+      }),
+      expect.objectContaining({
+        code: 'markdown/image-missing-asset',
+        notePath: 'Welcome',
+      }),
+      expect.objectContaining({
+        code: 'markdown/image-empty-alt',
+        notePath: 'Welcome',
+      }),
+      expect.objectContaining({
+        code: 'markdown/image-missing-asset',
+        notePath: 'Welcome',
+      }),
+    ])
+    expect(bucket.objects.has('books/diagnostics/_previews.json')).toBe(true)
+    expect(bucket.objects.has('books/diagnostics/_search_index.json')).toBe(true)
   })
 
   it('should serve catalog, previews, concepts, and individual hydrated notes', async () => {
@@ -125,18 +311,21 @@ describe('worker API', () => {
     expect(response.status).toBe(404)
   })
 
-  it('should set cache and CORS headers on GET responses', async () => {
+  it('should prevent client caching of content that can change with the active release', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('_catalog.json', JSON.stringify({books: []}))
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
 
     const response = await request('/api/books', bucket, {
       headers: {Origin: 'https://example.com'},
     })
 
-    expect(response.headers.get('cache-control')).toBe(
-      'public, max-age=3600, s-maxage=86400',
-    )
+    expect(response.headers.get('cache-control')).toBe('no-store')
     expect(response.headers.get('access-control-allow-origin')).toBe('https://example.com')
+
+    const previews = await request('/api/books/hofstadter/previews', bucket)
+    expect(previews.headers.get('cache-control')).toBe('no-store')
   })
 
   it('should allow exact and wildcard-subdomain origins when ALLOWED_ORIGINS is set', async () => {
@@ -225,5 +414,370 @@ describe('worker API', () => {
     await expect(prodCatalog.json()).resolves.toMatchObject({
       books: [expect.objectContaining({title: 'Production'})],
     })
+  })
+
+  it('merges an active release layer into the catalog and resolves layered reading routes', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(
+      `${releasePrefix}/bayesians/meta.json`,
+      JSON.stringify({
+        id: 'bayesians',
+        title: 'Bayesian Inference',
+        authors: [],
+        description: 'A formal pilot release',
+      }),
+    )
+    await bucket.put(
+      `${releasePrefix}/bayesians/notes/Welcome.md`,
+      '# Welcome\n\nThe posterior is $P(H\\mid D)$.\n',
+    )
+    await request('/api/books/bayesians/rebuild', bucket, {method: 'POST'}, {
+      R2_PREFIX: releasePrefix,
+    })
+    await bucket.put(
+      'infinity-notes/active-release.json',
+      JSON.stringify({
+        schema_version: 1,
+        base_prefix: 'books',
+        layers: [
+          {
+            release_id: '2026-08-05-bayes',
+            prefix: releasePrefix,
+            manifest_sha256: 'a'.repeat(64),
+          },
+        ],
+      }),
+    )
+
+    const env = {
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+    }
+    const catalog = await request('/api/books', bucket, undefined, env)
+    await expect(catalog.json()).resolves.toMatchObject({
+      books: expect.arrayContaining([
+        expect.objectContaining({id: 'hofstadter'}),
+        expect.objectContaining({id: 'bayesians'}),
+      ]),
+    })
+
+    const previews = await request('/api/books/bayesians/previews', bucket, undefined, env)
+    expect(previews.status).toBe(200)
+    await expect(previews.json()).resolves.toEqual([
+      expect.objectContaining({path: 'Welcome'}),
+    ])
+  })
+
+  it('requires a release token before rebuilding an inactive release prefix', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(
+      `${releasePrefix}/bayesians/meta.json`,
+      JSON.stringify({
+        id: 'bayesians',
+        title: 'Bayesian Inference',
+        authors: [],
+        description: 'A formal pilot release',
+      }),
+    )
+    await bucket.put(`${releasePrefix}/bayesians/notes/Welcome.md`, '# Welcome\n')
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const lock = await acquireReleaseLock(bucket, env, '2026-08-05-bayes', releasePrefix)
+    const body = JSON.stringify({prefix: releasePrefix, lock})
+
+    const rejected = await request('/api/releases/rebuild/bayesians', bucket, {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body,
+    }, env)
+    expect(rejected.status).toBe(401)
+
+    const rebuilt = await request('/api/releases/rebuild/bayesians', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body,
+    }, env)
+    expect(rebuilt.status).toBe(200)
+    expect(bucket.objects.has(`${releasePrefix}/bayesians/_previews.json`)).toBe(true)
+    expect(bucket.objects.has('books/bayesians/_previews.json')).toBe(false)
+  })
+
+  it('exposes exact inactive-release inventory and refuses activation without immutable predecessors', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-05-bayes/books'
+    await bucket.put(`${releasePrefix}/bayesians/notes/Welcome.md`, '# Welcome\n')
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const activePointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify(activePointer))
+
+    const denied = await request('/api/releases/inventory?prefix=' + encodeURIComponent(releasePrefix), bucket, undefined, env)
+    expect(denied.status).toBe(401)
+
+    const inventory = await request('/api/releases/inventory?prefix=' + encodeURIComponent(releasePrefix), bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    expect(inventory.status).toBe(200)
+    await expect(inventory.json()).resolves.toMatchObject({
+      prefix: releasePrefix,
+      entries: [
+        expect.objectContaining({
+          key: `${releasePrefix}/bayesians/notes/Welcome.md`,
+          bytes: 10,
+          sha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+        }),
+      ],
+    })
+
+    const pointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [{
+        release_id: '2026-08-05-bayes',
+        prefix: releasePrefix,
+        manifest_sha256: 'a'.repeat(64),
+      }],
+    }
+    const lock = await acquireReleaseLock(
+      bucket,
+      env,
+      '2026-08-05-bayes',
+      releasePrefix,
+    )
+    const rejected = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({pointer: {...pointer, base_prefix: 'outside'}, lock}),
+    }, env)
+    expect(rejected.status).toBe(400)
+
+    const activated = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({pointer, lock}),
+    }, env)
+    expect(activated.status).toBe(409)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(activePointer)
+  })
+
+  it('serializes release mutations with a private lock bound to the planned pointer version', async () => {
+    const bucket = new FakeR2Bucket()
+    const pointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify(pointer))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const lock = {
+      schema_version: 1,
+      release_id: '2026-08-06-lock-pilot',
+      target_prefix: 'infinity-notes/releases/2026-08-06-lock-pilot/books',
+      manifest_sha256: 'a'.repeat(64),
+      pointer_before_sha256: '0'.repeat(64),
+      pointer_before_etag: 'fake-1',
+      plan_sha256: 'b'.repeat(64),
+    }
+
+    const stale = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(lock),
+    }, env)
+    expect(stale.status).toBe(409)
+
+    const active = await request('/api/releases/active', bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    const activePointer = await active.json<typeof pointer>()
+    const activeHash = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(JSON.stringify(activePointer)),
+    )
+    lock.pointer_before_sha256 = [...new Uint8Array(activeHash)]
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('')
+
+    const acquired = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(lock),
+    }, env)
+    expect(acquired.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/releases/_private/active-release.lock.json')!))
+      .toMatchObject({...lock, state: 'held'})
+
+    const conflicting = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({...lock, release_id: '2026-08-06-other'}),
+    }, env)
+    expect(conflicting.status).toBe(409)
+
+    const asserted = await request('/api/releases/lock/assert', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(lock),
+    }, env)
+    expect(asserted.status).toBe(200)
+
+    const wrongRelease = await request('/api/releases/lock/release', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({
+        lock: {...lock, plan_sha256: 'c'.repeat(64)},
+        closure: {disposition: 'rollback-verified', plan_sha256: 'c'.repeat(64)},
+      }),
+    }, env)
+    expect(wrongRelease.status).toBe(410)
+
+    const prematureRelease = await request('/api/releases/lock/release', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({lock}),
+    }, env)
+    expect(prematureRelease.status).toBe(410)
+
+    const released = await request('/api/releases/lock/release', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({
+        lock,
+        closure: {
+          disposition: 'rollback-verified',
+          plan_sha256: lock.plan_sha256,
+        },
+      }),
+    }, env)
+    expect(released.status).toBe(410)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/releases/_private/active-release.lock.json')!))
+      .toMatchObject({
+        ...lock,
+        state: 'held',
+      })
+  })
+
+  it('conditionally activates only while the lock and planned pointer version remain current', async () => {
+    const bucket = new FakeR2Bucket()
+    const originalPointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify(originalPointer))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const originalHash = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(JSON.stringify(originalPointer)),
+    )
+    const lock = {
+      schema_version: 1,
+      release_id: '2026-08-06-atomic-pilot',
+      target_prefix: 'infinity-notes/releases/2026-08-06-atomic-pilot/books',
+      manifest_sha256: 'a'.repeat(64),
+      pointer_before_sha256: [...new Uint8Array(originalHash)]
+        .map((byte) => byte.toString(16).padStart(2, '0'))
+        .join(''),
+      pointer_before_etag: 'fake-1',
+      plan_sha256: 'b'.repeat(64),
+    }
+    const acquire = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(lock),
+    }, env)
+    expect(acquire.status).toBe(200)
+
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      ...originalPointer,
+      layers: [{
+        release_id: 'external-change',
+        prefix: 'infinity-notes/releases/external-change/books',
+        manifest_sha256: 'c'.repeat(64),
+      }],
+    }))
+    const attemptedPointer = {
+      ...originalPointer,
+      layers: [{
+        release_id: lock.release_id,
+        prefix: lock.target_prefix,
+        manifest_sha256: lock.manifest_sha256,
+      }],
+    }
+    const activation = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({pointer: attemptedPointer, lock}),
+    }, env)
+    expect(activation.status).toBe(409)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).not.toEqual(attemptedPointer)
   })
 })

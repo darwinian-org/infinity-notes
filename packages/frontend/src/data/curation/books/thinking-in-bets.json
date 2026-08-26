@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "thinking-in-bets",
+  "cluster": "decisions",
+  "essence": "Judge a decision by the quality of the bet, not the luck of its result.",
+  "synthesis": "Annie Duke builds a practice for choosing under uncertainty: express beliefs probabilistically, separate process from outcome, invite organized dissent, and rehearse possible futures before they arrive. Better judgment comes from making uncertainty visible and learning without letting one result rewrite the decision.",
+  "year": "2018",
+  "kindred": [
+    "great-mental-models",
+    "on-the-edge",
+    "the-sages",
+    "measure-what-matters",
+    "getting-more",
+    "this-is-strategy",
+    "noise",
+    "poor-charlies-almanack",
+    "from-tulips-to-bitcoins",
+    "bayesians-versus-frequentists",
+    "the-art-of-thinking-clearly"
+  ]
+}

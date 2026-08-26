@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "the-intelligent-investor",
+  "cluster": "value",
+  "essence": "A successful investor needs emotional discipline more than analytical brilliance — the margin of safety protects against error.",
+  "synthesis": "Graham builds a complete framework for the individual investor: the defensive versus enterprising distinction, the pricing-not-timing relationship to Mr. Market, balance-sheet tests of financial strength, and the Graham number, all anchored in the principle that price must be below intrinsic value.",
+  "year": "1949",
+  "kindred": [
+    "mathematical-finance",
+    "the-new-lombard-street",
+    "trades-quotes-and-prices",
+    "the-price-of-time"
+  ]
+}

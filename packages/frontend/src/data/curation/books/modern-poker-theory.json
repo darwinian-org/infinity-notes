@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "modern-poker-theory",
+  "cluster": "decisions",
+  "essence": "Winning poker is not about reading people — it is about playing unexploitable game-theory-optimal ranges.",
+  "synthesis": "Acevedo systematizes no-limit hold’em through GTO pre-flop charts, minimum-defense-frequency thresholds, and toy-game models, showing how modern solvers have transformed tournament strategy from feel to mathematics.",
+  "year": "2019",
+  "kindred": [
+    "mastery",
+    "the-soros-lectures",
+    "why-we-sleep",
+    "thinking-in-systems"
+  ]
+}

@@ -30,7 +30,7 @@ describe('NotesFallback', () => {
     vi.clearAllMocks()
   })
 
-  it('should render every note in the mobile stack', () => {
+  it('should render only the active note body in the mobile stack', () => {
     render(
       <MemoryRouter>
         <NotesFallback
@@ -45,10 +45,13 @@ describe('NotesFallback', () => {
     )
 
     expect(
-      screen.getByRole('heading', {name: 'Surfaces and Essences'}),
+      screen.getByRole('heading', {name: 'About These Notes'}),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', {name: 'About These Notes'}),
+      screen.queryByRole('heading', {name: 'Surfaces and Essences'}),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {name: 'Open Surfaces and Essences'}),
     ).toBeInTheDocument()
   })
 
@@ -91,8 +94,84 @@ describe('NotesFallback', () => {
         name: 'Analogy as the Core of Cognition',
       }),
     ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', {name: 'Surfaces and Essences'}),
+    ).not.toBeInTheDocument()
     expect(screen.getByLabelText('location')).toHaveTextContent(
       '/books/surfaces-and-essences/Welcome?stacked=threads%2FAnalogy+as+the+Core+of+Cognition',
+    )
+  })
+
+  it('should activate a preceding page from its stack edge', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter
+        initialEntries={[
+          '/books/surfaces-and-essences/Welcome?stacked=About&stacked=End',
+        ]}
+      >
+        <LocationProbe />
+        <NotesFallback
+          bookId="surfaces-and-essences"
+          initialNotes={[
+            note('Welcome', 'Surfaces and Essences'),
+            note('About', 'About These Notes'),
+            note('End', 'Last Page'),
+          ]}
+          concepts={[]}
+        />
+      </MemoryRouter>,
+    )
+
+    await user.click(
+      screen.getByRole('button', {name: 'Open Surfaces and Essences'}),
+    )
+
+    expect(
+      screen.getByRole('heading', {name: 'Surfaces and Essences'}),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', {name: 'Last Page'})).not.toBeInTheDocument()
+    expect(screen.getByLabelText('location')).toHaveTextContent(
+      '/books/surfaces-and-essences/Welcome',
+    )
+  })
+
+  it('should activate an already stacked wiki-link target', async () => {
+    const user = userEvent.setup()
+    mockedGetCachedNote.mockResolvedValue(note('Welcome', 'Surfaces and Essences'))
+
+    render(
+      <MemoryRouter
+        initialEntries={[
+          '/books/surfaces-and-essences/Welcome?stacked=About',
+        ]}
+      >
+        <LocationProbe />
+        <NotesFallback
+          bookId="surfaces-and-essences"
+          initialNotes={[
+            note('Welcome', 'Surfaces and Essences'),
+            {
+              ...note('About', 'About These Notes'),
+              markdown: '# About These Notes\n\n[[Surfaces and Essences]]',
+            },
+          ]}
+          concepts={[]}
+        />
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getByRole('link', {name: 'Surfaces and Essences'}))
+
+    expect(
+      screen.getByRole('heading', {name: 'Surfaces and Essences'}),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', {name: 'About These Notes'}),
+    ).not.toBeInTheDocument()
+    expect(screen.getByLabelText('location')).toHaveTextContent(
+      '/books/surfaces-and-essences/Welcome',
     )
   })
 
@@ -113,5 +192,6 @@ describe('NotesFallback', () => {
     )
 
     expect(container.querySelector('.katex')).toBeInTheDocument()
+    expect(container.querySelector('[data-markdown-mode="document"]')).toBeInTheDocument()
   })
 })

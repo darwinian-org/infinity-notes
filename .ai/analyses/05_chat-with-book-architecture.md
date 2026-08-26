@@ -5,10 +5,16 @@
 
 **Date**: 2026-07-12
 **Author**: Claude + Remy
-**Status**: Final
+**Status**: Superseded
 **References**: [.ai/tasks/02_migrate-to-vite-hono-r2.md, .ai/tasks/03_remote-content-management-api.md, .ai/analyses/02_update-deployment-recipe.md, packages/worker/src/index.ts, packages/worker/src/indexer.ts, packages/worker/src/storage/r2.ts, packages/note-processor/src/types.ts, packages/frontend/src/components/feed/feed-drawer.tsx, packages/frontend/src/api/client.ts, https://ai-sdk.dev/cookbook/api-servers/hono, https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol, https://flueframework.com/]
 
 ---
+
+> **Historical design record.** The feature described here has been
+> implemented. Sections describing the "current system" capture the
+> pre-implementation state. For living behavior, see
+> `.ai/knowledges/01_platform_architecture.md` and
+> `.ai/knowledges/02_chat_runtime_configuration.md`.
 
 ## Executive Summary
 

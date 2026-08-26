@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "material-world",
+  "cluster": "civilization-machinery",
+  "essence": "The modern world is materially constructed from six substances whose supply chains determine geopolitics.",
+  "synthesis": "Conway traces each material from extraction through processing to its role in semiconductors, infrastructure, energy, and batteries, arguing that the green transition depends on an unprecedented scramble for the same raw materials that built the industrial age.",
+  "year": "2024",
+  "kindred": [
+    "theory-and-reality",
+    "trades-quotes-and-prices",
+    "complexity",
+    "thinking-in-systems"
+  ]
+}

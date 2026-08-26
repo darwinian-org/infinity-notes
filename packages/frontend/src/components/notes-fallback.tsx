@@ -7,6 +7,7 @@ import {ConceptDictionary} from './concept-dictionary'
 import {ThreadBreadcrumb} from './thread-breadcrumb'
 import {getCachedNote} from '../api/cache'
 import {noteStackUrl} from '../helpers/note-url'
+import {MobileStackTrail} from './mobile-stack-trail'
 
 interface Props {
   bookId: string
@@ -20,26 +21,30 @@ export const NotesFallback: React.FC<Props> = ({
   concepts = [],
 }) => {
   const navigate = useNavigate()
-  const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
+  const scrollRef = useRef<HTMLDivElement | null>(null)
   const [viewNotes, setViewNotes] = useState<Note[]>(initialNotes)
 
   useEffect(() => {
     setViewNotes(initialNotes)
   }, [initialNotes])
 
-  if (!viewNotes.length) return null
+  const activeNote = viewNotes[viewNotes.length - 1]
 
-  const scrollToNote = (path: string) => {
-    sectionRefs.current[path]?.scrollIntoView?.({
-      block: 'start',
-      behavior: 'smooth',
-    })
+  useEffect(() => {
+    scrollRef.current?.scrollTo?.({top: 0})
+  }, [activeNote?.path])
+
+  if (!activeNote) return null
+
+  const activateStackAt = (index: number) => {
+    const newNotes = viewNotes.slice(0, index + 1)
+    setViewNotes(newNotes)
+    navigate(noteStackUrl(bookId, newNotes.map((note) => note.path)))
   }
 
   const onClickBacklink = async (
     event: React.MouseEvent,
     path: string,
-    index: number,
   ) => {
     event.preventDefault()
 
@@ -48,55 +53,42 @@ export const NotesFallback: React.FC<Props> = ({
 
     const existingIndex = viewNotes.findIndex((note) => note.path === appendNote.path)
     if (existingIndex >= 0) {
-      scrollToNote(appendNote.path)
+      activateStackAt(existingIndex)
       return
     }
 
-    const newNotes = [...viewNotes.slice(0, index + 1), appendNote]
+    const newNotes = [...viewNotes, appendNote]
     setViewNotes(newNotes)
     navigate(noteStackUrl(bookId, newNotes.map((note) => note.path)))
-
-    requestAnimationFrame(() => scrollToNote(appendNote.path))
   }
 
   return (
-    <div className="fallback flex-1 overflow-y-auto px-5 py-5 md:px-8 md:py-8">
-      <div className="space-y-10">
-        {viewNotes.map((note, index) => (
-          <section
-            key={`${index}-${note.path}`}
-            data-note-path={note.path}
-            ref={(element) => {
-              sectionRefs.current[note.path] = element
-            }}
-            className="scroll-mt-5 border-b border-gray-100 pb-10 last:border-b-0 last:pb-0"
-          >
-            <ThreadBreadcrumb
-              note={note}
-              onClickBacklink={(event, path) => onClickBacklink(event, path, index)}
-            />
-            {note.type && (
-              <span className="mt-4 inline-block text-xs font-medium text-gray-400 uppercase">
-                {note.type}
-              </span>
-            )}
-            <NoteMarkdown
-              bookId={bookId}
-              markdown={note.markdown}
-              onClickBacklink={(event, path) => onClickBacklink(event, path, index)}
-            />
-            <NoteLinks
-              bookId={bookId}
-              note={note}
-              onClickBacklink={(event, path) => onClickBacklink(event, path, index)}
-            />
-          </section>
-        ))}
+    <div ref={scrollRef} className="fallback flex-1 overflow-y-auto px-5 py-5 md:px-8 md:py-8">
+      <MobileStackTrail notes={viewNotes} onSelect={activateStackAt} />
+      <div className="mobile-active-note">
+        <section data-note-path={activeNote.path}>
+          <ThreadBreadcrumb note={activeNote} onClickBacklink={onClickBacklink} />
+          {activeNote.type && (
+            <span className="mt-4 inline-block text-xs font-medium text-gray-400 uppercase">
+              {activeNote.type}
+            </span>
+          )}
+          <NoteMarkdown
+            bookId={bookId}
+            markdown={activeNote.markdown}
+            mode="document"
+            onClickBacklink={onClickBacklink}
+          />
+          <NoteLinks
+            bookId={bookId}
+            note={activeNote}
+            onClickBacklink={onClickBacklink}
+          />
+        </section>
         <ConceptDictionary
+          bookId={bookId}
           concepts={concepts}
-          onClickBacklink={(event, path) =>
-            onClickBacklink(event, path, viewNotes.length - 1)
-          }
+          onClickBacklink={onClickBacklink}
         />
       </div>
     </div>

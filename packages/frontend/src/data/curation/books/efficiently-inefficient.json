@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "efficiently-inefficient",
+  "cluster": "value",
+  "essence": "causal map of why prices can be hard to beat without being perfectly efficient: active investors produce information and absorb liquidity demand, but",
+  "synthesis": "A causal map of why prices can be hard to beat without being perfectly efficient: active investors produce information and absorb liquidity demand, but must be paid for the risks, costs, constraints, and scarce capacity of doing so.",
+  "year": "2015",
+  "kindred": [
+    "21st-century-monetary-policy",
+    "complexity",
+    "fault-lines",
+    "thinking-in-systems"
+  ]
+}

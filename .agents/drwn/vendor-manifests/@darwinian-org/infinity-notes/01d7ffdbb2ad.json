@@ -1,0 +1,54 @@
+{
+  "card": "@darwinian-org/infinity-notes",
+  "treeSha": "01d7ffdbb2ad1f720c3426b8997d2d127024f1c1",
+  "integrity": "sha256-c72b5a8055430ff7c6e7ab2d155e48bebcb63ca0b7242ca49e52e089218d9745",
+  "manifest": {
+    "files": [
+      {
+        "path": "card.json",
+        "exec": false,
+        "hash": "69f1189e60ab97972575fbbcb558ab43b49f3f9970caf09fbdce562e7367f90a"
+      },
+      {
+        "path": "skills/audit-infinity-notes-book/references/book-quality-contract.md",
+        "exec": false,
+        "hash": "5b136c2bac56a6e72c1db8d8324f0b24c423ddfe02b43cf65bbe848ffb0011e4"
+      },
+      {
+        "path": "skills/audit-infinity-notes-book/SKILL.md",
+        "exec": false,
+        "hash": "3b8bd491009f4dd6d0b3b13ec58f43d770c577f8f13f22494fc9d94e17a53876"
+      },
+      {
+        "path": "skills/author-infinity-notes-book/references/book-authoring-recipe.md",
+        "exec": false,
+        "hash": "e464b65b1e1244d4901b7ba2a9cd325a12dcb33982bd8dd5465f9f5827230324"
+      },
+      {
+        "path": "skills/author-infinity-notes-book/references/note-decoder-contract.md",
+        "exec": false,
+        "hash": "14efc819285d7f3f3d48769f001928cb8182930775e2871b7cb9f062e7555313"
+      },
+      {
+        "path": "skills/author-infinity-notes-book/SKILL.md",
+        "exec": false,
+        "hash": "111be01271a88590399690e0f353aad9e7319754bdc1e354b76a2042cbbe676a"
+      },
+      {
+        "path": "skills/publish-infinity-notes-book/references/book-publication-runbook.md",
+        "exec": false,
+        "hash": "9b1079d77dc2f9e28c08103b363f3c2f70368c932154a059229446d23fdf3b12"
+      },
+      {
+        "path": "skills/publish-infinity-notes-book/SKILL.md",
+        "exec": false,
+        "hash": "a391079d283feebc0c4d47f4f8a90e7d7ed3776009abceeacd57b9d86fb642d1"
+      },
+      {
+        "path": "skills/setup-infinity-notes-project/SKILL.md",
+        "exec": false,
+        "hash": "02782c28f20001e47eb7196491766167bfa7c6ab5a24cc52fef4ecad7d1fdff2"
+      }
+    ]
+  }
+}

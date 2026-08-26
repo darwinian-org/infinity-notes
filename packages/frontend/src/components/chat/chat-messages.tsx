@@ -22,6 +22,7 @@ export const ChatMessages: React.FC<Props> = ({bookId, messages, onNavigate}) =>
                 key={index}
                 bookId={bookId}
                 markdown={part.text}
+                mode="chat"
                 size="sm"
                 onClickBacklink={(event, path) => {
                   event.preventDefault()

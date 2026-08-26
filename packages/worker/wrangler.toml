@@ -9,9 +9,11 @@ bucket_name = "carto-captures"
 
 [vars]
 R2_PREFIX = "infinity-notes/books"
+ACTIVE_RELEASE_POINTER_KEY = "infinity-notes/active-release.json"
+RELEASES_ROOT = "infinity-notes/releases"
 CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
 CHAT_MODEL = "glm-4.7"
-ALLOWED_ORIGINS = "https://ohmybeliefs.com,https://www.ohmybeliefs.com,*.infinity-notes-96c.pages.dev"
+ALLOWED_ORIGINS = "https://ohmybeliefs.com,https://www.ohmybeliefs.com,https://infinity-notes-96c.pages.dev,*.infinity-notes-96c.pages.dev"
 
 [[ratelimits]]
 name = "CHAT_RATE_LIMITER"

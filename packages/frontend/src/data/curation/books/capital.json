@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "capital",
+  "cluster": "structures-power",
+  "essence": "Capital turns labor, money, and commodities into a system of accumulation.",
+  "synthesis": "Marx examines how commodities, labor-power, and money produce surplus value, and how capitalism conceals the social relations that sustain it. The book makes accumulation and class legible as a system rather than a series of isolated exchanges.",
+  "year": "1867",
+  "kindred": [
+    "americana",
+    "capital-and-ideology",
+    "narrative-and-numbers",
+    "sapiens",
+    "house-of-rothschild",
+    "mystery-of-capital",
+    "debt-the-first-5000-years",
+    "the-end-of-the-free-market",
+    "big-debt-crises"
+  ]
+}

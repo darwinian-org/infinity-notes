@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en" data-generated-at="2026-08-25T16:17:47.000Z"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BookOps Control Room — Work Queue Dashboard</title>
+<style>
+:root{--paper:#f1eee5;--card:#faf8f1;--ink:#18211e;--muted:#68736e;--line:#cfd4cb;--green:#287a54;--mint:#267d72;--blue:#416b91;--amber:#9a6a17;--orange:#aa573d;--violet:#675493;--red:#ae403b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Avenir,"Avenir Next",Segoe UI,sans-serif;--serif:Iowan Old Style,Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}.shell{width:min(1420px,calc(100% - 36px));margin:auto}.mast{padding:42px 0 26px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:30px}.eyebrow,.section-label{font:700 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}h1{font:500 clamp(40px,6vw,72px)/.98 var(--serif);letter-spacing:-.045em;margin:10px 0 14px}.lede{font:16px/1.55 var(--serif);color:var(--muted);max-width:700px;margin:0}.freshness{align-self:end;border:1px solid var(--line);background:var(--card);padding:14px 16px;min-width:280px;font:11px/1.7 var(--mono)}.freshness strong{display:block}.freshness.stale{border-color:var(--red);box-shadow:inset 4px 0 var(--red)}.notice{margin:18px 0 0;border:1px solid var(--red);background:#f4e3df;padding:12px 14px;font:12px var(--mono)}.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}.metric{background:var(--card);padding:16px;min-height:86px}.metric span{display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.metric strong{font:500 30px var(--serif)}.split{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin:20px 0 30px}.panel{background:var(--card);border:1px solid var(--line);padding:18px}.panel h2{font:500 26px var(--serif);margin:5px 0 15px}.milestone-bar{height:14px;display:flex;background:#e2e3dc;border:1px solid var(--line)}.milestone-bar i{display:block}.milestone-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.milestone-legend span{font:10px var(--mono);color:var(--muted)}.milestone-legend b{display:inline-block;width:8px;height:8px;margin-right:5px}.milestone-legend strong{color:var(--ink)}.cohort-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}.cohort-grid div{background:var(--paper);padding:13px}.cohort-grid strong{display:block;font:500 24px var(--serif)}.cohort-grid span{font:9px var(--mono);text-transform:uppercase;color:var(--muted)}.queue{padding-bottom:45px}.queue-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px}.queue h2{font:500 30px var(--serif);margin:5px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--line);background:var(--card);padding:9px 10px;color:var(--ink);font:11px var(--mono)}.queue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px}.work-card{border:1px solid var(--line);border-top:4px solid var(--accent);background:var(--card);padding:15px;min-width:0}.work-card[hidden]{display:none}.work-card header{display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}.priority{color:var(--accent)}.type{color:var(--muted)}.work-card h3{font:600 14px/1.4 var(--sans);margin:12px 0}.state{display:flex;gap:6px;flex-wrap:wrap}.state span{border:1px solid var(--line);padding:4px 6px;font:9px var(--mono);color:var(--muted)}.state strong{color:var(--ink)}.finding{font:10px/1.45 var(--mono);background:#f3e5e2;color:#873a34;padding:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.work-card footer{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:grid;gap:8px}.work-card footer div{min-width:0}.work-card small{display:block;font:8px var(--mono);text-transform:uppercase;color:var(--muted);margin-bottom:2px}.work-card code{display:block;overflow:auto;font:10px/1.5 var(--mono);white-space:nowrap}.provenance{border-top:1px solid var(--line);padding:20px 0 35px;font:10px/1.6 var(--mono);color:var(--muted)}
+@media(max-width:900px){.mast{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}.queue-head{align-items:stretch;flex-direction:column}.filters{display:grid;grid-template-columns:1fr 1fr}.shell{width:min(100% - 24px,1420px)}}@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.queue-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}}
+</style></head><body>
+<header class="shell mast"><div><span class="eyebrow">Infinity Notes · Private operations · Current evidence</span><h1>BookOps Control Room</h1><p class="lede">A truthful operating view of canonical workspaces, release-mode readiness, private runtime health, and the next safe action for each book.</p></div><aside class="freshness current"><span>Generation started</span><strong>2026-08-25T16:17:47.000Z</strong><span>Canonical scan</span><strong>2026-08-25T16:17:47.000Z</strong><span>Age at generation</span><strong>0 minutes · CURRENT</strong></aside></header>
+<main class="shell"><section class="metrics" aria-label="Fleet and runtime metrics"><div class="metric"><span>Workspaces</span><strong>117</strong></div><div class="metric"><span>Release eligible</span><strong>1</strong></div><div class="metric"><span>No milestone</span><strong>70</strong></div><div class="metric"><span>Blocked at next gate</span><strong>116</strong></div><div class="metric"><span>Runtime blockers</span><strong>42</strong></div><div class="metric"><span>Unsettled attempts</span><strong>0</strong></div></section>
+<section class="split"><article class="panel"><span class="section-label">Draft milestone distribution</span><h2>Where the fleet has arrived</h2><div class="milestone-bar"><i style="width:0.9%;background:var(--mint)" title="private-authoring-complete: 1"></i><i style="width:29.1%;background:var(--blue)" title="rendered: 34"></i><i style="width:6.8%;background:var(--blue)" title="sections-authored: 8"></i><i style="width:1.7%;background:var(--violet)" title="graph-approved: 2"></i><i style="width:1.7%;background:var(--amber)" title="gap-accepted: 2"></i><i style="width:59.8%;background:var(--red)" title="no milestone: 70"></i></div><div class="milestone-legend"><span><b style="background:var(--mint)"></b>private authoring complete <strong>1</strong></span><span><b style="background:var(--blue)"></b>rendered <strong>34</strong></span><span><b style="background:var(--blue)"></b>sections authored <strong>8</strong></span><span><b style="background:var(--violet)"></b>graph approved <strong>2</strong></span><span><b style="background:var(--amber)"></b>gap accepted <strong>2</strong></span><span><b style="background:var(--red)"></b>no milestone <strong>70</strong></span></div></article><article class="panel"><span class="section-label">29-book cohort</span><h2>Political philosophy intake</h2><div class="cohort-grid"><div><strong>29</strong><span>Cohort</span></div><div><strong>29</strong><span>Registered</span></div><div><strong>28</strong><span>Mapping blocked</span></div></div><p class="lede">Registration requires a reviewed successor migration. Adoption is never presented as registration.</p></article></section>
+<section class="queue"><div class="queue-head"><div><span class="section-label">One synthesized next action per workspace</span><h2>Work queue · <span id="visible-count">117</span> / 117</h2></div><div class="filters"><input id="search" type="search" placeholder="Search books" aria-label="Search books"><select id="type-filter" aria-label="Filter work type"><option value="all">All work types</option><option value="W1">W1 · 89</option><option value="W3">W3 · 15</option><option value="W6">W6 · 1</option><option value="W8">W8 · 12</option></select><select id="action-filter" aria-label="Filter action status"><option value="all">All action states</option><option value="ready">Ready</option><option value="human-gated">Human gated</option><option value="blocked">Blocked</option></select></div></div><div class="queue-grid" id="queue-grid"><article class="work-card" data-type="W6" data-priority="1" data-action="human-gated" data-search="why-we-sleep deploy why-we-sleep to production through the immutable release protocol" style="--accent:var(--green)">
+    <header><span class="priority">P1 · Release</span><span class="type">Deploy to Production</span></header>
+    <h3>Deploy why-we-sleep to production through the immutable release protocol</h3>
+    <div class="state"><span>draft <strong>release-eligible</strong></span><span>action <strong>human-gated</strong></span></div>
+    <footer><div><small>Skill</small><code>publish-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs --release examples/why-we-sleep</code></div><div><small>Report</small><code>pnpm bookops scan examples/why-we-sleep</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="21st-century-monetary-policy advance 21st-century-monetary-policy from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance 21st-century-monetary-policy from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/21st-century-monetary-policy</code></div><div><small>Report</small><code>pnpm bookops scan examples/21st-century-monetary-policy</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="a-history-of-religious-ideas advance a-history-of-religious-ideas from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance a-history-of-religious-ideas from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/a-history-of-religious-ideas</code></div><div><small>Report</small><code>pnpm bookops scan examples/a-history-of-religious-ideas</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="algorithms-to-live-by advance algorithms-to-live-by from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance algorithms-to-live-by from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/algorithms-to-live-by</code></div><div><small>Report</small><code>pnpm bookops scan examples/algorithms-to-live-by</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="analysing-and-interpreting-the-yield-curve advance analysing-and-interpreting-the-yield-curve from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance analysing-and-interpreting-the-yield-curve from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/analysing-and-interpreting-the-yield-curve</code></div><div><small>Report</small><code>pnpm bookops scan examples/analysing-and-interpreting-the-yield-curve</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="bayesians-versus-frequentists advance bayesians-versus-frequentists from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance bayesians-versus-frequentists from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: decoder acceptance section-record hash mismatch">validation-report.json: decoder acceptance section-record hash mismatch</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/bayesians-versus-frequentists</code></div><div><small>Report</small><code>pnpm bookops scan examples/bayesians-versus-frequentists</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="big-debt-crises advance big-debt-crises from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance big-debt-crises from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/big-debt-crises</code></div><div><small>Report</small><code>pnpm bookops scan examples/big-debt-crises</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="changing-world-order advance changing-world-order from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance changing-world-order from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/changing-world-order</code></div><div><small>Report</small><code>pnpm bookops scan examples/changing-world-order</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="complexity advance complexity from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance complexity from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/complexity</code></div><div><small>Report</small><code>pnpm bookops scan examples/complexity</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="constitution-of-knowledge advance constitution-of-knowledge from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance constitution-of-knowledge from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/constitution-of-knowledge</code></div><div><small>Report</small><code>pnpm bookops scan examples/constitution-of-knowledge</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="devil-take-the-hindmost advance devil-take-the-hindmost from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance devil-take-the-hindmost from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/devil-take-the-hindmost</code></div><div><small>Report</small><code>pnpm bookops scan examples/devil-take-the-hindmost</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="efficiently-inefficient advance efficiently-inefficient from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance efficiently-inefficient from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/efficiently-inefficient</code></div><div><small>Report</small><code>pnpm bookops scan examples/efficiently-inefficient</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="fault-lines advance fault-lines from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance fault-lines from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/fault-lines</code></div><div><small>Report</small><code>pnpm bookops scan examples/fault-lines</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="finite-and-infinite-games advance finite-and-infinite-games from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance finite-and-infinite-games from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/finite-and-infinite-games</code></div><div><small>Report</small><code>pnpm bookops scan examples/finite-and-infinite-games</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="how-to-solve-it advance how-to-solve-it from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance how-to-solve-it from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/how-to-solve-it</code></div><div><small>Report</small><code>pnpm bookops scan examples/how-to-solve-it</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="intellectuals-and-society advance intellectuals-and-society from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance intellectuals-and-society from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/intellectuals-and-society</code></div><div><small>Report</small><code>pnpm bookops scan examples/intellectuals-and-society</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="mastery advance mastery from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance mastery from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/mastery</code></div><div><small>Report</small><code>pnpm bookops scan examples/mastery</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="material-world advance material-world from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance material-world from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/material-world</code></div><div><small>Report</small><code>pnpm bookops scan examples/material-world</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="modern-poker-theory advance modern-poker-theory from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance modern-poker-theory from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/modern-poker-theory</code></div><div><small>Report</small><code>pnpm bookops scan examples/modern-poker-theory</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="on-task advance on-task from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance on-task from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/on-task</code></div><div><small>Report</small><code>pnpm bookops scan examples/on-task</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="on-war advance on-war from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance on-war from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/on-war</code></div><div><small>Report</small><code>pnpm bookops scan examples/on-war</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="one-mans-view-of-the-world advance one-mans-view-of-the-world from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance one-mans-view-of-the-world from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/one-mans-view-of-the-world</code></div><div><small>Report</small><code>pnpm bookops scan examples/one-mans-view-of-the-world</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="philosophy-of-science advance philosophy-of-science from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance philosophy-of-science from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/philosophy-of-science</code></div><div><small>Report</small><code>pnpm bookops scan examples/philosophy-of-science</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="physics-of-wall-street advance physics-of-wall-street from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance physics-of-wall-street from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/physics-of-wall-street</code></div><div><small>Report</small><code>pnpm bookops scan examples/physics-of-wall-street</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="price-wars advance price-wars from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance price-wars from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/price-wars</code></div><div><small>Report</small><code>pnpm bookops scan examples/price-wars</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="range advance range from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance range from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/range</code></div><div><small>Report</small><code>pnpm bookops scan examples/range</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="secrets-of-sand-hill-road advance secrets-of-sand-hill-road from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance secrets-of-sand-hill-road from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/secrets-of-sand-hill-road</code></div><div><small>Report</small><code>pnpm bookops scan examples/secrets-of-sand-hill-road</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="strategy-a-history advance strategy-a-history from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance strategy-a-history from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/strategy-a-history</code></div><div><small>Report</small><code>pnpm bookops scan examples/strategy-a-history</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="structures advance structures from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance structures from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/structures</code></div><div><small>Report</small><code>pnpm bookops scan examples/structures</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="superagency advance superagency from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance superagency from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/superagency</code></div><div><small>Report</small><code>pnpm bookops scan examples/superagency</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-art-of-thinking-clearly advance the-art-of-thinking-clearly from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-art-of-thinking-clearly from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-art-of-thinking-clearly</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-art-of-thinking-clearly</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-art-of-war advance the-art-of-war from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-art-of-war from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-art-of-war</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-art-of-war</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-contrarian advance the-contrarian from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-contrarian from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-contrarian</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-contrarian</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-end-of-the-free-market advance the-end-of-the-free-market from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-end-of-the-free-market from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-end-of-the-free-market</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-end-of-the-free-market</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-future-of-money advance the-future-of-money from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-future-of-money from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-future-of-money</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-future-of-money</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-man-who-solved-the-market advance the-man-who-solved-the-market from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-man-who-solved-the-market from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-man-who-solved-the-market</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-man-who-solved-the-market</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-price-of-tomorrow advance the-price-of-tomorrow from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-price-of-tomorrow from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-price-of-tomorrow</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-price-of-tomorrow</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="the-soros-lectures advance the-soros-lectures from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-soros-lectures from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-soros-lectures</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-soros-lectures</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="trades-quotes-and-prices advance trades-quotes-and-prices from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance trades-quotes-and-prices from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/trades-quotes-and-prices</code></div><div><small>Report</small><code>pnpm bookops scan examples/trades-quotes-and-prices</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="trillion-dollar-triage advance trillion-dollar-triage from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance trillion-dollar-triage from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/trillion-dollar-triage</code></div><div><small>Report</small><code>pnpm bookops scan examples/trillion-dollar-triage</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="understanding-media advance understanding-media from sections-authored past rendered" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance understanding-media from sections-authored past rendered</h3>
+    <div class="state"><span>draft <strong>sections-authored</strong></span><span>next gate <strong>rendered</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)">rendered: deterministic re-render failed (image_manifest must use canonical book-build/image-manifest.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/understanding-media</code></div><div><small>Report</small><code>pnpm bookops scan examples/understanding-media</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="who-gets-what-and-why advance who-gets-what-and-why from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance who-gets-what-and-why from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/who-gets-what-and-why</code></div><div><small>Report</small><code>pnpm bookops scan examples/who-gets-what-and-why</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="4" data-action="ready" data-search="working-backwards advance working-backwards from rendered past decoder-accepted" style="--accent:var(--amber)">
+    <header><span class="priority">P4 · Medium</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance working-backwards from rendered past decoder-accepted</h3>
+    <div class="state"><span>draft <strong>rendered</strong></span><span>next gate <strong>decoder-accepted</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="validation-report.json: passed decoder_acceptance rubric version 1 is required">validation-report.json: passed decoder_acceptance rubric version 1 is required</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/working-backwards</code></div><div><small>Report</small><code>pnpm bookops scan examples/working-backwards</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="5" data-action="ready" data-search="the-communist-manifesto advance the-communist-manifesto from graph-approved past sections-authored" style="--accent:var(--muted)">
+    <header><span class="priority">P5 · Review</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-communist-manifesto from graph-approved past sections-authored</h3>
+    <div class="state"><span>draft <strong>graph-approved</strong></span><span>next gate <strong>sections-authored</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="decoder sections are required for release (book-build/sections)">decoder sections are required for release (book-build/sections)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-communist-manifesto</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-communist-manifesto</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="5" data-action="ready" data-search="the-infinity-machine advance the-infinity-machine from graph-approved past sections-authored" style="--accent:var(--muted)">
+    <header><span class="priority">P5 · Review</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-infinity-machine from graph-approved past sections-authored</h3>
+    <div class="state"><span>draft <strong>graph-approved</strong></span><span>next gate <strong>sections-authored</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="accepted claim claim-001 requires exactly one canonical decoder record">accepted claim claim-001 requires exactly one canonical decoder record</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-infinity-machine</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-infinity-machine</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="a-world-appears migrate a-world-appears from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate a-world-appears from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/a-world-appears/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/a-world-appears/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/a-world-appears</code></div><div><small>Report</small><code>pnpm bookops scan examples/a-world-appears</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="age-of-thinking migrate age-of-thinking from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate age-of-thinking from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/age-of-thinking/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/age-of-thinking/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/age-of-thinking</code></div><div><small>Report</small><code>pnpm bookops scan examples/age-of-thinking</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="americana migrate americana from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate americana from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/americana/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/americana/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/americana</code></div><div><small>Report</small><code>pnpm bookops scan examples/americana</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="capital migrate capital from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate capital from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/capital/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/capital/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/capital</code></div><div><small>Report</small><code>pnpm bookops scan examples/capital</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="capital-and-ideology migrate capital-and-ideology from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate capital-and-ideology from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/capital-and-ideology/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/capital-and-ideology/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/capital-and-ideology</code></div><div><small>Report</small><code>pnpm bookops scan examples/capital-and-ideology</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="fabric-of-reality migrate fabric-of-reality from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate fabric-of-reality from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/fabric-of-reality/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/fabric-of-reality/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/fabric-of-reality</code></div><div><small>Report</small><code>pnpm bookops scan examples/fabric-of-reality</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="homo-deus migrate homo-deus from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate homo-deus from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/homo-deus/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/homo-deus/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/homo-deus</code></div><div><small>Report</small><code>pnpm bookops scan examples/homo-deus</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="market-design migrate market-design from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate market-design from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/market-design/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/market-design/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/market-design</code></div><div><small>Report</small><code>pnpm bookops scan examples/market-design</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="measure-what-matters migrate measure-what-matters from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate measure-what-matters from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/measure-what-matters/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/measure-what-matters/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/measure-what-matters</code></div><div><small>Report</small><code>pnpm bookops scan examples/measure-what-matters</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="narrative-and-numbers migrate narrative-and-numbers from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate narrative-and-numbers from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/narrative-and-numbers/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/narrative-and-numbers/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/narrative-and-numbers</code></div><div><small>Report</small><code>pnpm bookops scan examples/narrative-and-numbers</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="sapiens migrate sapiens from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate sapiens from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/sapiens/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/sapiens/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/sapiens</code></div><div><small>Report</small><code>pnpm bookops scan examples/sapiens</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="square-and-tower migrate square-and-tower from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate square-and-tower from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/square-and-tower/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/square-and-tower/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/square-and-tower</code></div><div><small>Report</small><code>pnpm bookops scan examples/square-and-tower</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="surfaces-and-essences migrate surfaces-and-essences from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate surfaces-and-essences from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/surfaces-and-essences/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/surfaces-and-essences/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/surfaces-and-essences</code></div><div><small>Report</small><code>pnpm bookops scan examples/surfaces-and-essences</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="surfaces-and-essences-next migrate surfaces-and-essences-next from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate surfaces-and-essences-next from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/surfaces-and-essences-next/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/surfaces-and-essences-next/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/surfaces-and-essences-next</code></div><div><small>Report</small><code>pnpm bookops scan examples/surfaces-and-essences-next</code></div></footer>
+  </article>
+<article class="work-card" data-type="W3" data-priority="6" data-action="ready" data-search="the-book-of-elon migrate the-book-of-elon from legacy schema-v1 to schema-v2 source manifest" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Legacy Schema Migration</span></header>
+    <h3>Migrate the-book-of-elon from legacy schema-v1 to schema-v2 source manifest</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-book-of-elon/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-book-of-elon/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-book-of-elon</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-book-of-elon</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="6" data-action="ready" data-search="thinking-in-systems advance thinking-in-systems from gap-accepted past graph-approved" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance thinking-in-systems from gap-accepted past graph-approved</h3>
+    <div class="state"><span>draft <strong>gap-accepted</strong></span><span>next gate <strong>graph-approved</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="book-profile.json: editorial approval: image manifest hash mismatch">book-profile.json: editorial approval: image manifest hash mismatch</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/thinking-in-systems</code></div><div><small>Report</small><code>pnpm bookops scan examples/thinking-in-systems</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="6" data-action="ready" data-search="total-freedom advance total-freedom from gap-accepted past graph-approved" style="--accent:var(--orange)">
+    <header><span class="priority">P6 · Migration</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance total-freedom from gap-accepted past graph-approved</h3>
+    <div class="state"><span>draft <strong>gap-accepted</strong></span><span>next gate <strong>graph-approved</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="book-profile.json: editorial approval: image manifest hash mismatch">book-profile.json: editorial approval: image manifest hash mismatch</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/total-freedom</code></div><div><small>Report</small><code>pnpm bookops scan examples/total-freedom</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="a-theory-of-justice advance a-theory-of-justice from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance a-theory-of-justice from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/a-theory-of-justice/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/a-theory-of-justice/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/a-theory-of-justice</code></div><div><small>Report</small><code>pnpm bookops scan examples/a-theory-of-justice</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="after-virtue advance after-virtue from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance after-virtue from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/after-virtue/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/after-virtue/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/after-virtue</code></div><div><small>Report</small><code>pnpm bookops scan examples/after-virtue</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="anarchy-state-and-utopia advance anarchy-state-and-utopia from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance anarchy-state-and-utopia from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/anarchy-state-and-utopia/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/anarchy-state-and-utopia/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/anarchy-state-and-utopia</code></div><div><small>Report</small><code>pnpm bookops scan examples/anarchy-state-and-utopia</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="between-facts-and-norms advance between-facts-and-norms from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance between-facts-and-norms from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/between-facts-and-norms/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/between-facts-and-norms/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/between-facts-and-norms</code></div><div><small>Report</small><code>pnpm bookops scan examples/between-facts-and-norms</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="capital-volume-i advance capital-volume-i from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance capital-volume-i from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/capital-volume-i/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/capital-volume-i/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/capital-volume-i</code></div><div><small>Report</small><code>pnpm bookops scan examples/capital-volume-i</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="democracy-in-america advance democracy-in-america from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance democracy-in-america from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/democracy-in-america/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/democracy-in-america/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/democracy-in-america</code></div><div><small>Report</small><code>pnpm bookops scan examples/democracy-in-america</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="discipline-and-punish advance discipline-and-punish from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance discipline-and-punish from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/discipline-and-punish/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/discipline-and-punish/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/discipline-and-punish</code></div><div><small>Report</small><code>pnpm bookops scan examples/discipline-and-punish</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="discourse-on-the-origin-of-inequality advance discourse-on-the-origin-of-inequality from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance discourse-on-the-origin-of-inequality from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/discourse-on-the-origin-of-inequality/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/discourse-on-the-origin-of-inequality/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/discourse-on-the-origin-of-inequality</code></div><div><small>Report</small><code>pnpm bookops scan examples/discourse-on-the-origin-of-inequality</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="discourses-on-livy advance discourses-on-livy from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance discourses-on-livy from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/discourses-on-livy/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/discourses-on-livy/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/discourses-on-livy</code></div><div><small>Report</small><code>pnpm bookops scan examples/discourses-on-livy</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="from-mathematics-to-generic-programming advance from-mathematics-to-generic-programming from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance from-mathematics-to-generic-programming from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/from-mathematics-to-generic-programming</code></div><div><small>Report</small><code>pnpm bookops scan examples/from-mathematics-to-generic-programming</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="great-mental-models advance great-mental-models from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance great-mental-models from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/great-mental-models/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/great-mental-models/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/great-mental-models</code></div><div><small>Report</small><code>pnpm bookops scan examples/great-mental-models</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="leviathan advance leviathan from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance leviathan from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/leviathan/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/leviathan/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/leviathan</code></div><div><small>Report</small><code>pnpm bookops scan examples/leviathan</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="mathematical-finance advance mathematical-finance from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance mathematical-finance from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/mathematical-finance</code></div><div><small>Report</small><code>pnpm bookops scan examples/mathematical-finance</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="mystery-of-capital acquire source material and create a source manifest for mystery-of-capital" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for mystery-of-capital</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/mystery-of-capital/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/mystery-of-capital/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/mystery-of-capital</code></div><div><small>Report</small><code>pnpm bookops scan examples/mystery-of-capital</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="nexus advance nexus from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance nexus from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/nexus/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/nexus/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/nexus</code></div><div><small>Report</small><code>pnpm bookops scan examples/nexus</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="noise acquire source material and create a source manifest for noise" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for noise</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/noise/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/noise/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/noise</code></div><div><small>Report</small><code>pnpm bookops scan examples/noise</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="on-liberty advance on-liberty from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance on-liberty from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/on-liberty/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/on-liberty/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/on-liberty</code></div><div><small>Report</small><code>pnpm bookops scan examples/on-liberty</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="on-the-edge acquire source material and create a source manifest for on-the-edge" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for on-the-edge</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/on-the-edge/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/on-the-edge/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/on-the-edge</code></div><div><small>Report</small><code>pnpm bookops scan examples/on-the-edge</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="on-the-genealogy-of-morality advance on-the-genealogy-of-morality from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance on-the-genealogy-of-morality from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/on-the-genealogy-of-morality/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/on-the-genealogy-of-morality/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/on-the-genealogy-of-morality</code></div><div><small>Report</small><code>pnpm bookops scan examples/on-the-genealogy-of-morality</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="on-the-republic advance on-the-republic from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance on-the-republic from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/on-the-republic/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/on-the-republic/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/on-the-republic</code></div><div><small>Report</small><code>pnpm bookops scan examples/on-the-republic</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="politics advance politics from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance politics from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/politics/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/politics/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/politics</code></div><div><small>Report</small><code>pnpm bookops scan examples/politics</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="politics-as-a-vocation advance politics-as-a-vocation from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance politics-as-a-vocation from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/politics-as-a-vocation/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/politics-as-a-vocation/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/politics-as-a-vocation</code></div><div><small>Report</small><code>pnpm bookops scan examples/politics-as-a-vocation</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="power-and-progress acquire source material and create a source manifest for power-and-progress" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for power-and-progress</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/power-and-progress/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/power-and-progress/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/power-and-progress</code></div><div><small>Report</small><code>pnpm bookops scan examples/power-and-progress</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="power-law acquire source material and create a source manifest for power-law" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for power-law</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/power-law/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/power-law/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/power-law</code></div><div><small>Report</small><code>pnpm bookops scan examples/power-law</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="power-of-creative-destruction acquire source material and create a source manifest for power-of-creative-destruction" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for power-of-creative-destruction</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/power-of-creative-destruction/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/power-of-creative-destruction/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/power-of-creative-destruction</code></div><div><small>Report</small><code>pnpm bookops scan examples/power-of-creative-destruction</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="reflections-on-the-revolution-in-france advance reflections-on-the-revolution-in-france from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance reflections-on-the-revolution-in-france from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/reflections-on-the-revolution-in-france/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/reflections-on-the-revolution-in-france/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/reflections-on-the-revolution-in-france</code></div><div><small>Report</small><code>pnpm bookops scan examples/reflections-on-the-revolution-in-france</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="republic advance republic from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance republic from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/republic/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/republic/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/republic</code></div><div><small>Report</small><code>pnpm bookops scan examples/republic</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="republicanism advance republicanism from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance republicanism from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/republicanism/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/republicanism/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/republicanism</code></div><div><small>Report</small><code>pnpm bookops scan examples/republicanism</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="shape acquire source material and create a source manifest for shape" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for shape</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/shape/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/shape/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/shape</code></div><div><small>Report</small><code>pnpm bookops scan examples/shape</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="sparks-of-genius acquire source material and create a source manifest for sparks-of-genius" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for sparks-of-genius</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/sparks-of-genius/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/sparks-of-genius/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/sparks-of-genius</code></div><div><small>Report</small><code>pnpm bookops scan examples/sparks-of-genius</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="stabilizing-an-unstable-economy advance stabilizing-an-unstable-economy from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance stabilizing-an-unstable-economy from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/stabilizing-an-unstable-economy</code></div><div><small>Report</small><code>pnpm bookops scan examples/stabilizing-an-unstable-economy</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="state-and-revolution advance state-and-revolution from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance state-and-revolution from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/state-and-revolution/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/state-and-revolution/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/state-and-revolution</code></div><div><small>Report</small><code>pnpm bookops scan examples/state-and-revolution</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="story acquire source material and create a source manifest for story" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for story</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/story/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/story/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/story</code></div><div><small>Report</small><code>pnpm bookops scan examples/story</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="superforecasting advance superforecasting from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance superforecasting from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/superforecasting</code></div><div><small>Report</small><code>pnpm bookops scan examples/superforecasting</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="technological-republic acquire source material and create a source manifest for technological-republic" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for technological-republic</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/technological-republic/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/technological-republic/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/technological-republic</code></div><div><small>Report</small><code>pnpm bookops scan examples/technological-republic</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-beginning-of-infinity advance the-beginning-of-infinity from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-beginning-of-infinity from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-beginning-of-infinity</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-beginning-of-infinity</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-city-of-god advance the-city-of-god from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-city-of-god from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-city-of-god/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-city-of-god/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-city-of-god</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-city-of-god</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-constitution-of-liberty advance the-constitution-of-liberty from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-constitution-of-liberty from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-constitution-of-liberty/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-constitution-of-liberty/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-constitution-of-liberty</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-constitution-of-liberty</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-federalist-papers advance the-federalist-papers from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-federalist-papers from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-federalist-papers/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-federalist-papers/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-federalist-papers</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-federalist-papers</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="the-information acquire source material and create a source manifest for the-information" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for the-information</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/the-information/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/the-information/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-information</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-information</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-intelligent-investor advance the-intelligent-investor from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-intelligent-investor from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-intelligent-investor</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-intelligent-investor</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-king-of-oil advance the-king-of-oil from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-king-of-oil from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-king-of-oil</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-king-of-oil</code></div></footer>
+  </article>
+<article class="work-card" data-type="W8" data-priority="7" data-action="ready" data-search="the-land-trap acquire source material and create a source manifest for the-land-trap" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Source Acquisition Needed</span></header>
+    <h3>Acquire source material and create a source manifest for the-land-trap</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-manifest.json: required artifact is missing (examples/the-land-trap/book-build/source-manifest.json)">source-manifest.json: required artifact is missing (examples/the-land-trap/book-build/source-manifest.json)</p>
+    <footer><div><small>Skill</small><code>setup-infinity-notes-project</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-land-trap</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-land-trap</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-new-lombard-street advance the-new-lombard-street from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-new-lombard-street from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-new-lombard-street</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-new-lombard-street</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-origins-of-totalitarianism advance the-origins-of-totalitarianism from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-origins-of-totalitarianism from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-origins-of-totalitarianism/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-origins-of-totalitarianism/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-origins-of-totalitarianism</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-origins-of-totalitarianism</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-price-of-time advance the-price-of-time from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-price-of-time from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-price-of-time</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-price-of-time</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-prince advance the-prince from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-prince from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-prince/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-prince/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-prince</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-prince</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-social-contract advance the-social-contract from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-social-contract from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-social-contract/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-social-contract/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-social-contract</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-social-contract</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-spirit-of-the-laws advance the-spirit-of-the-laws from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-spirit-of-the-laws from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/the-spirit-of-the-laws/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/the-spirit-of-the-laws/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-spirit-of-the-laws</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-spirit-of-the-laws</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="the-world-for-sale advance the-world-for-sale from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance the-world-for-sale from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/the-world-for-sale</code></div><div><small>Report</small><code>pnpm bookops scan examples/the-world-for-sale</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="theological-political-treatise advance theological-political-treatise from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance theological-political-treatise from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/theological-political-treatise/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/theological-political-treatise/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/theological-political-treatise</code></div><div><small>Report</small><code>pnpm bookops scan examples/theological-political-treatise</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="theory-and-reality advance theory-and-reality from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance theory-and-reality from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/theory-and-reality</code></div><div><small>Report</small><code>pnpm bookops scan examples/theory-and-reality</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="thinking-in-bets advance thinking-in-bets from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance thinking-in-bets from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/thinking-in-bets</code></div><div><small>Report</small><code>pnpm bookops scan examples/thinking-in-bets</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="two-treatises-of-government advance two-treatises-of-government from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance two-treatises-of-government from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: required artifact is missing (examples/two-treatises-of-government/book-build/source-unit-map.json)">source-unit-map.json: required artifact is missing (examples/two-treatises-of-government/book-build/source-unit-map.json)</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/two-treatises-of-government</code></div><div><small>Report</small><code>pnpm bookops scan examples/two-treatises-of-government</code></div></footer>
+  </article>
+<article class="work-card" data-type="W1" data-priority="7" data-action="ready" data-search="world-of-oil-derivatives advance world-of-oil-derivatives from none past mapped" style="--accent:var(--violet)">
+    <header><span class="priority">P7 · Onboarding</span><span class="type">Advance Milestone</span></header>
+    <h3>Advance world-of-oil-derivatives from none past mapped</h3>
+    <div class="state"><span>draft <strong>none</strong></span><span>next gate <strong>mapped</strong></span><span>action <strong>ready</strong></span></div>
+    <p class="finding" title="source-unit-map.json: stage must be mapped">source-unit-map.json: stage must be mapped</p>
+    <footer><div><small>Skill</small><code>author-infinity-notes-book</code></div><div><small>Verify · read-only</small><code>node scripts/booklib/derive-milestone.mjs examples/world-of-oil-derivatives</code></div><div><small>Report</small><code>pnpm bookops scan examples/world-of-oil-derivatives</code></div></footer>
+  </article></div></section></main>
+<footer class="shell provenance">Generated projection; not an authority. Source commit: <code>e00b8a41b199d7813dc08d0a08462c8808bb96d4</code>. Evidence SHA-256: <code>03fc52fdc08169844f73ad43db484ddfd4c7f608a15a1e18c67f9fdb6c5651a5</code>. Editorial truth: canonical workspaces + <code>derive-milestone.mjs</code>. Operational truth: private BookOps registry, attempts, blockers, leases, and observations. Refresh explicitly with <code>pnpm bookops fleet --refresh</code>, then regenerate this view.</footer>
+<script>(()=>{const cards=[...document.querySelectorAll(".work-card")],search=document.getElementById("search"),type=document.getElementById("type-filter"),action=document.getElementById("action-filter"),count=document.getElementById("visible-count");function filter(){const q=search.value.trim().toLowerCase();let visible=0;for(const card of cards){const show=(!q||card.dataset.search.includes(q))&&(type.value==="all"||card.dataset.type===type.value)&&(action.value==="all"||card.dataset.action===action.value);card.hidden=!show;if(show)visible++;}count.textContent=String(visible)}for(const control of [search,type,action])control.addEventListener("input",filter)})();</script>
+</body></html>

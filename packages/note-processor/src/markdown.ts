@@ -1,3 +1,5 @@
+import {analyzeMarkdown} from '@infinity-notes/markdown'
+
 export const backlinkNames = (markdown: string): string[] => {
-  return Array.from(markdown.matchAll(/\[\[([^\]]+)\]\]/g)).map((match) => match[1])
+  return analyzeMarkdown(markdown).links.map(({target}) => target)
 }

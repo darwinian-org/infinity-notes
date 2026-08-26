@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "great-mental-models",
+  "cluster": "decisions",
+  "essence": "Borrow models from every discipline; let them argue with each other.",
+  "synthesis": "A latticework of models — from physics to biology to economics — gives you more vantage points on the same situation. The argument among them is where judgement actually lives.",
+  "year": "2019",
+  "kindred": [
+    "measure-what-matters",
+    "the-book-of-elon",
+    "surfaces-and-essences",
+    "fabric-of-reality",
+    "narrative-and-numbers",
+    "godel-escher-bach",
+    "on-the-edge",
+    "the-sages",
+    "thinking-in-systems",
+    "thinking-in-bets",
+    "shape",
+    "this-is-strategy",
+    "poor-charlies-almanack",
+    "noise",
+    "sparks-of-genius",
+    "bayesians-versus-frequentists"
+  ]
+}

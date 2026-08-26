@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "market-design",
+  "cluster": "coordination",
+  "essence": "Markets succeed or fail through the rules that organize participation, information, and incentives.",
+  "synthesis": "Guillaume Haeringer explains how auctions and matching mechanisms coordinate choices in settings from online advertising and finance to schools, hospitals, and kidney exchange. Market outcomes are designed: changing rules changes strategies, access, stability, and welfare.",
+  "year": "2018",
+  "kindred": [
+    "narrative-and-numbers",
+    "capital-and-ideology",
+    "measure-what-matters",
+    "mystery-of-capital",
+    "getting-more",
+    "founding-sales"
+  ]
+}

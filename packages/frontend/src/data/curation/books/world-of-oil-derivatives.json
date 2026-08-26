@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "world-of-oil-derivatives",
+  "cluster": "civilization-machinery",
+  "essence": "The oil derivatives market is a layered system of swaps, futures, and options that turns physical barrels into financial instruments.",
+  "synthesis": "Newman covers the full stack from contract mechanics and settlement through participant analysis, trading strategies, and the risk-management practice of hedging physical exposure with financial instruments.",
+  "year": "2024",
+  "kindred": [
+    "secrets-of-sand-hill-road",
+    "devil-take-the-hindmost",
+    "mastery",
+    "thinking-in-systems"
+  ]
+}

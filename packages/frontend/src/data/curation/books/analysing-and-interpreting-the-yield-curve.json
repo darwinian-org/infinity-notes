@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "analysing-and-interpreting-the-yield-curve",
+  "cluster": "value",
+  "essence": "A yield curve turns market prices into discount rates, forward rates, and macroeconomic signals—provided its construction respects liquidity and convention.",
+  "synthesis": "Moorad Choudhry explains how spot rates, forward rates, and curve fitting convert bond prices into a term structure of interest rates, how the curve’s shape signals growth and inflation expectations, and how relative-value and risk measures depend on careful construction rather than naive yield readings.",
+  "year": "2019",
+  "kindred": [
+    "big-debt-crises",
+    "the-future-of-money",
+    "on-the-edge"
+  ]
+}

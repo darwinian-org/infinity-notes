@@ -2,10 +2,26 @@
 // ABOUTME: a seeded example book used across route, indexer, and chat tests
 
 export class FakeR2Object {
-  constructor(private readonly value: string) {}
+  constructor(
+    private readonly value: string,
+    readonly etag: string,
+    readonly httpMetadata?: {contentType?: string},
+  ) {}
+
+  get body() {
+    return this.value
+  }
+
+  get httpEtag() {
+    return `"fake-${this.value.length}"`
+  }
 
   async text() {
     return this.value
+  }
+
+  async arrayBuffer() {
+    return new TextEncoder().encode(this.value).buffer
   }
 
   async json<T>() {
@@ -15,18 +31,42 @@ export class FakeR2Object {
 
 export class FakeR2Bucket {
   readonly objects = new Map<string, string>()
+  readonly httpMetadata = new Map<string, {contentType?: string} | undefined>()
   readonly getCalls: string[] = []
+  private readonly etags = new Map<string, string>()
+  private nextVersion = 1
 
   async get(key: string) {
     this.getCalls.push(key)
     const value = this.objects.get(key)
-    return value === undefined ? null : new FakeR2Object(value)
+    return value === undefined
+      ? null
+      : new FakeR2Object(value, this.etags.get(key)!, this.httpMetadata.get(key))
   }
 
-  async put(key: string, value: string | ReadableStream | ArrayBuffer) {
-    if (typeof value !== 'string') throw new Error('FakeR2Bucket only supports strings')
-    this.objects.set(key, value)
-    return null
+  async put(
+    key: string,
+    value: string | ReadableStream | ArrayBuffer | Uint8Array,
+    options?: {
+      httpMetadata?: {contentType?: string}
+      onlyIf?: {etagMatches?: string; etagDoesNotMatch?: string}
+    },
+  ) {
+    const stored = value instanceof Uint8Array ? new TextDecoder().decode(value) : value
+    if (typeof stored !== 'string') throw new Error('FakeR2Bucket only supports string-decodable values')
+    const existingEtag = this.etags.get(key)
+    if (options?.onlyIf?.etagMatches && options.onlyIf.etagMatches !== existingEtag) return null
+    if (options?.onlyIf?.etagDoesNotMatch === '*' && existingEtag) return null
+    if (
+      options?.onlyIf?.etagDoesNotMatch &&
+      options.onlyIf.etagDoesNotMatch !== '*' &&
+      options.onlyIf.etagDoesNotMatch === existingEtag
+    ) return null
+    const etag = `fake-${this.nextVersion++}`
+    this.objects.set(key, stored)
+    this.etags.set(key, etag)
+    this.httpMetadata.set(key, options?.httpMetadata)
+    return new FakeR2Object(stored, etag, options?.httpMetadata)
   }
 
   async list(options?: {prefix?: string; cursor?: string}) {
