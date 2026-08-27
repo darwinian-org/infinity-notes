@@ -294,6 +294,36 @@ cd packages/worker
 pnpm exec wrangler deploy --env=""
 ```
 
+### MCP server (infinity-notes-mcp)
+
+Remote MCP server exposing `search_books` and `chat_with_book` (architecture:
+`.ai/analyses/11_remote_mcp_server_target_architecture.md`).
+
+```bash
+pnpm verify
+cd packages/mcp-server
+pnpm exec wrangler secret put MCP_BEARER_TOKEN
+pnpm exec wrangler deploy
+```
+
+Local development (routes the service binding to the deployed API worker):
+
+```bash
+cd packages/mcp-server && pnpm dev
+# inspect with: pnpm dlx @modelcontextprotocol/inspector
+#   transport: HTTP, url http://localhost:8787/mcp, header Authorization: Bearer <token from .dev.vars>
+```
+
+Client config shape:
+
+```json
+{"mcpServers": {"infinity-notes": {
+  "type": "http",
+  "url": "https://infinity-notes-mcp.<account>.workers.dev/mcp",
+  "headers": {"Authorization": "Bearer <MCP_BEARER_TOKEN>"}
+}}}
+```
+
 The production frontend defaults to the deployed Infinity Notes Worker. Set
 `VITE_API_URL` only when targeting another Worker:
 
