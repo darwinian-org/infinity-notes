@@ -2,6 +2,7 @@ name = "infinity-notes-mcp"
 main = "src/index.ts"
 compatibility_date = "2026-06-01"
 compatibility_flags = ["nodejs_compat"]
+preview_urls = false
 
 # Local dev routes this binding to the deployed infinity-notes-api (plan V9).
 # `remote` is dev-only; wrangler deploy ignores it. If wrangler rejects the key,

@@ -347,6 +347,7 @@ Current public surfaces:
 
 - Site: `https://ohmybeliefs.com`
 - Worker: `https://infinity-notes-api.dev-726.workers.dev`
+- MCP server: `https://infinity-notes-mcp.dev-726.workers.dev/mcp` (bearer-token gated)
 
 After deployment or a book rebuild, verify readiness and the book search
 artifact:
