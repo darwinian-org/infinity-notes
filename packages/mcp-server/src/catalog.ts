@@ -9,7 +9,7 @@ export interface CatalogBook {
   title: string
   authors: string[]
   description: string
-  noteCount: number
+  noteCount: number | null
 }
 
 export interface CatalogResult {
@@ -29,17 +29,20 @@ const ttlMs = (env: Env): number => {
   return (Number.isFinite(seconds) && seconds > 0 ? seconds : 60) * 1000
 }
 
-const isCatalogBook = (value: unknown): value is CatalogBook => {
+// Normalizes a live catalog record. Real catalog data (verified 2026-08-27)
+// omits noteCount on ~a quarter of books and may omit authors/description;
+// only id and title are genuinely required for a usable search result.
+const toCatalogBook = (value: unknown): CatalogBook | null => {
   const book = value as Partial<CatalogBook>
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    typeof book.id === 'string' &&
-    typeof book.title === 'string' &&
-    Array.isArray(book.authors) &&
-    typeof book.description === 'string' &&
-    typeof book.noteCount === 'number'
-  )
+  if (typeof value !== 'object' || value === null) return null
+  if (typeof book.id !== 'string' || typeof book.title !== 'string') return null
+  return {
+    id: book.id,
+    title: book.title,
+    authors: Array.isArray(book.authors) ? book.authors : [],
+    description: typeof book.description === 'string' ? book.description : '',
+    noteCount: typeof book.noteCount === 'number' ? book.noteCount : null,
+  }
 }
 
 const fetchFresh = async (env: Env): Promise<CatalogBook[] | null> => {
@@ -50,7 +53,9 @@ const fetchFresh = async (env: Env): Promise<CatalogBook[] | null> => {
     const body = (await response.json()) as {books?: unknown}
     if (!Array.isArray(body.books)) return null
 
-    const books = body.books.filter(isCatalogBook)
+    const books = body.books
+      .map(toCatalogBook)
+      .filter((book): book is CatalogBook => book !== null)
     return books.length > 0 ? books : null
   } catch {
     return null

@@ -110,4 +110,45 @@ describe('fetchCatalog', () => {
 
     expect(result?.books).toEqual(books)
   })
+
+  it('should include books whose noteCount is absent (real-catalog shape), as null', async () => {
+    // Production data (verified 2026-08-27): 28/118 published books carry no
+    // noteCount — they must remain searchable, not be filtered out.
+    const withoutNoteCount = {
+      id: 'a-world-appears',
+      title: 'A World Appears: Exploring the Labyrinth of Consciousness',
+      authors: ['Michael Pollan'],
+      description: 'The biology and phenomenology of consciousness.',
+      coverImage: 'assets/cover.jpg',
+    }
+    const fetcher = makeFetcher(() => catalogResponse([withoutNoteCount]))
+
+    const result = await fetchCatalog(envWith(fetcher))
+
+    expect(result?.books).toEqual([
+      {
+        id: 'a-world-appears',
+        title: 'A World Appears: Exploring the Labyrinth of Consciousness',
+        authors: ['Michael Pollan'],
+        description: 'The biology and phenomenology of consciousness.',
+        noteCount: null,
+      },
+    ])
+  })
+
+  it('should default missing authors or description but require id and title', async () => {
+    const fetcher = makeFetcher(() =>
+      catalogResponse([
+        {id: 'bare-book', title: 'Bare Book'},
+        {title: 'No Id'},
+        {id: 'no-title'},
+      ]),
+    )
+
+    const result = await fetchCatalog(envWith(fetcher))
+
+    expect(result?.books).toEqual([
+      {id: 'bare-book', title: 'Bare Book', authors: [], description: '', noteCount: null},
+    ])
+  })
 })

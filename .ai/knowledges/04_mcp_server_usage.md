@@ -89,6 +89,8 @@ structuredContent
   stale    boolean       — true if served from degraded cache (≤24h old)
   results  array         — rank-ordered:
     { rank, id, title, authors[], description, noteCount, score }
+                                                            — noteCount is null when the
+                                                              source metadata omits it
 ```
 
 Real production response for `{"query": "algorithms", "limit": 3}` (trimmed to two results):
@@ -197,7 +199,7 @@ The search semantics below are verified against the deployed configuration, not 
 
 **Pattern 2 — cross-book synthesis.** For "compare what these books say about X": search once, chat the top 2–3 candidates individually, then synthesize yourself using each answer's `citations`. The tools will not do cross-book synthesis for you, and trying to force it (e.g., one giant question) just picks one book.
 
-**Pattern 3 — discovery sweep.** A broad query (`limit: 10`) plus reading `description` and `noteCount` is the cheapest way to map what the catalog holds on a topic. `noteCount` is a useful depth signal: 50+ notes is a deep treatment, single digits is a stub.
+**Pattern 3 — discovery sweep.** A broad query (`limit: 10`) plus reading `description` and `noteCount` is the cheapest way to map what the catalog holds on a topic. `noteCount` is a useful depth signal when present — 50+ notes is a deep treatment, single digits is a stub — but it is `null` for some titles whose source metadata omits it (verified: ~a quarter of the catalog); treat null as "unknown", not "empty".
 
 **Anti-patterns** (each fails a specific, designed way):
 

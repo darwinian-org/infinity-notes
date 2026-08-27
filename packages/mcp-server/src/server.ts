@@ -52,7 +52,7 @@ export const createMcpServer = (env: Env, context?: ServerContext): McpServer =>
             title: z.string(),
             authors: z.array(z.string()),
             description: z.string(),
-            noteCount: z.number().int(),
+            noteCount: z.number().int().nullable(),
             score: z.number(),
           }),
         ),

@@ -8,7 +8,7 @@ interface SearchDocument {
   title: string
   authors: string
   description: string
-  noteCount: number
+  noteCount: number | null
 }
 
 const INDEX_OPTIONS: Options<SearchDocument> = {
@@ -68,7 +68,7 @@ export const searchCatalog = (
         title: book?.title ?? '',
         authors: book?.authors ?? [],
         description: book?.description ?? '',
-        noteCount: book?.noteCount ?? 0,
+        noteCount: book?.noteCount ?? null,
         rank: position + 1,
         score: result.score,
       }
