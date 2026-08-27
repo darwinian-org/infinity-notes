@@ -1,0 +1,22 @@
+name = "infinity-notes-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Local dev routes this binding to the deployed infinity-notes-api (plan V9).
+# `remote` is dev-only; wrangler deploy ignores it. If wrangler rejects the key,
+# remove it and run: wrangler dev -c wrangler.toml -c ../worker/wrangler.toml
+[[services]]
+binding = "SERVICE_API"
+service = "infinity-notes-api"
+remote = true
+
+[vars]
+MCP_CATALOG_CACHE_TTL_SECONDS = "60"
+
+[[ratelimits]]
+name = "MCP_RATE_LIMITER"
+namespace_id = "1002"
+[ratelimits.simple]
+limit = 30
+period = 60

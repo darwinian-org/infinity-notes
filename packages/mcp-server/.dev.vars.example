@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local development (wrangler dev loads it automatically)
+MCP_BEARER_TOKEN=dev-token-change-me
