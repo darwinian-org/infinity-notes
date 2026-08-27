@@ -61,6 +61,15 @@ bearer-token gated, with zero durable state and zero changes to the
 - **Rollback rehearsal**: `wrangler rollback infinity-notes-mcp` then
   redeploy — endpoint healthy throughout.
 - **`packages/worker` untouched**: verified via git — no commits modify it.
+- **Post-deploy verification (2026-08-27, usage-guide session)**: both MCP eras
+  verified against production (modern `_meta` `2026-07-28` tools/call; legacy
+  `initialize` handshake + stateless tools/list); a real third-party client
+  (MCP Inspector `--cli`) completed tools/list and tools/call round trips.
+  That real-data test exposed a production defect fixture tests could not
+  catch: 28/118 live catalog records omit `noteCount` and were silently
+  filtered out of the search index. Fixed (`6327a83` — normalize instead of
+  drop; `noteCount` now nullable), redeployed (`239aada0`), and verified in
+  production (`consciousness` → `a-world-appears` rank 1).
 
 ## Deviations from plan / architecture (all recorded, none blocking)
 
