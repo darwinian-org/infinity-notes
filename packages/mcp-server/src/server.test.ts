@@ -1,11 +1,37 @@
 // ABOUTME: Contract tests for the MCP handler: dual-era JSON-RPC, tool listing.
 import {createMcpHandler} from 'agents/mcp/server'
-import {describe, expect, it} from 'vitest'
+import {beforeEach, describe, expect, it} from 'vitest'
+import {clearCatalogCache} from './catalog'
 import {createMcpServer} from './server'
-import {Env} from './types'
+import {catalogResponse, makeFetcher} from './test/fakes'
 import {rpcData, rpcPost, toolsCall, toolsList} from './test/rpc'
+import {Env} from './types'
 
-const env = {} as Env
+const books = [
+  {
+    id: 'leviathan',
+    title: 'Leviathan',
+    authors: ['Thomas Hobbes'],
+    description: 'The commonwealth',
+    noteCount: 3,
+  },
+  {
+    id: 'republic',
+    title: 'Republic',
+    authors: ['Plato'],
+    description: 'The leviathan state',
+    noteCount: 2,
+  },
+]
+
+const env = {
+  SERVICE_API: makeFetcher((request) =>
+    request.url.endsWith('/api/books')
+      ? catalogResponse(books)
+      : new Response(null, {status: 404}),
+  ),
+} as unknown as Env
+
 const stateless = createMcpHandler(() => createMcpServer(env), {
   route: '/mcp',
   responseMode: 'json',
@@ -14,6 +40,10 @@ const stateless = createMcpHandler(() => createMcpServer(env), {
 // runtime-valid (plan V1) — wrap so rpcPost and direct calls stay 1-arg.
 const handler = (request: Request): Promise<Response> =>
   (stateless as unknown as (request: Request) => Promise<Response>)(request)
+
+beforeEach(() => {
+  clearCatalogCache()
+})
 
 describe('mcp handler contract', () => {
   it('should serve a stateless legacy initialize', async () => {
@@ -34,35 +64,75 @@ describe('mcp handler contract', () => {
     })
   })
 
-  it('should not expose tools methods before any tool is registered', async () => {
-    // Discovered behavior (not in the plan's V-table): an empty McpServer does
-    // not register tools/* — replaced by a real listing assertion in Task 6.
+  it('should list exactly search_books with readOnlyHint', async () => {
     const response = await rpcPost(handler, toolsList)
 
     expect(response.status).toBe(200)
-    await expect(rpcData(response)).resolves.toMatchObject({
-      error: {code: -32601},
-    })
+    const data = await rpcData<{
+      result: {tools: {name: string; annotations?: {readOnlyHint?: boolean}}[]}
+    }>(response)
+
+    expect(data.result.tools.map((tool) => tool.name)).toEqual(['search_books'])
+    expect(data.result.tools[0].annotations).toEqual({readOnlyHint: true})
   })
 
-  it('should answer an unknown tool with a JSON-RPC error', async () => {
-    // Empty server: tools/call is unregistered entirely (-32601, method not
-    // found). The -32602 unknown-tool code returns in Task 6 once a tool exists.
+  it('should answer an unknown tool with -32602 once tools exist', async () => {
     const response = await rpcPost(handler, toolsCall(2, 'nope', {}))
 
     await expect(rpcData(response)).resolves.toMatchObject({
-      error: {code: -32601},
+      error: {code: -32602},
+    })
+  })
+
+  it('should return ranked structured results for a search', async () => {
+    const response = await rpcPost(handler, toolsCall(4, 'search_books', {query: 'leviathan'}))
+
+    expect(response.status).toBe(200)
+    const data = await rpcData<{
+      result: {structuredContent: {query: string; stale: boolean; results: {rank: number; id: string; title: string}[]}}
+    }>(response)
+
+    expect(data.result.structuredContent.query).toBe('leviathan')
+    expect(data.result.structuredContent.stale).toBe(false)
+    expect(data.result.structuredContent.results[0]).toMatchObject({
+      rank: 1,
+      id: 'leviathan',
+      title: 'Leviathan',
     })
   })
 
   it('should serve modern-era tool calls without initialize via _meta', async () => {
     const response = await rpcPost(handler, {
-      ...toolsCall(3, 'nope', {}),
-      params: {...toolsCall(3, 'nope', {}).params, _meta: {protocolVersion: '2026-07-28'}},
+      ...toolsCall(5, 'search_books', {query: 'plato'}),
+      params: {...toolsCall(5, 'search_books', {query: 'plato'}).params, _meta: {protocolVersion: '2026-07-28'}},
     })
 
     expect(response.status).toBe(200)
-    await expect(rpcData(response)).resolves.toMatchObject({error: {code: -32601}})
+    await expect(rpcData(response)).resolves.toMatchObject({
+      result: {structuredContent: {results: [{id: 'republic'}]}},
+    })
+  })
+
+  it('should surface catalog unavailability as an isError result', async () => {
+    const failing = createMcpHandler(
+      () =>
+        createMcpServer({
+          SERVICE_API: makeFetcher(() => new Response(null, {status: 500})),
+        } as Env),
+      {route: '/mcp', responseMode: 'json'},
+    )
+
+    const response = await rpcPost(
+      (request: Request) => (failing as unknown as (request: Request) => Promise<Response>)(request),
+      toolsCall(6, 'search_books', {query: 'anything'}),
+    )
+
+    await expect(rpcData(response)).resolves.toMatchObject({
+      result: {
+        isError: true,
+        content: [{type: 'text', text: expect.stringContaining('unavailable')}],
+      },
+    })
   })
 
   it('should reject GET and DELETE on /mcp in stateless mode', async () => {
