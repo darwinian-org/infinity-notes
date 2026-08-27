@@ -2,6 +2,7 @@
 // ABOUTME: Built fresh per request; env is closed over by index.ts (plan V4).
 import {McpServer} from '@modelcontextprotocol/server'
 import {z} from 'zod'
+import {chatWithBook} from './chat'
 import {fetchCatalog} from './catalog'
 import {ensureCatalogSearch, searchCatalog} from './search'
 import {Env} from './types'
@@ -19,9 +20,8 @@ export const clientIpFrom = (requestInfo: unknown): string => {
 }
 
 export const createMcpServer = (env: Env, context?: ServerContext): McpServer => {
+  const clientIp = clientIpFrom(context?.requestInfo)
   const server = new McpServer({name: 'infinity-notes', version: '0.0.1'})
-  // chat_with_book registered in Task 9.
-  void context
 
   server.registerTool(
     'search_books',
@@ -79,6 +79,43 @@ export const createMcpServer = (env: Env, context?: ServerContext): McpServer =>
       return {
         content: [{type: 'text', text}],
         structuredContent: {query, total, stale: catalog.stale, results: hits},
+      }
+    },
+  )
+
+  server.registerTool(
+    'chat_with_book',
+    {
+      description:
+        "Ask a question about one specific book from the catalog. The answer is grounded in the book's notes and cites sources inline as [[path]] wiki-links. Find the book id with search_books first.",
+      inputSchema: {
+        bookId: z.string().min(1).describe('Catalog book id (from search_books results)'),
+        question: z.string().min(1).describe('The question to ask'),
+        history: z
+          .array(z.object({role: z.enum(['user', 'assistant']), content: z.string()}))
+          .max(8)
+          .optional()
+          .describe('Prior turns for follow-up questions'),
+      },
+      outputSchema: {
+        bookId: z.string(),
+        answer: z.string(),
+        citations: z.array(z.string()),
+      },
+      annotations: {readOnlyHint: true},
+    },
+    async ({bookId, question, history}) => {
+      const outcome = await chatWithBook(env, clientIp, {bookId, question, history})
+      if (!outcome.ok) {
+        return {content: [{type: 'text', text: outcome.error}], isError: true}
+      }
+      return {
+        content: [{type: 'text', text: outcome.answer}],
+        structuredContent: {
+          bookId: outcome.bookId,
+          answer: outcome.answer,
+          citations: outcome.citations,
+        },
       }
     },
   )

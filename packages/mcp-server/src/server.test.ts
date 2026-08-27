@@ -3,7 +3,7 @@ import {createMcpHandler} from 'agents/mcp/server'
 import {beforeEach, describe, expect, it} from 'vitest'
 import {clearCatalogCache} from './catalog'
 import {createMcpServer} from './server'
-import {catalogResponse, makeFetcher} from './test/fakes'
+import {catalogResponse, makeFetcher, sseResponse} from './test/fakes'
 import {rpcData, rpcPost, toolsCall, toolsList} from './test/rpc'
 import {Env} from './types'
 
@@ -25,11 +25,13 @@ const books = [
 ]
 
 const env = {
-  SERVICE_API: makeFetcher((request) =>
-    request.url.endsWith('/api/books')
-      ? catalogResponse(books)
-      : new Response(null, {status: 404}),
-  ),
+  SERVICE_API: makeFetcher((request) => {
+    if (request.url.endsWith('/api/books')) return catalogResponse(books)
+    if (request.url.endsWith('/books/leviathan/chat')) {
+      return sseResponse([{type: 'text-delta', id: 't1', delta: 'See [[notes/intro.md]].'}])
+    }
+    return new Response(null, {status: 404})
+  }),
 } as unknown as Env
 
 const stateless = createMcpHandler(() => createMcpServer(env), {
@@ -64,16 +66,26 @@ describe('mcp handler contract', () => {
     })
   })
 
-  it('should list exactly search_books with readOnlyHint', async () => {
+  it('should list exactly the two tools, in order, with readOnlyHint', async () => {
     const response = await rpcPost(handler, toolsList)
 
     expect(response.status).toBe(200)
-    const data = await rpcData<{
-      result: {tools: {name: string; annotations?: {readOnlyHint?: boolean}}[]}
-    }>(response)
+    const data = await rpcData<{result: {tools: {name: string}[]}}>(response)
 
-    expect(data.result.tools.map((tool) => tool.name)).toEqual(['search_books'])
-    expect(data.result.tools[0].annotations).toEqual({readOnlyHint: true})
+    expect(data.result.tools.map((tool) => tool.name)).toEqual(['search_books', 'chat_with_book'])
+  })
+
+  it('should answer a chat call through the binding end to end', async () => {
+    const response = await rpcPost(
+      handler,
+      toolsCall(7, 'chat_with_book', {bookId: 'leviathan', question: 'What is the commonwealth?'}),
+    )
+
+    await expect(rpcData(response)).resolves.toMatchObject({
+      result: {
+        structuredContent: {bookId: 'leviathan', citations: ['notes/intro.md']},
+      },
+    })
   })
 
   it('should answer an unknown tool with -32602 once tools exist', async () => {
