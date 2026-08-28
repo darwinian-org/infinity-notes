@@ -169,6 +169,7 @@ describe('published catalog curation', () => {
     'constitution-of-knowledge',
     'debt-the-first-5000-years',
     'devil-take-the-hindmost',
+    'discourse-on-the-origin-of-inequality',
     'efficiently-inefficient',
     'fabric-of-reality',
     'fault-lines',
@@ -208,6 +209,7 @@ describe('published catalog curation', () => {
     'one-mans-view-of-the-world',
     'philosophy-of-science',
     'physics-of-wall-street',
+    'politics-as-a-vocation',
     'poor-charlies-almanack',
     'power-and-progress',
     'power-law',
@@ -258,6 +260,7 @@ describe('published catalog curation', () => {
     'trillion-dollar-triage',
     'trump-the-art-of-the-deal',
     'two-paths-to-prosperity',
+    'two-treatises-of-government',
     'uncountable',
     'understanding-media',
     'ways-of-seeing',
@@ -357,6 +360,9 @@ describe('published catalog curation', () => {
     'material-world': 'civilization-machinery',
     'mathematical-finance': 'value',
     'modern-poker-theory': 'decisions',
+    'politics-as-a-vocation': 'structures-power',
+    'discourse-on-the-origin-of-inequality': 'history',
+    'two-treatises-of-government': 'structures-power',
     'on-liberty': 'structures-power',
     'on-task': 'human-potential',
     'on-war': 'structures-power',
@@ -411,6 +417,7 @@ describe('published catalog curation', () => {
     'constitution-of-knowledge',
     'debt-the-first-5000-years',
     'devil-take-the-hindmost',
+    'discourse-on-the-origin-of-inequality',
     'efficiently-inefficient',
     'fabric-of-reality',
     'fault-lines',
@@ -450,6 +457,7 @@ describe('published catalog curation', () => {
     'one-mans-view-of-the-world',
     'philosophy-of-science',
     'physics-of-wall-street',
+    'politics-as-a-vocation',
     'poor-charlies-almanack',
     'power-and-progress',
     'power-law',
@@ -500,6 +508,7 @@ describe('published catalog curation', () => {
     'trillion-dollar-triage',
     'trump-the-art-of-the-deal',
     'two-paths-to-prosperity',
+    'two-treatises-of-government',
     'uncountable',
     'understanding-media',
     'ways-of-seeing',
@@ -702,13 +711,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(117)
+      expect(presented).toHaveLength(120)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(117)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(120)
   })
 })
 

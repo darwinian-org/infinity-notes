@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "two-treatises-of-government",
+  "cluster": "structures-power",
+  "essence": "No one rules by divine right: legitimate government is a trust created by consent, revocable when it betrays the law of nature.",
+  "synthesis": "Locke dismantles Filmer's patriarchalism, then builds the positive theory: individuals naturally free and equal possess inalienable rights to life, liberty, and property; political society exists to secure them better than the state of nature, with legislative supremacy held fiduciarily and the people retaining the judge's seat when government dissolves into a state of war.",
+  "year": "1689",
+  "kindred": [
+    "on-liberty",
+    "what-is-power"
+  ]
+}
