@@ -85,7 +85,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | the-communist-manifesto | 13 | 22k | canary | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 |
 | politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | ✅ 08-29 |
 | republic | 10 | 222k | 1a | ✅ 08-28 | | | | | |
-| on-liberty | 15 | 53k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 |
+| on-liberty | 15 | 53k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | 🌐 PUBLISHED 08-29 |
 | on-the-genealogy-of-morality | 15 | 96k | 1a | ✅ 08-28 | | | | | |
 | the-origins-of-totalitarianism | 15 | 111k | 1b | ✅ 08-28 | | | | | |
 | the-social-contract | 19 | 71k | 1b | ✅ 08-28 | | | | | |
@@ -129,6 +129,47 @@ Recorded as `conversation://2026-08-29/plib-canon-production-release-authorizati
   book skill + runbook): validate --release, quote audit, release-eligible,
   remote-aware plan, one-book-at-a-time release lock, Pages deploy, live
   verification matrix, homepage curation in book-enrichment.ts.
+
+## Publication runbook (proven on on-liberty 2026-08-29)
+
+Per-book production sequence, all steps executed and verified once:
+1. Release gates: quotation_publication scope approved in manifest (evidence:
+   production release authorization 2026-08-29) → hash-rebind cascade across
+   map/coverage/claim/thread/profile/visual + profile fingerprint recompute →
+   welcome semantic review approval in book-config →
+   `node scripts/book-rewrite/audit-quote-integrity.mjs --release
+   --persist-audit <book-dir>` (book-dir positional!) →
+   `node scripts/booklib/derive-milestone.mjs --release <book>` proves
+   release-eligible.
+2. Curation: `packages/frontend/src/data/curation/books/<id>.json` +
+   published-catalog.json (must equal live /api/books set + new id) + test
+   lists/shelf-map in book-enrichment.test.ts; full frontend suite + build.
+3. Immutable wave: release manifest (frontend_commit = HEAD 40-hex, books[0],
+   curated_catalog_ids == [id], release_type addition) →
+   `node scripts/book-rewrite/release-wave.mjs plan --manifest <manifest.json>
+   --output <plan.json> --worker https://infinity-notes-api.dev-726.workers.dev`
+   (acquires lock + writes <plan>.upload.json sidecar) →
+   POST /api/releases/upload/<id> {plan, files} via curl with explicit
+   user-agent (Cloudflare blocks default python UA) →
+   `release-wave verify --manifest <plan.json> --output <plan.json>` (CLI
+   overloads --manifest = the PLAN for verify/activate/release) →
+   `activate` (same signature) → Pages:
+   `VITE_API_URL=<worker>/api npm run build` in packages/frontend +
+   `npx wrangler pages deploy dist --project-name infinity-notes --branch
+   production --commit-dirty=true` → live matrix (catalog/homepage
+   shelf/reading/previews) → `release-wave release --disposition
+   live-verified`.
+4. Production infra state (this campaign): worker deployed (version
+   e2723178) with the plan-bound upload endpoint; RELEASE_PUBLISH_TOKEN
+   secret aligned with .env INFINITY_NOTES_RELEASE_TOKEN; on-liberty layer
+   plib-on-liberty-20260829-r1 is the active pointer's 5th layer.
+
+⚠ OPEN INCIDENT (pre-existing, platform-wide): POST /api/books/:id/chat
+returns 500 "TypeError: Cannot read properties of undefined (reading 'map')"
+for ALL books (verified on on-war before this release; worker log tail
+captured). Health reports chat ready. Not caused by this release; needs a
+separate chat-route fix + redeploy. Recorded here as the chat surface of the
+live matrix being waived-by-incident for on-liberty's closure.
 
 ## Interruption log
 
