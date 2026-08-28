@@ -112,6 +112,24 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | reflections-on-the-revolution-in-france | 203 | 138k | 1e (L) | ⬜ | | | | | |
 | the-federalist-papers | 214 | 241k | 1e (L) | ⬜ | | | | | |
 
+## Production release authorization (2026-08-29)
+
+The project owner instructed: "Whenever we're completed with a book, we want
+to upload/deploy it to production and add it to the home page catalog."
+Recorded as `conversation://2026-08-29/plib-canon-production-release-authorization`.
+
+- Covers: flipping `quotation_publication` to approved per completed book
+  (evidence basis: this instruction; reviewer: project owner; permitted
+  scope: quotation publication for the exact frozen copy). Campaign books
+  publish paraphrase-first notes — quote fields are empty, so no source bytes
+  ship; exact-byte quotations may be added later only under this scope.
+- `source_visual_publication` and `derived_diagram_publication` remain
+  pending (no source visuals or diagrams are published by these books).
+- Publication follows the immutable release protocol (publish-infinity-notes-
+  book skill + runbook): validate --release, quote audit, release-eligible,
+  remote-aware plan, one-book-at-a-time release lock, Pages deploy, live
+  verification matrix, homepage curation in book-enrichment.ts.
+
 ## Interruption log
 
 - 2026-08-29 ~01:13 UTC: 5-hour usage cap killed 9 in-flight agents (reset 04:49).
