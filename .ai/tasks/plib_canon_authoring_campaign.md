@@ -112,6 +112,19 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | reflections-on-the-revolution-in-france | 203 | 138k | 1e (L) | ⬜ | | | | | |
 | the-federalist-papers | 214 | 241k | 1e (L) | ⬜ | | | | | |
 
+## Interruption log
+
+- 2026-08-29 ~01:13 UTC: 5-hour usage cap killed 9 in-flight agents (reset 04:49).
+  Recovered WITHOUT re-authoring: ttog P3 artifacts were complete on disk ->
+  programmatic graph gate applied (graph-approved); discourse P4 artifacts
+  complete -> render prep + deterministic render (rendered).
+  Re-dispatched after reset window opened: pav decoder rubric, ttog P4,
+  discourse decoder rubric, bfn coverage.
+  Resume queue (dispatch as slots free): tpt P4, republic P4, sotl P3,
+  tcol P3 (concept-inventory survives; claim/thread/profile/visual/image
+  need authoring), atoj coverage, then the 6 L-tier mappings (capital,
+  democracy, livy, leviathan, reflections, federalist) + their pipelines.
+
 ## Standing gate authorization (2026-08-28)
 
 The project owner instructed: "Whenever any segment of a task is completed,
