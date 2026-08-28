@@ -1,0 +1,117 @@
+# PLib Canon — 29-Book Authoring Campaign (2026-08-28 →)
+
+**Executor:** ZCode subagent fleet (operator session), plan approved 2026-08-28.
+**Endpoint:** `private-authoring-complete` for all 29 (publication is a separate,
+human-gated campaign — the three publication scopes remain `pending` in every
+source manifest).
+**Review posture:** hardened v1 contract (`on-war` pattern) — every human gate is
+signed by reviewer identity ≠ lead; no schema-v2/accountably_reviewed artifacts.
+**Order:** smallest-first by substantive unit count.
+
+## Campaign state at a glance
+
+| Phase | Milestone | State |
+|---|---|---|
+| 0. Preflight | — | ✅ done 2026-08-28 (see below) |
+| 1. Mapping | `mapped` | 🔄 in progress |
+| 2. Coverage + gap gate | `gap-accepted` | ⬜ |
+| 3. Claims/graph + gate | `graph-approved` | ⬜ |
+| 4. Sections + render + decoder gate | `decoder-accepted` | ⬜ |
+| 5. Completion | `private-authoring-complete` | ⬜ |
+
+## Phase 0 record (2026-08-28)
+
+- `bookops doctor` was failing: runtime root not ignored + 387 runtime files
+  tracked. Fixed via commit `74dd60c` (narrow `/.infinity-notes/bookops/` ignore
+  rule + `git rm -r --cached`). Doctor now green.
+- **Canary repair** (`the-communist-manifesto`): removed the `order` fields its
+  author had added to `source-unit-map.json` units (manifest `files[]` carries no
+  `order`; identity-triplet must match verbatim). Book re-proved `mapped`
+  (previously `null`). Baseline adopted: epoch 3, checkpoint + handoff written,
+  acceptance event `d247e97b…`.
+- **Registration of all 29**: `migrate propose` classified all 29 `canonical-v2`.
+  First `migrate apply` aborted mid-loop at the canary (its adopt had already
+  seeded its event scope → genesis-event refusal), leaving 20 books registered;
+  successor seed registered the canary `register-inventory-only` (truthful: its
+  baseline adoption predates the migration) and the final 8 `register-canonical`.
+  Work queue: W5 29 → 0.
+- Known bookops edge cases hit (workarounds in place, no runtime hand-edits):
+  1. `migrate adopt --workspace` must be an **absolute path** (pnpm --filter cwd
+     is `packages/bookops`, relative paths resolve wrong);
+  2. failed `--apply` runs leak `coordinator/takeover-<id>.json` claims — retry
+     with a fresh `--coordinator <id>`;
+  3. `apply` is not transactional — always re-derive the seed from actual
+     registry state after a failed run.
+- **Contract discovery:** the 2026-08-25 hardening commits removed the
+  schema-v2/`accountably_reviewed` path from `validate-ledgers.mjs`. The canary's
+  coverage/claim/profile artifacts (authored same-day under the older rule) now
+  fail `gap-accepted`. Remediation: the canary rejoins Phase 2 — its existing
+  editorial content is retained, ledgers are converted to v1, and the human gate
+  re-signs under the current contract.
+
+## Authoring contract (binding for every wave)
+
+1. **Identity verbatim rule**: `source-unit-map.json` unit `source_unit_id`,
+   `path`, `order`, `classification` are copied **verbatim** from
+   `source-manifest.json` `files[]` — present iff present there (plib manifests
+   carry **no** `order`; maps therefore omit it). Paths use the `NN-…` form from
+   `files[]`, never the extraction listing.
+2. `source_manifest_sha256` = sha256 of `source-manifest.json`;
+   `source_fingerprint` = manifest `corpus_sha256`.
+3. Agents write **only** inside `examples/<id>/`; `.infinity-notes/bookops/` is
+   runtime-managed (CLI only).
+4. No milestone is claimed without `node scripts/booklib/derive-milestone.mjs
+   examples/<id>` proof; `pnpm bookops fleet --refresh` + `work --summary` after
+   each wave.
+5. Human gates (gap, graph, decoder) produce packets for the project owner to
+   sign; reviewer identities never appear in public notes.
+6. Registration order for remaining books: `migrate adopt --presentation <id>
+   --workspace /Users/pureicis/dev/infinity-notes/examples/<id> --apply
+   --batch plib-canon-2026-08` **after** the book proves `mapped`.
+
+## Per-book ledger
+
+Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
+(L-tier: 1 at a time, chunked reading).
+
+| book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
+|---|---|---|---|---|---|---|---|---|---|
+| the-communist-manifesto | 13 | 22k | canary (repaired; content through decoder retained pending v1 conversion) | ✅ 08-28 | ⬜ | (authored, v2) | (rendered) | (v2) | ⬜ |
+| politics-as-a-vocation | 3 | 21k | 1a | ⬜ | | | | | |
+| republic | 10 | 222k | 1a | ⬜ | | | | | |
+| on-liberty | 15 | 53k | 1a | ⬜ | | | | | |
+| on-the-genealogy-of-morality | 15 | 96k | 1a | ⬜ | | | | | |
+| the-origins-of-totalitarianism | 15 | 111k | 1b | ⬜ | | | | | |
+| the-social-contract | 19 | 71k | 1b | ⬜ | | | | | |
+| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ⬜ | | | | | |
+| state-and-revolution | 19 | 63k | 1b | ⬜ | | | | | |
+| politics | 21 | 137k | 1c | ⬜ | | | | | |
+| anarchy-state-and-utopia | 26 | 152k | 1c | ⬜ | | | | | |
+| discipline-and-punish | 27 | 132k | 1c | ⬜ | | | | | |
+| on-the-republic | 27 | 100k | 1c | ⬜ | | | | | |
+| after-virtue | 30 | 138k | 1d | ⬜ | | | | | |
+| the-prince | 32 | 35k | 1d | ⬜ | | | | | |
+| republicanism | 32 | 136k | 1d | ⬜ | | | | | |
+| the-city-of-god | 32 | 460k | 1d | ⬜ | | | | | |
+| two-treatises-of-government | 34 | 106k | 1d | ⬜ | | | | | |
+| theological-political-treatise | 37 | 136k | 1d | ⬜ | | | | | |
+| the-constitution-of-liberty | 50 | 302k | 1d | ⬜ | | | | | |
+| the-spirit-of-the-laws | 54 | 300k | 1d | ⬜ | | | | | |
+| a-theory-of-justice | 56 | 262k | 1d | ⬜ | | | | | |
+| between-facts-and-norms | 67 | 256k | 1e (L) | ⬜ | | | | | |
+| capital-volume-i | 86 | 407k | 1e (L) | ⬜ | | | | | |
+| democracy-in-america | 110 | 347k | 1e (L) | ⬜ | | | | | |
+| discourses-on-livy | 162 | 211k | 1e (L) | ⬜ | | | | | |
+| leviathan | 182 | 761k | 1e (L) | ⬜ | | | | | |
+| reflections-on-the-revolution-in-france | 203 | 138k | 1e (L) | ⬜ | | | | | |
+| the-federalist-papers | 214 | 241k | 1e (L) | ⬜ | | | | | |
+
+## Operator notes for resuming sessions
+
+- Verification: `pnpm bookops fleet --refresh && pnpm bookops work --summary`;
+  per book `node scripts/booklib/derive-milestone.mjs examples/<id>`.
+- The `.infinity-notes/bookops/migrations/plib29-{proposal,seed}.json` files are
+  the campaign's registration evidence.
+- Wave agents get the bounded prompt template (skill refs + identity verbatim
+  rule + write boundary + self-verify commands); template lives in session
+  records, artifacts land only in `examples/<id>/book-build/`.
