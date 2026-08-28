@@ -111,7 +111,7 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["source_unit_id", "order", "path", "classification", "heading", "synopsis", "role", "visual_references", "cross_unit_relationships", "mapping_status"],
+                "required": ["source_unit_id", "path", "classification", "heading", "synopsis", "role", "visual_references", "cross_unit_relationships", "mapping_status"],
                 "properties": {
                   "source_unit_id": { "$ref": "#/$defs/nonBlank" },
                   "order": { "type": "integer", "minimum": 1 },
