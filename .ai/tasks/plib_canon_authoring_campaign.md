@@ -51,6 +51,12 @@ signed by reviewer identity ≠ lead; no schema-v2/accountably_reviewed artifact
 
 ## Authoring contract (binding for every wave)
 
+**Coverage-wave template lessons (proven by pav pilot 08-28):**
+- `aggregate_review` must be the pending OBJECT `{"status":"pending","reviewer":null,"reviewed_at":null,"rationale":null}` (literal null fails the closed schema; the object passes without fabricating approval).
+- `claim_ids` arrays stay EMPTY at Phase 2 — populated ids error against the not-yet-existing claim ledger; proposed claim ids live in the gap-review packet and get wired in Phase 3.
+- Evidence locator format: `<manifest-path>: complete unit` or `<manifest-path>: <start>-<end>`; path must equal manifest path exactly; ranges verified against the real file.
+- Gate mechanics: units author as `review_status: "candidate"`; the human gate flips them to `independently_reviewed` + fills `aggregate_review` — that and only that completes `gap-accepted`.
+
 1. **Identity verbatim rule**: `source-unit-map.json` unit `source_unit_id`,
    `path`, `order`, `classification` are copied **verbatim** from
    `source-manifest.json` `files[]` — present iff present there (plib manifests
@@ -77,18 +83,18 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
 |---|---|---|---|---|---|---|---|---|---|
 | the-communist-manifesto | 13 | 22k | canary (repaired; content through decoder retained pending v1 conversion) | ✅ 08-28 | ⬜ | (authored, v2) | (rendered) | (v2) | ⬜ |
-| politics-as-a-vocation | 3 | 21k | 1a | ⬜ | | | | | |
-| republic | 10 | 222k | 1a | ⬜ | | | | | |
-| on-liberty | 15 | 53k | 1a | ⬜ | | | | | |
-| on-the-genealogy-of-morality | 15 | 96k | 1a | ⬜ | | | | | |
-| the-origins-of-totalitarianism | 15 | 111k | 1b | ⬜ | | | | | |
-| the-social-contract | 19 | 71k | 1b | ⬜ | | | | | |
-| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ⬜ | | | | | |
-| state-and-revolution | 19 | 63k | 1b | ⬜ | | | | | |
-| politics | 21 | 137k | 1c | ⬜ | | | | | |
-| anarchy-state-and-utopia | 26 | 152k | 1c | ⬜ | | | | | |
-| discipline-and-punish | 27 | 132k | 1c | ⬜ | | | | | |
-| on-the-republic | 27 | 100k | 1c | ⬜ | | | | | |
+| politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | | | | | |
+| republic | 10 | 222k | 1a | ✅ 08-28 | | | | | |
+| on-liberty | 15 | 53k | 1a | ✅ 08-28 | | | | | |
+| on-the-genealogy-of-morality | 15 | 96k | 1a | ✅ 08-28 | | | | | |
+| the-origins-of-totalitarianism | 15 | 111k | 1b | ✅ 08-28 | | | | | |
+| the-social-contract | 19 | 71k | 1b | ✅ 08-28 | | | | | |
+| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ✅ 08-28 | | | | | |
+| state-and-revolution | 19 | 63k | 1b | ✅ 08-28 | | | | | |
+| politics | 21 | 137k | 1c | ✅ 08-28 | | | | | |
+| anarchy-state-and-utopia | 26 | 152k | 1c | ✅ 08-28 | | | | | |
+| discipline-and-punish | 27 | 132k | 1c | ✅ 08-28 | | | | | |
+| on-the-republic | 27 | 100k | 1c | ✅ 08-28 | | | | | |
 | after-virtue | 30 | 138k | 1d | ⬜ | | | | | |
 | the-prince | 32 | 35k | 1d | ⬜ | | | | | |
 | republicanism | 32 | 136k | 1d | ⬜ | | | | | |
