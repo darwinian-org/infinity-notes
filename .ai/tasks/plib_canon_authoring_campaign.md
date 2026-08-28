@@ -83,7 +83,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
 |---|---|---|---|---|---|---|---|---|---|
 | the-communist-manifesto | 13 | 22k | canary | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 |
-| politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | rubric running | |
+| politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | ✅ 08-29 |
 | republic | 10 | 222k | 1a | ✅ 08-28 | | | | | |
 | on-liberty | 15 | 53k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 |
 | on-the-genealogy-of-morality | 15 | 96k | 1a | ✅ 08-28 | | | | | |
