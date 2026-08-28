@@ -89,7 +89,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | on-the-genealogy-of-morality | 15 | 96k | 1a | ✅ 08-28 | | | | | |
 | the-origins-of-totalitarianism | 15 | 111k | 1b | ✅ 08-28 | | | | | |
 | the-social-contract | 19 | 71k | 1b | ✅ 08-28 | | | | | |
-| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | sections running | | |
+| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | ✅ 08-29 | ✅ 08-29 |
 | state-and-revolution | 19 | 63k | 1b | ✅ 08-28 | | | | | |
 | politics | 21 | 137k | 1c | ✅ 08-28 | | | | | |
 | anarchy-state-and-utopia | 26 | 152k | 1c | ✅ 08-28 | | | | | |
