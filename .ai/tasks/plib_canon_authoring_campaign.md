@@ -95,10 +95,10 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | anarchy-state-and-utopia | 26 | 152k | 1c | ✅ 08-28 | | | | | |
 | discipline-and-punish | 27 | 132k | 1c | ✅ 08-28 | | | | | |
 | on-the-republic | 27 | 100k | 1c | ✅ 08-28 | | | | | |
-| after-virtue | 30 | 138k | 1d | ⬜ | | | | | |
-| the-prince | 32 | 35k | 1d | ⬜ | | | | | |
-| republicanism | 32 | 136k | 1d | ⬜ | | | | | |
-| the-city-of-god | 32 | 460k | 1d | ⬜ | | | | | |
+| after-virtue | 30 | 138k | 1d | ✅ 08-28 | | | | | |
+| the-prince | 32 | 35k | 1d | ✅ 08-28 | | | | | |
+| republicanism | 32 | 136k | 1d | ✅ 08-28 | | | | | |
+| the-city-of-god | 32 | 460k | 1d | ✅ 08-28 ⚠ | | | | | |
 | two-treatises-of-government | 34 | 106k | 1d | ⬜ | | | | | |
 | theological-political-treatise | 37 | 136k | 1d | ⬜ | | | | | |
 | the-constitution-of-liberty | 50 | 302k | 1d | ⬜ | | | | | |
@@ -113,6 +113,17 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | the-federalist-papers | 214 | 241k | 1e (L) | ⬜ | | | | | |
 
 ## Operator notes for resuming sessions
+
+- ⚠ **the-city-of-god depth caveat:** its map was completed (after a rate-limit
+  interruption) via grounded sampling — full Dods chapter-heading skeleton for
+  all 22 books, per-unit ARGUMENT blocks, openings/closings, targeted
+  verification of the 9 inherited partial-map entries (7 kept, 2 corrected:
+  unit-009 "giver of felicity", unit-003 commentary-anthology cross-ref) —
+  not a full linear 460k-word read. The gap reviewer should sample its middle
+  chapters (esp. Books XI–XVIII single units) against the map's synopses.
+  Also: unit-029 is a three-author Commentary anthology (Augustine's
+  Retractions / John of Salisbury / Aquinas) — never quotable as City of God
+  authorial text; the 94 inline images are Greek-glyph renders, not figures.
 
 - Verification: `pnpm bookops fleet --refresh && pnpm bookops work --summary`;
   per book `node scripts/booklib/derive-milestone.mjs examples/<id>`.
