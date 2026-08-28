@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "on-liberty",
+  "cluster": "structures-power",
+  "essence": "The only legitimate reason to coerce anyone is to prevent harm to others — everything else belongs to the individual's own judgment.",
+  "synthesis": "Mill argues that neither state nor majority may silence opinion, because suppressed views might be true, partly true, or needed to keep belief alive; that individuality — experiments in living — is the engine of human improvement; and that society's authority stops at the harm principle, with power over the self-regarding portion of life being tyranny whether exercised by governments or by prevailing opinion.",
+  "year": "1859",
+  "kindred": [
+    "basic-writings-of-john-stuart-mill",
+    "what-is-power"
+  ]
+}
