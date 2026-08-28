@@ -82,14 +82,14 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 
 | book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
 |---|---|---|---|---|---|---|---|---|---|
-| the-communist-manifesto | 13 | 22k | canary (repaired; content through decoder retained pending v1 conversion) | ✅ 08-28 | ⬜ | (authored, v2) | (rendered) | (v2) | ⬜ |
-| politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | | | | | |
+| the-communist-manifesto | 13 | 22k | canary | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 |
+| politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | ✅ 08-28 | | | | |
 | republic | 10 | 222k | 1a | ✅ 08-28 | | | | | |
-| on-liberty | 15 | 53k | 1a | ✅ 08-28 | | | | | |
+| on-liberty | 15 | 53k | 1a | ✅ 08-28 | ✅ 08-28 | | | | |
 | on-the-genealogy-of-morality | 15 | 96k | 1a | ✅ 08-28 | | | | | |
 | the-origins-of-totalitarianism | 15 | 111k | 1b | ✅ 08-28 | | | | | |
 | the-social-contract | 19 | 71k | 1b | ✅ 08-28 | | | | | |
-| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ✅ 08-28 | | | | | |
+| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ✅ 08-28 | ✅ 08-28 | | | | |
 | state-and-revolution | 19 | 63k | 1b | ✅ 08-28 | | | | | |
 | politics | 21 | 137k | 1c | ✅ 08-28 | | | | | |
 | anarchy-state-and-utopia | 26 | 152k | 1c | ✅ 08-28 | | | | | |
@@ -99,9 +99,9 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | the-prince | 32 | 35k | 1d | ✅ 08-28 | | | | | |
 | republicanism | 32 | 136k | 1d | ✅ 08-28 | | | | | |
 | the-city-of-god | 32 | 460k | 1d | ✅ 08-28 ⚠ | | | | | |
-| two-treatises-of-government | 34 | 106k | 1d | ⬜ | | | | | |
-| theological-political-treatise | 37 | 136k | 1d | ⬜ | | | | | |
-| the-constitution-of-liberty | 50 | 302k | 1d | ⬜ | | | | | |
+| two-treatises-of-government | 34 | 106k | 1d | ✅ 08-28 | | | | | |
+| theological-political-treatise | 37 | 136k | 1d | ✅ 08-28 | | | | | |
+| the-constitution-of-liberty | 50 | 302k | 1d | ✅ 08-28 | | | | | |
 | the-spirit-of-the-laws | 54 | 300k | 1d | ⬜ | | | | | |
 | a-theory-of-justice | 56 | 262k | 1d | ⬜ | | | | | |
 | between-facts-and-norms | 67 | 256k | 1e (L) | ⬜ | | | | | |
