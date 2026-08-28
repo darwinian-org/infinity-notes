@@ -35,6 +35,9 @@ examples/age-of-thinking/en/*
 examples/age-of-thinking/ko/*
 !examples/age-of-thinking/ko/meta.json
 
+# BookOps runtime state (private, owner-only; see pnpm bookops doctor)
+/.infinity-notes/bookops/
+
 .dev.vars
 **/.dev.vars
 # drwn

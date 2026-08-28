@@ -1,1 +1,0 @@
-{"event_id":"73be1aa2e9d3c145af8ff648c213ebc09f4472b0ddc16943bbb44ba111f1f79d","kind":"event","payload":{"disposition":"external-only","presentation_id":"__external_catalog__"},"payload_type":"external-inventory-recorded","predecessor_id":null,"predecessor_sha256":null,"recorded_at":"2026-08-17T17:19:01.252Z","schema_version":1,"scope_id":"presentations/__external_catalog__"}
