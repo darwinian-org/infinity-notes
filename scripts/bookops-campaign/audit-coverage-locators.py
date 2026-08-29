@@ -28,6 +28,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render_safe_names import clean_name, is_render_safe, offending_characters
+
 LOCATOR = re.compile(r"^([^:]+):\s*(?:(complete unit)|(\d+)-(\d+|end))(?:\s*\([^)]*\))?$")
 
 
@@ -45,8 +48,11 @@ def audit(book):
     problems, total = [], 0
     for name in sorted({n for u in coverage.get("units", []) if isinstance(u, dict)
                         for n in u.get("concepts", []) if n}):
-        if any(c in name for c in "/\\") or any(ord(c) < 32 for c in name):
-            problems.append(f"concept name contains a path separator or control character: {name}")
+        if not is_render_safe(name):
+            bad = " ".join(repr(c) for c in offending_characters(name))
+            problems.append(
+                f"concept name is not render-safe (rejected by validate-notes.mjs: {bad}): "
+                f"{name}  ->  suggested: {clean_name(name)}")
 
     for unit in coverage.get("units", []):
         if not isinstance(unit, dict):

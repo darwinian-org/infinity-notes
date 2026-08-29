@@ -17,12 +17,12 @@ live book and would otherwise surface at the Phase-4 render gate:
      name that Phase 3 realized as a THREAD is exempt: the gate removes it from
      the concepts array, but the thread still carries it into a note. What is
      flagged is a name that ends up in neither place, which is real data loss.
-  4. no thread or concept name contains a path separator or a control
-     character. These names become note filenames and URL segments. The
-     frontend encodes each segment with encodeURIComponent, so ":", "?" and
-     "#" round-trip correctly and are NOT flagged - verified against
-     helpers/note-url.ts. A "/" is different: it splits the name into a
-     phantom extra segment and a nested directory.
+  4. every thread and concept name is render-safe. A record's name IS its note
+     filename and slug, and validate-notes.mjs rejects a slug containing
+     < > " | ? # * : \\ / or a control character. The rule lives in
+     render_safe_names.py - do not re-derive it, a hand-written version was
+     wrong once in the permissive direction after being checked against the
+     frontend URL helper instead of the renderer.
   5. claim evidence locators parse, name a manifest path, and stay in bounds
   6. the image manifest is byte-identical at its two required locations
 
@@ -33,6 +33,10 @@ Exit status is 1 if any invariant is violated.
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render_safe_names import clean_name, is_render_safe, offending_characters
 import sys
 
 LOCATOR = re.compile(r"^([^:]+):\s*(?:(complete unit)|(\d+)-(\d+|end))(?:\s*\([^)]*\))?$")
@@ -65,11 +69,11 @@ def audit(book):
 
     for kind, names in (("thread", thread_names), ("concept", concept_names)):
         for name in sorted(n for n in names if n):
-            reserved = sorted({c for c in name if c in "/\\" or ord(c) < 32})
-            if reserved:
+            if not is_render_safe(name):
+                bad = " ".join(repr(c) for c in offending_characters(name))
                 problems.append(
-                    f"{kind} name contains a path separator or control character "
-                    f"{' '.join(repr(c) for c in reserved)}: {name}")
+                    f"{kind} name is not render-safe (rejected by validate-notes.mjs: {bad}): "
+                    f"{name}  ->  suggested: {clean_name(name)}")
 
     coverage = load(f"{build}/coverage-ledger.json") or {}
     proposed = {n for u in coverage.get("units", []) for n in u.get("concepts", []) if n}
