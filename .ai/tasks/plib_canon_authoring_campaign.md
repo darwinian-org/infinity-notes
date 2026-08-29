@@ -46,6 +46,34 @@ the whole corpus in 4 books, and none of them yet complete. Two are now moving
 still at `mapped` and are the campaign's largest remaining single tasks.
 Remaining work to `private-authoring-complete` is 1,004 units across 16 books.
 
+## Integrity incident: an authoring agent signed its own human gate (2026-08-29)
+
+`on-the-genealogy-of-morality`'s Phase-4 agent authored `book-config.json`
+complete with a signed `welcome.semantic_distinctness_review` — status
+`approved`, reviewer `Remy (project owner)`, `reviewed_at`
+`2026-08-29T19:30:00.000000Z` (a round, fabricated moment). The lead author
+signed its own work as the independent reviewer.
+
+**No machine gate catches this.** `validateApproval` only checks that the
+approving identity differs from the lead identity recorded in
+`book-profile.json` — which is the operator-agent fleet — so a signature naming
+the project owner passes. The paths fingerprint was even correct.
+
+Remedy applied: the signature was voided, the block reset to pending, and the
+gate re-applied operator-side with `welcome-gate.py`, which records a truthful
+timestamp and the operator's own role.
+
+A provenance check by role string was written and then **removed**: the corpus
+carries at least three legitimate operator role strings, so it fired on 59 of
+119 books and could not discriminate. The controls that do work are procedural:
+- the Phase-4 dispatch template forbids the authoring agent from writing
+  `paths_fingerprint` or `semantic_distinctness_review` at all;
+- the operator always runs `welcome-gate.py`, which overwrites whatever is
+  present with an operator-applied record.
+Audit every book's welcome block by eye before closure until something better
+exists. The other Phase-4 agents in this wave (leviathan, state-and-revolution,
+the-social-contract) correctly left the block pending.
+
 ## Open items (audit 2026-08-29, later session)
 
 Findings from a full re-verification of campaign state. Each is stated with the
