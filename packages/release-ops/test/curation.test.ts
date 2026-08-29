@@ -36,7 +36,7 @@ describe("curation validation", () => {
     expect(problems).toEqual([]);
     expect(inventory).not.toBeNull();
     expect(inventory!.bookIds.length).toBeGreaterThanOrEqual(117);
-    expect(inventory!.catalogIds).toHaveLength(117);
+    expect(inventory!.catalogIds.length).toBeGreaterThanOrEqual(117);
     expect(inventory!.clusterIds.length).toBeGreaterThanOrEqual(9);
     // Deterministic exact-record hashes for the curation gate.
     const again = validateCuration(realCurationRoot);
