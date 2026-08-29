@@ -187,6 +187,36 @@ command that proves it.
 - Evidence locator format: `<manifest-path>: complete unit` or `<manifest-path>: <start>-<end>`; path must equal manifest path exactly; ranges verified against the real file.
 - Gate mechanics: units author as `review_status: "candidate"`; the human gate flips them to `independently_reviewed` + fills `aggregate_review` — that and only that completes `gap-accepted`.
 
+**Graph-wave template lessons (proven by the leviathan/reflections pilots 08-29):**
+- **The Phase-3 concept inventory MUST contain every concept the gate-signed
+  coverage ledger proposes, verbatim.** `gate-apply.py` DELETES coverage
+  concepts absent from the inventory — a pruning path meant for stale variants.
+  An inventory built from the claims alone therefore destroys Phase-2 editorial
+  work silently, with every machine gate still green. Caught on leviathan: 398
+  coverage concepts vs a 61-entry inventory, i.e. the gate would have dropped
+  337 (85%). In all ten completed books the two sets are exactly equal.
+  Reconcile a genuine variant by adopting the coverage ledger's exact string,
+  never by dropping it.
+- **A thread name must never equal a concept name.** They render into sibling
+  note paths keyed by name; zero completed books have a collision. Where a
+  claim's natural label is also its central concept, name the thread after the
+  argumentative move and leave the concept naming the idea. Hit on both pilots
+  (2 collisions on reflections, 6 on leviathan).
+- Three schema traps, all found by reading `ledger-schema.json` directly:
+  `profile_fingerprint` is a strict `^[a-f0-9]{64}$`, so the pre-gate
+  placeholder must be 64 zeros — an empty string fails schema validation
+  instead of producing the expected mismatch; `book-profile.json`'s
+  `editorial_approval`/`independent_approval` use the stricter
+  `artifactApproval` shape requiring a non-nullable `reviewed_artifact_hashes`
+  even while pending (per-claim reviews use the plain 4-key pending object);
+  and `generated_at` must be a real PAST timestamp or the gate-signed
+  approvals register as stale.
+- Packet anchors are proposals, not verified: leviathan's LEV-24 anchor named a
+  file that does not exist. Verify every locator against the real file.
+- Phase 4 bindings are reconciled by SET EQUALITY — use
+  `scripts/bookops-campaign/section-bindings.py <book>` rather than hand
+  authoring them.
+
 1. **Identity verbatim rule**: `source-unit-map.json` unit `source_unit_id`,
    `path`, `order`, `classification` are copied **verbatim** from
    `source-manifest.json` `files[]` — present iff present there (plib manifests
