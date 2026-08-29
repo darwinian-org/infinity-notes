@@ -110,7 +110,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | the-prince | 32 | 871k | | ✅ |  |  |  |  |  | |
 | the-social-contract | 19 | 758k | | ✅ |  |  |  |  |  | |
 | the-spirit-of-the-laws | 54 | 960k | | ✅ | ✅ |  |  |  |  | |
-| theological-political-treatise | 37 | 481k | | ✅ | ✅ | ✅ | ✅ | ✅ |  | |
+| theological-political-treatise | 37 | 136k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | two-treatises-of-government | 34 | 453k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 
 ## Production release authorization (2026-08-29)
