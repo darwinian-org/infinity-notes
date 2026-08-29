@@ -7,6 +7,12 @@ file that does not exist, or a line range past the end of one, passes the
 gap-accepted gate silently. This script is the missing check; run it on a book
 before applying gap-gate.py.
 
+It also flags concept names containing a path separator. Those names become
+note filenames and URL segments at Phase 4, so a slash fragments the path; and
+because gate-apply.py's note_coverage filter compares a note's basename to the
+concept name, a slash silently defeats that filter too. Catching it here is
+cheap; catching it at Phase 3 means re-signing a gate-signed ledger.
+
 Two evidence shapes exist in the corpus and both are accepted here:
   {"source_unit_id", "locator", "for"}   campaign books
   {"locator", "for"}                     older books, no unit id
@@ -37,6 +43,11 @@ def audit(book):
     by_id = {f.get("source_unit_id"): f.get("path") for f in files}
 
     problems, total = [], 0
+    for name in sorted({n for u in coverage.get("units", []) if isinstance(u, dict)
+                        for n in u.get("concepts", []) if n}):
+        if any(c in name for c in "/\\") or any(ord(c) < 32 for c in name):
+            problems.append(f"concept name contains a path separator or control character: {name}")
+
     for unit in coverage.get("units", []):
         if not isinstance(unit, dict):
             continue
