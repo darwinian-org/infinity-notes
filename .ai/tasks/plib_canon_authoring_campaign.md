@@ -109,7 +109,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | the-origins-of-totalitarianism | 15 | 849k | | ✅ |  |  |  |  |  | |
 | the-prince | 32 | 871k | | ✅ |  |  |  |  |  | |
 | the-social-contract | 19 | 758k | | ✅ |  |  |  |  |  | |
-| the-spirit-of-the-laws | 54 | 960k | | ✅ | ✅ |  |  |  |  | |
+| the-spirit-of-the-laws | 54 | 300k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | theological-political-treatise | 37 | 136k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | two-treatises-of-government | 34 | 453k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 
