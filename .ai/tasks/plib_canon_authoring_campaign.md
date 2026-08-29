@@ -86,7 +86,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | a-theory-of-justice | 56 | 7980k | | ✅ |  |  |  |  |  | |
 | after-virtue | 30 | 1267k | | ✅ |  |  |  |  |  | |
 | anarchy-state-and-utopia | 26 | 757k | | ✅ |  |  |  |  |  | |
-| between-facts-and-norms | 67 | 5713k | | ✅ | ✅ | ✅ |  |  |  | |
+| between-facts-and-norms | 67 | 256k | 1e (L) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | capital-volume-i | 86 | 17364k | |  |  |  |  |  |  | |
 | democracy-in-america | 110 | 17527k | |  |  |  |  |  |  | |
 | discipline-and-punish | 27 | 9062k | | ✅ |  |  |  |  |  | |
