@@ -15,30 +15,36 @@ signed by reviewer identity ≠ lead; no schema-v2/accountably_reviewed artifact
 
 ## Campaign state at a glance
 
-State verified 2026-08-29 (later session) from `derive-milestone` on all 29
-book directories, `pnpm bookops fleet --refresh` + `work --json`, and the live
-catalog. Counts are books / substantive units.
+State verified 2026-08-29 (authoring session) from `derive-milestone` on all 29
+book directories and the live catalog. Counts are books / substantive units, and
+are cumulative: a book at `graph-approved` counts in every row above it.
 
 | Phase | Milestone | Books through | Units through |
 |---|---|---:|---:|
 | 0. Preflight | — | 29 / 29 | 1,610 |
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
-| 2. Coverage + gap gate | `gap-accepted` | 15 / 29 | 991 |
-| 3. Claims/graph + gate | `graph-approved` | 13 / 29 | 606 |
+| 2. Coverage + gap gate | `gap-accepted` | 21 / 29 | 1,106 |
+| 3. Claims/graph + gate | `graph-approved` | 17 / 29 | 862 |
 | 4. Sections + render + decoder gate | `decoder-accepted` | 13 / 29 | 606 |
 | 5. Completion | `private-authoring-complete` | 13 / 29 | 606 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
-**Headline:** 13 books (45%) are complete AND live; they carry 606 units (38%
-of the corpus). The published set is exactly the completed set — no book is
-complete-but-unpublished, and no published book has drifted below
-`release-eligible` (re-proven for all 13 under `--release` strictness).
+**Headline:** 13 books (45%) are complete AND live, carrying 606 units (38% of
+the corpus). The published set is exactly the completed set, and no published
+book has drifted below `release-eligible`. Beyond those: 4 books are at
+`graph-approved` and in Phase 4 (reflections, state-and-revolution,
+the-origins-of-totalitarianism, the-social-contract — 256 units), and 4 more at
+`gap-accepted` (leviathan, anarchy-state-and-utopia,
+on-the-genealogy-of-morality, politics — 244 units). Only 8 books remain at
+`mapped`.
 
-**The tail is the hard part.** Smallest-first ordering means the four largest
-books in the corpus are all still incomplete: the-federalist-papers (214),
-reflections-on-the-revolution-in-france (203), leviathan (182),
-democracy-in-america (110) = 709 units, 44% of the whole corpus in 4 books.
-Remaining work is 1,004 units across 16 books.
+**The tail is the hard part.** Smallest-first ordering leaves the four largest
+books — the-federalist-papers (214), reflections-on-the-revolution-in-france
+(203), leviathan (182), democracy-in-america (110) — carrying 709 units, 44% of
+the whole corpus in 4 books, and none of them yet complete. Two are now moving
+(reflections is in Phase 4, leviathan in Phase 3); federalist and democracy are
+still at `mapped` and are the campaign's largest remaining single tasks.
+Remaining work to `private-authoring-complete` is 1,004 units across 16 books.
 
 ## Open items (audit 2026-08-29, later session)
 
@@ -260,14 +266,14 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | · | · | · |  |
+| the-social-contract | 19 | ✅ | ✅ | ✅ | · | · | · |  |
+| state-and-revolution | 19 | ✅ | ✅ | ✅ | · | · | · |  |
+| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | · | · | · |  |
+| on-the-genealogy-of-morality | 15 | ✅ | ✅ | · | · | · | · |  |
+| politics | 21 | ✅ | ✅ | · | · | · | · |  |
+| anarchy-state-and-utopia | 26 | ✅ | ✅ | · | · | · | · |  |
 | leviathan | 182 | ✅ | ✅ | · | · | · | · |  |
-| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | · | · | · | · |  |
-| on-the-genealogy-of-morality | 15 | ✅ | · | · | · | · | · |  |
-| the-origins-of-totalitarianism | 15 | ✅ | · | · | · | · | · |  |
-| the-social-contract | 19 | ✅ | · | · | · | · | · |  |
-| state-and-revolution | 19 | ✅ | · | · | · | · | · |  |
-| politics | 21 | ✅ | · | · | · | · | · |  |
-| anarchy-state-and-utopia | 26 | ✅ | · | · | · | · | · |  |
 | on-the-republic | 27 | ✅ | · | · | · | · | · |  |
 | discipline-and-punish | 27 | ✅ | · | · | · | · | · |  |
 | after-virtue | 30 | ✅ | · | · | · | · | · |  |
@@ -277,8 +283,9 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | democracy-in-america | 110 | ✅ | · | · | · | · | · |  |
 | the-federalist-papers | 214 | ✅ | · | · | · | · | · |  |
 
-Totals: 13 complete/live (606 units) · 2 at `gap-accepted` (385 units) ·
-14 at `mapped` (619 units) · 29 books / 1,610 units.
+Totals: 13 complete/live (606 units) · 4 at `graph-approved` (256 units) ·
+4 at `gap-accepted` (244 units) · 8 at `mapped` (504 units) · 29 books /
+1,610 units.
 
 ## Production release authorization (2026-08-29)
 
