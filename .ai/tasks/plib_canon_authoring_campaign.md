@@ -133,6 +133,15 @@ command that proves it.
    Note this does NOT touch quote integrity: the published quotation chain runs
    through claim-ledger locators, which are validated, and these books publish
    paraphrase-first notes with empty quote fields.
+   **Confirmed live, same session:** the very first book authored after the
+   audit script existed (`on-the-genealogy-of-morality`) shipped a coverage
+   locator citing lines 96-111 of a 110-line file. `derive-milestone` reported
+   ZERO non-gate errors on that book, and the authoring agent's own final report
+   claimed every locator had been "programmatically checked against the real
+   files' actual line counts." Only the audit script caught it. This is no
+   longer a theoretical gap: without the script the book would have been gated
+   with a fabricated line range, and one agent self-report of verification was
+   simply wrong. Run the audit; do not trust a report that says it passed.
 
 6. **Untracked campaign records.** `.ai/tasks/reviewer-packets/` (56 packets —
    the reviewable record backing the waived per-book reviews),
