@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "republic",
+  "cluster": "structures-power",
+  "essence": "Justice is the health of the soul: the order of a rightly built city mirrors the order of a rightly ordered person, and both are choiceworthy for their own sake.",
+  "synthesis": "Plato's Republic argues that justice is internal harmony — each part of soul and city doing its own work — through the city-in-speech method, the tripartite soul, the philosopher-king's claim to rule grounded in knowledge of the Good, the degeneration of regimes toward tyranny, and the closing proofs (the tyrant's misery, the second trial of poetry, the myth of Er); Bloom's interpretive apparatus frames the dialogue's notorious political theses as ironic provocation rather than program.",
+  "year": "c. 375 BC",
+  "kindred": [
+    "what-is-power",
+    "on-liberty"
+  ]
+}

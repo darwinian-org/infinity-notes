@@ -216,6 +216,7 @@ describe('published catalog curation', () => {
     'power-of-creative-destruction',
     'price-wars',
     'range',
+    'republic',
     'sapiens',
     'secrets-of-sand-hill-road',
     'shape',
@@ -363,6 +364,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'two-treatises-of-government': 'structures-power',
+    'republic': 'structures-power',
     'on-liberty': 'structures-power',
     'on-task': 'human-potential',
     'on-war': 'structures-power',
@@ -464,6 +466,7 @@ describe('published catalog curation', () => {
     'power-of-creative-destruction',
     'price-wars',
     'range',
+    'republic',
     'sapiens',
     'secrets-of-sand-hill-road',
     'shape',
@@ -711,13 +714,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(120)
+      expect(presented).toHaveLength(121)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(120)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(121)
   })
 })
 
