@@ -71,6 +71,28 @@ Cross-file `concept_links` are NOT such a norm and must not be treated as a
 defect: they are semantic pointers outside the source binding, and live books
 run 3%-62%.
 
+## Per-book facts that must survive to publication
+
+Findings that the frozen Phase-1 manifest cannot carry and that would otherwise
+be lost between phases. Carry these into the Phase-3/4 dispatches and into the
+curation record at release.
+
+- **`on-the-republic` contains TWO dialogues.** The Cornell/Fott volume bundles
+  *On the Republic* (units 007-013, ~40,700 words) and *On the Laws* (units
+  014-017, ~33,500 words), separated by the part-title units 020/021;
+  `20-21-on-the-laws.md` is a real source unit. The frozen manifest's edition
+  title says only "On the Republic", and it cannot be corrected without breaking
+  every hash binding. So the honest title and description must be set where they
+  are still free: `book-config.json`'s `meta` and About block at Phase 4, and the
+  curation record's essence/synthesis at publication. A reader arriving at a book
+  called "On the Republic" and finding half of it is *On the Laws* is a real
+  mismatch, not a cosmetic one.
+- Its most load-bearing anchor, Rep. 3.27 ("true law is correct reason..."),
+  survives only through Lactantius's quotation rather than continuous
+  manuscript. Units 013 and 017 are testimonia-only fragment collections —
+  genuine Cicero preserved via Seneca, Lactantius and Macrobius, not editorial
+  apparatus, and dispositioned as such.
+
 ## Integrity incident: an authoring agent signed its own human gate (2026-08-29)
 
 `on-the-genealogy-of-morality`'s Phase-4 agent authored `book-config.json`
