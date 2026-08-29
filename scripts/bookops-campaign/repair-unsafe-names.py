@@ -158,14 +158,24 @@ def main():
     touched["claim-ledger.json"] = rewrite_json(f"{build}/claim-ledger.json", rename, claims)
     touched["thread-skeleton.json"] = rewrite_json(f"{build}/thread-skeleton.json", rename, threads)
 
-    # Section records carry the names as identity AND inside [[wiki links]], so
-    # a plain text substitution is the reliable pass here.
+    # Section records carry the names as identity AND inside [[wiki links]] and
+    # prose, so a plain text substitution is the reliable pass here. But that
+    # cuts both ways: repointing a link mechanically leaves the SURROUNDING
+    # PROSE describing the old identity, and link-check still passes because the
+    # target resolves. On leviathan this left a thread quoting Josiah/canon
+    # material attributed to a concept that, after the rename, was entirely
+    # about excommunication. So record every prose occurrence for review.
+    prose_hits = []
     for path in sorted(glob.glob(f"{build}/sections/*.json")):
         text = original = open(path, encoding="utf-8").read()
         for old, new in rename.items():
             text = text.replace(json.dumps(old, ensure_ascii=False)[1:-1],
                                 json.dumps(new, ensure_ascii=False)[1:-1])
             text = text.replace(old, new)
+        for old in rename:
+            for line in original.splitlines():
+                if old in line and f'"name": "{old}"' not in line and f'"neighbor": "{old}"' not in line:
+                    prose_hits.append((os.path.relpath(path, build), old, line.strip()[:160]))
         if text != original:
             json.loads(text)  # refuse to write anything that is no longer valid JSON
             open(path, "w", encoding="utf-8").write(text)
@@ -174,6 +184,15 @@ def main():
     for name, count in touched.items():
         if count:
             print(f"    {name}: {count}")
+    if prose_hits:
+        print(f"\nREVIEW THESE {len(prose_hits)} PROSE OCCURRENCE(S) BY HAND.")
+        print("The substitution repointed them, but prose around a renamed link still")
+        print("describes the OLD identity, and link-check will not catch it:")
+        for where, old, line in prose_hits[:25]:
+            print(f"    {where}: {line}")
+        if len(prose_hits) > 25:
+            print(f"    ... and {len(prose_hits) - 25} more")
+
     print("\nNow re-sign the gates (the signed artifacts changed):")
     print(f"    python3 scripts/bookops-campaign/gap-gate.py {book} <packet>")
     print(f"    python3 scripts/bookops-campaign/gate-apply.py {book} <packet>   # if at graph-approved+")
