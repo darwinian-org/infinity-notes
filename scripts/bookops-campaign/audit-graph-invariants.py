@@ -10,10 +10,13 @@ live book and would otherwise surface at the Phase-4 render gate:
      into sibling note paths keyed by name (threads/<name>.md vs
      concepts/<name>.md)
   2. every concept named by a claim exists in concept-inventory.json
-  3. every concept the gate-signed coverage ledger proposed exists in the
-     inventory - gate-apply.py DELETES coverage concepts absent from it, so a
-     Phase-3 inventory built from the claims alone silently discards Phase-2
-     editorial work. In every completed live book the two sets are equal.
+  3. every concept the gate-signed coverage ledger proposed is realized either
+     as a concept in the inventory or as a thread - gate-apply.py DELETES
+     coverage concepts absent from the inventory, so a Phase-3 inventory built
+     from the claims alone silently discards Phase-2 editorial work. A coverage
+     name that Phase 3 realized as a THREAD is exempt: the gate removes it from
+     the concepts array, but the thread still carries it into a note. What is
+     flagged is a name that ends up in neither place, which is real data loss.
   4. claim evidence locators parse, name a manifest path, and stay in bounds
   5. the image manifest is byte-identical at its two required locations
 
@@ -56,11 +59,13 @@ def audit(book):
 
     coverage = load(f"{build}/coverage-ledger.json") or {}
     proposed = {n for u in coverage.get("units", []) for n in u.get("concepts", []) if n}
-    orphaned = sorted(proposed - concept_names)
+    # A coverage name realized as a thread is still realized; only a name that
+    # lands in neither the inventory nor the graph is actually lost.
+    orphaned = sorted(proposed - concept_names - thread_names)
     if orphaned:
         problems.append(
-            f"{len(orphaned)} coverage concept(s) are absent from the inventory and the gate "
-            f"would delete them from the coverage ledger, e.g. {', '.join(orphaned[:3])}")
+            f"{len(orphaned)} coverage concept(s) are realized as neither a concept nor a thread; "
+            f"the gate would delete them from the coverage ledger, e.g. {', '.join(orphaned[:3])}")
 
     by_id = {f.get("source_unit_id"): f.get("path") for f in manifest.get("files", [])}
     for claim in claims.get("claims", []):
