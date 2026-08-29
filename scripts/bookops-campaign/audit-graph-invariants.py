@@ -17,8 +17,14 @@ live book and would otherwise surface at the Phase-4 render gate:
      name that Phase 3 realized as a THREAD is exempt: the gate removes it from
      the concepts array, but the thread still carries it into a note. What is
      flagged is a name that ends up in neither place, which is real data loss.
-  4. claim evidence locators parse, name a manifest path, and stay in bounds
-  5. the image manifest is byte-identical at its two required locations
+  4. no thread or concept name contains a path separator or a control
+     character. These names become note filenames and URL segments. The
+     frontend encodes each segment with encodeURIComponent, so ":", "?" and
+     "#" round-trip correctly and are NOT flagged - verified against
+     helpers/note-url.ts. A "/" is different: it splits the name into a
+     phantom extra segment and a nested directory.
+  5. claim evidence locators parse, name a manifest path, and stay in bounds
+  6. the image manifest is byte-identical at its two required locations
 
 Usage:
   python3 scripts/bookops-campaign/audit-graph-invariants.py <book-id> [...]
@@ -56,6 +62,14 @@ def audit(book):
         for name in claim.get("concepts", []):
             if name not in concept_names:
                 problems.append(f"{claim.get('claim_id')} names a concept absent from the inventory: {name}")
+
+    for kind, names in (("thread", thread_names), ("concept", concept_names)):
+        for name in sorted(n for n in names if n):
+            reserved = sorted({c for c in name if c in "/\\" or ord(c) < 32})
+            if reserved:
+                problems.append(
+                    f"{kind} name contains a path separator or control character "
+                    f"{' '.join(repr(c) for c in reserved)}: {name}")
 
     coverage = load(f"{build}/coverage-ledger.json") or {}
     proposed = {n for u in coverage.get("units", []) for n in u.get("concepts", []) if n}
