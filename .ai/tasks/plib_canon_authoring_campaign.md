@@ -91,7 +91,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | democracy-in-america | 110 | 17527k | |  |  |  |  |  |  | |
 | discipline-and-punish | 27 | 9062k | | ✅ |  |  |  |  |  | |
 | discourse-on-the-origin-of-inequality | 19 | 760k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| discourses-on-livy | 162 | 2619k | |  |  |  |  |  |  | |
+| discourses-on-livy | 162 | 211k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | leviathan | 182 | 15183k | |  |  |  |  |  |  | |
 | on-liberty | 15 | 811k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | on-the-genealogy-of-morality | 15 | 923k | | ✅ |  |  |  |  |  | |
