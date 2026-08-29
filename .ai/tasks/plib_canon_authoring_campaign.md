@@ -82,7 +82,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 
 | book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
 |---|---|---|---|---|---|---|---|---|---|
-| the-communist-manifesto | 13 | 22k | canary | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | (unpublished; next in queue) |
+| the-communist-manifesto | 13 | 22k | canary | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | a-theory-of-justice | 56 | 7980k | | ✅ |  |  |  |  |  | |
 | after-virtue | 30 | 1267k | | ✅ |  |  |  |  |  | |
 | anarchy-state-and-utopia | 26 | 757k | | ✅ |  |  |  |  |  | |
