@@ -9,10 +9,13 @@ live book and would otherwise surface at the Phase-4 render gate:
   1. thread names and concept names are disjoint - threads and concepts render
      into sibling note paths keyed by name (threads/<name>.md vs
      concepts/<name>.md)
-  2. every concept named by a claim exists in concept-inventory.json - the gate
-     script silently prunes coverage concepts absent from the inventory
-  3. claim evidence locators parse, name a manifest path, and stay in bounds
-  4. the image manifest is byte-identical at its two required locations
+  2. every concept named by a claim exists in concept-inventory.json
+  3. every concept the gate-signed coverage ledger proposed exists in the
+     inventory - gate-apply.py DELETES coverage concepts absent from it, so a
+     Phase-3 inventory built from the claims alone silently discards Phase-2
+     editorial work. In every completed live book the two sets are equal.
+  4. claim evidence locators parse, name a manifest path, and stay in bounds
+  5. the image manifest is byte-identical at its two required locations
 
 Usage:
   python3 scripts/bookops-campaign/audit-graph-invariants.py <book-id> [...]
@@ -50,6 +53,14 @@ def audit(book):
         for name in claim.get("concepts", []):
             if name not in concept_names:
                 problems.append(f"{claim.get('claim_id')} names a concept absent from the inventory: {name}")
+
+    coverage = load(f"{build}/coverage-ledger.json") or {}
+    proposed = {n for u in coverage.get("units", []) for n in u.get("concepts", []) if n}
+    orphaned = sorted(proposed - concept_names)
+    if orphaned:
+        problems.append(
+            f"{len(orphaned)} coverage concept(s) are absent from the inventory and the gate "
+            f"would delete them from the coverage ledger, e.g. {', '.join(orphaned[:3])}")
 
     by_id = {f.get("source_unit_id"): f.get("path") for f in manifest.get("files", [])}
     for claim in claims.get("claims", []):
