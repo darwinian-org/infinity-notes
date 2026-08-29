@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "the-communist-manifesto",
+  "cluster": "history",
+  "essence": "The history of all hitherto existing society is the history of class struggles — and the bourgeoisie, by revolutionizing production, creates its own gravediggers.",
+  "synthesis": "Marx and Engels's 1848 pamphlet compresses historical materialism into a manifesto: the bourgeoisie cannot exist without constantly revolutionizing the instruments of production, conjuring forces it cannot control; the proletariat's serialized, organized labor makes it the universal class whose emancipation requires abolishing private property's class character; and the communist program is the self-conscious expression of that historical movement, answered — the authors predict — by expropriating the expropriators.",
+  "year": "1848",
+  "kindred": [
+    "what-is-power",
+    "discourse-on-the-origin-of-inequality"
+  ]
+}
