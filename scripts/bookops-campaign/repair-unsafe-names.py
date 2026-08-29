@@ -26,7 +26,11 @@ Then re-run the audits, and re-render if the book had already rendered.
 
 Usage:
   python3 scripts/bookops-campaign/repair-unsafe-names.py <book-id> [--apply]
-Without --apply it only reports what it would change.
+  python3 scripts/bookops-campaign/repair-unsafe-names.py <book-id> --rename "OLD=NEW" [--apply]
+
+Without --apply it only reports what it would change. --rename applies an
+explicit rename instead of the render-safety sweep, for a name that renders fine
+but is wrong - a title promising content its note does not deliver, say.
 """
 import glob
 import json
@@ -71,10 +75,23 @@ def main():
     apply_changes = "--apply" in sys.argv
     build = f"examples/{book}/book-build"
 
-    rename = collect(book)
+    rename = {}
+    if "--rename" in sys.argv:
+        spec = sys.argv[sys.argv.index("--rename") + 1]
+        old, _, new = spec.partition("=")
+        if not old or not new:
+            print('--rename takes "OLD=NEW"')
+            return 2
+        rename = {old: new}
+    else:
+        rename = collect(book)
     if not rename:
         print(f"{book}: every name is render-safe")
         return 0
+    for new in rename.values():
+        if not is_render_safe(new):
+            print(f"REFUSING: the replacement name is not render-safe: {new}")
+            return 1
 
     print(f"{book}: {len(rename)} name(s) to repair")
     for old, new in rename.items():
