@@ -252,6 +252,7 @@ describe('published catalog curation', () => {
     'the-sages',
     'the-soros-lectures',
     'the-world-for-sale',
+    'theological-political-treatise',
     'theory-and-reality',
     'thinking-in-bets',
     'thinking-in-systems',
@@ -363,6 +364,7 @@ describe('published catalog curation', () => {
     'modern-poker-theory': 'decisions',
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
+    'theological-political-treatise': 'structures-power',
     'two-treatises-of-government': 'structures-power',
     'republic': 'structures-power',
     'on-liberty': 'structures-power',
@@ -502,6 +504,7 @@ describe('published catalog curation', () => {
     'the-sages',
     'the-soros-lectures',
     'the-world-for-sale',
+    'theological-political-treatise',
     'theory-and-reality',
     'thinking-in-bets',
     'thinking-in-systems',
@@ -714,13 +717,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(121)
+      expect(presented).toHaveLength(122)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(121)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(122)
   })
 })
 
