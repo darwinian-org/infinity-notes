@@ -171,6 +171,21 @@ captured). Health reports chat ready. Not caused by this release; needs a
 separate chat-route fix + redeploy. Recorded here as the chat surface of the
 live matrix being waived-by-incident for on-liberty's closure.
 
+## Publication batch 2026-08-29 (evening)
+
+pav + discourse + ttog published in one serialized batch (locks strictly
+sequential; single Pages deploy 8ac5aaef after all three content activations
+since curation for all three was committed together in 323915a):
+- plib-politics-as-a-vocation-20260829-r1 (80 objects) — structures-power
+- plib-discourse-on-the-origin-of-inequality-20260829-r1 (62 objects) —
+  history shelf; quote-review carries 3 reasoned incomplete-excerpt waivers
+- plib-two-treatises-of-government-20260829-r1 (132 objects) — structures-power
+Catalog 118 -> 122. Homepage shelf/reading verified per book via browser.
+Reusable tooling: scripts/book-rewrite/release-prep.py (gates) + the wave
+sequence documented above. ttog also completed private-authoring-complete
+this session (5th complete book).
+
+## Publication batch 2026-08-29 (evening)
 ## Interruption log
 
 - 2026-08-29 ~01:13 UTC: 5-hour usage cap killed 9 in-flight agents (reset 04:49).
