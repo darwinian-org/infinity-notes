@@ -1,0 +1,2514 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "trades-quotes-and-prices",
+  "generated_at": "2026-08-20T21:33:28.163Z",
+  "section_records_sha256": "36ec05f4cda9aa67d7445b2cf900105dc670a7053cc48bacf837defdf2e90662",
+  "score_summary": {
+    "concepts": {
+      "total": 18,
+      "score2": 10,
+      "below2": 8
+    },
+    "threads": {
+      "total": 40,
+      "score2": 25,
+      "below2": 15
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "bid-ask-spread",
+      "path": "concepts/Bid-Ask Spread.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The definition misstates the half-spread s/2 as the cost of an immediate round trip; crossing from ask back to bid costs the full spread s.",
+      "suggested_repair": "State that s/2 is the one-way liquidity-taking cost relative to mid and that a two-leg immediate round trip costs s, then keep the later per-leg explanation consistent."
+    },
+    {
+      "kind": "concept",
+      "id": "bid-ask-spread",
+      "path": "concepts/Bid-Ask Spread.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The MRR example is bound to unit-016 (Chapter 5 queue dynamics), where The MRR Model does not exist.",
+      "suggested_repair": "Rebind the adverse-selection/MRR example to unit-031-v1-16.md, the actual Chapter 16 MRR section, and regenerate the public Chapter 16 source reference."
+    },
+    {
+      "kind": "concept",
+      "id": "adverse-selection",
+      "path": "concepts/Adverse Selection.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Glosten-Milgrom market-breakdown example points to unit-016, which has no Market-Maker's Problem section.",
+      "suggested_repair": "Bind the example to unit-031-v1-16.md and its Glosten-Milgrom market-breakdown discussion, then regenerate the incorrect Chapter 5 public reference."
+    },
+    {
+      "kind": "concept",
+      "id": "latent-liquidity",
+      "path": "concepts/Latent vs Revealed Liquidity.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The V-shaped latent-book example is assigned to unit-018 (Chapter 7 queue dynamics), not the Chapter 18 latent-liquidity source.",
+      "suggested_repair": "Rebind From Linear to Square-Root Impact to unit-034-v1-18.md and regenerate the public reference as Chapter 18."
+    },
+    {
+      "kind": "concept",
+      "id": "price-impact",
+      "path": "concepts/Price Impact.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The displayed conditional-impact formula lacks the trade-sign multiplier but is described as always positive; sell-conditioned future price changes are negative.",
+      "suggested_repair": "Define positive signed impact as E[epsilon_t (m_{t+tau}-m_t)] or define buy and sell conditional impacts separately, preserving sign and horizon."
+    },
+    {
+      "kind": "concept",
+      "id": "volatility-signature-plot",
+      "path": "concepts/Volatility Signature Plot.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The note defines the plotted quantity as raw lag-tau standard deviation while claiming it is flat when variance grows linearly; raw standard deviation grows as sqrt(tau).",
+      "suggested_repair": "Define the signature statistic as normalized per-unit-time volatility sqrt(V(tau)/tau), or an equivalent annualized measure, and explain why that normalized quantity is flat for diffusion."
+    },
+    {
+      "kind": "concept",
+      "id": "kyle-model",
+      "path": "concepts/Kyle Model and Kyle's Lambda.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Both Kyle anchors point to unit-015, the Part III introduction, which contains neither the linear equilibrium nor the noise-trader discussion.",
+      "suggested_repair": "Rebind both examples to unit-030-v1-15.md (Chapter 15: Linear Impact and Discussion) and regenerate the source references."
+    },
+    {
+      "kind": "concept",
+      "id": "glosten-milgrom-mrr",
+      "path": "concepts/Glosten-Milgrom and MRR Framework.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Both Glosten-Milgrom/MRR anchors point to unit-016 (Chapter 5), whose named sections do not exist.",
+      "suggested_repair": "Bind the break-even and empirical MRR examples to unit-031-v1-16.md, retaining unit-032 only for the Chapter 17 profitability confirmation."
+    },
+    {
+      "kind": "concept",
+      "id": "endogeneity-statistical-efficiency",
+      "path": "concepts/Endogeneity and Statistical Efficiency.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The statistical-versus-fundamental-efficiency example is assigned to unit-020, the Part IV introduction, rather than the Chapter 20 argument.",
+      "suggested_repair": "Rebind A Self-Referential Model for Prices to unit-036-v1-20.md and regenerate the public source reference as Chapter 20."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The declared source_chapters/frontmatter omits unit-010 and unit-025 even though the note uses them for the Chapter 1 impact move and square-root-law anchor.",
+      "suggested_repair": "Add units 10 and 25 to the canonical complete source-unit coverage, preserving units 7, 11, 36, and 39, then regenerate frontmatter."
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "path": "threads/Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The qualification attributes market breakdown to a perfectly competitive, fully informed market, which removes the information asymmetry that creates adverse selection.",
+      "suggested_repair": "State the actual Glosten-Milgrom boundary: no finite break-even quotes exist when liquidity takers' informed fraction or information advantage becomes too large relative to providers."
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "path": "threads/Most Liquidity Is Latent, So Large Trades Must Be Fragmented.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The possible long-run return of a fundamental anchor does not meaningfully bound the latent-liquidity or fragmentation mechanism.",
+      "suggested_repair": "Add a source-grounded boundary describing when displayed depth is sufficient, when intentions reveal quickly, or when order splitting ceases to reduce impact/information leakage."
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "path": "threads/On-Book Volume Is Thin and Activity Clusters Near the Spread.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification only says patterns vary by tick regime and venue without specifying which empirical regularities change or how.",
+      "suggested_repair": "Contrast at least large-tick versus small-tick spread/depth behavior and identify whether the intraday J-shape or heavy-tail evidence is venue-dependent."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Queue Imbalance Predicts the Next Price Direction.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Figure 7.2 directly grounds the imbalance claim, but the additional Figure 6.3 queue-size-distribution visual is not used by the note's reasoning and reads as evidence for a different queue-dynamics decoder.",
+      "suggested_repair": "Retain Figure 7.2; remove Figure 6.3 from this thread or add a precise explanation of how its Boltzmann-Gibbs comparison changes the imbalance inference."
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "path": "threads/The Propagator Kernel Decays as a Power Law (Long-Range Resilience).md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification says only that the linear propagator misses several regularities, without naming the failures.",
+      "suggested_repair": "Name the source-specific limits—large-tick price-changing versus non-price-changing events, limit/cancellation impact, cross-asset effects, and nonlinear high-rate regimes."
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "path": "threads/The Spread Is an Adverse-Selection Premium Setting Martingale Quotes.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Every point and anchor is assigned to unit-016 (Chapter 5), where The Market-Maker's Problem does not exist.",
+      "suggested_repair": "Rebind the complete Glosten-Milgrom argument to unit-031-v1-16.md and regenerate the public source reference as Chapter 16."
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "path": "threads/Volatility per Trade Is Proportional to the Spread.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The note jumps from 'MRR is a lag-1 propagator' to proportionality without the sign-autocorrelation/news-term relation, and the 'within a few percent' empirical claim is unsupported by the normalized source.",
+      "suggested_repair": "Include the MRR volatility equation or a prose derivation showing how spread, C(1), and the news term yield approximate proportionality; report the observed deviations rather than 'within a few percent.'"
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "path": "threads/Volatility per Trade Is Proportional to the Spread.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "All canonical anchors point to unit-016 instead of unit-031, and the Figure 16.5 caption calls a TSLA hourly plot a cross-stock cross-section.",
+      "suggested_repair": "Rebind MRR sections to unit-031-v1-16.md; describe Figure 16.5 as one-hour TSLA observations or use Figure 16.6 for the actual 120-stock cross-section."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The proper name Toár-Walras is not present in normalized Chapters 18-19 or their references; the source map's unexplained TW abbreviation does not substantiate that expansion.",
+      "suggested_repair": "Use the source-supported name 'reaction-diffusion latent-liquidity model' unless a precise source for the TW expansion can be cited and bound."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/Optimal Execution Schedules Trades Against Transient Impact.md",
+      "dimension": "claim",
+      "score": 0,
+      "concern": "The claim merges the propagator optimum with an Almgren-Chriss-style trajectory, while Chapter 21 treats the bucket/U-shaped propagator solutions and the variance-penalized Almgren-Chriss schedule separately.",
+      "suggested_repair": "Restate the claim around the execution-shortfall objective and impact-kernel-dependent schedules, then distinguish the separate variance penalty that produces the Almgren-Chriss front-loaded profile."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/Optimal Execution Schedules Trades Against Transient Impact.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "The mechanism repeats the model conflation and omits the kernel-specific bucket/U-shaped solutions, horizon constraint, and separate risk-aversion term.",
+      "suggested_repair": "Rebuild the ordered reasoning from the source: define execution shortfall, insert the propagator cost, show exponential versus power-law optima, then add the Almgren-Chriss variance penalty as a distinct move."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/Optimal Execution Schedules Trades Against Transient Impact.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The concrete anchor states that the propagator-framework optimum is the Almgren-Chriss deterministic trajectory, directly contradicting unit-038's derivation and Figure 21.1.",
+      "suggested_repair": "Replace the anchor with the source's bucket-shaped exponential and U-shaped power-law propagator schedules, and separately anchor the front-loaded Almgren-Chriss schedule."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Deleveraging and Contagion Spirals Can Cause Crashes Without News.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The crowding boundary is asserted but not decoded; the note does not say how synchronized constraints, overlapping portfolios, or liquidation size turn isolated trades into a spiral.",
+      "suggested_repair": "Tie the boundary to the source's crowding mechanisms and to forced-sale volume relative to available liquidity, using the 1987 or 2007 case to show the threshold."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Micro-Regulation Often Has Counter-Intuitive Effects.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim says every listed regulatory tool widens spreads or raises adverse selection, overgeneralizing a chapter that gives tool-specific, two-sided effects.",
+      "suggested_repair": "Narrow the claim to adaptation and unintended trade-offs, then name which tools affect spread, adverse selection, queue priority, latency races, or liquidity refill through which mechanisms."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Micro-Regulation Often Has Counter-Intuitive Effects.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The note lists eight tools but explains only tick-size and resting-time effects; 'markets adapt' substitutes for the missing mechanisms.",
+      "suggested_repair": "Add source-specific moves for at least batch auctions/speed bumps and circuit breakers or narrow the list to the tools the note actually decodes."
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "path": "threads/Naive Transaction Taxes Can Widen Spreads and Increase Volatility.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The inserted Figure 22.1 shows the annual probability of 10-sigma S&P 500 stock jumps, but its rendered alt text and caption claim it is a spread-volatility cross-section.",
+      "suggested_repair": "Remove the mismatched image or replace it with the actual Chapter 16 spread-volatility figure, with provenance, alt text, and caption that match the source visual."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Prices Can Be Statistically Efficient Without Being Fundamentally Efficient.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The statement that fundamental departure is hard to measure is generic and does not specify the absent benchmark or relevant horizon.",
+      "suggested_repair": "Explain that fundamental value is unobserved/model-dependent, identify the short-horizon scope, and state what long-horizon mean reversion or external valuation evidence would limit the claim."
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "path": "threads/Instantaneous Prices Are Fragile Benchmarks for Large Portfolios.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The 1.5% haircut is only bounded by a generic reference to participation and market conditions, leaving its volume, horizon, volatility, and prefactor assumptions unclear.",
+      "suggested_repair": "State the liquidation-volume normalization, time horizon, volatility convention, square-root prefactor, and stress/liquidity regimes under which the numerical haircut applies."
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "path": "threads/Generalised Propagators Extend Impact to All LOB Events and Cross-Asset.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The warning about overfitting and transparency is generic and does not identify the concrete limitations of TIM, HDIM, or cross-impact estimation.",
+      "suggested_repair": "Name the event-kernel parameter burden, sample/data needs, identification or stability constraints, and the regime where nonlinear latent-liquidity models become preferable."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "lob-mechanics",
+      "name": "Limit Order Book (LOB)",
+      "path": "concepts/Limit Order Book (LOB).md",
+      "note_sha256": "5dc212bbb0f4b6a7b0c8e0f82010150d3f39c7e3d6e6b1bf939e523a9ce172bc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Limit Order Book (LOB) through source-specific properties and notation: A limit order book is the electronic mechanism by which most modern liquid markets match buyers and sellers in real time: each participant submits orders specifying a direction (buy/sell), a price on a discrete grid (multiples of the tick size), a volume (multiples of the lot size), and a submission time. Patient orders that do not cross the opposite best p…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The LOB matches orders by price-time (or price-size) priority: better-priced orders always execute first, ties broken by time of arrival. The result is a queuing system in which limit orders reside in queues at each price level, market orders deplete the best queues, and a price change occurs when a best queue empties and the next price level becomes best. Because it needs neither a Walrasian auctioneer nor a design…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Price-time priority as a queue (unit-013-v1-3.md; 3, on priority rules); Large-tick vs small-tick spread behaviour (unit-014-v1-4.md; 4, on tick-size effects)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Bid-Ask Spread — The LOB is the whole matching mechanism and the queue structure it maintains. The bid-ask spread is a single derived quantity (the gap between the two best prices), not the mechanism itself. Queue Dynamics and Imbalance — The LOB is the static structure and the rules of trading. Queue dynamics is the time-evolution of the volumes sitting in the LOB's queues, a modelling layer built on top of the LOB."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: The LOB is the engine inside which every subsequent claim operates; [[Markets Are Continuous-Time Double Auctions Sustained by Liquidity Providers]] and [[The LOB Is a Queuing System Governed by Priority Rules]] both decode it, and the impact, spread, and stability branches all presuppose its structure."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bid-ask-spread",
+      "name": "Bid-Ask Spread",
+      "path": "concepts/Bid-Ask Spread.md",
+      "note_sha256": "9a92bf6985f910fa68ee8faf698a592c70230ad8dc6aa01eae7426609397bf5c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 0,
+          "rationale": "The note defines s = a - b correctly but then calls s/2 the round-trip cost. The source states that a complete buy/sell round trip earns or costs s; s/2 is the cost of one liquidity-taking leg relative to the mid-price."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The spread plays three roles at once. As a cost, a market order crosses it and pays $s/2$ per leg. As a priority price, a trader can post a limit order inside the spread to gain price priority and earn the spread. As an equilibrium quantity, the Glosten-Milgrom framework sets $s$ to exactly compensate liquidity providers for the adverse selection they suffer, so that transactions occur at the a posteriori fair price…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The large-tick example is correctly tied to unit-014 (Chapter 4), but the MRR/adverse-selection example is bound to unit-016 (Chapter 5 queue dynamics), where the named MRR section does not exist; it belongs in unit-031 (Chapter 16)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Adverse Selection — The spread is the observable price gap and the equilibrium quantity. Adverse selection is the informational risk that causes the spread to be non-zero in the first place. Limit Order Book (LOB) — The spread is a single scalar computed from the LOB's two best prices. The LOB is the entire queue structure; the spread is one of its summary statistics."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: The spread is the central cost and equilibrium variable linking ecology, impact, and stability; [[The Spread Is an Adverse-Selection Premium Setting Martingale Quotes]] and [[Volatility per Trade Is Proportional to the Spread]] decode it, and [[Naive Transaction Taxes Can Widen Spreads and Increase Volatility]] turns it into a regulatory warning."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "adverse-selection",
+      "name": "Adverse Selection",
+      "path": "concepts/Adverse Selection.md",
+      "note_sha256": "d03c312b5a22e54e2a495bbae2af71986711f7d4009f2b257a104d6c13dc253f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Adverse Selection through source-specific properties and notation: Adverse selection (the winner's curse) is the risk a liquidity provider bears because its binding quotes must trade with everyone, including traders who know more about the future price. A provider who fills a buy order learns that someone wanted to sell at its bid, which is bad news for the asset's value; symmetrically, filling a sell is bad news. The info…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Adverse selection sets the spread: in the Glosten-Milgrom framework the ask equals the expected fundamental value conditional on a buy, so the spread equals the informational content of a trade. It also keeps revealed liquidity thin (providers offer small quantities to limit exposure) and gives market-making P&L a strong negative skew. When the informed fraction is too high, no finite spread breaks even and the mark…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The Chapter 1 insider example is correctly bound to unit-010, but the Glosten-Milgrom market-breakdown anchor points to unit-016 (Chapter 5), which has no Market-Maker's Problem section; the relevant material is in unit-031 (Chapter 16)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Bid-Ask Spread — Adverse selection is the underlying informational risk. The spread is the equilibrium price gap that compensates for that risk. Latent vs Revealed Liquidity — Adverse selection is the cause of providers hiding their intentions. Latent liquidity is the behavioural consequence (concealed intentions), not the informational cause."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Adverse selection is the pivot of the ecology branch; [[Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity]], [[The Spread Is an Adverse-Selection Premium Setting Martingale Quotes]], [[Market-Making Is Negative-Skew Insurance, Profitable Only Above Impact]], and [[Trend-Following and Market-Maker Panic Amplify Price Moves]] all depend on it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "latent-liquidity",
+      "name": "Latent vs Revealed Liquidity",
+      "path": "concepts/Latent vs Revealed Liquidity.md",
+      "note_sha256": "825df8839d67703e9d3a8927fd40d72bd1e0796886645bee60a31e90d8c1c202",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Latent vs Revealed Liquidity through source-specific properties and notation: Latent liquidity is the full volume of trading intentions participants would execute at or near the current price; revealed liquidity is the much smaller volume actually posted as limit orders in the LOB. Because displaying full intentions leaks information and invites adverse impact, providers and large traders keep most of their flow latent, revealing it…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The latent/revealed gap forces anyone with a large intention to fragment it into child orders executed slowly (VWAP/TWAP/Almgren-Chriss), so the instantaneous price reflects only a small slice of true supply and demand. The book's meso-scale theory models latent liquidity as a diffusion field of intentions around the price: clearing frequently thins it locally, and in the continuous limit it becomes V-shaped and lin…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The thin-best-quote example is correctly bound to unit-010, but the V-shaped latent-book anchor points to unit-018 (Chapter 7 queue imbalance). The named From Linear to Square-Root Impact section is in unit-034 (Chapter 18), not unit-018."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Adverse Selection — Latent liquidity is the behavioural response (concealment) to the risk of being picked off. Adverse selection is the informational cause; latent liquidity is the quantity that gets hidden as a consequence. Metaorder and Order-Splitting — Latent liquidity is the pool of concealed intentions. A metaorder is one specific large intention carved out of that pool and executed as a sequence of child orders."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Latent liquidity underpins the meso-scale theory and the fragility of prices; [[Most Liquidity Is Latent, So Large Trades Must Be Fragmented]], [[Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact]], and [[Instantaneous Prices Are Fragile Benchmarks for Large Portfolios]] all decode it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "metaorder",
+      "name": "Metaorder and Order-Splitting",
+      "path": "concepts/Metaorder and Order-Splitting.md",
+      "note_sha256": "827cbca26cbabef2db6ca2acd1ef2e2bc4ce52df2a7fb170ad9ad2a58436cb37",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Metaorder and Order-Splitting through source-specific properties and notation: A metaorder is a single large trading intention (e.g. buying 1% of a company's market cap) that an investor breaks into many small child orders executed incrementally over minutes to days. Standard execution strategies include VWAP (targeting the volume-weighted average price), TWAP (time-weighted), and the Almgren-Chriss schedule that optimises against a t…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Splitting is forced by the thinness of revealed liquidity and by information leakage: executing the whole metaorder at once would move the price severely and signal the intention to the market. Because a single investor's children share the same sign, order-splitting is the primary empirical cause of long-memory autocorrelations in the market-order sign series, even though the returns themselves remain unpredictable…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Order-splitting as the source of long-memory signs (unit-022-v1-10.md; 10, on liquidity rationing and order-splitting); Execution strategies fragment large trades (unit-038-v1-21.md; 21, on the optimal scheduling problem)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Latent vs Revealed Liquidity — A metaorder is a specific large intention being executed. Latent liquidity is the whole concealed pool; a metaorder is the part of it currently being revealed through child orders. Square-Root Law of Impact — The metaorder is the object whose impact is measured. The square-root law is the empirical scaling of that impact with size, not the metaorder itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Metaorders are the meso-scale object whose impact defines the square-root law and whose execution is the practical payoff of impact theory; [[Order-Flow Signs Have Long Memory from Order-Splitting]], [[Metaorder Impact Follows the Universal Square-Root Law]], and [[Optimal Execution Schedules Trades Against Transient Impact]] decode it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "price-impact",
+      "name": "Price Impact",
+      "path": "concepts/Price Impact.md",
+      "note_sha256": "40ac8779eed4885ecb93559651cb28f522d7d0176efecea75cf8a69078b29163",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 0,
+          "rationale": "The prose says the conditional expectation E[m(t+infinity)-m(t) | epsilon] is positive for both buy and sell trades. A sell-conditioned move is negative; the positive scalar impact requires sign adjustment, such as E[epsilon_t (m(t+tau)-m(t))], or separate buy/sell definitions."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Impact is what compensates liquidity providers for adverse selection: the mid-price moves adversely by $\\mathcal{I}$ after a trade, so a provider earns the spread only if $s/2>\\mathcal{I}$. Because order-flow signs are autocorrelated, impact cannot be constant and permanent (else prices would be predictable); it must be transient and history-dependent, a relation encoded precisely by the propagator kernel. At the me…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Impact compensates adverse selection (unit-010-v1-1.md; 1, on price impact); Reaction vs prediction decomposition (unit-024-v1-11.md; 11, on observed impact, reaction impact and prediction impact)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Adverse Selection — Impact is the observable price response to trades. Adverse selection is the informational mechanism that causes impact to exist; impact is the measured effect. Volatility — Impact is the directional, sign-dependent response. Volatility is the undirected dispersion; impact contributes to volatility because signed trades move the price."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Impact is the single most important concept in the book; [[Observed Impact Decomposes into Reaction and Prediction Components]], [[Impact Must Be Transient and History-Dependent to Keep Prices Diffusive]], [[Metaorder Impact Follows the Universal Square-Root Law]], and [[Impact Is the Transmission Belt for Destabilising Feedback Loops]] all decode facets of it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "square-root-law",
+      "name": "Square-Root Law of Impact",
+      "path": "concepts/Square-Root Law of Impact.md",
+      "note_sha256": "96ead16a7b0d29ac9ea367829a2aa2905a1023cc6ed4754fe2eee8c40ca8487b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Square-Root Law of Impact through source-specific properties and notation: The square-root law states that the immediate impact of a metaorder of size $Q$ in a market with daily volume $V$ and volatility $\\sigma$ scales as $\\Delta p \\approx \\sigma\\sqrt{Q/V}$, independent (up to a prefactor) of the asset, decade, and whether the metaorder is informed. The participation rate and the time to execute enter only weakly."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The law is the meso-scale signature that the latent-liquidity theory explains: when local latent liquidity is linear (a V-shaped book), executing $Q$ depletes an ever-thinner layer of providers, so the marginal price moves as the square root of the cumulative volume. It is the empirical input to optimal execution (cost scales as $Q^{3/2}$) and to the fragility of prices (a 1% position in a 2%-vol stock should be hai…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Universal fit across markets (unit-025-v1-12.md; 12, on the square-root law); Micro-foundation from latent liquidity (unit-035-v1-19.md; 19, on square-root impact of metaorders)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Propagator Model — The square-root law describes the immediate, peak impact of a metaorder as a function of size. The propagator describes the time-decay of single-trade impact, not the size-scaling of a whole metaorder. Price Impact — The square-root law is the specific functional form of metaorder impact. Price impact is the general phenomenon; the square-root law is its universal meso-scale scaling."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: The square-root law is the flagship meso-scale result; [[Metaorder Impact Follows the Universal Square-Root Law]], [[Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact]], and [[Instantaneous Prices Are Fragile Benchmarks for Large Portfolios]] decode and apply it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "propagator-model",
+      "name": "Propagator Model",
+      "path": "concepts/Propagator Model.md",
+      "note_sha256": "a843f3da34083cec7377b00a17b20b217731813b81b31c4eb8be8fc59be56576",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Propagator Model through source-specific properties and notation: In the propagator model the mid-price is written as a convolution of the trade-sign process with a deterministic, time-decaying kernel $G$: $m_t = m_0 + \\sum_{t'<t} G(t-t')\\,\\varepsilon_{t'} + \\eta_t$, where $\\eta_t$ is noise. The kernel $G(\\ell)$ is the impact of a trade at lag $\\ell$."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Diffusivity of prices fixes the scaling of $G$: because signs are long-memory autocorrelated with exponent $\\gamma$, the kernel must decay as a power law $G(\\ell)\\sim \\ell^{-\\beta}$ with $2\\beta+\\gamma=1$ for the price variogram to be linear (Bachelier's first law). This slow decay is the market's long-range resilience. $G$ can be fitted empirically from the sign correlator $C$ and the response function $R$ via a li…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Fitting G from C and R (unit-027-v1-13.md; 13, on a simple propagator model); Power-law decay for long-memory signs (unit-027-v1-13.md; 13, on a model of transient impact and long-range resilience)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: History-Dependent Impact — The propagator is the explicit linear kernel representation of transient impact. History-dependent impact is the equivalent description in which each trade's impact depends on the past sign sequence; they are dual views of the same mechanism. Square-Root Law of Impact — The propagator describes single-trade impact decay over time. The square-root law describes the peak impact of a whole metaorder as a function of its size."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: The propagator is the canonical linear model reconciling predictable signs with unpredictable prices; [[The Propagator Kernel Decays as a Power Law (Long-Range Resilience)]], [[Generalised Propagators Extend Impact to All LOB Events and Cross-Asset]], and [[Optimal Execution Schedules Trades Against Transient Impact]] decode it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "history-dependent-impact",
+      "name": "History-Dependent Impact",
+      "path": "concepts/History-Dependent Impact.md",
+      "note_sha256": "83812bbb29b42cc8950ecf3ba9032f301c255863b5e4d4e1d66ed1af073f0e64",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines History-Dependent Impact through source-specific properties and notation: History-dependent impact is the empirical and theoretical principle that the impact of a trade depends on the sequence of previous trade signs: a buy that follows a run of buys impacts the price less than a buy that follows a sell, because the market has already partly priced in the continued pressure."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: This dependence is exactly what is needed to keep prices diffusive in the face of long-memory sign autocorrelations. If each trade imparted a fixed permanent impact, autocorrelated buys would make prices super-diffusive and predictable; by letting impact depend on the recent sign history, the accumulated pressure is offset and the residual price move is a martingale. The transient propagator and the explicit DAR his…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Diffusivity requires history dependence (unit-024-v1-11.md; 11, on order-flow imbalance and aggregate impact); DAR equivalence to the propagator (unit-027-v1-13.md; 13, on history-dependent impact models)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Propagator Model — History-dependent impact frames the mechanism as depending on the sign sequence. The propagator frames the same mechanism as a time-decaying kernel; the two are dual descriptions. Price Impact — History-dependence is the specific structure of impact in time. Price impact is the general phenomenon; history-dependence is the property that makes it consistent with efficiency."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: History-dependent impact is the mechanism of efficiency; [[Impact Must Be Transient and History-Dependent to Keep Prices Diffusive]] decodes it and it underlies [[The Propagator Kernel Decays as a Power Law (Long-Range Resilience)]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "stylised-facts-returns",
+      "name": "Stylised Facts of Returns",
+      "path": "concepts/Stylised Facts of Returns.md",
+      "note_sha256": "3844281297983bd439fdfe95ce7eae31fdaeb8f465c0602be531b2c3e0cee2fe",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Stylised Facts of Returns through source-specific properties and notation: The stylised facts of returns are the empirical regularities that any market model must reproduce: (i) returns are close to martingales (linearly unpredictable), with near-flat volatility signature plots from seconds to months; (ii) the unconditional return density has fat tails decaying as a power law with exponent $\\mu\\approx 3$, well fit by a Student-t;…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: These facts are both the target of explanation and the criterion for rejecting models. The near-flat signature plot means long-term volatility is already set at the highest frequencies; the fat tails mean Gaussian models grossly underestimate extreme moves ($>10\\sigma$ events are $\\sim10^{-23}$ under Gaussian but $\\sim4\\times10^{-4}$ under Student-t with $\\mu=3$); the long memory of volatility slows CLT convergence…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Power-law tails with exponent ~3 (unit-011-v1-2.md; 2, on heavy tails); Long-memory volatility clustering (unit-011-v1-2.md; 2, on volatility clustering)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Volatility Signature Plot — The stylised facts are the full set of regularities (tails, clustering, martingale). The signature plot is one diagnostic tool for one of them (the martingale property). Endogeneity and Statistical Efficiency — The stylised facts are the empirical phenomena to be explained. Endogeneity is the proposed explanation (self-referential dynamics) for why those facts hold."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: The stylised facts are the empirical bedrock; [[Prices Are Martingales with Flat Volatility Signature Plots]], [[Returns Have Fat Tails and Cluster in Time with Long Memory]], and [[Most Market Activity Is Endogenous, Not News-Driven]] decode them and the rest of the book explains them bottom-up."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "volatility-signature-plot",
+      "name": "Volatility Signature Plot",
+      "path": "concepts/Volatility Signature Plot.md",
+      "note_sha256": "44fe661827c6b74ca0dacb97cc482fcdf537d9a6c7958429135b80297b2ddd43",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 0,
+          "rationale": "The note calls sigma(tau) the raw standard deviation of tau-lag price changes, yet then says it is flat under V(tau) proportional to tau. Raw standard deviation scales as sqrt(tau); the flat diagnostic is normalized per-unit-time volatility, sqrt(V(tau)/tau), or an equivalent annualized measure."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The shape diagnoses the price process: a flat plot means statistical efficiency (no trend or mean reversion); an upward slope means positive return autocorrelation (trending); a downward slope means negative autocorrelation (mean reversion or microstructure/bid-ask bounce noise). Empirically, liquid assets show almost flat plots from ~1 second to ~1 month, dropping only ~20%, which means long-term volatility is esse…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: S&P500 E-mini flat signature (unit-011-v1-2.md; 2, on volatility signature plots for real price series); Signature slope from autocorrelation (unit-011-v1-2.md; 2, on correlated returns)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Stylised Facts of Returns — The signature plot is the diagnostic for the martingale property. The stylised facts are the whole set of regularities; the signature plot is the tool for one of them. Bachelier's first law — The signature plot is the empirical graph used to test the law. Bachelier's first law is the theoretical prediction $V(\\tau)\\propto\\tau$ that the plot tests."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: The signature plot is the key diagnostic for [[Prices Are Martingales with Flat Volatility Signature Plots]] and motivates the flat-volatility puzzle that endogenous feedback must resolve."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "hawkes-process",
+      "name": "Hawkes Process and Branching Ratio",
+      "path": "concepts/Hawkes Process and Branching Ratio.md",
+      "note_sha256": "f477d523f4052836c2ef342af78252810488262c4e16ffdd5ad8fd578e5c13e3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Hawkes Process and Branching Ratio through source-specific properties and notation: A (linear) Hawkes process is a point process whose intensity $\\lambda(t)=\\lambda_0+\\int_{-\\infty}^{t}\\phi(t-s)\\,dN_s$ is the sum of an exogenous baseline $\\lambda_0$ and a self-exciting kernel $\\phi$ convolved with the past events. The branching ratio $n=\\int_0^\\infty \\phi(\\tau)\\,d\\tau$ is the expected number of future events that a given event will trigger."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The branching ratio quantifies endogeneity: $n=0$ means all events are exogenous, $n\\to1$ means the system is critical with most events endogenously triggered. Non-parametric calibration on equity and FX data consistently finds $n$ close to 1, placing markets near a self-sustaining regime. Linear Hawkes under-reproduces fat tails and volatility clustering because, with IID marks, aggregated returns are nearly Gaussi…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Branching ratio near criticality (unit-021-v1-9.md; 9, on empirical calibration of hawkes processes); Linear Hawkes misses fat tails (unit-021-v1-9.md; 9, on generalised hawkes processes)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Stylised Facts of Returns — Hawkes processes model the temporal clustering of activity. The stylised facts concern the return distribution and its aggregation; Hawkes is a model of event-time clustering that must be augmented to reproduce them. Endogeneity and Statistical Efficiency — The branching ratio is the quantitative measure of endogeneity. Endogeneity is the qualitative phenomenon; the branching ratio is its scalar summary from a Hawkes fit."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Hawkes processes quantify the endogeneity central to [[Most Market Activity Is Endogenous, Not News-Driven]] and [[Activity Is Self-Exciting with a Branching Ratio Near Criticality]]; the quadratic extension underlies [[Quadratic Hawkes Processes Couple Returns Back Into Volatility]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "long-memory-order-flow",
+      "name": "Long-Range Persistence of Order Flow",
+      "path": "concepts/Long-Range Persistence of Order Flow.md",
+      "note_sha256": "5d06f88414d942066666b8b590be68b0b7225688ae95b06e51cfca29d937f109",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Long-Range Persistence of Order Flow through source-specific properties and notation: Long-range persistence of order flow is the empirical finding that the autocorrelation of market-order signs decays as a power law $C(\\ell)\\sim \\ell^{-\\gamma}$ with $\\gamma<1$, so the sign series has long memory and future signs are predictable over very long lags. The LMF/DAR(p) framework links the exponent $\\gamma$ to the exponent $\\delta$ of the metaorde…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Persistence is the central tension the impact theory resolves: signs are predictable, yet returns are not. The mechanism is that each metaorder's children share a sign, producing long-memory sign autocorrelations; transient, history-dependent impact then neutralises the predictability so prices stay diffusive. The sign autocorrelation exponent $\\gamma$ and the propagator decay exponent $\\beta$ are locked together by…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Power-law sign autocorrelations (unit-022-v1-10.md; 10, on empirical evidence); LMF exponent relation (unit-022-v1-10.md; 10, on mathematical models for persistent order flows)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Metaorder and Order-Splitting — Long-memory order flow is the aggregate statistical signature. Order-splitting is the behavioural cause at the level of individual metaorders; persistence is the aggregate effect. Stylised Facts of Returns — Persistence concerns the sign (direction) series of trades. The stylised facts concern the return (price-change) series, which is nearly uncorrelated despite the correlated signs."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Persistence sets up the central paradox of [[Order-Flow Signs Have Long Memory from Order-Splitting]] and constrains [[The Propagator Kernel Decays as a Power Law (Long-Range Resilience)]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "kyle-model",
+      "name": "Kyle Model and Kyle's Lambda",
+      "path": "concepts/Kyle Model and Kyle's Lambda.md",
+      "note_sha256": "bf043e976a3b56b3d89074930e55644cb5f3a3b3181cc80542401b034745158e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Kyle Model and Kyle's Lambda through source-specific properties and notation: The Kyle model has three agent classes: an informed trader with private information about the fundamental value, noise traders submitting random volume, and a market-maker who observes only the total order-flow imbalance, sets a single clearing price equal to the expected fundamental conditional on that imbalance, and earns zero expected profit. In the Gaus…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Kyle's lambda $\\lambda$ measures illiquidity: the larger $\\lambda$, the more a given volume moves the price and the costlier trading is. It decreases as the number (variance) of noise traders grows, because more noise dilutes the informed signal and lets the market-maker absorb the informed flow at a smaller price concession. In this sense a market needs uninformed participants to function smoothly. The model treats…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Both Kyle examples are assigned to unit-015, the Part III introduction, where Linear Impact and Discussion do not occur. The three-agent setup, Gaussian linear equilibrium, and noise-trader result are in unit-030 (Chapter 15)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Glosten-Milgrom and MRR Framework — Kyle models a single clearing price linear in total volume with continuous quantities. Glosten-Milgrom models discrete bid and ask quotes set to break even against a binary informed/uninformed signal. Adverse Selection — Kyle is the equilibrium formalisation of how volume impacts price via its informational content. Adverse selection is the underlying risk; Kyle is one equilibrium model that operationalises it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Kyle is the foundational equilibrium model of impact-as-adverse-selection; [[Kyle's Lambda Measures Illiquidity in a Linear Equilibrium]] decodes it and it is contrasted with the Glosten-Milgrom quote model in [[The Spread Is an Adverse-Selection Premium Setting Martingale Quotes]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "glosten-milgrom-mrr",
+      "name": "Glosten-Milgrom and MRR Framework",
+      "path": "concepts/Glosten-Milgrom and MRR Framework.md",
+      "note_sha256": "516a6e359525ef5e29f5b062e79d83deb7622d7a4394d6cfb365562e642df68b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Glosten-Milgrom and MRR Framework through source-specific properties and notation: The Glosten-Milgrom framework determines the bid and ask a market-maker must quote to break even against adverse selection: the ask (bid) equals the expected fundamental value conditional on the next trade being a buy (sell). Under these quotes, transactions occur at the a posteriori fair price and the price process is a martingale; the spread equals the in…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The break-even conditions close the ecology/impact loop: the spread is exactly the adverse-selection premium, and if the informed fraction is too high no finite spread breaks even and the market breaks down. The MRR realisation predicts that the volatility per trade is proportional to the spread (the Wyart et al. relation), which holds empirically to within a few percent, especially for large-tick stocks. This ties…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Both examples are assigned to unit-016 (Chapter 5 queue dynamics), which contains neither The Market-Maker's Problem nor Empirical Analysis of the MRR Model. Those anchors belong to unit-031 (Chapter 16), with later profitability context in unit-032."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Kyle Model and Kyle's Lambda — Glosten-Milgrom sets discrete bid/ask quotes against a binary informed signal. Kyle sets a single linear clearing price against continuous volume. Bid-Ask Spread — Glosten-Milgrom is the theory explaining why the spread takes the value it does. The spread is the observable quantity; Glosten-Milgrom is the equilibrium theory of its determination."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Glosten-Milgrom/MRR is the equilibrium core of the liquidity-provision branch; [[The Spread Is an Adverse-Selection Premium Setting Martingale Quotes]], [[Volatility per Trade Is Proportional to the Spread]], and [[Market-Making Is at Best Marginally Profitable]] decode it, and [[Naive Transaction Taxes Can Widen Spreads and Increase Volatility]] uses its spread-information link."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "santa-fe-model",
+      "name": "Santa Fe (Zero-Intelligence) Model",
+      "path": "concepts/Santa Fe (Zero-Intelligence) Model.md",
+      "note_sha256": "62bfe1eb4666d20b8e4412d0a3781e61f5c9550946c09b792aecea2658fb702b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Santa Fe (Zero-Intelligence) Model through source-specific properties and notation: The Santa Fe model is a zero-intelligence LOB model in which limit-order arrivals, per-order cancellations, and market-order arrivals follow mutually independent Poisson processes whose rates do not depend on the state of the book. Despite this strategic simplicity, the model has a rich mean-field/diffusive continuum limit that can be analysed analytically."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: The model is a diagnostic: it reproduces the mean bid-ask spread, the spread distribution, and the mean volume profile near the best quotes, showing that some regularities follow from the queueing structure alone. But it grossly underestimates large-tick volatility and yields an impact below the half-spread, implying risk-free market-making absent in reality. These failures isolate the missing ingredient: strategic,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Spread and volume profile reproduced (unit-019-v1-8.md; 8, on model simulations); Impact and volatility missed (unit-019-v1-8.md; 8, on conclusion: weaknesses of the santa fe model)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Queue Dynamics and Imbalance — The Santa Fe model is the full, multi-queue zero-intelligence benchmark. Queue dynamics is the analytic study of individual queues; Santa Fe extends it to the whole book with state-independent rates. Price Impact — Santa Fe is the model whose impact failure proves strategic feedback is needed. Price impact is the real phenomenon the model fails to reproduce."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Santa Fe is the negative result that motivates the impact and latent-liquidity theory; [[The Zero-Intelligence Santa Fe Model Reproduces Some Stylised Facts But Not Impact or Volatility]] decodes it and its failure is resolved by [[Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "queue-dynamics-imbalance",
+      "name": "Queue Dynamics and Imbalance",
+      "path": "concepts/Queue Dynamics and Imbalance.md",
+      "note_sha256": "437b2c40312730a32a650ceb88e0eb94a4e956f7107c5c4be374e12ab7b40f70",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Queue Dynamics and Imbalance through source-specific properties and notation: Queue dynamics models each price level's standing volume as a queue that grows with limit-order arrivals and shrinks with cancellations and (at the best) market orders. For large-tick stocks, whose spread is locked to one tick, the imbalance $I=(V_b-V_a)/(V_b+V_a)$ between the best bid and ask queues is a strong predictor of the direction of the next price…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Because price changes for large-tick stocks reduce to which best queue empties first, the queue race is the short-horizon engine of price formation. Birth-death (Poisson) models give analytically tractable queue dynamics with broad first-passage times only in the near-critical regime; a constant per-order cancellation rate yields a stationary CIR-like queue with Poisson depletions, and the continuous limit is a Fokk…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses concrete, explanatory source anchors rather than topic-only citations: Imbalance predicts next move (unit-018-v1-7.md; 7, on empirical results); CIR stationary queue (unit-016-v1-5.md; 5, on a more complex model: linear cancellation rate)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Limit Order Book (LOB) — Queue dynamics is the time-evolution of the LOB's volumes. The LOB is the static structure and rules; queue dynamics is the dynamical modelling layer on top. Santa Fe (Zero-Intelligence) Model — Queue dynamics is the analytic study of individual queues. Santa Fe is the full-book zero-intelligence benchmark built from such queues."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Queue dynamics is the micro-scale foundation of price changes; [[Queues Obey Birth-Death Dynamics with Broad Depletion Times]] and [[Queue Imbalance Predicts the Next Price Direction]] decode it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "endogeneity-statistical-efficiency",
+      "name": "Endogeneity and Statistical Efficiency",
+      "path": "concepts/Endogeneity and Statistical Efficiency.md",
+      "note_sha256": "2fedfb85e3524be6fd5e56e8af877e7001f001f77c89e8e22b53009b3084adf6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Endogeneity and Statistical Efficiency through source-specific properties and notation: Endogeneity is the property that the lion's share of market activity and volatility is generated by past activity and order flow rather than by exogenous news. Statistical efficiency means prices are linearly unpredictable (a martingale, flat signature plot); fundamental efficiency means prices stay close to fundamental value. The book's thesis is that real…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept's mechanism in the book's market model: Endogeneity is quantified by the Hawkes branching ratio near 1 and by the excess of jumps and trades over news frequency. Statistical efficiency without fundamental efficiency arises because arbitrage and execution algorithms iron out every detectable pattern (enforcing unpredictability) while impact makes arbitrage self-defeating and fundamentals are a weak, slow anchor, so prices can stray far from value. The deco…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The jumps-without-news example is correctly tied to unit-011, but the statistical-versus-fundamental-efficiency example is assigned to unit-020, the Part IV introduction. A Self-Referential Model for Prices is in unit-036 (Chapter 20)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the nearest source concepts in both positive and negative terms: Stylised Facts of Returns — Endogeneity is the proposed explanation of the stylised facts. The stylised facts are the empirical phenomena; endogeneity is the mechanism claimed to generate them. Price Impact — Endogeneity is the self-referential loop property of the system. Price impact is the per-trade mechanism through which the loop is transmitted."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument graph and names the claims that depend on it: Endogeneity/statistical-efficiency is the interpretive spine of the whole book; [[Most Market Activity Is Endogenous, Not News-Driven]], [[Prices Can Be Statistically Efficient Without Being Fundamentally Efficient]], [[Self-Referential Order-Flow Models Explain Excess Volatility]], and the root [[Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact]] all decode it."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact",
+      "path": "threads/Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact.md",
+      "note_sha256": "b6ce766981dcf7a7a6b566b10fb80f234b052aa40a8cf94e576af047afa1bc75",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What single idea organises the whole of market microstructure, and how does it re-orient the study of financial markets?\", with the source-specific claim: Price formation is an endogenous, bottom-up process in which trades exert transient price impact that acts as the transmission belt for feedback loops, so that markets are statistically efficient (linearly unpredictable) without being fundamentally efficient (close to fundamental value)."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 4-move chain for the root role: premise \"Bottom-up price formation\": The preface defines [[Price Impact|market microstructure]] as the field that treats [[Endogeneity and Statistical Efficiency|price formation]] not as an i…; mechanism \"Impact transmits flow into prices\": Chapter 1 shows trades mechanically move the mid-price through [[Price Impact|price impact]], so that buy pressure raises prices and sell pressure lowers…; evidence \"Endogenous activity dominates\": Chapter 2 reports that price jumps and trade frequency vastly exceed news frequency and that feedback models attribute at least 80% of variance to [[Endog…; inference \"Statistical without fundamental efficiency\": Chapter 20 concludes that because impact makes arbitrage self-defeating, prices can be [[Endogeneity and St…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "All individual anchor files are plausible, but the canonical source_chapters/frontmatter list [7,11,36,39] omits unit-010 for the Chapter 1 impact move and unit-025 for the square-root-law case, so the declared source-unit coverage is incomplete."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The relative weight of fundamental versus order-flow drivers is not settled; some exogenous news does move prices, and the claim is about the dominant share at short to medium horizons, not about total dominance."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Adopting the bottom-up view redirects research from fundamental valuation toward order-flow dynamics, impact, and feedback, and it underwrites the practical chapters on execution and stability."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Markets Are Continuous-Time Double Auctions Sustained by Liquidity Providers (evidence) — Establishes the LOB mechanism inside which impact acts.; Most Market Activity Is Endogenous, Not News-Driven (evidence) — Provides the empirical case that endogeneity dominates.; Observed Impact Decomposes into Reaction and Prediction Components (evidence) — Defines impact, the central transmission mechanism.; Impact Is the Transmission Belt for Destabilising Feedback Loops (qualification) — Shows impact is also the systemic-risk channel.; Prices Can Be Statistically Efficient Without Being Fundamentally Efficient (elaboration) — Resolves the efficiency puzzles via the bottom-up view."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Markets Are Continuous-Time Double Auctions Sustained by Liquidity Providers",
+      "path": "threads/Markets Are Continuous-Time Double Auctions Sustained by Liquidity Providers.md",
+      "note_sha256": "c06c2f89af178bb07c7267fcc1334b1c2c01c22426c8d73accddee7a7f6fd0a8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What is the actual organisation of modern markets, and who plays the liquidity game?\", with the source-specific claim: Modern liquid markets are electronic continuous-time double auctions implemented as limit order books, in which undesignated liquidity providers post binding quotes and liquidity takers transact against them, removing the need for a Walrasian auctioneer or designated market-maker."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"From Walrasian auctions to electronic LOBs\": Chapter 1 traces the evolution from [[Limit Order Book (LOB)|Walrasian auctions]] and designated market-makers to the electronic, continuous-time double a…; mechanism \"Providers and takers\": In modern markets anyone can act as a liquidity provider by posting [[Bid-Ask Spread|binding quotes]] or as a liquidity taker by sending market orders, ma…; implication \"An ever-moving equilibrium\": Because [[Latent vs Revealed Liquidity|most liquidity is latent]] and trades are fragmented, the instantaneous equilibrium price is an ever-moving target…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-010-v1-1.md / The Rules of Trading; unit-010-v1-1.md / Liquidity Providers: The Modern-Day Market-Makers; unit-010-v1-1.md / The Liquidity Game; unit-010-v1-1.md / Market-Makers and explains the concrete case(s): Retail FX as public price discovery — The retail FX market, where publicly displayed buy/sell prices signal a sensible value to the whole market, illustrates how posted quotes coordinate participants."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The boundary between providers and takers is blurred, since providers sometimes take and takers sometimes provide."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: This ecology is the stage on which adverse selection, impact, and feedback play out, motivating the spread and market-making analyses of Part VII."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The LOB Is a Queuing System Governed by Priority Rules (elaboration) — Details the mechanism this thread assumes.; Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity (elaboration) — Explains why spreads persist in this ecology.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — This branch supports the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity",
+      "path": "threads/Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity.md",
+      "note_sha256": "fc3c1ba2533ab4ab87b2f0b26f9013ce336252b9946100893ee130bdf28abd94",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Why is the bid-ask spread non-zero even in fiercely competitive markets, and why is on-book liquidity so thin?\", with the source-specific claim: Because liquidity providers post binding quotes that can be picked off by better-informed traders, adverse selection forces a non-zero bid-ask spread and keeps the volume revealed in the LOB a tiny fraction of daily traded volume."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Binding quotes are pickable\": Because providers must honour their [[Bid-Ask Spread|quotes]], informed traders can pick them off, exposing providers to [[Adverse Selection|adverse selec…; mechanism \"Spread as compensation\": To compensate, providers charge a non-zero spread and offer only small quantities, keeping revealed [[Latent vs Revealed Liquidity|liquidity]] a tiny frac…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-010-v1-1.md / Adverse Selection; unit-010-v1-1.md / The Risks of Market-Making and explains the concrete case(s): Insider selling into stale quotes — The insider example, who knows a firm's value will drop and sells into stale $54.50 bids, shows how binding quotes accumulate a losing inventory."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "The qualification says a perfectly competitive, fully informed market may have no break-even spread. The source's breakdown condition is asymmetric information: liquidity takers are too informed relative to providers. Full common information would remove, not maximize, adverse-selection risk."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Adverse selection motivates the equilibrium spread models of [[The Spread Is an Adverse-Selection Premium Setting Martingale Quotes]] and [[Kyle's Lambda Measures Illiquidity in a Linear Equilibrium]]."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The Spread Is an Adverse-Selection Premium Setting Martingale Quotes (elaboration) — Formalises the spread as an adverse-selection premium.; Market-Making Is Negative-Skew Insurance, Profitable Only Above Impact (elaboration) — Quantifies the break-even condition.; Markets Are Continuous-Time Double Auctions Sustained by Liquidity Providers (prerequisite) — This elaborates the ecology branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Most Liquidity Is Latent, So Large Trades Must Be Fragmented",
+      "path": "threads/Most Liquidity Is Latent, So Large Trades Must Be Fragmented.md",
+      "note_sha256": "04808e2c929d9cc1fe6ff81fea912b04cbb44e038b4145935dc3a12b612b52bf",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"If liquidity is thin, how do large trades ever get executed, and what does that imply about equilibrium prices?\", with the source-specific claim: Most trading intentions are kept latent to avoid impact and information leakage, so large trades must be fragmented into child orders executed incrementally; the equilibrium price is therefore an ever-moving, elusive target rather than an instantaneous balance of supply and demand."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Revealed liquidity is tiny\": Best-quote volume is about $10^{-4}$ of market cap while daily turnover is about 0.5%, so the [[Latent vs Revealed Liquidity|revealed liquidity]] is a sma…; mechanism \"Fragmentation hides intentions\": Large intentions are split into [[Metaorder and Order-Splitting|child orders]] (VWAP/TWAP/Almgren-Chriss) to avoid impact and information leakage, so only…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-010-v1-1.md / The Liquidity Game and explains the concrete case(s): Buying 1% of PCLN — Buying 1% of PCLN would require 100-1000 individual trades over several days, illustrating the scale of fragmentation forced by thin liquidity."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The line that a notional fundamental anchor may reassert at very long horizons only weakly limits the note's actual claim about hidden liquidity and fragmentation; it does not state when liquidity is revealed, when splitting is unnecessary, or when the fragmentation mechanism breaks down."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Instantaneous equilibrium is not meaningful; this motivates the latent-liquidity theory of [[Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact]]."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Metaorder Impact Follows the Universal Square-Root Law (elaboration) — Quantifies the impact of fragmented metaorders.; Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (elaboration) — Models the latent pool this thread identifies.; Markets Are Continuous-Time Double Auctions Sustained by Liquidity Providers (prerequisite) — This elaborates the ecology branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Market-Making Is Negative-Skew Insurance, Profitable Only Above Impact",
+      "path": "threads/Market-Making Is Negative-Skew Insurance, Profitable Only Above Impact.md",
+      "note_sha256": "8b784f733a8505ac164f82f711fa0a67b55d4d3c74ac5e011f20f8ae07aa7100",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"When is market-making profitable, and what is the shape of its risk?\", with the source-specific claim: Market-making is akin to selling insurance: profitable on average but with a negatively skewed P&L, and it is only profitable when the spread earned exceeds the mean adverse price impact of the trades."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Round-trips earn the spread\": A provider buying at the bid and selling at the ask earns [[Bid-Ask Spread|$s$]] per round-trip, seemingly riskless.; mechanism \"Impact offsets the spread\": Because a fraction of trades are informed, the mid-price moves adversely by a mean impact $\\mathcal{I}$, so net profit per trade is $s/2-\\mathcal{I}$ and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-010-v1-1.md / The Risks of Market-Making; unit-010-v1-1.md / Price Impact; unit-010-v1-1.md / Skewness and explains the concrete case(s): Negative-skew P&L distributions — The empirical round-trip P&L distributions for PCLN and INTC show strong negative skewness, the signature of rare informed trades dominating the average."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The simplified break-even condition neglects fees, inventory risk, and queue-wait effects developed in Chapter 17."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: This break-even logic is formalised in the Glosten-Milgrom spread model and explains why liquidity vanishes when adverse selection spikes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Market-Making Is at Best Marginally Profitable (elaboration) — Extends this to realised profitability in modern markets.; The Spread Is an Adverse-Selection Premium Setting Martingale Quotes (elaboration) — Formalises the break-even condition.; Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity (prerequisite) — Provides the adverse-selection cause."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Market-Making Is at Best Marginally Profitable",
+      "path": "threads/Market-Making Is at Best Marginally Profitable.md",
+      "note_sha256": "6646a32c5754effabb8fba61596c17d7c42f3f43c8bdcd251383277b723c55d2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Is market-making actually profitable in modern competitive electronic markets?\", with the source-specific claim: In modern electronic markets, fierce competition drives spreads to levels where market-making is at best marginally profitable, and the diversification benefit of many providers vanishes precisely when risk spikes, because all providers react similarly to risk indicators."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the leaf role: mechanism \"Martingale fair-price condition\": For small-tick stocks the martingale condition equates expected bid and ask execution prices, so [[Price Impact|impact]] and fees offset the [[Bid-Ask Spr…; evidence \"Providers withdraw together\": Empirically, new-style providers all cancel together when short-term volatility spikes, removing the apparent diversification benefit exactly when it is n…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-032-v1-17.md / An Infinitesimal Market-Maker; unit-039-v1-22.md / Market-Maker Panic; unit-032-v1-17.md / Large-Tick Stocks and explains the concrete case(s): Large-tick queue-waiting — For large-tick stocks, bid-ask bounce and long queue waits make market-making non-obvious and often negative after costs."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Some providers run proprietary short-term signals that can add alpha, blurring the pure market-making label."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Marginal profitability explains why spreads have collapsed to a few basis points and why liquidity is fragile under stress."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Market-Making Is Negative-Skew Insurance, Profitable Only Above Impact (prerequisite) — Provides the break-even condition this refines.; Trend-Following and Market-Maker Panic Amplify Price Moves (elaboration) — Explains the correlated withdrawal of providers."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Kyle's Lambda Measures Illiquidity in a Linear Equilibrium",
+      "path": "threads/Kyle's Lambda Measures Illiquidity in a Linear Equilibrium.md",
+      "note_sha256": "53bd53d054fe019e2937b069ad962b25afab01289172b7cf30981cd884505103",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"In a market with informed and noise traders, how is the clearing price set and what does its slope measure?\", with the source-specific claim: In the Kyle model, a break-even market-maker sets price as a linear function of total order-flow imbalance; in the Gaussian equilibrium impact is linear in the informed volume with slope Kyle's lambda, which measures illiquidity and decreases as the number of noise traders grows."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the leaf role: premise \"Three agent classes\": The [[Kyle Model and Kyle's Lambda|Kyle model]] has an informed trader, noise traders, and a break-even market-maker who observes only total order-flow im…; mechanism \"Linear Gaussian equilibrium\": In the Gaussian equilibrium the price is linear in the imbalance, $p=\\bar p+\\lambda\\Delta V$, where [[Kyle Model and Kyle's Lambda|Kyle's lambda]] $\\lambd…; implication \"Noise traders provide liquidity\": The larger the number of noise traders, the more [[Adverse Selection|liquidity]] and the lower $\\lambda$, so a market needs uninformed participants to fun…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-030-v1-15.md / Model Set-Up; unit-030-v1-15.md / Linear Impact; unit-030-v1-15.md / Discussion and explains the concrete case(s): Kyle's lambda as illiquidity — Kyle's lambda $\\lambda$ is the canonical scalar measure of illiquidity: the price move per unit of net volume."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Real distributions are fat-tailed, not Gaussian; the linear equilibrium is an idealisation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Kyle formalises impact as the equilibrium response to the informational content of volume, the equilibrium counterpart of the propagator."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The Spread Is an Adverse-Selection Premium Setting Martingale Quotes (counterpoint) — The quote-based equilibrium counterpart.; Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity (prerequisite) — Provides the adverse-selection cause this formalises.; Observed Impact Decomposes into Reaction and Prediction Components (application) — Frames the impact Kyle formalises."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "The Spread Is an Adverse-Selection Premium Setting Martingale Quotes",
+      "path": "threads/The Spread Is an Adverse-Selection Premium Setting Martingale Quotes.md",
+      "note_sha256": "3b9ecff2810e9028ade34727793b55c4bc0984fd520ed589491f277ad5af63ba",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How does a competitive market-maker set bid and ask quotes to survive adverse selection?\", with the source-specific claim: In the Glosten-Milgrom framework, market-makers set bid and ask quotes to break even against adverse selection, so transactions occur at the a posteriori fair price, the price process is a martingale, and the spread is precisely the adverse-selection premium; when liquidity takers are too informed no break-even spread exists and the market breaks down."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the leaf role: premise \"Break-even quotes\": In the [[Glosten-Milgrom and MRR Framework|Glosten-Milgrom framework]] the ask (bid) equals the expected fundamental conditional on a buy (sell), so trans…; mechanism \"Martingale prices and spread premium\": These quotes make the price process a [[Bid-Ask Spread|martingale]] and set the spread equal to the informational content of a trade, the adverse-selectio…; objection \"Market breakdown when too informed\": When liquidity takers are too informed, no finite spread breaks even and the market breaks down, the formal version of liquidity vanishing in crises (see…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Every canonical point and concrete anchor is assigned to unit-016 (Chapter 5 queue dynamics), where The Market-Maker's Problem does not exist. The Glosten-Milgrom break-even quotes and breakdown threshold are in unit-031 (Chapter 16)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The model assumes a single periodic fundamental value and neglects inventory and processing costs."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: This equilibrium closes the ecology/impact loop and yields the MRR propagator and the spread-volatility relation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Volatility per Trade Is Proportional to the Spread (application) — The MRR realisation of this framework.; Kyle's Lambda Measures Illiquidity in a Linear Equilibrium (counterpoint) — The volume-based equilibrium counterpart.; Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity (prerequisite) — Provides the cause this formalises.; Market-Making Is Negative-Skew Insurance, Profitable Only Above Impact (evidence) — Uses this break-even condition."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Volatility per Trade Is Proportional to the Spread",
+      "path": "threads/Volatility per Trade Is Proportional to the Spread.md",
+      "note_sha256": "9686d01e11efc8f4499ec244a22f336ee2b7b23acbbe610c34c49fa789d8d5a4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Is there a quantitative link between the bid-ask spread and the volatility per trade?\", with the source-specific claim: The MRR realisation of Glosten-Milgrom is a lag-1 propagator whose empirical predictions agree with data, most notably that the volatility per trade is proportional to the bid-ask spread (the Wyart et al. relation)."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The note asserts the spread-volatility result after naming MRR as a lag-1 propagator, but it omits the intermediate MRR relation involving sign autocorrelation and the news term. The unsupported 'within a few percent' phrasing further overstates the empirical fit."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "All canonical MRR anchors point to unit-016 (Chapter 5), whose named sections do not exist; they belong to unit-031 (Chapter 16). In addition, Figure 16.5 is a TSLA one-hour time-series cross-section, not the cross-stock comparison claimed by the rendered caption."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The relation is tightest for large-tick stocks and acquires corrections for small-tick assets."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The spread-volatility link ties ecology, impact, and risk together and underlies the regulatory argument that widening spreads may raise volatility."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The Spread Is an Adverse-Selection Premium Setting Martingale Quotes (prerequisite) — The framework this realises.; Naive Transaction Taxes Can Widen Spreads and Increase Volatility (application) — Uses this relation for the FTT argument.; Adverse Selection Forces Non-Zero Spreads and Thin Revealed Liquidity (prerequisite) — Provides the cause."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Prices Are Martingales with Flat Volatility Signature Plots",
+      "path": "threads/Prices Are Martingales with Flat Volatility Signature Plots.md",
+      "note_sha256": "3cf7322b974e4f6dcda8b2f527eb933b6ee715c859668aca2f4e71931508806b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Are prices predictable, and what does the volatility signature plot reveal about efficiency?\", with the source-specific claim: Prices are close to martingales: the best estimate of the future price is the current price, empirically verified by near-flat volatility signature plots from seconds to months, so long-term volatility is already set at the highest frequencies."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Bachelier's martingale argument\": Because at each instant bullish and bearish opinions balance, future [[Stylised Facts of Returns|price changes]] are unpredictable; the best estimate of t…; mechanism \"Bachelier's first law\": The variogram $V(\\tau)=\\mathbb{E}[(p_{t+\\tau}-p_t)^2]$ grows linearly with $\\tau$, so the [[Volatility Signature Plot|signature plot]] is flat for an unco…; evidence \"Empirically near-flat signature\": For the S&P500 E-mini the signature plot is almost flat from 1 second to 20 days, dropping only ~20%, so long-term volatility is set at the highest freque…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-011-v1-2.md / The Random Walk Model; unit-011-v1-2.md / Bachelier's First Law; unit-011-v1-2.md / Volatility Signature Plots for Real Price Series and explains the concrete case(s): S&P500 E-mini signature plot — The near-flat signature plot of the S&P500 E-mini, one of the most liquid contracts, is the flagship empirical evidence for the martingale property."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: There is slight mean reversion (a small downward slope) and some weak short-term predictability from microstructure signals."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Flatness means micro-scale phenomena contribute to long-term volatility, justifying the whole bottom-up programme and motivating the flat-volatility puzzle."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Order-Flow Signs Have Long Memory from Order-Splitting (qualification) — Shows signs are predictable even though returns are not.; Prices Can Be Statistically Efficient Without Being Fundamentally Efficient (elaboration) — Distinguishes statistical from fundamental efficiency.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Supports the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Returns Have Fat Tails and Cluster in Time with Long Memory",
+      "path": "threads/Returns Have Fat Tails and Cluster in Time with Long Memory.md",
+      "note_sha256": "506afcfd0635314fbdf37bf58eab0eeee2628c6264699937758b144b9ca840d4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"If returns are near-martingales, why are they still fat-tailed and clustered weeks later?\", with the source-specific claim: Returns have fat, power-law tails (tail exponent ~3) and volatility and activity cluster in time with long memory, so returns stay non-Gaussian up to weeks or months and converge to the Gaussian only very slowly."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Fat power-law tails\": The unconditional return density is well fit by a Student-t with tail exponent $\\mu\\approx3$ across stocks, CDS, and implied vol, far heavier than [[Styli…; mechanism \"Long-memory volatility\": Returns decompose as $r_t=\\sigma_t\\xi_t$ where the volatility $\\sigma_t$ has long memory with a variogram decaying only logarithmically over a year-long c…; implication \"Delayed convergence to the Gaussian\": Because the [[Stylised Facts of Returns|volatility factor]] has long memory, the Central Limit Theorem converges only as a power law $t^{-\\zeta}$ with $\\z…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-011-v1-2.md / Heavy Tails; unit-011-v1-2.md / Volatility Clustering; unit-011-v1-2.md / Delayed Convergence Towards the Gaussian and explains the concrete case(s): 10-sigma events — Under a Gaussian, $>10\\sigma$ moves have probability $\\sim10^{-23}$; under Student-t with $\\mu=3$, $\\sim4\\times10^{-4}$, several orders of magnitude larger and consistent with data."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The exact tail exponent and the 'volatility is rough' alternative parameterisation remain debated."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Fat tails and clustering are the stylised facts that endogenous feedback models (Hawkes, quadratic Hawkes) must reproduce."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Activity Is Self-Exciting with a Branching Ratio Near Criticality (elaboration) — Provides the Hawkes model of clustering.; Quadratic Hawkes Processes Couple Returns Back Into Volatility (elaboration) — Extends Hawkes to reproduce fat tails.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Qualifies the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Order-Flow Signs Have Long Memory from Order-Splitting",
+      "path": "threads/Order-Flow Signs Have Long Memory from Order-Splitting.md",
+      "note_sha256": "f1ef8a36e9512dee77976a436d4cd36c87fce04863f2ac84cb211b1b94726a9f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Why are market-order signs predictable over long lags, and what causes this persistence?\", with the source-specific claim: The signs of market orders have long-memory autocorrelations (predictable signs) primarily because single investors split large metaorders, not because different investors herd; this is the central tension that transient impact must resolve."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Long-memory sign autocorrelations\": The autocorrelation of [[Long-Range Persistence of Order Flow|market-order signs]] decays as a power law $C(\\ell)\\sim\\ell^{-\\gamma}$ with $\\gamma<1$, so s…; mechanism \"Order-splitting origin\": Broker-level data shows persistence comes mainly from [[Metaorder and Order-Splitting|one investor's children sharing a sign]] rather than different inves…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-022-v1-10.md / Empirical Evidence; unit-022-v1-10.md / Liquidity Rationing and Order-Splitting; unit-022-v1-10.md / Mathematical Models for Persistent Order Flows and explains the concrete case(s): LMF exponent relation — The LMF framework predicts and the data confirm a relation between the metaorder-size exponent $\\delta$ and the sign-autocorrelation exponent $\\gamma$."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Some herding and correlated strategies also contribute; the split is dominant but not exclusive."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Predictable signs coexisting with unpredictable returns is the central paradox that transient, history-dependent impact must resolve."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Impact Must Be Transient and History-Dependent to Keep Prices Diffusive (evidence) — The mechanism that neutralises sign predictability.; The Propagator Kernel Decays as a Power Law (Long-Range Resilience) (evidence) — Locks the propagator decay to the sign exponent.; Prices Are Martingales with Flat Volatility Signature Plots (prerequisite) — This qualifies the martingale result."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Most Market Activity Is Endogenous, Not News-Driven",
+      "path": "threads/Most Market Activity Is Endogenous, Not News-Driven.md",
+      "note_sha256": "294e59b39ddc4bea620715556fe01ae863f5e1917566bcbff9df690bdffc7365",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Is market activity driven by news, or is it mostly self-generated?\", with the source-specific claim: The lion's share of market activity and volatility is endogenous and self-referential, generated by past activity and order flow rather than by exogenous news; most large jumps occur on days without identifiable news."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Activity outpaces news\": The frequency of price jumps and trades vastly exceeds the frequency of relevant news arrivals; most large moves occur on days without identifiable news (…; mechanism \"Near-critical self-excitation\": Hawkes calibrations give a [[Hawkes Process and Branching Ratio|branching ratio]] close to 1, meaning most events are endogenous descendants of earlier ev…; evidence \"Feedback models account for 80 of variance\": Quantitative volatility/activity feedback models attribute at least 80% of price variance to [[Endogeneity and Statistical Efficiency|self-referential eff…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-011-v1-2.md / The Excess Volatility Puzzle; unit-021-v1-9.md / Empirical Calibration of Hawkes Processes; unit-011-v1-2.md / Summary and Outlook and explains the concrete case(s): Cutler-Poterba-Summers finding — Cutler, Poterba and Summers note that large market moves often occur without identifiable major news, casting doubt on the news-driven view."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Some jumps are news-driven; the claim is about the dominant share, not total dominance."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Endogeneity justifies building a theory of prices mostly from order-flow dynamics rather than fundamentals, the programme of Part VIII."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Fundamental Value Is Decoupled from Short-Horizon Price Dynamics (elaboration) — Argues fundamentals are too slow to matter microscopically.; Activity Is Self-Exciting with a Branching Ratio Near Criticality (evidence) — Quantifies endogeneity with the branching ratio.; Self-Referential Order-Flow Models Explain Excess Volatility (evidence) — Provides the positive modelling programme.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Supports the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "name": "Fundamental Value Is Decoupled from Short-Horizon Price Dynamics",
+      "path": "threads/Fundamental Value Is Decoupled from Short-Horizon Price Dynamics.md",
+      "note_sha256": "2a1858daa8201f46c1f81b099d54c22c6a3fdfd858f9779d5eaabd25144a172e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Does fundamental value govern short-horizon price dynamics at all?\", with the source-specific claim: At the time scales relevant to microstructure (seconds to days), fundamental value is decoupled from price dynamics: random fluctuations would take years to reach 50% of price, so the fundamental anchor is too weak to matter microscopically."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Random fluctuations are large\": With $\\sim20\\%$ annual volatility, random fluctuations reach 50% of price only over $\\sim6$ years, so the fundamental anchor is weak on microstructural ho…; mechanism \"News is too infrequent\": News that could move fundamentals arrives at frequencies far below the trade/event frequency, so [[Endogeneity and Statistical Efficiency|order flow]] dom…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-011-v1-2.md / How Relevant is Fundamental Value? and explains the concrete case(s): Black's factor-of-two — Black's argument that prices are correct within a factor of 2 implies a multi-year decoupling horizon for the fundamental anchor."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: At multi-year horizons mean reversion toward fundamentals may be detectable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: A short-horizon theory can largely disregard fundamentals and focus on statistical efficiency, which is what the rest of the book does."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Prices Can Be Statistically Efficient Without Being Fundamentally Efficient (elaboration) — Builds the efficiency distinction on this decoupling.; Most Market Activity Is Endogenous, Not News-Driven (prerequisite) — This elaborates the endogeneity branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "name": "Prices Can Be Statistically Efficient Without Being Fundamentally Efficient",
+      "path": "threads/Prices Can Be Statistically Efficient Without Being Fundamentally Efficient.md",
+      "note_sha256": "42a98c252f0d13ace476ad4c6aa5e3ae98c11647a57a9ca629ad7ff81ebf3535",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Are efficient markets necessarily close to fundamental value?\", with the source-specific claim: Markets can be statistically efficient (all linear predictability exploited away, flat signature plots) without being fundamentally efficient (prices close to fundamental value); the two notions must not be conflated."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Random trades also flatten the signature\": Purely random 'monkey' trades would produce a [[Volatility Signature Plot|flat signature plot]] without any fundamental anchor, so flatness does not imply…; mechanism \"Arbitrage is self-defeating under impact\": Because [[Price Impact|impact]] makes arbitrage erase the very predictability it exploits, prices become [[Endogeneity and Statistical Efficiency|statisti…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-011-v1-2.md / The Flat Volatility Puzzle; unit-036-v1-20.md / A Self-Referential Model for Prices and explains the concrete case(s): Statistical efficiency without fundamentals — The order-driven, self-referential model of Chapter 20 produces unpredictable prices that need not track any fundamental value."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Saying departure from fundamental value is hard to measure is relevant but too generic. It does not identify the missing fundamental benchmark, horizon dependence, or an empirical condition under which statistical efficiency would cease to support the claim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Conflating the two efficiencies stifles microstructure research; the distinction opens the bottom-up programme."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Most Market Activity Is Endogenous, Not News-Driven (prerequisite) — This elaborates the endogeneity branch.; Self-Referential Order-Flow Models Explain Excess Volatility (evidence) — Provides models realising statistical-without-fundamental efficiency."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "name": "Self-Referential Order-Flow Models Explain Excess Volatility",
+      "path": "threads/Self-Referential Order-Flow Models Explain Excess Volatility.md",
+      "note_sha256": "cf54f7a8f76b318ae2d1c2f266e683b806e9e608941f3054650c452c6612e060",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Can self-referential order-flow models reproduce the excess volatility and fat tails that news-driven models miss?\", with the source-specific claim: Self-referential, order-flow-driven price models (where past returns and activity feed back into future volatility) naturally reproduce excess volatility, fat tails, and clustered activity that exogenous-news models cannot."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Order-driven participants predict each other\": In order-driven markets participants predict [[Endogeneity and Statistical Efficiency|each other's behaviours]] rather than fundamentals, replacing inform…; mechanism \"Feedback couples returns to volatility\": [[Hawkes Process and Branching Ratio|Quadratic Hawkes]] and volatility-feedback models couple past returns back into future intensity, generating fat tail…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-036-v1-20.md / Order-Driven Prices; unit-021-v1-9.md / Generalised Hawkes Processes and explains the concrete case(s): Quadratic Hawkes fat tails — Quadratic Hawkes processes, which feed past returns into the intensity, reproduce fat-tailed, clustered returns that linear Hawkes cannot."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Calibration does not prove causality; two-point correlations are time-symmetric, so causal interpretation is delicate."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: These models provide the positive theory for the endogeneity thesis and a quantitative account of excess volatility."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Activity Is Self-Exciting with a Branching Ratio Near Criticality (prerequisite) — Linear Hawkes is the base this extends.; Quadratic Hawkes Processes Couple Returns Back Into Volatility (elaboration) — The non-linear extension that reproduces the stylised facts.; Most Market Activity Is Endogenous, Not News-Driven (prerequisite) — This supports the endogeneity branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Activity Is Self-Exciting with a Branching Ratio Near Criticality",
+      "path": "threads/Activity Is Self-Exciting with a Branching Ratio Near Criticality.md",
+      "note_sha256": "bb5f16b782bd6c345966116ea4486a06793f0c80f9c09244b497cc01d7f0ab9a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Is market activity exogenous or self-exciting, and how close is the market to a critical regime?\", with the source-specific claim: Market activity is well described by linear Hawkes processes whose calibrated branching ratio is close to 1, indicating that a large majority of events are endogenously triggered by prior events rather than by exogenous shocks."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the supporting role: premise \"Hawkes intensity\": A [[Hawkes Process and Branching Ratio|Hawkes process]] has intensity $\\lambda(t)=\\lambda_0+\\int\\phi(t-s)dN_s$, splitting activity into exogenous baseline…; evidence \"Branching ratio near 1\": Non-parametric calibration on equity and FX data consistently finds the branching ratio $n=\\int\\phi$ close to 1, meaning most events are [[Endogeneity and…; objection \"Linear Hawkes under-reproduces facts\": With IID marks, linear Hawkes aggregates to nearly Gaussian returns, so it under-reproduces fat tails and volatility clustering (see [[Hawkes Process and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-021-v1-9.md / Hawkes Processes; unit-021-v1-9.md / Empirical Calibration of Hawkes Processes; unit-021-v1-9.md / From Hawkes Processes to Price Statistics and explains the concrete case(s): Near-critical branching ratio — The empirical branching ratio close to 1 places markets near a self-sustaining, critical regime of endogenous activity."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Branching-ratio estimation is statistically delicate; correlation does not prove causal self-excitation because two-point functions are time-symmetric."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: A near-critical market is prone to endogenous jumps and feedback instabilities, linking micro-activity to systemic risk."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Quadratic Hawkes Processes Couple Returns Back Into Volatility (qualification) — The non-linear extension that fixes linear Hawkes's distributional failures.; Most Market Activity Is Endogenous, Not News-Driven (prerequisite) — This supports the endogeneity branch.; Self-Referential Order-Flow Models Explain Excess Volatility (evidence) — Uses Hawkes to model endogeneity."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T39",
+      "name": "Quadratic Hawkes Processes Couple Returns Back Into Volatility",
+      "path": "threads/Quadratic Hawkes Processes Couple Returns Back Into Volatility.md",
+      "note_sha256": "24f296a4e57ba7f87a4884419f096e85870f8bb8b455843b06029cbb31b63f3a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How must Hawkes processes be extended to reproduce fat tails and volatility clustering?\", with the source-specific claim: Linear Hawkes processes under-reproduce fat tails and volatility clustering; quadratic and non-linear Hawkes processes that feed past returns (not just events) back into the intensity are needed to match the distributional and clustering stylised facts."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the leaf role: premise \"Linear Hawkes yields near-Gaussian aggregates\": [[Hawkes Process and Branching Ratio|Linear Hawkes]] generates clustered event times but, with IID marks, aggregates to nearly Gaussian returns.; mechanism \"Couple returns into intensity\": Quadratic Hawkes makes the intensity sensitive to the sign and size of past returns, coupling [[Stylised Facts of Returns|returns]] back into volatility a…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-021-v1-9.md / From Hawkes Processes to Price Statistics; unit-021-v1-9.md / Generalised Hawkes Processes and explains the concrete case(s): Quadratic Hawkes fat tails — Quadratic Hawkes processes reproduce the fat-tailed, clustered returns that linear Hawkes cannot, by feeding past returns into the intensity."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The precise non-linear feedback functional form is not uniquely determined by data."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Quadratic Hawkes provides a quantitative, calibrated model of the endogeneity thesis and a bridge to volatility-feedback models."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Activity Is Self-Exciting with a Branching Ratio Near Criticality (prerequisite) — Linear Hawkes is the base this extends.; Self-Referential Order-Flow Models Explain Excess Volatility (evidence) — The non-linear model that realises the self-referential programme.; Returns Have Fat Tails and Cluster in Time with Long Memory (evidence) — The stylised facts this reproduces."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "The LOB Is a Queuing System Governed by Priority Rules",
+      "path": "threads/The LOB Is a Queuing System Governed by Priority Rules.md",
+      "note_sha256": "ad35b78254b61b4575a48c5cddedd9d863213965784aa6170b5464ac39dd175f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What is the structural engine of price formation in modern markets?\", with the source-specific claim: The limit order book is a queuing system: limit orders reside in price- and time-prioritised queues, market orders deplete the best queues, and price changes occur when a best queue empties; the LOB is therefore the engine of price formation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Orders are quantised commitments\": An order specifies direction, price, volume, and time, with price and volume quantised by [[Limit Order Book (LOB)|tick and lot sizes]]; patient orders be…; mechanism \"Queues and priority\": Price-time (or price-size) priority makes each price level a [[Queue Dynamics and Imbalance|FIFO queue]]; market orders deplete the best queues and price…; implication \"The engine of price formation\": Because transactions and price changes are fully described by the sequence of order-flow events on these [[Limit Order Book (LOB)|queues]], the LOB is the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-013-v1-3.md / Orders; unit-013-v1-3.md / Priority Rules; unit-013-v1-3.md / Price Changes in an LOB; unit-013-v1-3.md / The Bid-, Ask- and Mid-Price and explains the concrete case(s): Bid/ask/mid/spread definitions — The bid $b$, ask $a$, mid $m=(a+b)/2$, and spread $s=a-b$ are the core summary statistics of the LOB state."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Hidden/iceberg orders and dark pools complicate the visible queue picture."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: This structure is the substrate for the queue, impact, and equilibrium analyses of Parts III-VIII."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: On-Book Volume Is Thin and Activity Clusters Near the Spread (elaboration) — Reports the empirical constraints on this engine.; Queues Obey Birth-Death Dynamics with Broad Depletion Times (evidence) — Models the queue dynamics this defines.; The Zero-Intelligence Santa Fe Model Reproduces Some Stylised Facts But Not Impact or Volatility (qualification) — Benchmarks what pure stochasticity on this engine explains.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Elaborates the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "On-Book Volume Is Thin and Activity Clusters Near the Spread",
+      "path": "threads/On-Book Volume Is Thin and Activity Clusters Near the Spread.md",
+      "note_sha256": "2dc37ca10231971de2bb848247441b75926efa45121d6622784d7ec6605b7576",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What empirical regularities of the LOB must any microstructure model reproduce?\", with the source-specific claim: Empirically, the on-book volume at the best quotes is a tiny fraction of daily traded volume, activity is J-shaped intraday and concentrated near the spread, and order and queue sizes are heavy-tailed; large-tick stocks keep the spread at one tick while small-tick stocks show broad spread distributions."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Thin on-book volume\": Best-quote volume is about $10^{-4}$ of market cap versus ~0.5% daily turnover, so [[Latent vs Revealed Liquidity|on-book liquidity]] is thin.; evidence \"Heavy-tailed sizes and J-shaped activity\": Limit-, market-, and best-queue sizes have heavy tails, and activity and volume show a J-shaped intraday profile; large-tick spreads sit at one tick while…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-014-v1-4.md / Summary Statistics; unit-014-v1-4.md / Intra-day Patterns; unit-014-v1-4.md / The Spread Distribution and explains the concrete case(s): Large-tick vs small-tick spread — Large-tick stocks keep the spread at one tick almost always; small-tick stocks show a broad spread distribution, a direct tick-size effect."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The statement that patterns differ across tick regimes and venues is true but generic. It does not identify which reported regularities change—spread distribution, depth, intraday J-shape, or size tails—or how those changes bound the decoder's claim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: These stylised facts are the constraints that the queue and zero-intelligence models of Part III must satisfy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The LOB Is a Queuing System Governed by Priority Rules (prerequisite) — Defines the engine these facts constrain.; Queues Obey Birth-Death Dynamics with Broad Depletion Times (evidence) — Provides the model whose output must match these facts.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Elaborates the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Queues Obey Birth-Death Dynamics with Broad Depletion Times",
+      "path": "threads/Queues Obey Birth-Death Dynamics with Broad Depletion Times.md",
+      "note_sha256": "82faf82e9299911028d8046cfa21459c972c8a0681d44eff5cda5f3bca7337c9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How do order queues evolve, and when do they produce the large excursions seen in data?\", with the source-specific claim: Modelled as birth-death processes, order queues have broad first-passage times to depletion only in the near-critical regime where arrival and depletion rates nearly balance; with a per-order cancellation rate the queue is mean-reverting (CIR-like) with Poisson depletions, and a Fokker-Planck equation governs the continuous limit."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the supporting role: premise \"Queues as birth-death processes\": A [[Queue Dynamics and Imbalance|queue]] grows with limit arrivals and shrinks with cancellations and market orders; modelling these as Poisson processes…; mechanism \"Near-critical broad depletions\": Only when total growth nearly equals total shrink do queues exhibit the large excursions seen empirically, with extremely broad inter-depletion times (see…; evidence \"CIR and Fokker-Planck limits\": A constant per-order cancellation rate yields a stationary CIR-like queue with Poisson depletions, and the continuous limit is a [[Queue Dynamics and Imba…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-016-v1-5.md / Modelling an Order Queue; unit-016-v1-5.md / The Simplest Model: Constant Cancellation Rate; unit-016-v1-5.md / A More Complex Model: Linear Cancellation Rate and explains the concrete case(s): Broad first-passage times — In the near-critical regime the distribution of times between two queue depletions is extremely broad, matching empirical large excursions."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Real flows are not Poisson; rates depend on the state of the book and on prices."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Queueing theory underpins the joint-queue and Santa Fe models and explains why markets sit near a critical regime."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Queue Imbalance Predicts the Next Price Direction (application) — Turns queue dynamics into a short-horizon predictor.; The LOB Is a Queuing System Governed by Priority Rules (prerequisite) — Defines the structure modelled here.; On-Book Volume Is Thin and Activity Clusters Near the Spread (evidence) — The empirical facts this must reproduce."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Queue Imbalance Predicts the Next Price Direction",
+      "path": "threads/Queue Imbalance Predicts the Next Price Direction.md",
+      "note_sha256": "1a7390f0d1540caf7a2d335d895c893bf4fd25b56e2cb48b9e8cd68d5f4cdc59",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Can the LOB queues predict the direction of the next price change?\", with the source-specific claim: For large-tick stocks, the imbalance between the best bid and ask queues is a strong, convex predictor of the direction of the next price change; the queue race, not a fundamental signal, is the short-horizon driver."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the leaf role: premise \"Large-tick spread locked to one tick\": For large-tick stocks the spread is one tick, so price changes reduce to which [[Queue Dynamics and Imbalance|best queue]] empties first.; evidence \"Convex imbalance predictor\": Empirically the probability the next move favours the shorter queue is a convex function of the [[Queue Dynamics and Imbalance|imbalance]] $I=(V_b-V_a)/(V…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Figure 7.2 imbalance visual and its explanation directly support the claim. A second visual, Figure 6.3 on empirical versus theoretical single-queue size distributions, is related background but is not used by this thread's imbalance reasoning, so its placement is reserved for human review."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Imbalance predictive power decays quickly and is competed away by HFT; the diffusive-queue prediction is concave, motivating joint Fokker-Planck models."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Queue imbalance is the strongest short-horizon signal and confirms that price changes emerge from queue races, not fundamentals."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Queues Obey Birth-Death Dynamics with Broad Depletion Times (prerequisite) — Provides the queue model this uses.; The LOB Is a Queuing System Governed by Priority Rules (prerequisite) — Defines the structure.; On-Book Volume Is Thin and Activity Clusters Near the Spread (prerequisite) — Constrains the large-tick regime."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "The Zero-Intelligence Santa Fe Model Reproduces Some Stylised Facts But Not Impact or Volatility",
+      "path": "threads/The Zero-Intelligence Santa Fe Model Reproduces Some Stylised Facts But Not Impact or Volatility.md",
+      "note_sha256": "de6db183a316a0598c4a73604c4d74766ee2f87b2749f1664e5a7a489cdd4a8d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What can a zero-intelligence model explain, and what does its failure reveal?\", with the source-specific claim: The zero-intelligence Santa Fe model reproduces the mean spread, the spread distribution, and the near-best volume profile, but it underestimates large-tick volatility and yields an impact below the half-spread (creating spurious market-making profits), proving that strategic feedback of prices on behaviour is the missing ingredient."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the supporting role: premise \"State-independent Poisson flows\": The [[Santa Fe (Zero-Intelligence) Model|Santa Fe model]] treats limit arrivals, per-order cancellations, and market orders as mutually independent Poisso…; evidence \"Some stylised facts reproduced\": The model predicts the mean bid-ask spread, the spread distribution, and the mean volume profile near the best quotes reasonably well (see [[Santa Fe (Zer…; objection \"Impact and volatility missed\": But it grossly underestimates large-tick volatility and yields an impact below the half-spread, implying risk-free market-making that is absent in reality…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-019-v1-8.md / The Santa Fe Model; unit-019-v1-8.md / Model Simulations; unit-019-v1-8.md / Conclusion: Weaknesses of the Santa Fe Model and explains the concrete case(s): Sub-half-spread impact — The Santa Fe model's predicted impact is below the half-spread, creating spurious market-making profits and proving strategic feedback is missing."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Extended queue-reactive models partially close the gap but still omit strategic behaviour."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The failure isolates strategic, state-dependent feedback of prices on behaviour as the essential missing ingredient, motivating the impact theory."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (elaboration) — Supplies the missing feedback ingredient.; Impact Must Be Transient and History-Dependent to Keep Prices Diffusive (evidence) — The strategic mechanism Santa Fe lacks.; The LOB Is a Queuing System Governed by Priority Rules (prerequisite) — Defines the engine Santa Fe populates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Observed Impact Decomposes into Reaction and Prediction Components",
+      "path": "threads/Observed Impact Decomposes into Reaction and Prediction Components.md",
+      "note_sha256": "0c02d6df9135dfdc629dd179395bad67c9ec9733c95fdc1bd2446527381046fa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"When trades correlate with future price moves, is it because trades forecast or because trades impact?\", with the source-specific claim: The observed association between trades and subsequent price moves decomposes into a reaction component (the market's mechanical response to the trade) and a prediction component (dynamics unrelated to the trade, e.g. exogenous information); the response function rises to a spread-scale plateau and must not be confused with pure reaction impact."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Two competing views\": The observed trade-price association has two readings: trades [[Price Impact|forecast]] prices, or trades [[Price Impact|impact]] prices.; mechanism \"Reaction vs prediction decomposition\": Observed impact decomposes into a reaction component (the market's mechanical response) and a prediction component (dynamics unrelated to the trade) (see…; evidence \"Response function plateau\": The response function $R(\\tau)$ rises from 0 to a [[Bid-Ask Spread|spread-scale]] plateau and must not be confused with pure reaction impact because it al…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-024-v1-11.md / What Is Price Impact?; unit-024-v1-11.md / Observed Impact, Reaction Impact and Prediction Impact; unit-024-v1-11.md / The Lag-1 Impact of Market Orders and explains the concrete case(s): Response function plateau — The empirical response function rises from 0 to a plateau of the order of the spread, the flagship trade-level impact measurement."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Disentangling reaction from prediction is fundamentally hard without counterfactual replay of a world without the trade."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The decomposition frames the transient/history-dependent impact theory and the metaorder square-root law that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Impact Must Be Transient and History-Dependent to Keep Prices Diffusive (elaboration) — The mechanism this decomposition motivates.; Metaorder Impact Follows the Universal Square-Root Law (evidence) — The meso-scale law this frames.; Optimal Execution Schedules Trades Against Transient Impact (application) — Uses this impact theory for execution.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Supports the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Impact Must Be Transient and History-Dependent to Keep Prices Diffusive",
+      "path": "threads/Impact Must Be Transient and History-Dependent to Keep Prices Diffusive.md",
+      "note_sha256": "d79598120de8fe752b010b0273e3191b3ebfacd4cf4fe280ba137d1dc9d1c466",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"If order-flow signs are strongly autocorrelated, why are prices not predictable?\", with the source-specific claim: Because order-flow signs are strongly autocorrelated, impact cannot be constant and permanent; it must be transient and history-dependent (a buy following buys impacts less than a buy following sells) for prices to remain diffusive and unpredictable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Constant permanent impact would be predictable\": If each buy moved the price permanently by a fixed amount, [[Long-Range Persistence of Order Flow|autocorrelated buys]] would make prices super-diffusive…; mechanism \"History-dependent impact fixes efficiency\": Impact must be [[History-Dependent Impact|history-dependent]] (a buy following buys impacts less than a buy following sells) and transient, so the accumul…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-024-v1-11.md / Order-Flow Imbalance and Aggregate Impact; unit-027-v1-13.md / History-Dependent Impact Models and explains the concrete case(s): DAR equivalence — Under a DAR hypothesis for order flow, history-dependent impact recovers the propagator model exactly, showing the two are dual descriptions."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The precise decay shape and the DAR/TIM/HDIM variants differ in detail; the principle is robust but its form is model-dependent."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: History-dependent impact is the mechanism of statistical efficiency and motivates the explicit propagator kernel."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The Propagator Kernel Decays as a Power Law (Long-Range Resilience) (elaboration) — Gives the explicit kernel form of this mechanism.; Generalised Propagators Extend Impact to All LOB Events and Cross-Asset (elaboration) — Generalises the mechanism.; Observed Impact Decomposes into Reaction and Prediction Components (prerequisite) — Defines impact this elaborates.; Order-Flow Signs Have Long Memory from Order-Splitting (evidence) — The sign persistence this must neutralise."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "The Propagator Kernel Decays as a Power Law (Long-Range Resilience)",
+      "path": "threads/The Propagator Kernel Decays as a Power Law (Long-Range Resilience).md",
+      "note_sha256": "1a022c9cc4e102d7d329f29deab7b56f08e76976de096e0a821dafd44630cdc7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What is the explicit shape of the impact kernel, and what does its slow decay mean?\", with the source-specific claim: In the linear propagator model each market order imparts a time-decaying impact kernel G that, to balance long-memory sign autocorrelations and keep prices diffusive, must itself decay as a power law; this slow decay is the market's long-range resilience."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the leaf role: premise \"Price as a convolution\": In the [[Propagator Model|propagator model]] the mid-price is $m_t=m_0+\\sum_{t'<t}G(t-t')\\varepsilon_{t'}+\\eta_t$, where $G$ is the impact kernel.; mechanism \"Power-law decay for long-memory signs\": To balance [[Long-Range Persistence of Order Flow|long-memory sign autocorrelations]] with exponent $\\gamma$ and keep prices diffusive, $G(\\ell)\\sim\\ell^{…; evidence \"Fitted from C and R\": The kernel $G$ can be fitted empirically from the sign correlator $C$ and the response function $R$ via a linear relation (see [[Propagator Model|kernel]]…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-027-v1-13.md / A Simple Propagator Model; unit-027-v1-13.md / A Model of Transient Impact and Long-Range Resilience and explains the concrete case(s): Long-range resilience — The required power-law decay of the propagator is the market's long-range resilience: the effect of a trade takes a long time to vanish."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Saying the linear propagator misses several regularities is too generic for a self-contained leaf decoder. The note does not name the large-tick event partition, limit/cancellation effects, cross-impact, or nonlinear regimes that force generalization."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The propagator is the canonical linear model linking predictable signs to unpredictable prices and is the basis of optimal execution."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Impact Must Be Transient and History-Dependent to Keep Prices Diffusive (prerequisite) — The mechanism this makes explicit.; Generalised Propagators Extend Impact to All LOB Events and Cross-Asset (elaboration) — Generalises this kernel.; Optimal Execution Schedules Trades Against Transient Impact (application) — Uses this kernel for scheduling.; Observed Impact Decomposes into Reaction and Prediction Components (prerequisite) — Defines impact this kernel shapes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "name": "Generalised Propagators Extend Impact to All LOB Events and Cross-Asset",
+      "path": "threads/Generalised Propagators Extend Impact to All LOB Events and Cross-Asset.md",
+      "note_sha256": "ac575393d3a0d218dab8305390a93c69d7c311707520050c10cd71b3b50a153b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How can the propagator framework be enriched to capture more of the empirical impact structure?\", with the source-specific claim: The propagator framework generalises to partitions of market orders (price-changing vs not), to all LOB events including limit orders and cancellations (TIM and HDIM), and to cross-impact across correlated assets, at the cost of heavy data and computation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the leaf role: premise \"Single-event kernel is too simple\": The single-event [[Propagator Model|propagator]] misses large-tick microstructure, limit-order impact, and cross-asset effects.; mechanism \"TIM and HDIM\": Partitioning market orders by whether they change price helps for large-tick stocks; TIM assigns each event its own decaying kernel, and HDIM lets each ev…; implication \"Cross-impact across assets\": The framework generalises to cross-impact, where trading one asset moves correlated assets, relevant for [[Metaorder and Order-Splitting|portfolio executi…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-028-v1-14.md / Limitations of the Propagator Model; unit-028-v1-14.md / Two Types of Market Orders; unit-028-v1-14.md / Other Generalisations and explains the concrete case(s): Price-changing vs non-price-changing orders — Splitting market orders by whether they change the price improves the propagator fit for large-tick stocks."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The overfitting/transparency warning could apply to any enriched model. It does not identify parameter proliferation in TIM/HDIM, data requirements for event kernels, stability/identification constraints, or where cross-impact generalization becomes unreliable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The generalisations extend linear impact theory toward the full non-linear reality that the latent-liquidity model captures from first principles."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: The Propagator Kernel Decays as a Power Law (Long-Range Resilience) (prerequisite) — The base model this generalises.; The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation (counterpoint) — A non-linear first-principles alternative to these extensions.; Impact Must Be Transient and History-Dependent to Keep Prices Diffusive (prerequisite) — The mechanism this generalises."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Metaorder Impact Follows the Universal Square-Root Law",
+      "path": "threads/Metaorder Impact Follows the Universal Square-Root Law.md",
+      "note_sha256": "67e01941e71b446f700080d706a8a32f010b85a452870fcd6c4c575d85a3ca87",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How does the impact of a metaorder scale with its size, and is the scaling universal?\", with the source-specific claim: The immediate impact of a metaorder follows the universal square-root law: it scales as the square root of the metaorder volume relative to market volume, Δp ≈ σ√(Q/V), with the same exponent across markets, decades, and informed/uninformed metaorders."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the supporting role: premise \"Square-root scaling\": The [[Square-Root Law of Impact|immediate impact]] of a metaorder scales as $\\Delta p\\approx\\sigma\\sqrt{Q/V}$ with size $Q$ relative to market volume $V$.; evidence \"Universal across markets\": The law holds for stocks, futures, FX, and Bitcoin, and for both informed and uninformed [[Metaorder and Order-Splitting|metaorders]], suggesting a liquid…; implication \"Bias-aware measurement\": Careful bias correction (conditioning, overlap, participation rate) leaves the exponent near 1/2 despite the many biases that could distort the measuremen…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-025-v1-12.md / The Square-Root Law; unit-025-v1-12.md / Measuring the Impact of a Metaorder and explains the concrete case(s): Cross-market square-root fits — Empirical fits of metaorder impact on stocks, futures, FX, and Bitcoin all yield an exponent near 1/2."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Some recent high-participation data favour a logarithmic form; the exponent may drift at the extremes."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The square-root law is the meso-scale signature that the latent-liquidity theory must derive from first principles."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (evidence) — Derives this law bottom-up.; Impact Decays Slowly and Leaves a Permanent Component Tied to Information (qualification) — Describes what happens after the metaorder stops.; Observed Impact Decomposes into Reaction and Prediction Components (prerequisite) — Frames impact this law quantifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Impact Decays Slowly and Leaves a Permanent Component Tied to Information",
+      "path": "threads/Impact Decays Slowly and Leaves a Permanent Component Tied to Information.md",
+      "note_sha256": "5d84788712bed626d64d4cb242fa3059ad077ef935dd2ee9412d39c355e0a2c9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"What happens to the price after a metaorder stops, and what does the residual reveal?\", with the source-specific claim: After a metaorder stops, the price reverts part-way toward its pre-trade level; the permanent impact that remains is tied to the metaorder's predictive/informational content, so informed and uninformed metaorders share short-run impact but diverge at long horizons."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the leaf role: premise \"Post-metaorder reversion\": After a [[Metaorder and Order-Splitting|metaorder]] stops, the price reverts part-way toward its pre-trade level rather than staying at the peak.; mechanism \"Transient vs permanent split\": The permanent impact that remains is tied to the metaorder's predictive/informational content, separating the mechanical transient from the informational…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-025-v1-12.md / Impact Decay; unit-025-v1-12.md / Impact Path and Slippage Costs and explains the concrete case(s): Informed vs uninformed long-run divergence — Informed and uninformed metaorders share short-run impact but diverge at long horizons, with informed flow leaving a larger permanent mark."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Measuring permanent impact cleanly requires knowing the metaorder's ex-ante alpha, which is rarely available."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The transient/permanent distinction is essential for execution cost modelling and for the no-arbitrage property of the reaction-diffusion model."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Metaorder Impact Follows the Universal Square-Root Law (prerequisite) — The immediate law this qualifies.; The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation (evidence) — Provides the framework that pins the transient/permanent split.; Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (prerequisite) — The theory this refines."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact",
+      "path": "threads/Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact.md",
+      "note_sha256": "dafe9bbd76cb230c31b9a9017f8b25150ad01d8c71b2054b04a932330c9ebb31",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Can a dynamic theory of latent supply and demand micro-found the square-root law of impact?\", with the source-specific claim: Latent liquidity, modelled as a diffusion field of heterogeneous stochastic trading intentions, micro-founds price impact: as auctions become continuous the liquidity near the price thins linearly and the impact of an arriving metaorder becomes square-root in size."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Liquidity is mostly latent\": Most [[Latent vs Revealed Liquidity|liquidity]] is latent and only revealed as the price moves, so a theory of impact must model latent, not just visible,…; mechanism \"Diffusion field of intentions\": Modelling heterogeneous stochastic agents gives forward PDEs for [[Latent vs Revealed Liquidity|latent liquidity]]: a diffusion-type free evolution plus a…; evidence \"Square-root in the continuous limit\": In the continuous double-auction limit, local latent liquidity is V-shaped and linear near the price, which produces [[Square-Root Law of Impact|square-ro…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-034-v1-18.md / More than Meets the Eye; unit-034-v1-18.md / A Dynamic Theory for Supply and Demand Curves; unit-034-v1-18.md / From Linear to Square-Root Impact and explains the concrete case(s): V-shaped latent book — The latent order book is V-shaped and linear near the traded price in the continuous limit, the geometric origin of square-root impact."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The zero-intelligence assumption omits strategic behaviour; mean-field-game extensions partially address this."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: This provides a first-principles micro-foundation of impact, bridging Walrasian auctions and the continuous LOB."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Faster Auctions Mean Less Local Liquidity and Higher Impact (elaboration) — Spells out the auction-frequency mechanism.; The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation (elaboration) — Solves the model for a metaorder.; Metaorder Impact Follows the Universal Square-Root Law (evidence) — The empirical law this derives.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Supports the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Faster Auctions Mean Less Local Liquidity and Higher Impact",
+      "path": "threads/Faster Auctions Mean Less Local Liquidity and Higher Impact.md",
+      "note_sha256": "ce39e8d8a416dd594e7e0542834fb25167a854d6f68aa40c5e2e8b55eb8a647b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How does the frequency of market clearing affect local liquidity and impact?\", with the source-specific claim: The more frequently a market clears, the less liquidity sits near the price and the higher the impact of each arriving market order; in the continuous double-auction limit, local liquidity decays linearly and impact becomes square-root, while infrequent auctions leave more local liquidity and lower impact."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Latent liquidity diffuses between auctions\": Between auctions, [[Latent vs Revealed Liquidity|latent liquidity]] diffuses and refills the gap around the price.; mechanism \"Frequent clearing thins local liquidity\": Clearing more frequently interrupts this refill, thinning local liquidity; in the continuous limit local liquidity decays linearly and impact becomes [[Sq…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-034-v1-18.md / Infrequent Auctions; unit-034-v1-18.md / Frequent Auctions; unit-034-v1-18.md / From Linear to Square-Root Impact and explains the concrete case(s): From linear to square-root via auction frequency — As auctions move from infrequent to continuous, local liquidity thins and impact interpolates from low and linear to high and square-root."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Discrete batch auctions at millisecond frequency do not materially change impact; only much lower frequencies would."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: This explains why continuous markets have high impact and informs the regulatory batch-auction debate."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (prerequisite) — The framework this elaborates.; The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation (elaboration) — The continuous-limit solution.; Micro-Regulation Often Has Counter-Intuitive Effects (application) — Informs the batch-auction regulatory tool."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation",
+      "path": "threads/The Reaction-Diffusion Framework Yields Square-Root and Propagator Limits with No Price Manipulation.md",
+      "note_sha256": "c9e51c130fc05843d651f6babb16d9439e37485741d88b0eafb8538ce53d1823",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Does the reaction-diffusion latent-liquidity model reproduce both the square-root law and the propagator, and is it arbitrage-free?\", with the source-specific claim: The reaction-diffusion (Toár-Walras) model of a metaorder in an equilibrated latent book yields a self-consistent impact equation that reproduces the square-root law for fast execution and the linear propagator with inverse-square-root kernel for slow execution, and guarantees that no closed-loop trading trajectory is profitable (no price manipulation)."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the supporting role: premise \"Metaorder as a flux\": A [[Metaorder and Order-Splitting|metaorder]] flux distorts the V-shaped [[Latent vs Revealed Liquidity|latent book]], and impact solves a self-consistent…; mechanism \"Square-root and propagator limits\": Fast execution recovers the [[Square-Root Law of Impact|square-root law]]; slow execution recovers the [[Propagator Model|propagator]] with an inverse-squ…; evidence \"No price manipulation\": The convexity of the cost functional rules out price manipulation, making the model suitable for [[Metaorder and Order-Splitting|execution optimisation]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The equations, fast/slow limits, and no-manipulation result are anchored to unit-035, but the proper name Toár-Walras appears nowhere in the normalized Chapters 18-19 or their references. The source map only says TW model, without supporting this expansion."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The zero-intelligence version omits feedback loops; extensions with multi-timescale liquidity refine the picture."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The framework unifies the square-root and propagator limits from first principles and supplies the no-arbitrage property optimal execution requires."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (prerequisite) — The framework this solves.; Metaorder Impact Follows the Universal Square-Root Law (evidence) — The fast-execution limit this recovers.; The Propagator Kernel Decays as a Power Law (Long-Range Resilience) (evidence) — The slow-execution limit this recovers.; Optimal Execution Schedules Trades Against Transient Impact (application) — Uses the no-arbitrage property for scheduling."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Optimal Execution Schedules Trades Against Transient Impact",
+      "path": "threads/Optimal Execution Schedules Trades Against Transient Impact.md",
+      "note_sha256": "f48729cb6380047c5303ebe7987393acb9c89407acc73312b12bd80cde2f2fa4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 0,
+          "rationale": "The claim conflates distinct source results by presenting an Almgren-Chriss-style trajectory as the deterministic backbone of propagator scheduling. Chapter 21 distinguishes bucket/U-shaped propagator optima from the variance-penalized, front-loaded Almgren-Chriss schedule."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 0,
+          "rationale": "The mechanism repeats the conflation instead of deriving how the impact kernel, execution-shortfall objective, horizon constraint, and risk penalty select different schedules. It omits the exponential bucket, power-law U-shape, and separate Almgren-Chriss variance term."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The concrete anchor says the propagator-framework optimum is the Almgren-Chriss deterministic trajectory, but unit-038 explicitly plots and derives them as different schedules. This anchor is contradicted by the cited source."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: If impact were permanent, round-trip cost would reduce to the spread; real transient impact makes scheduling non-trivial."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Optimal execution is the direct practical application of the impact theory to industry-scale trading."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Limit and Market Orders Have Equivalent Expected Execution Costs (qualification) — The child-order choice within the schedule.; The Propagator Kernel Decays as a Power Law (Long-Range Resilience) (prerequisite) — The impact model this uses.; Observed Impact Decomposes into Reaction and Prediction Components (prerequisite) — Frames the impact this schedules around."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Limit and Market Orders Have Equivalent Expected Execution Costs",
+      "path": "threads/Limit and Market Orders Have Equivalent Expected Execution Costs.md",
+      "note_sha256": "c15dc0466f4e8802afc473ff1dfc7b30ad2d2b236cdf4288cfcd9a33be646009",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"At the micro-scale, should a child order be sent as a limit or a market order?\", with the source-specific claim: At the micro-scale, the choice between executing a child order as a limit or a market order is a market-making-style problem: market orders guarantee immediate execution at the half-spread cost and information leakage, while limit orders face queue-wait, opportunity cost, and adverse selection, and in the absence of a price signal the two have equivalent expected costs."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the leaf role: premise \"Two equivalent choices\": A market order pays the [[Bid-Ask Spread|half-spread]] and leaks information; a limit order earns the spread but risks queue-wait, opportunity cost, and […; mechanism \"Optional-stopping equivalence\": The optional-stopping theorem for martingales implies that, without a price signal, the expected execution price is the same for both order types (see [[B…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-038-v1-21.md / Market Orders or Limit Orders?; unit-038-v1-21.md / Should I Stay or Should I Go? and explains the concrete case(s): Martingale execution-price equivalence — In the absence of a price signal, the optional-stopping theorem equates the expected execution price of limit and market orders."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: With a genuine short-term signal, market orders can dominate; the equivalence is signal-free."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: The choice hinges on queue dynamics and urgency, not on a fundamental cost difference, linking execution to market-making."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Optimal Execution Schedules Trades Against Transient Impact (prerequisite) — The scheduling problem this qualifies.; Market-Making Is at Best Marginally Profitable (counterpoint) — The same martingale logic governs market-making."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Impact Is the Transmission Belt for Destabilising Feedback Loops",
+      "path": "threads/Impact Is the Transmission Belt for Destabilising Feedback Loops.md",
+      "note_sha256": "0b263ef7e88efcd385f72ebf97392b8db0e0fdfb103aa5937dd67b624672dfba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How can the same impact that makes prices efficient also destabilise markets?\", with the source-specific claim: Price impact is not merely a cost but the transmission belt for destabilising feedback loops: buy pressure begets buy pressure while liquidity fails to refill, so trend-following, market-maker panic, deleveraging, and contagion can amplify small shocks into crashes with no news."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the major role: premise \"Impact transmits flow to prices\": [[Price Impact|Impact]] mechanically turns order flow into price moves, so if flow responds to those moves, feedback loops form.; mechanism \"Several amplification loops\": Distinct loops—trend-following, market-maker panic, deleveraging/stop-loss, contagion—all accelerate the market by making buy pressure beget buy pressure…; objection \"Stabilising forces exist\": Contrarians and value buyers can interrupt loops, and circuit breakers can let latent liquidity refill, so crashes are not inevitable (see [[Latent vs Rev…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-039-v1-22.md / Volatility, Feedback Loops and Instabilities; unit-039-v1-22.md / Conclusion: In Prices We Trust?; unit-039-v1-22.md / Market-Maker Panic and explains the concrete case(s): The 2010 flash crash — The 6 May 2010 flash crash, where prices plunged and recovered without news, is the paradigm of an impact-driven feedback loop turning into a crash."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Stabilising forces (contrarians, value buyers) can interrupt loops; crashes are not inevitable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Recognising impact as the systemic-risk channel motivates the micro-regulatory tools reviewed in the rest of Part IX."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Trend-Following and Market-Maker Panic Amplify Price Moves (elaboration) — Names two specific loops.; Deleveraging and Contagion Spirals Can Cause Crashes Without News (elaboration) — Names two more loops.; Micro-Regulation Often Has Counter-Intuitive Effects (qualification) — Reviews the tools that target these loops.; Instantaneous Prices Are Fragile Benchmarks for Large Portfolios (application) — Quantifies the fragility impact causes.; Price Formation Is an Endogenous Bottom-Up Process Mediated by Impact (prerequisite) — Qualifies the root thesis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Trend-Following and Market-Maker Panic Amplify Price Moves",
+      "path": "threads/Trend-Following and Market-Maker Panic Amplify Price Moves.md",
+      "note_sha256": "31cd4c6406975c4e180cc5346e77c020c4aeefe3c18bd2ae4f433763b612ad67",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"How do trend-following and market-maker panic amplify price moves?\", with the source-specific claim: Fast trend-following and market-maker panic are two impact-driven amplification channels: trend-followers buy after rises, sustaining trends, while anxious providers cancel quotes after lucky streaks, removing liquidity and accelerating the move, potentially producing jumps and flash crashes without any news."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Trend-following sustains trends\": If a fraction of flow buys winners and sells losers, [[Price Impact|impact]] sustains the trend, the opposite of mean-reverting efficiency.; mechanism \"Panic removes liquidity\": Providers who fear [[Adverse Selection|adverse selection]] after a lucky streak cancel and fail to refill, so the ask rises faster and buyers panic into m…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-039-v1-22.md / Trend-Following; unit-039-v1-22.md / Market-Maker Panic and explains the concrete case(s): 2010 and 1962 flash crashes — The self-reinforcing panic loop matches the patterns of the 2010 and 1962 flash crashes, where prices jumped without any news."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Slow trend-following generates few trades and is less dangerous; the unstable mode is the fast one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: These loops explain how small shocks become large jumps endogenously, bridging micro-impact and macro-volatility."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Impact Is the Transmission Belt for Destabilising Feedback Loops (prerequisite) — The general loop claim this details.; Deleveraging and Contagion Spirals Can Cause Crashes Without News (counterpoint) — A different loop family.; Market-Making Is at Best Marginally Profitable (evidence) — Explains why providers withdraw together."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Deleveraging and Contagion Spirals Can Cause Crashes Without News",
+      "path": "threads/Deleveraging and Contagion Spirals Can Cause Crashes Without News.md",
+      "note_sha256": "25458a49df2e58501b248fa1df2e5c52bfd4800ebb2f0b95a5baf1796abbb6a6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Can stop-loss, option-hedging, and cross-asset contagion trigger crashes on their own?\", with the source-specific claim: Deleveraging and contagion spirals, including stop-loss and option-hedging (portfolio-insurance) selling and cross-asset impact via overlapping portfolios, can trigger crashes endogenously, as in the 1987 crash and the 2007 quant crunch."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the supporting role: premise \"Stop-loss and margin calls\": Stop-loss and margin-call strategies force sales after falls; [[Price Impact|impact]] pushes prices lower, triggering more stops in a self-reinforcing spi…; evidence \"1987 and 2007\": Option-hedging (delta-hedging short puts) mechanically sold into the 1987 fall, and overlapping portfolios transmitted the 2007 quant crunch across assets…; mechanism \"Contagion via overlapping portfolios\": Inter-market and cross-asset [[Metaorder and Order-Splitting|contagion]] spreads one asset's liquidation to correlated assets, vindating the initial drop…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-039-v1-22.md / Deleveraging Spirals; unit-039-v1-22.md / Contagion and explains the concrete case(s): 1987 portfolio insurance — About $80bn of portfolio insurance forced sales equal to ~80% of daily liquidity into the 1987 falling market, the canonical deleveraging spiral."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The statement that spirals require crowding and isolated stop-losses are benign identifies the direction of the boundary but does not explain the threshold mechanism—overlapping portfolios, synchronized constraints, or liquidation volume relative to available liquidity."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Endogenous deleveraging and contagion explain crashes without news and motivate macro-prudential attention to crowding."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Impact Is the Transmission Belt for Destabilising Feedback Loops (prerequisite) — The general loop claim this details.; Trend-Following and Market-Maker Panic Amplify Price Moves (counterpoint) — A different loop family.; Instantaneous Prices Are Fragile Benchmarks for Large Portfolios (evidence) — Mark-to-market at fragile prices worsens these spirals."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "name": "Instantaneous Prices Are Fragile Benchmarks for Large Portfolios",
+      "path": "threads/Instantaneous Prices Are Fragile Benchmarks for Large Portfolios.md",
+      "note_sha256": "abef2857a4075385284ec441f1730a96b71f0fdf6e9b30af062506afe3feeb03",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Are instantaneous market prices a sound benchmark for valuing large portfolios?\", with the source-specific claim: Because the marginal supply and demand at the traded price are near zero (a pyramid on its tip), instantaneous prices are fragile and unsuitable as mark-to-market benchmarks for large portfolios; a square-root-law haircut (about 1.5% for a 1% position in a 2%-volatility stock) should be applied."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 2-move chain for the supporting role: premise \"Marginal liquidity is near zero\": The [[Latent vs Revealed Liquidity|latent-liquidity model]] implies the marginal supply and demand at the traded price are near zero—a pyramid on its tip.; mechanism \"Square-root haircut\": Using the [[Square-Root Law of Impact|square-root law]], the impact-corrected value of a 1% holding in a 2%-volatility stock is about 1.5% below the marke…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-039-v1-22.md / Conclusion: In Prices We Trust? and explains the concrete case(s): 1.5% haircut for a 1% position — The square-root law implies a 1% position in a 2%-vol stock should be marked about 1.5% below the instantaneous market price."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The qualification merely says the haircut depends on participation rate and market conditions. It does not bound the 1.5% example by liquidation horizon, volume normalization, volatility regime, or the square-root-law prefactor needed to apply it safely."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Mark-to-market at fragile prices overstates large portfolios and can worsen deleveraging spirals, a systemic-risk warning."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Impact Is the Transmission Belt for Destabilising Feedback Loops (prerequisite) — The fragility this quantifies.; Metaorder Impact Follows the Universal Square-Root Law (evidence) — The law used to compute the haircut.; Latent Liquidity Obeying a Diffusion Field Micro-Founds Square-Root Impact (evidence) — The theory behind the fragility."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Micro-Regulation Often Has Counter-Intuitive Effects",
+      "path": "threads/Micro-Regulation Often Has Counter-Intuitive Effects.md",
+      "note_sha256": "39fa09dc7bb52c80ecb1babf948c6eaf9bd68226309e623ab24d4e999123cc52",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The claim ranges over eight different regulatory tools and says each also widens spreads or raises adverse selection. Chapter 22 presents tool-specific and sometimes two-sided effects; that universal causal statement is broader than the cited evidence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The reasoning lists the full regulatory toolkit but substantively explains only tick-size and resting-time side effects, then substitutes the generic statement that markets adapt. It is insufficient to decode why the other named tools are counter-intuitive."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the reasoning to unit-039-v1-22.md / A Short Review of Micro-Regulatory Tools; unit-039-v1-22.md / Microstructural Rules; unit-039-v1-22.md / Discussion; unit-039-v1-22.md / Tick Size and explains the concrete case(s): Tick-size trade-offs — Larger tick sizes thicken best-quote volume but also widen spreads and increase adverse-selection exposure, illustrating the counter-intuitive pattern."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: Circuit breakers can help if latent liquidity exists to refill after a halt, but can also accelerate selling before a trip."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: Naive regulation often backfires, motivating careful, mechanism-aware design of market rules."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Naive Transaction Taxes Can Widen Spreads and Increase Volatility (elaboration) — The flagship counter-intuitive result.; Impact Is the Transmission Belt for Destabilising Feedback Loops (prerequisite) — The feedback this regulation targets.; Faster Auctions Mean Less Local Liquidity and Higher Impact (evidence) — Informs the batch-auction tool."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "name": "Naive Transaction Taxes Can Widen Spreads and Increase Volatility",
+      "path": "threads/Naive Transaction Taxes Can Widen Spreads and Increase Volatility.md",
+      "note_sha256": "7e9315ffd605b1c70b19ae653b1dabbed65e7d8baf52b3e087865e126ea0ddd0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the note's question, \"Can a financial transaction tax reduce volatility by 'throwing sand in the wheels'?\", with the source-specific claim: A financial transaction tax intended to 'throw sand in the wheels' can backfire: by charging frequent market-makers it widens the bid-ask spread, which the market interprets as a larger informational step, potentially increasing rather than decreasing volatility, consistent with the historical drop in spreads unaccompanied by a volatility explosion."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides an ordered 3-move chain for the leaf role: premise \"Taxing market-makers widens spreads\": By charging frequent market-makers, an FTT raises their per-trade cost, so they widen the [[Bid-Ask Spread|spread]] to compensate.; objection \"Wider spreads may raise volatility\": The response-function evidence suggests each price-changing trade is read as carrying spread-scale information, so wider steps propagate to larger volatil…; evidence \"Historical spread drop without volatility explosion\": Spreads fell from ~60 basis points to a few basis points over a century without a volatility explosion, and natural experiments link higher costs to highe…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The prose anchors correctly point to Chapter 22's FTT section, but the inserted source image is Figure 22.1, which depicts the probability of 10-sigma jumps over 1992-2013. Its rendered alt text and caption incorrectly describe a spread-volatility cross-section."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary rather than a generic complexity caveat: The mechanism is a hypothesis; the spread-volatility relation has other contributing factors."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specifies what changes for interpretation, modelling, or action: An FTT is a prime example of a well-intentioned tool that could increase rather than decrease volatility, a caution for regulators."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the role of each linked decoder in prose: Micro-Regulation Often Has Counter-Intuitive Effects (prerequisite) — The survey this details.; Volatility per Trade Is Proportional to the Spread (evidence) — The relation behind the spread-volatility argument.; The Spread Is an Adverse-Selection Premium Setting Martingale Quotes (evidence) — The theory of the spread this uses."
+        }
+      ]
+    }
+  ]
+}

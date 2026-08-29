@@ -1,0 +1,2424 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "algorithms-to-live-by",
+  "generated_at": "2026-08-20T19:33:26Z",
+  "section_records_sha256": "0b43a5090e0f375cb46c716d2ac3df330a8d488959b0c9d18783a501ac9a0cba",
+  "score_summary": {
+    "concepts": {
+      "total": 13,
+      "score2": 12,
+      "below2": 1
+    },
+    "threads": {
+      "total": 41,
+      "score2": 27,
+      "below2": 14
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "bounded-rationality",
+      "path": "concepts/Bounded Rationality.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Two substantive anchors (the introduction's finite-life framing and the conclusion's cost-of-thinking synthesis) are enough for the central role, but ten additional examples merely say the concept is grounded in a source unit.",
+      "suggested_repair": "Replace each generic source-unit example with a unit-specific case explaining how bounded rationality operates there, or remove units where the concept is only incidentally linked."
+    },
+    {
+      "kind": "concept",
+      "id": "cache",
+      "path": "concepts/Cache.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The closet/LRU, Noguchi filing, sorting, and thrashing cases ground the concept well, but 'Cache in source unit 8' is a generic assertion and unit 8 is the explore-exploit chapter rather than a material cache treatment.",
+      "suggested_repair": "Remove the unit-8 placeholder and source binding, or identify and explain the exact unit-8 passage that materially develops caching."
+    },
+    {
+      "kind": "concept",
+      "id": "computational-kindness",
+      "path": "concepts/Computational Kindness.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The meeting-request and parking/transit cases support the concept, but the unit-16 placeholder is non-explanatory and the introduction example recasts 'finite procedure' as 'not authority' without the source making that contrast.",
+      "suggested_repair": "Keep the conclusion's concrete kindness cases; either supply an exact network-chapter bridge and a source-backed introduction inference or remove those two weak examples."
+    },
+    {
+      "kind": "concept",
+      "id": "congestion-control",
+      "path": "concepts/Congestion Control.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "AIMD, ant foraging, and bufferbloat are strong Chapter 10 anchors, but 'Congestion Control in source unit 17' provides no case and unit 17 chiefly develops strategic interaction.",
+      "suggested_repair": "Replace the unit-17 placeholder with the exact game-theory passage that materially develops congestion control, or remove that source binding."
+    },
+    {
+      "kind": "concept",
+      "id": "optimal-stopping",
+      "path": "concepts/Optimal Stopping.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The secretary problem, house selling, and the conclusion's 63% failure lesson fully ground the concept, while 'Optimal Stopping in source unit 6' is only a generic placeholder despite the introduction containing a usable apartment-hunt case.",
+      "suggested_repair": "Rewrite the unit-6 example around the introduction's San Francisco apartment hunt and explain how it instantiates one-pass, no-recall stopping."
+    },
+    {
+      "kind": "concept",
+      "id": "protocol",
+      "path": "concepts/Protocol.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "TCP, the two-generals problem, backchannels, and constrained requests provide sufficient grounding, but 'Protocol in source unit 17' is a bare assertion rather than an explained strategic-interdependence case.",
+      "suggested_repair": "Name and explain the exact Chapter 11 protocol or mechanism-design passage, or drop the generic unit-17 example and binding."
+    },
+    {
+      "kind": "concept",
+      "id": "scheduling-policy",
+      "path": "concepts/Scheduling Policy.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Deadline metrics, Mars Pathfinder priority inversion, and the introduction's scheduling preview ground the concept, but 'Scheduling Policy in source unit 9' is a placeholder and unit 9 centers sorting.",
+      "suggested_repair": "Remove the unit-9 placeholder/source binding unless a specific ordering passage materially develops scheduling; if retained, explain that passage's scheduling mechanism."
+    },
+    {
+      "kind": "concept",
+      "id": "conditional-updating",
+      "path": "concepts/Conditional Updating.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Chapter 6 examples are sound, but the note overstates Chapter 1 by calling its full-information threshold precisely Bayesian, and it includes six generic source-unit placeholders that do not explain evidentiary mappings.",
+      "suggested_repair": "Remove or carefully qualify the Bayesian stopping claim unless an exact source-backed derivation is added; replace each placeholder with a concrete unit-specific example or remove the non-material source binding."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/An Algorithm Is a Procedure, Not an Authority.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The note claims algorithms cannot supply purpose, acceptable risk, or responsibility, but the cited introduction defines algorithms and raises a reductive worry without establishing that normative conclusion.",
+      "suggested_repair": "Narrow the claim to the source's explicit distinction—algorithms are finite procedures broader than computers and offer concepts even when no ready answer exists—or add exact source evidence for the normative boundary."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/An Algorithm Is a Procedure, Not an Authority.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning leaps from the finite-step definition to contested objectives and omitted costs without source-backed intermediate moves.",
+      "suggested_repair": "Rebuild the reasoning from the introduction's actual sequence: finite procedures, messy real-world problems, time/accuracy tradeoffs, and computer science as a vocabulary; do not add value claims without a cited source."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/An Algorithm Is a Procedure, Not an Authority.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The anchor says the introduction answers its reductive worry by separating procedure from purpose, but the normalized passage does not make that answer.",
+      "suggested_repair": "Correct the anchor to what the introduction actually says, or bind a different exact passage that explicitly supports the procedure/purpose distinction."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/An Algorithm Is a Procedure, Not an Authority.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The consequence about keeping computational insight in the service of judgment depends on the unsupported procedure/purpose thesis.",
+      "suggested_repair": "Derive a consequence from the source's explicit claim that algorithms clarify key issues and offer practical procedures without always yielding a strict numerical answer."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "dimension": "claim",
+      "score": 0,
+      "concern": "The note's repeated-play/Tit-for-Tat claim is not present in the cited Chapter 11 and therefore assigns an external game-theory thesis to this book.",
+      "suggested_repair": "Re-author the claim around the chapter's actual cooperation mechanisms: dominant defection, price of anarchy, mechanism design that changes payoffs, and emotion as credible commitment."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Repetition, reputation, reciprocity, and observability drive both moves, but none is developed in the cited source unit.",
+      "suggested_repair": "Replace the moves with a source-faithful chain showing why the prisoner's dilemma loads incentives against cooperation and how payoff redesign or credible emotional commitment changes the game."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Tit-for-Tat tournament anchor and its nice/retaliatory/forgiving/clear properties do not occur anywhere in the normalized Chapter 11 source.",
+      "suggested_repair": "Delete the absent case and anchor the decoder in the Godfather mechanism-design example, price of anarchy, or the chapter's emotion-as-mechanism-design discussion."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The retaliation qualification addresses an iterated-game mechanism that the book does not present.",
+      "suggested_repair": "Use the chapter's own counterpressure—for example, that the prisoner's dilemma is deliberately loaded against cooperation and that interventions change incentives rather than prove virtue sufficient."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The recommendation to design for repetition and observability follows the absent Tit-for-Tat material, not the book's argument.",
+      "suggested_repair": "State a source-specific consequence: durable cooperation requires changing the payoff structure or establishing credible commitments so cooperation becomes individually sustainable."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Algorithmic Insight Has a Boundary in Human Judgment.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The conclusion supports computational kindness and forgiveness but not the broader three-part claim that algorithms cannot determine values, social meanings, or which problems people ought to create.",
+      "suggested_repair": "Reframe the note around the conclusion's explicit boundary between tractable techniques and humane use, or add exact source passages for each asserted limit."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Algorithmic Insight Has a Boundary in Human Judgment.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The goals/categories/moral-consequences sequence is an external normative argument rather than the conclusion's reasoning about tractability, cognitive burden, design, and forgiveness.",
+      "suggested_repair": "Reconstruct the conclusion's actual moves and show exactly where a boundary follows; otherwise remove the unsupported judgment language."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Algorithmic Insight Has a Boundary in Human Judgment.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The closing anchor paraphrases the source as saying algorithms serve judgment rather than abolish it, language and reasoning the conclusion does not provide.",
+      "suggested_repair": "Anchor the note to the conclusion's exact claims about assumptions, simplification, error-delay tradeoffs, chance, computational kindness, and self-forgiveness."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Algorithmic Insight Has a Boundary in Human Judgment.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The scrutiny-not-dismissal qualification is generic and lacks a source-specific case or mechanism.",
+      "suggested_repair": "Qualify the claim with a concrete conclusion case, such as the 18-cent coin's computational cost or parking design's tradeoffs, showing both algorithmic value and the remaining design judgment."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Algorithmic Insight Has a Boundary in Human Judgment.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The consequence merely restates the unsupported 'sharpen judgment' thesis.",
+      "suggested_repair": "Use the source's concrete end state: frame easier problems for others and evaluate one's own bounded decisions by rational process rather than perfect outcomes."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/Rationality Includes the Cost of Thinking.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Rationality Includes the Cost of Thinking supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "path": "threads/Problem Structure Should Precede Advice.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Rationality Includes the Cost of Thinking\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Rationality Includes the Cost of Thinking\" with a typed role and a source-specific explanation of how Problem Structure Should Precede Advice supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "path": "threads/Search Requires a Rule for When to Commit.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Search Requires a Rule for When to Commit supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Explore and Exploit Require a Time Horizon.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Explore and Exploit Require a Time Horizon supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Organization Pays Only When Retrieval Benefits Exceed Its Cost.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Organization Pays Only When Retrieval Benefits Exceed Its Cost supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "path": "threads/Conditional Updating Makes Uncertainty Actionable.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Conditional Updating Makes Uncertainty Actionable supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Regularization Protects Future Performance.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Conditional Updating Makes Uncertainty Actionable\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Conditional Updating Makes Uncertainty Actionable\" with a typed role and a source-specific explanation of how Regularization Protects Future Performance supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "path": "threads/Exact Optimization Is Sometimes the Wrong Demand.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Exact Optimization Is Sometimes the Wrong Demand supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "path": "threads/Shared Systems Need Explicit Coordination Rules.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Shared Systems Need Explicit Coordination Rules supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "path": "threads/Other Minds Turn Choice Into Recursion.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Other Minds Turn Choice Into Recursion supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Other Minds Turn Choice Into Recursion\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Other Minds Turn Choice Into Recursion\" with a typed role and a source-specific explanation of how Cooperation Requires Supportive Conditions supports, qualifies, or operationalizes that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "path": "threads/Good Process Does Not Guarantee a Good Outcome.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section omits the declared parent \"Human Decisions Are Computational Problems Under Constraints\", so it does not explain the note-to-parent support relation required by the decoder contract.",
+      "suggested_repair": "Add a prose Connections entry for \"Human Decisions Are Computational Problems Under Constraints\" with a typed role and a source-specific explanation of how Good Process Does Not Guarantee a Good Outcome supports, qualifies, or operationalizes that parent."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "bounded-rationality",
+      "name": "Bounded Rationality",
+      "path": "concepts/Bounded Rationality.md",
+      "note_sha256": "441df25bc2003ac5db1d0464896dbe4c96ae295e87f1b8d1223a49c2348c53cd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Bounded Rationality is and the properties that make it count: Bounded rationality is the condition in which decisions must be made within finite time, memory, attention, and information; rather than assuming unlimited analysis, it treats the act of computation as a scarce resource that itself must be spent wisely."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Bounded rationality operates by changing the standard of rationality: a procedure is rational if it makes good use of limited resources, not if it exhaustively considers every option."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Two substantive anchors (the introduction's finite-life framing and the conclusion's cost-of-thinking synthesis) are enough for the central role, but ten additional examples merely say the concept is grounded in a source unit."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Relaxation, Computational Kindness—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Bounded Rationality is the root condition that [[Human Decisions Are Computational Problems Under Constraints]] names and that [[Rationality Includes the Cost of Thinking]] makes precise; nearly every other thread assumes it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "optimal-stopping",
+      "name": "Optimal Stopping",
+      "path": "concepts/Optimal Stopping.md",
+      "note_sha256": "1d38fe0296115c599425f2814788f11137b7bad3ad5a97367ae16d10e55ad668",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Optimal Stopping is and the properties that make it count: Optimal stopping is the family of rules that decide when to end a search and commit, in situations where options appear one at a time, rejected options are gone forever, and gathering more information both sharpens judgment and risks losing the best option already seen."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Optimal stopping converts an anguished 'when to look and when to leap' dilemma into a provable procedure whose form depends on what is known: with no information beyond relative rank, the Look-Then-Leap rule applies; with full information (an objective scale), a threshold rule applies; when waiting has a cost, the threshold is a fixed price rather than a fraction."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The secretary problem, house selling, and the conclusion's 63% failure lesson fully ground the concept, while 'Optimal Stopping in source unit 6' is only a generic placeholder despite the introduction containing a usable apartment-hunt case."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Explore-Exploit Tradeoff, Conditional Updating—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Optimal Stopping is the concept behind [[Search Requires a Rule for When to Commit]] and [[Commitment Changes the Value of Further Information]], and it supplies the closing process-versus-outcome lesson of [[Good Process Does Not Guarantee a Good Outcome]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "explore-exploit-tradeoff",
+      "name": "Explore-Exploit Tradeoff",
+      "path": "concepts/Explore-Exploit Tradeoff.md",
+      "note_sha256": "3b4ffed3404eb4db4ee9e8b88344a778a170c2c74ed23954eb31188aced38d1b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Explore-Exploit Tradeoff is and the properties that make it count: The explore-exploit tradeoff is the allocation of effort between gathering information about unknown options (exploration) and using options already known to pay off (exploitation)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Explore-exploit operates through the multi-armed bandit, where each pull is both a chance to win and a chance to learn."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The explanatory anchors are The multi-armed bandit and the Gittins index; The interval makes the strategy in life and film; The introduction's preview of the tradeoff, tied to Chapter 2, on the Gittins index; Chapter 2, on seizing the interval; Introduction, on practical takeaways from computer science."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Optimal Stopping, Randomization—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Explore-Exploit Tradeoff is the concept behind [[Explore and Exploit Require a Time Horizon]], [[Exploration Purchases Information About Unknown Options]], and [[Exploitation Turns Knowledge Into Reliable Value]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "cache",
+      "name": "Cache",
+      "path": "concepts/Cache.md",
+      "note_sha256": "df22bf5234d7e9ba11a0224860b375a3d30768796918c5437672396c641d326e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Cache is and the properties that make it count: A cache is a small, quickly accessible store that retains the items most likely to be needed again soon, while larger, slower storage holds the rest."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: A cache operates through its eviction policy: when the small store fills, some item must leave."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The closet/LRU, Noguchi filing, sorting, and thrashing cases ground the concept well, but 'Cache in source unit 8' is a generic assertion and unit 8 is the explore-exploit chapter rather than a material cache treatment."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Scheduling Policy, Sorting—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Cache is the concept behind [[Caching Treats Forgetting as Resource Allocation]] and [[Recency Is a Useful Guess About Future Need]], and the resource it names underlies [[Organization Pays Only When Retrieval Benefits Exceed Its Cost]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "scheduling-policy",
+      "name": "Scheduling Policy",
+      "path": "concepts/Scheduling Policy.md",
+      "note_sha256": "fefe7b39840cc3be251068e40d9325a91a172ee48557f0a4cefb40ad51b89667",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Scheduling Policy is and the properties that make it count: A scheduling policy is a rule for selecting which task to do next when deadlines, durations, importance weights, precedence constraints, and switching costs all compete."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: A scheduling policy operates by matching a metric to a strategy: Earliest Due Date minimizes maximum lateness; Shortest Processing Time (or its weighted form, importance-per-unit-time) minimizes the sum of (weighted) completion times; Moore's Algorithm minimizes the number of late tasks."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Deadline metrics, Mars Pathfinder priority inversion, and the introduction's scheduling preview ground the concept, but 'Scheduling Policy in source unit 9' is a placeholder and unit 9 centers sorting."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Cache, Relaxation—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Scheduling Policy is the concept behind [[Scheduling Treats Time as a Scarce Queue]] and [[Interruptions Carry Switching Costs]], and it supplies the intractability cases behind [[Intractability Can Guide Problem Selection]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "conditional-updating",
+      "name": "Conditional Updating",
+      "path": "concepts/Conditional Updating.md",
+      "note_sha256": "6e633c05e0cb8b214707b0ace1ade75313124c806b6da72e7c9428e245ada43c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Conditional Updating is and the properties that make it count: Conditional updating is the disciplined revision of a belief in light of new evidence, formalized by Bayes's Rule: combine what you already believed (the prior) with how likely the new evidence would be under each hypothesis (the likelihood), then read off the updated confidence."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Conditional updating operates through prediction rules derived from the prior distribution: a power-law prior yields a multiplicative rule (predict a constant multiple of what has been seen), a normal prior yields an average rule (predict the natural mean), and an Erlang (memoryless) prior yields an additive rule (predict a constant extra amount)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Laplace's Law, the Copernican Principle, and media-distorted priors are well tied to Chapter 6, but the note also calls the full-information stopping threshold 'precisely' a Bayesian update even though Chapter 1 derives it from known percentiles and remaining opportunities without that Bayesian claim; six generic source-unit placeholders add no explanatory grounding."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Overfitting, Explore-Exploit Tradeoff—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Conditional Updating is the concept behind [[Conditional Updating Makes Uncertainty Actionable]] and [[Prior Knowledge Should Be Updated Rather Than Erased]], and it supplies the predictive substance of [[Exploration Purchases Information About Unknown Options]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "overfitting",
+      "name": "Overfitting",
+      "path": "concepts/Overfitting.md",
+      "note_sha256": "e7bb68302cffb754c172e4f7b2f00652a1c0dfba6e11a3ba605358ff7e9ab612",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Overfitting is and the properties that make it count: Overfitting is the error in which a model fits the data it has seen so precisely that it captures noise and accident alongside the real pattern, so that adding more factors improves the fit on past data while degrading predictions about the future."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Overfitting operates as a warning whenever measurement is noisy or a proxy for what matters: the more flexibly a model can match the data, the more danger it is in."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The explanatory anchors are Darwin's marriage list and the nine-factor model; Taste, metrics, and training scars; The introduction's preview of thinking less, tied to Chapter 7, on the case against complexity; Chapter 7, on overfitting everywhere; Introduction, on the hard-won precepts of computer science."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Conditional Updating, Regularization—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Overfitting is the concept behind [[Overfitting Makes Past Success a Poor Guide]] and the warning half of [[Regularization Protects Future Performance]], and it motivates the conclusion's counsel to be forgiving of bounded minds."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "relaxation",
+      "name": "Relaxation",
+      "path": "concepts/Relaxation.md",
+      "note_sha256": "39f9342031658ae89f5116ec98009040f7f96a4db9ad38f5d0d413a3bb914e72",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Relaxation is and the properties that make it count: Relaxation is a family of techniques that respond to intractable optimization problems by altering the problem itself: removing constraints to solve an easier version (Constraint Relaxation), turning discrete choices into a continuum (Continuous Relaxation), or downgrading impossibilities into costs (Lagrangian Relaxation)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Relaxation operates by producing both a starting point and a bound."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The explanatory anchors are The minimum spanning tree as a lower bound; Lagrangian Relaxation and the sports schedule; Relaxation previewed as one of the book's takeaways; The conclusion's 'good enough' verdict, tied to Chapter 8, on constraint relaxation; Chapter 8, on Lagrangian relaxation; Introduction, on the hard-won precepts of computer science; Conclusion, on problems that admit straightforward solutions."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Randomization, Approximation—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Relaxation is the method behind [[Relaxation Makes Hard Problems Tractable]] and the practical substance of [[Approximation Can Be Better Than Delayed Perfection]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "randomization",
+      "name": "Randomization",
+      "path": "concepts/Randomization.md",
+      "note_sha256": "9cca7f2d60d127404760d263a65b1a812c15206652679207c4bb27c0b55cfd2d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Randomization is and the properties that make it count: Randomization is the deliberate introduction of chance into an algorithm, whether to estimate a quantity by sampling (the Monte Carlo method), to test a property by checking random witnesses (the Miller-Rabin primality test), to break symmetry among competing senders (Exponential Backoff), or to escape local maxima in optimization (jitter, random restarts, simulated annealing)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Randomization operates by converting deterministic impossibility into probabilistic near-certainty."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The explanatory anchors are The Miller-Rabin primality test; The Monte Carlo method from solitaire to neutrons; Simulated annealing and escaping the local maximum, tied to Chapter 9, on randomized algorithms; Chapter 9, on sampling; Chapter 9, on simulated annealing."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Relaxation, Explore-Exploit Tradeoff—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Randomization is the concept behind [[Randomness Can Be a Deliberate Computational Tool]] and [[Sampling Converts Complexity Into Estimation]], and its symmetry-breaking role underlies [[Shared Systems Need Explicit Coordination Rules]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "protocol",
+      "name": "Protocol",
+      "path": "concepts/Protocol.md",
+      "note_sha256": "71ec89613892c8364599afb76808398306275d40e200960eba47aaa74fe0b624",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Protocol is and the properties that make it count: A protocol is a shared convention of procedures and expectations, from handshakes and hellos to the full TCP specification, that lets multiple parties coordinate communication despite delay, ambiguity, or incomplete visibility."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: A protocol operates by defining both the messages and the meta-messages: how to begin (the triple handshake), how to confirm receipt (ACKs and serial numbers), how to detect loss (duplicate ACKs), and how to recover (retransmission, Exponential Backoff)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "TCP, the two-generals problem, backchannels, and constrained requests provide sufficient grounding, but 'Protocol in source unit 17' is a bare assertion rather than an explained strategic-interdependence case."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Congestion Control, Equilibrium—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Protocol is the concept behind [[Shared Systems Need Explicit Coordination Rules]] and [[Acknowledgment Prevents Ambiguity From Becoming Endless Inference]], and it is the procedural substrate on which [[Congestion Control Protects Shared Capacity]] is built."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "congestion-control",
+      "name": "Congestion Control",
+      "path": "concepts/Congestion Control.md",
+      "note_sha256": "67530a0d46c62f4ab43b76bdddba4c7d97921f9581c1510ca0dc29e5ae217802",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Congestion Control is and the properties that make it count: Congestion control is the set of distributed rules by which many independent senders share a finite common capacity, each probing for more bandwidth (additive increase) and backing off hard when loss signals congestion (multiplicative decrease)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Congestion control operates through AIMD (Additive Increase, Multiplicative Decrease), producing the characteristic TCP sawtooth of steady upward climbs punctuated by steep drops."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "AIMD, ant foraging, and bufferbloat are strong Chapter 10 anchors, but 'Congestion Control in source unit 17' provides no case and unit 17 chiefly develops strategic interaction."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Protocol, Equilibrium—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Congestion Control is the concept behind [[Congestion Control Protects Shared Capacity]] and the distributed-allocation model that [[Cooperation Requires Supportive Conditions]] extends into the social domain."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "equilibrium",
+      "name": "Equilibrium",
+      "path": "concepts/Equilibrium.md",
+      "note_sha256": "56b08e477c28dc0ce19eb2bd8528d6fd30a92bc337b0b80a5ce19a1e871f7281",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Equilibrium is and the properties that make it count: An equilibrium, in the game-theoretic sense established by Nash, is a set of strategies, one per player, such that no player can improve by changing strategy alone, given the strategies of the others."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Equilibrium operates as both a prediction and a warning."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The explanatory anchors are The prisoner's dilemma and dominant defection; The tragedy of the commons and the vacation race; Mechanism design and the Godfather, tied to Chapter 11, on dominant strategies for better or worse; Chapter 11, on the tragedy of the commons; Chapter 11, on mechanism design."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Protocol, Congestion Control—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Equilibrium is the concept behind [[Equilibrium Describes Stability but Not Goodness]] and the stable-outcome foil against which [[Cooperation Requires Supportive Conditions]] and [[Theoretically Ideal Strategies May Be Unusable]] are written."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "computational-kindness",
+      "name": "Computational Kindness",
+      "path": "concepts/Computational Kindness.md",
+      "note_sha256": "b66302a341f259c48ef38eced23964a29a4211fbee821243b12c139ddcc714e9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note identifies what Computational Kindness is and the properties that make it count: Computational kindness is the principle of framing one's requests, choices, and shared systems so as to minimize the computational labor imposed on others: stating one's preferences rather than withholding them, offering constrained rather than open-ended options, and designing environments that present easy rather than intractable decision problems."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book-specific mechanism rather than stopping at a dictionary gloss: Computational kindness operates by recognizing that every interaction poses the other party a computational problem, and that many of those problems (especially simulating another mind) are intrinsically hard."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The meeting-request and parking/transit cases support the concept, but the unit-16 placeholder is non-explanatory and the introduction example recasts 'finite procedure' as 'not authority' without the source making that contrast."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors—Bounded Rationality, Protocol—and follows them with misuse or failure cases."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is explicit and graph-specific: Computational Kindness is the concept behind [[Computational Kindness Reduces Other People's Search Costs]] and the bridge by which [[Good Process Does Not Guarantee a Good Outcome]] becomes an ethical stance, and it also underlies [[Algorithmic Insight Has a Boundary in Human Judgment]]."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Human Decisions Are Computational Problems Under Constraints",
+      "path": "threads/Human Decisions Are Computational Problems Under Constraints.md",
+      "note_sha256": "5c34b66c67ebe6e13c6694b7564953a2b12e082429d500e62618ffa0ac7e69a7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Many everyday decisions share the structure of computational problems because time, memory, attention, information, and opportunities are limited while choices must still be made, so computer science offers not just tools but a vocabulary and standard for rationality under constraint."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Finite lives pose a fixed set of problems → mechanism: Computers face the same constraints and have found responses → inference: Human error often reflects problem hardness, not folly → implication: The book's branches each apply this computational lens."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The apartment hunt and the 37% rule (Introduction, on searching for an apartment in San Francisco); The hard-won precepts that defy intuition (Introduction, on the hard-won precepts of computer science)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: A useful analogy requires a genuine match between the human situation and the problem structure; a familiar algorithm is not automatically good advice, and real situations can combine structures in ways no single rule covers."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because human decisions are computational problems under constraints, the rational response is to seek the right procedure for the constraint at hand rather than to demand exhaustive deliberation, a reframe that organizes every chapter and the book's closing ethics."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Rationality Includes the Cost of Thinking (elaboration: This branch makes precise the resource-aware standard of rationality the root assumes.); Search Requires a Rule for When to Commit (application: This branch applies the root model to one-pass irreversible search.); Explore and Exploit Require a Time Horizon (application: This branch applies the root model to repeated learning.); Organization Pays Only When Retrieval Benefits Exceed Its Cost (application: This branch applies the root model to memory and ordering.); Conditional Updating Makes Uncertainty Actionable (application: This branch applies the root model to belief revision under evidence.); Exact Optimization Is Sometimes the Wrong Demand (application: This branch applies the root model to intractable optimization.); Shared Systems Need Explicit Coordination Rules (application: This branch applies the root model to communication and coordination.); Other Minds Turn Choice Into Recursion (application: This branch applies the root model to strategic interaction.); Good Process Does Not Guarantee a Good Outcome (application: This branch synthesizes the evaluative lesson of the whole computational thesis.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Rationality Includes the Cost of Thinking",
+      "path": "threads/Rationality Includes the Cost of Thinking.md",
+      "note_sha256": "f11ba947fb943d867b06cd01b12ee559955b2d05c32888897b498137119e4f5f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A rational decision procedure must account for the time and effort required to compute an answer, so the rational choice is often to assume, approximate, or accept chance rather than to insist on an exact optimum that exhausts the opportunity."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: The modern computer is not an exhaustive calculator → mechanism: The cost of thinking must enter the standard of rationality → implication: Behavioral economics misses the problem-hardness half of the story."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Why four-year-olds beat supercomputers (Introduction, on cognitive tasks and supercomputers)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Thinking costs do not excuse avoidable carelessness; they identify why some exact analyses are unavailable or counterproductive, and they require testing whether a shortcut fits the actual environment."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because rationality includes the cost of thinking, the right question becomes not 'what is the best answer?' but 'what is the best procedure given what I can afford to compute?', a reframe that licenses every subsequent branch's approximations and heuristics."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Problem Structure Should Precede Advice (elaboration), Algorithms Make Tradeoffs Visible (elaboration), Human Error Can Reflect Problem Hardness (qualification), An Algorithm Is a Procedure, Not an Authority (qualification), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Problem Structure Should Precede Advice",
+      "path": "threads/Problem Structure Should Precede Advice.md",
+      "note_sha256": "08ed7c113f25c5c41790344e195936f95f2223fbfcf3887a1626f3773e24be8d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Decision rules become useful only after identifying the problem's structure—whether it involves one-pass commitment, repeated learning, limited memory, deadlines, uncertainty, or strategic interaction—because different structures reward different procedures."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Different structures reward different procedures → implication: Diagnosis precedes the search for a rule."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The introduction's menu of distinct branches (Introduction, on practical takeaways from computer science)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Real situations can combine structures, requiring a hybrid policy or a judgment about which constraint matters most, so diagnosis is a starting point rather than a mechanical classification."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Diagnosing problem structure first prevents the misapplication of elegant rules to the wrong dilemmas and routes each decision to the branch of the book that actually fits its constraints."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Search Requires a Rule for When to Commit (application), Explore and Exploit Require a Time Horizon (application), Scheduling Treats Time as a Scarce Queue (application), but never explains how this note supports its declared parent, \"Rationality Includes the Cost of Thinking\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Algorithms Make Tradeoffs Visible",
+      "path": "threads/Algorithms Make Tradeoffs Visible.md",
+      "note_sha256": "279334cc92e183770dfe65b882affce2504fd0e1f6ef5315a1965e79766a556c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A decision rule is valuable because it exposes what must be sacrificed to gain speed, accuracy, information, order, or flexibility, turning vague demands for perfect judgment into procedures whose objective, inputs, and failure modes are explicit."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Formalization exposes the tradeoff → implication: Clarity about sacrifice improves judgment even without transfer."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The 37% rule as a named sacrifice (Introduction, on the provably optimal solution)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: An explicit model can still omit morally important or context-specific considerations, which must be added by judgment, so making a tradeoff visible is not the same as settling it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because algorithms expose tradeoffs, choosing a procedure becomes a deliberate statement about what one is willing to sacrifice, sharpening judgment even in domains too messy for direct numerical transfer."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Rationality Includes the Cost of Thinking (prerequisite: The resource-aware standard is what makes the cost of a procedure a visible tradeoff.); An Algorithm Is a Procedure, Not an Authority (qualification: Exposed tradeoffs still require human judgment about objectives and acceptable losses.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Human Error Can Reflect Problem Hardness",
+      "path": "threads/Human Error Can Reflect Problem Hardness.md",
+      "note_sha256": "01d85e341822e4fbfef67ee91d377dd7155d28882011e8de62cc8ce63a34ecae",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Some apparent mistakes arise because a decision problem is intrinsically difficult under limited time and information, not because the decision-maker is simply irrational, so evaluation should distinguish a poor procedure from a hard problem."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: People face the hardest cases → implication: Difficulty explains a class of errors."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The hardest cases that even computers cannot solve (Introduction, on the hardest cases people confront)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Difficulty does not make every shortcut sound; it motivates testing whether a heuristic fits the actual environment rather than excusing it automatically."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Recognizing problem hardness as a source of error replaces self-blame (or blame of others) with structural diagnosis, directing effort toward better procedures rather than toward impossible perfection."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Rationality Includes the Cost of Thinking (prerequisite: The resource-aware standard is what reframes some errors as responses to genuine difficulty.); Overfitting Makes Past Success a Poor Guide (counterpoint: This branch marks the boundary: not every error is problem hardness; some are structural mistakes like overfitting.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "An Algorithm Is a Procedure, Not an Authority",
+      "path": "threads/An Algorithm Is a Procedure, Not an Authority.md",
+      "note_sha256": "b4f9d537d8bc0bf08c7d6e89e36b79c648dbe92d4b9d9ed9083c0ad5fd729f38",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The procedure-versus-authority claim is clear, but its assertions about objectives, acceptable risks, and responsibility go beyond the cited introduction, which defines algorithms as finite steps and raises a reductive worry without establishing this normative boundary."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves jump from 'algorithm is a finite sequence of steps' to human-supplied objectives and excluded costs; the cited introduction does not supply that inference or an intervening source-backed mechanism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The introduction contains the finite-procedure definition and names the worry that computer guidance may be reductive, but it does not answer that worry by distinguishing procedure from purpose as the anchor claims."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Some narrow tasks have clear enough objectives for direct transfer; the boundary matters most when values and relationships are central, where the procedure cannot settle what should be optimized."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The conclusion that computational insight must remain 'in the service of judgment' depends on the note's under-grounded normative distinction rather than on the introduction's explicit account of algorithms."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Rationality Includes the Cost of Thinking (prerequisite: The resource-aware standard establishes why procedure, not authority, is what rationality under constraint offers.); Algorithmic Insight Has a Boundary in Human Judgment (elaboration: This branch states the final limit the conclusion draws from the procedure-not-authority distinction.); Computational Kindness Reduces Other People's Search Costs (application: Computational kindness is the constructive side of treating algorithms as procedures one designs for others.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Search Requires a Rule for When to Commit",
+      "path": "threads/Search Requires a Rule for When to Commit.md",
+      "note_sha256": "57913b3f626a9073fd35119f31fa3c680ee097f7a8e5a9f69d5a216d2d3dcc63",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: When options arrive sequentially and rejected choices cannot be recovered, the key decision is how long to learn before committing, because the central tension is between gathering information to calibrate a standard and the irreversible loss of every option passed over."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: The dilemma is when to look and when to leap → mechanism: Calibration requires giving up early options → implication: Search is an unavoidable tension, not a solvable anguish."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The secretary problem as the canonical structure (Chapter 1, on the secretary problem)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: The rule changes when options can return, values are measured on a common scale, or the number and order of choices are unknown, so the canonical structure is a starting point that must be adapted to the situation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Recognizing search as a problem of when to commit rather than which to pick converts an anguished dilemma into a procedural one, routing it to the formal solutions for sampling, thresholds, and the value of further information."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Sampling Creates the Standard Needed for Choice (elaboration), The Stopping Threshold Is Conditional Rather Than Universal (elaboration), Commitment Changes the Value of Further Information (elaboration), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Sampling Creates the Standard Needed for Choice",
+      "path": "threads/Sampling Creates the Standard Needed for Choice.md",
+      "note_sha256": "5b86dd0d6803ce7eb3234a30adb88b38b2f255bb2a2fcd735750a3571c5c244b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A period of noncommittal observation can be rational because it reveals the quality level against which later options should be judged, turning later selection from an uninformed guess into a comparison."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Without a baseline, no choice is informed → implication: Sampling trades early opportunities for a benchmark."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The Look-Then-Leap Rule (Chapter 1, on the Look-Then-Leap Rule)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Sampling is costly when early options are unusually valuable or when the search horizon is too short to support calibration, so the looking phase is rational only when there is enough time left to use what it reveals."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because sampling creates the standard for choice, a searcher with no external scale should accept an early phase of pure observation, accepting the risk that the best option lies within it in exchange for a benchmark that makes later commitment intelligible."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Search Requires a Rule for When to Commit (prerequisite: This branch depends on the one-pass search structure the parent establishes.); The Stopping Threshold Is Conditional Rather Than Universal (elaboration: The threshold rule makes the sample's benchmark precise.); Conditional Updating Makes Uncertainty Actionable (elaboration: Bayesian updating supplies the formal mechanism by which a sample revises the standard.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "The Stopping Threshold Is Conditional Rather Than Universal",
+      "path": "threads/The Stopping Threshold Is Conditional Rather Than Universal.md",
+      "note_sha256": "5c80c69661ac993065e40f4e292fdd4d408af09167d77f61581010e18089aabf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: For the classic finite, random-order, no-recall stopping problem, the optimal rule is to sample the first fraction 1/e = 0.37 of options and then leap for the next option that beats the sample, a threshold that is the sampling fraction for a restricted case rather than a universal life rule."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: The threshold balances two failure modes → mechanism: The 37% rule and its symmetry."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Michael Trick applies the rule to love (Chapter 1, on lover's leap)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: The procedure maximizes the chance of selecting the single best option, yet even under its assumptions it often does not obtain that outcome; altering the assumptions (rejection, recall, full information, a cost of waiting) changes the threshold's form."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: A precise threshold is valuable precisely because its assumptions reveal when it should not be copied directly, so the 37% rule functions as both a concrete answer for one case and a diagnostic of the conditions a real search must meet."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Search Requires a Rule for When to Commit (prerequisite: The threshold solves the parent's one-pass commitment structure.); Sampling Creates the Standard Needed for Choice (elaboration: The 37% fraction is the size of the sample that builds the standard.); Good Process Does Not Guarantee a Good Outcome (qualification: The 63% failure rate even under the optimal rule is the canonical case for separating process from outcome.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Commitment Changes the Value of Further Information",
+      "path": "threads/Commitment Changes the Value of Further Information.md",
+      "note_sha256": "0a80bd656c79c5518a70217895e2e004182b68fe75fa42556794311cb0513b64",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Once a decision is irreversible, information acquired by waiting must be weighed against the opportunity cost of losing options that cannot return, so the value of information depends on the cost of acquiring it, not only on its accuracy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: More observation improves but also endangers → implication: The cost of waiting sets the threshold."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The house-seller's fixed threshold (Chapter 1, on when to sell a house)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Where decisions can be revised or options recalled, waiting may be much less costly and a different search policy is appropriate, so the irreversibility of commitment is what makes information costly."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because commitment changes the value of further information, a rational searcher names the cost of waiting explicitly and lets it set the threshold, rather than treating more information as always better."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Search Requires a Rule for When to Commit (prerequisite: The irreversibility that makes information costly is the parent's defining structure.); The Stopping Threshold Is Conditional Rather Than Universal (elaboration: The threshold is precisely where the cost of information and the value of commitment are equated.); Explore and Exploit Require a Time Horizon (counterpoint: When options recur, information is not lost by taking it, and the tradeoff changes character.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Explore and Exploit Require a Time Horizon",
+      "path": "threads/Explore and Exploit Require a Time Horizon.md",
+      "note_sha256": "30472462b2cf512a0e9cf1f16b85e1dbd7685f07ee70ebf99c5cfc5915a75559",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: In repeated decisions, exploration is most valuable when there will be many future chances to use what is learned, while exploitation becomes more valuable as the remaining horizon shrinks, so the interval makes the strategy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Every day balances new and known → mechanism: The value of exploration falls, exploitation rises, over time → implication: Strategy reveals the interval."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The rising tide of Hollywood sequels (Chapter 2, on seizing the interval)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Future horizons are often uncertain, so the policy must adapt rather than follow a fixed calendar, and the value of each option depends on beliefs about how long the environment will persist."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because the interval sets the balance, the same behavior—trying new things or returning to favorites—can be optimal or foolish depending on how much time remains, a reframe that explains life-stage changes in risk preference and industry strategy alike."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Exploration Purchases Information About Unknown Options (elaboration), Exploitation Turns Knowledge Into Reliable Value (elaboration), Regret Can Be Managed Without Being Eliminated (qualification), Changing Environments Require Renewed Exploration (qualification), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Exploration Purchases Information About Unknown Options",
+      "path": "threads/Exploration Purchases Information About Unknown Options.md",
+      "note_sha256": "bb0a39c5f076588546658bd8c0145ff599b89514b549b7b952520d8f787ec654",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Exploration is rational when an uncertain option may reveal a better recurring opportunity, because a trial updates beliefs about an option's payoff and can improve many later choices, giving it value beyond the immediate experience."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: A trial is both a payoff and a lesson → implication: Maximizing the next reward underinvests in learning."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The two slot machines and the value of uncertainty (Chapter 2, on the multi-armed bandit problem)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Exploration can become wasteful when options are already well understood or when the remaining horizon is too short to use the knowledge, so its value is always conditional on the interval."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because exploration purchases information, a forward-looking policy deliberately accepts some worse immediate outcomes to learn, treating each trial as an investment whose return is measured over the whole remaining horizon."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Explore and Exploit Require a Time Horizon (prerequisite: The horizon is what determines whether the purchased information can be used.); Conditional Updating Makes Uncertainty Actionable (elaboration: Updating is the mechanism by which a trial's information is converted into better future choices.); Exploitation Turns Knowledge Into Reliable Value (counterpoint: Exploration and exploitation are paired: one buys information, the other uses it.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Exploitation Turns Knowledge Into Reliable Value",
+      "path": "threads/Exploitation Turns Knowledge Into Reliable Value.md",
+      "note_sha256": "c496594fd56a5eeca8aa6984c9ce1fa8f61f460e419341a3d60d4979848b2805",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Exploitation is not a failure of imagination but the deliberate use of options whose value has already been learned, the moment at which the returns from exploration are actually collected."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Exploitation characterizes life's best moments → implication: Pure exploration sacrifices accumulated value."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The music critic who cannot enjoy his favorites (Chapter 2, on explore and exploit)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Known options can change, so exploitation needs occasional renewed exploration rather than permanent lock-in, lest a once-good option silently decay."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because exploitation turns knowledge into reliable value, a balanced life treats familiarity not as stagnation but as the harvest that justifies earlier exploration, and protects time for it as the horizon shrinks."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Explore and Exploit Require a Time Horizon (prerequisite: The shrinking horizon is what raises the value of exploitation.); Exploration Purchases Information About Unknown Options (counterpoint: Exploration supplies the knowledge that exploitation later uses.); Changing Environments Require Renewed Exploration (qualification: This branch guards against the lock-in that pure exploitation would produce.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Regret Can Be Managed Without Being Eliminated",
+      "path": "threads/Regret Can Be Managed Without Being Eliminated.md",
+      "note_sha256": "3aa6e3a32f14d41d38fc9b3f35d0421e110b914dc594880540f457057c14b300",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A sound exploration policy seeks to reduce the long-run cost of missed opportunities—managed regret—rather than to ensure that every individual choice feels optimal in retrospect."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Learning policies accept short-term losses → implication: Regret accumulates ever more slowly under a good rule."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Win-Stay, Lose-Shift and the stay-on-a-winner principle (Chapter 2, on win-stay)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Long-run criteria should not override urgent local obligations or harms that the aggregate model fails to represent, so regret minimization is a guide, not a license to ignore indivisible costs."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because regret can be managed but not eliminated, a sound policy is judged by its cumulative trajectory rather than by any single draw, a standard that licenses learning losses and protects the decision-maker from outcome-based self-blame."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Explore and Exploit Require a Time Horizon (prerequisite: Regret is meaningful only over the horizon the parent establishes.); Good Process Does Not Guarantee a Good Outcome (elaboration: The process-outcome distinction generalizes the regret-minimization standard beyond exploration.); Exploration Purchases Information About Unknown Options (evidence: The information exploration buys is precisely what slows the accumulation of regret.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Changing Environments Require Renewed Exploration",
+      "path": "threads/Changing Environments Require Renewed Exploration.md",
+      "note_sha256": "2b213cfe2513ce584771116fd9e3433a131ae1a555ee51639b843dc7c03f5eee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: When an environment, option set, or one's own preferences change, a previously optimal exploit policy can become stale and must be reopened to learning, because old evidence loses diagnostic value when conditions shift."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Old evidence expires when conditions shift → implication: Adaptation treats success as evidence with an expiry date."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The newcomer and the departing resident (Chapter 2, on seizing the interval)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Excessive rechecking can waste attention in stable environments, so the rate of exploration should reflect the expected rate of change rather than a blanket presumption of instability."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because changing environments require renewed exploration, a sound policy monitors for shifts and revisits assumptions rather than locking in forever, pairing the comfort of exploitation with a controlled dose of fresh trials."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Explore and Exploit Require a Time Horizon (qualification: This branch qualifies the parent by showing the horizon itself can shift.); Conditional Updating Makes Uncertainty Actionable (evidence: Updating provides the mechanism for detecting that the environment has changed.); Exploitation Turns Knowledge Into Reliable Value (qualification: This branch guards exploitation against the silent decay of its assumptions.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Organization Pays Only When Retrieval Benefits Exceed Its Cost",
+      "path": "threads/Organization Pays Only When Retrieval Benefits Exceed Its Cost.md",
+      "note_sha256": "3ab4c497da36020d9c3da180dc0855b893875a28dfe4a70e00067ec434d44bd8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Sorting is worthwhile when the later gains in access, comparison, and search exceed the immediate labor of imposing order, because organizing a larger collection grows costly and can consume more effort than the access problem warrants."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Sorting is a prosthesis for search → mechanism: Scale makes sorting hurt → implication: The right degree of order depends on use."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Hillis's roommate and the sock-sorting disaster (Chapter 3, on making order)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Some order serves safety, fairness, or shared comprehension even when its individual retrieval benefit is small, so the cost-benefit calculus is not the only legitimate reason to organize."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because sorting pays only when retrieval benefits exceed its cost, the rational stance is to choose a degree of order fitted to anticipated use—sometimes a full sort, sometimes a cache, sometimes a contented mess."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Sorting Grows Harder Faster Than Collections Grow (elaboration), Caching Treats Forgetting as Resource Allocation (elaboration), Scheduling Treats Time as a Scarce Queue (elaboration), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Sorting Grows Harder Faster Than Collections Grow",
+      "path": "threads/Sorting Grows Harder Faster Than Collections Grow.md",
+      "note_sha256": "2b53abddb404eee79ecfe2a3b393a5009a18e0a10d5942728843a1f2db9be9ac",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: The work of ordering a large unsorted collection increases sharply with scale, so reducing batch size and organizing earlier can prevent disproportionate future effort."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Each item has many possible positions → implication: Smaller batches beat heroic cleanups."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The cost of going one day longer between washes (Chapter 3, on the agony of sorting)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Frequent organizing can itself interrupt valuable work, so the policy should reflect the actual rate of arrival and retrieval rather than prescribing a fixed cadence."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because sorting scales badly, the rational practice is to keep batches small and to organize earlier rather than to defer order until a collection has grown unmanageable, a prescription that applies equally to socks, files, and inboxes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Organization Pays Only When Retrieval Benefits Exceed Its Cost (prerequisite: The cost-benefit framing of the parent is what makes the scaling cost decisive.); Caching Treats Forgetting as Resource Allocation (counterpoint: Where sorting orders the whole, caching keeps only a subset near—an alternative response to the same scale pressure.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Caching Treats Forgetting as Resource Allocation",
+      "path": "threads/Caching Treats Forgetting as Resource Allocation.md",
+      "note_sha256": "a3d756a4ae2fd991c593bc496515faa0c9d2086d41051f8c899bd21e02e017e2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: When immediate memory or storage is limited, a good policy makes room by retaining items with high expected near-term use and letting less useful items leave the working set, so forgetting becomes a resource-allocation decision rather than a failure."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: A memory hierarchy trades size for speed → implication: Eviction is the mechanism of staying fast."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Martha Stewart's two questions and the closet (Chapter 4, on eviction and clairvoyance)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: A cache can discard an item that soon becomes important, so no local replacement policy guarantees perfect recall, and the right policy depends on the pattern of future requests."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because caching treats forgetting as resource allocation, a finite memory is best managed by an explicit eviction policy that retains high-expected-use items, turning the limits of memory from a defect into a design parameter."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Recency Is a Useful Guess About Future Need (elaboration: This branch supplies the practical heuristic a cache uses to predict near-term need.); Organization Pays Only When Retrieval Benefits Exceed Its Cost (prerequisite: The cost-benefit framing of the parent licenses the selective alternative caching offers.); Interruptions Carry Switching Costs (elaboration: Caching extends to task context: thrashing is what happens when the working set exceeds memory.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Recency Is a Useful Guess About Future Need",
+      "path": "threads/Recency Is a Useful Guess About Future Need.md",
+      "note_sha256": "47c788e5eb46f3a501e3ce30920e7322ee14542148e55c309d58bb61850af094",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A recency-based cache rule often works because recently used information is more likely than dormant information to be needed again soon, exploiting temporal locality to come closest to the unattainable clairvoyant policy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Temporal locality makes recency predictive → implication: History backward is the nearest thing to clairvoyance."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The Noguchi filing system as provably near-optimal (Chapter 4, on filing and piling)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Recency fails for periodic, seasonal, or one-off needs, so contextual cues may justify preserving an apparently old item that the rule would evict."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because recency is a useful guess about future need, a cache (or a closet, or a desk) managed by least-recently-used comes provably close to clairvoyance, licensing a simple history-sensitive rule over elaborate organization."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Caching Treats Forgetting as Resource Allocation (prerequisite: Recency is the heuristic the parent's eviction policy uses to decide what stays.); Prior Knowledge Should Be Updated Rather Than Erased (counterpoint: Recency in a cache differs from recency in belief: caching forecasts demand, Bayesian priors forecast state, and each can mislead when its assumption breaks.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Scheduling Treats Time as a Scarce Queue",
+      "path": "threads/Scheduling Treats Time as a Scarce Queue.md",
+      "note_sha256": "f089f7edd01794b13e11c395ac7684560dad2c9fcb32e920f09b844587d4dae2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A schedule requires a policy for ordering tasks because deadlines, dependencies, duration, and value make it impossible to perform every task immediately, so time management is a problem of choosing a rule under competing objectives rather than finding a universal priority slogan."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: A single machine cannot change total time → implication: Different metrics demand different strategies."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The conflicting advice of time-management gurus (Chapter 5, on first things first)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Human tasks have meanings and obligations that may outrank the quantitative criterion a scheduling rule optimizes, so the metric is a choice that must be made consciously, not a fact to be discovered."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because scheduling treats time as a scarce queue, effective time management begins by naming the metric—maximum lateness, sum of completion times, number of late tasks—and then matching it to its provably optimal strategy, rather than reaching for a generic priority system."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Interruptions Carry Switching Costs (qualification: This branch qualifies the naive application of scheduling rules by adding the cost of context switching.); Organization Pays Only When Retrieval Benefits Exceed Its Cost (prerequisite: The cost-benefit framing of the parent extends from objects to tasks.); Intractability Can Guide Problem Selection (application: Scheduling variants supply canonical cases of intractability that guide which problems to take on.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Interruptions Carry Switching Costs",
+      "path": "threads/Interruptions Carry Switching Costs.md",
+      "note_sha256": "7088e9dbacb3c67a29e45cddc668ee0bb285d7b8aba92732d926e8908f04d8d3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Rapidly switching among tasks can reduce total progress because each return requires reloading context, reconstructing state, and absorbing delay, so preemption is not free even when it protects urgent work."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Context switches consume attention → implication: Distinguish urgent from merely salient."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Thrashing when the working set exceeds memory (Chapter 5, on thrashing and the working set)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Some work benefits from frequent feedback or has deadlines severe enough to justify interruption despite its cost, so switching cost is a factor to weigh, not a blanket prohibition on preemption."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because interruptions carry switching costs, a sound schedule deliberately batches attention, limits concurrency to the working set, and resists merely salient demands, trading a little responsiveness for substantial total progress."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Scheduling Treats Time as a Scarce Queue (prerequisite: Switching cost qualifies how the parent's scarce queue should be ordered.); Caching Treats Forgetting as Resource Allocation (evidence: Thrashing is a cache failure: the working set of task context no longer fits.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Conditional Updating Makes Uncertainty Actionable",
+      "path": "threads/Conditional Updating Makes Uncertainty Actionable.md",
+      "note_sha256": "73c35c37edd72c3e0d66b4db1540568679e1db9ff6d4bd07c089d1af6e7ff128",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A rational response to uncertain evidence is to revise confidence in a hypothesis by combining prior plausibility with the diagnostic force of the new evidence, giving uncertainty a precise role rather than treating each observation as decisive or beside the point."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Most of life is small data → mechanism: Bayes's Rule combines prior and likelihood → implication: Evidence changes belief by diagnosticity and base rate."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The Berlin Wall and a single data point (Chapter 6, on predicting the future)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: The result is only as sound as the model, priors, and likelihoods used to represent a messy situation, so Bayesian reasoning requires scrutinizing the inputs and does not excuse a bad prior."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because conditional updating makes uncertainty actionable, a single observation becomes usable rather than paralyzing, and belief becomes a quantity one continuously revises rather than a fixed verdict."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Prior Knowledge Should Be Updated Rather Than Erased (elaboration), Overfitting Makes Past Success a Poor Guide (counterpoint), Regularization Protects Future Performance (counterpoint), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Prior Knowledge Should Be Updated Rather Than Erased",
+      "path": "threads/Prior Knowledge Should Be Updated Rather Than Erased.md",
+      "note_sha256": "e10277f57a6460b833a38f01f94a08526503c8b79540238e1ab4c812de42ae65",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Earlier information and background rates should inform a new judgment, but they should be revised when evidence is genuinely diagnostic rather than defended as fixed prejudice, avoiding both the ignoring of context and the refusal of correction."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: A prior prevents each observation in a vacuum → implication: Priors encode background rates that matter."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Laplace's Law and the raffle (Chapter 6, on Laplace's Law)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Prior beliefs may encode biased histories or bad measurements, so they deserve scrutiny rather than automatic deference, and bad priors silently corrupt good updating."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because prior knowledge should be updated rather than erased, the rational stance neither discards background rates nor clings to them, but lets genuinely diagnostic evidence move belief by a calibrated amount."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Conditional Updating Makes Uncertainty Actionable (prerequisite: The prior is one of the two inputs the parent's update combines.); Overfitting Makes Past Success a Poor Guide (counterpoint: Holding the prior too rigidly against noise is a structural cousin of overfitting the past.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Overfitting Makes Past Success a Poor Guide",
+      "path": "threads/Overfitting Makes Past Success a Poor Guide.md",
+      "note_sha256": "b7850861ea757ba4d441e083caaf50434b084aff254b80faa7e70219b5cbf488",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A model that explains every irregularity in past data can perform badly on new cases because it has learned noise instead of the underlying pattern, so the best explanation of what has happened is not always the best guide to what will happen next."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Every prediction pulls double duty → implication: More factors can make predictions worse."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Darwin's marriage list and the nine-factor model (Chapter 7, on the case against complexity)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Simple models can also miss real complexity, so the aim is not minimal complexity but a fit that generalizes, and the right amount of flexibility depends on how noisy the data are."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because overfitting makes past success a poor guide, the rational response to noisy data is to resist the urge to explain every detail, accepting a slightly worse fit in exchange for predictions that survive contact with the future."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Regularization Protects Future Performance (elaboration: This branch supplies the corrective that overfitting demands.); Conditional Updating Makes Uncertainty Actionable (prerequisite: Overfitting qualifies the parent's updating by showing where fitting past observations backfires.); Rationality Includes the Cost of Thinking (evidence: Overfitting is the formal proof that more deliberation can itself be a cost that worsens outcomes.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Regularization Protects Future Performance",
+      "path": "threads/Regularization Protects Future Performance.md",
+      "note_sha256": "26aebab52c6ed16a55ee8530ea0b47b3530c9c6808abcbe9e53974805fa62d4c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Constraining a model or decision rule can improve its performance on new cases by preventing a perfect fit to accidental details in old cases, so refusing to explain every detail can be a disciplined form of foresight."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: A penalty for complexity trades fit for robustness → implication: Natural constraints already regularize us."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Cross-validation and the Lasso (Chapter 7, on overfitting everywhere)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Too much constraint creates underfitting, where a model becomes too crude to capture important real structure, so regularization must be calibrated rather than maximized."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because regularization protects future performance, the rational response to an uncertain world is often to think less, impose constraints, and stop early, all of which sacrifice fit on the past for robustness on the future."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Overfitting Makes Past Success a Poor Guide (prerequisite), Rationality Includes the Cost of Thinking (elaboration), but never explains how this note supports its declared parent, \"Conditional Updating Makes Uncertainty Actionable\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Exact Optimization Is Sometimes the Wrong Demand",
+      "path": "threads/Exact Optimization Is Sometimes the Wrong Demand.md",
+      "note_sha256": "a0a98eab9fc4f30a57f29919b97476556c5354a3a78a159a9197fe9eed965570",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: When a problem's complexity makes exhaustive solution too slow or impossible, insisting on the exact optimum can be less rational than seeking a bounded approximation, because the quality of a solution includes the cost of obtaining it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Some problems are intrinsically intractable → mechanism: Difficulty can be quantified → implication: Timeliness enters the quality of a solution."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The wedding seating and 11^107 plans (Chapter 8, on let it slide)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Approximation requires knowing what guarantees or errors remain; calling a guess good enough without an account of consequences is not a solution, so the bounded answer must carry its own measure of quality."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because exact optimization is sometimes the wrong demand, the rational stance is to recognize intractability, accept bounded approximations with explicit guarantees, and include the cost of computation in the standard of a good solution."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Relaxation Makes Hard Problems Tractable (elaboration), Approximation Can Be Better Than Delayed Perfection (elaboration), Randomness Can Be a Deliberate Computational Tool (elaboration), Intractability Can Guide Problem Selection (application), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Relaxation Makes Hard Problems Tractable",
+      "path": "threads/Relaxation Makes Hard Problems Tractable.md",
+      "note_sha256": "930cf82fbc02b7048be80bbd74cb3d16783cd585f6dc8fb56e3aa2e966fcb253",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Removing or softening selected constraints can reveal a useful bound, approximation, or simpler structure when the original problem cannot be solved directly, because a relaxed problem is easier to analyze and can guide a feasible solution."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: A wishful version of the problem can be solved → implication: The relaxed solution yields both a bound and a seed."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Lagrangian Relaxation and the sports schedule (Chapter 8, on Lagrangian relaxation)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: The relaxed solution must be checked against the constraints that still matter in the real situation; simplification can otherwise solve the wrong problem, so the map back to reality is a required step."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because relaxation makes hard problems tractable, the rational response to an intractable formulation is to identify which constraint to soften, solve the easier version, and carry its bound or seed back to reality with a measured account of what was sacrificed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Exact Optimization Is Sometimes the Wrong Demand (prerequisite: Relaxation is the method the parent licenses for responding to intractability.); Approximation Can Be Better Than Delayed Perfection (elaboration: Relaxation is one major route to the approximation the sibling prescribes.); Regularization Protects Future Performance (counterpoint: Relaxation changes a problem's constraints to reach a solution; regularization adds constraints to protect prediction—opposite uses of constraint manipulation.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Approximation Can Be Better Than Delayed Perfection",
+      "path": "threads/Approximation Can Be Better Than Delayed Perfection.md",
+      "note_sha256": "7d104e976bf7e853947a12d7d0eacbd79e3b9f509fa407fecf6109b7f6726517",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A solution with known limitations can be superior to a theoretically exact answer that arrives too late to guide action, because time-sensitive decisions convert computational delay into a real cost."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Delay is itself a cost → implication: Good-enough thresholds are rational."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Relaxation's quantified time-quality tradeoff (Chapter 8, on just relax)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Approximation is not a blanket excuse for haste; the allowable error depends on stakes, reversibility, and the cost of mistakes, so a good-enough threshold must be set deliberately, not assumed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because approximation can be better than delayed perfection, a rational actor under time pressure names an acceptable error threshold and acts within it, treating timeliness as a constituent of solution quality rather than an enemy of it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Exact Optimization Is Sometimes the Wrong Demand (prerequisite: The parent's release from exactness is what makes approximation rational.); Relaxation Makes Hard Problems Tractable (evidence: Relaxation is one method by which a known-limitation approximation is produced.); Good Process Does Not Guarantee a Good Outcome (counterpoint: Approximation is about the cost of delay; process-outcome is about the role of chance—distinct reasons a 'perfect' answer may be unavailable.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Randomness Can Be a Deliberate Computational Tool",
+      "path": "threads/Randomness Can Be a Deliberate Computational Tool.md",
+      "note_sha256": "4dfc08b7ebbd08dcf10cb842b55dc8b9fdddcfef51faa61097c6c260ac063696",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Randomized procedures can efficiently sample, break deadlocks, avoid worst cases, or approximate difficult quantities when deterministic calculation is too costly, so using chance can be more rational than exhaustive reasoning when it is part of a procedure with known behavior."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Randomness is not giving up → implication: Chance can outperform determinism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The Miller-Rabin primality test (Chapter 9, on randomized algorithms)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Randomness must match the problem and be assessed by its distribution of outcomes; arbitrary coin flipping is not automatically strategic, and certainty is a dial rather than an on-off switch."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because randomness can be a deliberate computational tool, a rational procedure under hardness may roll the dice on purpose, accepting a tunable error probability in exchange for speed and reach that no deterministic method can match."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Sampling Converts Complexity Into Estimation (elaboration: This branch explains the major use of randomization as a tool.); Exact Optimization Is Sometimes the Wrong Demand (prerequisite: Randomization is one alternative resource the parent licenses for hard problems.); Shared Systems Need Explicit Coordination Rules (application: Randomization's symmetry-breaking role underlies the coordination rules networks require.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Sampling Converts Complexity Into Estimation",
+      "path": "threads/Sampling Converts Complexity Into Estimation.md",
+      "note_sha256": "19baacf8e8f8a33e3bd97e603036cafba08dcf02c7035f85c219d25e2c10cd8e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: When exact calculation is infeasible, repeated samples can estimate a complex quantity by revealing its behavior across many representative trials, so a practical estimate can emerge from many simple trials even when a complete analytic solution is unavailable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Each draw supplies partial information → implication: An answer at all beats no answer."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Ulam's solitaire and the Monte Carlo method (Chapter 9, on sampling)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Sampling quality depends on how representative, numerous, and independent the draws are; biased samples can create confident error, so the method's guarantees are only as good as its randomness."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because sampling converts complexity into estimation, a rational actor facing an intractable calculation replaces it with many cheap random trials, accepting a controlled error in exchange for any answer at all."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Randomness Can Be a Deliberate Computational Tool (prerequisite: Sampling is the major use of the deliberate randomization the parent licenses.); Conditional Updating Makes Uncertainty Actionable (counterpoint: Sampling estimates a quantity by trials; Bayesian updating revises a belief from a trial—related but distinct uses of probabilistic reasoning.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Shared Systems Need Explicit Coordination Rules",
+      "path": "threads/Shared Systems Need Explicit Coordination Rules.md",
+      "note_sha256": "19ecd4a72ca3d299f1b570c4e4349e8c7ee471f3f73b1ff76cdd39f69de8d9cc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Networks become reliable when participants follow protocols that specify message formats, acknowledgments, timing, and responses to failure, turning ambiguous interaction into a sequence of checkable exchanges."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Protocol is the foundation of connection → mechanism: Packet switching replaces dedicated circuits → implication: Coordination improves when expectations are visible."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: TCP and the triple handshake (Chapter 10, on packet switching)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Protocols add overhead and can feel rigid, so their value depends on the uncertainty and scale they resolve; a handshake is worth its cost only when ambiguity or failure is a real risk."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because shared systems need explicit coordination rules, reliable interaction—machine or human—rests on making procedures and expectations mutually visible, a principle that scales from TCP to etiquette to the design of requests between people."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Acknowledgment Prevents Ambiguity From Becoming Endless Inference (elaboration), Congestion Control Protects Shared Capacity (elaboration), Computational Kindness Reduces Other People's Search Costs (application), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Acknowledgment Prevents Ambiguity From Becoming Endless Inference",
+      "path": "threads/Acknowledgment Prevents Ambiguity From Becoming Endless Inference.md",
+      "note_sha256": "bf51cdc9ff49e0bb7e5682350ab8a14beb71e1227bf1a74dee742974e05a2194",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Confirmation signals reduce the cognitive burden of guessing whether a message, request, or commitment was received and understood, distinguishing delay from loss and receipt from comprehension."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: The only proof of receipt is another message → implication: ACKs let participants proceed or repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Backchannels as human ACKs (Chapter 10, on backchannels and flow control in linguistics)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Too much confirmation can impose its own communication cost, so protocols need an appropriate reliability level matched to the stakes, lest acknowledgment become noise."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because acknowledgment prevents ambiguity from becoming endless inference, a small explicit confirmation lets the parties proceed or repair, replacing anxious monitoring with a checkable exchange that works equally for packets and for people."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Shared Systems Need Explicit Coordination Rules (prerequisite: Acknowledgment is the reliability mechanism the parent's protocols require.); Computational Kindness Reduces Other People's Search Costs (application: A clear status signal is a computationally kind form of acknowledgment.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Congestion Control Protects Shared Capacity",
+      "path": "threads/Congestion Control Protects Shared Capacity.md",
+      "note_sha256": "cc5736aa4af3a3500aa60946bb6a31f34e4b2eca8b46aba7f330e5e480953441",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A distributed system remains usable when participants increase their demand cautiously and reduce it sharply in response to signs of overload, because feedback from delays or losses lets senders infer crowding without central knowledge of all traffic."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Individual optimization can damage the commons → implication: AIMD balances initiative with restraint."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Ant foraging as AIMD in nature (Chapter 10, on ants and flow control)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Signals of overload may be delayed or noisy, and a fair rule still requires participants who actually follow it, so congestion control depends on both the rule and the discipline to observe it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because congestion control protects shared capacity, a distributed system can stabilize even when no participant understands the whole, provided each increases demand cautiously and backs off hard at the first sign of strain—a pattern that recurs in ants, networks, and conversation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Shared Systems Need Explicit Coordination Rules (prerequisite: Congestion control is the shared-capacity application of the parent's coordination rules.); Cooperation Requires Supportive Conditions (elaboration: This branch extends the distributed-allocation model into the social domain.); Equilibrium Describes Stability but Not Goodness (counterpoint: Congestion control reaches a stable state; the sibling warns that stability is not the same as goodness.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "name": "Other Minds Turn Choice Into Recursion",
+      "path": "threads/Other Minds Turn Choice Into Recursion.md",
+      "note_sha256": "d7df69de9d7067fef1fa490f351f3685e326ec4cf1c90db0e17b4d2f3879496a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: In strategic settings, an action depends not only on one's own preferences but on beliefs about how other people will interpret and respond to it, creating layers of prediction that can make direct optimization computationally and socially difficult."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Strategic interaction adds minds to the environment → mechanism: Prediction becomes recursive → implication: Simulating other minds is the hardest problem."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Tom Dwan's bluff with the worst hand (Chapter 11, on recursion)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Not every interaction requires deep recursive reasoning; simple rules, roles, and institutions can often reduce the depth needed, and pushing recursion too many levels can itself become an error."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because other minds turn choice into recursion, strategic interaction demands either a way to short-circuit the recursion (equilibrium concepts, protocols) or a discipline about how many levels to play, lest the simulation of others consume the whole computation."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Equilibrium Describes Stability but Not Goodness (elaboration), Cooperation Requires Supportive Conditions (elaboration), Theoretically Ideal Strategies May Be Unusable (qualification), Computational Kindness Reduces Other People's Search Costs (application), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "name": "Equilibrium Describes Stability but Not Goodness",
+      "path": "threads/Equilibrium Describes Stability but Not Goodness.md",
+      "note_sha256": "11ff8ab914f7ad7b258c58ef99cb747599fcc819d6986faeaff1156f12eedbb2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A stable pattern of strategic choices can persist because no individual wants to deviate, even when all participants would prefer a different collective outcome, so equilibrium describes stability but not goodness."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Best responses can reinforce a bad arrangement → implication: Stability is not a justification."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The prisoner's dilemma and dominant defection (Chapter 11, on dominant strategies for better or worse)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Some equilibria are efficient and fair; the claim rejects the inference from stability to value, not equilibrium analysis itself, which remains a powerful predictive tool."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because equilibrium describes stability but not goodness, a durable improvement in a bad strategic situation requires changing the game—its payoffs, rules, or repetition—rather than asking individuals to unilaterally change their minds within it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Other Minds Turn Choice Into Recursion (prerequisite: Equilibrium is the concept that resolves the recursion the parent describes.); Cooperation Requires Supportive Conditions (elaboration: This branch identifies the conditions that can turn a bad equilibrium into a cooperative one.); Congestion Control Protects Shared Capacity (counterpoint: Congestion control reaches a stable state; this branch warns that stability alone is not a recommendation.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "name": "Cooperation Requires Supportive Conditions",
+      "path": "threads/Cooperation Requires Supportive Conditions.md",
+      "note_sha256": "743c90b46cde8fffe820c2aa7859de6cec2053530b9def9c1d4f9ffdf099a97c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 0,
+          "rationale": "The cited Chapter 11 does not develop repeated interaction, observability, learning from prior behavior, or Tit-for-Tat; it develops dominant defection, price of anarchy, mechanism design, and emotion as commitment, so this specific claim is assigned to unsupported source material."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 0,
+          "rationale": "Both reasoning moves depend on repetition, reputation, reciprocity, and iterated play, none of which appears in the normalized Chapter 11 source; the book's actual route to cooperation changes payoffs or makes commitments credible."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The anchor 'Tit-for-tat and the iterated dilemma' is absent from unit-017-v1-part0015.md; the normalized source contains no Tit-for-Tat, Axelrod tournament, or the claimed nice/retaliatory/forgiving/clear characterization."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The warning that repeated interaction can entrench retaliation is plausible, but it qualifies an iterated-game mechanism that the cited source never presents and therefore does not decode this book's actual counterpressure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The recommendation to design for repetition and observability follows the unsupported Tit-for-Tat framing rather than Chapter 11's source-specific mechanisms of payoff redesign, price of anarchy, and credible commitment."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Equilibrium Describes Stability but Not Goodness (prerequisite), Congestion Control Protects Shared Capacity (evidence), Shared Systems Need Explicit Coordination Rules (prerequisite), but never explains how this note supports its declared parent, \"Other Minds Turn Choice Into Recursion\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "name": "Theoretically Ideal Strategies May Be Unusable",
+      "path": "threads/Theoretically Ideal Strategies May Be Unusable.md",
+      "note_sha256": "333e3a60b4cced0c73e0989abde6b1fc8a73054fed61d5f2a8271b2f00dd1cce",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: A strategy concept loses predictive or practical force when real participants cannot efficiently discover, compute, communicate, or reach the solution it assumes, so models of strategic behavior must ask how participants get to an outcome, not only whether one exists."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Existence is not reachability → implication: Computing a Nash equilibrium is itself hard."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Poker players and 'knowing what Nash is' (Chapter 11, on recursion)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Simple or well-structured interactions may still make ideal strategies easy to find and use, so the limit applies most forcefully to complex games, not to every strategic setting."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because theoretically ideal strategies may be unusable, sound strategic advice pairs the ideal with an account of how participants can actually reach it, treating computability as a constraint on what equilibrium analysis can recommend."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Other Minds Turn Choice Into Recursion (qualification: This branch sets the computational limit on the recursion the parent describes.); Human Error Can Reflect Problem Hardness (evidence: The general principle that difficulty explains error applies here to the hardness of finding an equilibrium.); Exact Optimization Is Sometimes the Wrong Demand (elaboration: The intractability of computing equilibrium is an instance of the parent's release from exactness.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "name": "Good Process Does Not Guarantee a Good Outcome",
+      "path": "threads/Good Process Does Not Guarantee a Good Outcome.md",
+      "note_sha256": "5dc0175c67163af7dd6ac693cc0b97b24f6659ad14dc679a97f05da9b7772aae",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Even an optimal decision procedure can produce an unfavorable result because chance and incomplete information remain part of the problem, so decisions should be judged partly by whether they used an appropriate process, not only by whether the outcome was fortunate."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Even the best strategy sometimes yields bad results → mechanism: Process and outcome are separable → implication: Strive to be wise, hope to be fortunate."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: Computational Stoicism and the 63% failure rate (Conclusion, on process versus outcome)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Process evaluation does not erase responsibility for ignoring evidence, choosing a bad objective, or persisting with a failing procedure, so the process-outcome distinction is not a blanket excuse for poor conduct."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because good process does not guarantee a good outcome, a rational actor judges decisions by the appropriateness of the procedure as well as by the result, and treats bad luck as distinct from bad judgment—a stance that protects against both outcome bias and paralysis."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section explains Intractability Can Guide Problem Selection (application), Computational Kindness Reduces Other People's Search Costs (application), Algorithmic Insight Has a Boundary in Human Judgment (application), but never explains how this note supports its declared parent, \"Human Decisions Are Computational Problems Under Constraints\"; frontmatter ancestry alone does not decode the logical relationship."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "name": "Intractability Can Guide Problem Selection",
+      "path": "threads/Intractability Can Guide Problem Selection.md",
+      "note_sha256": "e78e8bbfeb44c88902a6bfa094685fb9ec0948402ea4969720d2986b60c1c583",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: Recognizing that some problems resist efficient exact solution can guide people toward simpler formulations, useful approximations, or situations whose constraints make success more attainable, because wisdom includes choosing solvable versions of a problem."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Complexity identifies where effort stops paying → implication: Choose tractable versions of a problem."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The conclusion's third piece of wisdom (Conclusion, on problems that admit straightforward solutions)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Avoiding hard problems can also evade important duties, so tractability is one consideration among values and obligations, not a license to shirk what matters."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because intractability can guide problem selection, a wise actor uses complexity as a compass—redesigning, approximating, or declining problems whose exact solution is out of reach—rather than conflating persistence on a hard formulation with virtue."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Good Process Does Not Guarantee a Good Outcome (prerequisite: The process standard licenses selecting problems whose process can succeed.); Exact Optimization Is Sometimes the Wrong Demand (evidence: The parent's release from exactness is what makes problem selection a rational response.); Relaxation Makes Hard Problems Tractable (elaboration: Relaxation is one method for making a hard problem tractable when one cannot avoid it.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T39",
+      "name": "Computational Kindness Reduces Other People's Search Costs",
+      "path": "threads/Computational Kindness Reduces Other People's Search Costs.md",
+      "note_sha256": "e1fcb578eb7b78422bf007e9d67c8658d460506aa2dfd7eb7c84c12b010d9029",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question is answered with a scoped proposition specific to the book: People can make social interaction kinder by expressing constraints, preferences, and next steps in forms that reduce the inferential and search work imposed on others, turning bounded rationality outward into an ethics of interaction."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The note reconstructs an ordered chain rather than restating its title: premise: Every interaction poses a computational problem → implication: Constrain the problem to shrink the search."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete evidence is interpreted for what it proves: The constrained meeting request paradox (Conclusion, on computational kindness as behavior)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material to this claim: Overconstraining another person can become controlling, so kindness requires clarity while preserving appropriate agency and choice, not the elimination of the other party's decision."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The consequence changes action or interpretation in a source-specific way: Because computational kindness reduces other people's search costs, the book's computational diagnosis becomes an ethical stance: state preferences, offer constrained choices, and design environments so that the problems one poses to others are bounded and easier to complete."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Good Process Does Not Guarantee a Good Outcome (prerequisite: The process standard is what makes the design of others' problems an ethical matter.); An Algorithm Is a Procedure, Not an Authority (prerequisite: Treating algorithms as procedures one designs for others is the constructive side of the procedure-not-authority distinction.); Shared Systems Need Explicit Coordination Rules (evidence: Making expectations visible, as protocols do, is a form of computational kindness.); Algorithmic Insight Has a Boundary in Human Judgment (counterpoint: This branch marks the limit: kindness reduces search costs but cannot settle values or replace judgment.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "name": "Algorithmic Insight Has a Boundary in Human Judgment",
+      "path": "threads/Algorithmic Insight Has a Boundary in Human Judgment.md",
+      "note_sha256": "7bf5655d2bb19840d0edc524b427ffd271e84b3bcc6aac9d116450e694939615",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The claim that algorithms cannot determine values, interpret social meaning, or settle what problems people ought to pose is coherent, but the cited conclusion argues computational kindness and self-forgiveness rather than this explicit judgment boundary."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The moves about human-supplied goals, categories, moral consequences, and outsourcing judgment are not reconstructed from the conclusion's actual sequence about tractability, cognitive burden, design, and forgiveness."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The closing source says effective algorithms make assumptions, simplify, trade error against delay, take chances, and redefine rationality; it does not say the methods merely serve judgment or cannot determine values as this note's anchor asserts."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The scrutiny-not-dismissal qualification is sensible but generic and has no concrete case or passage from the conclusion showing how algorithmic assumptions should remain open to human evaluation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The 'sharper practice of judgment' consequence restates the note's unsupported boundary instead of deriving the source's concrete conclusion: computational kindness toward others and forgiveness toward bounded decision-makers."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains typed graph relationships in prose: Good Process Does Not Guarantee a Good Outcome (prerequisite: The process standard is what reveals where procedure ends and judgment begins.); An Algorithm Is a Procedure, Not an Authority (elaboration: This branch states the final limit the procedure-not-authority distinction implies.); Computational Kindness Reduces Other People's Search Costs (counterpoint: Computational kindness is what remains within the boundary: designing better problems for others rather than solving their values.)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,937 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "working-backwards",
+  "generated_at": "2026-08-20T21:33:08Z",
+  "section_records_sha256": "1cecd0aaeb220bc7691d6e1cc228b5262d59b876b0cece1b62c256512a925f66",
+  "score_summary": {
+    "concepts": {"total": 14, "score2": 12, "below2": 2},
+    "threads": {"total": 31, "score2": 23, "below2": 8}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "operational-defect",
+      "path": "concepts/Operational Defect.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Only the Appendix B switcheroo example is a direct operational-defect case. The Chapter 3 dependency and Chapter 7 Fire Phone/Kindle examples are analogical extensions; their source units do not classify those events as operational defects or apply the Andon-style defect-removal model to them.",
+      "suggested_repair": "Replace the two analogical examples with directly bound Chapter 6 or Appendix B defect cases, or explicitly label them as analogies and explain which defect properties carry over and which do not."
+    },
+    {
+      "kind": "concept",
+      "id": "operational-defect",
+      "path": "concepts/Operational Defect.md",
+      "dimension": "book_role",
+      "score": 1,
+      "concern": "The note says Operational Defect supplies the failure type for the dependency-design and failed-initiative threads, but Chapters 3 and 7 do not make that classification; this expands a customer-facing process-defect concept into a general label for organizational and product failure.",
+      "suggested_repair": "Narrow the book role to Systematic Defect Removal Protects the Customer, or add source-backed prose that marks the other two links as bounded analogies rather than instances of the concept."
+    },
+    {
+      "kind": "concept",
+      "id": "transferability",
+      "path": "concepts/Transferability.md",
+      "dimension": "definition",
+      "score": 1,
+      "concern": "The source says Amazonian practices can be learned, refined, scaled, tweaked, and customized, but the note elevates 'name the failure and preserve causal purpose' into the defining criterion without a bound source passage that states that test.",
+      "suggested_repair": "Define Transferability first with the source's explicit learn/refine/scale/customize language, then present failure-identification and purpose preservation as an editorial test unless a direct source passage can be bound."
+    },
+    {
+      "kind": "concept",
+      "id": "transferability",
+      "path": "concepts/Transferability.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The operation adds a sequence in which early mechanisms build evidence and trust for deeper adaptation and says success should be judged by target behavior; the conclusion lists possible starting practices but does not explain this causal sequence.",
+      "suggested_repair": "Either add a source-specific adoption case showing the evidence-and-trust sequence, or narrow the operation to the source-backed acts of selecting, refining, scaling, and customizing practices as conditions warrant."
+    },
+    {
+      "kind": "concept",
+      "id": "transferability",
+      "path": "concepts/Transferability.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole example binds the conclusion's where-to-start list, which supports trying several practices but not the note's stronger purpose-preserving-adaptation test. The introduction contains the clearest tweak-and-customize language but is absent from this concept's source_chapters.",
+      "suggested_repair": "Bind unit-006-v1-introduction.md and use its learn/refine/scale/tweak/customize passage as a direct anchor; keep the conclusion list as a separate adoption example rather than proof of the stronger causal-purpose rule."
+    },
+    {
+      "kind": "concept",
+      "id": "transferability",
+      "path": "concepts/Transferability.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundary against imitation is clear editorially, but the source does not use the note's ritual-versus-causal-purpose distinction, so the nearest-neighbor test reads as a generalized management framework rather than a source-specific distinction from this book.",
+      "suggested_repair": "Ground the boundary in the introduction's explicit permission to take needed elements and customize them, plus the conclusion's failed-transplant conditions, and label 'ritual' as editorial synthesis if retained."
+    },
+    {
+      "kind": "thread",
+      "id": "W07",
+      "path": "threads/Mechanisms Learn Through Products and Failures.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The 'failure and invention are inseparable twins' move and the Fire Phone anchor come from unit-016-v1-introduction-to-part-two.md, but the section record binds both to unit-017-v1-7.md and the rendered frontmatter lists only chapter 7.",
+      "suggested_repair": "Bind those two records to unit 016, add source chapter 16 to the section and rendered metadata, and retain unit 017 only for the Kindle material actually present there."
+    },
+    {
+      "kind": "thread",
+      "id": "W08",
+      "path": "threads/Transfer Requires Adaptation Rather Than Imitation.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The introduction supports learning, refining, scaling, tweaking, and customizing practices, but the stronger claim that copying visible form necessarily becomes ritual unless its causal purpose is named is not stated or demonstrated by the bound conclusion source.",
+      "suggested_repair": "Narrow the claim to source-supported conditional customization, or add a concrete source case comparing a failed form-copy with a successful purpose-preserving adaptation."
+    },
+    {
+      "kind": "thread",
+      "id": "W08",
+      "path": "threads/Transfer Requires Adaptation Rather Than Imitation.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The three moves repeat the causal-purpose rule at increasing levels of prescription but do not show, through a source case, how one imported practice lost its supports or how adaptation restored its effect.",
+      "suggested_repair": "Build the reasoning around the source's failed-transplant conditions (timing and senior-executive support) and a separately anchored successful adaptation, then derive the narrower design rule from that comparison."
+    },
+    {
+      "kind": "thread",
+      "id": "W08",
+      "path": "threads/Transfer Requires Adaptation Rather Than Imitation.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The concrete Fortune 100 CEO case is in unit-006-v1-introduction.md, while the canonical anchor is assigned to unit-021-v1-conclusion.md; the section and rendered frontmatter list only chapter 21.",
+      "suggested_repair": "Rebind the Fortune 100 anchor to unit 006 and include that unit in source coverage, or replace the anchor with evidence actually present in the conclusion."
+    },
+    {
+      "kind": "thread",
+      "id": "W23",
+      "path": "threads/Failures Can Improve the Operating System.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Two central bindings point to the wrong unit: the group/process/system failure passage is in unit-021-v1-conclusion.md and Correction of Errors/Five Whys is in unit-014-v1-6.md, but both are assigned to unit-017-v1-7.md and the note exposes only chapter 7 in frontmatter.",
+      "suggested_repair": "Bind the premise to unit 021 and the Correction of Errors anchor to unit 014, then add both units to source_chapters and regenerate the note metadata."
+    },
+    {
+      "kind": "thread",
+      "id": "W24",
+      "path": "threads/Customer Promises Can Require New Capabilities.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The AWS anchor is correctly bound to unit 020, but the Kindle-hardware premise is in unit-017-v1-7.md while its canonical source is also set to unit 020; the rendered frontmatter therefore omits chapter 7 despite citing it.",
+      "suggested_repair": "Bind the Kindle premise to unit 017, retain unit 020 for AWS, include both in source_chapters, and regenerate the public source metadata."
+    },
+    {
+      "kind": "thread",
+      "id": "W26",
+      "path": "threads/Visible Artifacts Without Causal Logic Become Ritual.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The conclusion reports failed attempts caused by bad timing or missing senior-executive support, but it does not establish the broader claim that copying a six-pager, hiring label, or product document without naming its causal logic turns the practice into ritual.",
+      "suggested_repair": "Scope the claim to the source's demonstrated support and timing conditions, or add a source-specific failed artifact-copy case that establishes the ritual mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "W26",
+      "path": "threads/Visible Artifacts Without Causal Logic Become Ritual.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both reasoning moves restate the unsupported causal-logic premise and offer no observed comparison between a ceremonial copy and a functioning adaptation, leaving the mechanism under-explained for a supporting decoder.",
+      "suggested_repair": "Add an ordered comparison showing the original failure, the copied form's missing supports, and the resulting decision failure, or reduce the reasoning to the narrower leadership-support condition the conclusion actually supplies."
+    },
+    {
+      "kind": "thread",
+      "id": "W26",
+      "path": "threads/Visible Artifacts Without Causal Logic Become Ritual.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The failed-transplant anchor is correctly located in the conclusion and is sufficient evidence that context and executive support matter, but it supports the note's specific ritual-and-causal-logic explanation only indirectly.",
+      "suggested_repair": "Add a direct source case of superficial copying if one exists, or explicitly mark the ritual explanation as editorial inference from the failed-transplant observation."
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "path": "threads/Start with a Small Coherent Set of Mechanisms.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The conclusion does list narratives/PRFAQs, Bar Raiser hiring, and input metrics as relatively quick starting practices, but it does not say they are a mutually supporting set that reveals what must change next.",
+      "suggested_repair": "Narrow the claim to the source's explicit staged starting suggestions, or add source evidence showing that these initial practices reinforce one another and expose later changes."
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "path": "threads/Start with a Small Coherent Set of Mechanisms.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second move says early practices build evidence, capability, and trust for later organization and compensation changes, but the conclusion presents separate recommendations and does not explain that sequence.",
+      "suggested_repair": "Either supply a source-specific adoption sequence with observed feedback and trust effects, or remove the sequencing inference and explain only the differing implementation costs the conclusion states."
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "path": "threads/Start with a Small Coherent Set of Mechanisms.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The fractal-quality anchor is in unit-006-v1-introduction.md, not the bound unit-021-v1-conclusion.md, and applicability from ten-person startups to global enterprises does not by itself prove that a small coherent set should be sequenced first.",
+      "suggested_repair": "Rebind the fractal evidence to unit 006 and use it only for scale portability; add a separate correctly bound anchor for sequencing or narrow the note to the conclusion's list."
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "path": "threads/Adaptation Must Preserve Purpose While Changing Form.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The source permits tweaking and customizing practices as conditions warrant, but it does not state the note's stronger acceptance test that every modified form must preserve an explicitly identified original causal purpose.",
+      "suggested_repair": "State the claim in the source's customization language, or ground the causal-purpose test with an example that explicitly names both the original failure and the preserved effect."
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "path": "threads/Adaptation Must Preserve Purpose While Changing Form.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves prescribe comparing intended prevention and measuring target behavior, but neither operation is explained by the bound conclusion text; the only concrete process variation comes from a different chapter.",
+      "suggested_repair": "Use the Chapter 2 Bar Raiser variations to show the original bias-control purpose, the changed screening forms, and the measured hiring result before generalizing the rule."
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "path": "threads/Adaptation Must Preserve Purpose While Changing Form.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The two-phone-screen and automatic female-applicant-screen examples are in unit-010-v1-2.md, but the concrete anchor is assigned to unit-021-v1-conclusion.md and only chapter 21 appears in rendered metadata.",
+      "suggested_repair": "Bind the Bar Raiser variation anchor to unit 010, include chapter 2 in source_chapters, and connect the observed screening changes explicitly to the claimed purpose-preservation test."
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "path": "threads/A Management System Compounds When Its Parts Reinforce One Another.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The conclusion calls several practices essential and lists adoption suggestions, but it does not establish that the practices create more value together than separately or that each supplies information, incentives, and execution capacity required by the others.",
+      "suggested_repair": "Narrow the claim to the source's observed usefulness of the practice set, or add source-specific cross-mechanism cases that demonstrate incremental value from reinforcement."
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "path": "threads/A Management System Compounds When Its Parts Reinforce One Another.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The three major-thread moves repeatedly assert complementarity but never trace one concrete causal chain, such as how narrative review changes an input metric and then changes an ownership decision; the conclusion's list is treated as proof of a mechanism it does not describe.",
+      "suggested_repair": "Add at least one source-backed, ordered cross-mechanism chain and distinguish observed reinforcement from the editorial flywheel analogy."
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "path": "threads/A Management System Compounds When Its Parts Reinforce One Another.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The conclusion's connected list is correctly bound to unit 021, but the text presents discrete suggestions and does not say the list is mutually reinforcing; the anchor therefore under-supports the compounding claim.",
+      "suggested_repair": "Use the conclusion list only to establish the components, then add correctly bound cases showing interactions among components or soften the compounding assertion."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "customer-obsession",
+      "name": "Customer Obsession",
+      "path": "concepts/Customer Obsession.md",
+      "note_sha256": "66c4f810ad7a35ecaa2e7dbdc59886e7ecf5a299a5a24cb6f9c40e645d6f6dc5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Amazon's governing customer-first orientation against internal scores and competitor reaction, while retaining the book's long-term, invention, and operational-excellence context."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the orientation resolves decisions through Working Backwards, input metrics, and the Andon Cord rather than leaving customer focus as a slogan."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Ten explained anchors span the introduction, Chapters 1, 3-6, 8, and 10, Appendix B, and the conclusion, including the damaged lawn chair, Prime, AWS, and the Melinda PR/FAQ."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates directional customer value from the mechanisms that enforce it, the ownership horizon that enables it, and competitor-relative focus."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names Customer Obsession as the direction served by the culture, Working Backwards, and input-management branches and explains why those mechanisms need that direction."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mechanism",
+      "name": "Mechanism",
+      "path": "concepts/Mechanism.md",
+      "note_sha256": "eeecf0fd2c20a5d3639ef1f2f76329a1371e1eeca4c4dc8d43185b42bca88549",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a mechanism with Amazon's 'good intentions don't work' maxim and identifies the repeated processes that translate Leadership Principles into action."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains three operative functions—exposing weak decisions under urgency, routing recurring problems through process, and feeding results back into improvement—with Bar Raiser, narrative, and Andon examples."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The note explains ten correctly bound cases across the book, from OP1/OP2 and Bar Raiser to the WBR, written feedback, Kindle iteration, and transfer beyond Amazon."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes a mechanism from the principle it enforces and from a ritual whose visible form has become detached from the problem it was built to prevent."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places Mechanism at the root claim and identifies hiring, writing, input management, and defect removal as concrete instances of the genus."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "leadership-principle",
+      "name": "Leadership Principle",
+      "path": "concepts/Leadership Principle.md",
+      "note_sha256": "cca3ffcef94ab665216338f9c9c91c9e7decfe75e28b432df3653e61051ccaa3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Leadership Principles as explicit, actionable standards used daily in Amazon meetings, documents, interviews, and performance discussions rather than as displayed values."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how shared standards distribute founder-level judgment and become behaviorally effective only through consequential hiring, planning, evaluation, and review mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Robin Andrulevich codification, four-faceted culture, defects-tenet promotion, and narrative-enforcement examples are each explained and bound to the relevant introduction, chapter, or appendix."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates company-wide judgment standards from the mechanisms that enforce them and from narrower, revisable team tenets used as trade-off tie-breakers."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept to the reinforcement and tenet threads and to the root's account of how mechanisms make culture durable."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bar-raiser",
+      "name": "Bar Raiser",
+      "path": "concepts/Bar Raiser.md",
+      "note_sha256": "d7f53655e1d768b6237ed85dffd7616421fca46e95cd572cf780c607e4a4e6a8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines both the independent interviewer and the calibrated program, including debrief leadership, coaching, veto authority, and the raise-the-bar standard."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how independence from vacancy pressure, prewritten feedback, and calibrated debriefs counter urgency, confirmation bias, and groupthink."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Green Corp failure and Appendix A's weak-versus-strong feedback are correctly bound, explained as the specific failures the process prevents, and sufficient for a supporting concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the company-wide evaluator from the locally pressured hiring manager and distinguishes this specific hiring process from the broader class of mechanisms."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why the hiring branch needs the Bar Raiser to connect urgency bias, independent review, and inspectable evidence."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "single-threaded-leadership",
+      "name": "Single-Threaded Leadership",
+      "path": "concepts/Single-Threaded Leadership.md",
+      "note_sha256": "dcfcc2f35bad1ce1cfa2817478d7525148f40722e20bc12096d8069fe287aad5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a single leader with primary focus, authority, experience, and a separable team, and explains Amazon's shift away from team size as the predictor of success."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how singular focus concentrates context, accountability, obstacle removal, and cross-functional decisions while requiring dependency removal around the role."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Tom Taylor's FBA assignment and Jeff's quarterly status-red challenge are both specific Chapter 3 cases that demonstrate part-time ownership as the failure mode."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates leadership focus from team separability and from the obsolete two-pizza size constraint, explaining how the concepts complement rather than duplicate one another."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept as the leadership half of the autonomy branch and links it to the separable-team structure needed to make focused ownership real."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "narrative",
+      "name": "Narrative",
+      "path": "concepts/Narrative.md",
+      "note_sha256": "b4ee54c3f0f5a28b775dba788f995771b8eb8f8b5af313f09edf39f5fd36f5ea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Amazon's complete written argument and six-page meeting form by its evidence-bearing prose, bounded reading time, and replacement of disconnected slide bullets."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains both information transfer through the Narrative Information Multiplier and the synthesis and objection-handling forced on the author."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Six cases span the PowerPoint ban, Working Backwards, collaborative feedback, tenets/FAQs, interview evidence, and adoption beyond Amazon with explicit explanatory mappings."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the general six-pager from the product-specific PR/FAQ and from slide decks that flatten importance and hide relationships."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why the writing, missing-logic, shared-understanding, and tenet threads all depend on the narrative form."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "working-backwards",
+      "name": "Working Backwards",
+      "path": "concepts/Working Backwards.md",
+      "note_sha256": "d297523b6bda3ea539b181b0ecdfefae0b90b039be3b4d566c1a13e262c4f444",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Amazon's method as starting from a specified customer experience and iterating backward through a PR/FAQ to determine what to build."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how early promise-writing, repeated senior review, and kill-or-iterate decisions expose value, economics, dependencies, and feasibility before sunk cost grows."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The transition from mock-ups, the Melinda rejection case, and S3's cost-following pricing change provide distinct, correctly bound evidence for invention, rejection, and revision."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the method from its PR/FAQ artifact and from skills-forward invention that begins with capabilities already owned."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the invention mechanism behind the customer-experience branch and the three threads that decode its artifacts and decision value."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "press-release-and-faq",
+      "name": "Press Release and FAQ",
+      "path": "concepts/Press Release and FAQ.md",
+      "note_sha256": "ea3565a8e38197c2e617cbc683b38f76dccd9e89774e18b7d2ab983c0762620f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines both halves of the artifact, including customer-facing present-tense benefit language and internal/external questions about experience, economics, dependencies, and feasibility."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the press release exposes the customer 'so what' and the FAQ converts hidden assumptions into challengeable claims before implementation commitment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Kindle press-release case is correctly bound to Chapter 5 and explicitly maps the artifact to the shift from technology and projections toward screen, ordering, selection, and price."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the product-invention artifact from general narratives and from downstream technical specifications."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the artifact needed by the announcement, objection, and combined-choice threads and explains its place inside Working Backwards."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "input-metric",
+      "name": "Input Metric",
+      "path": "concepts/Input Metric.md",
+      "note_sha256": "c0119d3bd659d597bc97239795ece2cb98b9ab35e5a67ce9d482f2c9c447668c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines controllable leading activities such as selection, price, and convenience against lagging outputs such as revenue, profit, and free cash flow."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains iterative causal testing through Amazon's progression from raw detail-page count to Fast Track In Stock and preserves output validation against metric gaming."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The selection-metric evolution and conclusion's adoption advice are correctly bound and explain both Amazon's learning process and the practice's qualified portability."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates one controllable driver from a lagging output and from the multi-driver loop represented by a flywheel."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions the concept as the controllable driver at the center of the input-management branch and its output qualification."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "flywheel",
+      "name": "Flywheel",
+      "path": "concepts/Flywheel.md",
+      "note_sha256": "d9c25f069ab18d5313d15d445fc7ff2748bc1e2513cb083a604e3b0556bf9935",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Amazon's 2001 closed loop from customer experience through traffic, sellers, selection, cost, price, and back to customer experience, with growth as output."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains compounding causality, its use as the WBR's metric frame, and the need to treat every link as a testable hypothesis rather than guaranteed momentum."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The napkin/WBR, Prime shipping, and conclusion's depict-your-own-flywheel anchors are correctly bound and show strategic framing, application, and portability."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the loop from a single input metric and from the output growth number the loop is intended to explain."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the dedicated flywheel thread to input management and identifies the later management-system analogy without collapsing the concepts."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "long-term-ownership",
+      "name": "Long-Term Ownership",
+      "path": "concepts/Long-Term Ownership.md",
+      "note_sha256": "f26aad1b9d473029cd1237fa07ebb6d5055ce3f760dafea50866385d13f2ac8d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines both Amazon's Ownership principle and the multi-year equity compensation design that ties personal reward to company-wide long-term performance."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the horizon discourages quarterly revenue shifting, deferred maintenance, marketing overspend, and resource hoarding while enabling patient Kindle, Prime, and AWS investment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Seven explained anchors cover compensation, hiring urgency, Prime's five-to-seven-year payback, Kindle/AWS patience, input metrics, and conclusion-level portability."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the time horizon and incentive structure from Customer Obsession's beneficiary and from annual bonuses that reward local short-term targets."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why the directional, Prime economics, capability-building, and product-learning threads require a protected long horizon."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "operational-defect",
+      "name": "Operational Defect",
+      "path": "concepts/Operational Defect.md",
+      "note_sha256": "a1957248d98f3fbf50b06552207318d77de1c40112f7ac25e40dfb27ce57c00e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a recurring process failure through source-specific switcheroo, damaged-product, and overcharge examples and states the Appendix B requirement to detect, measure, and eliminate it at the source."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how Andon stopping authority, Correction of Errors/Five Whys, and Voice of the Customer turn observed harm into root-cause process redesign."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Appendix B switcheroo is direct evidence, but the Chapter 3 dependency and Chapter 7 product-failure cases are analogies that their source units do not identify as operational defects."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the recurring failure from the mechanism that remedies it and from a one-off anomaly while acknowledging that edge cases can reveal recurrence."},
+        {"dimension": "book_role", "score": 1, "rationale": "The customer-defect thread directly needs the concept, but assigning organizational dependency and failed initiatives to the same failure type extends the concept beyond the source's demonstrated role."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "separable-team",
+      "name": "Separable Team",
+      "path": "concepts/Separable Team.md",
+      "note_sha256": "edaa1f523f194cb17b6befcf85c7a013a311a9bb3f55d2220be0da5978c48242",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a team by outcome ownership, minimal external dependency, and published service interfaces rather than by small headcount alone."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how encapsulated code/data and deployment authority replace coordination queues, including the up-front dependency-removal and instrumentation investment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Obidos/service-oriented architecture and the Picking team's nine-month investment are correctly bound Chapter 3 cases that establish both the problem and payoff."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the structural form from the focused leader who owns it and from the earlier two-pizza size rule Amazon ultimately discarded."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept as the structural requirement for the dependency-design, autonomous-ownership, and leader-focus threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "transferability",
+      "name": "Transferability",
+      "path": "concepts/Transferability.md",
+      "note_sha256": "bfb1615c1efa9df7ce3fe9cfb40f6976a49913d73a0f8f761372fc01559e8808",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 1, "rationale": "It identifies cross-organization adaptation, but makes naming the original failure and preserving causal purpose defining properties without a bound source passage stating that criterion."},
+        {"dimension": "operation", "score": 1, "rationale": "Purpose-preserving adaptation is coherent, but the proposed evidence-and-trust sequence and target-behavior test go beyond the conclusion's list of suggested starting practices."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The conclusion anchor supports starting with several practices; the strongest explicit refine/scale/tweak/customize passage is in the introduction and is not included in this concept's source coverage."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The imitation-versus-transfer and mechanism-versus-property distinctions are clear, but the ritual/causal-purpose boundary is editorial terminology rather than a source-demonstrated distinction."},
+        {"dimension": "book_role", "score": 2, "rationale": "Clearly identifies Transferability as the concept organizing the adaptation, ritual-risk, starting-set, and purpose-preservation branch at the end of the graph."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W00",
+      "name": "Culture Becomes Durable Through Mechanisms",
+      "path": "threads/Culture Becomes Durable Through Mechanisms.md",
+      "note_sha256": "5f94cfddde74f6def2b27691e53ed603ea6cd55de3bed726ecdd236b58f3f89b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers the book's scale problem with the specific claim that Leadership Principles persist through repeated hiring, planning, communication, organization, measurement, and product-development processes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves trace codification, mechanism-based reinforcement, a common customer orientation, and the implication that changing culture requires redesigning work processes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Two introduction anchors—the four touchstones since 1997 and the enumerated Amazon toolkit—meet the root floor and explain what remains stable and how it is maintained."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits durability by noting that mechanisms can enforce flawed values or stale principles and preserves the book's statement that Amazon's approach is not the only right one."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a specific action: redesign consequential processes and embed principles in use rather than relying on exhortation."},
+        {"dimension": "connections", "score": 2, "rationale": "Nine role-labeled links expose every major branch—direction, hiring, organization, writing, invention, metrics, product learning, transfer, and synthesis—and explain how each supports the root."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W01",
+      "name": "Customer Value and Long-Term Ownership Set the Direction",
+      "path": "threads/Customer Value and Long-Term Ownership Set the Direction.md",
+      "note_sha256": "780237e09f5df3c1ebfa5f4f222b5f0f28657c10620bd5a5110838e88dc7520d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Combines Amazon's customer-first beneficiary and long-term horizon into a precise orientation for investments and trade-offs under short-term or competitor pressure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves connect aligned customer/shareowner interests, durable-experience choices, and the need to settle orientation before selecting mechanisms or metrics."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 1 Customer Obsession anchor and associated principle passages directly establish customer focus over competitor focus and daily decision use."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges heterogeneous customer interests, cost, safety, regulation, other stakeholders, and the fact that a long horizon does not license unlimited spending."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires adopters to define both the served customer and evaluation horizon before choosing mechanisms."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its prerequisite relation to the root and its elaboration/application links to reinforcement, tenets, and defect removal."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W02",
+      "name": "Hiring Needs a Counterweight to Urgency",
+      "path": "threads/Hiring Needs a Counterweight to Urgency.md",
+      "note_sha256": "414556cd7b969167e29549aefbb2d894c0de8f4ccbe7cca9808b202c20e6cba9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies rapid-growth hiring urgency as the recurring pressure and the independent Bar Raiser as the mechanism protecting the long-term talent standard."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three typed moves connect Amazon's headcount growth, evaluator independence, and the long-lived organizational cost of a weak hire."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Green Corp case concretely combines urgency, shared buzz, unwritten feedback, confirmation bias, and groupthink into the failure the Bar Raiser process addresses."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes delay, evaluator bias, training, accountability, and role expertise as real counterpressure on independent review."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies evaluator independence, pre-vote written evidence, and visibility of long-term hiring cost at the urgent decision point."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the people mechanism to the root and explains why independent review and inspectable evidence are its two supporting decoders."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W03",
+      "name": "Autonomous Ownership Reduces Dependency Drag",
+      "path": "threads/Autonomous Ownership Reduces Dependency Drag.md",
+      "note_sha256": "483a33b966bffcf152c6bca9d2fea56136074368121649325032f18c0a97fe4b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Attributes scale slowdown to dependency and fragmented authority and answers with a focused leader, defined outcome, and reduced external dependency."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves trace exponential communication paths, dependency removal through interfaces, and the diagnostic step of mapping ownership and dependencies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Obidos and DB Cabal case shows exactly where the Associates team moved quickly and where monthly shared-system queues created dependency drag."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves shared-platform, interoperability, safety, and leadership constraints rather than treating maximal separation as universally optimal."},
+        {"dimension": "consequence", "score": 2, "rationale": "Translates the claim into dependency mapping, interface design, focused leadership, and deployment authority."},
+        {"dimension": "connections", "score": 2, "rationale": "Separates the major branch's leader-focus and team-structure elaborations and links both back to durable mechanisms."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W04",
+      "name": "Writing Creates a Better Decision Surface",
+      "path": "threads/Writing Creates a Better Decision Surface.md",
+      "note_sha256": "77e141bd1077f080d11f1768dd3fcd0b26fb62e93a5524322d0f170a79f4e016",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes the source-specific comparison that narrative prose exposes evidence, causality, trade-offs, and unknowns more clearly than slide sequences."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves connect Tufte's critique, seven-to-nine-times information density, common pre-discussion reading, and the author's forced synthesis."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The June 2004 PowerPoint ban is a concrete, correctly bound installation event tied to Jeff, Colin, Tufte, and the initial organizational reaction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes writing time, performative adoption, omitted facts, persuasive concealment, and the need for candid review."},
+        {"dimension": "consequence", "score": 2, "rationale": "Prescribes narratives and silent reading specifically for complex decisions, with meeting time spent examining logic."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its root role and the distinct analytical and meeting-design functions of the two supporting narrative threads."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W05",
+      "name": "Start Product Development from the Customer Experience",
+      "path": "threads/Start Product Development from the Customer Experience.md",
+      "note_sha256": "d12c03de728f6f297fa3c8d2eb2c0b992287e7fbbae649970719a9c8b8690453",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers unwanted-product risk with Amazon's sequence of defining the desired customer experience before deriving capabilities and committing implementation resources."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves contrast working forward, specify the PR/FAQ mechanism, and explain why high pre-build rejection protects resources."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bill's missing mock-ups case traces the actual transition from spreadsheets and slides to narrative and press-release forms that produced Working Backwards."},
+        {"dimension": "qualification", "score": 2, "rationale": "Keeps feasibility, economics, evidence, prototypes, experiments, and operating behavior as checks on a compelling announcement."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies writing and reviewing the PR/FAQ before staffing and treating proposal death or reshaping as useful output."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the invention branch to the root and explains the separate promise, objection, and portfolio-choice roles of its three child threads."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W06",
+      "name": "Manage Controllable Inputs Instead of Chasing Outputs",
+      "path": "threads/Manage Controllable Inputs Instead of Chasing Outputs.md",
+      "note_sha256": "0dfbde380c3a79e5f45cfabaf203d789d326fae9af5ba5337135c5282440692c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Distinguishes sustainably controllable input drivers from output results such as revenue and free cash flow that cannot be directly commanded."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves connect the stock-blip example, WBR input/output feedback, and the selection metric's refinement toward customer value."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Amazon flywheel on the WBR's first page provides a concrete strategic frame connecting reviewed metrics to price, selection, convenience, cost, and growth."},
+        {"dimension": "qualification", "score": 2, "rationale": "Accounts for uncertainty, delays, gaming, output and customer-evidence checks, and the fact that some short-run outcomes are directly controllable."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires teams to turn desired outputs into measurable actions and use results to revise the causal model rather than exhorting a number."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how the root branch decomposes into individual input control, reinforcing loops, and output-accountability qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W07",
+      "name": "Mechanisms Learn Through Products and Failures",
+      "path": "threads/Mechanisms Learn Through Products and Failures.md",
+      "note_sha256": "f5d0646faa79e5c83fc2d8d99dabe6b6d87215705981548f78914ff5f643c42a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Frames Kindle, AWS, and failed experiments as repeated tests of whether customer definition, written reasoning, ownership, and input focus improve learning rather than guaranteeing launches."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves distinguish recurring mechanisms across technologies, failure as a necessary part of invention, and evaluation across many decisions rather than one outcome."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The canonical record assigns the Part Two failure-twins passage and Fire Phone case to unit 017 even though both occur in unit 016, and the rendered source metadata omits that actual unit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes selection bias in success cases and preserves accountability for negligence, deception, or ignored evidence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies multi-decision evaluation, mechanism-focused diagnosis, and a distinction between well-run experiments and careless execution."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the evidence branch to the root and clearly assigns learning, capability-building, and long-horizon economics to three supporting threads."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W08",
+      "name": "Transfer Requires Adaptation Rather Than Imitation",
+      "path": "threads/Transfer Requires Adaptation Rather Than Imitation.md",
+      "note_sha256": "fad475884f0c41b8f99620be9955dca275b5d8ec15eb8bc9bdd628f8a429b7b2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The source supports refining and customizing practices, but the note's causal-purpose-versus-ritual rule is stronger than the bound conclusion evidence establishes."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Three moves restate purpose preservation, compatible starting practices, and failure naming without a source case that demonstrates the causal transition from copied form to ceremony."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The only concrete anchor—the Fortune 100 CEO's question—is in introduction unit 006 but is canonically assigned to conclusion unit 021 and omitted from rendered source coverage."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges history-specific mechanisms, partial-adoption stalls, incentives, decision rights, and the substantive leadership judgment adaptation requires."},
+        {"dimension": "consequence", "score": 2, "rationale": "Provides a coherent adoption checklist: name the problem, identify complements, start selectively, measure behavior, and revise form."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the branch's application to the root and distinguishes ritual risk, starting sequence, and adaptation design as separate elaborations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W09",
+      "name": "Principles Need Repeated Reinforcement",
+      "path": "threads/Principles Need Repeated Reinforcement.md",
+      "note_sha256": "0e7c68bf928ae84f6d6b7031c47462b8b5651c8860b2c71034b134d3b0bc7aef",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that Amazon's principles bind behavior through repeated consequential use rather than memorization or display."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves turn memorization into a diagnostic warning and test values by the hiring, evaluation, interview, and review choices where they carry force."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The fingernails-on-a-chalkboard response, performance evaluations, interviews, and Seattle hiring volume concretely establish pervasive use."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that repetition can become sloganization and notes Amazon's addition, removal, and revision of principles as understanding changed."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires values to be built into decisions with real consequences and periodically re-examined."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how repeated reinforcement operationalizes the directional branch and depends on the root mechanism model."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W10",
+      "name": "Tenets Make Trade-Offs Legible",
+      "path": "threads/Tenets Make Trade-Offs Legible.md",
+      "note_sha256": "a8fddc42598b8655dfd8938e09604d33791d77f6ddc7fac21422efbaa26d8621",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines a tenet's decision function as breaking a recurring tie between legitimate competing values so teams do not relitigate the same conflict."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect Dave Glick's reload-the-cache origin to the general rule of writing down recurring trade-offs as decision criteria."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The negative-review tenet directly demonstrates choosing customer decision quality over immediate product-sale revenue."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes that tenets can become rigid or wrong and that subtle wording changes have material downstream effects."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies identifying repeated conflicts, placing the priority rule in narratives, and revisiting it when conditions change."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how tenets operationalize the direction branch and depend on the narrative form that keeps prior decisions visible."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W11",
+      "name": "Independent Hiring Raises the Cost of a Weak Decision",
+      "path": "threads/Independent Hiring Raises the Cost of a Weak Decision.md",
+      "note_sha256": "5faf0ecb5bc1b47ce4eb429c76c7c0cd2b052560f2200bd76c256a1701a1daea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies the Bar Raiser's independence from the hiring manager and recruiter as the design that makes company-wide evidence matter under local staffing pressure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect veto authority and broader accountability to coaching-led calibration rather than routine override."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The three vetoes among roughly four thousand interviews over fifteen years specifically supports the claim that credibility and coaching, not frequent veto, create discipline."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits independence with training, mentoring, core-group review, role expertise, and the risk that the evaluator adds delay or bias."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies independent veto authority while making coaching and calibration the role's intended operating effect."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its elaboration of urgency control and its dependency on detailed written evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W12",
+      "name": "Hiring Evidence Should Expose Actual Contribution",
+      "path": "threads/Hiring Evidence Should Expose Actual Contribution.md",
+      "note_sha256": "42150b2ab96e6ba2ea9a27afa2eb50898e23cdf7b3a811a7703b2611637c4d9a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Requires interview feedback to preserve concrete examples, probes, and the candidate's own contribution so later reviewers can inspect evidence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts generalized praise with STAR-based artifact design that separates a driver from a passenger."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Appendix A's Joe example preserves actual questions, admissions, follow-ups, and conclusion, directly showing why inspectable detail changes the assessment."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes unequal opportunity, coaching, context, and the incompleteness of past examples as signals requiring calibrated interpretation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies recording questions, answers, and personal-contribution probes before the debrief."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains why the evidence standard supports both the urgency counterweight and the independent evaluator."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W13",
+      "name": "Single-Threaded Leaders Protect Focus",
+      "path": "threads/Single-Threaded Leaders Protect Focus.md",
+      "note_sha256": "0ee89269857433ea4e089bb21c2e8fcefa760a47b7e1f02bcce26ccbe2bc529c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies primary assignment to one initiative as the minimum condition for sustained trade-offs, obstacle removal, accountability, and context."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect Dave Limp's part-time-job failure maxim to explicit authority for cross-functional product, team, and software decisions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Tom Taylor's release from other duties and the subsequent FBA launch concretely isolate part-time ownership as the prior blocker."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes silo risk and explains that focus without authority or a separable team remains part-time in practice."},
+        {"dimension": "consequence", "score": 2, "rationale": "Provides a diagnostic sequence around senior ownership, full-time focus, authority, and team capacity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its leadership role within autonomous ownership and its dependency on the separable-team structural complement."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W14",
+      "name": "Separable Teams Turn Dependency into a Design Problem",
+      "path": "threads/Separable Teams Turn Dependency into a Design Problem.md",
+      "note_sha256": "43a2e938989eb57e424aa5de34c0628c0496e862d6765d1c426a06a645d316a1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains autonomy as deliberate reduction of technical and process dependencies through interfaces, bounded ownership, and dedicated capabilities."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect Obidos/acb coupling to the practical deployment test for whether a team still waits on unrelated groups."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Picking team's nine-month dependency and instrumentation investment, followed by faster innovation, directly demonstrates separability's up-front cost and payoff."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves legitimate shared infrastructure, platform, safety, and standards needs and treats independent deployment as a rule of thumb rather than absolute isolation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires auditing handoffs and waiting points, then redesigning interfaces, ownership, and deployment authority."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the team-structure elaboration of autonomous ownership and its complementarity with leader focus."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W15",
+      "name": "Narratives Reveal Missing Logic",
+      "path": "threads/Narratives Reveal Missing Logic.md",
+      "note_sha256": "5521ae5a4543bc37549cb39b354012c0b206d653e963f2c1016fda78f4e526f7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that complete prose exposes unsupported assumptions, missing causal links, and unresolved choices that a smooth slide presentation can hide."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect author-side synthesis and anticipated objections to reader-side adversarial inspection of the same evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Jeff's sentence-is-wrong-until-proven reading practice and the no-hassle return-policy result concretely show how rigorous narrative feedback can surface missing logic."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges persuasive prose and omitted facts and conditions success on leaders rewarding candid gap discovery."},
+        {"dimension": "consequence", "score": 2, "rationale": "Prescribes pre-decision writing, objection anticipation, and claim-by-claim adversarial review."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its analytical role under the writing branch and why shared-understanding meeting design is required to realize that benefit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W16",
+      "name": "Meetings Should Begin with Shared Understanding",
+      "path": "threads/Meetings Should Begin with Shared Understanding.md",
+      "note_sha256": "f01277f789f12944e266de74c3c182f5b2138eaa8f80007bd467bddc4f1135af",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines silent in-meeting reading as the sequence that gives participants a common factual and conceptual starting point before complex discussion."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves explain information transfer through the eerie silence and why changing the preparation format shifts attention from presenter performance to argument inspection."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The warning not to walk the room orally through the document is a concrete meeting rule that protects the narrative's designed information advantage."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the method for simple or urgent coordination and acknowledges variable reading speed, appendices, and the need to allocate enough time."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies silent reading, immediate argument discussion, and captured notes as the meeting output."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its social-design role under writing and its relationship to the missing-logic benefit readers are meant to examine."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W17",
+      "name": "A Future-Facing Announcement Tests Customer Value",
+      "path": "threads/A Future-Facing Announcement Tests Customer Value.md",
+      "note_sha256": "0672e28af50c65d0fb91b79f5819e29a1b9f96f870233614b6563400eb1b61a8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how writing the launch announcement first tests the named customer's benefit and whether the proposed change survives Amazon's 'so what' question."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves contrast conventional end-stage publicity with the Working Backwards first artifact and derive rejection or revision when benefit cannot be stated."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Kindle press release concretely shifted attention to screen, ordering, selection, and price and forced the inventions required by that promised experience."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clearly limits the press release to articulation and customer-benefit testing and assigns feasibility to the FAQ."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies present-tense customer, benefit, and change language and pre-implementation rejection or reshaping."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its first-artifact role under product development and its complementarity with the FAQ objection thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W18",
+      "name": "A Question Document Makes Hard Objections Early",
+      "path": "threads/A Question Document Makes Hard Objections Early.md",
+      "note_sha256": "8e58548865746b0991d18726159f243501eea6e8ab567c81f6af6a5aa0d3c10e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines the FAQ as the artifact that turns customer, press, market, economic, dependency, and feasibility assumptions into challengeable questions before commitment."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves distinguish internal and external audiences and make disconfirming investigation, not proposal defense, the document's operating rule."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The ten-draft, five-senior-review cadence is a concrete Chapter 5 process showing repeated challenge while changes remain inexpensive."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that standard questions cannot exhaust novel product risks and that judgment must replace checklist scoring."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires hardest internal/external questions, reasons not to proceed, and pre-build treatment of unanswered questions as design problems."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the FAQ's elaboration of the product-development branch and its role interrogating the announcement's assumptions."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W19",
+      "name": "Working Backwards Converts Ideas into Testable Choices",
+      "path": "threads/Working Backwards Converts Ideas into Testable Choices.md",
+      "note_sha256": "f27623e8cf53f52786800f3e96c1cf58f1cccfff8dcf012e51cfb15bf91ca710",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies the PR/FAQ's decision output: a proposition whose customer value, assumptions, metrics, and capabilities can support build, research, rejection, or iteration."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect the high non-launch rate to portfolio resource preservation and derive early killing or improvement before political and engineering sunk cost."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Melinda example concretely exposes small market size, courier dependencies, and incompatible bill-of-materials economics and ends in a not-viable decision."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves prototypes, experiments, operating evidence, and the Fire Phone demonstration that process cannot guarantee outcome."},
+        {"dimension": "consequence", "score": 2, "rationale": "Treats the process as portfolio selection and specifies building survivors while killing weak proposals before resource expansion."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its synthesis role under the major branch and its prerequisites in both promise and objection artifacts."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W20",
+      "name": "Input Metrics Make Action Controllable",
+      "path": "threads/Input Metrics Make Action Controllable.md",
+      "note_sha256": "53ba24aac03a027a5a3e5a2487f6b40fb8ae1f1216ed58aca5f95b41f1522d4e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains that teams improve lagging outcomes by changing controllable leading inputs and testing whether they produce customer value."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves distinguish activities teams can change from desired outputs and require observed causal movement rather than an output masquerading as a plan."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The evolution from detail pages through page views and in-stock views to Fast Track In Stock demonstrates iterative correction of a controllable but initially ineffective metric."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes perverse incentives, weak causal links, iteration, and continued testing against output movement."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies assigning controllable leading inputs to each owned outcome and reviewing inputs and outputs together."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its elaboration of input management, its extension into flywheel logic, and its qualification by output evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W21",
+      "name": "A Flywheel Describes Compounding Causality",
+      "path": "threads/A Flywheel Describes Compounding Causality.md",
+      "note_sha256": "4833a5154acf1c1068548714440d3d5fe32f3d1b952040387e4bcb66a42d20d1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how Amazon's customer experience, traffic, sellers, selection, cost, price, and growth form a cumulative loop only when the causal links hold."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves define the closed loop and derive the need to map and re-test links rather than assuming self-sustaining growth."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The flywheel's placement on the first WBR page and categorization of nearly every reviewed metric establish its role as Amazon's strategic causal frame."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names customer behavior, cost, competition, capability changes, and measurement as counterpressure on a supposedly automatic loop."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires depicting the business loop, assigning metrics to elements, and testing whether initiatives strengthen or break links."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its input-management parent, prerequisite in individual inputs, and later application as a management-system analogy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W22",
+      "name": "Outputs Validate but Do Not Directly Obey",
+      "path": "threads/Outputs Validate but Do Not Directly Obey.md",
+      "note_sha256": "27a00b4809ebec9f0e09f5ee1c148ef615e8d40684d6de943b121f53643af588",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Preserves outputs as essential strategic evidence while explaining why lagging results do not sustainably respond to direct exhortation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves retain Amazon's free-cash-flow accountability and make disappointing outputs a trigger to challenge the input and flywheel model."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The revenue graph that beat plan while year-over-year growth decelerated shows both the necessity and causal insufficiency of output reporting."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges short-run direct control and the coordinating value of output targets without retreating to output-only management."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies keeping outputs in review and responding to misses by revising controllable inputs."},
+        {"dimension": "connections", "score": 2, "rationale": "Clearly qualifies both the major input-management claim and the supporting input-action decoder."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W23",
+      "name": "Failures Can Improve the Operating System",
+      "path": "threads/Failures Can Improve the Operating System.md",
+      "note_sha256": "6e54909562a4e92aaec65aae6fd28970a39402da18e9df1c7b02ca9cae28a011",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how review of assumptions, customer evidence, ownership, and inputs can turn a failed initiative into system learning rather than individual blame."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect group/process/system responsibility to review practices that distinguish disciplined experiment from careless execution."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The group/process/system failure premise is actually in conclusion unit 021 and Correction of Errors/Five Whys is in chapter 6 unit 014, but both are assigned to unit 017."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves consequences for repeated negligence, deception, and ignored evidence and names honest classification as the difficult boundary."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires failure review to connect results to assumptions, evidence, ownership, inputs, and mechanism changes that prevent recurrence."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its learning role under product/failure evidence and its dependency on defect-removal logic."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W24",
+      "name": "Customer Promises Can Require New Capabilities",
+      "path": "threads/Customer Promises Can Require New Capabilities.md",
+      "note_sha256": "ffd506dfaeafa0af3e3f11b598ae9dd26de7b747d19f88a182936d7e1242eec7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains that a differentiated customer promise can identify missing service, infrastructure, process, and ownership capabilities worth building beyond the current core."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect Kindle's hardware decision to the general build-or-buy test supported by customer value and long-term ownership."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The AWS new-customer and capability anchor is correctly bound to unit 020, but the Kindle premise comes from unit 017 and is incorrectly assigned to unit 020."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes capital, execution, and opportunity costs and rejects the idea that every adjacent need deserves a new business."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a build-or-buy decision weighted by customer differentiation and multi-year investment need."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the capability consequence under the product-learning branch and its prerequisite in Working Backwards customer definition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W25",
+      "name": "Long-Term Membership Value Can Reorder Economics",
+      "path": "threads/Long-Term Membership Value Can Reorder Economics.md",
+      "note_sha256": "431151e96d62cefca95c12cadbacc57653380de38680a84622b2b10336abc91b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how a recurring benefit such as fast, free shipping can justify near-term cost through trust, usage, scale, and changed long-horizon economics."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect Prime's five-to-seven-year payback horizon to evaluation of the full customer and operating loop instead of immediate margin."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Two-and-a-half years of Super Saver Shipping experiments and observed ordering behavior concretely establish the demand learning that preceded Prime."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes plausible compounding economics from an unsupported subsidy and rejects unlimited spending as long-term thinking."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires modeling trust, usage, scale, and reinvestment and accepting near-term cost only when that loop is economically credible."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its place under multi-product learning and its application of customer value plus long-term ownership to Prime economics."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W26",
+      "name": "Visible Artifacts Without Causal Logic Become Ritual",
+      "path": "threads/Visible Artifacts Without Causal Logic Become Ritual.md",
+      "note_sha256": "26ade121af0ba227247984188dafde188069e543aab6bce27b14d09ab8a8ba56",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The source establishes failed transplants under bad timing or absent executive support, but does not directly establish the broader ritual mechanism for copied six-pagers, Bar Raiser labels, or product documents."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Two moves repeat the missing-support and failure-naming rules without a source-specific comparison that shows a copied artifact losing its causal effect."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The conclusion accurately reports Amazonians whose attempted transplants failed because timing or senior-most executive support was absent; this grounds contextual dependence, though the ritual explanation remains inferential."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows visible artifacts as useful starting points when paired with learning and adaptation rather than rejecting borrowing altogether."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies identifying the target failure and required incentives, leadership behavior, and information quality before or alongside adoption."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its risk role under the transfer branch and its qualification by the small-starting-set decoder."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "name": "Start with a Small Coherent Set of Mechanisms",
+      "path": "threads/Start with a Small Coherent Set of Mechanisms.md",
+      "note_sha256": "aa93c75e685a6709c68059c8fc32dc3dce4e76f5e526a8ce094fada43b32c260",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The conclusion supports several relatively quick starting practices, but not the stronger claim that they form a mutually reinforcing set that reveals subsequent changes."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The proposed sequence from early feedback to evidence, capability, trust, organization, and compensation is coherent but absent from the bound conclusion argument."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The ten-person-to-global-enterprise fractal passage is in introduction unit 006 but is assigned to conclusion unit 021, and it establishes scalability rather than adoption sequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that an initial set can stall when leadership leaves incentives and decision rights unchanged and makes clear that early practices are not the end state."},
+        {"dimension": "consequence", "score": 2, "rationale": "Provides a specific small-start action and a feedback-based trigger for deeper changes."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its practical role under transfer and why starting from visible practices must be qualified by ritual risk."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "name": "Adaptation Must Preserve Purpose While Changing Form",
+      "path": "threads/Adaptation Must Preserve Purpose While Changing Form.md",
+      "note_sha256": "f2929b19a2f8feef61c02a95f5ad6232e0bb034c47f6cf25935dcfea8deb1123",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The source permits customization, but the note's formal criterion of preserving a named causal purpose is not stated by the bound conclusion passage."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The prevention-to-local-conditions and target-behavior moves remain abstract because the correctly relevant Bar Raiser variation evidence is bound elsewhere."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The two-screen and female-applicant screening adaptations occur in Chapter 2 unit 010 but the section assigns their anchor to conclusion unit 021 and lists only chapter 21."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes ambiguity and tension among original purposes and makes adaptation a matter of judgment rather than mechanical translation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies articulating the prevented failure, changing form for local conditions, and judging the resulting behavior."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its design-rule elaboration under transfer and its counterpoint to the ritual warning."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W29",
+      "name": "Systematic Defect Removal Protects the Customer",
+      "path": "threads/Systematic Defect Removal Protects the Customer.md",
+      "note_sha256": "0e283ddcce287f8ae23834ff08894a07473fbbe66d34248ed5762519a5b094f7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how recurring customer-facing failures should trigger detection, stopping, tracing, measurement, and process redesign rather than apologies."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect Appendix B's good-intentions critique to treating customer pain as evidence of an upstream process defect."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Toyota-derived Andon Cord and Amazon's virtual Buy Now stopping button concretely demonstrate halting downstream propagation and routing the defect to its owner."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes removable recurring defects from dissatisfaction produced by unavoidable trade-offs or conflicting needs."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies frontline stopping authority, upstream ownership, and required process change."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its application of customer direction and its relationship to broader failure-review learning."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "name": "A Management System Compounds When Its Parts Reinforce One Another",
+      "path": "threads/A Management System Compounds When Its Parts Reinforce One Another.md",
+      "note_sha256": "447711ebecd1d962671d21e1a283b22ed8f051fe053484d633caea9ee1cc275b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The conclusion lists essential practices, but does not demonstrate that each supplies information, incentives, or execution capacity required by the others or that the combined value is superadditive."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Three major-thread moves repeat complementarity without tracing a source-specific cross-mechanism causal chain; the management flywheel remains an analogy rather than an explained mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The conclusion list is correctly bound and identifies the components, but the source presents separate suggestions rather than evidence that the set is mutually reinforcing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Provides material counterpressure: complementarity can impede incremental introduction and diagnosis, and one weak practice can damage others."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a coherent system-level adoption and evaluation practice that watches interactions and avoids undermining complements."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its synthesis relation to the root, directional prerequisite, flywheel evidence analogy, and transfer qualification."}
+      ]
+    }
+  ]
+}

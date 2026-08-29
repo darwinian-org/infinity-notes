@@ -1,0 +1,2512 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "one-mans-view-of-the-world",
+  "generated_at": "2026-08-20T20:21:10.495Z",
+  "section_records_sha256": "40fdf2f1d19d402faeba76980c4065e47ec6e3ec11dc541a1cc912f52d110677",
+  "score_summary": {
+    "concepts": {
+      "total": 16,
+      "score2": 15,
+      "below2": 1
+    },
+    "threads": {
+      "total": 41,
+      "score2": 25,
+      "below2": 16
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "demographic-decline",
+      "path": "concepts/Demographic Decline.md",
+      "dimension": "definition",
+      "score": 1,
+      "concern": "The definition converts an irreversible change in attitudes into a universal, already-irreversible demographic outcome.",
+      "suggested_repair": "Define demographic decline as sustained below-replacement fertility producing ageing and shrinkage; separately state Lee's causal claim about changed lifestyles and preserve his conditional recovery window."
+    },
+    {
+      "kind": "concept",
+      "id": "demographic-decline",
+      "path": "concepts/Demographic Decline.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The operation erases the source's limited policy effects and the still-open immigration response.",
+      "suggested_repair": "Retain the dependency-ratio mechanism, then distinguish limited fertility-policy effects, temporary immigration offsets, and the conditions under which Lee thinks recovery becomes too late."
+    },
+    {
+      "kind": "concept",
+      "id": "demographic-decline",
+      "path": "concepts/Demographic Decline.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The anchors support severity and recurrence, not the strongest universality and irreversibility language.",
+      "suggested_repair": "Either narrow the definition to the Japanese and Singaporean forecasts or add source-responsive treatment of the France/Sweden counterexamples and the immigration recovery path."
+    },
+    {
+      "kind": "concept",
+      "id": "demographic-decline",
+      "path": "concepts/Demographic Decline.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The missing nearest-neighbour distinctions let a fertility-rate trend, its downstream outcomes, and Lee's causal hypothesis collapse into one categorical concept.",
+      "suggested_repair": "Add explicit positive and negative distinctions among low fertility, ageing/shrinkage, and the claimed lifestyle mechanism, including which of them Lee treats as irreversible."
+    },
+    {
+      "kind": "thread",
+      "id": "L00",
+      "path": "threads/Culture, Demography, and Governance Set a Nation's Course.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "For a root decoder, the chain supplies a method and scope rather than reconstructing the book's central causal answer across its major branches.",
+      "suggested_repair": "Add typed synthesis moves using at least China, Japan, India, and Singapore to show how each named force changes a trajectory, then state the shared inference and major counterpressure."
+    },
+    {
+      "kind": "thread",
+      "id": "L00",
+      "path": "threads/Culture, Demography, and Governance Set a Nation's Course.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The two anchors are source-specific yet too narrow for the root decoder's whole-book role.",
+      "suggested_repair": "Replace or supplement them with cross-unit anchors that demonstrate culture, demography, language, and governance in operation, while retaining the postscript as retrospective evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "L01",
+      "path": "threads/China's Strong Centre Will Lead an Unstoppable Rise.md",
+      "dimension": "claim",
+      "score": 0,
+      "concern": "The categorical central claim is directly contradicted by a source unit listed in this note's own source coverage.",
+      "suggested_repair": "Rewrite the claim as Lee's conditional forecast: China is likely to keep rising if its leadership contains the enumerated domestic risks; reserve 'intention to be greatest' for the separate ambition claim."
+    },
+    {
+      "kind": "thread",
+      "id": "L01",
+      "path": "threads/China's Strong Centre Will Lead an Unstoppable Rise.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The limits paragraph lists wealth gaps, corruption, rule of law, and state enterprises without reconciling them with the categorical inference.",
+      "suggested_repair": "Add an objection-and-reply move quoting the non-inexorability condition and explain why Lee remains optimistic despite, rather than outside, those failure paths."
+    },
+    {
+      "kind": "thread",
+      "id": "L04",
+      "path": "threads/Japan Is Strolling Into Mediocrity.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim turns a probabilistic forecast and an irreversible attitude shift into an unconditional demographic result.",
+      "suggested_repair": "State that Japan is likely to stroll into mediocrity unless it changes work-family policy and accepts immigration before the recovery window closes."
+    },
+    {
+      "kind": "thread",
+      "id": "L04",
+      "path": "threads/Japan Is Strolling Into Mediocrity.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The chain suppresses source counterevidence that matters to whether the decline is irreversible.",
+      "suggested_repair": "Include the France/Sweden cases as limited counterpressure and explain why Lee still finds Japan's policy response insufficient."
+    },
+    {
+      "kind": "thread",
+      "id": "L05",
+      "path": "threads/India's Diversity and Caste Defeat Its Potential.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "A major decoder promising both diversity and caste delegates half of its causal answer to a child instead of reconstructing it.",
+      "suggested_repair": "Add a typed caste/endogamy move and an inference explaining how stratification compounds geographic fragmentation, or narrow this major thread's claim to diversity alone."
+    },
+    {
+      "kind": "thread",
+      "id": "L05",
+      "path": "threads/India's Diversity and Caste Defeat Its Potential.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The anchors do not cover one of the two mechanisms the note asks the reader to accept.",
+      "suggested_repair": "Add the Brahmin endogamy or private-secretary case from unit-010 and explain what it establishes for national talent mobility."
+    },
+    {
+      "kind": "thread",
+      "id": "L06",
+      "path": "threads/Southeast Asia Must Maneuver Between Rising Powers.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "A child decoder is assigned to the wrong regional branch, so the connection cannot explain a valid dependency.",
+      "suggested_repair": "Move L06b under a Northeast Asia or wider Asia major thread, or explicitly broaden and rename L06 so its claim and reasoning genuinely cover the Korean peninsula."
+    },
+    {
+      "kind": "thread",
+      "id": "L07",
+      "path": "threads/The Middle East Lacks the Foundations for Democracy.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Probability and scope qualifiers material to the source's forecast are missing from the claim.",
+      "suggested_repair": "Restore 'Lee expects many Arab Spring experiments to revert' and distinguish tribal states from the modern-nation cases he discusses."
+    },
+    {
+      "kind": "thread",
+      "id": "L09",
+      "path": "threads/Global Forces of Climate, Migration, and Inequality Bind the World.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim converts a strongly pessimistic probability judgment into certainty.",
+      "suggested_repair": "State that Lee expects binding collective action to remain unlikely and that adaptation dominates, while preserving the limited mitigation routes named in the qualification."
+    },
+    {
+      "kind": "thread",
+      "id": "L01a",
+      "path": "threads/A Strong Centre Is China's Immutable Cardinal Principle.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "No real boundary, objection, exception, or counterpressure is supplied.",
+      "suggested_repair": "Use unit-005's expectation that the system must evolve and that a consolidated middle class may seek transparency to bound what can change even if central sovereignty remains strong."
+    },
+    {
+      "kind": "thread",
+      "id": "L01c",
+      "path": "threads/China's Rise Faces Real Internal Limits.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Two material internal limits are asserted but not decoded, leaving the supporting thread incomplete.",
+      "suggested_repair": "Add a corruption mechanism and a coast–inland tension move from units 005 and 007, or narrow the claim to governance and enterprise limits."
+    },
+    {
+      "kind": "thread",
+      "id": "L01c",
+      "path": "threads/China's Rise Faces Real Internal Limits.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "One creativity case is insufficient evidence for the five-part limits claim.",
+      "suggested_repair": "Add the coastal cities growing at least one-third faster than inland cities and a specific guanxi/corruption case, explaining which risk each supports."
+    },
+    {
+      "kind": "thread",
+      "id": "L01e",
+      "path": "threads/Taiwan's Reunification With China Is a Matter of Time.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Counterpressure is mentioned only to dismiss it, without identifying the forecast's dependence on economic integration and American unwillingness to intervene.",
+      "suggested_repair": "Frame those two dependencies explicitly as assumptions and address contrary Taiwanese preferences as evidence the route and timing remain contested."
+    },
+    {
+      "kind": "thread",
+      "id": "L02b",
+      "path": "threads/Immigration and Talent Sustain American Pre-Eminence.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The note supplies no failure condition for the immigration mechanism.",
+      "suggested_repair": "Add the source-responsive dependency that America must keep borders open and integrate newcomers, and note how a change in that policy would weaken the forecast."
+    },
+    {
+      "kind": "thread",
+      "id": "L04a",
+      "path": "threads/Japan's Demographic Decline Is Irreversible.md",
+      "dimension": "claim",
+      "score": 0,
+      "concern": "The categorical claim contradicts both the note's stated remedy and the source's conditional recovery window.",
+      "suggested_repair": "Change the claim to a rapidly closing recovery window driven by irreversible lifestyle change, not an already-irreversible demographic outcome."
+    },
+    {
+      "kind": "thread",
+      "id": "L04a",
+      "path": "threads/Japan's Demographic Decline Is Irreversible.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning does not justify the categorical inference.",
+      "suggested_repair": "Add the counterexamples, distinguish marginal fertility improvement from full recovery, and make immigration timing the final inference."
+    },
+    {
+      "kind": "thread",
+      "id": "L04a",
+      "path": "threads/Japan's Demographic Decline Is Irreversible.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The decoder gives the reviewer two incompatible certainty levels.",
+      "suggested_repair": "Use one conditional formulation throughout and state the specific downstream dependency-ratio and consumption effects if Japan misses the recovery window."
+    },
+    {
+      "kind": "thread",
+      "id": "L06b",
+      "path": "threads/North Korea's Status Quo Suits Every Major Power.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The decoder is attached to the wrong branch and the rendered connection rationalises the mismatch rather than supplying a valid dependency.",
+      "suggested_repair": "Relocate the note under a Northeast Asia or power-balance branch and connect it to Buffer State, the US-China balance, and Japan/Korea security logic with explicit roles."
+    },
+    {
+      "kind": "thread",
+      "id": "L07a",
+      "path": "threads/The Middle East Lacks Equal Citizenship and Economic Wherewithal.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim drops both the source's probability and its internal regional distinction.",
+      "suggested_repair": "Scope the claim to Lee's forecast for many Arab states and preserve the separate obstacles he assigns to tribal polities and to modern nations lacking economic wherewithal."
+    },
+    {
+      "kind": "thread",
+      "id": "L08a",
+      "path": "threads/Singapore's Three Pillars Hold Its Relevance Together.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The thread lists the pillars but does not decode their operating relationship.",
+      "suggested_repair": "Add one causal move for each pillar, then explain how predictable safety, equal treatment, and continuing capability jointly protect investment returns."
+    },
+    {
+      "kind": "thread",
+      "id": "L08a",
+      "path": "threads/Singapore's Three Pillars Hold Its Relevance Together.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole concrete anchor is assigned to an adjacent labour-market trade-off rather than to this note's central mechanism.",
+      "suggested_repair": "Use the preface's explicit investor-confidence passage as the primary anchor and add concrete institutional evidence for safety, equal treatment, or generational renewal."
+    },
+    {
+      "kind": "thread",
+      "id": "L08a",
+      "path": "threads/Singapore's Three Pillars Hold Its Relevance Together.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The downstream result repeats the claim's stakes without a source-specific causal mapping.",
+      "suggested_repair": "Tie safety to operating risk, equal treatment to predictable access, and intergenerational success to confidence in future returns, using the preface's wording."
+    },
+    {
+      "kind": "thread",
+      "id": "L09a",
+      "path": "threads/The World Will Prepare for, Not Prevent, Climate Change.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "A probabilistic source judgment is rendered as certainty.",
+      "suggested_repair": "Restore the likelihood language and define adaptation as Lee's dominant practical posture rather than the only possible global response."
+    },
+    {
+      "kind": "concept",
+      "id": "strong-centre",
+      "path": "concepts/Strong Centre.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "All rendered examples and source references come from Chapter 5 despite the canonical source_chapters array spanning Chapters 5–7.",
+      "suggested_repair": "Add one Chapter 6 or 7 case showing how the strong centre recurs in external strategy or governance, or narrow the canonical coverage if those chapters add no distinct concept evidence."
+    },
+    {
+      "kind": "concept",
+      "id": "rule-of-law-versus-rule-of-man",
+      "path": "concepts/Rule of Law versus Rule of Man.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The decoder does not demonstrate the concept's stated cross-book recurrence in the later China and Singapore material.",
+      "suggested_repair": "Add a Chapter 7 or 18 application—such as the Singapore institutional contrast—or narrow the canonical source coverage."
+    },
+    {
+      "kind": "concept",
+      "id": "power-projection",
+      "path": "concepts/Power Projection.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The central concept's Japan and Korea recurrences are represented only in book-role links, not in its source-backed examples.",
+      "suggested_repair": "Add a Chapter 8 alliance or Chapter 9 buffer-state case explaining how projection changes the regional calculus, or narrow the canonical coverage."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "strong-centre",
+      "name": "Strong Centre",
+      "path": "concepts/Strong Centre.md",
+      "note_sha256": "98b58476d1894b701e8308c4e1d875bcd2c7d5f0b28190bb244ff87291719381",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Strong Centre is defined through book-specific properties: The strong centre is the Chinese political-cultural premise, predating communism by millennia, that the country is safe, peaceful, and prosperous only when a single central authority is firm, and that a weak centre means confusion, warlordism, and chaos."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It functions as a binding constraint on political reform: because every Chinese reads chaos as the consequence of a weak centre, no challenger opposes the centre itself but only its corrupt local agents, and the system absorbs protest by siding with petitioners against…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Wukan, imperial-distance proverb, and Arab Spring cases provide sufficient Chapter 5 grounding for the central concept, with a reservation that the section record also claims Chapters 6 and 7."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Strong Centre from Tao Guang Yang Hui by stating that The strong centre names where sovereignty must sit and why it cannot be divided. It also separates it from Governance Institutions."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Strong Centre is the root premise of China's Strong Centre Will Lead an Unstoppable Rise and the reason A Strong Centre Is China's Immutable Cardinal Principle predicts that Western democracy will not take hold."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "tao-guang-yang-hui",
+      "name": "Tao Guang Yang Hui",
+      "path": "concepts/Tao Guang Yang Hui.md",
+      "note_sha256": "fd5c95bb46b62b2bbc7b6b26957402331a9029d68ea6c021faa85186b3d23a36",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Tao Guang Yang Hui is defined through book-specific properties: Tao guang yang hui — 'hide your light under a bushel' — is Deng Xiaoping's strategic doctrine that China should grow powerful quietly, avoid premature confrontation with the existing hegemon, and let time and steady growth shift the balance, because China…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It converts a rising power's usual temptation to assert itself into a calculated patience: China signs free trade agreements, makes its rise an opportunity rather than a threat, and reserves assertiveness for the narrow class of core interests, calculating that war…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Deng's doctrine and the fate of Germany and Japan; The China-ASEAN free trade agreement; Xi Jinping and the continuation of the doctrine are bound to unit-006-v1-tao-guang-yang-hui.md (Chapters 6, 7), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Tao Guang Yang Hui from Strong Centre by stating that Tao guang yang hui is an external strategy of restraint toward other powers. It also separates it from Core Interests."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Tao Guang Yang Hui explains why China Will Bide Its Time Rather Than Force a Clash predicts a peaceful rather than a Thucydidean war, and underpins China's Strong Centre Will Lead an Unstoppable Rise."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "demographic-decline",
+      "name": "Demographic Decline",
+      "path": "concepts/Demographic Decline.md",
+      "note_sha256": "c67ab1cd1ac3cce3848c0317fce101e032d09d8732b80f503b9c005b79f14789",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 1,
+          "rationale": "The note defines the demographic outcome itself as irreversible across developed societies, but unit-008 makes the Japanese women's lifestyle shift irreversible and says recovery may become too late only after another 10–15 years."
+        },
+        {
+          "dimension": "operation",
+          "score": 1,
+          "rationale": "The worker-to-senior, consumption, and innovation mechanisms are specific, but calling the drag deterministic and unreversed by any incentive exceeds unit-008, which says incentives have limited effects and are making slow, costly differences in France and Sweden."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Japan's 1.39 fertility rate and Singapore's 1.18 rate concretely ground low fertility, but those cases do not establish the note's universal claim that demographic decline is irreversible in every developed society."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The note distinguishes demographic decline from cohesion and cross-border talent flows, but not from its nearest causal and outcome neighbours: low fertility, population ageing, population shrinkage, and an irreversible lifestyle change."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Demographic Decline is the master force behind Japan Is Strolling Into Mediocrity and the threat Lee ranks first in Low Fertility Is the Single Greatest Threat to Singapore."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "caste-and-social-stratification",
+      "name": "Caste and Social Stratification",
+      "path": "concepts/Caste and Social Stratification.md",
+      "note_sha256": "dd8344e878abe76dd977ff1592a5a013577fd4f33f2403087ab0dee30f83dda0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Caste and Social Stratification is defined through book-specific properties: Caste and social stratification are inherited, endogamous orderings in which marriage within one's stratum is enforced by the loss of status that downward marriage brings, freezing the genetic and talent pool within each stratum and blocking the meritocratic…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: By forbidding marriage across strata, the system traps talent — Lee's example is the Brahmins — at the top of each pool and prevents the wider dispersal a dynamic society needs; in India it compounds the geographic fragmentation, and in Malaysia the racial analogue…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Brahmins and the frozen genetic pool; A Singaporean Brahmin and the orderlies; Malaysia's race-based privilege are bound to unit-010-v1-india.md, unit-011-v1-malaysia.md (Chapters 10, 11), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Caste and Social Stratification from One-Tribe Society by stating that Stratification divides a society against itself into ranked endogamous groups. It also separates it from Talent Competition."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Caste and Social Stratification is the mechanism behind Caste Freezes India's Talent and Intelligence Pool and Malaysia's Race-Based Policies Shrink Its Talent Pool."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "talent-competition",
+      "name": "Talent Competition",
+      "path": "concepts/Talent Competition.md",
+      "note_sha256": "27a399fd7d80ecc8cc2c3f80ea4595884fe42d2a4c2379f205402974b3195734",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Talent Competition is defined through book-specific properties: Talent competition is the contest among nations for bright, restless, and adventurous people, which Lee names the final contest of an era in which great powers will no longer fight wars but will compete economically and technologically for the human…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It rewards societies that attract and integrate capable people and punishes those that drive them out: America's immigrant-fed dynamism feeds its invention, India and Malaysia's brain drain hollows them out, and Singapore's survival depends on remaining open to the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases America's immigrant inventors; India's irreversible brain drain; Singapore losing its best to America are bound to unit-007-v1-the-new-china.md, unit-010-v1-india.md, unit-018-v1-the-economy.md (Chapters 7, 10, 11, 16, 18), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Talent Competition from Demographic Decline by stating that Talent competition is the cross-border flow of capable people. It also separates it from Soft Power and Language."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Talent Competition links Immigration and Talent Sustain American Pre-Eminence to Singapore Survives by Staying Nimble and Connected and explains the drain in Malaysia's Race-Based Policies Shrink Its Talent Pool."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "rule-of-law-versus-rule-of-man",
+      "name": "Rule of Law versus Rule of Man",
+      "path": "concepts/Rule of Law versus Rule of Man.md",
+      "note_sha256": "f1401ac053ee35261eac5bba010f9427af4bd5242447ac3bb96d598ea5c383e0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Rule of Law versus Rule of Man is defined through book-specific properties: Rule of law versus rule of man is the distinction between a system in which independent courts interpret laws by fixed precedents and a signed agreement is final, and one in which the man is bigger than the office, agreements are the beginning of a…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It sets the ceiling on a society's efficiency: where the office outranks the individual, even a weak leader is supported and disputes resolve predictably; where the man outranks the office, every leadership change reshuffles the echelons and guanxi rather than law…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The courts, renegotiable agreements, and office-versus-man cases sufficiently establish the distinction, with a reservation that all rendered references are Chapter 5 while canonical coverage includes Chapters 7 and 18."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Rule of Law versus Rule of Man from Governance Institutions by stating that Rule of law is the adjudicative dimension of impersonal governance — courts and contracts. It also separates it from Guanxi."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Rule of Law versus Rule of Man is the structural weakness behind China's Rise Faces Real Internal Limits and the asset Lee names in Singapore's Three Pillars Hold Its Relevance Together."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "guanxi",
+      "name": "Guanxi",
+      "path": "concepts/Guanxi.md",
+      "note_sha256": "5363d36791ddff9cb40bd0d908f3130026c95124615a49b7eb09dca53999e46d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Guanxi is defined through book-specific properties: Guanxi is the Chinese practice of cultivating personal relationships through gift-giving graduated to the importance of the person cultivated, which determines promotions, appointments, and the way policy works in place of impersonal rules."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It functions as a parallel coordination system: because nothing moves without guanxi, every official cultivates someone higher and disputes are resolved by reaching a relationship with a superior rather than by appeal to law, embedding corruption so deeply that the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Nothing moves without guanxi; Resolving conflict through a superior's guanxi; A matter of life and death for the party are bound to unit-005-v1-a-strong-centre.md (Chapter 5), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Guanxi from Rule of Law versus Rule of Man by stating that Guanxi is a personal relationship-based mode of getting things done. It also separates it from Strong Centre."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Guanxi is the mechanism behind the corruption that China's Rise Faces Real Internal Limits names as a structural drag on growth."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "power-projection",
+      "name": "Power Projection",
+      "path": "concepts/Power Projection.md",
+      "note_sha256": "297a5e22b0df752c69711e3378f4e55918c555c324c338c3de04dbc387b25c80",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Power Projection is defined through book-specific properties: Power projection is a state's ability to exert military and economic influence at a distance from its own territory, an ability that decays with the distance, logistical complexity, and cost of sustaining forces far from home and that ultimately depends on…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It functions as the mechanism that lets a local power equal a stronger but more distant one: because projecting power 8,000 miles across the Pacific is far costlier than projecting it from one's own coast, a weaker but proximate China can push a stronger but distant…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The 8,000-mile distance, 12/200-mile limits, and economic-funding cases sufficiently ground the mechanism in Chapters 6 and 7, with a reservation that canonical coverage also lists Chapters 8 and 9."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Power Projection from Core Interests by stating that Power projection is the capability calculus that determines what a state can do at distance. It also separates it from Soft Power and Language."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Power Projection is the mechanism behind The US-China Power Equation Will Equal Out in the Pacific and Japan Will Hold Its US Alliance as a Weakening Partner."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "decentralisation",
+      "name": "Decentralisation",
+      "path": "concepts/Decentralisation.md",
+      "note_sha256": "74eb7bf7c48743e2e99bb5682abb6d69bb163df3057b8cffaeaf229753ccae5d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Decentralisation is defined through book-specific properties: Decentralisation is the devolution of decision-making power from a national capital to local units — in Indonesia's case leapfrogging the 30 provinces to vest power in some 300 districts — so that each region owns its resources and its destiny directly."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It releases the secessionist pressure that builds when distant regions feel oppressed or ignored by the centre: once regions own their resources and elect their own officials, no region can claim oppression, and the pressure-cooker quality of central control gives way…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Habibie's 1999 devolution; Releasing the pressure cooker; The Riau Islands deal directly with Singapore are bound to unit-012-v1-indonesia.md (Chapter 12), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Decentralisation from Strong Centre by stating that Decentralisation distributes authority outward to local units. It also separates it from Governance Institutions."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Decentralisation is the institutional reform behind Decentralisation Has Kept Indonesia United."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "welfare-state",
+      "name": "Welfare State",
+      "path": "concepts/Welfare State.md",
+      "note_sha256": "b5a1bd094b024c06d74ddf4085e2895adc940aac2b62c3caf534b307adf1bc63",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Welfare State is defined through book-specific properties: The welfare state, as Lee diagnoses it, is the European system of cradle-to-grave entitlements and rigid labour protections adopted after the Second World War, which became unaffordable once Japanese, Chinese, and Indian workers entered the global labour…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It operates as a fiscal and cultural drag: the system generates its own demand, shields the work-shy, and resists reform because entitlements once given are nearly impossible to take back, so it traps the continent in lethargy while America's harsher but more flexible…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Unaffordable after Asian entry; Generating its own demand; Singapore's deliberate refusal are bound to unit-007-v1-the-new-china.md (Chapter 7), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Welfare State from One-Tribe Society by stating that The welfare state is a fiscal-cultural system of entitlements. It also separates it from Monetary without Fiscal Integration."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Welfare State is the diagnosis behind Europe's Welfare State Has Become Unaffordable and the explicit alternative Singapore made in Singapore's Three Pillars Hold Its Relevance Together."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "monetary-without-fiscal-integration",
+      "name": "Monetary without Fiscal Integration",
+      "path": "concepts/Monetary without Fiscal Integration.md",
+      "note_sha256": "f88c3f9d6634dcd6bcc065fa4653c164e3c07c4d4c7fb442a25ecf37cdac282a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Monetary without Fiscal Integration is defined through book-specific properties: Monetary without fiscal integration is the structural flaw Lee diagnoses in the euro: a single currency shared by economies as diverse as Germany and Greece cannot hold without a single treasury and the fiscal transfers that a single treasury enables, because…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It produces a deterministic crisis: weaker members borrow cheaply in euros until markets force a reckoning, and the only resolutions are full fiscal union (which electorates will not accept) or a messy break-up whose timing is the only open variable, because the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Why one currency works for 50 American states; The Greeks and cheap euro borrowing; Three outcomes, none easy are bound to unit-007-v1-the-new-china.md (Chapters 7, 19), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Monetary without Fiscal Integration from Welfare State by stating that The currency-union flaw is about the mismatch between one money and many budgets. It also separates it from Governance Institutions."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Monetary without Fiscal Integration is the structural claim behind The Euro Was Destined to Fail Without Fiscal Union."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "soft-power-and-language",
+      "name": "Soft Power and Language",
+      "path": "concepts/Soft Power and Language.md",
+      "note_sha256": "17d248acca76538dfc0615cb87f4a13f554818a75cd6676a8e5b68a220c80481",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Soft Power and Language is defined through book-specific properties: Soft power and language, in Lee's usage, is a state's capacity to attract through culture and the accessibility of its lingua franca, a capacity China cannot develop because Chinese is monosyllabic, tonal, and near-impossible to master as an adult, while…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It bounds a rising power's reach: a state whose language few can speak cannot draw the world's talent or broadcast its culture, so Confucius Institutes produce patchy results where the British Council and American entertainment need no government push, and Singapore…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Lee's 50-year struggle with Chinese; Confucius Institutes versus Hollywood; Singapore's choice of English are bound to unit-007-v1-the-new-china.md (Chapters 7, 18), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Soft Power and Language from Talent Competition by stating that Soft power attracts without requiring people to move. It also separates it from Power Projection."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Soft Power and Language bounds China's challenge in Immigration and Talent Sustain American Pre-Eminence and grounds English Anchors Singapore to the World."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "one-tribe-society",
+      "name": "One-Tribe Society",
+      "path": "concepts/One-Tribe Society.md",
+      "note_sha256": "e2d0739b88438a1a4d757affcc7e5d3ba5551995f544e66ee2edd3e5b8b47af5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "One-Tribe Society is defined through book-specific properties: A one-tribe society, in Lee's usage, is a homogeneous nation whose people feel as one family, so that taxpayers accept high rates to support those they regard as relatives and even those on the dole are less inclined to abuse a system run for kin."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It is the condition that lets a generous welfare state work without destroying dynamism: because members feel they are helping relatives, they do not flee punitive tax rates or game the system, which is why Scandinavia's welfare state performs where diverse Europe's…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Norway's felt solidarity; Scandinavian performance versus the continent; Immigration eroding the exception are bound to unit-007-v1-the-new-china.md (Chapter 7), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes One-Tribe Society from Welfare State by stating that One-tribe society is the cohesion condition that makes a welfare state sustainable. It also separates it from Caste and Social Stratification."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: One-Tribe Society isolates the condition under which Scandinavia Works Because It Is One Tribe escapes the diagnosis of Europe's Welfare State Has Become Unaffordable."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "core-interests",
+      "name": "Core Interests",
+      "path": "concepts/Core Interests.md",
+      "note_sha256": "a46373751dd15dfff9f84b6f7717a020ca2cdb863c495a34b1f6bff0c81f7924",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Core Interests is defined through book-specific properties: Core interests are the issues — Taiwan, the South China Sea, and border integrity foremost among them — on which China will assert itself and accept the costs, because no Chinese leader could survive losing them under his watch, as the former foreign minister…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: They mark the boundary of tao guang yang hui: across most of the relationship China is patient, but on a core interest it applies pressure — telling ExxonMobil to leave contested waters or detaining a fishing-boat captain — and the calculus of cost changes because the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases ExxonMobil driven from contested waters; The Senkaku fishing-boat captain; Taiwan as the supreme core interest are bound to unit-006-v1-tao-guang-yang-hui.md (Chapters 6, 7, 9), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Core Interests from Tao Guang Yang Hui by stating that Core interests define where patience ends and assertion begins. It also separates it from Buffer State."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Core Interests defines the boundary of patience in China Will Bide Its Time Rather Than Force a Clash and underpins Taiwan's Reunification With China Is a Matter of Time."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "buffer-state",
+      "name": "Buffer State",
+      "path": "concepts/Buffer State.md",
+      "note_sha256": "35bb2a7e749a4f4ca38425007476d0251645ad0508acfeab4ffa4cbe05f1e101",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Buffer State is defined through book-specific properties: A buffer state is a small state whose continued separation from a rival serves a larger neighbour's security by keeping the rival's forces away from the larger neighbour's border, as North Korea keeps American troops from the Yalu River on China's border."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: It generates a protective interest from the larger neighbour regardless of the buffer's own character: because China wants no American troops at the Yalu, it sustains North Korea with food and succour even as the regime misbehaves, and because the major powers all…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases North Korea keeps the Americans from the Yalu; Why every major power prefers the status quo; China sustains the regime are bound to unit-009-v1-north-korea.md (Chapter 9), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Buffer State from Core Interests by stating that A buffer state is a neighbour whose separation serves one's security. It also separates it from Power Projection."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Buffer State explains the frozen stability diagnosed in North Korea's Status Quo Suits Every Major Power."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "governance-institutions",
+      "name": "Governance Institutions",
+      "path": "concepts/Governance Institutions.md",
+      "note_sha256": "5c6126916408cea0d9cc9c0ead558440eb64543748ef36ae0ab118b03d7c3dc1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Governance Institutions is defined through book-specific properties: Governance institutions are the impersonal, rule-bound structures of administration and adjudication in which the office outranks the individual, so that a leader can be changed without reshuffling the echelons and disputes resolve through the structure…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains its causal or diagnostic use in Lee’s model: They let a system support even a weak leader without breaking down, because the institution carries continuity that the individual cannot, and their absence — where the man is bigger than the office — makes every leadership change a destabilising reshuffle that keeps…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The cases Singapore supports even a weak leader; China's destabilising leadership changes; Corruption-free spot in the region are bound to unit-006-v1-tao-guang-yang-hui.md, unit-007-v1-the-new-china.md, unit-018-v1-the-economy.md (Chapters 5, 6, 7, 16, 18), and each case explains how it instantiates the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Governance Institutions from Rule of Law versus Rule of Man by stating that Governance institutions is the broad administrative structure of rule-bound offices. It also separates it from Strong Centre."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its argument role is explicit and specific: Governance Institutions is the asset behind Singapore's Three Pillars Hold Its Relevance Together and the absence diagnosed in China's Rise Faces Real Internal Limits."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L00",
+      "name": "Culture, Demography, and Governance Set a Nation's Course",
+      "path": "threads/Culture, Demography, and Governance Set a Nation's Course.md",
+      "note_sha256": "743637dc89917c84d20d96d7de928b2159c8e343f1c1776ad8a8168f72726e0b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What forces actually decide whether a nation rises, stalls, or declines?” with the source-specific claim: A nation's trajectory is set less by its elections than by deep forces of culture, demography, language, and the quality of its governance, which a clear-eyed observer can read to forecast where societies will land."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The four moves establish Lee's experience, a structural forecasting posture, the importance of the US and China, and a 15–20-year horizon, but they never show how culture, demography, language, and governance jointly set national trajectories."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The bullock-cart-to-email case grounds accelerating change, and the postscript revisits three predictions, but neither case grounds all four forces named in the root claim or the regional model represented by nine child threads."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Predictions beyond 15 to 20 years are fraught with uncertainty because the speed of change is likely to be faster than in the last 50 years; the frame is probabilistic, not prophetic."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The frame tells a small state to read these structural forces realistically rather than to bet on headlines, and to organise itself around the linkages and talents that the forces reward."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: China's Strong Centre Will Lead an Unstoppable Rise (elaboration: The frame's first application is to the era's defining rising power.); America's Dynamism Will Outlast Its Declinist Mood (elaboration: The frame's second application is to the incumbent hegemon and its regenerative capacity.); Europe's Welfare State and Flawed Currency Trap It in Decline (elaboration: The frame's third application is to a region whose governance choices have become unaffordable.); Japan Is Strolling Into Mediocrity (elaboration:…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L01",
+      "name": "China's Strong Centre Will Lead an Unstoppable Rise",
+      "path": "threads/China's Strong Centre Will Lead an Unstoppable Rise.md",
+      "note_sha256": "326e965bae64dc68a94ac1b0c0f74b154a911978e4f16afeb426553aba259386",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 0,
+          "rationale": "The note says China's rise is unstoppable, while unit-007 states that there is nothing inexorable about any country's rise and that recession or severe unrest could follow if domestic challenges spin out of control."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The growth, strategic-patience, and Deng-opening moves explain a plausible ascent, but the chain never incorporates the source's derailment condition before concluding that the rise is unstoppable."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors China's intention to be the greatest power; Pushing the Americans from the coast are bound to unit-005-v1-a-strong-centre.md, unit-006-v1-tao-guang-yang-hui.md (Chapters 5, 6, 7, 19), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: The rise is not inexorable: wealth gaps, corruption, the absence of rule of law, and unreformed state enterprises are real limits, though Lee judges them unlikely to topple the system."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The rise reshapes every Asian state's calculus and binds the United States into the most important bilateral relationship of the century, one both sides must keep from clash because they are nuclear powers."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: A Strong Centre Is China's Immutable Cardinal Principle (elaboration: Names the cultural premise that organises China's politics and refuses Western democracy.); China Will Bide Its Time Rather Than Force a Clash (elaboration: Names the strategic posture that keeps the rise peaceful.); China's Rise Faces Real Internal Limits (qualification: Qualifies the rise with the structural weaknesses the centre must manage.); The US-China Power Equation Will Equal Out in the Pacific (application: Specifies the geopolitical…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L02",
+      "name": "America's Dynamism Will Outlast Its Declinist Mood",
+      "path": "threads/America's Dynamism Will Outlast Its Declinist Mood.md",
+      "note_sha256": "b23c5b1c8442cc44331d8d5c5d59957f51bb935bb386ed21fab012c0c4b9ff47",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Will America decline, or keep restarting its engine?” with the source-specific claim: America is not in terminal decline; its immigrant-fed creative dynamism and competing centres of excellence will restore its position despite its visible problems."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies an ordered chain (premise — A history of bouncing back → mechanism — Innovation the others cannot match → evidence — Competing centres of excellence) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Regaining the manufacturing lead; The declinist debate as a healthy sign are bound to unit-007-v1-the-new-china.md (Chapters 7, 19), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Relative to China, America may become less powerful and lose primacy in the Western Pacific, but its key advantage — dynamism — will not disappear."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Because America will keep recovering, the US-China relationship becomes the century's most important bilateral, and both sides must keep it from clash because they are nuclear powers."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: America's Creative Dynamism Restarts Its Engine (elaboration: Identifies the regenerative mechanism.); Immigration and Talent Sustain American Pre-Eminence (elaboration: Identifies the people-flow that feeds the dynamism.); America's Hubris Misfires When It Tries to Change Societies (qualification: Qualifies the dynamism with the limits of evangelising foreign policy.); America's Debt and Underclass Are Solvable, Not Fatal (qualification: Qualifies the dynamism by weighing visible problems against the recovery…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L03",
+      "name": "Europe's Welfare State and Flawed Currency Trap It in Decline",
+      "path": "threads/Europe's Welfare State and Flawed Currency Trap It in Decline.md",
+      "note_sha256": "f81f1866f43feaca4e869c82b650f8de130207743244f03f2b2a6a7600f803f8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why is Europe trapped in decline, and what sets the design's ceiling?” with the source-specific claim: Europe is trapped in relative decline by a welfare state and rigid labour laws that have become unaffordable, and by a euro whose design doomed it without fiscal union."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies an ordered chain (premise — A continent that chose comfort → mechanism — A currency that could not hold → evidence — Three outcomes, none easy) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Attlee's NHS and the road not taken; The postscript's vindication on the EU are bound to unit-007-v1-the-new-china.md, unit-019-v1-postscript.md (Chapters 7, 19), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: The Scandinavian variant works, but only because of its homogeneous one-tribe composition, which immigration may erode."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Bitter years await Europe: the comfortable post-war world it built will be done in by external forces, and a new social contract will have to be negotiated."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The Euro Was Destined to Fail Without Fiscal Union (elaboration: Identifies the currency flaw at the heart of the crisis.); Europe's Welfare State Has Become Unaffordable (elaboration: Identifies the fiscal and cultural drain.); Scandinavia Works Because It Is One Tribe (qualification: Qualifies the welfare critique by isolating the homogeneous exception.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L04",
+      "name": "Japan Is Strolling Into Mediocrity",
+      "path": "threads/Japan Is Strolling Into Mediocrity.md",
+      "note_sha256": "27c63b15ce705ead3764666380d63b283170385ee58f1c4ccb9aaaba0d03b571",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The note accurately attributes Japan's decline to fertility and racial insularity, but 'irreversible demographic decline' is stronger than unit-008's conditional warning that in another 10–15 years it may be too late to recover."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The 1.39 fertility rate, changed aspirations, and low growth are concrete, but the mechanism says no baby bonus has reversed the pattern anywhere while unit-008 explicitly reports slow, costly gains in France and Sweden."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The samurai-sword racial myth; No longer believing in a response are bound to unit-008-v1-japan.md (Chapters 8, 17), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Life will remain comfortable for middle-class Japanese for years, because Japan has low foreign debt and high technology and its people are well-educated."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Japan will hold its American alliance but as a weakening partner, unable to stand up to China and at risk of becoming a client state if America recedes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Japan's Demographic Decline Is Irreversible (elaboration: Identifies the master force.); Japan's Racial Purity Blocks the Only Demographic Fix (elaboration: Explains why the obvious remedy is foreclosed.); Japan Will Hold Its US Alliance as a Weakening Partner (application: Specifies the geopolitical consequence.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L05",
+      "name": "India's Diversity and Caste Defeat Its Potential",
+      "path": "threads/India's Diversity and Caste Defeat Its Potential.md",
+      "note_sha256": "7297492fc1442f9cf3c244714e83db4e8b085feb962606045d7ebc479e50af33",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why can't India match China, despite its democracy and talent?” with the source-specific claim: India's vast diversity and the caste system defeat the cohesion and execution that would let it match China, despite its democracy and talent."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "All three moves address linguistic diversity, constitutional fragmentation, and democracy; none explains the caste mechanism included in the thread's claim and title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The execution comparison and GDP gap ground the diversity branch, but the major note contains no caste case despite claiming caste defeats India's potential."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: India will play a powerful role in the Indian Ocean and benefits from a youthful demographic dividend, but the gap with China will widen year by year."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Parts of India will develop — Mumbai and Bangalore through a robust private sector — but the dynamism is not found throughout the country, and the most talented Indians leave for good."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: India's Diversity Defeats Cohesive Action (elaboration: Identifies the constitutional fragmentation.); Caste Freezes India's Talent and Intelligence Pool (elaboration: Identifies the social mechanism that compounds the fragmentation.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L06",
+      "name": "Southeast Asia Must Maneuver Between Rising Powers",
+      "path": "threads/Southeast Asia Must Maneuver Between Rising Powers.md",
+      "note_sha256": "cd6e53c909a88afc160a9881ecf2b87ef808352a7567754de14d0945d0b2eac5",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How do Southeast Asian states survive between a rising China and a needed America?” with the source-specific claim: The small states of Southeast Asia must maneuver between a rising China and a needed American presence, making calculated rather than sentimental choices."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies an ordered chain (premise — Two trees to choose between → mechanism — Proximity shifts the weight → evidence — Vietnam's unhappy position) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors China plays neighbours one by one; Myanmar locked to China by land are bound to unit-014-v1-vietnam.md, unit-015-v1-myanmar.md (Chapters 6, 7, 9, 11, 12, 13, 14, 15), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Each state's position differs by geography, claims, and domestic politics; not all face the same squeeze, and Singapore with no claims can avoid choosing for a long time."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The region's hedging — toward America for security, toward China for growth — will define the century, and reform in each state follows its own generational clock."
+        },
+        {
+          "dimension": "connections",
+          "score": 0,
+          "rationale": "The Southeast Asia major thread includes North Korea's peninsula status as an application even though North Korea is in Northeast Asia and the major claim is scoped to Southeast Asian small states."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L07",
+      "name": "The Middle East Lacks the Foundations for Democracy",
+      "path": "threads/The Middle East Lacks the Foundations for Democracy.md",
+      "note_sha256": "faca24f7e458df728c5d7b0b15b3d4fc7496395fb04bb97bf73123c384847b17",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The source says Arab democratic experiments are far more likely not to last and that many countries are expected to revert; the note changes that forecast into the certain statement that the Middle East will revert."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies an ordered chain (premise — Spring becomes winter → mechanism — No history of counting heads → evidence — Wherewithal is missing) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Saudi Arabia's feudal set-up; Turkey as the non-Arab exception are bound to unit-018-v1-the-economy.md (Chapter 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Gradual change is possible, as at the King Abdullah university enclave, but a few educated graduates cannot transform a feudal system entrenched by a symbiotic priesthood."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The region's long-term trajectory is volatility, and its real challenge is to make itself relevant to the world when its finite energy resources run out."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The Middle East Lacks Equal Citizenship and Economic Wherewithal (elaboration: Identifies the two foundations democracy requires and the region lacks.); Keeping Women Back Stunts the Middle East's Economies (elaboration: Isolates the specific deprivation that blocks the wherewithal.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L08",
+      "name": "Singapore Survives by Staying Nimble and Connected",
+      "path": "threads/Singapore Survives by Staying Nimble and Connected.md",
+      "note_sha256": "67aa3e88737059833cebdf03e163024100653a156594517c3d3be6cebbf9298b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What must Singapore do to survive as the powers shift and its own people stop replacing themselves?” with the source-specific claim: Singapore, a tiny island with no natural resources, survives only by staying nimble, connected to the world in English, and open to the talent and capital that its low fertility cannot replace."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies an ordered chain (premise — A port without a hinterland → mechanism — Three pillars hold relevance → evidence — Not choosing between the powers → inference — Low fertility as the existential threat) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Trade to GDP of 416 per cent; Will Singapore be around in 100 years? are bound to unit-018-v1-the-economy.md, unit-016-v1-politics.md (Chapters 3, 7, 16, 17, 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Singapore's continued exceptionalism is not guaranteed; a dumb government or a turn to a two-party system would sink it, and the author has given up solving fertility."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The small state's strategy is to maximise its space among the big trees, keep its linkages open, and never let the pillars crack — because with no natural resources and no margin, one wrong course brings catastrophe."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Singapore's Three Pillars Hold Its Relevance Together (elaboration: Identifies the internal conditions.); Singapore Must Not Choose Between America and China (elaboration: States the external strategy.); Low Fertility Is the Single Greatest Threat to Singapore (qualification: Identifies the one force that could erase the trajectory.); A Two-Party Singapore Would Sink into Mediocrity (qualification: States the political condition on continued exceptionalism.); English Anchors Singapore to the World (application:…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L09",
+      "name": "Global Forces of Climate, Migration, and Inequality Bind the World",
+      "path": "threads/Global Forces of Climate, Migration, and Inequality Bind the World.md",
+      "note_sha256": "6373a07fe4a8ffc256aff367f0cc8084748c848d05b91128223e70638498bd97",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The note says collective action will fail, while unit-018 says significant joint emissions cuts are very unlikely and notes partial action through efficiency, pollution control, and changing national attitudes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies an ordered chain (premise — Climate change is real and human-made → mechanism — Copenhagen and the failure to bind → evidence — Migration flows like water to the valley → implication — Prepare rather than prevent) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors No world government will equalise outcomes; The limits of the European worry are bound to unit-018-v1-the-economy.md (Chapter 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Some green action is possible where it coincides with economic efficiency or local pollution control, even without a binding global deal; limited progress is not zero progress."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The world's states will muddle through adaptation, and the warming already inevitable will be the inheritance of the children and grandchildren to whom the present generation owes a world of hope and vitality."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The World Will Prepare for, Not Prevent, Climate Change (application: States the pragmatic posture toward climate.); Inequality and Migration Will Pressure Every Border (application: States the redistributive pressure on states.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L01a",
+      "name": "A Strong Centre Is China's Immutable Cardinal Principle",
+      "path": "threads/A Strong Centre Is China's Immutable Cardinal Principle.md",
+      "note_sha256": "0ec685a68727d4fdaab15d7c7d101020c3a087c8ed5d6723993ca4b3e92c10d8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee believe China's strong centre is immutable rather than a Communist Party artefact?” with the source-specific claim: For five thousand years the Chinese have believed the country is safe only when the centre is strong, and this cardinal principle predates communism and will not yield to Western democracy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — An ancient premise → evidence — Wukan's loyalty to the centre) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Not the Arab Spring are bound to unit-005-v1-a-strong-centre.md (Chapter 5), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The limits section says the Communist Party is only the current vessel and the principle would survive a party change, which reinforces rather than limits the immutability claim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Because the principle is immutable, Western-style one-man-one-vote will not come to China, only careful, party-controlled experiments in intra-party democracy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: China's Rise Faces Real Internal Limits (counterpoint: Names what will not change, where the limits thread names what may.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L01b",
+      "name": "China Will Bide Its Time Rather Than Force a Clash",
+      "path": "threads/China Will Bide Its Time Rather Than Force a Clash.md",
+      "note_sha256": "220c94279d8d473d94efd026e1de99b1a05da8f0e87d3a38207dda6293305761",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee expect China to rise without the war that power-transition theories predict?” with the source-specific claim: China will follow Deng's maxim of tao guang yang hui, growing strong quietly and avoiding the premature war that ended the rises of Germany and Japan."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Deng's doctrine of patience → mechanism — Avoiding the German and Japanese fate) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The ASEAN FTA as strategic friendship are bound to unit-006-v1-tao-guang-yang-hui.md (Chapters 6, 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: On core interests like the South China Sea or Taiwan, China will assert itself and apply pressure; the patience is strategic, not passive."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The doctrine predicts a peaceful rather than a Thucydidean war, binding both nuclear powers into the century's most important bilateral relationship."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Taiwan's Reunification With China Is a Matter of Time (qualification: Names the core interest where patience ends.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L01c",
+      "name": "China's Rise Faces Real Internal Limits",
+      "path": "threads/China's Rise Faces Real Internal Limits.md",
+      "note_sha256": "cc8602e1f57c50dd4707a64479b33bc96f320177029433d596d6e35683cb2b36",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What internal weaknesses bound China's rise, even if they do not topple the system?” with the source-specific claim: China's rise faces real internal limits in corruption, guanxi, the absence of rule of law, unreformed state enterprises, and a wealth gap between coast and inland."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The moves explain rule-by-person, guanxi, and state-enterprise incentives, but the claim also names corruption and the coast–inland wealth gap without carrying either through the chain."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The iPhone anchor grounds the innovation ceiling, but no concrete case grounds the claimed wealth-gap risk, and corruption appears only through a general guanxi premise."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: These weaknesses will slow growth and prevent China from operating at maximum capacity, but Lee judges them unlikely to topple the system."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: China will operate below its potential for as long as its governance and enterprise systems resist reform, narrowing but not ending the gap with the United States."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: A Strong Centre Is China's Immutable Cardinal Principle (counterpoint: Names what may evolve, where the cardinal principle names what will not.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L01d",
+      "name": "The US-China Power Equation Will Equal Out in the Pacific",
+      "path": "threads/The US-China Power Equation Will Equal Out in the Pacific.md",
+      "note_sha256": "6c6ad87babcbf63b91e2f0723d1b0a505ac2b690e78f01cb0d86ace8951c9808",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How does Lee forecast the US-China military balance in the Western Pacific?” with the source-specific claim: The US-China power equation in the Western Pacific will equal out in 20 to 30 years as proximity erodes America's distance advantage."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — The cost of distance → mechanism — Two successive balances) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The whole calculus rests on the economy are bound to unit-007-v1-the-new-china.md (Chapters 6, 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: China will not oust America from the region; the US will keep allies and a presence, but its primacy will be shared rather than supreme."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Asian states must adjust to a closer, heavier China while keeping the American counterweight that preserves their room to maneuver."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: China Will Bide Its Time Rather Than Force a Clash (elaboration: The balance shifts through patience, not war.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L01e",
+      "name": "Taiwan's Reunification With China Is a Matter of Time",
+      "path": "threads/Taiwan's Reunification With China Is a Matter of Time.md",
+      "note_sha256": "bb91cc39b0fa5ef4c7bc43dde867595f248beab77f893a48515aea02595dfa93",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee consider Taiwan's reunification with China inevitable?” with the source-specific claim: Taiwan's reunification with the mainland is a matter of time, sealed by economics and by a power equation no American president will pay enough to reverse."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — No Chinese leader can survive losing Taiwan → mechanism — Economic integration makes independence costly) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Sealed at Cairo in 1943 are bound to unit-006-v1-tao-guang-yang-hui.md (Chapter 6), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The limits section acknowledges Taiwanese pain and Taiwanisation but immediately says the outcome is fixed; it does not expose any condition that could bound the claim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Taiwan's future is determined by the reality of the power equation, not by the wishes of its people, and America will not go to war to keep it independent."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: China Will Bide Its Time Rather Than Force a Clash (qualification: Names the core interest where patience ends.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L02a",
+      "name": "America's Creative Dynamism Restarts Its Engine",
+      "path": "threads/America's Creative Dynamism Restarts Its Engine.md",
+      "note_sha256": "8c82cc13af7618dc219f6b9aeb2be1488f14930ad1d0748c2d48749c06debd2b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What mechanism does Lee trust to restart the American engine?” with the source-specific claim: America's capacity to reinvent its economy through ruthless restructuring and constant innovation will restart its engine after every setback."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Downsizing that roared back → mechanism — Competing centres of excellence) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Brain power over widgets are bound to unit-007-v1-the-new-china.md (Chapters 7, 19), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: This competitiveness comes at the price of an underclass and large wealth disparity, which Lee calls the cost of dynamism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The dynamism that restarted the engine once will restart it again, which is why Lee counts America as not in terminal decline."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: America's Debt and Underclass Are Solvable, Not Fatal (counterpoint: The dynamism carries costs the underclass thread acknowledges.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L02b",
+      "name": "Immigration and Talent Sustain American Pre-Eminence",
+      "path": "threads/Immigration and Talent Sustain American Pre-Eminence.md",
+      "note_sha256": "05f25ffd1f50c42531bf417ef728c31bfaf07c27583e0c52c84074626111bc94",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee treat immigration as the decisive ingredient of American pre-eminence?” with the source-specific claim: Immigration is the decisive ingredient of American pre-eminence, because restless, talented people from Asia and elsewhere keep generating the ferment China cannot reproduce."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Talent drawn from the whole world → mechanism — Language as a barrier to China's magnet) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Lee's own 50-year struggle are bound to unit-007-v1-the-new-china.md (Chapter 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Calling talent competition the final contest and denying unqualified American dominance scopes the wider book, but it does not limit the note's causal claim that immigration sustains pre-eminence."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: America's continued pre-eminence depends on keeping its borders open to the talented, and China's challenge is bounded by the language barrier."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: English Anchors Singapore to the World (application: The same language logic anchors Singapore's smaller version of the talent strategy.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L02c",
+      "name": "America's Hubris Misfires When It Tries to Change Societies",
+      "path": "threads/America's Hubris Misfires When It Tries to Change Societies.md",
+      "note_sha256": "48204522ee622d3fdd9183a9d8e670cca683916b730a3ee73e4d8961f334fd21",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Where does Lee say American foreign policy fails, and why?” with the source-specific claim: American foreign policy fails when it tries to change ancient societies, as in Iraq and Afghanistan, because the evangelising impulse underestimates deep-rooted cultures."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Removing the strong man without a replacement → mechanism — The Chinese deal with systems as they are) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Kipling's warning to Hillary Clinton are bound to unit-007-v1-the-new-china.md (Chapter 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Lee considers the US basically benign and credits its Cold War stand with saving Southeast Asia; the critique is of nation-building, not of presence."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: America wastes treasure and reputation when it tries to transform societies it does not understand, narrowing the margin in which its real strengths operate."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: America's Creative Dynamism Restarts Its Engine (counterpoint: The hubris misfires abroad even as the economy reinvents itself at home.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L02d",
+      "name": "America's Debt and Underclass Are Solvable, Not Fatal",
+      "path": "threads/America's Debt and Underclass Are Solvable, Not Fatal.md",
+      "note_sha256": "c9896278e12cadcd98e52021ead205cdb18831f142687facc4fa027f9d28899d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee treat America's visible fiscal and social problems as manageable rather than fatal?” with the source-specific claim: America's debt, deficit, and underclass are worrying but soluble, not fatal, because its institutions and optimism will force a resolution before decline sets in."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Rallying around the flag → mechanism — The reserve currency buys time) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The underclass as the cost of dynamism are bound to unit-007-v1-the-new-china.md (Chapter 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Underfunding basic education is the gravest long-term problem, since it is a state responsibility Washington cannot direct and its effects lag by electoral cycles."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: America will muddle through its fiscal and social strains, preserving the dynamism that keeps it at the frontier."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: America's Creative Dynamism Restarts Its Engine (elaboration: The same dynamism that restarts the engine will force the fiscal fix.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L03a",
+      "name": "The Euro Was Destined to Fail Without Fiscal Union",
+      "path": "threads/The Euro Was Destined to Fail Without Fiscal Union.md",
+      "note_sha256": "0d6a936c072bc0eae62adbc746042d1b203eeadaad8f2381068d98a2e0dd0450",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee judge the euro's failure inevitable rather than accidental?” with the source-specific claim: The euro was destined to fail because monetary integration without fiscal integration cannot hold across economies as diverse as Germany and Greece."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — One currency works only with one treasury → mechanism — Cheap borrowing until the reckoning) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Destined from inception are bound to unit-007-v1-the-new-china.md (Chapters 7, 19), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: A core Europe led by Germany could hold, and full fiscal union is the one outcome best for the world, but Lee doubts either will happen."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The euro's record will be seen by posterity as dismal, and any attempt to salvage political credit will run into the cold hard reality of the design."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Europe's Welfare State Has Become Unaffordable (elaboration: The currency flaw and the welfare burden compound in southern Europe.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L03b",
+      "name": "Europe's Welfare State Has Become Unaffordable",
+      "path": "threads/Europe's Welfare State Has Become Unaffordable.md",
+      "note_sha256": "18698583ca7e83ff111a29e77b2b426c3a374305c3c673c65ced2dcebe9987c9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee treat Europe's welfare state as unaffordable rather than generous?” with the source-specific claim: Europe's elaborate welfare state and rigid labour laws have become unaffordable and have eroded the work ethic, trapping the continent in lethargy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Affordable only before Asia → mechanism — Generating its own demand) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Margaret Thatcher's half-reversal are bound to unit-007-v1-the-new-china.md (Chapter 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: If Europe reformed, its GDP could grow 1 to 3 percent faster each year, but entitlements once given are notoriously difficult to take back."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Bitter years await Europe, and the comfortable post-war world it built will be done in by external forces it cannot shut out."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Scandinavia Works Because It Is One Tribe (qualification: Isolates the homogeneous condition under which a welfare state does not destroy dynamism.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L03c",
+      "name": "Scandinavia Works Because It Is One Tribe",
+      "path": "threads/Scandinavia Works Because It Is One Tribe.md",
+      "note_sha256": "3eaa228ef1f47073ed0b40c36335ca81d90828031b70571d1bf75de94e2f8c8e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee isolate Scandinavia as an exception to the welfare-state critique?” with the source-specific claim: Scandinavia's welfare state works where Europe's fails only because its homogeneous one-tribe society sustains the solidarity high taxes require."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Helping relatives, not strangers → mechanism — Small, cohesive, less diverse) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Norway's felt solidarity in the 1970s are bound to unit-007-v1-the-new-china.md (Chapter 7), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Even this exception is at risk as liberal refugee policies make the Nordic countries less homogeneous, and the communitarian outlook may not survive the influx."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Citing Scandinavia to defend the continental welfare model is to make a straw-man case, because the homogeneous condition that lets it work does not hold elsewhere."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Europe's Welfare State Has Become Unaffordable (qualification: Qualifies the welfare critique by isolating the condition under which it does not apply.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L04a",
+      "name": "Japan's Demographic Decline Is Irreversible",
+      "path": "threads/Japan's Demographic Decline Is Irreversible.md",
+      "note_sha256": "e760ef3f403bb6d5f1b9e93167cf68b12fd3bdd3bff130f59274cfb51a65e0c6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 0,
+          "rationale": "The claim says Japan's demographic decline is irreversible, yet its own limits section says immigration would help if accepted soon, and unit-008 says only that recovery may become too late after another 10–15 years."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The fertility arithmetic and lifestyle mechanism are concrete, but the note treats limited incentive effects as proof that reversal is impossible and omits unit-008's slow, costly France and Sweden counterexamples."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Japanese leaders offer only baby bonuses are bound to unit-008-v1-japan.md (Chapters 8, 17), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Immigration would help, but only if accepted soon; waiting another 10 to 15 years may make recovery impossible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The consequence says the process 'may not be reversible,' which is more faithful to unit-008 but incoherent with the note's already-irreversible claim."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Japan's Racial Purity Blocks the Only Demographic Fix (elaboration: Explains why the obvious remedy is foreclosed.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L04b",
+      "name": "Japan's Racial Purity Blocks the Only Demographic Fix",
+      "path": "threads/Japan's Racial Purity Blocks the Only Demographic Fix.md",
+      "note_sha256": "02385981318f1a64932992fdca98a2960ed8e88ccb67f0ccd5a0f7d98a398d70",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee believe Japan's racial insularity blocks the only fix for its decline?” with the source-specific claim: Japan's deep belief in racial purity forecloses the immigration that is the only demographic remedy, as the failed nikkeijin experiment confirmed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — A multiracial Japan is unimaginable → evidence — The failed nikkeijin experiment) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Descendants of the sun goddess are bound to unit-008-v1-japan.md (Chapter 8), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Japan could ease the path by attracting assimilable ethnic Chinese, Korean, or Vietnamese groups already resident, but shows no will to do so."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Without immigration Japan has no demographic remedy, and its decline becomes a slow, comfortable slide into mediocrity."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Japan's Demographic Decline Is Irreversible (elaboration: Names the remedy the insularity forecloses.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L04c",
+      "name": "Japan Will Hold Its US Alliance as a Weakening Partner",
+      "path": "threads/Japan Will Hold Its US Alliance as a Weakening Partner.md",
+      "note_sha256": "000220ba70b7f37c6bb77482ed1d4d67d42881eb09bac03ab6fa10850c84b91b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What geopolitical consequence does Lee draw from Japan's decline?” with the source-specific claim: Japan will hold its US alliance but as a weakening partner, unable to stand up to China and at risk of becoming a client state if America recedes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Three bombs could annihilate Japan → mechanism — A smaller, declining partner) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The Senkaku submission are bound to unit-008-v1-japan.md (Chapter 8), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Japan may develop a nuclear self-defence force as a last resort, but only if America's guarantee disappears; it would be self-defence, not a counter to China."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: If America cannot afford the alliance, Japan submits to China and becomes a client state, a shift the rest of Asia would have to absorb."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The US-China Power Equation Will Equal Out in the Pacific (application: Japan's forced accommodation is a direct consequence of the Pacific balance.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L05a",
+      "name": "India's Diversity Defeats Cohesive Action",
+      "path": "threads/India's Diversity Defeats Cohesive Action.md",
+      "note_sha256": "fe2680c25b084ab021a4140ddff153a826c2e7ccc0858042dd8ad2007d5429c0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee attribute India's execution deficit to its diversity?” with the source-specific claim: India's diversity of over 400 languages and its constitutional fragmentation defeat the singleness of purpose that lets China execute."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — No leader can address the country → evidence — One gets things done, the other talks) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors India was a British creation are bound to unit-010-v1-india.md (Chapter 10), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: The diversity that blocks cohesion also gives India a resilience, as earthquake stones shift but cohere; the point is about execution, not survival."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: India's fragmentation caps what its democracy can deliver, and the gap with China will widen every year as a result."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Caste Freezes India's Talent and Intelligence Pool (elaboration: Names the social mechanism that compounds the geographic fragmentation.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L05b",
+      "name": "Caste Freezes India's Talent and Intelligence Pool",
+      "path": "threads/Caste Freezes India's Talent and Intelligence Pool.md",
+      "note_sha256": "0fc48f0d4f1cec128e89966d30cb8ddfee27ccbe2eb22ca7887fe99bd4c8a02c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee treat caste as a mechanism that compounds India's fragmentation?” with the source-specific claim: The caste system, by enforcing endogamy, freezes the talent pool within each stratum and compounds India's fragmentation with a genetic and intellectual cost."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Endogamy traps talent in strata → mechanism — The contrast with ancient China) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors A Singaporean Brahmin and the orderlies are bound to unit-010-v1-india.md (Chapter 10), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Caste consciousness has weakened slightly in cosmopolitan cities like Mumbai, but the national decline is marginal and may take centuries to disappear."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Caste compounds the geographic fragmentation by freezing the talent pool, ensuring the dynamism of Bangalore and Infosys does not spread throughout India."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: India's Diversity Defeats Cohesive Action (elaboration: Names the inherited social ordering the fragmentation enables.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L06a",
+      "name": "China's Neighbours Hedge Toward America but Toward China Too",
+      "path": "threads/China's Neighbours Hedge Toward America but Toward China Too.md",
+      "note_sha256": "ffe264fd74025316c665495b8382699f2e2b288240a1c4428420c3670fccf44a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How do China's neighbours respond to the shifting power balance?” with the source-specific claim: China's neighbours hedge toward America for security while tying themselves economically to China, and the more China presses them the closer they move to Washington."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Insurance against dominance → mechanism — Economic dependence as leverage) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Vietnam opens Cam Ranh Bay are bound to unit-014-v1-vietnam.md (Chapters 6, 7, 14), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Each state's position differs by geography and claims; Singapore with no overlapping claims can avoid choosing for a long time."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The region's hedging defines the century, and the more China throws its weight the more it drives its neighbours into the American embrace."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The US-China Power Equation Will Equal Out in the Pacific (application: The regional hedge is the direct response to the Pacific forecast.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L06b",
+      "name": "North Korea's Status Quo Suits Every Major Power",
+      "path": "threads/North Korea's Status Quo Suits Every Major Power.md",
+      "note_sha256": "1be9498db94a48fd524c13d8ca7230e673b8f7907847d85504621dea6b8c9629",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee expect the Korean peninsula's status quo to persist?” with the source-specific claim: The status quo on the Korean peninsula suits every major power, because war and rapid reunification each impose unacceptable costs on key players."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — China wants no Americans at the Yalu → mechanism — South Korea fears the cost) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors North Korea will keep its nuclear weapons are bound to unit-009-v1-north-korea.md (Chapter 9), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: The regime will eventually implode because its system is unsustainable, but that could be a long time coming; until then the freeze holds."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The Korean issue could still be around ten or twenty years from now with virtually nothing changed, because every major power prefers the status quo."
+        },
+        {
+          "dimension": "connections",
+          "score": 0,
+          "rationale": "The note's parent is the Southeast Asia major thread, and its sole connection contrasts Korea with generational reform in Vietnam and Myanmar; neither relation explains the Korean peninsula's proper regional or argumentative place."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L06c",
+      "name": "Malaysia's Race-Based Policies Shrink Its Talent Pool",
+      "path": "threads/Malaysia's Race-Based Policies Shrink Its Talent Pool.md",
+      "note_sha256": "020414682bff8bac74da5afa36b705f83c3cff031be1a6ec69be07df37190ce3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee view Malaysia's race-based policies as a self-inflicted wound?” with the source-specific claim: Malaysia's race-based politics are shrinking its Chinese and Indian talent pool and entrenching Malay privilege in ways no opposition can reverse."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — The Chinese share is collapsing → mechanism — The talent leaves and does not return) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Any party representing Malays faces the same ground are bound to unit-011-v1-malaysia.md (Chapter 11), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Singapore and Malaysia have learned to coexist separately and amicably; Lee views the policy as a self-inflicted economic wound, not a live bilateral dispute."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Malaysia is voluntarily shrinking the talent pool it needs to compete, giving other countries a head start in the external contest for skill."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: India's Diversity and Caste Defeat Its Potential (application: The same stratification logic explains both India's and Malaysia's underperformance.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L06d",
+      "name": "Decentralisation Has Kept Indonesia United",
+      "path": "threads/Decentralisation Has Kept Indonesia United.md",
+      "note_sha256": "40434ba02a3d037bbca2165a24b15b1ee1db70264774213740b1625e613d1f8e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee judge Indonesia's decentralisation the decisive reform?” with the source-specific claim: Indonesia's 2001 decentralisation to its districts was the decisive reform that released secessionist pressure and kept the vast archipelago united."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — A surprisingly undramatic turning point → mechanism — Releasing the pressure cooker) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The Riau Islands deal directly are bound to unit-012-v1-indonesia.md (Chapter 12), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Decentralisation did not cure corruption or build infrastructure, and the post-2002 presidency can deadlock with the DPR; the unity gain is the point."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The reform is irreversible, and no region can now be told its destiny lies elsewhere — which is why Indonesia holds together despite its vast diversity."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Reform in Southeast Asia Follows a Generational Handover (counterpoint: Indonesia's institutional reform contrasts with the generational reform Lee expects for Vietnam and Myanmar.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L06e",
+      "name": "Reform in Southeast Asia Follows a Generational Handover",
+      "path": "threads/Reform in Southeast Asia Follows a Generational Handover.md",
+      "note_sha256": "43624354a60ccf5675286770379a1d7c3b3bd6d4cbd4bce931cf73ce49332f3b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee tie Vietnam's and Myanmar's reform to a generational handover?” with the source-specific claim: Genuine reform in Vietnam and Myanmar waits on a generational handover, because the Old Guard cannot break out of the mindset the struggle installed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Vietnam's tunnel-digging generation → mechanism — Myanmar's turn at a dead end) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors No Deng figure in Vietnam are bound to unit-014-v1-vietnam.md (Chapters 13, 14, 15), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Myanmar's generals did turn around, but only because they could see Thai prosperity across the border; Vietnam's Old Guard has not."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Until the war generation passes, Vietnam stagnates and Myanmar opens only slowly, and China's land border locks in its influence over both."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Decentralisation Has Kept Indonesia United (counterpoint: Generational reform contrasts with Indonesia's institutional reform.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L07a",
+      "name": "The Middle East Lacks Equal Citizenship and Economic Wherewithal",
+      "path": "threads/The Middle East Lacks Equal Citizenship and Economic Wherewithal.md",
+      "note_sha256": "8d88786f3ac2613621ebcd935cea061b7e0cdad82ece155c01cb4dec92a9f2e1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The source predicts that many Arab Spring experiments are far more likely to revert and distinguishes tribal states from Egypt, Morocco, and Tunisia; the note states categorically that democracy cannot take root across the Middle East."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Tribes not citizens → mechanism — Democracy must deliver progress) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The Saudi feudal set-up are bound to unit-018-v1-the-economy.md (Chapter 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Observers point to Egypt, Morocco, and Tunisia as modern nations, but even these lack the economic wherewithal, so the democratic deficit compounds."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The region's long-term trajectory is volatility, and the democratic experiments of the Arab Spring will revert to one-man or one-cabal rule."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Keeping Women Back Stunts the Middle East's Economies (elaboration: Isolates the specific deprivation that blocks the economic wherewithal.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L07b",
+      "name": "Keeping Women Back Stunts the Middle East's Economies",
+      "path": "threads/Keeping Women Back Stunts the Middle East's Economies.md",
+      "note_sha256": "ddac0b5be95ae99ad376ed59763236b27c0847e31c8191f4566acef17421eafa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee isolate women's exclusion as the specific driver of the Middle East's deficit?” with the source-specific claim: By keeping women from equal education and work, the Middle East blocks the very economic progress that could make democracy self-sustaining."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Half the capacity wasted → mechanism — Self-perpetuating across generations) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors KAUST as a small enclave are bound to unit-018-v1-the-economy.md (Chapter 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Change is possible at enclaves like KAUST and the royal family understands it cannot keep the country frozen, but the pace is uncertain and a few graduates cannot transform a feudal system."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Without equal education and work for women, the region cannot generate the broad economic progress that would make any democratic experiment self-sustaining."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The Middle East Lacks Equal Citizenship and Economic Wherewithal (elaboration: Isolates the gender exclusion that drives the economic deficit.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L08a",
+      "name": "Singapore's Three Pillars Hold Its Relevance Together",
+      "path": "threads/Singapore's Three Pillars Hold Its Relevance Together.md",
+      "note_sha256": "62857f58df7f16a8722d0ed186a2c0399244d14289e460a02bf604934038f3c1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What internal conditions does Lee say hold Singapore's relevance together?” with the source-specific claim: Singapore's relevance rests on three pillars — safety, equal treatment of every citizen, and continuing success across generations — that assure investors and that any alternative arrangement would put at risk."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The first move names safety, equal citizenship, and intergenerational success, but the second move shifts to minimum wages and redistribution without explaining how any of the three pillars produces investor confidence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The foreign-worker/SME case is specific to Singapore's open economy, but it does not evidence the three pillars named in the claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: A widening income gap threatens unity and must be managed, but through redistribution after growth, not through distortions that would damage competitiveness."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The consequence says investor confidence and relevance collapse if the pillars crack, but it does not explain which failure produces which loss."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: A Two-Party Singapore Would Sink into Mediocrity (qualification: The pillars require the talent a two-party system would drive out.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L08b",
+      "name": "Singapore Must Not Choose Between America and China",
+      "path": "threads/Singapore Must Not Choose Between America and China.md",
+      "note_sha256": "8f5f753551da76fec477d5227a3aeed01074b2734588a5378ab95079dd2aa9e5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee insist Singapore must not choose between America and China?” with the source-specific claim: Singapore must not choose between America and China, but keep open links to both and to the rest of the world, because its survival depends on global linkages no single power can replace."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — China cannot give Singapore's living standard → mechanism — Hosting both, choosing neither) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Singapore is not Hong Kong are bound to unit-007-v1-the-new-china.md (Chapters 3, 7, 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: How long this stance can last depends on the American economy and power projection, which Lee cannot guarantee indefinitely."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The non-choice stance preserves Singapore's options as the power equation shifts, and ties its survival to the breadth rather than the singularity of its linkages."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: English Anchors Singapore to the World (application: The language choice is the foundation of the no-choice strategy.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L08c",
+      "name": "Low Fertility Is the Single Greatest Threat to Singapore",
+      "path": "threads/Low Fertility Is the Single Greatest Threat to Singapore.md",
+      "note_sha256": "6bb574c70db519adbf16fb0f5685574f806b637aeb38d9660fa9d9dd1979af9d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee rank low fertility as Singapore's single greatest threat?” with the source-specific claim: Low fertility, driven by an irreversible lifestyle change, is the single greatest threat to Singapore's survival, and immigration offers only temporary relief."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — A fertility rate of 1.18 → mechanism — Immigrants adopt the same low fertility) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors I have given up are bound to unit-017-v1-population.md (Chapters 17, 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Singapore must remain open to immigrants because there are no short-term alternatives, and diversity can broaden perspectives if harnessed effectively."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: Without solving fertility, Singapore shrinks, ages, and loses vitality within a few generations, no matter how well its other policies perform."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Singapore's Three Pillars Hold Its Relevance Together (qualification: The pillars cannot hold if the population they serve disappears.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L08d",
+      "name": "A Two-Party Singapore Would Sink into Mediocrity",
+      "path": "threads/A Two-Party Singapore Would Sink into Mediocrity.md",
+      "note_sha256": "12ad149c4e5d907bb79e345c5a27ba0d1bc26e6d598378e04cf6d52222a279a3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee believe a two-party system would sink Singapore into mediocrity?” with the source-specific claim: A two-party Singapore would sink into mediocrity by driving the best talent out of politics, because able people will not risk their careers on a dicey electoral contest."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — The A-team would leave politics → mechanism — No margin for an average government) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors If there had been doubt over Lim Kim San are bound to unit-016-v1-politics.md (Chapter 16), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: It is for each generation to decide its own system; Lee's claim is about consequences, not a denial of the right to choose."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: If Singapore gets a dumb government, Lee warns, it is done for; the country will sink into nothingness, a fate America and Britain would not share."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Singapore's Three Pillars Hold Its Relevance Together (qualification: The pillars require the talent a two-party system would lose.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L08e",
+      "name": "English Anchors Singapore to the World",
+      "path": "threads/English Anchors Singapore to the World.md",
+      "note_sha256": "7204d34cac3d50fe43962151f6b3a0b313e883e7d5e917a9348209f47d85650e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee insist English must remain Singapore's working language?” with the source-specific claim: English, inherited from the British, anchors Singapore to the world economy in a way Chinese never could, and must remain its working language."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — English is the language of the world → mechanism — Even the Chinese are learning English) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors You would have to fight me first are bound to unit-007-v1-the-new-china.md (Chapters 3, 7, 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Singapore will raise Chinese-language standards to capture China's growth, but as a second language, because China cannot provide the living standard the rest of the world gives."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: English keeps Singapore tied to the world economy and protects it from being sucked into a China whose language, however strong, cannot replace the world's lingua franca."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Singapore Must Not Choose Between America and China (application: The language choice operationalises the no-choice strategy.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L09a",
+      "name": "The World Will Prepare for, Not Prevent, Climate Change",
+      "path": "threads/The World Will Prepare for, Not Prevent, Climate Change.md",
+      "note_sha256": "941192e18eb29ec72ddd9fa946859a31818104ca75515a8e6ef19de2c100cdc9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "Unit-018 calls a binding climate agreement very unlikely; the note says it will not be reached and makes prevention categorically unavailable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Copenhagen and after → mechanism — Adaptation where prevention fails) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors Singapore's cost-conscious calculus are bound to unit-018-v1-the-economy.md (Chapter 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Some green action is possible where it coincides with economic efficiency or local pollution control, so limited progress is possible without a binding deal."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The warming already inevitable will be the inheritance of the children and grandchildren to whom the present generation owes a world of hope and vitality."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: Inequality and Migration Will Pressure Every Border (counterpoint: The climate commons and the inequality commons both defeat collective action.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "L09b",
+      "name": "Inequality and Migration Will Pressure Every Border",
+      "path": "threads/Inequality and Migration Will Pressure Every Border.md",
+      "note_sha256": "66a57bcf6346379c78ba574eb46ff9736eac98cefd9fb69b0f5b428c6a97644e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Lee expect inequality and migration to pressure every border?” with the source-specific claim: Globalization has set in motion relentless flows of migrants and an irreducible inequality between nations that no world government will arise to correct."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies an ordered chain (premise — Everyone sees how everyone else lives → mechanism — No world government will equalise) whose moves advance the claim rather than merely restating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete anchors The tragic container are bound to unit-018-v1-the-economy.md (Chapters 7, 18), with prose explaining what each case establishes."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material source-responsive limit: Within a country, taxes and subsidies can rebalance rewards; it is across countries that the mechanism fails, not within them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The downstream result is specific: The pressure on borders will only grow, and states will adapt their external strategies to a force no single state can solve."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note assigns explanatory roles to its linked decoders: The World Will Prepare for, Not Prevent, Climate Change (counterpoint: The inequality commons and the climate commons both defeat collective action.)"
+        }
+      ]
+    }
+  ]
+}
+

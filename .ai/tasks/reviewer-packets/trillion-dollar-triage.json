@@ -1,0 +1,1122 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "trillion-dollar-triage",
+  "generated_at": "2026-08-20T21:26:58Z",
+  "section_records_sha256": "773c5e3b36c5ad8ef4e3d2065528d16f795dc1864d3bb2852455ead5b2e856c7",
+  "score_summary": {
+    "concepts": {"total": 17, "score2": 11, "below2": 6},
+    "threads": {"total": 33, "score2": 21, "below2": 12}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "central-bank-independence",
+      "path": "concepts/Central-Bank Independence.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Three concrete cases across Chapters 6 and 9 and the epilogue make the central concept decodable, but the additional unit 8, 21, and 23 entries are generic assertions that identify no evidence or explanatory mapping.",
+      "suggested_repair": "Replace each generic unit entry with a specific episode or argument from that unit and explain what it adds to independence, or remove the unit from material coverage if it does not add a distinct recurrence."
+    },
+    {
+      "kind": "concept",
+      "id": "distributional-incidence",
+      "path": "concepts/Distributional Incidence.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Chapter 14 access case and epilogue wealth figures satisfy the supporting-role floor, but the unit 19 and 22 entries are generic placeholders rather than realized evidence.",
+      "suggested_repair": "Replace the unit 19 and 22 placeholders with the CARES delivery and uneven-employment cases already bound to those units, explaining how each changes incidence."
+    },
+    {
+      "kind": "concept",
+      "id": "dollar-swap-line",
+      "path": "concepts/Dollar Swap Line.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole Examples entry merely says the concept is grounded in unit 15; it omits the chapter's three-bucket decision, the foreign-central-bank lending channel, and any concrete outcome, so the supporting concept has no realized source-backed example.",
+      "suggested_repair": "Replace the placeholder with the Chapter 8 second-bucket episode: explain the fixed-period dollar loan, reciprocal foreign-currency loan, onward local-bank lending, and how it slowed the international dash for dollars."
+    },
+    {
+      "kind": "concept",
+      "id": "emergency-lending-facility",
+      "path": "concepts/Emergency Lending Facility.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The 13(3), guardrail, and exit cases across Chapters 9, 14, and 16 are sufficient, but the unit 17 and 20 entries are generic placeholders that add no reviewable evidence.",
+      "suggested_repair": "Replace the two placeholders with the Commercial Paper Funding Facility launch and the Main Street or municipal facility design from those units, stating what each demonstrates about exceptional authority."
+    },
+    {
+      "kind": "concept",
+      "id": "financial-stability",
+      "path": "concepts/Financial Stability.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note labels the inside-out dash-for-cash case as Chapter Twelve even though its canonical anchor is unit 16, Chapter Nine, and six other mapped recurrences are represented only by generic placeholders.",
+      "suggested_repair": "Correct the inside-out case to Chapter Nine and replace enough generic unit entries with concrete fragility or resilience cases to realize the central concept across its declared recurrence."
+    },
+    {
+      "kind": "concept",
+      "id": "fiscal-policy",
+      "path": "concepts/Fiscal Policy.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Both concrete examples come from Chapter Twelve, while eight other declared source units are rendered as identical generic assertions; the central concept is not realized across its material recurrence.",
+      "suggested_repair": "Add source-specific cases from at least one distinct recurrence, such as Powell's bounded-power argument in the introduction or municipal bridge support in Chapter Thirteen, and remove or realize every placeholder."
+    },
+    {
+      "kind": "concept",
+      "id": "forward-guidance",
+      "path": "concepts/Forward Guidance.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "All three concrete examples are drawn from Chapter Three, while the five later declared units appear only as generic placeholders, so the central concept does not show how guidance recurs in the 2018 and pandemic decisions.",
+      "suggested_repair": "Realize later recurrences with source-backed cases such as the December 2018 interpretation problem, the pandemic reaction function, and the 2021 taper-language discipline; remove any unsupported unit entry."
+    },
+    {
+      "kind": "concept",
+      "id": "inflation-target",
+      "path": "concepts/Inflation Target.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The 2012 target, flexible-average revision, and navigating-by-the-stars cases are sufficient across three units, but the declared 2021 inflation-surprise recurrence in unit 24 remains a generic placeholder.",
+      "suggested_repair": "Replace the unit 24 placeholder with the April-May 2021 CPI surprise and explain how the supply-driven surge tested whether the target still anchored expectations."
+    },
+    {
+      "kind": "concept",
+      "id": "lender-of-last-resort",
+      "path": "concepts/Lender of Last Resort.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Bagehot and low-take-up cases make the central concept sufficient, but the unit 16 and 18 recurrences are asserted through generic placeholders.",
+      "suggested_repair": "Replace the placeholders with the Tools Memo or Treasury-signoff preparation in unit 16 and the money-fund or benchmark-market backstop in unit 18, explaining the confidence mechanism in each."
+    },
+    {
+      "kind": "concept",
+      "id": "liquidity",
+      "path": "concepts/Liquidity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The central concept has one realized behavioral example from the introduction, while its only second example is a generic unit 15 placeholder; it therefore misses the two-source-backed-example floor for a central concept.",
+      "suggested_repair": "Replace the unit 15 placeholder with the Chapter 8 dash-for-cash episode, including forced Treasury sales, the repo response, and why cash still failed to move through bank balance sheets."
+    },
+    {
+      "kind": "concept",
+      "id": "loss-backstop",
+      "path": "concepts/Loss Backstop.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The ESF, TALF, and CARES examples are sufficient, but the risk-bearing example says Chapter Ten while its canonical source and public reference are unit 16, Chapter Nine.",
+      "suggested_repair": "Correct the risk-bearing example's chapter label to Chapter Nine and retain the Tools Memo and Treasury-equity explanation already bound to unit 16."
+    },
+    {
+      "kind": "concept",
+      "id": "market-functioning",
+      "path": "concepts/Market Functioning.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Both concrete examples come from Chapter Eleven, while five other declared source units are generic placeholders; the central concept does not realize its recurrence from initial stress through later facilities and aftereffects.",
+      "suggested_repair": "Add concrete cases from at least one other mapped unit, such as the Chapter 8 basis-trade blockage or Chapter 13 revival of issuance, and replace or remove all generic entries."
+    },
+    {
+      "kind": "concept",
+      "id": "monetary-policy",
+      "path": "concepts/Monetary Policy.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The zero-rate purchase package and epilogue distributional boundary make the central concept sufficient across distinct units, but eight additional mapped units are rendered as generic placeholders.",
+      "suggested_repair": "Replace the placeholders only where a unit contributes a distinct rate, purchase, guidance, or boundary episode; otherwise narrow material source coverage to the recurrences the note actually decodes."
+    },
+    {
+      "kind": "concept",
+      "id": "moral-hazard",
+      "path": "concepts/Moral Hazard.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The epilogue's Fed-put case satisfies the supporting-role floor, but unit 21 and 23 are generic placeholders and the 1991 Glauber episode used in the operation is outside the declared source_chapter list.",
+      "suggested_repair": "Either bind the 1991 episode to its normalized unit or remove it from the operation, then replace the unit 21 and 23 placeholders with their concrete guardrail and exit-design evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Crisis Governance Requires Distinct Tools for Distinct Failures.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The root provides only three substantive moves; its required fourth move is a generic claim-grounding sentence that self-links to T00 and adds no inference, so it misses the four-move root floor.",
+      "suggested_repair": "Replace move 4 with a source-backed counterpressure or coordination inference from the introduction that completes the chain from shock diagnosis through bounded institutional division of labor."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/Independence Protects Monetary Policy From Short-Term Financing Demands.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section explains three child branches but omits the declared parent T00, leaving the major thread's contribution to the whole crisis-governance argument unstated.",
+      "suggested_repair": "Add T00 as a prerequisite or parent connection and explain that operational independence supplies the governance boundary that keeps coordinated crisis tools from becoming fiscal subordination."
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "path": "threads/Political Pressure Can Distort Both Policy and Its Interpretation.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Only the Powell-doctrine move advances the inference; move 2 is a generic self-link, so the supporting thread lacks two substantive typed moves despite having a strong December 2018 case.",
+      "suggested_repair": "Replace move 2 with the December 2018 mechanism: political attacks made pausing look like capitulation, which biased the committee toward a hike Powell later regarded as a mistake."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/A Health Shock Can Become an Economic Shutdown Before Data Catch Up.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The major thread's Evidence section is a generic grounding assertion and supplies no concrete anchor, despite the role floor requiring one source-specific case beyond the three abstracted moves.",
+      "suggested_repair": "Use the Chapter 7 planning episode in which conventional indicators lagged mall traffic, travel, and shutdown behavior, and explain how that evidence forced scenario-based action."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/A Health Shock Can Become an Economic Shutdown Before Data Catch Up.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Connections section explains three children but omits declared parent T00, so it never states how the health-shock branch supports the book's distinct-tools root.",
+      "suggested_repair": "Add T00 as the parent connection and explain that the simultaneous supply-and-demand shutdown is the real-economy failure that requires fiscal and health tools beyond central-bank finance."
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "path": "threads/Uncertainty Changes Behavior Before It Changes Fundamentals.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Both moves explain the mechanism, but the Evidence section is a generic assertion and names no source episode showing precautionary cash demand before solvency changed.",
+      "suggested_repair": "Anchor the mechanism in the introduction's rapid shift from benign forecasts to cash preservation and forced sales, naming the observed behavior and explaining why it preceded fundamental loss estimates."
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "path": "threads/Crisis Decisions Need Scenario Discipline Rather Than False Precision.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The two staff scenarios in the reasoning are concrete enough to ground the supporting decoder, but the formal Evidence section is still a generic placeholder and makes review less direct.",
+      "suggested_repair": "Move the Chapter 10 two-scenario episode into Evidence and Cases and explicitly state what the rebound and 2021-recession alternatives proved about reversibility and learning speed."
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "path": "threads/Market Functioning Is a Separate Objective From Supporting Prices.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The major thread explains its three child branches but omits declared parent T00, leaving its place in the root's tool-to-failure matching framework implicit.",
+      "suggested_repair": "Add T00 as the parent connection and explain that market-function breakdown is the plumbing failure requiring central-bank transactions rather than fiscal income replacement."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Repo Operations Supply Immediate Funding Against Safe Collateral.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The supporting thread contains one substantive cash-for-collateral move; move 2 is a generic self-link, so it does not meet the two-move role floor or explain why expanded repo failed to clear the blockage.",
+      "suggested_repair": "Replace move 2 with the Chapter 8 transmission failure: the Fed offered up to $500 billion, but dealers and banks conserving balance sheets did not pass the cash through, requiring direct purchases."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Repo Operations Supply Immediate Funding Against Safe Collateral.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence section is a generic placeholder and does not realize the Chapter 8 repo episode, so the thread lacks the concrete anchor required for a supporting decoder.",
+      "suggested_repair": "Add the longer twenty-eight-day terms, the later $500 billion offer, and the source's observation that money still could not get through the pipes, explaining what each detail establishes."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Dollar Swap Lines Limit the Global Dash for Funding.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The thread has one substantive mechanism move; move 2 is a generic self-link, so it fails the two-move supporting floor and never advances from channel design to reduced forced selling or political selectivity.",
+      "suggested_repair": "Replace move 2 with a source-backed inference connecting overseas dollar obligations to forced Treasury sales and showing how selective central-bank access turns a funding tool into a foreign-policy choice."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Dollar Swap Lines Limit the Global Dash for Funding.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence section is generic and supplies no concrete Chapter 8 anchor, leaving the three-bucket decision and fixed-period reciprocal lending arrangement unrealized.",
+      "suggested_repair": "Add the Chapter 8 second-bucket decision as the anchor and explain how foreign central banks' onward local lending reduced the international dash for dollars."
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "path": "threads/Treasury and Mortgage Market Disorder Threatens Every Credit Channel.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Only the benchmark-priority move is substantive; move 2 is a generic self-link, so the thread does not reconstruct the claimed transmission from benchmark yields and collateral through all credit channels.",
+      "suggested_repair": "Replace move 2 with a mechanism tracing Treasury and agency-MBS dysfunction into hedges, margin calls, fund liquidations, borrowing costs, and corporate credit using the Chapter 11 evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "path": "threads/The Lender of Last Resort Must Be Credible Before Every Loan Is Used.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Bagehot, Kohn's lift-every-limit instruction, and barely used facilities provide sufficient concrete grounding, but the formal Evidence section remains a generic placeholder.",
+      "suggested_repair": "Promote the corporate-and-municipal announcement effect into Evidence and Cases, naming the capped borrowing costs and explaining why low take-up demonstrated credibility rather than failure."
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "path": "threads/The Lender of Last Resort Must Be Credible Before Every Loan Is Used.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The major thread explains three children but omits declared parent T00, so it does not state how confidence-based emergency lending fits the root's division of institutional tools.",
+      "suggested_repair": "Add T00 as the parent connection and explain that lender-of-last-resort credibility addresses liquidity panic while fiscal authorities retain loss-bearing and income-replacement roles."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Emergency Facilities Extend Support Beyond Routine Bank Lending.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The supporting thread contains only one substantive 13(3) authority move; move 2 is a generic self-link and does not explain the vehicle, eligibility, or transmission that extends support beyond banks.",
+      "suggested_repair": "Replace move 2 with a concrete mechanism showing how a reserve-bank special-purpose vehicle purchases otherwise ineligible claims under broadly based terms and Treasury approval."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Emergency Facilities Extend Support Beyond Routine Bank Lending.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence section is generic and gives no named facility or transaction, so the supporting decoder lacks the required concrete source anchor.",
+      "suggested_repair": "Use the Chapter 9 revival of the Commercial Paper Funding Facility or another declared 13(3) vehicle, explaining its eligible market, legal structure, Treasury signoff, and evidentiary role."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Loss Backstops Let Liquidity Tools Reach Credit Risk.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move explains Treasury protection, but move 2 is a generic self-link; the supporting thread therefore lacks a second substantive inference from fiscal loss absorption to expanded central-bank reach.",
+      "suggested_repair": "Replace move 2 with the TALF inference: Treasury's $20 billion first-loss equity let Fed funding reach auto, credit-card, and commercial-property securities outside normal bank lending."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Loss Backstops Let Liquidity Tools Reach Credit Risk.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Connections explain two cross-branch dependencies but omit declared parent T13, so the note never states how fiscal loss absorption makes the lender-of-last-resort backstop credible for riskier claims.",
+      "suggested_repair": "Add T13 as the parent connection and explain that the backstop supplies the fiscal risk-bearing condition needed to extend its credible liquidity promise beyond safe collateral."
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "path": "threads/Speed Must Be Paired With Guardrails and Exit Criteria.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Powell's resistance to micromanagement and the lawyers' anti-stigma work sufficiently anchor the design tension, but the formal Evidence section is a generic placeholder.",
+      "suggested_repair": "Turn the Chapter 14 standardization episode into a named case and specify which eligibility, loss, reporting, and termination choices preserved legitimacy without delaying the backstop."
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "path": "threads/Aggregate Recovery Can Mask Unequal Exposure and Access.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The $13.5 trillion wealth increase and unequal access evidence sufficiently ground the thread, but the formal Evidence section is a generic placeholder rather than a reviewable case.",
+      "suggested_repair": "Move the epilogue's $5 trillion versus $367 billion distribution into Evidence and Cases and explicitly connect the asset-price channel to the aggregate-versus-incidence distinction."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Expanded Responsibilities Can Weaken the Case for Independence.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The epilogue's explicit list of financial stability, climate, and inequality mandates grounds the argument, but the formal Evidence section is a generic placeholder.",
+      "suggested_repair": "Use the epilogue's simple-consensus argument as the named evidence case and explain why adding distributive mandates strengthens elected officials' claim to direct implementation."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "central-bank-independence",
+      "name": "Central-Bank Independence",
+      "path": "concepts/Central-Bank Independence.md",
+      "note_sha256": "39c003ee5194c78e642acc49fad7e435aa22336684fc7c7dbbef999da666c2b5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines operational monetary-policy distance from elected and fiscal authorities while expressly retaining law, oversight, mandate, and public explanation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how delegated rate-and-tool authority buffers electoral financing pressure, using Powell's refusal to answer presidential attacks and the reputational channel that can erode that buffer."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's removal threat, the officials' trading disclosures, and 13(3) cooperation supply three source-specific cases across Chapters 6 and 9 and the epilogue, although generic recurrences are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes assigned-mandate latitude from Mission Creep and separates institutional authority from the Lender of Last Resort emergency function."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates independence as the governance condition defended by T01, threatened by political pressure and mandate expansion, and qualified by official conduct."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "distributional-incidence",
+      "name": "Distributional Incidence",
+      "path": "concepts/Distributional Incidence.md",
+      "note_sha256": "2ca038f2d04e962e3dcd6a7252d53ce488a329b3f52f9ce6e5f147b6f6ce8b22",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines incidence as the realized allocation of policy gains, losses, receipt, and exclusion rather than intent or aggregate improvement."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how asset-price channels, job exposure, banking relationships, paperwork, and eligibility convert one formal program into unequal outcomes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 14 access case and epilogue figures of $5 trillion for the top 1 percent versus $367 billion for the bottom half realize both delivery and asset channels; generic recurrences are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates distributional outcomes from Fiscal Policy decisions and from the broad Monetary Policy stance that produces some of those outcomes."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes incidence the lens for T28's aggregate-recovery critique and T20's program-access mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dollar-swap-line",
+      "name": "Dollar Swap Line",
+      "path": "concepts/Dollar Swap Line.md",
+      "note_sha256": "1aac6dc05114533a893cf1121d923be2aa77aa996a6999abd58a4fd2bf03a1d4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines reciprocal central-bank dollar lending, onward local lending, and the offsetting foreign-currency loan, while excluding direct Fed lending to foreign firms."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how overseas dollar provision reduces forced asset sales in a dollar-dependent global funding system and why access creates foreign-policy choices."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The only Examples entry is a generic unit-15 assertion and does not render the chapter's three-bucket swap-line decision or any concrete result."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the cross-border central-bank channel from domestic collateralized repo and from uncollateralized fiscal aid abroad."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the tool in T11's global-dollar branch and under T09's market-functioning mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "emergency-lending-facility",
+      "name": "Emergency Lending Facility",
+      "path": "concepts/Emergency Lending Facility.md",
+      "note_sha256": "f9f7a75a66edb748965d74da660de7c9353fde1ecd497648c549b4597b3157ac",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a temporary, broadly based 13(3) program with special-purpose structure, Treasury approval, stated eligibility, and unusual-and-exigent scope."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a designed vehicle reaches impaired nonbank markets while eligibility, pricing, collateral, losses, and exit bound its exceptional authority."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The revival of 13(3), Chapter 14 standardization, and Chapter 16 wind-down realize authority, deployment, and exit across three units; two placeholders remain flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a specific facility from the general lender-of-last-resort function and from the fiscal Loss Backstop that bears credit loss."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the instrument to T14's expanded reach, T16's guardrails, T19 and T20's applications, and T32's exit lifecycle."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financial-stability",
+      "name": "Financial Stability",
+      "path": "concepts/Financial Stability.md",
+      "note_sha256": "99ac4f42764070426a3b3963f6ef7b88cc9c02303592723f10b8f39110325740",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines system capacity to absorb stress without disrupting credit, payments, savings, and activity, while allowing volatility and looking beyond immediate trading."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how capital, buffers, transparency, and risk management reduce future forced selling after temporary liquidity has stopped a cascade."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The shadow-banking and resilience cases are specific, but the inside-out case is mislabeled as Chapter Twelve instead of Chapter Nine and six mapped recurrences are generic placeholders."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes durable resilience from immediate Market Functioning and from the Moral Hazard incentive cost that a credible rescue can create."},
+        {"dimension": "book_role", "score": 2, "rationale": "Establishes T29's long-run test beneath the market-functioning and benchmark-disorder branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fiscal-policy",
+      "name": "Fiscal Policy",
+      "path": "concepts/Fiscal Policy.md",
+      "note_sha256": "85dd7a299cd7e2b8675050ac17f22f87909648b77cdbe700d6c72d42ea43563b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines elected-government taxes, transfers, grants, and spending as direct changes to incomes and services, including transfers without repayment."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how income replacement preserves consumption and relationships when closures make lower rates and asset purchases insufficient."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The CARES Act and Hubbard doom-loop examples are both from Chapter Twelve, while eight other declared material units are rendered only as generic assertions."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates elected allocation from broad Monetary Policy transmission and treats a Loss Backstop as one fiscal instrument rather than the fiscal stance."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions fiscal policy as T17's income-replacement tool, T18's monetary boundary, and a demand input to T25's recovery analysis."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "forward-guidance",
+      "name": "Forward Guidance",
+      "path": "concepts/Forward Guidance.md",
+      "note_sha256": "e622317a84b579e6ab2d8a8454042336e03c6b481d5a637c32794e31e33e8b74",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines conditional public communication about future policy conditions and intentions, distinct from both a binding promise and asset transactions."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how credible reaction-function information changes expected future rates, current long-term costs, borrowing, and confidence near the zero bound."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "All concrete examples come from Chapter Three, while five later declared units are generic placeholders and do not realize guidance in the 2018 or pandemic decisions."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates guidance as one communication channel from the whole Monetary Policy stance and from the Inflation Target objective it can serve."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates guidance in T21's expectations channel, T22's lower-bound clarity, T23's message discipline, and T24's credibility limit."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "inflation-target",
+      "name": "Inflation Target",
+      "path": "concepts/Inflation Target.md",
+      "note_sha256": "6b0b5af889df5525f277d2fda1d644d583c171b4e28202a1395b3c064ac7b32c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a stated price-increase objective rather than a forecast or automatic trigger and embeds its joint interpretation with employment and supply."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces the 2 percent target into flexible average targeting, observed-inflation diagnostics, and the 2021 test of anchored expectations."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 2012 target, Chapter 15 FAIT shift, and Chapter 5 stars critique provide three source-specific recurrences; the unit 24 placeholder is flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the objective from Forward Guidance about future tools and from the full Monetary Policy stance calibrated to it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the target the objective revised in T27, tested by T25, and balanced against labor-market patience in T26."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "lender-of-last-resort",
+      "name": "Lender of Last Resort",
+      "path": "concepts/Lender of Last Resort.md",
+      "note_sha256": "cd8b66e1f358e9412dd0ee539497d9be74f161ffcfe4d32797d117c631da3abd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Bagehot's central-bank function as free lending to solvent firms against good collateral at a penalty rate during panic."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how credible abundant lending changes forced-sale, rollover, and counterparty expectations so an available facility can work without high take-up."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 10 Bagehot escalation and barely used corporate and municipal backstops concretely realize the function; two mapped placeholders are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the general emergency function from a particular facility and liquidity against safe collateral from fiscal absorption of credit losses."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the function at the center of T13 and T14 and as the source of T30's moral-hazard cost."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "liquidity",
+      "name": "Liquidity",
+      "path": "concepts/Liquidity.md",
+      "note_sha256": "ff780bb1d65223c55fe867bb3c7a0826217c691963a3e64a4145fb8e081867ef",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines prompt cash access or meaningful-size sale without disorderly price change and describes the cash-hoarding state that removes it."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the precautionary positive feedback from simultaneous cash hoarding through forced sales, borrowing costs, asset values, and otherwise healthy firms."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Only the introduction's uncertainty behavior is a realized example; the unit 15 recurrence is a generic placeholder, below the central concept's two-example floor."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the market state from Repo Operation as a tool and immediate funding capacity from long-run Solvency."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies liquidity as T06's stress and the condition supplied by T10 repo and T11 swap lines."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "loss-backstop",
+      "name": "Loss Backstop",
+      "path": "concepts/Loss Backstop.md",
+      "note_sha256": "48b864fbab3e2c46691fa66a0154b863eb6b21f05b2a6a4f033769535d6aeff2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines fiscal capital that absorbs potential emergency-program credit losses beyond central-bank liquidity against safe collateral."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how Treasury first-loss protection lets Fed funding reach uncertain corporate, municipal, auto, and credit-card claims while making risk-bearing visible."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The ESF, $20 billion TALF precedent, and $454 billion CARES allocation provide concrete cases, although one Chapter Ten label conflicts with its Chapter Nine anchor."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates fiscal risk-bearing from facility operations and treats the backstop as a specific Fiscal Policy contribution rather than general spending."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the backstop the condition decoded by T15 and T02 that lets T14 facilities reach credit risk."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-functioning",
+      "name": "Market Functioning",
+      "path": "concepts/Market Functioning.md",
+      "note_sha256": "770070cf8407871d7f24687d2d6c84479f329b5bb6a4c659ea8739e28b964d36",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the matching, reliable-pricing, and financing capacity of a market without equating function with any chosen valuation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how failure in safe benchmarks transmits to every priced-off market and why resumed price discovery, trading, and finance are the success test."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The two concrete Treasury-market cases both come from Chapter Eleven, while five other declared recurrences are generic placeholders rather than source-responsive examples."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a system-level market property from asset-level Liquidity and from Quantitative Easing as a tool that can serve either functioning or accommodation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes functioning the objective in T09 and T12 and the immediate condition whose deeper repair is tested by T29."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mission-creep",
+      "name": "Mission Creep",
+      "path": "concepts/Mission Creep.md",
+      "note_sha256": "2a51bf2a0bafca32a0235e16f94fd37bc2f838f6892fd7622145466fff5f6e8a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines persistent responsibility expansion beyond tools, mandate, and accountability rather than legitimate adaptation within an assigned objective."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how adding credit allocation, inequality, and climate judgments converts technical autonomy into choices that strengthen democratic claims to direction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's disappearing-independence argument and Greenspan oracle warning provide two direct source-specific cases for the supporting concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes objective expansion from Central-Bank Independence and from a temporary, bounded Emergency Lending Facility."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the mandate risk in T31 and T24 and the reason T32 must return emergency tools to the shelf."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "monetary-policy",
+      "name": "Monetary Policy",
+      "path": "concepts/Monetary Policy.md",
+      "note_sha256": "606e4f94cf6760f9fe8bc5f6aca38d3963f85ec1747e8f6c94a1f3135f48a3d6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines central-bank management of rates, reserves, purchases, and credit conditions for price, employment, and functioning goals while excluding named fiscal allocation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains broad transmission through financing and asset prices, its crisis tools at zero rates, and why those channels cannot reopen the economy or replace income."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 10 purchase package and epilogue distributional and mandate cases realize the stance across distinct units, though many generic recurrences are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates broad financial-condition management from Fiscal Policy allocation and from Forward Guidance as one component channel."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the stance throughout T00, bounds it in T18, and connects it to T27 and T26's recovery diagnostics."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "moral-hazard",
+      "name": "Moral Hazard",
+      "path": "concepts/Moral Hazard.md",
+      "note_sha256": "fdab56cf186de3123b7ea3b59786a8ab10e184fc011da9911f7eedf76515915c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines risk-taking changed by expected loss absorption rather than mere confidence that an emergency safety net exists."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how credible rescue lowers perceived tail loss and weakens incentives for liquidity, leverage restraint, and accurate fragility pricing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's generation of Fed-put traders supplies a concrete supporting example, while generic recurrences and an undeclared 1991 episode are flagged for review."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the incentive cost from Financial Stability itself and from the lender-of-last-resort function that creates the expectation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes moral hazard T30's long-run cost, a qualification on T13, and an exit-design trade-off in T32."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "quantitative-easing",
+      "name": "Quantitative Easing",
+      "path": "concepts/Quantitative Easing.md",
+      "note_sha256": "09f60f26cf1883a0be21f203e0fed4fe11a6258a826e4572f52748c4c734b94c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines large-scale longer-term government or guaranteed-security purchases after short rates near their floor, excluding direct fiscal distribution and temporary repo."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains portfolio-price transmission, cheaper deficits, asset-holder gains, and the extraordinary 2020 purchase pace."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 11 one-day-versus-one-month comparison and epilogue $8.6 trillion balance sheet provide two concrete source-backed cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes durable purchases from temporary Repo Operation and separates the tool from the Market Functioning objective it may serve."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places QE in T12's benchmark-market intervention and T28's distributional critique."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "repo-operation",
+      "name": "Repo Operation",
+      "path": "concepts/Repo Operation.md",
+      "note_sha256": "030233b863e7eb17a60eda6ff3d0412693833a2284e188ad6776ef04e00a4c39",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines temporary cash lending to approved dealers against high-quality collateral, with reversal at term rather than transfer or permanent purchase."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains reserve addition, funding relief, term and collateral matching, and the limit that the Fed cannot force banks to relay the cash."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 8 first-bucket decision and longer twenty-eight-day term supply a concrete, explanatory source case for the supporting concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates temporary collateralized lending from QE purchases and from the foreign-central-bank Dollar Swap Line channel."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies repo as T10's core plumbing tool within T09's market-functioning branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "A Health Shock Can Become an Economic Shutdown Before Data Catch Up",
+      "path": "threads/A Health Shock Can Become an Economic Shutdown Before Data Catch Up.md",
+      "note_sha256": "7314ac28c4d4b18065e62109d1af6b2f983612f646c52a2f73f824c67aaa48d1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that simultaneous public-health supply and demand disruption can outrun conventional indicators and therefore changes crisis timing and evidence needs."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three distinct major-thread moves from dual shock, through behavior preceding data, to scenario and high-frequency decision methods."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Evidence section is a generic assertion and provides no concrete Chapter 7 anchor for this major thread."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances early action against error and requires monitoring while preserving decisive intervention when dysfunction is immediate."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a specific operating rule: act on scenarios and high-frequency evidence before lagged data confirm the shutdown."},
+        {"dimension": "connections", "score": 1, "rationale": "Explains uncertainty, spiral, and scenario children but omits parent T00 and the branch's distinct contribution to root tool matching."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "A Supply Shock Can Become a Demand Spiral",
+      "path": "threads/A Supply Shock Can Become a Demand Spiral.md",
+      "note_sha256": "063fcdbb59b4a2f67f6d1e65bd30c322192dacaf465ed214df973cf364a69dc8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the contestable escalation from closures and lost income into layoffs, defaults, demand contraction, and credit deterioration."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses two substantive moves from income transmission to the comparative cost of temporary replacement versus depression."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Hubbard's named doom-loop calculation grounds the chain from shuttered firms through rent, landlords, banks, and self-reinforcing decline."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that transfers preserve relationships but cannot themselves reopen a health-constrained economy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies fiscal income replacement as the specific intervention that interrupts escalation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the shutdown parent as prerequisite and T17 as the fiscal tool that resolves this branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Aggregate Recovery Can Mask Unequal Exposure and Access",
+      "path": "threads/Aggregate Recovery Can Mask Unequal Exposure and Access.md",
+      "note_sha256": "d8da87fd59b3991a217fa893aa231a107590e39e46c30a44c26ccb4428504f55",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that aggregate stabilization can coexist with deeper losses for groups lacking wealth, buffers, or program access because monetary transmission favors asset owners."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from unequal asset-price gains to the need for allocation-sensitive success metrics using specific wealth and program-access evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's $13.5 trillion total, $5 trillion top-one-percent gain, $367 billion bottom-half gain, and access failures ground the argument despite a placeholder Evidence section."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges broad stabilization can still protect vulnerable groups and frames incidence as an incomplete-success correction rather than proof of worthlessness."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires legitimacy and performance assessment to measure who gained, lost, or missed relief rather than aggregates alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T25 as the recovery prerequisite and T12 purchases as the intervention whose distributional consequences this note tests."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Clarity Matters Most When Conventional Policy Space Is Limited",
+      "path": "threads/Clarity Matters Most When Conventional Policy Space Is Limited.md",
+      "note_sha256": "2d428a5a0b175d6e32e5270e7ce54ce4f7ddfe26ba1abcffe4b54eea8f086759",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why guidance carries more of the stance near the rate floor and specifies outcome-based clarity rather than calendar commitment."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects future-rate expectations to current long rates, then derives the need for comprehensible criteria as conventional room shrinks."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The institutional arc from pre-1994 silence through the 2012 target and explicit guidance supplies a concrete communications case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects false precision about unobservable variables and limits useful clarity to conditional, outcome-based statements."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the shift toward guidance tied to observable economic outcomes rather than dates."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T21 as the expectations prerequisite and T27 as the evidence standard needed for credible guidance."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Clear Mandates Make Emergency Cooperation More Legitimate",
+      "path": "threads/Clear Mandates Make Emergency Cooperation More Legitimate.md",
+      "note_sha256": "7d3ae96cad81f7b4017c5734dc9f27ef7d9f598e7dc658f831994a14fe3c0248",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that Fed-Treasury cooperation preserves legitimacy when functions, approval, and fiscal loss-bearing remain visibly distinct."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from distinct liquidity and fiscal functions to the point where beneficiary choice and political objectives blur the boundary."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Lehnert's Tools Memo, Treasury signoff, and the pre-launch allocation of loss protection form a concrete Chapter 9 case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies facility beneficiary selection and political objectives as real counterpressure even during lawful coordination."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how visible roles let emergency tools reach credit risk forcefully without permanently erasing the monetary-fiscal boundary."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains parent independence and the facility and backstop children with distinct prerequisite and elaboration roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Communication Moves Financial Conditions Through Expectations",
+      "path": "threads/Communication Moves Financial Conditions Through Expectations.md",
+      "note_sha256": "30a921a3de719257476ec66b9c04297af8677b0fbde0d0d68797c6ae2acb3bd6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the expectations channel through which objectives and future-tool conditions alter financial conditions before a transaction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three major-thread moves from the zero-bound premise through cooperative market enlistment to conditional rather than promissory guidance."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bernanke's zero-bound and poker analogies, the 2012 target, and the taper tantrum provide source-specific argument and failure evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits communication to an amplifier of operational policy, not a cure for broken markets, public-health restrictions, or fiscal gaps."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why guidance becomes a larger policy component as conventional space disappears."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains root context and the clarity, discipline, and boundary children with distinct roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Credibility Depends on Conduct as Well as Formal Independence",
+      "path": "threads/Credibility Depends on Conduct as Well as Formal Independence.md",
+      "note_sha256": "ca5cefeab1a4328a5d362c8ef2979572966e2cc9b31f79c34bce9d5e7b27ed23",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that conflicts, opacity, and apparent favoritism can defeat legitimacy even when formal independence remains intact."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects officials' trading disclosures to the inference that ethics, recusal, disclosure, and enforcement are operational monetary capacity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Kaplan, Rosengren, Clarida, Warren's corruption charge, and Powell's admission that the rules were insufficient provide a concrete epilogue case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates damaging appearance from proof of wrongdoing while explaining why both matter to credibility."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes ethics infrastructure necessary to retain the political support independent decisions require."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T01 as the formal prerequisite and T24 as the communication-side elaboration of credibility."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Crisis Decisions Need Scenario Discipline Rather Than False Precision",
+      "path": "threads/Crisis Decisions Need Scenario Discipline Rather Than False Precision.md",
+      "note_sha256": "de9ff04dd715c1f3ad014167f3e66f9c2252cb23f7f7eba763515d2dd55de6f9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a decision method for unreliable baselines: compare plausible paths, identify irreversible risk, and favor actions that can escalate or reverse."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses the paired scenarios to derive learning speed and reversibility as complements to forecast accuracy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The staff's rebound-versus-2021-recession scenarios concretely anchor the reasoning, although the Evidence section itself is a placeholder."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that scenario planning cannot delay commitment when immediate market dysfunction demands forceful action."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives contingent action and rapid learning as the sequencing principle for facilities and lender-of-last-resort tools."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the health-shock parent and T13 as the concrete application of decision discipline under panic."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Crisis Governance Requires Distinct Tools for Distinct Failures",
+      "path": "threads/Crisis Governance Requires Distinct Tools for Distinct Failures.md",
+      "note_sha256": "8ee312fbb4cfde3b8af9df4e7436e6d782d1c210245a432b4ce92ca202902fa6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's central answer: diagnose the bottleneck and coordinate bounded monetary, fiscal, and regulatory tools because no single authority spans every failure."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Three moves explain confidence, bottleneck diagnosis, and institutional limits, but the fourth required root move is a generic self-link with no inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's worst-case exchange with Clarida and the Fed-as-fourth-branch tension provide the root's two required concrete anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes overlapping effects and forecast error while retaining legal-capacity boundaries and monitoring."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a source-specific governance rule matching income, liquidity, functioning, and solvency failures to capable institutions."},
+        {"dimension": "connections", "score": 2, "rationale": "Names all eight major branches and explains the distinct governance, trigger, plumbing, confidence, fiscal, communication, recovery, and resilience role of each."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Dollar Swap Lines Limit the Global Dash for Funding",
+      "path": "threads/Dollar Swap Lines Limit the Global Dash for Funding.md",
+      "note_sha256": "880e4acb474a87970ae5472638363e7c12c27537f5c6701035b3099afac9ba4a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that foreign-central-bank dollar channels can reduce forced sales in a globally dollar-anchored panic while creating selective access questions."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Only the onward-local-lending premise is substantive; the second required move is a generic self-link and supplies no inference."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Evidence section is generic and omits the Chapter 8 second-bucket decision or any observable funding-market result."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names selective access and residual foreign-exchange and credit risk as political limits on the technical channel."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the expansion of a domestic central bank's role into global-dollar and foreign-policy boundaries."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T09 as the functioning prerequisite and T31 as the mandate-risk application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Emergency Facilities Extend Support Beyond Routine Bank Lending",
+      "path": "threads/Emergency Facilities Extend Support Beyond Routine Bank Lending.md",
+      "note_sha256": "8a2e915852ce0da6c6b66ab33ec25c8e7dcb8dfb5a00c6eee944be0924fafd7c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why broadly available special-authority facilities can reach impaired credit and market channels beyond ordinary bank lending."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Only the special-authority premise advances the argument; move 2 is a generic self-link and does not explain vehicle design or transmission."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Evidence section names no actual facility, legal transaction, eligible market, or result from Chapter 9."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the authority to exceptional, temporary, constrained operation and identifies standing normalization as failure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why expanded reach makes design and exit the decisive legitimacy questions."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T13 as prerequisite, T15 as the fiscal condition, and T16 as the design qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Emergency Success Can Create Moral Hazard",
+      "path": "threads/Emergency Success Can Create Moral Hazard.md",
+      "note_sha256": "6421cf61e97eab1c0d86b5a201716c6f7f23b1e910c098d8c1e4c65e371b42bd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that expected forceful market rescue can lower perceived downside and encourage future risk, requiring paired supervision and limits."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from reduced tail-loss pricing to the delayed incentive cost and the institutional controls needed to contain it."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's generation of Fed-put traders is a concrete behavioral case showing how expected rescue changes conduct."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects withholding a necessary panic response merely because future incentives may worsen."},
+        {"dimension": "consequence", "score": 2, "rationale": "Adds supervision, explicit loss allocation, and clear limits to the long-run stability test."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T29 as parent, T13 as the source of credible protection, and T32 as the application of limits and exit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Exit Design Is Part of Emergency Design",
+      "path": "threads/Exit Design Is Part of Emergency Design.md",
+      "note_sha256": "e12c52cfa163bd751351f2d19df4b7afd0e39cae9c5b6d0b0e42e1aed2313aa0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that extraordinary support needs renewal, closure, and reactivation criteria to preserve insurance without normalizing crisis government."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects Toomey's termination priority to mission limits and Powell's insurance objection to residual risk and political control."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 16 compromise restricting facility clones while preserving underlying authority concretely realizes the exit trade-off."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances premature loss of cheap insurance against mandate blur and reliance from overlong continuation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes closure a planned phase of stabilization that protects mandate while retaining contingent capacity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T29 parentage, T16 guardrails as prerequisite, and T30 moral hazard as the application addressed by exit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Expanded Responsibilities Can Weaken the Case for Independence",
+      "path": "threads/Expanded Responsibilities Can Weaken the Case for Independence.md",
+      "note_sha256": "88ac37ecec0cda5496cb3184723d65aef6624af89c8aebc52a8da1e814a09fec",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why adding allocation, inequality, climate, and other distributive objectives strengthens elected leaders' claim to direct the central bank."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the narrow consensus underpinning inflation autonomy to the need for disciplined scope as objectives become political judgments."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue explicitly names financial stability, climate, and inequality and says the independence case quickly disappears, though the Evidence section is generic."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows consideration of outside risks that materially threaten prices or stability, distinguishing scope discipline from narrow refusal."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires a defended boundary between monetary or stability mandates and distributive choices belonging to legislatures."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T29 parentage, T01 as the threatened independence, and T24 as the bounded-communication application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Financial Stability Requires Resilience Before the Next Shock",
+      "path": "threads/Financial Stability Requires Resilience Before the Next Shock.md",
+      "note_sha256": "38385da0a505f851f4c825721d70d44d950f70a8fa41800e25a4dcc20c64a60d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Distinguishes immediate restoration from durable capacity to absorb the next shock without extraordinary rescue."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three major moves from exposed shadow fragilities through buffer mechanisms to the danger of mistaking calm for repair."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Money-fund bailouts, corporate-bond stress, hedge-fund Treasury reliance, unused FSOC powers, and $2 trillion of purchases supply detailed epilogue evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges normal-time costs of buffers and frames the choice as balancing burden against crisis amplification."},
+        {"dimension": "consequence", "score": 2, "rationale": "Defines the long-run evaluation as whether funding structures can face another shock without the same intervention."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains root parentage and the moral-hazard, mandate-expansion, and exit children as distinct long-run tests."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Fiscal Policy Replaces Income That Monetary Policy Cannot Create",
+      "path": "threads/Fiscal Policy Replaces Income That Monetary Policy Cannot Create.md",
+      "note_sha256": "a62ee54cd9b3d2137fa6fc97b11d22b30aefc81affd76674b361e28b9b19b734",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why grants, transfers, spending, and unemployment support are indispensable when closures destroy income that monetary conditions cannot recreate."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses three major moves from relationship preservation through the doom loop to elected choices about beneficiary and duration."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The $2.3 trillion CARES package, PPP, checks, unemployment supplement, and Hubbard mechanism provide a concrete Chapter 12 reconstruction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates authorization from delivered effect through speed, targeting, fraud, and administrative-capacity limits."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the necessity of pairing Fed operations with congressional spending."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains root parentage and the monetary boundary, municipal application, and program-delivery children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Independence Protects Monetary Policy From Short-Term Financing Demands",
+      "path": "threads/Independence Protects Monetary Policy From Short-Term Financing Demands.md",
+      "note_sha256": "2490a9c33974431484c5794e8f65f7cc1913f70f5d01bd174dec831964e690e9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why rate and credit decisions need operational distance from cheaper-borrowing and immediate-relief demands to protect inflation credibility."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three major moves from Powell's crisis education through deficit-finance subordination to credibility and alliance mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's X-Date spreadsheet and just-the-facts outreach give a concrete Chapter 1 case for analytical credibility sustaining institutional distance."},
+        {"dimension": "qualification", "score": 2, "rationale": "Defines independence within legal limits, democratic accountability, and public explanation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives conduct and alliance-building as practical defenses when political incentives favor cheap financing."},
+        {"dimension": "connections", "score": 1, "rationale": "Explains its three child branches but omits declared parent T00 and therefore does not state its contribution to whole-crisis governance."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Inflation Targets Need Evidence, Not Mechanical Triggers",
+      "path": "threads/Inflation Targets Need Evidence, Not Mechanical Triggers.md",
+      "note_sha256": "56b740a154d458984bbef0e7384c936732b060ca1947ece93bc9ce7eb3975f93",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that uncertain neutral-rate and slack estimates require observed inflation and broad employment evidence instead of automatic modeled thresholds."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from unobservable and shifting stars to Greenspan's outcome-checking template for models with error bands."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's stars speech and his later-regretted December 2018 increase concretely show the cost of mechanical reliance."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes that waiting can be costly once broad inflation or expectations begin to entrench."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the framework shift away from preemptive modeled-threshold tightening."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T25 as the recovery context and T26 as the patience claim this diagnostic standard qualifies."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Loss Backstops Let Liquidity Tools Reach Credit Risk",
+      "path": "threads/Loss Backstops Let Liquidity Tools Reach Credit Risk.md",
+      "note_sha256": "0cbcf773eff5438a0e13dbd1a094612c1ea5ed80be05fd62899c9add28fe584a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the fiscal first-loss condition that lets central-bank funding reach claims with uncertain credit losses."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The Treasury-buffer premise is substantive, but the second required move is a generic self-link and adds no inference from risk bearing to expanded reach."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "TALF's $20 billion Treasury equity and its auto, credit-card, and commercial-property reach provide a concrete Chapter 9 anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains why credibility and private financing can make a conservatively sized backstop effective."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes Treasury-Fed cooperation the hinge that expands emergency lending beyond safe collateral."},
+        {"dimension": "connections", "score": 1, "rationale": "Explains T02 and T14 but omits declared parent T13 and the way fiscal loss absorption extends that credible backstop."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Market Functioning Is a Separate Objective From Supporting Prices",
+      "path": "threads/Market Functioning Is a Separate Objective From Supporting Prices.md",
+      "note_sha256": "1e59cfa7912c82c8727c3bdea523a10f5102669b0964cbf2547a7eaf19073f52",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that restoring transactions and price discovery is distinct from preserving valuations or preventing investor loss."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three major moves from disorderly safe-asset sales through system repair versus holder rescue to a functioning-based success test."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Stocks and Treasuries falling together supply a concrete Chapter 11 pattern showing benchmark function failure."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that functioning purchases also change broader conditions and distribution, making the boundary contested."},
+        {"dimension": "consequence", "score": 2, "rationale": "Justifies decisive benchmark intervention without adopting a target for every asset valuation."},
+        {"dimension": "connections", "score": 1, "rationale": "Explains repo, swap, and benchmark children but omits declared parent T00 and this branch's distinct plumbing role in root tool matching."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Message Discipline Prevents Premature Tightening by Interpretation",
+      "path": "threads/Message Discipline Prevents Premature Tightening by Interpretation.md",
+      "note_sha256": "8d56aaac6511610c814e89e410be31eede03f78d22a96b4db47d25addeae07de",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how inconsistent official withdrawal talk can tighten conditions before tools change and why common trigger language matters."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from immediate market pricing of taper speculation to committee language and process discipline."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's talking-about-tapering warning and Kaplan and Bostic's walk-backs provide a concrete Chapter 17 case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Protects useful disagreement by distinguishing clarity about the collective decision from false unanimity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes message discipline part of actually delivering a patient stance and avoiding another taper tantrum."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T21's expectations channel and T22's lower-bound clarity as prerequisites."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Monetary Policy Supports Conditions Rather Than Choosing Recipients",
+      "path": "threads/Monetary Policy Supports Conditions Rather Than Choosing Recipients.md",
+      "note_sha256": "b3c0cfaf53a5981eacd77146a5b6ec9423ab8d93aa9edc88abfd24d1a67144f8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why broad rate, reserve, purchase, and facility tools ease conditions but cannot select households, wages, or services to protect."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from broad asset and intermediary channels to the democratic and targeting problem of assigning distributional relief to the Fed."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's statement that Congress had to replace income for thirty million households fixes the operational boundary in a source-specific case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes important employment and distributional effects from broad tools without converting those effects into targeted fiscal authority."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the Fed's repeated call for congressional spending and limits central-bank distributive assignment."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T17 as fiscal parent and T28 as the distributional consequence of broad asset-price channels."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Municipal Liquidity Can Protect Essential Public Capacity",
+      "path": "threads/Municipal Liquidity Can Protect Essential Public Capacity.md",
+      "note_sha256": "8a68aabf55f256c9b186f8f4cdc9533772a6a3021bff360c3564c5184862bc58",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why temporary bridge credit can preserve essential local services during a revenue and market-access timing mismatch without assuming insolvency."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from $45 billion of fund withdrawals and delayed taxes to penalty-priced bridge debt that leaves fiscal choices with governments."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's hospitals-and-basic-functions argument concretely anchors the public-capacity rationale for municipal lending."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the political and distributional problem created by population thresholds and apparent reward for prior fiscal choices."},
+        {"dimension": "consequence", "score": 2, "rationale": "Applies fiscal-monetary division of labor to subnational services while preserving the contested liquidity-versus-fiscal boundary."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T17 parentage, T14 authority, and T20's eligibility-design application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Patient Policy Can Repair a Labor Market More Broadly",
+      "path": "threads/Patient Policy Can Repair a Labor Market More Broadly.md",
+      "note_sha256": "353020096abf9271dbb9d38ee97407ded7d7440f5df92c7e9ea4b329a5bb27d2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how delayed withdrawal can reconnect marginal workers through sustained demand instead of tightening at low headline unemployment."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from FAIT and below-natural-rate experience to income and racial job-loss gaps hidden by the aggregate rate."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The two-in-five low-income job-loss survey and unanimous Jackson Hole FAIT adoption concretely ground the employment case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Conditions patience on price pressure not becoming persistent enough to threaten the stability mandate."},
+        {"dimension": "consequence", "score": 2, "rationale": "Recasts the employment mandate as a reason to await broader repair rather than tighten mechanically."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T25 as recovery parent and T27 as the inflation-diagnostic qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Political Pressure Can Distort Both Policy and Its Interpretation",
+      "path": "threads/Political Pressure Can Distort Both Policy and Its Interpretation.md",
+      "note_sha256": "4c0eb385416a508eb694f3865ce05f1919790cffbdb7f543de5915872bf8b83b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how public demands can make an independently justified policy change look compelled and thereby damage evidence-based credibility."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The Powell-doctrine move is substantive, but move 2 is a generic self-link, leaving only one real move in a supporting thread."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The December 2018 hike made despite turmoil and presidential pressure, later judged a mistake, concretely fixes the interpretation-distortion mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes legitimate public advocacy from coercive or retaliatory pressure that seeks to replace institutional judgment."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires a clearly explained reaction function that separates new evidence from new pressure."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T01 as the threatened parent and T23 as the same interpretation logic applied inside the committee."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Program Design Determines Who Can Actually Reach Relief",
+      "path": "threads/Program Design Determines Who Can Actually Reach Relief.md",
+      "note_sha256": "5f69da46859a198d30b830ba40b558765ee0ed71a74b5992723c57d585d2858b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that banking relationships, documents, eligibility, speed, and delivery systems determine relief beyond headline authorization."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses Main Street's 95/5 risk-retention dilemma to derive why delivery design separates formal eligibility from actual reach."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The million-dollar floor, firms rejecting more debt, and Hubbard's loss-as-reach test provide a detailed Chapter 14 case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the speed-versus-targeting trade-off that can make precise aid arrive after relationships fail."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires assessment by access, timing, take-up, and errors rather than appropriation size alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T17 as the fiscal parent and T19 as the public-borrower application of eligibility design."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Recovery Policy Must Account for Supply as Well as Demand",
+      "path": "threads/Recovery Policy Must Account for Supply as Well as Demand.md",
+      "note_sha256": "2d3a2867eb4a9745ee2bb3cf971778105c59feec7474c27a69122677f68e821a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how rapid spending recovery can collide with production, labor, inventory, and supply-chain constraints and why diagnosis must distinguish persistent demand from relative-price shifts."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three major moves from bottlenecks through transitory diagnosis to the risk of assuming all price increases will fade."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Semiconductors, port congestion, lumber, and April-May 2021 CPI increases to 4.2 and 5 percent concretely ground the surprise."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows supply constraints to ease but keeps persistent broad demand pressure open as an alternative diagnosis."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need to distinguish bottlenecks from a demand cycle before calibrating withdrawal."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains root parentage and the employment, inflation-diagnostic, and distributional children as three recovery tests."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Repo Operations Supply Immediate Funding Against Safe Collateral",
+      "path": "threads/Repo Operations Supply Immediate Funding Against Safe Collateral.md",
+      "note_sha256": "4f7a355731677a755044d70c3218ea72ae1b915e1da0d48a9d85200c00bf20ae",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the immediate cash-against-safe-collateral mechanism and its inability to force onward lending."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The first-bucket premise is substantive, but move 2 is a generic self-link and omits the failed pass-through inference."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Evidence section is generic and gives neither the twenty-eight-day term nor the $500 billion offer and money-cannot-get-through result."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates funding stress against safe collateral from insolvency and durable capital loss."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives direct asset purchases as necessary when repo supplies cash but intermediation remains blocked."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T09 as parent and T12 as the benchmark-market reason purchases beyond repo were needed."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Speed Must Be Paired With Guardrails and Exit Criteria",
+      "path": "threads/Speed Must Be Paired With Guardrails and Exit Criteria.md",
+      "note_sha256": "f774b7148f062bba0c9a431cabd564fefb994de2f48402cb16196f2d0c224486",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the emergency-design trade-off between panic speed and broad eligibility, pricing, oversight, and temporary purpose."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from rapid standardization as market usability to rules and anti-stigma design that preserve legitimacy and take-up."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Powell's resistance to micromanaging survival and the lawyers' concern about stigma concretely anchor the Chapter 14 design tension, though the Evidence section is generic."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes that elaborate guardrails can delay or stigmatize aid beyond the contagion window."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes readiness and explainable stopping conditions joint requirements rather than opposing preferences."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T13 as confidence prerequisite and T32 as the lifecycle application of guardrails and exit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "The Lender of Last Resort Must Be Credible Before Every Loan Is Used",
+      "path": "threads/The Lender of Last Resort Must Be Credible Before Every Loan Is Used.md",
+      "note_sha256": "8af69623018a8400a3b14fd9bb40330e8d406bf223fe0279984f3eb7cda292b4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how abundant lending on credible terms changes expectations and reduces the need for every eligible borrower to draw."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three major moves from Bagehot terms through expectation change to take-up as a misleading success metric."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bagehot, Kohn's lift-every-limit instruction, and barely used facilities that capped costs provide sufficient concrete grounding despite a placeholder Evidence section."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies readiness, legal authority, transparent terms, and stress-sized capacity as credibility conditions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes expectations as central to the lender-of-last-resort function as actual transaction volume."},
+        {"dimension": "connections", "score": 1, "rationale": "Explains its three children but omits declared parent T00 and the function's role in the whole institutional division of labor."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Treasury and Mortgage Market Disorder Threatens Every Credit Channel",
+      "path": "threads/Treasury and Mortgage Market Disorder Threatens Every Credit Channel.md",
+      "note_sha256": "2ca8ce01706672abce2ace2905fd91273d199c9140dae45f182e2f030aedc429",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why benchmark yields and collateral transmit Treasury and agency-MBS disorder into borrowing, hedging, funds, and private credit."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The benchmark-priority move is substantive, but move 2 is a generic self-link and the claimed multi-channel transmission is not reconstructed."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Scott Simon's mortgage-REIT canary warning and Clarida's top-rated-bond urgency provide a concrete Chapter 11 case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes asset purchases also alter broader conditions and distribution rather than operating as neutral plumbing."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives benchmark restoration as the immediate priority while preserving later distributional and moral-hazard review."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T09 as parent and T28 as the distributional application of the large purchases this thread justifies."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Trust Requires Admitting the Boundary of the Tool",
+      "path": "threads/Trust Requires Admitting the Boundary of the Tool.md",
+      "note_sha256": "73de0fab3a05e55c58f69d150552d8e35c10c8131d0e7a7a1f863897df471124",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why clear limits around health, legislation, adaptation, and time strengthen confidence in the problems central-bank tools can address."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from oracle overclaiming and repeated failure to institutional humility as a condition of extraordinary authority."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Greenspan's cultivated omniscience and the epilogue's fallible-leader conclusion provide a concrete source case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires decisive panic communication and distinguishes bounded scope from vague hedging."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes disciplined scope communication protective of the political support needed for future forceful action."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T21 parentage and links conduct credibility and mandate expansion as distinct elaborations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Uncertainty Changes Behavior Before It Changes Fundamentals",
+      "path": "threads/Uncertainty Changes Behavior Before It Changes Fundamentals.md",
+      "note_sha256": "5ef82bb7aa68c6ada4ab41ce2d580f4c50efab40f0d3e26a748895169b7643b1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how unknown duration and scale trigger cash preservation, delayed commitments, and sales before long-run solvency is known."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from ambiguity raising cash value to the need for liquidity and confidence measures beyond expected-loss forecasts."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Evidence section is a generic assertion and supplies no concrete introduction episode showing precautionary behavior before fundamental loss."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains the coordination problem in individually rational precaution rather than treating cautious actors as irrational."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives direct liquidity and confidence support as prerequisites to fundamental recovery."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains T05 as the shutdown parent and T09 as the plumbing application that addresses the induced cash demand."}
+      ]
+    }
+  ]
+}

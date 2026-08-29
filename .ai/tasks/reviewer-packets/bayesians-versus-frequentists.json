@@ -1,0 +1,934 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "bayesians-versus-frequentists",
+  "generated_at": "2026-08-20T19:33:34Z",
+  "section_records_sha256": "6807d10a7b20598791563ae5ae7e44671022dbb66ace44971e28dae28b6eaf6c",
+  "score_summary": {
+    "concepts": {"total": 75, "score2": 75, "below2": 0},
+    "threads": {"total": 186, "score2": 168, "below2": 18}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "association",
+      "path": "concepts/Association.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The epidemiology and conclusion anchors directly support the association/causation boundary, but the artificial-minds example imports that causal boundary into Chapter 7 without naming a Chapter 7 passage that makes the same distinction.",
+      "suggested_repair": "Tie the artificial-systems example to a specific Chapter 7 data-mining or prediction passage and explicitly identify Chapter 8 as the source of the causal limitation, or remove that third example."
+    },
+    {
+      "kind": "concept",
+      "id": "graphical-model",
+      "path": "concepts/Graphical Model.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The rendered example cites the conclusion's list of causal tools, while the more explanatory source material—modular theories, explicit dependencies, method construction, and efficient inference—appears only later in the normalized unit's graphical-model note.",
+      "suggested_repair": "Replace or extend the list-style anchor with the source's four stated uses of graphical models, or with its Wright/Simpson discussion, and explain which use supports each operational sentence."
+    },
+    {
+      "kind": "thread",
+      "id": "B00",
+      "path": "threads/Statistics Is a Language for Uncertainty.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Both concrete anchors and all four typed moves come from Chapter 1 even though this root decoder represents the book-wide Bayesian, frequentist, causal, computational, and pluralist synthesis.",
+      "suggested_repair": "Add at least one concrete anchor from the coevolution or concluding pluralism chapter that directly binds the root's book-wide synthesis to later source material."
+    },
+    {
+      "kind": "thread",
+      "id": "B11",
+      "path": "threads/Statistical Tools Shape Cognitive Theories.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Chapter 7 documents computerized diagnosis and Bayesian networks, but the broader claim that newly available tools make researchers redescribe minds in the tool's language is asserted rather than demonstrated from that material.",
+      "suggested_repair": "Narrow the claim to the chapter's documented use of probabilistic expert systems as models of diagnostic reasoning, or add a source passage that explicitly connects tool availability to theories of cognition."
+    },
+    {
+      "kind": "thread",
+      "id": "B11",
+      "path": "threads/Statistical Tools Shape Cognitive Theories.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves jump from calculability to explanatory default without a source-specific intermediate mechanism showing how Pathfinder, MUNIN, or Bayesian networks altered a cognitive theory.",
+      "suggested_repair": "Rebuild the chain around one named system: identify what it represented, how that representation modeled expert judgment, and exactly where the source limits the inference from engineered success to natural cognition."
+    },
+    {
+      "kind": "thread",
+      "id": "B11",
+      "path": "threads/Statistical Tools Shape Cognitive Theories.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The expert-system anchor is source-specific, but its warning about 'exhaustive ontology' is editorial language not anchored to a corresponding claim in the normalized Chapter 7 text.",
+      "suggested_repair": "Anchor the caution to Chapter 7's explicit statement that Bayesian networks can be interpreted within classical frequentist statistics, and explain how that underdetermines the ontology of cognition."
+    },
+    {
+      "kind": "thread",
+      "id": "B11",
+      "path": "threads/Statistical Tools Shape Cognitive Theories.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification that a tool-shaped theory may capture real regularities is sensible but generic; it is not resolved through a named Chapter 7 case or competing interpretation.",
+      "suggested_repair": "Use the source's frequentist reinterpretation of Bayesian networks as the concrete counterpressure: retain their predictive usefulness while separating that usefulness from a uniquely Bayesian account of mind."
+    },
+    {
+      "kind": "thread",
+      "id": "B11",
+      "path": "threads/Statistical Tools Shape Cognitive Theories.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The advice to evaluate predictions, omissions, and assumptions could apply to any modeling discussion and does not say what the book's expert-system cases specifically require a reader to do.",
+      "suggested_repair": "State a case-specific consequence, such as comparing the diagnostic performance and interpretive commitments of Bayesian-network and classical readings before inferring a theory of natural cognition."
+    },
+    {
+      "kind": "thread",
+      "id": "B15",
+      "path": "threads/Bayesian Decisions Can Integrate Uncertainty and Consequence.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The loss/utility claim is a valid statement of Bayesian decision theory, but the assigned Chapter 3 section explains prior, likelihood, posterior, and conditional uncertainty without developing loss functions or utility-based action choice.",
+      "suggested_repair": "Either bind the thread to a source unit that actually discusses Bayesian decision theory, or narrow the claim to the chapter's supported point that posterior inference remains conditional on prior and likelihood."
+    },
+    {
+      "kind": "thread",
+      "id": "B15",
+      "path": "threads/Bayesian Decisions Can Integrate Uncertainty and Consequence.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The posterior-to-expected-utility chain is coherent textbook reasoning, but neither move is reconstructed from a source-specific decision example in the assigned unit.",
+      "suggested_repair": "Add a concrete source decision with actions, uncertain states, and unequal consequences, then show how posterior weights and the stated objective jointly rank those actions."
+    },
+    {
+      "kind": "thread",
+      "id": "B15",
+      "path": "threads/Bayesian Decisions Can Integrate Uncertainty and Consequence.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The purported historical anchor says the chapter connects probability calculations to practical choices, but the normalized 'Bayes theorem with more detail' section contains no loss, utility, expected-consequence, or action-selection treatment supporting this decoder's central content.",
+      "suggested_repair": "Remove this decoder unless a genuine source passage can be bound to it; if such a passage exists elsewhere, replace all three generic Chapter 3 references with exact locators and explain the decision case's evidentiary role."
+    },
+    {
+      "kind": "thread",
+      "id": "B15",
+      "path": "threads/Bayesian Decisions Can Integrate Uncertainty and Consequence.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The contestability of utilities is material, but it is presented as a generic normative caveat rather than counterpressure developed by this book's Chapter 3 discussion.",
+      "suggested_repair": "Ground the qualification in a source-specific dispute about decision values or replace it with a Chapter 3 limitation actually discussed, such as the sensitivity and historical difficulty of prior specification."
+    },
+    {
+      "kind": "thread",
+      "id": "B15",
+      "path": "threads/Bayesian Decisions Can Integrate Uncertainty and Consequence.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "Requiring every recommendation to report an objective and cost of error follows from generic decision theory, not from the source material currently bound to this note.",
+      "suggested_repair": "After repairing the source binding, derive an action consequence from the actual case; otherwise restate the consequence around reporting the prior, likelihood, posterior, and sensitivity supported by Chapter 3."
+    },
+    {
+      "kind": "thread",
+      "id": "B25",
+      "path": "threads/Artificial Systems Can Implement Multiple Statistical Strategies.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "All three moves repeat the liver/heart-diagnosis quotation, which establishes a Bayesian implementation but does not itself establish frequentist or hybrid strategy selection by task and failure mode.",
+      "suggested_repair": "Use Chapter 7's frequentist bootstrap example and its frequentist reinterpretation of Bayesian networks as separate anchors, then compare their distinct implemented roles with the diagnosis case."
+    },
+    {
+      "kind": "thread",
+      "id": "B25",
+      "path": "threads/Artificial Systems Can Implement Multiple Statistical Strategies.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The normalized chapter contains evidence for multiple strategies, but the rendered note binds only the Bayesian diagnosis sentence and leaves the frequentist and cross-paradigm evidence unused.",
+      "suggested_repair": "Add exact source bindings for the bootstrap as a frequentist machine and for Gillies's classical interpretation of Bayesian networks, explaining what each establishes about strategy plurality."
+    },
+    {
+      "kind": "thread",
+      "id": "B25",
+      "path": "threads/Artificial Systems Can Implement Multiple Statistical Strategies.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Implementation constraints and approximation error form a real boundary, but this one-sentence qualification is generic and not tied to any of Chapter 7's concrete computational limits.",
+      "suggested_repair": "Tie the boundary to the chapter's named scalability problem for Bayesian nonparametric posterior inference or to a documented constraint of the diagnosis systems."
+    },
+    {
+      "kind": "thread",
+      "id": "B27",
+      "path": "threads/Computation Increases Both Power and Model Risk.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The chapter supports richer models and a serious posterior-inference scalability limit, but the claim adds hidden assumptions, data problems, and overfitting without a bound source example showing that these risks became harder to notice.",
+      "suggested_repair": "Narrow the claim to the documented trade-off between model growth and inference scalability, or add exact Chapter 7 evidence for data-quality and overfitting risk."
+    },
+    {
+      "kind": "thread",
+      "id": "B27",
+      "path": "threads/Computation Increases Both Power and Model Risk.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Only the first move follows from the quoted Bayesian-nonparametric case; the later moves about accidental patterns, held-out evaluation, and sensitivity analysis are generic best practices not derived from that case.",
+      "suggested_repair": "Make the mechanism trace model growth to the source's slow posterior algorithms and stochastic variational response, then derive a bounded operational implication about scalability and approximation."
+    },
+    {
+      "kind": "thread",
+      "id": "B27",
+      "path": "threads/Computation Increases Both Power and Model Risk.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The single repeated quotation proves poor scalability and slow inference on massive data, but it does not ground the note's claims about polished spurious output, data-quality failures, or overfitting.",
+      "suggested_repair": "Constrain the decoder to what the quotation and surrounding passage establish, including growing model complexity, slow posterior inference, and the proposed stochastic-optimization response."
+    },
+    {
+      "kind": "thread",
+      "id": "B27",
+      "path": "threads/Computation Increases Both Power and Model Risk.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The claim that computation enables simulation, diagnostics, and robustness checks is plausible but generic and is not connected to the source's variational-inference case.",
+      "suggested_repair": "Use the chapter's efficient variational-inference strategy as the specific counterpressure, while noting the approximation trade-off if the source supports it."
+    },
+    {
+      "kind": "thread",
+      "id": "B27",
+      "path": "threads/Computation Increases Both Power and Model Risk.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The recommendation for model checking and data-quality controls is broadly sound, but it does not follow specifically from the source's computational-scalability evidence.",
+      "suggested_repair": "Derive a source-specific consequence: report how model size changes inference cost, identify the approximation used to scale posterior inference, and verify that the scaled method retains the needed inferential quality."
+    },
+    {
+      "kind": "thread",
+      "id": "B28",
+      "path": "threads/Graphs Make Causal Assumptions Inspectable.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The repeated rendered quotation only lists graphical models among four underused causal tools; the normalized unit later gives the four explanatory benefits that actually support the mechanism, but those are not surfaced in this note.",
+      "suggested_repair": "Quote or paraphrase the source's modular representation, explicit dependency encoding, method-construction, and efficient-inference reasons, mapping them directly to the note's paths and adjustment claims."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "association",
+      "name": "Association",
+      "path": "concepts/Association.md",
+      "note_sha256": "e60d157c16ddd93f1197c8fcb02d31e39d09fb96b61c926d1b16750edd46c2dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines association as observed dependence in a joint distribution and explicitly keeps confounding, selection, reverse direction, and shared causes open."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the book's transition from pattern summary to asking which mechanisms remain stable under change or intervention."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the book's epidemiology, artificial pattern-finding, and concluding static-distribution-versus-mechanism discussions across source units 008–010."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes association in both directions from causation and from the causal assumptions needed to choose a confounding adjustment."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the observational starting point required by the causal branch and links it to the intervention-effects thread."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bayesian-updating",
+      "name": "Bayesian Updating",
+      "path": "concepts/Bayesian Updating.md",
+      "note_sha256": "f02cf7664f6df9a2d2d35a84b915b110f9c7f03c70e4b2b39741e977cb71a32d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the update as prior and likelihood producing a posterior, matching the Laplace/Bayes formulation in Chapter 3."},
+        {"dimension": "operation", "score": 2, "rationale": "Gives the ordered reweighting process and states that it cannot choose or validate its own prior and likelihood."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Anchors the mechanism in Laplace's conditional formula and the later Bayesian–frequentist dispute over what an update guarantees."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates updating from likelihood scoring and from repeated-sampling calibration, the book's central school distinction."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the operation decoded by the Bayesian major thread and its prior, likelihood, and posterior children."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "causal-assumption",
+      "name": "Causal Assumption",
+      "path": "concepts/Causal Assumption.md",
+      "note_sha256": "2bf802a5e4d9058abcbd9f191122c1681d0f9f1e5806e540640873d2dd2dbffc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a causal assumption through mechanism, intervention, and invariance—the extra content Chapter 8 says distributions cannot supply."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how design, experiment, domain knowledge, and structure restrict observationally compatible mechanisms to license a causal query."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Binds the concept to epidemiology's multicausal turn and the conclusion's explicit claim that confounding correction requires prior causal judgment."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes causal assumptions from observed association and from mere statistical model fit, with material misuse cases."},
+        {"dimension": "book_role", "score": 2, "rationale": "Provides the necessary condition for the book's invariance, counterfactual, graphical-model, and intervention arguments."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "confidence-interval",
+      "name": "Confidence Interval",
+      "path": "concepts/Confidence Interval.md",
+      "note_sha256": "03db3ed17ff086dbf58a55dd7cc09cc1a7840d1bc8ae1e414960168258c4e10b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the interval through a repeatable construction's coverage of a fixed parameter, not a post-data parameter probability."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a sampling model and coverage criterion generate a family of intervals whose long-run behavior is evaluated."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Neyman's confidence-limit construction and its emphasis on functions selected for repeated-use properties."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates confidence from credible intervals and from binary hypothesis-test decisions, including the familiar 95-percent misreading."},
+        {"dimension": "book_role", "score": 2, "rationale": "Provides the concrete interval case through which the frequentist branch decodes procedure calibration."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "counterfactual",
+      "name": "Counterfactual",
+      "path": "concepts/Counterfactual.md",
+      "note_sha256": "49e3e0fb2a5d5e9ece4afadbaa579b9f252c06d6d4fa6e8fa7d831341b032be4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the unobserved outcome for the same unit or system under an alternative condition, matching the conclusion's attribution questions."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how the alternative defines an intervention target and forces design or structural assumptions to identify it."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the book's attribution/susceptibility examples and epidemiology's move beyond observed co-occurrence to multiple causes."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a same-unit alternative from observed group differences and separates intervention effects from forecasts under stable associations."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the missing comparison needed by the book's intervention and causal-meaning threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "graphical-model",
+      "name": "Graphical Model",
+      "path": "concepts/Graphical Model.md",
+      "note_sha256": "87a395bbfa14a59f3b741ff58dabed92eebb89e0d5189e1d3ab41aa48ac05ed8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines nodes and links as dependency representations and conditions causal direction on the semantics assigned to the graph."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how paths expose transmission, blocking, confounding, adjustment, intervention, and transport commitments in the book's causal turn."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The conclusion places graphs with structural equations and counterfactuals, and its normalized note names modular theory representation and explicit dependency encoding."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes causal structure from decorative correlation diagrams and makes clear that drawing or fitting a graph does not prove its arrows."},
+        {"dimension": "book_role", "score": 2, "rationale": "Gives the causal branch an inspectable representation for the assumptions association alone cannot supply."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "hypothesis-test",
+      "name": "Hypothesis Test",
+      "path": "concepts/Hypothesis Test.md",
+      "note_sha256": "a2540528faf8fe0bafb21067457af88ce1969a7dfa49433e372e2c0d9765e963",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a model-based discrepancy and decision procedure valued for operating properties rather than as a truth machine."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the mapping from hypotheses and sampling assumptions to a statistic or rejection rule with repeated-use error control."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the Neyman–Pearson response and the coevolution chapter's insistence that tests answer bounded decision and error-control problems."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates test output from posterior hypothesis probability, causal explanation, effect size, and final scientific verdict."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the test mechanism used by the frequentist calibration and repeated-error-control threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "likelihood",
+      "name": "Likelihood",
+      "path": "concepts/Likelihood.md",
+      "note_sha256": "c6c23a820bfe83d5b84e1de6f1ad6ca344367cb7dcb30bf3ade6abd31763419c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the observed-data probability model as a function of candidate hypotheses, matching Laplace's event-given-cause term."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains relative weighting of candidate explanations and its distinct use with priors in Bayesian work or in frequentist estimation/testing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Grounds the concept in Laplace's mutually exclusive candidate causes and the conditional relation used in the book's Bayes formula."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates likelihood from raw data and from a normalized posterior distribution over hypotheses."},
+        {"dimension": "book_role", "score": 2, "rationale": "Provides the observation-to-theory bridge needed by the Bayes-rule and Bayesian-updating threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "methodological-pluralism",
+      "name": "Methodological Pluralism",
+      "path": "concepts/Methodological Pluralism.md",
+      "note_sha256": "f8eed68adcfc811247b7a052fdbaffa55b81cc85da497767f163d15fe06ffa93",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines disciplined, goal-sensitive complementarity while preserving accuracy, coherence, explicit assumptions, and non-interchangeability."},
+        {"dimension": "operation", "score": 2, "rationale": "Matches description, prediction, calibration, decision, or intervention targets to procedures and assumptions rather than to school identity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Synthesizes the book's practical mixture, concluding archipelago, natural-statistics prehistory, diverse institutional jobs, and computational division of labor."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Explicitly rejects both anything-goes mixing and single-school supremacy, with concrete incoherence and opportunism failure modes."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the conclusion's organizing stance for integrating Bayesian, frequentist, causal, historical, and computational branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "model-assumption",
+      "name": "Model Assumption",
+      "path": "concepts/Model Assumption.md",
+      "note_sha256": "3459f760e63a0e3f53aedc7ac20f08e2130d5177c8f9511f2061ace4fb8f6a62",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines assumptions across likelihoods, samples, graphs, priors, and invariance as inferential content rather than boilerplate."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how assumptions authorize conditioning, calibration, and transport only within their stated data-generating or target scope."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Provides source-specific cases from every substantive unit, including the balanced coin, Bayesian inputs, insurance classes, multicausality, computation, and confounding."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates assumptions from observations and computational power, and distinguishes data compatibility from causal or transport validation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Carries the book-wide claim that statistical maturity requires reading every output through its conditions."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "natural-statistics",
+      "name": "Natural Statistics",
+      "path": "concepts/Natural Statistics.md",
+      "note_sha256": "dbc65e7beae712f6422c947f5e98e8de4ff256e0d078854fd56c1e6f70182009",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines evolved or developmental sensitivity to quantity, noisy cues, regularity, and consequence while leaving the internal algorithm open."},
+        {"dimension": "operation", "score": 2, "rationale": "Uses the concept to move the school dispute into cognition and ecology and to test literal versus instrumental readings of probabilistic behavior."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Grounds the concept in the opening noisy-cue action problem and Chapter 7's comparison with artificial statistical systems."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates adaptive behavior from formal Bayesian/frequentist algorithms and from culturally learned numerical symbolism."},
+        {"dimension": "book_role", "score": 2, "rationale": "Provides the cognitive base for the book's warning against assigning natural minds to one formal statistical school."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "posterior",
+      "name": "Posterior",
+      "path": "concepts/Posterior.md",
+      "note_sha256": "e206ccb8ffde8c368c257d3bb403551e8800c5a33a9b87ba46777a15dd16d24d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the updated distribution after Bayes' rule and makes its dependence on the stated prior, data, and model explicit."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how combined prior and likelihood information carries into prediction, comparison, or decision without certifying model adequacy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the Bayes–Price–Laplace movement from observations to a bounded conditional judgment and the source's explicit posterior term."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates posterior from prior and distinguishes posterior intervals from frequentist confidence procedures."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the result returned by the Bayesian update and consumed by the book's downstream Bayesian applications."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "prior",
+      "name": "Prior",
+      "path": "concepts/Prior.md",
+      "note_sha256": "1bcf137828b1e5a7a98a3fe56f014cb8b59692f3b5ebab4919d1fd17d6b15311",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines pre-current-data uncertainty over hypotheses or parameters and allows previous evidence, symmetry, or convention as sources."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how likelihood reallocates initial weights and why exposing them enables sensitivity analysis."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Grounds the concept in Bayes and Price's antecedent-uncertainty problem and Laplace's principle-of-indifference difficulty."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates prior from posterior and from arbitrary personal preference while retaining the prior's contestability."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the starting commitment of the Bayesian branch inspectable before the likelihood changes it."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "probability",
+      "name": "Probability",
+      "path": "concepts/Probability.md",
+      "note_sha256": "1aebec7a2ae45462a875dbd37327ac942a29bd68080b6829daa2946eb5f6c775",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines numerical uncertainty through the book's competing frequency, belief, and model-relative chance interpretations."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the shared vocabulary's different Bayesian conditioning, frequentist calibration, and causal-invariance jobs."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses four material recurrences: natural statistics, the history from dice and luck, paradigm conflict, and the causal boundary of joint distributions."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates probability from observed frequency and from causal explanation, naming the additional information each neighbor requires."},
+        {"dimension": "book_role", "score": 2, "rationale": "Provides the contested common language required to understand both schools and the concluding pluralist constraints."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "repeated-sampling-property",
+      "name": "Repeated-Sampling Property",
+      "path": "concepts/Repeated-Sampling Property.md",
+      "note_sha256": "451533f169c253a5214f7294e68e52e59d9a2c8a9e887fe4d7e1a9feb341597a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines error, coverage, consistency, and power as long-run features of procedures under model-governed repetitions."},
+        {"dimension": "operation", "score": 2, "rationale": "Moves evaluation from one realized hypothesis to the rule's behavior across a specified reference class of samples."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the book's repeated coin-toss series and the coevolution chapter's practical case for procedural calibration."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates procedure performance from posterior belief and from an empirical description of the one observed dataset."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the defining guarantee for the frequentist major thread, its test thread, and its confidence thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B25",
+      "name": "Artificial Systems Can Implement Multiple Statistical Strategies",
+      "path": "threads/Artificial Systems Can Implement Multiple Statistical Strategies.md",
+      "note_sha256": "2fcba4ae0a05e1e5a0f9ce6b69be3cfb068ceb87efbca301d5de2ca4978ab262",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Chapter 7 contains Bayesian diagnosis, a frequentist bootstrap, automated Bayesian methods, and a classical interpretation of Bayesian networks, supporting strategy plurality."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The rendered chain repeats only the Bayesian diagnosis sentence and does not decode the chapter's distinct frequentist or cross-paradigm mechanisms."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The source unit supports several strategies, but the note binds only liver and congenital-heart diagnosis and leaves the other relevant passages unanchored."},
+        {"dimension": "qualification", "score": 1, "rationale": "Implementation cost and approximation error are material but are not connected to Chapter 7's named scalability case."},
+        {"dimension": "consequence", "score": 2, "rationale": "Assessing engineered inference by use and design rather than school purity matches the chapter's Gillies/Pearl discussion of translatable statistical interpretations."},
+        {"dimension": "connections", "score": 2, "rationale": "The parent, Model Assumption, and Methodological Pluralism links each have explicit application, prerequisite, or elaboration roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B22",
+      "name": "Association Does Not Identify Intervention Effects",
+      "path": "threads/Association Does Not Identify Intervention Effects.md",
+      "note_sha256": "732a20c4811e4bbe294342738cb9d12805000d87ef6307dfc49711e74ab48dc3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the conclusion's explicit distinction between an observed joint distribution and what active change would produce."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from causal scientific questions through observationally compatible rival stories to the need for a defended intervention bridge."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The health/social/behavioral-science quotation is exact, and the surrounding source directly discusses mechanisms, confounding, distributions, and causal assumptions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves association's role in motivating hypotheses and its use with strong designs or background knowledge."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifically requires the reader to expose the assumptions or interventions carrying a correlation into a causal claim."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains why the parent frames the limit, Association defines the observed relation, and Causal Assumption supplies the missing bridge."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B12",
+      "name": "Bayes' Rule Conditions a Hypothesis on Data",
+      "path": "threads/Bayes' Rule Conditions a Hypothesis on Data.md",
+      "note_sha256": "0761a88b99d008296ad18975184858f8a62bfc01e6dafcfc5e03bf768c5ea840",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the exact posterior equation and identifies the job of the prior, likelihood, and normalizing evidence term."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains reversal of conditioning and why relative evidential support remains inside the stated hypothesis space and model."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Laplace's mutually exclusive and exhaustive candidate-cause formulation and the book's displayed modern Bayes rule."},
+        {"dimension": "qualification", "score": 2, "rationale": "Precisely limits the identity's ability to repair omitted alternatives, poor priors, or bad likelihoods."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires reporting every term, comparison set, and sensitivity needed to decode a posterior."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns formal-mechanism, prior-input, likelihood-input, and posterior-output roles to the connected notes."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B15",
+      "name": "Bayesian Decisions Can Integrate Uncertainty and Consequence",
+      "path": "threads/Bayesian Decisions Can Integrate Uncertainty and Consequence.md",
+      "note_sha256": "29a477615c9c7c90e8c383d0a027011ff10720a3510b9f832f11e55706952cc3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The loss/utility claim is coherent Bayesian decision theory, but the assigned Chapter 3 source develops conditional updating rather than this decision machinery."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Posterior weighting of action consequences is explained generically, without a source-specific action, state, payoff, or error case from the book."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The normalized 'Bayes theorem with more detail' section contains prior, likelihood, posterior, and conditional uncertainty but no loss, utility, or expected-action treatment."},
+        {"dimension": "qualification", "score": 1, "rationale": "Contested utilities are a real limit, but the note does not ground that counterpressure in this book's Chapter 3 discussion."},
+        {"dimension": "consequence", "score": 1, "rationale": "Reporting an objective and cost of error follows generic decision theory rather than a decision case actually decoded from the assigned source."},
+        {"dimension": "connections", "score": 2, "rationale": "The parent update, posterior input, model-assumption qualification, and pluralist application links are semantically clear despite the source-binding failure."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B03",
+      "name": "Bayesian Inference Updates Belief with Evidence",
+      "path": "threads/Bayesian Inference Updates Belief with Evidence.md",
+      "note_sha256": "700cb4228a4c0f5f5f69fded68d30068455da99617b8069e1678af4f7be34f07",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Gives the book's Bayesian answer as prior plus likelihood yielding a posterior conditional on observed data."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Reconstructs inverse probability, likelihood reweighting, and the inference from visible inputs to a conditional posterior."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Laplace's causes-to-events formulation and the source's explicit prior/likelihood/posterior explanation provide a concrete Chapter 3 anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names omitted alternatives, poor priors, and implausible data-generation models as precise limits on posterior force."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires prior, likelihood, and sensitivity disclosure so a reader can separate data-driven change from retained assumptions."},
+        {"dimension": "connections", "score": 2, "rationale": "Links interpretation, formal rule, prior, likelihood, and decision application with distinct prerequisite, evidence, elaboration, and application roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B23",
+      "name": "Causal Questions Depend on Invariance Across Change",
+      "path": "threads/Causal Questions Depend on Invariance Across Change.md",
+      "note_sha256": "c2871314f61703cf17f703f037c777d33487df41f3744e14922c682cfa4b0708",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Tracks the source's definition of causal relations as identified relationships that remain invariant when external conditions change."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from mechanisms under change through invariance as a transport test to the limit of fixed-sample prediction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The repeated quotation is exact and sits in a source paragraph explicitly contrasting static distributions with changing-condition mechanisms."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that invariance may be partial, context-dependent, and difficult to establish rather than treating it as automatic."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs evaluation to the specific intervention or context change for which transport is claimed."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the multicausal parent, causal-assumption prerequisite, and counterfactual application by explicit functional roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B27",
+      "name": "Computation Increases Both Power and Model Risk",
+      "path": "threads/Computation Increases Both Power and Model Risk.md",
+      "note_sha256": "049cce57fa361a1bec333d8c77cb135b48385ab03c5d60caa106b12f4865c66a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Chapter 7 supports richer models and slow large-scale posterior inference, but not the full hidden-assumption, data-failure, and overfitting claim."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The first scaling move is anchored, while accidental-pattern risk and held-out/sensitivity prescriptions are not derived from the Bayesian-nonparametric case."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The exact quote establishes poor scalability on massive data but not polished spurious output, overfitting, or generic data-quality failure."},
+        {"dimension": "qualification", "score": 1, "rationale": "Simulation, diagnostics, and robustness checks are generic counterpressure rather than the source's concrete stochastic-variational response."},
+        {"dimension": "consequence", "score": 1, "rationale": "Model checking and data-quality controls are sensible but do not specifically decode what follows from the source's scalability evidence."},
+        {"dimension": "connections", "score": 2, "rationale": "The parent, Model Assumption, and Association links clearly function as qualification, prerequisite, and counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B07",
+      "name": "Computing Changes Which Statistical Questions Can Be Asked",
+      "path": "threads/Computing Changes Which Statistical Questions Can Be Asked.md",
+      "note_sha256": "0d4da7822d2d8ed9e0bff8eb0f2d341c1271d00083e874234dd29d6a8abb2250",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Captures Chapter 7's account of computers expanding models, data analysis, simulation, AI, and statistical practice while shaping available representations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains feasible scale, newly observable features, and the inference that expanded capability does not establish explanatory monopoly."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses computerized medical diagnosis and binds the moves to the chapter's AI, software, inference-procedure, and Big Data discussions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves the genuine structural discoveries and formerly impossible analyses enabled by computation while limiting monopoly claims."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires inspection of both the newly enabled inquiry and the representation through which the tool defines its problem."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the root relation and the cognitive-theory, artificial-strategy, and model-risk children as elaborations, applications, and qualifications."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B17",
+      "name": "Confidence Procedures Express Long-Run Coverage",
+      "path": "threads/Confidence Procedures Express Long-Run Coverage.md",
+      "note_sha256": "ca67fd9e0eb66cc21483b9784892d0cb19304408eff930f3dfd4eed8f73dbd83",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely assigns the confidence probability to repeated interval construction rather than to the fixed target in the observed interval."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Neyman's data functions through repeated coverage to the prohibition on reversing the post-data probability statement."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Neyman's exact f(X)/g(X) construction passage and explains what it proves about the repeatable rule."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that credible and confidence intervals may coincide numerically while preserving their different interpretations."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires reports to identify whether interval uncertainty comes from coverage or a posterior distribution."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the frequentist parent to the confidence concept and repeated-sampling evidence with explicit roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B29",
+      "name": "Counterfactuals Clarify the Meaning of Cause",
+      "path": "threads/Counterfactuals Clarify the Meaning of Cause.md",
+      "note_sha256": "f60c1ef5cd0ce9c349d6378332295d5838c9776926426f662213a465ad0d1077",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the unobserved feasible-alternative comparison needed by the source's attribution and susceptibility questions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the missing alternative through design/structural assumptions to specifying the intervention before estimation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the exact call for probabilistic counterfactual analysis and explains its role in the book's hard causal questions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Directly limits identification because counterfactual outcomes are unobserved and require design, assumptions, or models."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires the intervention, comparison state, and identifying assumptions before causal interpretation."},
+        {"dimension": "connections", "score": 2, "rationale": "Links disciplined pluralism, the counterfactual target, and the causal assumptions needed for estimation by clear roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B04",
+      "name": "Frequentist Inference Calibrates Procedures",
+      "path": "threads/Frequentist Inference Calibrates Procedures.md",
+      "note_sha256": "5b3159c2c8afb603b826621ff247ff1bfa72fc8448c836c277e98f73641f95e8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's frequentist answer as evaluating procedures over repeated samples under specified assumptions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Reconstructs model-indexed procedures, pre-result calibration, and the boundary between procedural guarantees and post-data belief."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the chapter's Neyman–Pearson null/alternative and Type I/II error design as the concrete calibration case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits calibration's ability to answer one-time decisions or incorporate all prior information without denying its scoped guarantee."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires sampling model, procedure, error/coverage property, and prohibited interpretation in every reported result."},
+        {"dimension": "connections", "score": 2, "rationale": "Differentiates test and confidence elaborations, the belief-assignment qualification, and the Bayesian counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B18",
+      "name": "Frequentist Methods Separate Estimation from Belief Assignment",
+      "path": "threads/Frequentist Methods Separate Estimation from Belief Assignment.md",
+      "note_sha256": "f5ec29e59202d888a5c3f6b4d911627d870dc149b2d9166b9ab9780174d03f17",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Accurately states Neyman's separation of fixed-parameter estimation and action guidance from personal probability assignment."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from inductive behavior through procedure-level randomness to the boundary between precision and posterior confidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact 'not to extract beliefs' quotation directly anchors the thread's interpretive distinction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges subjective modeling choices inside frequentist analysis despite the absence of explicit priors."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs the reader to choose an uncertainty interpretation based on procedure performance versus prior-informed belief."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the parent qualification and the repeated-sampling and confidence-interval dependencies."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B28",
+      "name": "Graphs Make Causal Assumptions Inspectable",
+      "path": "threads/Graphs Make Causal Assumptions Inspectable.md",
+      "note_sha256": "7cb6421d04f43486b8c7865b036f0b12baee70c0159cafc9d2bdbdf2a975e488",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the conclusion's use of graphical models to represent dependencies and causal pathways before adjustment or intervention reasoning."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from graphs in Pearl's toolkit through explicit path/confounder structure to drawing assumptions before associational estimation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact toolkit quotation is supplemented in the normalized unit by the source's explicit dependency-encoding and method-construction reasons."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that observational data cannot always identify a graph and that a graph can encode wrong assumptions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires representing and challenging causal structure before choosing an adjustment set or intervention estimator."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects pluralist application, graphical representation, and causal-assumption justification with distinct roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B21",
+      "name": "Hybrid Work Requires Clear Targets",
+      "path": "threads/Hybrid Work Requires Clear Targets.md",
+      "note_sha256": "7ba5dd309fd88839e59f9f8334c1e33f01a5f8bf01f35bec288d7397663bc081",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes complementarity conditional on separate analytic purposes rather than rhetorical blending of Bayesian and frequentist labels."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses source joint-use cases, role separation between learning and calibration, and traceable hybrid interpretation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact design/preposterior quotation grounds the chapter's named practical overlap between frequentist planning and Bayesian analysis."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names incompatible probability meanings and double use of evidence as concrete ways a hybrid can become incoherent."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires documenting each method's question and divergence conditions in every mixed workflow."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains historical application, pluralist prerequisite, and the bounded Bayesian-updating role."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B20",
+      "name": "Institutional Practice Can Outlast Philosophical Agreement",
+      "path": "threads/Institutional Practice Can Outlast Philosophical Agreement.md",
+      "note_sha256": "138a5079ab3a2f19bb79b97995e08df6e0b8ca943c8e18d8a3fd102eec1f95bf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how shared methods can stabilize communication and review while deeper statistical interpretations remain contested."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from institutional adoption through coordination costs to the inference that widespread use is not technical proof."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "CIBA-GEIGY's documented pragmatic Bayesian shift provides a concrete organization, motivation, and method change."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves conventions' positive role in transparency and comparability rather than reducing them only to entrenchment."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires evaluating practice as both coordination and a problem-specific method with assumptions."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the historical evidence role, pluralist counterpoint, and testing-convention application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B14",
+      "name": "Likelihood Connects Theory to Observation",
+      "path": "threads/Likelihood Connects Theory to Observation.md",
+      "note_sha256": "7ebf7a043ab59f59315ccb7d6d417708c73bab4a43f0748b8598bc9d11660b3e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines likelihood in the same hypothesis-to-observation direction as the book's P(B|A) term."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates likelihood from posterior and explains why data rank theories only through an explicit observation model."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Laplace's birth-record comparison and the source's inverse-probability formula to make the generative bridge concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits likelihood to comparisons within a specified frame and acknowledges multiple models can fit the same data."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes model checking, alternative likelihoods, and measurement-theory links part of evidential interpretation."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns evidence, formal prerequisite, posterior elaboration, and model-assumption qualification roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B19",
+      "name": "Method Disputes Reflect Different Goals",
+      "path": "threads/Method Disputes Reflect Different Goals.md",
+      "note_sha256": "6491e58ffe6e84bc5833db0100ceede77955fdd5d3e6ce003be3aae2964e38c4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains the coevolution chapter's disputes through competing aims such as background-informed learning, error control, decision, description, and objectivity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from philosophical standards through method-specific virtues to naming the target before comparing schools."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact quotation that every expert debate rests on a prior philosophical view directly anchors the mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes genuine logical incompatibilities rather than reducing every disagreement to preference or professional purpose."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires identifying the inferential purpose before ranking methods or interpreting divergent outputs."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the historical parent, pluralist framework, and repeated-sampling goal as distinct roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B06",
+      "name": "Multicausal Questions Exceed Simple Statistical Association",
+      "path": "threads/Multicausal Questions Exceed Simple Statistical Association.md",
+      "note_sha256": "8642edfe067cd763b12052fa436b76932d710742d6748731d133a72678dfbd76",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the epidemiology chapter's shift from useful regularities to interacting causes and changing contexts."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from observationally compatible stories through context-dependent pathways to the distinction between prediction and explanation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses epidemiology's documented transition from monocausal models to webs, chains, confounding, and multiple-cause paradigms."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves association's roles in prediction, description, and decision support while limiting causal sufficiency."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires mechanisms, confounders, context changes, and counterfactuals before an intervention recommendation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the root qualification and the intervention, invariance, and layered-causality children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B24",
+      "name": "Multicausality Requires Layered Explanation",
+      "path": "threads/Multicausality Requires Layered Explanation.md",
+      "note_sha256": "2c2a04a03c5d4d8b08dada43ae24623a1a63dd156287a5ecd29e9aaa05e3c8c0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that medical and toxicological complexity requires interacting pathways and levels rather than a flat one-factor variable list."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the failure of monocausality through web/chain structure to explicit layered causal explanation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact source quotation names real medical/toxicological problems, multicausality, webs of causes, and chains of events."},
+        {"dimension": "qualification", "score": 2, "rationale": "Retains parsimony and identifiable structure as counterpressure against indiscriminately adding causes."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires pathway- and level-driven model building followed by a test of whether added structure improves explanation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the multicausal parent, causal-structure prerequisite, and model-complexity qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B26",
+      "name": "Natural Minds Need Not Belong to One Statistical School",
+      "path": "threads/Natural Minds Need Not Belong to One Statistical School.md",
+      "note_sha256": "c0465925c88e0b2649f8522af8c98670c21bfbb7b2b51296eb2c8ad6768dde0b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that model success underdetermines whether cognition literally instantiates one statistical philosophy."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from multiple interpretations of one representation through underdetermined fit to prediction-based comparison of cognitive descriptions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the exact Gillies passage showing Bayesian networks can be interpreted entirely within classical frequentist statistics."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows models to make distinctive, testable claims about perception and learning rather than dismissing formal cognitive models."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires separating empirical model success from the stronger ontology-of-mind claim."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its computational-parent qualification, natural-statistics prerequisite, and pluralist counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B01",
+      "name": "Numerical Reasoning Extends Limited Intuition",
+      "path": "threads/Numerical Reasoning Extends Limited Intuition.md",
+      "note_sha256": "7c45ee2082700190ba60840b71cf75f371cd07a46324f3e3d3b26c875991df4a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Chapter 1's movement from bounded human/animal quantity sensitivity to formal symbolic number systems."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Reconstructs narrow immediate recognition, embodied/linguistic stabilization, and formal statistics as an extension of uncertainty handling."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the book's base-five, base-ten, and base-twenty traditions to show the material and cultural history of abstraction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly prevents natural numeracy from settling belief, frequency, propensity, or another formal probability philosophy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires treating notation as an inspectable cognitive extension with assumptions and affordances."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the root dependency and the symbol, organism, and tool-shaped-theory children by role."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B10",
+      "name": "Organisms Can Act Under Uncertainty Without Formal Statistics",
+      "path": "threads/Organisms Can Act Under Uncertainty Without Formal Statistics.md",
+      "note_sha256": "21412c063695f53d7c7957c500fac82e3b21dd38265bc5b8434dcc2e2cd0d8db",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the opening chapter's evidence for noisy-cue and quantity-sensitive action before symbolic probability calculus."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects unavoidable perception/action uncertainty to the boundary between behavioral fit and literal algorithm implementation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses named animal numerosity, small-set recognition, approximate magnitude, and noisy nervous-system examples from Chapter 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Directly states that behavior underdetermines internal mechanism and that descriptive success does not prove literal formalism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires cognitive models to remain testable descriptions while implementation and philosophy stay open to evidence."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the evidence role for numerical extension, the tool-theory qualification, and the natural-statistics prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B08",
+      "name": "Pluralism Requires Causal and Statistical Discipline",
+      "path": "threads/Pluralism Requires Causal and Statistical Discipline.md",
+      "note_sha256": "fd7cee495368fce8df8cd23efe8dbb67ee4a78ae8a88fd7cbd8c475233179718",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the conclusion's refusal of one universal winner and matches methods to description, prediction, calibration, learning, decision, or intervention."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from different inferential objects through explicit assumptions to a disciplined division of methodological labor."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the final chapter's no-single-method conclusion and its explicit discussion of assumptions, causal mechanisms, and complementary techniques."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects combining incompatible targets, interpretations, or duplicate uses of evidence under a pluralist label."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires matching method to question and declaring guarantees, assumptions, and causal limits."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the root application, multicausal prerequisite, graphical application, and maturity elaboration with explicit roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B13",
+      "name": "Priors Make Background Commitments Visible",
+      "path": "threads/Priors Make Background Commitments Visible.md",
+      "note_sha256": "a2c8d2f18056f7b812034ea9445a04c179c3999ffb6f554db71575bb27c41dee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the Chapter 3 role of a prior as explicit pre-current-data uncertainty or structure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains how inquiry starts before the observation and how likelihood transforms rather than merely appends the prior."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Laplace's principle of insufficient reason to show why apparently even prior weights depend on the represented alternatives."},
+        {"dimension": "qualification", "score": 2, "rationale": "States the parameterization-, decision-, and context-dependence that prevents a universally neutral prior."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires explaining prior provenance, testing plausible alternatives, and separating prior from data information."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its update-parent elaboration, Bayes-rule prerequisite, and model-assumption qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B02",
+      "name": "Probability Needs an Interpretation",
+      "path": "threads/Probability Needs an Interpretation.md",
+      "note_sha256": "97eb54519638bf288c73f28cafd31d8dfe9e80d1f1a5d579370eb89940a87bad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's belief, long-run frequency, propensity, and model-relative alternatives for interpreting one probability number."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from historically diverse chance problems through interpretation-specific inferential targets to hidden disagreement under numerical agreement."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses dice across gaming, prediction, geometry, and deterministic speculation as the chapter's concrete path from chance to probability."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that foundationally distinct interpretations can yield similar procedures and numbers in some cases."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires every report to identify belief, repeated-sampling, propensity, or another stated probability target."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the root prerequisite and the Bayesian application versus frequentist counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B30",
+      "name": "Statistical Maturity Is Conditional and Critical",
+      "path": "threads/Statistical Maturity Is Conditional and Critical.md",
+      "note_sha256": "6a88a5c20895d36de491763eb73a9e22b32b8eee7aa9b82d73e6c9987f197a39",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Turns the book's closing anti-dogma stance into conditional pluralism under explicit goals and assumptions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from rejecting instrument dogma through visible conditions to preserving coherence, calibration, evidence, and causal standards."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact 'methodological pluralists' quotation and the surrounding conclusion directly support the note's synthesis."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly retains intellectual honesty, calibration, evidence, and coherence rather than making pluralism indiscriminate."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires choosing conditionally and stating what the resulting method does not establish."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its synthesis of the parent, pluralism prerequisite, and causal-assumption qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B05",
+      "name": "Statistical Schools Coevolved Through Practical Problems",
+      "path": "threads/Statistical Schools Coevolved Through Practical Problems.md",
+      "note_sha256": "d268d60a171b62985d6cb76b34295c2a39e9caa46d985fa4f1e0e588d63847e8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that the paradigms developed through scientific tasks, institutions, and standards as well as mathematics."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from institutional problem settings through differing virtues to history as an explanation of persistence, not a verdict."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the coevolution chapter's acidic debate, demarcation problems, motivations for school choice, and practical mixture."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances convenience, power, and pedagogy against conventions' capacity to improve transparency and comparability."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires method choice by question, evidence structure, and goal rather than institutional prestige."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the root history branch and the goals, institution, and hybrid-practice children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B11",
+      "name": "Statistical Tools Shape Cognitive Theories",
+      "path": "threads/Statistical Tools Shape Cognitive Theories.md",
+      "note_sha256": "01a5870424b8ceba07937c91249184c5f53c49f021a4c61c91be386412c6c27a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Chapter 7 documents probabilistic expert systems, but does not directly show the broader transition from tool availability to a default ontology of mind."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The two moves omit a source-specific mechanism connecting Pathfinder, MUNIN, or Bayesian networks to an altered cognitive theory."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The expert-system anchor is concrete, but the warning about exhaustive ontology is editorial and not bound to the chapter's explicit cross-interpretation passage."},
+        {"dimension": "qualification", "score": 1, "rationale": "The possibility that tool-shaped theories capture real regularities is material but remains generic rather than resolved by Chapter 7's Bayesian-network reinterpretation."},
+        {"dimension": "consequence", "score": 1, "rationale": "Evaluating predictions and omissions is generic advice and does not specify a reviewer action for the chapter's medical expert systems."},
+        {"dimension": "connections", "score": 2, "rationale": "The numerical-reasoning qualification, computing prerequisite, and model-assumption prerequisite are each explained in prose."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B00",
+      "name": "Statistics Is a Language for Uncertainty",
+      "path": "threads/Statistics Is a Language for Uncertainty.md",
+      "note_sha256": "88ca1c93b657d9b7be36d34103d4e1f7d0826ffd8a311c35e81d9118a1b4a4fa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's central answer that statistical numbers acquire meaning through chance, evidence, model, and learning assumptions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides four typed moves from representation and limited information through method dispute to conditional Bayesian and frequentist answers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's small-number, embodied counting, natural-statistics, ignorance-versus-world, and statistics-as-tool material for two concrete anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Materially counters relativism by preserving reliable formal guidance when goals and assumptions fit."},
+        {"dimension": "consequence", "score": 2, "rationale": "Converts the root into four book-specific diagnostic questions about probability target, model, purpose, and causal or decision commitments."},
+        {"dimension": "connections", "score": 2, "rationale": "Maps numerical, probability, Bayesian, frequentist, and pluralist branches as elaboration, prerequisite, counterpoint, and application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B09",
+      "name": "Symbols Make Quantity Portable",
+      "path": "threads/Symbols Make Quantity Portable.md",
+      "note_sha256": "cf8f97b289cc67ad0d0e52ba6e5d541eeb911bd0be561d2f40254212f8c2dc71",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how Chapter 1's symbols and counting conventions preserve, communicate, and transform quantities beyond immediate recognition."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from perceptual limits to reusable symbolic identities and the inferential significance of representational conventions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses decimal alongside surviving sexagesimal time and geometry to show cultural history inside modern notation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves common mathematical operation while noting that portability does not make one cultural notation uniquely natural."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires inspecting the convention that made formal objects and operations available."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its parent elaboration and probability-language and natural-statistics prerequisites."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "B16",
+      "name": "Tests Control Error Across Repetition",
+      "path": "threads/Tests Control Error Across Repetition.md",
+      "note_sha256": "ebc4060bcc3a5dc8745ec3e2d9de40eee83b58f6c1d9e12e2b5b785528761ac5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the frequentist test guarantee as decision-rule error behavior under a null and repeated samples."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from tests as judgment aids through rule-level calibration to interpretation through null, sampling plan, stopping rule, and error criterion."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact Neyman–Pearson passage says tests give no final verdict and help a worker form a decision."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits error control by sampling-model dependence and by its inability to ensure effect importance, causal truth, or every-case decisions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires null, decision rule, and error criterion instead of a direct truth probability for the hypothesis."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its calibration-parent elaboration, repeated-sampling prerequisite, and model-assumption qualification."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "devil-take-the-hindmost",
+  "generated_at": "2026-08-20T19:47:59Z",
+  "section_records_sha256": "b9b2835a7d20f45c630142438e9804169f9c54bc42dbc7bfc97f3afbaf0e9479",
+  "score_summary": {
+    "concepts": {"total": 15, "score2": 13, "below2": 2},
+    "threads": {"total": 33, "score2": 23, "below2": 10}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "forced-deleveraging",
+      "path": "concepts/Forced Deleveraging.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation at score 2: the 1929 and 1987 examples meet the central-concept floor, but the Japan example says falling values forced cross-shareholding sales; unit-015 instead describes a gradual decline, official efforts to prevent institutional selling, shrinking bank capital, and credit contraction.",
+      "suggested_repair": "Replace the Japan example with the source's documented bank-capital/credit-contraction mechanism, or use the unit-015 Russian-crisis margin-call unwind as the forced-sale example."
+    },
+    {
+      "kind": "concept",
+      "id": "margin-call",
+      "path": "concepts/Margin Call.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation at score 2: the 1929 example is sufficient for this supporting role, but the Japan example asserts collateral demands forced institutions to sell; unit-015 instead records reduced margin requirements and orders discouraging institutional sales.",
+      "suggested_repair": "Remove the Japan example or replace it with the explicit 1998 Russian-crisis margin calls and forced hedge-fund sales in unit-015."
+    },
+    {
+      "kind": "concept",
+      "id": "moral-hazard",
+      "path": "concepts/Moral Hazard.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Only the South Sea example directly grounds expected public protection. Cassel's gambler/speculator/banker epigram does not show expected loss absorption, and unit-015 does not present the claimed 'Greenspan put' sequence as an example.",
+      "suggested_repair": "Keep the South Sea example and replace the weak anchors with unit-015's explicit Japanese 'too big to fail' belief and Red Chips government-protection example."
+    },
+    {
+      "kind": "concept",
+      "id": "regulatory-cycle",
+      "path": "concepts/Regulatory Cycle.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Bubble Act is assigned to the post-crash reform phase, but unit-011 says it received assent on 9 June 1720 before the collapse, at the South Sea directors' urging, to suppress rival companies and sustain South Sea shares.",
+      "suggested_repair": "Recast the Bubble Act as boom-phase regulatory capture, and use the 1721 profit confiscation or the 1734 Barnard Act for the post-crash reform example."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Speculation Reallocates Risk Through Time and Across Participants.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The root meets the move count but not the root anchor standard: Cassel's epigram concerns changing social labels, while the second 'anchor' is the book's itinerary. Neither concretely demonstrates financing new activity and reallocating losses across participants and time.",
+      "suggested_repair": "Add two cross-era concrete cases that trace the claimed mechanism end to end, such as Law's credit/share loop and the LTCM counterparty rescue, and state which root move each case supports."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Liquidity Depends on the Willingness of Others to Hold Risk.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both moves repeat the stress-liquidity mechanism already decoded in T03; the note does not develop the promised distinct mechanism involving dealer capital, lender funding, or mandates.",
+      "suggested_repair": "Rebuild the moves around a documented funding-liquidity chain—creditor withdrawal, collateral or capital constraint, then market-liquidity loss—or merge the note with T03."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Liquidity Depends on the Willingness of Others to Hold Risk.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Black Monday supports disappearing bids and transactional liquidity, but the rendered explanation adds exhausted dealer capital, lender funding, and mandates without a source-specific case for those claims.",
+      "suggested_repair": "Anchor the funding claims in a documented lender or counterparty withdrawal case, or narrow the note to the no-bid market-liquidity evidence actually supplied by Black Monday."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Liquidity Depends on the Willingness of Others to Hold Risk.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The sole connection says this qualifies credit expansion, but the note never explains a credit-specific dependency and largely duplicates T03's relationship to speculative exit liquidity.",
+      "suggested_repair": "Explain how lender funding constrains the buyer pool introduced by T05, or move/merge the note under the liquidity branch it actually decodes."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Forced Sales Can Feed the Decline That Caused Them.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The sale-collateral-sale loop is coherent in the abstract, but the Japan-specific realization is not reconstructed; the second move about outside absorbers is generic and repeats the qualification.",
+      "suggested_repair": "Use a source episode with an explicit forced-sale cascade, such as 1929, portfolio insurance in 1987, or Russian-crisis margin calls in 1998, and type each causal step from trigger through feedback."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Forced Sales Can Feed the Decline That Caused Them.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Japan anchor says banks and corporations were forced to sell cross-shareholdings. Unit-015 instead describes a gradual market decline, official orders to stop institutional selling, shrinking bank capital, bad debts, and ensuing credit contraction—not the asserted sale cascade.",
+      "suggested_repair": "Replace the Japan anchor with a documented forced-liquidation case, or rewrite the note around Japan's bank-capital-to-credit-contraction loop without claiming forced cross-shareholding sales."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Forced Sales Can Feed the Decline That Caused Them.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The proposed interrupters—unencumbered buyers, lender support, and market-making obligations—are generic and not tested against the Japanese case; the source's actual counterpressure was official price support that prolonged rather than cleanly interrupted adjustment.",
+      "suggested_repair": "Ground the limit in the cited episode by explaining why Japan's price-support measures failed and prolonged clearing, or bind the current interrupters to another documented case."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Forced Sales Can Feed the Decline That Caused Them.md",
+      "dimension": "consequence",
+      "score": 0,
+      "concern": "The note concludes that this mechanism explains why the book's crashes are sharp rather than gradual, but unit-015 explicitly says Japan did not collapse with a sudden jolt and instead deflated gradually over years.",
+      "suggested_repair": "State a consequence consistent with the chosen evidence—prolonged banking impairment and credit contraction for Japan—or switch to a genuinely sharp forced-sale episode."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Belief in Rescue Encourages Risk Before the Rescue Exists.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves repeat the moral-hazard claim and add a rescue 'narrative' without showing how a specific prior intervention changed creditor discipline, leverage, or position size before the next crisis.",
+      "suggested_repair": "Reconstruct the explicit unit-015 chain: Japanese government-protection belief, reduced perceived market risk, larger exposure, and eventual bank ruin."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Belief in Rescue Encourages Risk Before the Rescue Exists.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The cited unit does not call a sequence of the 1987, Mexican, and Asian interventions a 'Greenspan put' or show that this belief caused the claimed larger pre-LTCM positions. The source's explicit moral-hazard examples are Japan, South Sea sponsorship, and Red Chips.",
+      "suggested_repair": "Replace the unsupported Greenspan-put anchor with the Japanese 'too big to fail' and Red Chips passages, or provide an exact source unit that contains the claimed intervention sequence and ex-ante behavior."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Belief in Rescue Encourages Risk Before the Rescue Exists.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "Saying intervention after falls can amplify the falls it prevents is an under-explained causal leap; the note establishes weaker future discipline, not that subsequent declines themselves become larger.",
+      "suggested_repair": "Name the supported consequence: protection beliefs weaken ex-ante discipline and enlarge exposures whose later losses can reach protected institutions or the public balance sheet."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Belief in Rescue Encourages Risk Before the Rescue Exists.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The note is assigned as an elaboration of innovation, but expected official rescue is a public-authority and moral-hazard mechanism; the rendered connection does not establish a logical dependency on innovation.",
+      "suggested_repair": "Move the thread under Public Authority Can Seed a Boom It Later Condemns or connect it directly to the moral-hazard/rescue branch, then explain the edge role."
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "path": "threads/Manipulation Exploits the Demand for Confirmation.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Two child roles are logical, but T20's opaque complex instruments are not an elaboration of deliberate manipulation; calling both an 'information problem' is too broad to establish the edge.",
+      "suggested_repair": "Move T20 under the model-risk or risk-transfer branch, or add source evidence that instrument opacity was deliberately engineered to manipulate buyers."
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "path": "threads/Insider Privilege Turns Public Enthusiasm Into Private Optionality.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second move labels losses borne by outside private buyers as 'socialized downside' and moral hazard. The South Sea evidence shows unequal private terms and loss transfer, not an expected public guarantor absorbing those buyers' losses.",
+      "suggested_repair": "Frame the inference as asymmetric access and transfer to later outside buyers; reserve moral hazard/socialized loss for evidence involving government or public balance-sheet protection."
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "path": "threads/Insider Privilege Turns Public Enthusiasm Into Private Optionality.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The claim that the book treats insider reform as central to the post-crash agenda is not demonstrated by the South Sea anchor and could apply generically to any insider-dealing case.",
+      "suggested_repair": "Tie the consequence to the documented Secret Committee, expulsions, imprisonment, and profit confiscation, explaining how unequal access shaped that response."
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "path": "threads/Fraud Often Rides on a Credible Opportunity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The anchor combines Bagehot's 'most credulous' line from unit-012 with 1920s fraud material in unit-013, but the record binds the composite anchor only to unit-013 and the rendered frontmatter lists only chapter index 13.",
+      "suggested_repair": "Split the Bagehot quotation and the 1920s fraud case into separately bound anchors, include both source units, and explain exactly how the later case instantiates Bagehot's proposition."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Complex Instruments Can Conceal Rather Than Disperse Risk.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Barings/Metallgesellschaft/Orange County/Sumitomo series shows opaque, concentrated derivative losses, but it does not establish that every case began as dispersed-looking exposure resolving at a few counterparties; that stronger dispersal-to-concentration argument is explicit for LTCM instead.",
+      "suggested_repair": "Use LTCM's claimed risk-dispersal role and concentrated bank exposure as the primary anchor, or narrow the claim to hidden concentrated losses inside the named institutions."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Complex Instruments Can Conceal Rather Than Disperse Risk.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The sole edge to manipulation rests only on a broad shared 'information problem'; opacity and model failure do not, without evidence of intent, elaborate deliberate market manipulation.",
+      "suggested_repair": "Reconnect the note to Market Models Are Useful Only Within Their Assumptions or Risk Is Shifted, Not Made to Disappear, with an explicit model-risk or transfer role."
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "path": "threads/Protecting Large Intermediaries Can Create Future Risk-Taking Incentives.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The LTCM passage grounds systemic rescue, preferential treatment, and concentrated counterparty exposure, but it does not supply evidence that later intermediaries increased risk because they observed that rescue.",
+      "suggested_repair": "Pair LTCM with unit-015's explicit pre-crisis Japanese 'too big to fail' behavior, or narrow the thread to the rescue's immediate loss-transfer and double-standard consequences."
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "path": "threads/Protecting Large Intermediaries Can Create Future Risk-Taking Incentives.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The 'rescue-plus-discipline' prescription is sensible but generic and is not derived from the LTCM evidence or the book's concrete closing proposals.",
+      "suggested_repair": "Bind the consequence to the author's actual proposals for leverage limits and improved derivatives information, explaining how each preserves crisis control while restoring discipline."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The history-as-diagnostic-toolkit claim is coherent editorial advice, but the note does not identify a passage where Chancellor states that this is the purpose or conclusion of his comparative history.",
+      "suggested_repair": "Reframe the claim around the Preface's stated social-history method and recurrent mechanisms, or support the diagnostic-toolkit formulation with an exact source passage."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves restate 'comparable, not predictive' without deriving it from the book's cases, limits of analogy, or the author's actual policy argument.",
+      "suggested_repair": "Build ordered moves from the Preface's cross-period social method, one demonstrated recurring mechanism, one material cross-period difference, and the bounded inference that comparison permits."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The anchor calls diagnostic comparison the book's closing argument, but unit-015 closes with substantive claims that speculation has become unhealthy and with proposals concerning leverage, derivatives information, capital controls, currencies, and regulation. It does not present the claimed diagnostic-only conclusion.",
+      "suggested_repair": "Replace the false closing-argument anchor with the Preface's actual account of comparative social history, and accurately represent the closing policy argument if the note retains a consequence."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification merely repeats that history is not a timing tool; it does not test the claim against a material limit such as changing institutions, instruments, policy regimes, or causal differences across episodes.",
+      "suggested_repair": "Name a source-specific disanalogy—such as OTC derivatives and global currency contagion versus earlier equity manias—and explain what cannot safely be transferred across periods."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "dimension": "consequence",
+      "score": 0,
+      "concern": "Calling diagnostic questioning the book's 'prescriptive close' contradicts the actual closing pages, which advance concrete judgments and policy proposals rather than stopping at questions.",
+      "suggested_repair": "State the consequence supported by the actual close—limits on leverage, better derivatives information, and continued tension between enterprise and restraint—or relocate a modest diagnostic consequence to the Preface method."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note is attached only as an application of the model-risk branch, although its claimed method ranges over credit, narrative, public authority, and loss transfer; the narrow parent edge is not explained.",
+      "suggested_repair": "Connect the methodological note to the root argument, or explain specifically how historical comparison counters backward-looking quantitative models without claiming it is the book's whole method."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "speculation",
+      "name": "Speculation",
+      "path": "concepts/Speculation.md",
+      "note_sha256": "5882a05b9a19724e31db16fd95c6afe9cfdcaa7de572aa7ee6e20a188a6ef559",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines speculation by the purpose of profiting from price change and distinguishes it from investment by horizon, income, and resale motive."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how later-buyer expectations, timing, market psychology, credit, and contracts turn divergent forecasts into scalable positions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Colebrooke's alum corner, Schwed and Keynes in the Preface, and the 1845 railway transition provide multiple source-bound applications."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates speculative motive from Risk Transfer's loss allocation and from Innovation Financing's narrower venture-capital function."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the activity decoded by T01 and shows how it powers the mania and innovation-financing branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "risk-transfer",
+      "name": "Risk Transfer",
+      "path": "concepts/Risk Transfer.md",
+      "note_sha256": "8f687ba758d19617a5e2abb55cf3f3b3c563cbdc00daad5bbdf5b4d3d17cb537",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines movement of exposure among contracts and balance sheets while preserving the underlying uncertainty and resource loss."},
+        {"dimension": "operation", "score": 2, "rationale": "Uses final-holder recognition and loss-bearing capacity to distinguish stabilizing transfers from leveraged or misunderstood fragility."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "South Sea insider exits, 1929 creditor transmission, S&L rescue, and Japan's banking contraction trace distinct transfer paths."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes who bears loss from Liquidity's tradability and Moral Hazard's behavioral response to expected transfer."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the root system claim to T02, crash transmission in T24, and rescue incentives in T28."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "liquidity",
+      "name": "Liquidity",
+      "path": "concepts/Liquidity.md",
+      "note_sha256": "25b0ffd3c8f3546edd06adf344ede397740d6ed50756849fecfae4ee8569011f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines meaningful-size trading without large price impact and includes the fragility created by assumed exit capacity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains liquidity as a confidence-dependent product of participants and dealers that can vanish when holders exit together."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Early tradable markets, ticker-era turnover, and the disappearance of liquidity in the 1987 crash supply source-specific contrasts."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates immediate tradability from loss ownership and from the compelled exits of Forced Deleveraging."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places liquidity in T03 and T07 and identifies its failure as a precondition of T23's contest for cash."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "credit-expansion",
+      "name": "Credit Expansion",
+      "path": "concepts/Credit Expansion.md",
+      "note_sha256": "8b185c14eb857afe30bc56d33563d313634770c57b35898180243cc4c2f1bbee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines enlarged purchasing power through lending or deferred payment and the obligations that distinguish it from price appreciation."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows easy terms widening participation, prices validating more lending, and falling collateral reversing the expansion."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1690s bills, Law's paper money, 1825 country-bank notes, and Drexel junk bonds establish recurrence across four units."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates aggregate borrowing supply from Collateral Feedback's loop and Leverage's position-level financing structure."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the financing engine of T05 and the substrate for its collateral and easy-terms children."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "leverage",
+      "name": "Leverage",
+      "path": "concepts/Leverage.md",
+      "note_sha256": "3f7ddc441571db0a465b32d66e858597609325f95d5e43d0ae678c54e323b037",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines borrowed or contingent control of exposure larger than committed capital and the fixed claims this creates."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains symmetric gain/loss amplification and how callable obligations translate price movement into balance-sheet pressure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Amsterdam stock loans, Law's bank, 1920s margin, and modern derivatives demonstrate the mechanism in distinct forms."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes a leveraged position from aggregate Credit Expansion and from the Margin Call that may trigger liquidation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes leverage the amplification mechanism for T09 and its margin, forced-sale, and derivative applications."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "collateral-feedback",
+      "name": "Collateral Feedback",
+      "path": "concepts/Collateral Feedback.md",
+      "note_sha256": "7db8d2524ce42fd02410bb6da251e8a6bef967892e9071190a79d358d06be0eb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the specific price-to-borrowing-capacity-to-demand loop rather than a general optimistic mood."},
+        {"dimension": "operation", "score": 2, "rationale": "Reconstructs both the upward balance-sheet loop and its downward reversal through shrinking collateral and lending capacity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Law's bank/share circularity and Japanese bank capital tied to shareholdings provide the two required central-concept recurrences."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the loop from general Credit Expansion and identifies Forced Deleveraging as its bust-side counterpart."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the boom-side mechanism in T06 to the bust-side reversal discussed in T11."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "margin-call",
+      "name": "Margin Call",
+      "path": "concepts/Margin Call.md",
+      "note_sha256": "0ec3b415eebed928bfb7bbf1157766a7c620be57fb532f10814b7f99618dff55",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the lender- or contract-timed demand for cash or collateral that distinguishes it from voluntary sale."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how falling collateral erodes the lender buffer and converts valuation loss into immediate funding or liquidation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The explicit 1929 telegrammed margin-call cascade is sufficient for this supporting role; the Japan reservation is flagged separately."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the trigger event from the broader Forced Deleveraging process and the standing condition of Leverage."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the contractual hinge in T10, T23's cash contest, and the forced-sale mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "speculative-narrative",
+      "name": "Speculative Narrative",
+      "path": "concepts/Speculative Narrative.md",
+      "note_sha256": "733e06bc1f21ec5f41e615625c01eca7ef34be6384f123aaaf4ec4401749a1fb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a future-organizing story that makes exceptional prices appear justified and converts price increases into apparent confirmation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a kernel of real change coordinates attention and permits contrary valuation evidence to be discounted."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The projecting age, railways, the 1920s new era, efficient-market doctrine, and the Internet supply source-specific variants."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the story from actual Innovation Financing and from intentional Market Manipulation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates narrative as the coordination mechanism in T16 and the old-rules suspension mechanism in T14."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "innovation-financing",
+      "name": "Innovation Financing",
+      "path": "concepts/Innovation Financing.md",
+      "note_sha256": "13828b8a5e50f8b4335c8e432ef6784309566cd2aae002f888c7553b4fedb8ed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines capital allocation to uncertain novelty while separating social usefulness from the soundness of its market valuation."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows genuine construction and optimistic overfunding occurring together before mature returns convert speculation into investment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1845 railway buildout and the 1920s automobile, radio, and electrical expansion provide the required central examples."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates actual capital allocation from its justificatory narrative and from speculation in established assets."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supports T13's productive-yet-fragile branch, T04's qualification, and T22's later broadening."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-manipulation",
+      "name": "Market Manipulation",
+      "path": "concepts/Market Manipulation.md",
+      "note_sha256": "e5afbd9e653919f6355a612502415c620ed0ee5de11354e37c077ceeb0df7464",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines concealed, deliberate interference with prices, information, supply, demand, or access for selected participants."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how artificial signals imitate crowd confirmation and let manipulators exit into later buyers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Change Alley rumors, South Sea privilege, and Gould's gold corner provide more than two concrete, source-specific forms."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates intentional interference from emergent narrative belief and from Moral Hazard's protection-driven behavior."},
+        {"dimension": "book_role", "score": 2, "rationale": "Defines the misconduct channel developed by T17, insider access in T18, and fraud in T19."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "moral-hazard",
+      "name": "Moral Hazard",
+      "path": "concepts/Moral Hazard.md",
+      "note_sha256": "63a96f6dcb0560679018414a0bb8660102c7651abe830c70c773a2d9444c5db1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines increased risk-taking caused by expected loss absorption and names guarantors, central banks, insurance funds, and creditors."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the ex-ante mechanism from perceived protection through reduced discipline to larger leveraged positions."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "South Sea sponsorship is apt, but Cassel's renaming epigram and the unsupported Greenspan-put example do not establish expected loss transfer."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the behavioral incentive from Risk Transfer itself and from the institutional rhythm of the Regulatory Cycle."},
+        {"dimension": "book_role", "score": 2, "rationale": "Correctly identifies the mechanism intended to connect rescue belief in T15 with intermediary protection in T28."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mania",
+      "name": "Mania",
+      "path": "concepts/Mania.md",
+      "note_sha256": "84dd318739e146d8d401e1456c3f0aef6a568cd21e9b2e42df6108cd9f2022af",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a reflexive participatory phase in which resale expectations, imitation, and weakening discipline distinguish mania from a bull market."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains social proof, urgency to enter, and late broadening into weaker substitutes as the boom becomes fragile."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Tulips, South Sea, Overstone and Bagehot, junk bonds, and Japan provide recurring source-bound manifestations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates collective behavior from the narrative that justifies it and the credit substrate that scales it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places mania at T21 and as the context for late broadening and the crash's cash contest."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "forced-deleveraging",
+      "name": "Forced Deleveraging",
+      "path": "concepts/Forced Deleveraging.md",
+      "note_sha256": "6eeba036c725290e9f10f90adf9b467cdebed1fce6b210dc93e23be321395eb3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines pressured reduction through sales, collateral, default, or retrenchment and distinguishes it from planned risk reduction."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how sales lower prices and collateral, transmitting one holder's funding pressure to the next."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1929 margin cascade and 1987 portfolio-insurance selling satisfy the central role; the weaker Japan example is flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the broader process from a Margin Call trigger and from boom-side Collateral Feedback."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects forced selling in T11 and T23 to the wider loss-transmission claim in T24."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "regulatory-cycle",
+      "name": "Regulatory Cycle",
+      "path": "concepts/Regulatory Cycle.md",
+      "note_sha256": "f1f3b54ae707fed22ef12efdd7965242bdce6264de45b8dd347fdf48b6336fb4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the changing public-authority pattern from boom permissiveness or sponsorship to post-crash restriction."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how low scrutiny legitimizes risk before losses reverse political incentives and produce selective reform."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The note miscasts the June 1720 Bubble Act as post-crash reform even though unit-011 presents it as pre-crash South Sea protection."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the institutional cycle from Moral Hazard's incentive effect and the private conduct of Market Manipulation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Correctly names the political mechanism organizing T25 and its oversight, reform, and rescue children."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "model-risk",
+      "name": "Model Risk",
+      "path": "concepts/Model Risk.md",
+      "note_sha256": "a8e43bed86362014983aa788d0e72d662cb2d6af1c2a06a6db7de67046b8906c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines failure of a valuation or risk framework when assumptions, data, or conditions cease to apply."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains historical calibration, stress-liquidity and correlation breaks, and shared models altering their own market environment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Portfolio insurance and LTCM provide two strong model-failure anchors across the 1987 and 1998 episodes."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates analytical-framework failure from financing leverage and from intentional manipulation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supports T29's assumptions claim and its efficient-market and system-interconnection children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Speculation Reallocates Risk Through Time and Across Participants",
+      "path": "threads/Speculation Reallocates Risk Through Time and Across Participants.md",
+      "note_sha256": "f09ed82b6cb0d643e51b3b1d28574c8a93bacfd843e2f401525931f26c6c0569",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a contestable system-level answer linking uncertain-price positions, financing, exposure transfer, and eventual loss allocation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves progress from positions through fragility routes and price insufficiency to redistributed losses, meeting the root floor."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Cassel's renaming epigram and the cross-century table of contents do not concretely evidence the root's financing-and-loss mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves the Preface's live counterpressure that speculation can supply liquidity and finance innovation rather than being uniformly harmful."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns the root claim into the book-specific method of tracing downside holders instead of reading price appreciation alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains eight distinct root branches for definition, financing, amplification, narrative, misconduct, mania, authority, and models."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Speculation Is Defined by the Attempt to Profit From Price Change",
+      "path": "threads/Speculation Is Defined by the Attempt to Profit From Price Change.md",
+      "note_sha256": "155b98ff0f62f3f5f9852f25cb0e826bd7ef01123f13f85dc35e5885c0e8f8d1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely makes resale-price motive, timing, and market psychology—not asset class—the defining feature."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from dependence on a later buyer through the investment boundary to Keynes's market-psychology implication."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Schwed's capital-preservation contrast and the Preface's Smith, Schumpeter, and Keynes distinctions anchor the definition."},
+        {"dimension": "qualification", "score": 2, "rationale": "Handles mixed income/resale motives and the fuzzy gambling boundary without abandoning the purpose-based claim."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the book can compare land, gold, railways, shares, bonds, and derivatives within one history."},
+        {"dimension": "connections", "score": 2, "rationale": "Child roles separately develop downside transfer, liquidity service, and productive innovation financing."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Risk Is Shifted, Not Made to Disappear",
+      "path": "threads/Risk Is Shifted, Not Made to Disappear.md",
+      "note_sha256": "a228e1c624a8e2f5fb0fd23da7ecb4942925a2f34b4cea797f525abdd9aee813",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly asserts that contracts relocate uncertainty and loss while making final-holder capacity the decisive question."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects one party's claim to another's obligation and then infers the need to trace the terminal holder."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Preface explicitly distinguishes gambling's created risk from speculation's transfer of existing capitalist risk."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows genuine hedging and diversification to reduce concentration without claiming aggregate uncertainty disappears."},
+        {"dimension": "consequence", "score": 2, "rationale": "Extends the final-holder method from South Sea annuitants to LTCM counterparties, matching the book's historical range."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the prerequisite relationship to T01's speculative position and the downside that position creates."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Liquidity Can Support Trade and Hide Fragility",
+      "path": "threads/Liquidity Can Support Trade and Hide Fragility.md",
+      "note_sha256": "ab270683b606efedf19b046d43211ae07ef26aa61177ba64e5cd6a5a62c7ddda",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Balances active-market benefits against the fragility of positions sized for continued easy exit."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Shows trading attracting participants before synchronized exit removes the other side and triggers forced deleveraging."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Black Monday's untradeable leading shares, missing bids, and 22.6 percent Dow fall concretely realize vanishing liquidity."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves price discovery and risk-sharing benefits under diverse, capitalized counterparties while limiting boom turnover as a metric."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a specific stress-sizing discipline from the 1987 failure of apparently continuous exit capacity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how liquidity first enables and then withdraws from the resale-dependent position defined by T01."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Speculation Can Finance Change Without Validating Every Price",
+      "path": "threads/Speculation Can Finance Change Without Validating Every Price.md",
+      "note_sha256": "9d01fc54ee8c7f89f588477ef634c16960e3a962f6ea0bf2bdff2ab845ab2efa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Separates mobilizing capital for uncertain innovation from validating every market price assigned during the boom."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from excitement attracting issuance to the divergence between social usefulness and attainable investor returns."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1845 railway mania supplies one episode containing both network construction and duplicative, unprofitable lines."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows transformative ventures to defy early conventional metrics while refusing to treat usefulness as price proof."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why a genuinely transformative industry can produce both durable infrastructure and investor losses."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly qualifies T01 by naming a productive function of the speculative position it defines."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Credit Enlarges the Pool of Possible Buyers",
+      "path": "threads/Credit Enlarges the Pool of Possible Buyers.md",
+      "note_sha256": "03d03b155d2be8d086df1f3f2a26a673b2a9ab9dd68d8ca08f504e169480500d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly links deferred payment and loans to expanded purchasing power and scheduled refinancing pressure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves develop assignable credit, belief-dependent creation/destruction, and Amsterdam margin loans widening entry."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Davenant's opinion-dependent credit and bills exceeding coinage provide a concrete 1690s anchor for the branch."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes productive income-backed lending from self-reversing credit dependent on rising asset resale."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes belief-dependent contraction the reason credit cycles organize the book's successive speculative episodes."},
+        {"dimension": "connections", "score": 2, "rationale": "Separately assigns reflexive collateral, liquidity constraint, and deferred-cost channels to three children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Rising Prices Can Strengthen the Credit That Raises Them",
+      "path": "threads/Rising Prices Can Strengthen the Credit That Raises Them.md",
+      "note_sha256": "f88dde6ced0039ac8888b48b5f6d8ecd02b14d4df6a88c409dd09ebfae360b0c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the valuation-to-balance-sheet-to-lending feedback loop and its reflexive character."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from inflated measured capacity to Chancellor's comparison between Law's system and modern bank-capital dependence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Law's bank printing money for Mississippi shares and the rise from under 500 to over 20,000 livres provide a concrete chain."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names haircuts and independent credit assessment as real conditions that can stop valuation from substituting for repayment capacity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the reverse credit contraction from the same loop that inflated Law's boom."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this note as the specific reflexive mechanism inside T05's broader buyer-pool expansion."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Liquidity Depends on the Willingness of Others to Hold Risk",
+      "path": "threads/Liquidity Depends on the Willingness of Others to Hold Risk.md",
+      "note_sha256": "b50cc3d4c88ed950ea0158d6cc91a16bf5e970703d17e7b08c76a8dec128af49",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states that calm-period absorption depends on counterparties whose capital, confidence, or mandates may vanish together."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The two moves repeat T03's exit-liquidity chain without developing the promised distinct dealer-capital or lender-funding mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Black Monday grounds missing bids, but not the added claims about exhausted lender capital, funding, and mandates."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names diverse ownership, transparent pricing, and stable funding as resilience conditions without promising permanent liquidity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the specific fragility of financing arrangements that assume uninterrupted market access under stress."},
+        {"dimension": "connections", "score": 1, "rationale": "The edge to T05 claims a credit constraint, but the body does not explain credit-specific absorption and overlaps T03 instead."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Easy Terms Delay the Recognition of Cost",
+      "path": "threads/Easy Terms Delay the Recognition of Cost.md",
+      "note_sha256": "e91c85ae316f9483dc93474cabb5576f878c416deacf38e4ff2faf1dcdf9bcfb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines how small initial commitments defer full cost into future payments dependent on liquidity, prices, or income."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Links the South Sea deposit terms to stock-backed company loans that made later payment depend on the boom itself."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The April 1720 £300 subscription, 20 percent deposit, eight instalments, and one-hour sellout provide precise evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows deferred payment when future cash flow is reliable while preserving the danger of separating commitment from recognition."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why South Sea obligations accumulated during expansion and arrived together when price-supported payment failed."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies easy subscription and stock-loan terms as a concrete channel through which T05 widens participation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Leverage Converts Small Price Moves Into Large Balance-Sheet Changes",
+      "path": "threads/Leverage Converts Small Price Moves Into Large Balance-Sheet Changes.md",
+      "note_sha256": "d8818885420bcaf7c08004b67ab17458bbf42c32ce385cae2075639b6a859086",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how fixed or callable obligations amplify movement in the underlying asset into equity and collateral changes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves progress from fixed claims through symmetric amplification to synchronized forced exits and systemic pressure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Ten-percent 1929 margin and the broker-to-bank transmission give the major thread a concrete balance-sheet case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes conservative cash-flow-supported borrowing from leverage whose repayment depends on rising prices."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains synchronized crash dynamics as the result of shared collateral triggers rather than mere pessimism."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns contractual trigger, sale feedback, and derivative application to three logically distinct children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Margin Requirements Turn Losses Into Immediate Funding Demands",
+      "path": "threads/Margin Requirements Turn Losses Into Immediate Funding Demands.md",
+      "note_sha256": "6e26f8bd4fd00110c05fa7d0f72d3c9a7c24a40a74624f24e8a1acc084d77074",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how a collateral shortfall becomes lender-timed cash demand or liquidation independent of the holder's valuation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains restoration of the lender buffer and the inversion of prudent margin protection into crisis selling pressure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The October 1929 telegrammed margin calls and forced Black Tuesday sales directly instantiate both moves."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves margin's calm-period protection while explaining why synchronized enforcement amplifies stress."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies margin as the book's contractual hinge between account loss and market-wide forced sale, with post-Depression limits."},
+        {"dimension": "connections", "score": 2, "rationale": "Makes the margin call the specific contractual trigger inside T09's standing leverage condition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Forced Sales Can Feed the Decline That Caused Them",
+      "path": "threads/Forced Sales Can Feed the Decline That Caused Them.md",
+      "note_sha256": "31215e8719ca631bb4c2b5a792c027bfb1afef8fe0381e507468b7ffcab11369",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a clear forced-sale feedback proposition from price decline through collateral loss to more sales."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The abstract loop is coherent, but the Japanese realization is absent and the second move merely repeats a generic interruption qualification."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-015 does not report the asserted forced cross-shareholding-sale cascade; it reports gradual deflation, capital impairment, and credit contraction."},
+        {"dimension": "qualification", "score": 1, "rationale": "Unencumbered buyers and market-making obligations are plausible but not anchored to Japan, whose official price support prolonged adjustment."},
+        {"dimension": "consequence", "score": 0, "rationale": "The sharp-not-gradual conclusion directly conflicts with unit-015's description of Japan's slow balloon-like deflation over years."},
+        {"dimension": "connections", "score": 2, "rationale": "Conceptually, a forced-sale feedback loop is a valid elaboration of the leverage amplification introduced by T09."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Derivatives Can Hedge Risk or Create Concentrated Exposure",
+      "path": "threads/Derivatives Can Hedge Risk or Create Concentrated Exposure.md",
+      "note_sha256": "a8a1aec50def057b0b8616a95e0951355037057de6d4e5991c0e167a69cba869",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes the derivative's effect depend on purpose, size, and governance rather than treating the instrument as inherently safe or dangerous."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Links small premium control to leverage and then distinguishes a hedger's reduced exposure from a speculator's concentration."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Portfolio insurance marketed as protection but driving synchronized 1987 futures sales provides a concrete ambiguous-use case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows transparent, collateralized derivatives to improve hedging and discovery while retaining use-dependent danger."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need to inspect holders, purposes, and size rather than infer risk from aggregate notional alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly treats derivatives as an application of T09's leverage mechanism through contingent rather than ordinary debt."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Innovation Gives Speculation a Plausible Future",
+      "path": "threads/Innovation Gives Speculation a Plausible Future.md",
+      "note_sha256": "622ba13c6594b4684a4edacd220a213e496c201ab9be54750da108db1f302461",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how genuine visible change supplies the kernel of truth for extrapolation beyond attainable economics."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves progress from savings attraction through narrative plausibility to speculation's transition into mature investment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1845 railway network, duplicative lines, and Schumpeter's vanguard proposition jointly establish productivity and excess."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows genuinely transformative innovations to warrant large investment while denying that transformation validates all prices."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the book's recurring pairing of technological change with speculative finance rather than treating novelty as mere fraud."},
+        {"dimension": "connections", "score": 2, "rationale": "Children develop valuation-discipline suspension, protection belief, and buyer coordination as separately named narrative effects."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "A New-Era Story Suspends Old Valuation Discipline",
+      "path": "threads/A New-Era Story Suspends Old Valuation Discipline.md",
+      "note_sha256": "8f5ff6adfcbed690680970c5b54e07e0a65e77aa88a9f52e0a376d46652eb080",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the burden-shifting mechanism by which recent gains make old constraints appear obsolete."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from prices as proof to inversion of the burden on skeptics and dismissal of conventional valuation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Scientific management, mass production, Federal Reserve confidence, and the 89 percent 1929–32 fall concretize the new-era error."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges structural change can be real while denying that rising price alone proves old comparisons irrelevant."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why valuation scrutiny was disabled at the point the 1920s boom most required it."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly elaborates the narrative escalation made plausible by T13's genuine innovation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Belief in Rescue Encourages Risk Before the Rescue Exists",
+      "path": "threads/Belief in Rescue Encourages Risk Before the Rescue Exists.md",
+      "note_sha256": "4db88814d7ed3bc444a27dbd0b1efd388d379693e54e09a2bbc0ff38bc5942ec",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states the ex-ante moral-hazard proposition from expected support to reduced discipline and larger exposure."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The moves repeat that proposition and invent a rescue narrative without tracing a documented prior support-to-position chain."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-015 does not present the claimed Greenspan-put sequence or attribute larger pre-LTCM positions to that belief."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes the real anti-contagion value of safety nets and frames the required trade-off with ex-ante discipline."},
+        {"dimension": "consequence", "score": 1, "rationale": "The note establishes weaker future discipline but does not explain its stronger assertion that interventions amplify later falls."},
+        {"dimension": "connections", "score": 0, "rationale": "Expected official rescue belongs to the public-authority/moral-hazard branch; no logical dependence on innovation is established."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Narratives Coordinate Buyers Before Results Arrive",
+      "path": "threads/Narratives Coordinate Buyers Before Results Arrive.md",
+      "note_sha256": "0af4dd8d1c77a5721efb1b3911947740c6d9d1eeb7c9af297fbe61179a736204",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how shared stories move capital before venture results and turn early prices into apparent validation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from socially legible entry to price-confirmed belief and a self-validating mania that ends when sales fail."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bagehot's sequence from specious investments to resale gains and then ruin directly anchors pre-result coordination."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows stories to contain information while identifying price-only confirmation as the failure condition."},
+        {"dimension": "consequence", "score": 2, "rationale": "Distinguishes early boom prices as evidence of persuasion from evidence of underlying value."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly states the coordination effect of the plausible innovative future introduced by T13."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Manipulation Exploits the Demand for Confirmation",
+      "path": "threads/Manipulation Exploits the Demand for Confirmation.md",
+      "note_sha256": "888cc9421e6d02fd30d6465ef2b59e49983429f97cc6863151dcba88346a0972",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly links privileged access, false claims, constrained supply, and coordinated trading to manufactured confirmation and loss transfer."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves progress from enthusiastic cover through rigged evaluative inputs to distributional loss for later buyers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Le Maire's 1609 bear raid, company-treasurer information, and early bear pools provide a specific manipulation anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires evidence of intentional interference and distinguishes it from dispersed enthusiasm or any sharp move."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the book-specific need to inspect supply, news, access, and trading inputs behind an apparently validating price."},
+        {"dimension": "connections", "score": 1, "rationale": "Insider privilege and fraud elaborate manipulation, but opaque complex instruments do not without evidence of deliberate interference."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Insider Privilege Turns Public Enthusiasm Into Private Optionality",
+      "path": "threads/Insider Privilege Turns Public Enthusiasm Into Private Optionality.md",
+      "note_sha256": "441cb98beff93ce84f1e473d0d73609b683d94bfbac2ad0c4ba01a1d3d09c0d0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly defines asymmetric entry, financing, timing, and exit rights as private optionality against public enthusiasm."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The first move explains special terms, but the second incorrectly equates outside-buyer private losses with socialized downside and moral hazard."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "South Sea director allocations, politician stock loans, insider exits, and later public losses supply a concrete access asymmetry."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes legitimate transparent underwriting allocations from undisclosed, unfairly priced insider privilege."},
+        {"dimension": "consequence", "score": 1, "rationale": "The generic claim that insider reform is central does not decode the source's actual Secret Committee and confiscation response."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly makes privileged terms a distributional form of the manipulation mechanism in T17."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Fraud Often Rides on a Credible Opportunity",
+      "path": "threads/Fraud Often Rides on a Credible Opportunity.md",
+      "note_sha256": "f07c1ddc8cc3e52b607382fd779e6aea4e16a23f32cf28bd0ee4a59ca6a0f47a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how genuine advances reduce skepticism and let complex fraudulent claims survive until refinancing stops."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from credible cover and rapid issuance to downturn exposure when rising prices can no longer fund concealment."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The composite anchor misbinds Bagehot's unit-012 credulity line together with unit-013 1920s fraud evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly prevents the error of treating innovation itself as evidence of fraud or dismissing unfamiliar enterprises."},
+        {"dimension": "consequence", "score": 2, "rationale": "Separates fraud revealed by a crash from the leverage and credit mechanisms that caused the bust."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains why T17's misconduct can hide inside a credible boom's demand for confirmation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Complex Instruments Can Conceal Rather Than Disperse Risk",
+      "path": "threads/Complex Instruments Can Conceal Rather Than Disperse Risk.md",
+      "note_sha256": "70271f6bbc84a7f7f159de768d878118f2ade4de7a5c32f230e18ed105219363",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how layered obligations and understated correlations can turn apparent dispersal into hidden concentration."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from opaque contractual obligations to concentrated adverse losses and correlated deleveraging."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The four-firm derivatives series shows hidden concentrated loss but does not fully establish the claimed dispersal-to-few-counterparties path."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows standardized, transparent, understood, and collateralized instruments to improve hedging and price discovery."},
+        {"dimension": "consequence", "score": 2, "rationale": "Correctly makes contractual mapping—not fraud labels—the required test of 1990s derivative risk distribution."},
+        {"dimension": "connections", "score": 1, "rationale": "Opacity and model failure are not an elaboration of deliberate manipulation merely because both involve information problems."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "A Mania Turns Rising Prices Into Social Evidence",
+      "path": "threads/A Mania Turns Rising Prices Into Social Evidence.md",
+      "note_sha256": "86b8f3cbbf6f4509053babd9b91efb2ad6c9165e2dd9a3f567261e0245ef0697",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the participatory feedback by which visible gains make delayed entry appear riskier than joining."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves develop visible wealth, price self-justification through credit, and peak participation in weakening assets."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Tulip rumors, futures and paper credit, breeder-bulb broadening, panic, and belated intervention provide a dense anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows justified momentum and defines mania specifically by price becoming the evidence for further purchase."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why widest participation and weakest marginal claims coincide at the top of the book's manias."},
+        {"dimension": "connections", "score": 2, "rationale": "Children separately decode late broadening, the cash reversal, and transmission of losses beyond buyers."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Booms Often Broaden From Strong Claims to Weak Ones",
+      "path": "threads/Booms Often Broaden From Strong Claims to Weak Ones.md",
+      "note_sha256": "424a97ffd24ba6c3b41d177a1c3f6e4037223ea5d32562d71078b4fb34f1fdf3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly identifies late demand for cheaper substitutes and deteriorating underwriting after favored assets become scarce or expensive."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects early favorite gains to marginal issuance and then distinguishes broad participation from weakening evidence standards."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1845 migration from credible trunk railways to duplicative and promotional lines provides a role-appropriate concrete case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Avoids treating every small or new issuer as weak and makes underwriting erosion, not company size, the boundary."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns obviously inferior late railway promotions into a warning sign of mania maturity rather than a curiosity."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly identifies weakening issue quality as a late-stage elaboration of T21's participatory mania."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "A Crash Converts Paper Gains Into a Contest for Cash",
+      "path": "threads/A Crash Converts Paper Gains Into a Contest for Cash.md",
+      "note_sha256": "39772ab3bac69d4cddea344962adb92aacb8f2510536351aeed4127377598849",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how simultaneous realization collides with falling collateral and lender cash demands."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from weakened collateral and margin calls to the aggregate impossibility of everyone exiting at boom valuations."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The October 1929 margin-call wave and price collapse provide a concrete contest between paper wealth and cash realization."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits systemic conversion to structures with leverage and forced liquidation rather than treating every correction as a cash crisis."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the book portrays crash losses as revelation of non-realizable aggregate paper wealth."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly makes the cash contest the financing reversal of T21's price-confirmed mania."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Crashes Transfer Losses Beyond the Last Buyer",
+      "path": "threads/Crashes Transfer Losses Beyond the Last Buyer.md",
+      "note_sha256": "90ea7ecbdc5d004c71fc11f7a53b6f0d3e568b46369350f622ecce15357126cc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly traces default through creditors, credit contraction, the real economy, and public recapitalization beyond asset holders."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from impaired creditor balance sheets to financing-structure conditions that determine whether losses concentrate or spread."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Japan's land/share losses, bank bad debts, threatened working capital, and ¥60 trillion recapitalization provide a complete transmission case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows losses to remain with voluntary risk-takers when financing is limited and resolution rules are credible."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes the prolonged Japanese aftermath necessary to evaluating the boom's social cost, not an epilogue outside the mechanism."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly traces the wider distributional consequence of the mania's reversal beyond its final purchasers."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Public Authority Can Seed a Boom It Later Condemns",
+      "path": "threads/Public Authority Can Seed a Boom It Later Condemns.md",
+      "note_sha256": "bfecf057293d9530ff2fc012846ae433e0e87c182e97054e5bc80d5ac0df34bb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how official sponsorship legitimizes a claim before post-crash political incentives reverse toward condemnation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves develop legitimacy, incentive inversion after visible loss, and recurrence as crisis memory fades."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Parliament's South Sea debt-conversion act, Court promotion, later inquiry, expulsions, imprisonment, and confiscation form a complete case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows legitimate public financing and stabilization while requiring transparent governance of altered expectations and conflicts."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why Chancellor treats politicians and speculators as one historical system rather than natural opposites."},
+        {"dimension": "connections", "score": 2, "rationale": "Children logically cover permissive scaling, post-crash regulation, and rescue incentives feeding a later boom."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Weak Oversight Lets Speculative Practices Scale",
+      "path": "threads/Weak Oversight Lets Speculative Practices Scale.md",
+      "note_sha256": "23bf478334f22b9760e6e2d45ea4f027d7ea30bfe0a43846e5feb12d5e7c6a08",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Combines the supply effect of cheap aggressive practice with the demand inference that permitted activity appears safe."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the oversight-free birth of stockjobbing to passivity as apparent endorsement and scaled participation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1690s flotations, absent disclosure regime, government distraction, lottery stimulation, and later 1697 regulation provide specific support."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges rigid oversight can impede useful liquidity or enterprise and focuses review on protection matching created risk."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes regulatory silence an active condition of the projecting-age boom rather than neutral proof of safety."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly identifies weak oversight as the institutional condition through which T25's enabling authority operates."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Crisis Produces Regulation After Risk Has Already Spread",
+      "path": "threads/Crisis Produces Regulation After Risk Has Already Spread.md",
+      "note_sha256": "4b9388171f7bba0ae728a143d57987710453ee81c0fc637e71ebd34696a68876",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the timing problem by which visible distributed losses trigger rules aimed at the preceding boom's practices."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from inverted political incentives after loss to selective reform and later weakening as memory fades."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1929 crash, Depression transmission, 1933 and 1934 Acts, and SEC creation provide a precise aftermath sequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats post-crisis regulation as a real improvement while limiting it by timing, selectivity, and later erosion."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why each historical reform can close a prior channel while leaving later innovation outside its perimeter."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly develops the aftermath phase of the public-authority cycle introduced by T25."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Protecting Large Intermediaries Can Create Future Risk-Taking Incentives",
+      "path": "threads/Protecting Large Intermediaries Can Create Future Risk-Taking Incentives.md",
+      "note_sha256": "4cef14ee2cd1b8b3b34ddcaffc5c287e89c0db1998b6f4c56550dff3a0036489",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states the rescue trade-off between stopping immediate liquidation and weakening future market discipline."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves coherently from rescue as loss transfer to expected protection permitting more leverage in a later expansion."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "LTCM grounds systemic rescue and a double standard but not observed post-rescue risk-taking caused by that protection."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves the source-specific danger of disorderly failure to payment, credit, and highly connected counterparties."},
+        {"dimension": "consequence", "score": 1, "rationale": "The generic rescue-plus-discipline prescription is not connected to Chancellor's concrete leverage and information proposals."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly links crisis rescue back to T25's next cycle of public enablement and private expectation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Market Models Are Useful Only Within Their Assumptions",
+      "path": "threads/Market Models Are Useful Only Within Their Assumptions.md",
+      "note_sha256": "7119cb2a6cdbc7517d55e733809e5f7a99f62649bfd78ddc959639dded502490",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States both ordinary assumption failure and reflexive failure when shared use changes modeled market behavior."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves develop constrained translation, self-changing adoption, and correlated system-wide loss."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Portfolio insurance validated in a deep market but collectively selling into 1987's missing bids precisely realizes the feedback."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects model abandonment and instead specifies multiple methods, transparency, buffers, and adoption-aware assumptions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns the 1987 failure into a concrete requirement to ask what conditions invalidate a model before relying on it."},
+        {"dimension": "connections", "score": 2, "rationale": "Children separately apply assumption risk to efficient prices, system interconnection, and the use of historical comparison."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Assumed Market Efficiency Can Rationalize Overpayment",
+      "path": "threads/Assumed Market Efficiency Can Rationalize Overpayment.md",
+      "note_sha256": "4e2735205168e8f53fa22c63961a0b4e4ed921b027033459833a5672543c59ed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how treating observed price as sufficient value evidence can suspend independent scrutiny during a boom."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from price-as-proof to reduced investigation and efficiency doctrine performing the function of a new-era narrative."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit-014 explicitly says EMH implied one could not overpay and encouraged unsustainable bidding, with Buffett's efficiency qualification."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves informative price signals and the difficulty of beating markets while limiting unconditional use during speculative excess."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why Chancellor treats the spread of efficient-market doctrine as part of, not a check on, 1980s speculation."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly identifies unconditional efficiency as a dangerous applied interpretation of T29's assumption-bounded models."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Technical Sophistication Can Increase Interconnection Faster Than Understanding",
+      "path": "threads/Technical Sophistication Can Increase Interconnection Faster Than Understanding.md",
+      "note_sha256": "5919083a3787530f822fdf1e370d9244319a2e7c94f023d6f6ab3183f02b455c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how margin, netting, and contingent claims connect balance sheets faster than participants can map stress transmission."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from contractual links to innovation outpacing understanding and unmapped channels carrying forced deleveraging across markets."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The approximately $50 trillion 1996 derivatives market, mostly OTC and uncertain in size, concretely establishes opaque scale."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows clearing and standardization to reduce counterparty uncertainty when collateral and governance are strong."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes systemic mapping, rather than firm-by-firm notional totals, the required response to modern derivatives expansion."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly extends T29's model limits from valuation rules to the system structure those instruments create."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Speculative History Is a Toolkit for Questioning Recurrent Confidence",
+      "path": "threads/Speculative History Is a Toolkit for Questioning Recurrent Confidence.md",
+      "note_sha256": "2d6ff3b30ecc2ef7d65abe14a56ee8a36f17e5e9280a9d955f0117fac06b9350",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The diagnostic-toolkit proposition is coherent but not identified as Chancellor's stated claim or purpose in the cited closing unit."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Two moves restate non-prediction without deriving it from a recurring mechanism and a material disanalogy across the book's episodes."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-015's actual close argues speculation has become unhealthy and proposes policy controls; it does not make diagnostic-only comparison its conclusion."},
+        {"dimension": "qualification", "score": 1, "rationale": "Repeating that history cannot time peaks does not test cross-period comparison against changing institutions, instruments, or policy regimes."},
+        {"dimension": "consequence", "score": 0, "rationale": "Calling questioning the 'prescriptive close' contradicts the source's explicit proposals on leverage, derivatives information, currencies, and controls."},
+        {"dimension": "connections", "score": 1, "rationale": "The note claims a whole-book method but is narrowly attached to model risk without explaining that dependency or its broader root role."}
+      ]
+    }
+  ]
+}

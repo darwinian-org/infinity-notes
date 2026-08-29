@@ -1,0 +1,1034 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-king-of-oil",
+  "generated_at": "2026-08-20T20:57:19Z",
+  "section_records_sha256": "8b3020612fcba8bd628c117e567258929adc8b149891c0604eb92ba61da7b2fc",
+  "score_summary": {
+    "concepts": {"total": 14, "score2": 12, "below2": 2},
+    "threads": {"total": 32, "score2": 15, "below2": 17}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "philanthropy-as-reputation",
+      "path": "concepts/Philanthropy as Reputation.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The definition says Rich deliberately accumulated character credit for a later pardon, but unit 044 dates his first foundation to 1979 and records Azulay explicitly rejecting the idea that the philanthropy anticipated a Clinton pardon. The source supports later reuse of a long-running practice, not prospective pardon intent.",
+      "suggested_repair": "Redefine the concept as genuine long-running philanthropy that was later repurposed as character evidence; reserve deliberate strategy for the 2000 petition and its supporting letters."
+    },
+    {
+      "kind": "concept",
+      "id": "philanthropy-as-reputation",
+      "path": "concepts/Philanthropy as Reputation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The leukemia-center and pardon-petition examples establish charitable giving and later reputational use, but neither anchors the note's claimed original intent to accumulate pardon credit.",
+      "suggested_repair": "Map the 1979 foundation and unit 044 charity evidence to genuine motive, then map the 2000 petition letters in unit 046 separately to later strategic reuse."
+    },
+    {
+      "kind": "concept",
+      "id": "resource-curse",
+      "path": "concepts/Resource Curse.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The operation groups South Africa with producer states converting in-ground wealth into hard currency, but unit 038 presents apartheid South Africa as an embargoed oil importer paying a premium for supply, not a resource-rich producer monetizing reserves.",
+      "suggested_repair": "Explain the producer-rent mechanism through Nigeria and Angola, and treat South Africa as a contrasting sanctions-and-demand case rather than an instance of the same operation."
+    },
+    {
+      "kind": "concept",
+      "id": "resource-curse",
+      "path": "concepts/Resource Curse.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Nigeria anchor directly supports the concept, but the Angola example names a Cold War configuration without explaining which rent, governance, or conflict mechanism makes it evidence of the resource curse; South Africa is also used elsewhere as if it were the same producer-state case.",
+      "suggested_repair": "Retain the score-2 Nigeria anchor, add the missing causal mapping for Angola, and explicitly label South Africa as a counterexample to the producer-state mechanism."
+    },
+    {
+      "kind": "concept",
+      "id": "resource-curse",
+      "path": "concepts/Resource Curse.md",
+      "dimension": "book_role",
+      "score": 1,
+      "concern": "The book-role paragraph makes the resource curse the structural condition behind the South Africa thread, although that thread's source mechanism is oil-import sanctions and boycott evasion.",
+      "suggested_repair": "Center the role on Nigeria, Angola, and producer-state prefinancing; describe South Africa only as a moral contrast unless the record supplies a distinct resource-curse mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "K00",
+      "path": "threads/The King of Oil.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The four-move root uses The Seven Sisters, Crude Middleman, Trading with the Enemy, and Resource Curse without giving them connection roles, while Survivor Mentality appears only in Connections and is not integrated into the root's reasoning.",
+      "suggested_repair": "Add specific dependency roles for the four used decoders and integrate Survivor Mentality into a reasoning move, or remove it from Connections."
+    },
+    {
+      "kind": "thread",
+      "id": "K01",
+      "path": "threads/Rich Broke the Seven Sisters by Inventing the Oil Spot Market.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The stated limit says the spot market benefited the system as well as Rich, which reinforces the claim rather than limiting the strong assertion that Rich and Green invented the market and broke the oligopoly.",
+      "suggested_repair": "Use the source's real counterpressure: OPEC, nationalization, and prior independent trades opened the system, so define precisely what Rich and Green originated and what they scaled."
+    },
+    {
+      "kind": "thread",
+      "id": "K01",
+      "path": "threads/Rich Broke the Seven Sisters by Inventing the Oil Spot Market.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The reasoning invokes Long-Term Contracts and Resource Curse without connection explanations, and its evidence move links the thread to itself under the alias 'the book's central claim.'",
+      "suggested_repair": "Explain the old contract regime and any producer-state qualification as explicit link roles, and replace the self-link with a prose relation to the root thread."
+    },
+    {
+      "kind": "thread",
+      "id": "K02",
+      "path": "threads/Long-Term Thinking Was Rich's Deepest Secret of Success.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Amoral Neutrality is attached to the 2008-crisis evidence move but never explained in Connections, and the move does not show what neutrality contributes to the long-term-versus-quarterly mechanism.",
+      "suggested_repair": "Remove that concept link unless the source supplies a causal role, or state specifically how counterparty neutrality enabled a long-duration commitment that listed competitors could not make."
+    },
+    {
+      "kind": "thread",
+      "id": "K03",
+      "path": "threads/Neutrality Made the Trader Indispensable to Enemies.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Trading with the Enemy carries the public-infamy step but is omitted from Connections, so the note never explains whether it is evidence, a legal qualification, or a downstream consequence.",
+      "suggested_repair": "Add a specific role explaining that the charge is evidence of how commercially useful neutrality became public complicity, or remove the link from the reasoning move."
+    },
+    {
+      "kind": "thread",
+      "id": "K05",
+      "path": "threads/The Prosecution Failed Through Its Own Strategic Errors.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "RICO is incorrectly aliased as 'mutual-assistance' and 'fugitives,' while The Sayan and Amoral Neutrality are used as stand-ins for a security network and state protection. The actual child claims about the missed Swiss route, firm policy, and manhunt are not connected.",
+      "suggested_repair": "Connect the three child threads with support roles, keep RICO only where the statute itself matters, and replace the sayan/neutrality aliases with links on the exact concepts they define."
+    },
+    {
+      "kind": "thread",
+      "id": "K06",
+      "path": "threads/Rich's Services Made Him a Protected Asset.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The oil-supply move combines the documented estimate of at least one-fifth of Israeli consumption with Azulay's testimonial claim that Rich met all of Israel's energy needs, presenting the range as if both endpoints had equal evidentiary status.",
+      "suggested_repair": "Retain the score-2 grounding but distinguish the quantitative supply estimate from Azulay's rhetorical testimony and attribute each explicitly."
+    },
+    {
+      "kind": "thread",
+      "id": "K06",
+      "path": "threads/Rich's Services Made Him a Protected Asset.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Amoral Neutrality appears in the US-cooperation move without a connection role, and covert sayan financing is labeled as Philanthropy as Reputation even though that concept's own boundary distinguishes overt charity from covert intelligence help.",
+      "suggested_repair": "Explain or remove the neutrality link, and keep sayan operations distinct from overt philanthropy while stating how each separately contributed to protection."
+    },
+    {
+      "kind": "thread",
+      "id": "K12",
+      "path": "threads/The Iranian-Israeli Pipeline Was the True Foundation.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note makes 'Eilat-Ashkelon pipeline' an alias for Crude Middleman and 'long-position bet' an alias for Long-Term Contracts, so a reader is sent to decoders that do not define the visible linked phrases.",
+      "suggested_repair": "Leave the pipeline and bet as plain source-specific prose, then link Crude Middleman on the intermediary role and Long-Term Contracts on the multi-year supply commitment."
+    },
+    {
+      "kind": "thread",
+      "id": "K14",
+      "path": "threads/The Zinc Gamble Showed the Limit of the Method.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "Creating a Market is aliased to 'market manipulation' and 'bubble' even though its concept note explicitly distinguishes real producer-buyer market creation from cornering; Long-Term Contracts is likewise used as a generic supply-chain and risk-control principle it does not define.",
+      "suggested_repair": "Connect both concepts explicitly as contrasts to the zinc corner, using their actual names and boundaries, and link the parent long-term-thinking thread for the method being qualified."
+    },
+    {
+      "kind": "thread",
+      "id": "K16",
+      "path": "threads/South Africa Was Rich's Most Profitable Pariah Trade.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move labels South Africa's loss of imported Iranian oil as a Resource Curse mechanism, but unit 038 explains a sanctions-driven supply crisis in an importing state, not producer rents causing weak governance.",
+      "suggested_repair": "Recast the premise around boycott-created import dependence and the premium South Africa paid; reserve Resource Curse analysis for the oil-producing seller states if the source supports it."
+    },
+    {
+      "kind": "thread",
+      "id": "K16",
+      "path": "threads/South Africa Was Rich's Most Profitable Pariah Trade.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Resource Curse is assigned to the wrong import-scarcity mechanism, and Trading with the Enemy is added as a broad application even though that decoder is specifically the US Iran-hostage-crisis charge.",
+      "suggested_repair": "Remove or narrowly reframe both links, keeping Amoral Neutrality and Crude Middleman as the source-responsive dependencies for the South Africa case."
+    },
+    {
+      "kind": "thread",
+      "id": "K19",
+      "path": "threads/The Tax Professors Cast Doubt on the Core Charge.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The claim includes the Department of Energy accounting ruling, but the reasoning never develops it and instead inserts Carter's foreign-company embargo exemption, which addresses the separate Iran charge rather than the core tax charge.",
+      "suggested_repair": "Replace the second move with the Department of Energy contradiction and explain how it bears on the same linked transactions, or narrow the thread and move the Iran defense elsewhere."
+    },
+    {
+      "kind": "thread",
+      "id": "K19",
+      "path": "threads/The Tax Professors Cast Doubt on the Core Charge.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Ginsburg-Wolfman report is well anchored, but the Department of Energy assertion in the claim has no rendered evidence case or explanatory mapping, while the second source anchor supports a different charge.",
+      "suggested_repair": "Add the unit 030 Department of Energy finding as its own anchor and explain the overlap in transactions; keep the Carter exemption bound to an Iran-charge decoder."
+    },
+    {
+      "kind": "thread",
+      "id": "K21",
+      "path": "threads/Giuliani Missed the Chance to Arrest Rich.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The only linked decoder is RICO, but it is aliased to 'mutual-assistance' and 'diplomatic,' neither of which RICO defines; the connection sentence merely says RICO was contextual.",
+      "suggested_repair": "Link the missed-arrest claim to its prosecution-strategy parent or a decoder for Swiss mutual assistance, and leave RICO unlinked unless its statute-specific causal role is explained."
+    },
+    {
+      "kind": "thread",
+      "id": "K22",
+      "path": "threads/The Firm Policy Against Fugitives Froze the Case.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "RICO is the sole connection but is aliased as 'jail-first policy' and 'fugitives'; the Southern District's negotiation policy is not a function or definition of RICO.",
+      "suggested_repair": "Connect this note to the prosecution-strategy and pardon-necessity threads, and retain a RICO link only where the asset-freeze leverage is actually discussed."
+    },
+    {
+      "kind": "thread",
+      "id": "K23",
+      "path": "threads/The Manhunt Failed Against Rich's Security Network.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim presents a 'Mossad-built security network' and state protection as established facts, while unit 034 establishes Azulay's former Mossad experience but presents Mossad or government protection as Hill's suspicion, an inference, and officially denied.",
+      "suggested_repair": "Separate the verified private security apparatus from attributed suspicions of intelligence or state protection and scope the causal claim accordingly."
+    },
+    {
+      "kind": "thread",
+      "id": "K23",
+      "path": "threads/The Manhunt Failed Against Rich's Security Network.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves attribute the failed operations collectively to protection and travel discipline, but the source also records fog, false tips, last-minute diversions, and weak investigative leads as distinct causes.",
+      "suggested_repair": "Reconstruct the cases in causal groups: verified security practice, operational luck, investigative error, and attributed or suspected protection."
+    },
+    {
+      "kind": "thread",
+      "id": "K23",
+      "path": "threads/The Manhunt Failed Against Rich's Security Network.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Hill's influence quotation supports a broad protection inference, but it does not by itself establish a Mossad-built network, and the note omits the source's explicit uncertainty and official denials.",
+      "suggested_repair": "Anchor Azulay's documented security methods separately from Hill's and Ziegler's attributed protection claims, preserving the source's evidentiary status for each."
+    },
+    {
+      "kind": "thread",
+      "id": "K23",
+      "path": "threads/The Manhunt Failed Against Rich's Security Network.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification balances skill against protection but never tells the reader that protection itself is disputed and officially unconfirmed, so it does not limit the note's strongest causal assertion.",
+      "suggested_repair": "State that Azulay's security work is documented, while Mossad and state protection remain attributed suspicions rather than established findings."
+    },
+    {
+      "kind": "thread",
+      "id": "K23",
+      "path": "threads/The Manhunt Failed Against Rich's Security Network.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The Sayan is used as an alias for protectors and a security network even though it defines Rich's volunteer-helper role, while Amoral Neutrality is aliased to travel discipline even though it defines a trading ethic.",
+      "suggested_repair": "Remove the misassigned aliases and connect to decoders or child threads that actually explain private security, state protection, and failed operations."
+    },
+    {
+      "kind": "thread",
+      "id": "K26",
+      "path": "threads/The US Covertly Used Its Fugitive's Network.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Sayan is aliased to generic 'covert' and 'realpolitik' in US-government cooperation, although the concept is specifically a volunteer helper to the Mossad; it does not name the American role.",
+      "suggested_repair": "Connect the US cases to Rich's commercial network or the protected-asset parent, and reserve The Sayan for the Israeli intelligence relationship."
+    },
+    {
+      "kind": "thread",
+      "id": "K29",
+      "path": "threads/The Pardon Reignited Rather Than Ended the Demonization.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Trading with the Enemy is linked under the alias 'foreign-policy rationale,' but that decoder defines the hostile Iran charge, not the Israeli national-security rationale for the pardon.",
+      "suggested_repair": "Link the foreign-policy phrase to the national-security lobbying thread and retain Trading with the Enemy only for the accusation the post-pardon coverage revived."
+    },
+    {
+      "kind": "thread",
+      "id": "K30",
+      "path": "threads/The Survivor Refused Ever to Be Imprisoned Again.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The thread states a direct camp-trauma explanation for both flight and every later plea refusal, but the rendered evidence does not establish that full causal chain and one chosen case points the other way.",
+      "suggested_repair": "Frame the survivor explanation as the author's attributed psychological interpretation, then distinguish evidence for flight, settlement refusal, and family decisions."
+    },
+    {
+      "kind": "thread",
+      "id": "K30",
+      "path": "threads/The Survivor Refused Ever to Be Imprisoned Again.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second move says Rich's daughter confirmed that Moroccan internment caused his refusal, but the cited family episode records her plea not to come home and does not make that psychological attribution; the Ohnmacht passage also does not connect itself to the camp.",
+      "suggested_repair": "Use only source-attributed causal links, distinguish Ohnmacht from fear of imprisonment, and add a separately supported move for the 'not one day' settlement position."
+    },
+    {
+      "kind": "thread",
+      "id": "K30",
+      "path": "threads/The Survivor Refused Ever to Be Imprisoned Again.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Gabrielle anchor is contradicted by unit 042: Rich decided 'then so be it' and was prepared to risk arrest to visit her; Gabrielle begged him not to come. The note instead calls the episode evidence that his refusal of imprisonment persisted even at that cost.",
+      "suggested_repair": "Correct the Gabrielle episode as counterpressure, and ground the refusal claim in the Dolder 'not one day' evidence plus any source passage that explicitly links imprisonment fear to the Moroccan camp."
+    },
+    {
+      "kind": "thread",
+      "id": "K30",
+      "path": "threads/The Survivor Refused Ever to Be Imprisoned Again.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Survivor Mentality is relevant, but Amoral Neutrality is used as an alias for Rich's career and neutrality under pressure without showing how a trading ethic is a dependency of the imprisonment psychology.",
+      "suggested_repair": "Keep the Survivor Mentality dependency and replace or remove Amoral Neutrality unless a source-grounded causal relation is explicitly explained."
+    },
+    {
+      "kind": "thread",
+      "id": "K31",
+      "path": "threads/The Refusal to Trade Is Not a Clean Alternative.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The reasoning makes 'aluminum' an alias for Amoral Neutrality and 'coltan' an alias for Resource Curse, so the visible commodity names resolve to concepts they do not define even though the later connection roles are relevant.",
+      "suggested_repair": "Leave the commodities as plain examples and link Amoral Neutrality and Resource Curse on the ethical stance and producer-state mechanism they actually explain."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "amoral-neutrality",
+      "name": "Amoral Neutrality",
+      "path": "concepts/Amoral Neutrality.md",
+      "note_sha256": "afa38d4e8fd1ec6f3d33459fb4febc34048169b3cfdc2d68d6342133264dd336",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Rich's Swiss-law-based suspension of political judgment and names the hostile counterparties it let him serve."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the two-sided mechanism: neutral intermediation earned an enemy-pair premium while producing public complicity and infamy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Rich's 'business is neutral' interview and his Swiss-law defense of the South Africa trade directly anchor both the stance and its contested application."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the operational stance from the Trader Principle that licenses it and the Crude Middleman role that enacts it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies neutrality as the mechanism behind the enemy-intermediation, gray-area, and no-clean-alternative threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "creating-a-market",
+      "name": "Creating a Market",
+      "path": "concepts/Creating a Market.md",
+      "note_sha256": "6a86311ec1fb119bbab32be78b30ed4a9b3a5435f010a886984eaf1a2c2baaa7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the repeatable trader craft of finding an unmarketed commodity, a buyer, a price, and logistics that turn one deal into a market."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how anticipatory analysis, financing, transport, relationships, and patience convert latent supply and demand into recurring trade."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The mercury market and the later oil spot market give two source-specific instances across Rich's career and explain what he created in each."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the general competence from its oil instance and from long-term contracts used to retain counterparties; the zinc failure mode distinguishes creation from cornering."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the competence to the central spot-market claim and to the zinc case that tests its limit."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "crude-middleman",
+      "name": "Crude Middleman",
+      "path": "concepts/Crude Middleman.md",
+      "note_sha256": "cfdea14521053758c7dbeb8eb47f0be89a0e1b77398a0e5c2509d1bf4d842cef",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Rich's discreet intermediary role between sellers unable to market openly and buyers unable to be seen purchasing."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how neutral domicile, trusted contacts, logistics, discretion, and political-risk absorption create the middleman's premium."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Iranian oil resold to Israel and the disguised Dagli shipment to South Africa concretely demonstrate both enemy-pair intermediation and concealment."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the commercial role from Amoral Neutrality as its ethic and The Sayan as a solidarity-driven intelligence-helper role."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the role in the Iranian-Israeli foundation, hostage-crisis, South Africa, and indispensability arguments."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "long-term-contracts",
+      "name": "Long-Term Contracts",
+      "path": "concepts/Long-Term Contracts.md",
+      "note_sha256": "86c8c902453e5f91779220fd68942d601c6fa83c94b1150292a5cb6b0115c08e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines multi-year supply and prefinancing commitments and specifies their fixed or formula-linked pricing and marketing-right exchange."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a private firm could commit capital through slumps, lock up inaccessible volumes, and realize counter-cyclical gains without quarterly pressure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1973 Iranian million-ton position and Jamaica's ten-year alumina contract show the mechanism in both oil and metals with concrete outcomes."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes multi-year commitment from spot price discovery and from the broader skill of originating a market."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the instrument underlying the long-term-thinking, Iranian foundation, and producer-prefinancing branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "philanthropy-as-reputation",
+      "name": "Philanthropy as Reputation",
+      "path": "concepts/Philanthropy as Reputation.md",
+      "note_sha256": "07bacb9160cc49f790ce7fc1dd2075388164f6f90c73b24205d1052ca4701659",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 0, "rationale": "Projects a deliberate future-pardon strategy onto philanthropy begun in 1979, contrary to unit 044's explicit rejection of that retrospective intent."},
+        {"dimension": "operation", "score": 2, "rationale": "Specifically explains how foundations, humanitarian funding, and the resulting dignitary testimony were mobilized as character evidence in the pardon effort."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The leukemia center and petition donation claim prove giving and later reuse but do not establish the prospective reputation-building motive asserted by the definition."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates overt charity from the covert sayan role and from survivor psychology as an inward motive."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the later use of charitable record in the pardon and protected-asset arguments without treating philanthropy as a substitute for them."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "rico",
+      "name": "RICO",
+      "path": "concepts/RICO.md",
+      "note_sha256": "924ae9463eda57abad814b8674b08edd587e5eb2306163777f5d9e1eaecfa1e2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the Racketeer Influenced and Corrupt Organizations Act and the forfeiture and sentencing leverage material to Rich's case."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the racketeering pattern allegation enabled an asset freeze that cut credit and forced the corporate settlement, then notes the 1989 restraint."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The first non-Mafia white-collar use and the 20th Century Fox asset freeze are concrete case-specific applications with stated effects."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the prosecutorial instrument from the pot and transfer-pricing conduct and from the independent Iran embargo charge."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places RICO in the escalation, settlement impasse, and overprosecution rationale that structure the legal arc."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "resource-curse",
+      "name": "Resource Curse",
+      "path": "concepts/Resource Curse.md",
+      "note_sha256": "31495a8983ef010db3277abb4d50cd961a72e65ae735828888374a4e45dc40b1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the paradox of resource-rich states suffering poverty, corruption, and weak governance and supplies a causal rent-and-power account."},
+        {"dimension": "operation", "score": 1, "rationale": "Explains trader intermediation for producer states but wrongly includes oil-importing South Africa in the same in-ground-wealth mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Nigeria directly anchors oil wealth failing to reach the population; Angola is source-specific but its rent-to-conflict mapping needs clearer explanation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the producer-state pathology from Rich's neutrality ethic and the long-term contract instrument used within it."},
+        {"dimension": "book_role", "score": 1, "rationale": "Correctly supports producer-state prefinancing but incorrectly names the sanctions-driven South Africa import case as an instance of the same structural condition."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "spot-market-for-oil",
+      "name": "Spot Market for Oil",
+      "path": "concepts/Spot Market for Oil.md",
+      "note_sha256": "33cf0f5fd904e4a0ae52a084530831b5b58b77a30084235081ffa95ce6438ec8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines short-notice crude trade with supply-and-demand price discovery against the majors' vertically controlled fixed-price system."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains producer-buyer intermediation, tanker movement, resale, and arbitrage as the mechanism that made crude freely tradable."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Tunisian back-to-back trade and Iranian pipeline oil sold into Spain show the prototype and the scaled physical trade."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the competitive market from the Seven Sisters it displaced and from long-term supply contracts that complemented it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the market as the commercial revolution needed by the root and oligopoly-break branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "survivor-mentality",
+      "name": "Survivor Mentality",
+      "path": "concepts/Survivor Mentality.md",
+      "note_sha256": "a5cecbbad6dffbba70ef4c4c0e47d20c8a7b5d8c30bb5323bd6cd89ef3a6a154",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the book's refugee-survivor psychology through Nazi flight, Moroccan internment, uprootedness, independence, and fear of powerlessness."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the psychology drives control, work, accumulation, and refusal of confinement while avoiding a totalizing diagnosis."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Azemour imprisonment and the Dolder 'not one day' position anchor the formative experience and its later behavioral expression."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the inward psychological explanation from outward philanthropy and from Amoral Neutrality as an ethical stance."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the psychology in the imprisonment-refusal thread, the root portrait, and the closing moral synthesis."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-pot-and-transfer-pricing",
+      "name": "The Pot and Transfer Pricing",
+      "path": "concepts/The Pot and Transfer Pricing.md",
+      "note_sha256": "04e51d5cc7995f9f10648f1605e69c2a0a6ceeeeca0cbe35c6f373fd971faeb1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the alleged pool of excess US oil-trade profits and the sham-invoice transfer-pricing mechanism by which prosecutors said it moved offshore."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the price-control markup rule, the alleged Swiss routing, and the treaty-and-cost-of-goods defense as competing accounts of the same payments."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The West Texas pot file and the Ginsburg-Wolfman analysis give concrete prosecution and defense anchors without treating either as a verdict."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the alleged conduct from RICO's prosecutorial leverage and from the hostage-crisis Iran charge."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the contested commercial mechanism at the heart of the tax-symbol and expert-rebuttal threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-sayan",
+      "name": "The Sayan",
+      "path": "concepts/The Sayan.md",
+      "note_sha256": "23c486d143e828b28b97391c150e473c361ab2c1a580357712432969c34a62cc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the Mossad's volunteer-helper category and explicitly says Rich was a non-agent providing money, contacts, and logistics."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the Mossad used Rich's enemy-country network and private funding for evacuations and missing-soldier work, generating Israeli gratitude."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Shabtai Shavit's pardon letter and the Eritrean emergency-unit exchange concretely establish the role and one operation it enabled."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a sayan from a spy, from Rich's profit-driven middleman role, and from overt public philanthropy."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the role to the Mossad-service, protected-asset, and national-security lobbying branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-seven-sisters",
+      "name": "The Seven Sisters",
+      "path": "concepts/The Seven Sisters.md",
+      "note_sha256": "bc4a39b16b460955242c094a3815b6a757e7ce1fcffad68774af7157f8d607bf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Identifies the seven oil majors and defines their postwar oligopoly through vertical integration and fixed-price long-term control."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how keeping about 95 percent of crude inside integrated systems suppressed open price discovery and producer receipts."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1948-1970 price band, producer real-income decline, and forty-cent production versus $2.50 sale economics anchor the structure quantitatively."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the private integrated oligopoly from the spot market that replaced it and from OPEC's state-producer cartel."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the commercial before-state needed to decode Rich's market-making significance."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "trader-principle",
+      "name": "Trader Principle",
+      "path": "concepts/Trader Principle.md",
+      "note_sha256": "acaac6516e290b8de9a92d272282ed4b453f637c68bb9edf04274745d7bf9dbd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Rich's combined Randian equal-value ethic and dictum meum pactum promise, with legality as the transaction boundary."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how suspending political judgment broadens counterparties while absolute reliability preserves the trust needed for future deals."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The explicit Hank Rearden identification and Rich's 'law is the benchmark' defense anchor both philosophical elements in his own account."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the doctrine from Amoral Neutrality as its application and from long-term contracts as a strategic instrument."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the doctrine behind the deal-with-anyone defense, the gray-area portrait, and durable counterparty commitments."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "trading-with-the-enemy",
+      "name": "Trading with the Enemy",
+      "path": "concepts/Trading with the Enemy.md",
+      "note_sha256": "8fa35f546a725066f6759358eba0c1d243591847edf9b893fd987d3db7c311a2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the indictment's Iran-hostage-crisis embargo charge with its volume, value, date range, and Carter-order jurisdiction."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a legally contestable charge attached the tax case to national trauma and became its most inflammatory public symbol."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The $202 million trade allegation and the foreign-company exemption provide concrete prosecution conduct and defense text without declaring adjudicated guilt."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the embargo charge from RICO's procedural force and from neutrality as Rich's ethical defense."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the charge in the case-escalation, public-condemnation, and empirical Iran-trading branches."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K21",
+      "name": "Giuliani Missed the Chance to Arrest Rich",
+      "path": "threads/Giuliani Missed the Chance to Arrest Rich.md",
+      "note_sha256": "6c2662ba34fc397b26b047017631cf68201a9831f918882afdada8643a816f94",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely claims that refusing Leutert's 1983 Swiss mutual-assistance route turned an arrest opportunity into a diplomatic obstacle."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The offer-then-escalation sequence reconstructs how an available provisional-arrest path was lost and resistance hardened."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Leutert's recollection that a telephone call would have sufficed anchors the missed opportunity and identifies the official involved."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes achievable provisional arrest from the still-debatable ultimate extradition outcome."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how the missed Swiss route contributed to the later intractability of the case and the prosecution-strategy branch."},
+        {"dimension": "connections", "score": 0, "rationale": "Assigns mutual assistance and diplomatic relations to RICO, a decoder that defines neither, and supplies no accurate dependency for this branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K27",
+      "name": "Israel Lobbied Clinton on National-Security Grounds",
+      "path": "threads/Israel Lobbied Clinton on National-Security Grounds.md",
+      "note_sha256": "cbe0545d5e8c36def98dd095f24574d8c0c1d9e2ffff91190cae4ff0d3268fad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names Barak and Peres, their national-security and peace-process grounds, and the causal role the book assigns their lobbying in Clinton's decision."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from repeated Israeli appeals to Holder's foreign-policy-based favorable shift, explaining how the pressure entered the decision channel."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Clinton's autobiography confirms Barak asked three times and identifies Rich's Israeli services and Palestinian help as the stated grounds."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the causal claim by recognizing legal arguments and the broader campaign while retaining foreign policy as necessary rather than sole."},
+        {"dimension": "consequence", "score": 2, "rationale": "Uses the lobbying evidence to distinguish a foreign-policy cause from the bribery narrative and connect the pardon to strategic value."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains The Sayan and philanthropy as evidence used by Israeli advocates and Trading with the Enemy as the unresolved adverse charge."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K02",
+      "name": "Long-Term Thinking Was Rich's Deepest Secret of Success",
+      "path": "threads/Long-Term Thinking Was Rich's Deepest Secret of Success.md",
+      "note_sha256": "6670a7602c1f704405b5ebb07408dd0a9b31b40c01e498fba522a3b7355617e8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies multi-year supply, prefinancing, and counter-cyclical commitment as the private-firm advantage over quarterly competitors."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three typed moves connect upfront market-development cost, private patience, and the short-term-finance inverse to durable advantage."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Jamaica's ten-year alumina deal at the market bottom demonstrates the claimed patience and its later price-doubling payoff."},
+        {"dimension": "qualification", "score": 2, "rationale": "The zinc loss meaningfully limits the virtue by showing patience becomes destructive when applied to speculation rather than physical supply."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why Rich could beat larger listed firms without reducing the result to corruption or isolated luck."},
+        {"dimension": "connections", "score": 1, "rationale": "Long-Term Contracts, Trader Principle, and Creating a Market have roles, but Amoral Neutrality is used in the crisis move without a stated or evident dependency."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K03",
+      "name": "Neutrality Made the Trader Indispensable to Enemies",
+      "path": "threads/Neutrality Made the Trader Indispensable to Enemies.md",
+      "note_sha256": "da8aced19dcc547bf9d05f2b451d5d723279539a6778d29c7544275910b9cf23",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the precise paradox that Swiss jurisdiction and suspended political judgment made Rich both useful to enemy pairs and publicly disreputable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves distinguish jurisdictional base, explicit ethic, and reputational blowback rather than collapsing them into one motive."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The disguised Soviet Dagli cargo for apartheid South Africa concretely demonstrates the clandestine enemy-pair service enabled by neutrality."},
+        {"dimension": "qualification", "score": 2, "rationale": "Directly confronts the moral cost through the apartheid supply rather than treating legality as exculpation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the career-wide coexistence of strategic indispensability and permanent villain status."},
+        {"dimension": "connections", "score": 1, "rationale": "Amoral Neutrality, Crude Middleman, and Trader Principle are explained, but Trading with the Enemy carries the infamy step without a connection role."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K13",
+      "name": "Prefinancing Bound Developing States to Rich",
+      "path": "threads/Prefinancing Bound Developing States to Rich.md",
+      "note_sha256": "9aa332d0eee5fce2335def10e8d2f50439999ddda4824791cfe92bdc16b08351",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines Rich's de facto investment-bank role as capital and logistics exchanged for exclusive multi-year marketing rights."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects producer credit and marketing gaps to counter-cyclical commitment and the capture of later price upside."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The $45 million Jamaica advance before an IMF inspection gives a concrete amount, institutional need, and resulting dependency."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the cost of single-trader dependence and the exchange of short-term solvency for long-term output."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows that prefinancing was a repeatable commercial pattern explaining durable producer-state loyalty."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Long-Term Contracts as instrument, Resource Curse as dependency risk, and Trader Principle as the commitment ethic."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K18",
+      "name": "RICO and Iran Charges Inflated the Case",
+      "path": "threads/RICO and Iran Charges Inflated the Case.md",
+      "note_sha256": "b64605b32257c1737cc253707d7930df21832111a801d56c0118c06146f19880",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies the exact combination of novel white-collar RICO use and hostage-crisis Iran charges that transformed the tax dispute."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates RICO's organized-crime leverage from the Iran charge's emotional force and shows how they jointly produced the public symbol."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Giuliani's 'largest tax evasion indictment ever' press framing is a concrete public event that demonstrates the escalation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges RICO's legal availability and the occurrence of the Iran trade while limiting the critique to disproportionality and publicity strategy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Isolates the prosecutorial choices that made the case politically durable and links them to Giuliani's ambitions."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns RICO and Trading with the Enemy as the two escalation instruments and the pot as the underlying dispute."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K01",
+      "name": "Rich Broke the Seven Sisters by Inventing the Oil Spot Market",
+      "path": "threads/Rich Broke the Seven Sisters by Inventing the Oil Spot Market.md",
+      "note_sha256": "97144e1b8bf712871b0f086c540ec9f0f4c871ff019e26d133e8030392e02c30",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's contestable commercial thesis: Rich and Green created a crude spot market that broke the majors' closed system."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves reconstruct the prior 95-percent contract system, the tanker-and-credit mechanism, and producer emancipation with scale evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Tunisian back-to-back deal provides a concrete prototype, while the 1.5-million-barrel daily scale and Querub comparison ground the later effect."},
+        {"dimension": "qualification", "score": 1, "rationale": "Saying the change helped producers and buyers reinforces the thesis and does not limit the strong invention or oligopoly-breaking attribution."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why this market change, rather than the later pardon controversy, makes Rich historically significant."},
+        {"dimension": "connections", "score": 1, "rationale": "Omits roles for Long-Term Contracts and Resource Curse and uses a self-link instead of explaining the branch's relation to the root."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K25",
+      "name": "Rich Served the Mossad as a Sayan",
+      "path": "threads/Rich Served the Mossad as a Sayan.md",
+      "note_sha256": "c60bf9e8970697db1f79fae7ff20b6faab2409f7ff22a008cef0e86a42285fe9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names the non-agent sayan role and enumerates the rescue funding, enemy-country contacts, and unofficial capacity it supplied."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves distinguish financial support for evacuations from use of Rich's Iran and Syria contacts for missing-soldier work."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Shavit's pardon letter is a senior attributed confirmation and explains what the Mossad credited Rich with doing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly limits the role to a voluntary logistical and financial helper rather than an agent or spy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how intelligence assistance joined oil supply to create the Israeli interest behind pardon lobbying."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains The Sayan as the role, philanthropy as the overt funding form, and Crude Middleman as the commercial network repurposed for contacts."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K15",
+      "name": "Rich Traded with Iran Through the Hostage Crisis",
+      "path": "threads/Rich Traded with Iran Through the Hostage Crisis.md",
+      "note_sha256": "7b85599a36582577701a53579fcbcac31b2b46c3109bedeea5b8474ce64288a0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies continued Iranian lifting, the Swiss-company exemption defense, and Rich's outlet role during the revolution and hostage crisis."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from continued Swiss-company purchases to the text of Carter's foreign-company exception and the legal basis Rich asserted."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The ARCO rescue gives a distinct downstream case, profit scale, and explanation of the independent supply's value during the cutoff."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates a plausible corporate-jurisdiction defense from moral and political acceptability."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes the episode the empirical core of both the enemy-trading accusation and the neutral-middleman paradox."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Trading with the Enemy as resulting charge, Crude Middleman as commercial role, and Amoral Neutrality as licensing ethic."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K24",
+      "name": "Rich Was Israel's Indispensable Oil Supplier",
+      "path": "threads/Rich Was Israel's Indispensable Oil Supplier.md",
+      "note_sha256": "f835c227156fbc255f91aa0aa920588fbfa2e632200170b72afe1c2140b72fca",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Quantifies Rich's long-run Israeli supply at up to one-fifth of consumption and connects the post-shah dependency to later state interest in his freedom."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Links the supply scale to Iranian professionals' tolerated onward flow and explains how commercial interest overrode public ideology."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Azulay's attributed statement about Israel's debt supplies direct evidence for how Israeli advocates interpreted the strategic dependency."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that strategic service and Rich's profit motive coincided rather than presenting the supply as altruism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why Israeli prime ministers later treated the pardon as a national-interest issue."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates Crude Middleman to the supply channel, The Sayan to the complementary intelligence role, and Amoral Neutrality to continued enemy-pair trade."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K10",
+      "name": "Rich and Green Built the Tanker and Credit Plumbing",
+      "path": "threads/Rich and Green Built the Tanker and Credit Plumbing.md",
+      "note_sha256": "ac91016b03a153bdeb02189564beeb238352bf9feffbb6c458c7c3d57269a02a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies independent tanker chartering and bank credit lines as the missing physical and financial infrastructure for spot resale."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates Green's routing system from the ARCO and letter-of-credit bootstrap that financed additional purchases."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Elf-Sohio Nigerian trade provides counterparties, margin, and the collateral effect that made the first deal reproducible."},
+        {"dimension": "qualification", "score": 2, "rationale": "Corrects the lone-trader story by naming Paribas, Bankers Trust, and ARCO as collaborators and initial capital sources."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why spot-market creation required institutional plumbing rather than insight alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Spot Market as destination, Creating a Market as required skill, and Crude Middleman as the role the credit supported."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K06",
+      "name": "Rich's Services Made Him a Protected Asset",
+      "path": "threads/Rich's Services Made Him a Protected Asset.md",
+      "note_sha256": "0de4ac06d9f8661c922412fae40c3994290341ccb885cf3ce4b2b3861c156902",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Integrates oil supply, Mossad-funded rescues, intelligence sharing, and back-channel diplomacy into a contestable protected-asset thesis."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves cover Israeli energy dependence, sayan operations, and US use of Rich's network, reconstructing the cross-state value proposition."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Shavit's letter directly confirms rescue assistance, while chapter-bound moves ground oil supply and US cooperation; the oil range should distinguish estimate from testimonial hyperbole."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that protection was covert and self-interested rather than forgiveness or public endorsement."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how strategic value translated into both manhunt protection and foreign-policy lobbying for the pardon."},
+        {"dimension": "connections", "score": 1, "rationale": "Omits a role for Amoral Neutrality and blurs covert sayan funding with overt Philanthropy as Reputation despite their stated boundary."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K16",
+      "name": "South Africa Was Rich's Most Profitable Pariah Trade",
+      "path": "threads/South Africa Was Rich's Most Profitable Pariah Trade.md",
+      "note_sha256": "428ed915a05c9f775451097c8716deffe5e7de2e09bc75f0ac2bdfedda2d7098",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the apartheid counterparty, estimated 400-million-barrel scale, seller concealment, and shared hypocrisy that give the case its commercial and moral weight."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Correctly reconstructs sanctions and disguised supply but mislabels South Africa's import crisis as a Resource Curse mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 038 supports the 90-percent Iranian cutoff, Minoil concealment, seller list, estimated volumes, and the close-cadre claim of more than $2 billion profit."},
+        {"dimension": "qualification", "score": 2, "rationale": "The post-apartheid continuation meaningfully distinguishes commercial continuity from ideological allegiance without excusing the earlier support."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes South Africa the morally hardest application of the neutral-middleman method and exposes boycotting sellers' conduct."},
+        {"dimension": "connections", "score": 1, "rationale": "Amoral Neutrality and Crude Middleman fit, but Resource Curse is assigned to the wrong mechanism and the US-specific Trading with the Enemy charge is overextended."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K08",
+      "name": "The Amoral Trader Embodies Capitalism's Gray Area",
+      "path": "threads/The Amoral Trader Embodies Capitalism's Gray Area.md",
+      "note_sha256": "4beaad522f5312622a938905e606f85c410cda48a256cd149cbdf3e2bacfc8b4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's closing moral proposition that market-rewarded enterprise and morally distrusted conduct coexist, with no simple pure-trade alternative."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Faust framing through everyday commodity dependence to John Gray's market-and-morals judgment in a coherent synthesis."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Rich's final 'Sometimes' and the epilogue's Faust, commodity-chain, and Gray passages give source-specific closing evidence rather than generic capitalism commentary."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly says gray-area framing requires judging the shared system and does not absolve Rich."},
+        {"dimension": "consequence", "score": 2, "rationale": "Invites the reader to locate Rich within capitalism instead of treating him as an external aberration."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Amoral Neutrality as ethic, Resource Curse as structural setting, and Trader Principle as Rich's explicit framework."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K04",
+      "name": "The Case Turned a Tax Dispute into a Symbol",
+      "path": "threads/The Case Turned a Tax Dispute into a Symbol.md",
+      "note_sha256": "99adedd5a4fe06a0fa9e2026b6b66d68966c3bfbe56310fa13a67d32f54322c4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines the transformation from price-control and tax dispute into a racketeering and enemy-trading symbol rather than merely naming the case."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves distinguish the underlying pot, the RICO-and-Iran escalation, and the asset-freeze leverage that forced a corporate plea without individual trial."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The September 1983 fifty-one-count press conference provides a concrete public event for the symbolic transformation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves uncertainty by saying the book presents contested defenses and overcharging rather than declaring innocence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how an untested case became a durable public verdict that the pardon could not undo."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns the pot as underlying conduct, RICO as leverage, and Trading with the Enemy as emotional escalation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K22",
+      "name": "The Firm Policy Against Fugitives Froze the Case",
+      "path": "threads/The Firm Policy Against Fugitives Froze the Case.md",
+      "note_sha256": "0ebd69736bc536011aa91c8cbc915293ee4b42bfbdf56c8b4eb976c2525eb4ff",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies the Southern District's no-negotiation-with-fugitives policy and the two-decade impasse it created despite defense offers and acknowledged issues."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects Rich's no-jail position to repeated prosecutorial refusals and explains why ordinary settlement channels stayed closed."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Wicki's counterexample-based rebuttal anchors the possibility that the asserted firm policy was selective or post hoc."},
+        {"dimension": "qualification", "score": 2, "rationale": "Directly challenges the policy's universality and preserves the prosecution's stated incentive concern."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why only an external political act, the presidential pardon, could end the frozen case."},
+        {"dimension": "connections", "score": 0, "rationale": "Uses RICO as an alias for the jail-first policy and fugitives even though the statute does not define the negotiation rule."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K12",
+      "name": "The Iranian-Israeli Pipeline Was the True Foundation",
+      "path": "threads/The Iranian-Israeli Pipeline Was the True Foundation.md",
+      "note_sha256": "aeef325f62ceddc87055aee785f5729f77b72f5acfd9c6d0e3dd2630610b2252",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies the Eilat-Ashkelon route, Iranian multi-year supply, and Spanish buyers as the concrete pre-firm foundation of Rich's oil enterprise."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects the supply-transit-demand chain to the 1973 long position and shows how the arrangement prefigured both long contracts and spot resale."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The one-million-ton, five-dollar-barrel contract and counterfactual $60 million outcome give precise source-specific evidence for the foundational thesis."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the political explosiveness and required concealment as a material operating limit, not incidental color."},
+        {"dimension": "consequence", "score": 2, "rationale": "Corrects a spot-market-only origin story by locating long-term supply strategy at the enterprise's beginning."},
+        {"dimension": "connections", "score": 1, "rationale": "The intended concept relations are plausible, but the visible aliases wrongly make the pipeline itself a Crude Middleman and the bet itself a Long-Term Contract."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K00",
+      "name": "The King of Oil",
+      "path": "threads/The King of Oil.md",
+      "note_sha256": "0ac4fe72fbf2eb62cb84c537895072d43391bf13e126b239f005d8fd483215b0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Integrates market invention, neutral intermediation, state usefulness, legal uncertainty, and unrecovered reputation into the book's central answer."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Meets the root floor with four distinct moves covering commercial revolution, neutrality mechanism, legal-symbol formation, and the unresolved moral implication."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Two anchors establish the devil-versus-God polarity and the 1983 loss of Rich's name, while each move binds to a separate material source unit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves the absence of an adjudicated verdict and explicitly withholds moral exoneration for Iran and apartheid trades."},
+        {"dimension": "consequence", "score": 2, "rationale": "States the reader-level consequence of rejecting both demonization and deification in favor of the book's gray-area interpretation."},
+        {"dimension": "connections", "score": 1, "rationale": "Provides four connection roles but leaves four used decoders unexplained and adds Survivor Mentality without integrating it into a reasoning move."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K23",
+      "name": "The Manhunt Failed Against Rich's Security Network",
+      "path": "threads/The Manhunt Failed Against Rich's Security Network.md",
+      "note_sha256": "3a1ea5783b8c8a75d1588ae529cf16b7f4c3baf7416cf243a6ee72fb97ad78ba",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Specific but presents a Mossad-built network and state protection as settled rather than separating documented private security from attributed suspicions."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Names real operations but overcompresses their different causes into protection and discipline, omitting fog, weak leads, luck, and source uncertainty."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Hill's influence statement supports a protection inference but does not establish the note's full Mossad-and-state causal claim, which the source says was disputed and denied."},
+        {"dimension": "qualification", "score": 1, "rationale": "Balances skill and protection but fails to qualify the evidentiary status of protection itself."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifically relates operational failure to the prosecution's reliance on asset-freeze leverage and inability to bring Rich to trial."},
+        {"dimension": "connections", "score": 0, "rationale": "Misassigns The Sayan to protectors and security infrastructure and Amoral Neutrality to travel discipline, so neither link decodes the visible claim."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K28",
+      "name": "The Overprosecution Argument Moved Clinton",
+      "path": "threads/The Overprosecution Argument Moved Clinton.md",
+      "note_sha256": "828103ec10383d827681f46e32eb3a1690bfd7193e9e5a818a70f83a04db0aad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names the civil-versus-criminal and RICO-misuse arguments and Clinton's personal identification with aggressive investigation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from a petition deliberately written for Clinton's experience to the legal grounds he later repeated in his op-ed."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Starr parallel is attributed to the petition's design and supported by Fink's explanation that it was written for Clinton personally."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes serious legal content from the emotional force supplied by Clinton's own Starr experience."},
+        {"dimension": "consequence", "score": 2, "rationale": "Establishes a stated legal-emotional rationale for the pardon without treating it as the only political cause."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains RICO as the alleged misuse and the pot and transfer-pricing dispute as the conduct to which the argument applied."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K29",
+      "name": "The Pardon Reignited Rather Than Ended the Demonization",
+      "path": "threads/The Pardon Reignited Rather Than Ended the Demonization.md",
+      "note_sha256": "d32f6f617574fc29eae6bda9e3445262c2b54d8da950ebb6db4f82b1f3bd05fb",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the pardon boomerang: new influence allegations intensified the old demon image and Rich neither returned nor recovered his name."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects unanimous backlash and institutional scrutiny to renewed press circulation of old charges plus a new presidential-manipulation narrative."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Rich's stated refusal ever to return and unit 046's account of the post-pardon coverage directly anchor the practical reputational result."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names partisan amplification and press herd behavior while retaining Rich's naive expectation as part of the explanation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Completes the legal arc by showing the pardon deepened rather than resolved the symbolic verdict."},
+        {"dimension": "connections", "score": 1, "rationale": "The later enemy-trading symbolism is relevant, but Trading with the Enemy is incorrectly aliased to the distinct Israeli foreign-policy rationale."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K07",
+      "name": "The Pardon Was a Political Act Not a Bribe",
+      "path": "threads/The Pardon Was a Political Act Not a Bribe.md",
+      "note_sha256": "3d14b06c86313dad7259aa24b67328c3d637a33038a07716172b89787ab87beb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a contestable causal answer that prioritizes Israeli state lobbying and overprosecution over Denise Rich's donations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves reconstruct the bypassed channel, Israeli pressure on Holder and Clinton, and the investigations that found no proof of bribery."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Barak's three calls and Clinton's own later account provide direct evidence for the foreign-policy pressure the book treats as decisive."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates constitutional legality from the unconventional process and political misjudgment rather than equating lawful with prudent."},
+        {"dimension": "consequence", "score": 2, "rationale": "Reframes the controversy as a political resolution to a politicized case without claiming the pardon erased the underlying conduct."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains philanthropy and sayan service as petition evidence and Trading with the Enemy as the adverse symbolism left intact."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K05",
+      "name": "The Prosecution Failed Through Its Own Strategic Errors",
+      "path": "threads/The Prosecution Failed Through Its Own Strategic Errors.md",
+      "note_sha256": "f451f480e458c7375f24c529a8733c24f4c9e9549d7e45eb38d4efea7772bda7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies three prosecution-side causes: refusal of Swiss mutual assistance, inflexible fugitive policy, and failure against Rich's security."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Meets the major-thread floor by giving one typed move to each distinct strategic failure and preserving their sequence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Leutert's 1983 offer is a concrete missed opportunity, with later chapters separately grounding the policy impasse and failed operations."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes Rich's own security skill and states' interest in him, so failure is not attributed to prosecution error alone."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why coercive prosecution stalled and a political act outside the Southern District became the only endpoint."},
+        {"dimension": "connections", "score": 0, "rationale": "Misassigns mutual assistance and fugitive policy to RICO and security protection to The Sayan and Amoral Neutrality instead of connecting the actual child claims."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K20",
+      "name": "The Public Condemned Rich Without a Trial",
+      "path": "threads/The Public Condemned Rich Without a Trial.md",
+      "note_sha256": "62c1492c786fc79a24f772200bb099b3ce349529b7214e6a7657cb8fdb769bd6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how absence of trial produced a definite public fraudster-and-traitor verdict while leaving legal arguments unheard."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from no adjudication to a procedure-free moral court that dropped 'alleged' and made the symbolic verdict unappealable."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The stonewall, steamer-trunk affair, and Clarendon sale concretely show how Rich's communication strategy ceded the public narrative."},
+        {"dimension": "qualification", "score": 2, "rationale": "Assigns material responsibility to Rich's own public-relations failures instead of blaming the press alone."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the symbolic verdict persisted and why a later pardon could not recover Rich's name."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates RICO to prosecution symbolism, Trading with the Enemy to emotional weight, and Amoral Neutrality to perceived complicity."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K31",
+      "name": "The Refusal to Trade Is Not a Clean Alternative",
+      "path": "threads/The Refusal to Trade Is Not a Clean Alternative.md",
+      "note_sha256": "9e2c8ec9629eb6f500a5237b114e5050cabb3561126c9046428833d6aefb11e0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the epilogue's specific moral challenge through aluminum, oil, and coltan supply chains rather than a generic defense of trade."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects everyday dependence on authoritarian-source commodities to Rich's argument that trade can also open closed societies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The bar-stool commodity chain and John Gray's Templeton answer provide distinct source-specific evidence for systemic complicity and moral tension."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly says the argument does not validate every trade and uses apartheid oil as the limiting case."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes the reader judge Rich within the commodity capitalism they use rather than outside it."},
+        {"dimension": "connections", "score": 1, "rationale": "The role explanations are relevant, but the visible aliases wrongly make aluminum an Amoral Neutrality decoder and coltan a Resource Curse decoder."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K09",
+      "name": "The Seven Sisters Kept Oil a Non-Commodity",
+      "path": "threads/The Seven Sisters Kept Oil a Non-Commodity.md",
+      "note_sha256": "ea4ef4fc2e6326a3a27f27aa4d0799a1871c7f6d7faec91df27cfde615b6cd32",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how vertical integration and fixed-price contracts kept crude outside open price discovery in the postwar period."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects whole-chain control to fixed nominal prices and falling producer real income, then to the opening the spot market used."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The $2.50-to-$3 barrel range from 1948 to 1970 and nearly 40-percent producer-income erosion quantify the mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Attributes erosion to OPEC and nationalization as well as Rich, limiting the hero-inventor account."},
+        {"dimension": "consequence", "score": 2, "rationale": "Provides the specific prior market structure needed to understand what Rich's intervention changed."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the Seven Sisters as oligopoly, Long-Term Contracts as control instrument, and Spot Market as replacement."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K11",
+      "name": "The Spot Market Freed Producers and Buyers Alike",
+      "path": "threads/The Spot Market Freed Producers and Buyers Alike.md",
+      "note_sha256": "1252d53b577966b4336401159d8c6e58261ae04ae50cb504716db7da7eb02fe7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies the two-sided systemic effect: producer states gained marketing agency and buyers gained competing offers."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates producer entry into the global market from consumer release from single-company dependency."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Querub's Marx comparison directly anchors the book's claim that oil countries became aware of and able to act on their interests."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the rent-concentration and corruption downside that made producer emancipation double-edged."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why the spot market was a structural economic change rather than merely Rich's private profit source."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Spot Market as cause, Resource Curse as downside, and Seven Sisters as the displaced structure."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K30",
+      "name": "The Survivor Refused Ever to Be Imprisoned Again",
+      "path": "threads/The Survivor Refused Ever to Be Imprisoned Again.md",
+      "note_sha256": "4d8dd207c9faf51a4ee8e116652f8c9c0acc2a85d16e3f1cdca470670d8c9a88",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Offers a source-responsive psychological thesis but overstates a direct camp-to-flight-and-plea causal chain that the rendered evidence does not establish."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Uses the camp and Ohnmacht but adds an unsupported claim that Rich's daughter confirmed the camp caused his later refusal."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Reverses the Gabrielle episode: unit 042 says Rich was prepared to risk arrest and she persuaded him not to come, not that fear of prison kept him away."},
+        {"dimension": "qualification", "score": 2, "rationale": "Correctly limits the psychology to explanation rather than innocence or legal defense."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies the intended explanatory payoff for Rich's otherwise puzzling refusal to accept a jail-bearing settlement."},
+        {"dimension": "connections", "score": 1, "rationale": "Survivor Mentality is the right prerequisite, but Amoral Neutrality is misused as a proxy for career and pressure response without a causal relation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K19",
+      "name": "The Tax Professors Cast Doubt on the Core Charge",
+      "path": "threads/The Tax Professors Cast Doubt on the Core Charge.md",
+      "note_sha256": "9acdd834e79e3aae866cd4ff01021ce96f024d077adc16d0a96426cb2a34282f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names both the Ginsburg-Wolfman no-tax conclusion and the Department of Energy accounting ruling as expert challenges to the core transaction theory."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Develops the tax report but omits the claimed Department of Energy contradiction and substitutes Carter's separate Iran-embargo exemption."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Anchors the professors' conclusion precisely but leaves the Department of Energy half of the claim unexplained and grounds an unrelated Iran defense instead."},
+        {"dimension": "qualification", "score": 2, "rationale": "Discloses that the defense paid the professors, the analysis was untested, and Weinberg rejected it, preserving its status as contested rebuttal."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how the expert material weakened the prosecution narrative and later supplied Clinton's pardon rationale."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the pot as rebutted conduct, RICO as overprosecution context, and Trading with the Enemy as the separate application of the foreign-company defense."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K17",
+      "name": "The Trader Principle Justified Dealing with Anyone",
+      "path": "threads/The Trader Principle Justified Dealing with Anyone.md",
+      "note_sha256": "8970eb80f40f66918c95880eb5bc59751196c545a377833d8bcfac9e6fea5742",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the Rand-plus-merchant-code framework and the legality criterion Rich used to defend dealings with any regime."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from equal-value rational egoism to legality as the rule that suspends counterparty moral judgment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Rich's explicit Hank Rearden identification and quoted law-as-objective-standard defense anchor the doctrine in his own words."},
+        {"dimension": "qualification", "score": 2, "rationale": "Tests internal coherence against selective use of legality and loopholes rather than dismissing the principle as mere greed."},
+        {"dimension": "consequence", "score": 2, "rationale": "Lets the reader assess Rich's stated ideology on its own terms while retaining moral criticism."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Trader Principle as doctrine and Amoral Neutrality as the stance it produced in practice."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K26",
+      "name": "The US Covertly Used Its Fugitive's Network",
+      "path": "threads/The US Covertly Used Its Fugitive's Network.md",
+      "note_sha256": "b409de3df7665c555d4b1495dce402a6ec75f67fdbbeb6ff29891b853b7d8ebf",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies Ras Burqa, the Billman hunt, and Iran-Syria-Russia information as cases where US agencies used Rich while pursuing him."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates the State Department reconciliation contribution from Justice Department use of Rich's privately funded fugitive search."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The two sealed court documents provide official case-bound recognition of Ras Burqa and Billman assistance."},
+        {"dimension": "qualification", "score": 2, "rationale": "States both sides' self-interest and notes that Billman was ultimately caught without Rich's help rather than inflating the service."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows that Rich's strategic utility extended into the same US government whose other agencies sought his arrest."},
+        {"dimension": "connections", "score": 1, "rationale": "Philanthropy and neutrality have arguable roles, but The Sayan is misapplied as a generic US covert-service or realpolitik category."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "K14",
+      "name": "The Zinc Gamble Showed the Limit of the Method",
+      "path": "threads/The Zinc Gamble Showed the Limit of the Method.md",
+      "note_sha256": "e13b5e9de44a1fab45c132a726b7e0494f77ac2239f91470f20ecf7c4bb59016",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies the 1992 zinc corner, $172 million loss, and the distinction between patient physical supply and patient speculation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from acquisition of roughly 20 percent of annual production to the burst corner, liquidation loss, and damaged expert credibility."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The unhedged position and ignored metals-trader warnings concretely show the discipline failure that began the firm's decline."},
+        {"dimension": "qualification", "score": 2, "rationale": "Attributes the failure to Rich's lapse as well as to the speculative method, avoiding a blanket rejection of patience."},
+        {"dimension": "consequence", "score": 2, "rationale": "Functions as direct counterpressure to the parent long-term-thinking claim and defines the method's limit."},
+        {"dimension": "connections", "score": 0, "rationale": "Aliases Creating a Market to manipulation and a bubble despite its explicit anti-corner boundary, and uses Long-Term Contracts as a generic risk-control doctrine."}
+      ]
+    }
+  ]
+}

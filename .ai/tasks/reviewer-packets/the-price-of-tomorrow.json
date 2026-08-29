@@ -1,0 +1,2433 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-price-of-tomorrow",
+  "generated_at": "2026-08-20T21:14:06.070Z",
+  "section_records_sha256": "f38627ed3ef97e3597a2fb2555406e8b59d2d2a003f8df2e70e84e7c68ae3f54",
+  "score_summary": {
+    "concepts": {
+      "total": 13,
+      "score2": 10,
+      "below2": 3
+    },
+    "threads": {
+      "total": 41,
+      "score2": 23,
+      "below2": 18
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "coordinated-transition",
+      "path": "concepts/Coordinated Transition.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Four purported examples—source units 8, 14, 16, and 17—only say that the designated unit supplies material; they name no evidence and explain no evidentiary role. The three real examples bind this central concept only to the Preface and Chapter 10 despite its six-chapter mapping.",
+      "suggested_repair": "Replace the four placeholders with unit-specific cases: unit 8's demand for a new economic framework, unit 14's AI-and-jobs transition problem, unit 16's loss-of-hope and polarization mechanism, and unit 17's prisoner's-dilemma payoff problem; otherwise remove unsupported chapter bindings before rerendering."
+    },
+    {
+      "kind": "concept",
+      "id": "creative-destruction",
+      "path": "concepts/Creative Destruction.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Blockbuster, Kodak, and Schumpeter cases are sufficient for the central role, but the entries for source units 12 and 13 are generic placeholders rather than evidence.",
+      "suggested_repair": "Replace those two entries with the unit 12 additive-manufacturing cost-chain case and the unit 13 coal-versus-renewables transition case, explaining how each destroys an incumbent value structure, or remove the unsupported bindings."
+    },
+    {
+      "kind": "concept",
+      "id": "debt-deflation-spiral",
+      "path": "concepts/Debt-Deflation Spiral.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "This central concept has only one real source-backed example, the 2008 housing unwind. Its only second example is a generic source-unit-18 placeholder, so it misses the central-concept floor of two source-responsive examples across material recurrence.",
+      "suggested_repair": "Replace the unit 18 placeholder with Chapter 10's explicit chain in which austerity or slowing growth collapses asset prices, makes debt unserviceable, and forces restructuring; explain how that case instantiates the feedback loop."
+    },
+    {
+      "kind": "concept",
+      "id": "exponential-change",
+      "path": "concepts/Exponential Change.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The penny, paper-folding, and Moore's-law examples are all from unit 12; the mapped recurrences in units 11 and 14 are represented only by generic placeholders. That does not ground this central concept across its material recurrence.",
+      "suggested_repair": "Replace the placeholders with unit 11's expert-versus-beginner recognition failure and unit 14's AI-versus-electricity or AlphaGo-to-AlphaGo-Zero acceleration, explicitly mapping each to the compounding mechanism."
+    },
+    {
+      "kind": "concept",
+      "id": "incentive-trap",
+      "path": "concepts/Incentive Trap.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The prisoner's-dilemma and doping/carpool/military cases satisfy the supporting role, but the source-unit-16 entry is a generic placeholder with no case or explanatory mapping.",
+      "suggested_repair": "Either replace the unit 16 placeholder with a specific polarization case whose payoff structure is explained, or remove unit 16 from this concept's source bindings and retain the fully grounded unit 17 material."
+    },
+    {
+      "kind": "concept",
+      "id": "institutional-lock-in",
+      "path": "concepts/Institutional Lock-In.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The beginner's-mind, sunk-cost, and public-rule-setter cases adequately ground the concept, but source units 10 and 12 appear only as generic placeholders.",
+      "suggested_repair": "Use unit 10's Blockbuster physical-distribution trap and unit 12's linear-intuition failure as explicit lock-in examples with mappings to the mechanism, or remove those two unsupported source bindings."
+    },
+    {
+      "kind": "concept",
+      "id": "labor-displacement",
+      "path": "concepts/Labor Displacement.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The unit 10 waste-is-jobs and unit 14 AI-is-not-electricity cases satisfy the central role, but the mapped unit 8 and unit 18 entries are generic placeholders.",
+      "suggested_repair": "Replace unit 18 with the passage about jobs disappearing while people share in abundance, and either add a unit 8 income-side case or remove that binding; explain what each adds beyond the two existing examples."
+    },
+    {
+      "kind": "concept",
+      "id": "nominal-debt-burden",
+      "path": "concepts/Nominal Debt Burden.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The 1970 wage arithmetic, the Introduction's toxic debt-deflation mechanism, and the nominal-growth constraint provide sufficient grounding, but the unit 18 entry is only a placeholder.",
+      "suggested_repair": "Replace the unit 18 placeholder with the call-to-action's debt-reset case, including the claim that slowing growth alone can make the debt unserviceable, or remove the unsupported binding."
+    },
+    {
+      "kind": "concept",
+      "id": "policy-tradeoff",
+      "path": "concepts/Policy Tradeoff.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Chapter 10 austerity/restructuring case meets the supporting-role floor, but source units 9 and 17 are represented only by generic placeholders and do not explain their relationship to Dalio's four-lever menu.",
+      "suggested_repair": "Add a unit 9 credit-policy case and a unit 17 cooperation/payoff case that each identifies the relevant policy cost, or remove those chapter bindings so the rendered source coverage matches the actual decoder."
+    },
+    {
+      "kind": "concept",
+      "id": "technology-driven-deflation",
+      "path": "concepts/Technology-Driven Deflation.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The phone, price puzzle, and solar cases strongly ground the central mechanism, but five additional entries for units 7, 9, 10, 12, and 18 are generic placeholders that overstate rendered source coverage.",
+      "suggested_repair": "Populate those bindings with the Preface's operating-system claim, unit 9's credit masking, unit 10's near-zero-cost information, unit 12's price-performance cases, and unit 18's embrace-deflation proposal, or prune unsupported bindings."
+    },
+    {
+      "kind": "concept",
+      "id": "transition-risk",
+      "path": "concepts/Transition Risk.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The 1930s sequence, contemporary populism, and Chapter 10 delay case are sufficient for the central role, but seven other mapped units are rendered as generic placeholders.",
+      "suggested_repair": "Replace the placeholders with selected unit-specific transition cases—such as AI displacement in unit 14, polarization in unit 16, and cooperation failure in unit 17—or remove bindings that add no distinct evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/Technology Lowers the Cost of More Than Physical Goods.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "This major thread requires three source-responsive moves, but its third move is a self-linking template sentence. The first two moves establish low-cost information and broad capability spread, leaving the final inference structurally present but semantically absent.",
+      "suggested_repair": "Replace move 3 with a unit 10 inference showing how borderless, near-zero-cost information erodes intermediary and physical-distribution advantages across sectors and therefore extends deflation beyond devices."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/Technology Lowers the Cost of More Than Physical Goods.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole concrete-anchor section is a generic statement that the source chapter supplies evidence; it names no episode, figures, or feature that proves economy-wide cost spread.",
+      "suggested_repair": "Use unit 10's Blockbuster case—84,000 employees, 9,000 stores, and digital delivery becoming instantaneous and nearly free—or another explicit cross-industry case, and state how it proves that capability changes cost structures beyond physical goods."
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "path": "threads/Efficiency Removes Costs That Were Also Incomes.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The reasoning quotes the book's 'waste and inefficiency are our jobs' mechanism, but the only concrete anchor is a generic placeholder and gives no source case showing costs disappearing as incomes.",
+      "suggested_repair": "Add unit 10's Blockbuster workforce-and-store case or another named intermediary chain, quantify the removed jobs/revenues, and explain how the same efficiency produces both lower delivery cost and lost household income."
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "path": "threads/Credit Sustains an Inflationary Growth Model.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Only the Ponzi-economy move is substantive; moves 2 and 3 are identical self-linking placeholders. A major thread therefore has one real move instead of the required three.",
+      "suggested_repair": "Build a three-step unit 9 chain: quantify debt growth relative to GDP growth, explain how credit pulls demand forward and inflates existing assets, then infer why slowing credit exposes the underlying technology deflation."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Deflation Raises the Relative Weight of Fixed Debt.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move states that fixed loans do not shrink with prices, but the second required move is a generic self-link. The note never completes the inference from smaller nominal cash flows to rising hours-of-work burden and restructuring pressure.",
+      "suggested_repair": "Turn the source's 1970 wage calculation into the second move: show why $325 falls from 100 hours to 13 hours under inflation, reverse that relation under deflation, and connect the result to default or restructuring risk."
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "path": "threads/Monetary Support Can Defer Rather Than Resolve Adjustment.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Both entries under 'How the Argument Works' are generic self-linking template sentences. The note has no actual ordered reasoning moves explaining how monetary support defers adjustment.",
+      "suggested_repair": "Use unit 9 to add at least two moves: 0 percent central-bank funding and asset purchases repair current balance sheets, then currency dilution and renewed leverage lift asset prices while leaving the debt and deflation conflict intact."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Asset Inflation Rewards Existing Owners.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move explains why inflation rewards leveraged asset holders, but the second move is a generic placeholder, so the distributional chain never reaches the disadvantage faced by nonowners.",
+      "suggested_repair": "Add a unit 8 move comparing the leveraged Vancouver homeowner's rising asset and cheaper real debt with the higher entry barrier faced by households without assets, explicitly deriving the wealth-gap effect."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Asset Inflation Rewards Existing Owners.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The thread's only concrete anchor is a generic placeholder despite source material that supplies a direct household leverage case.",
+      "suggested_repair": "Render the parents' 1977 Vancouver house—$69,000 price, $59,000 mortgage, and roughly $1.5 million later value—and explain how access to leverage let existing ownership compound while later entrants faced the inflated price."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Exponential Improvement Outruns Familiar Intuition.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first two moves explain compounding and the size of later doublings, but move 3 is a generic self-link. The major thread lacks the required source-responsive implication connecting misread exponentials to institutional delay.",
+      "suggested_repair": "Replace move 3 with the unit 12 inference that the next compute doubling adds as much capacity as all prior doublings, so linear forecasts systematically postpone action until cost and capability shifts are already discontinuous."
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "path": "threads/Labor Displacement Does Not Guarantee Replacement Work.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The reasoning names Mark Carney's electricity analogy, but the sole concrete anchor is a generic placeholder and does not preserve the actual source episode or explain what it establishes.",
+      "suggested_repair": "Render Carney's 2018 machine-learning conference comparison and Booth's 'electricity was a match, AI is the sun' rebuttal, or use AlphaGo Zero's 100–0 self-training jump, then state why the case makes replacement-work timing uncertain."
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "path": "threads/Economic Insecurity Can Become Political Polarization.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move connects inequality and lost hope to vulnerability, but the second move is a generic self-link. The causal bridge from insecurity through scapegoating and propaganda to consolidated political power is not developed as a second move.",
+      "suggested_repair": "Use unit 16 to add the ordered bridge: postwar deprivation and hyperinflation erase security, us-versus-them propaganda supplies a simple enemy, and that narrative converts frustration into authoritarian support."
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "path": "threads/Institutions Are Locked Into Yesterday's Success Conditions.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "This major thread has one substantive cognitive-filter move and two generic self-links. Its Kodak anchor does not supply the missing ordered moves inside the reasoning section.",
+      "suggested_repair": "Add a unit 11 mechanism in which film-era success and sunk costs reward defense of existing sales, followed by an inference showing why inventing the digital camera still could not overcome organizational incentives and the fixed mental model."
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "path": "threads/Incumbents Optimize the Model That Is Disappearing.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Both reasoning moves are generic self-linking placeholders. Nothing in the reasoning section explains which incumbent assets or metrics reward optimization of a disappearing model.",
+      "suggested_repair": "Build the unit 10 chain around Blockbuster: store proximity and scale once produced value, digital delivery made those assets liabilities, and adding candy aisles improved short-term revenue while delaying rather than enabling transition."
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "path": "threads/Incumbents Optimize the Model That Is Disappearing.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The only anchor is a generic source-chapter placeholder, so this supporting thread contains no rendered case even though unit 10 provides multiple incumbent failures.",
+      "suggested_repair": "Add the Blockbuster case with 84,000 employees, 9,000 stores, near-free digital delivery, and the short-lived candy-aisle response; explain how optimizing the old route of value hastened the loss."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/Low Rates Can Preserve Values While Increasing Dependence.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Both reasoning moves are generic self-linking placeholders, so the note never explains the sequence from low rates to supported valuations, additional leverage, and greater normalization risk.",
+      "suggested_repair": "Use unit 9 to show banks borrowing federal funds at 0 percent to rebuild balance sheets, cheap credit lifting assets and encouraging leverage, and the resulting sensitivity to later rate increases or weaker income."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/Low Rates Can Preserve Values While Increasing Dependence.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The sole anchor is a generic placeholder and supplies no event, number, institution, or explanatory mapping.",
+      "suggested_repair": "Anchor the thread in the 2008 0 percent funding window—including Morgan Stanley and Goldman Sachs changing charters to access it—and connect that rescue to later dependence; alternatively use the source's lockstep rise in assets after quantitative easing."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/Debt Service Narrows the Policy Menu.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The two reasoning moves explain the constraint, but the only concrete anchor is a generic placeholder and does not show a real policy choice being narrowed by debt service.",
+      "suggested_repair": "Use unit 9's China–US feedback: China holds more than $1.1 trillion in US reserves and cannot simply stop buying Treasuries because higher US rates would cripple consumption and Chinese exports; explain how fixed claims constrain both sides."
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "path": "threads/Cooperation Requires Incentives That Protect the Common System.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The three reasoning moves contain source detail, but the dedicated concrete anchor is a generic placeholder; the major role requires an actual case with an explained evidentiary feature.",
+      "suggested_repair": "Render the prisoner's-dilemma payoff grid—one year each under cooperation versus five years each under mutual betrayal—and explain how it proves that moral preference alone cannot overcome a payoff that rewards defection."
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "path": "threads/Competition Can Trap Actors in Collectively Harmful Choices.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move explains why defection pays, but the second move is a generic self-link. The note does not complete the inference from fear of another actor's defection to a stable, collectively inferior outcome.",
+      "suggested_repair": "Add a unit 17 move using doping, carpool cheating, military spending, or the iterated prisoner's dilemma to show how reciprocal fear makes unilateral restraint unsafe until rules alter the payoff."
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "path": "threads/Competition Can Trap Actors in Collectively Harmful Choices.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The only concrete anchor is a generic placeholder; no named competitive case is explained even though the source supplies several.",
+      "suggested_repair": "Use Lance Armstrong's doping environment or military-spending escalation as the anchor, identify the individual advantage and collective loss, and connect that feature to why a country cannot safely transition alone."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Technological Abundance Needs Broad Participation.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Both reasoning moves are generic self-linking placeholders. The note never explains how technological abundance can coexist with exclusion or why exclusion undermines stability.",
+      "suggested_repair": "Use unit 8 to contrast the $75,000 family potentially living on progressively lower income as prices fall with the book's evidence that the top 5 percent hold more than two-thirds of US wealth; derive why access and purchasing power must accompany production gains."
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "path": "threads/Technological Abundance Needs Broad Participation.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Both listed anchors are generic source-chapter assertions, so the thread has no actual evidence or case for broad participation.",
+      "suggested_repair": "Render the Introduction's wealth-concentration figures or the family stepping off the price treadmill, and explain specifically whether the case demonstrates exclusion from gains or the stabilizing value of shared access."
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "path": "threads/Coordinated Transition Requires New Rules.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move joins deflation, debt reset, and cross-border scope, but the second move is a generic self-link. The reasoning does not explain why unilateral implementation fails or how shared monetary rules change incentives.",
+      "suggested_repair": "Add the Chapter 10 trade-and-currency inference: a one-country reset is punished through trade and exchange rates, while Bretton Woods-style rules prevent unilateral manipulation and make coordinated adjustment credible."
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "path": "threads/Transition Narratives Can Either Clarify or Divide.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move identifies divisive us-versus-them narratives, but the second move is a generic self-link. The decoder never supplies the contrasting mechanism by which a narrative could clarify shared structural causes and burdens.",
+      "suggested_repair": "Add a source-responsive move that contrasts Hitler's sentiment-driven scapegoating with the book's own system-level account of technology, debt, and inequality, explaining how causal framing directs people either toward shared redesign or toward enemies."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "technology-driven-deflation",
+      "name": "Technology-Driven Deflation",
+      "path": "concepts/Technology-Driven Deflation.md",
+      "note_sha256": "b71f22da98a6cc967e289dfa53f16c8750822100b731e30e6da216a63318991f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Technology-driven deflation is the sustained downward pressure on prices that follows from technology's exponential improvement in price-performance: as technology spreads into an industry, it lowers the marginal cost of producing and delivering value, so prices fall because they can and must.…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Because the same force that gave abundance in phones is now moving into almost every industry, deflation follows the spread of technological capability rather than a single product category. Each doubling of compute power (Moore's law) brings a roughly 21 percent annual decline in price-to-performance,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Motorola-to-smartphone comparison, credit-masked price puzzle, and Swanson's-law solar example are sufficient and explanatory across units 8 and 13; the other five claimed recurrences remain non-evidentiary."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Technology-Driven Deflation from Asset Inflation and Debt-Deflation Spiral; for example, Technology-driven deflation concerns falling production costs that expand real access. Asset inflation concerns the credit-supported rise of market valuations of scarce claims; the two can coexist, so observing one does not refute the other."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Technology-driven deflation is the book's starting mechanism, the productive force that tests every assumption of the inflation-based economy analyzed by Technology-Driven Deflation Conflicts With a Debt-Dependent Economy and broadened by Technology Lowers the Cost of More Than Physical Goods."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "nominal-debt-burden",
+      "name": "Nominal Debt Burden",
+      "path": "concepts/Nominal Debt Burden.md",
+      "note_sha256": "bb1364db8ca329ed1b03e4e60ad17fe15562d3affe50c4015b49aefad6f151d0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: A nominal debt burden is an obligation stated in fixed money terms (a mortgage, a bond, a government's deficit) whose practical weight changes as the prices, wages, and purchasing power against which it must be serviced change. Because the debt does not shrink with the price level,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Inflation makes fixed debt easier to repay, because you pay yesterday's larger dollars with tomorrow's smaller ones; deflation does the opposite, making borrowers pay the same nominal amount from smaller or less certain cash flows. This asymmetry is why governments and households target inflation, and why deflation combined with debt is,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The source-specific 1970 repayment arithmetic and debt-deflation explanation ground the central relation across units 8 and 9; unit 18 is an unfulfilled recurrence rather than a role-floor failure."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Nominal Debt Burden from Asset Inflation and Debt-Deflation Spiral; for example, Nominal debt burden concerns the fixed obligation that must be serviced. Asset inflation concerns the market valuation of claims; rising asset values can mask a debt burden, but the burden remains fixed and must still be paid."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Nominal debt burden is the static obligation whose changing real weight drives Deflation Raises the Relative Weight of Fixed Debt and narrows the menu in Debt Service Narrows the Policy Menu."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "debt-deflation-spiral",
+      "name": "Debt-Deflation Spiral",
+      "path": "concepts/Debt-Deflation Spiral.md",
+      "note_sha256": "15701251a12d681e6ecfd72ace9d388dfc5658ee3dd81f44ea8b46e3ad48bb6f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: A debt-deflation spiral is a reinforcing feedback loop in which falling prices reduce the cash flows available to service fixed debts, forcing repayment and deleveraging that further depress demand, weaken collateral, and spread the contraction beyond the initial borrower or sector. Unlike a single recession,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Once deflation meets a large stock of fixed debt, repayment and asset sales reduce demand, stressed assets weaken collateral, and the attempt to preserve balance sheets spreads the contraction system-wide. The mechanism is why the book insists policy cannot simply allow prices to fall after decades of credit expansion,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The 2008 housing and interconnection case is specific, but the unit 18 placeholder supplies no second source-responsive case for a central decoder mapped to units 9 and 18."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Debt-Deflation Spiral from Technology-Driven Deflation and Nominal Debt Burden; for example, The spiral is the pathological financial feedback triggered by falling prices. Technology-driven deflation is the productive force that lowers costs; the spiral is what happens when that force meets a debt-saturated system, so conflating them hides the policy problem."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Debt-deflation spiral is the systemic risk latent in the credit model, the mechanism developed by Debt-Deflation Feedback Converts Stress Into a System Problem and bounded by the restructuring debate in Austerity and Restructuring Are Linked Under Deflation."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "asset-inflation",
+      "name": "Asset Inflation",
+      "path": "concepts/Asset Inflation.md",
+      "note_sha256": "bce644075124fc9343340bfbd5112b5daa0bb6d24c96d1a7eb3a9cc1654eba3d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Asset inflation is the rise in the market value of scarce claims (housing, stocks, resources, art) driven by abundant credit, low borrowing costs, and the shared expectation that money and nominal incomes will keep growing.…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: When credit expands faster than the economy, the new money flows into assets faster than into wages, lifting the price of things people can leverage against the assumption of continued inflation. The process generates real wealth for holders of assets while increasing the barrier to entry for those without,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The source-specific examples—The parents' Vancouver house; Asset price inflation funds more borrowing—identify concrete cases and explain how they instantiate Asset Inflation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Asset Inflation from Technology-Driven Deflation and Nominal Debt Burden; for example, Asset inflation concerns the valuation of scarce claims under abundant credit. Technology-driven deflation concerns falling production costs; the two diverge, so consumer prices can be forced up by credit even as production costs fall."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Asset inflation is the distributional mechanism analyzed by Asset Inflation Rewards Existing Owners and the expectation structure exposed by Asset Prices Depend on Expectations About Money and Credit."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "exponential-change",
+      "name": "Exponential Change",
+      "path": "concepts/Exponential Change.md",
+      "note_sha256": "045e83c529ef6f14b2143a12f075a0c22480561c1d288e261b4c9d9bfb35cc3d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Exponential change is a compounding process in which a quantity grows by a constant fraction per period, so each increment builds on a larger base and equal percentage improvements produce increasingly large absolute effects over time.…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Because exponential growth compounds, early doublings look small and late doublings look enormous, which is why intuition, calibrated to linear change, systematically misjudges it. Moore's law (transistors doubling roughly every eighteen months, with about a 21 percent annual price-to-performance decline) is the canonical instance,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Three strong Chapter 4 examples explain compounding, but the note does not decode why exponential change matters in its separately mapped cognitive-lock-in and AI recurrences."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Exponential Change from Creative Destruction and Institutional Lock-In; for example, Exponential change is the shape of technology's price-performance curve. Creative destruction is the market process by which new value displaces old; exponential change drives the pace, but the destruction is a separate industry-level consequence."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Exponential change is the pace dynamic explained by Exponential Improvement Outruns Familiar Intuition and the reason Delay Turns Adjustment Into Transition Risk rather than a gentle transition."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "creative-destruction",
+      "name": "Creative Destruction",
+      "path": "concepts/Creative Destruction.md",
+      "note_sha256": "ebbac76fe8b7ef8c93b7e64ee9cd78c7f3eeda218140de035bdd04510a564854",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Creative destruction, a term the book takes from Joseph Schumpeter, is the near-constant process by which innovative entrepreneurs break old monopolies and form new ones, destroying the value established companies enjoyed from a previous technological, regulatory, or organizational paradigm while creating new value.…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: New technology changes where business value is derived from, so the incumbent's most valued and often most leveraged assets become the noose around its neck. The process is not steady: it clusters at windows of opportunity defined by timing, regulation, and breakthroughs,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Blockbuster's 9,000-store liability, Kodak's failure after inventing digital photography, and Schumpeter's institutional warning ground the decoder across units 10 and 11; the unused unit 12 and 13 placeholders are reservations rather than a role-floor failure."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Creative Destruction from Network Effects and Exponential Change; for example, Creative destruction is the process of value migrating from old to new arrangements. Network effects are a mechanism of concentration that can capture the gains of destruction; destruction opens a window, network effects can close it into a new monopoly."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Creative destruction is the market process behind Digital Distribution Erodes Scarcity-Based Advantages and Incumbents Optimize the Model That Is Disappearing, and the force Schumpeter feared in Institutions Are Locked Into Yesterday's Success Conditions."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "network-effects",
+      "name": "Network Effects",
+      "path": "concepts/Network Effects.md",
+      "note_sha256": "c7145e636a57732a41a39009fffa46b6138937596fc73c14ee518248a7835d33",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: A network effect exists when the value of a product or service to each user increases as the number of users (or suppliers, data, connections) increases, creating a positive feedback loop of value. The book distinguishes it from economies of scale: scale gives buying power,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Strong network effects create lock-in and winner-take-all markets, because the leading platform's growing user base makes it both more useful and harder to displace. Paradoxically, the same network effects once expected to make the Internet a great equalizer have concentrated power in a few platforms that aggregate supply and learn from t…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The source-specific examples—Network effects as 70 percent of tech value; Aggregating all supply—identify concrete cases and explain how they instantiate Network Effects."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Network Effects from Creative Destruction and Asset Inflation; for example, Network effects are a mechanism of value concentration through participation. Creative destruction is the process of value migrating; network effects can capture the gains of a destruction window and close it into a new monopoly."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Network effects are the concentration mechanism qualified by Network Effects Can Concentrate Digital Value, explaining why digital abundance can coexist with monopoly power."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "labor-displacement",
+      "name": "Labor Displacement",
+      "path": "concepts/Labor Displacement.md",
+      "note_sha256": "dbb727e58578462c73cf77016dc4a45a250b2e74dc32089f845ca00e87b7c1d2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Labor displacement is the removal or radical transformation of paid work when technology eliminates tasks, intermediaries, or inefficiencies that previously provided employment. The book treats it as central because what appears as waste from a production perspective is wages and revenue from a household perspective,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Because most of today's jobs come from the same inefficiencies that technology replaces, efficiency that lowers prices also removes incomes, decoupling productivity from household purchasing power. Whether new industries absorb the displaced workers is uncertain in timing, scale, and accessibility,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds displacement in the loss of income-bearing inefficiency and Booth's rejection of the electricity analogy across two chapters, but its unit 8 and 18 recurrence is not actually decoded."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Labor Displacement from Technology-Driven Deflation and Creative Destruction; for example, Labor displacement concerns the income side of efficiency. Technology-driven deflation concerns the price side; the two are the same force viewed from production versus household, so conflating them hides the demand problem."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Labor displacement is the demand-side consequence central to Efficiency Removes Costs That Were Also Incomes, Machine Intelligence Deepens the Labor Transition, and Labor Displacement Does Not Guarantee Replacement Work."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "institutional-lock-in",
+      "name": "Institutional Lock-In",
+      "path": "concepts/Institutional Lock-In.md",
+      "note_sha256": "13c7ef5a3d7aec6c500bf2c012681a5ac7334a658ab6bbc5e1c4f51d485862fe",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Institutional lock-in is the tendency of organizations, governments, and public systems to keep operating by the mental and organizational model that made them successful, even after the environment that justified that model has changed. It is reinforced by sunk-cost and confirmation biases, short-term incentives,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Repeated success hardens a model while short-term rewards make a costly departure from it difficult to justify, and the longer a stable pattern persists the more comfortable experts become in defending it. The result is that institutions (and the experts within them) fail to see changes a beginner's mind would catch,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The unit 11 cognitive-bias cases and unit 18 public-institution case are sufficient across material recurrence, while the unit 10 and 12 placeholders are non-evidentiary reservations."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Institutional Lock-In from Incentive Trap and Exponential Change; for example, Institutional lock-in preserves an inherited system against a changed environment. An incentive trap can arise even when all actors understand the shared harm; lock-in is about cognitive and organizational rigidity, incentive traps about payoff structures."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Institutional lock-in is the rigidity analyzed by Institutions Are Locked Into Yesterday's Success Conditions and its cognitive root in Beliefs Filter Evidence Through Familiar Models, and it is why Public Institutions Can Miss Their Own Transition Risk."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "transition-risk",
+      "name": "Transition Risk",
+      "path": "concepts/Transition Risk.md",
+      "note_sha256": "fb450c192ce7447f96cb3b4bba580dfdeace37167910865a015cd4a5890861bc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Transition risk is the danger that arises not from technology itself but from the period in which the old system and the new system coexist uneasily, because jobs, debt contracts, institutions, and public expectations adapted to the old cost structure cannot adjust as fast as capability changes.…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Because deflation is exponential and adaptation is institutional and political, every delay widens the gap between the system people are operating and the system that the new cost structure implies, accumulating leverage and entrenched expectations that narrow the politically acceptable responses.…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The unit 8, 9, and 18 cases connect lost hope, political escalation, and delayed adjustment to the transition mechanism, satisfying the central floor; seven placeholder recurrences still need cleanup."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Transition Risk from Technology-Driven Deflation and Institutional Lock-In; for example, Transition risk concerns the period of mismatch between capability and adaptation. Technology-driven deflation is the productive force; transition risk is what happens when institutions fail to adapt to it, so the two are cause and vulnerability, not the same thing."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Transition risk is the danger that gives the book its urgency, named by Delay Turns Adjustment Into Transition Risk, Public Institutions Can Miss Their Own Transition Risk, and resolved in time by Future Stability Depends on Adapting Before Crisis Forces Adaptation."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "policy-tradeoff",
+      "name": "Policy Tradeoff",
+      "path": "concepts/Policy Tradeoff.md",
+      "note_sha256": "7549a764a2e6f67c88b04f07a4a46c52db02c587e11d32e315d2324ebd16df98",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: A policy tradeoff, in the book's framing, is the fact that the available responses to the debt-and-deflation problem each improve one dimension while imposing costs elsewhere, so the choice is never between a painless intervention and inaction but among different distributions of pain. Ray Dalio's four levers (austerity,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Each lever changes who bears the cost of adjustment: austerity depresses activity while obligations remain, restructuring wipes out wealth too fast, money-printing preserves values while increasing dependence, and transfers move purchasing power but create distributional conflict. Because none is painless,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The unit 18 four-lever analysis and austerity-to-restructuring feedback are source-specific and sufficient for a supporting decoder, with the unit 9 and 17 placeholders retained as reservations."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Policy Tradeoff from Incentive Trap and Coordinated Transition; for example, A policy tradeoff concerns the distribution of costs across response options. An incentive trap concerns the payoff structure that drives individual actors; tradeoffs shape the menu, traps shape the behavior within it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Policy tradeoff is the framing concept of Policy Faces Painful Partial Adjustments and the four levers elaborated by Austerity and Restructuring Are Linked Under Deflation, Monetary Guarantees Shift Costs Forward, and Transfers Preserve Demand but Create Distributional Conflict."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "incentive-trap",
+      "name": "Incentive Trap",
+      "path": "concepts/Incentive Trap.md",
+      "note_sha256": "7335c6f183144d3110fd5eae48d86eb266f5e3108dead8cd23810dd791896e2c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: An incentive trap is a pattern, modeled by the prisoner's dilemma and iterated games, in which each actor's self-interested choice is rational in isolation yet leads the group to an outcome worse for everyone, including themselves. Unlike institutional lock-in, it can arise even when all actors understand the shared harm,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Wherever a shared resource, norm, or future is at stake, the individual payoff to defection can make restraint feel unsafe, turning mutual suspicion into a stable but inferior equilibrium. Repeated interaction, transparency, enforcement, and shared identity can shift the payoffs toward cooperation,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Unit 17's numerical prisoner's-dilemma payoff and the doping, carpool, and military examples provide more than the supporting-role floor; the unexplained unit 16 binding remains a reservation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Incentive Trap from Institutional Lock-In and Policy Tradeoff; for example, An incentive trap concerns the payoff structure that rewards defection. Institutional lock-in concerns cognitive and organizational rigidity that preserves an inherited model; a trap can persist even with full understanding, lock-in persists through blindness."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Incentive trap is the strategic vulnerability behind Cooperation Requires Incentives That Protect the Common System and Competition Can Trap Actors in Collectively Harmful Choices, and the reason cooperation needs rule redesign."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "coordinated-transition",
+      "name": "Coordinated Transition",
+      "path": "concepts/Coordinated Transition.md",
+      "note_sha256": "2a0db7d4983e1278c5a4012b4e29c8aecf7fc5f43388f44ae0f042bf3e9d2d5b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The definition identifies the kind of thing and its necessary properties: Coordinated transition is the book's constructive alternative to both indefinite deferral and unmanaged collapse: a durable redesign of the economic operating system, including debt restructuring, access to productivity gains, broad participation in demand, and the protection of long-term investment from short-term incentives,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The operational account explains the book's mechanism: Rather than fighting deflation with ever more debt, a coordinated transition embraces technology-driven deflation, restructures the fixed debt claims that make deflation dangerous, broadens participation so demand and legitimacy survive the labor transition, and aligns incentives so countries do not defect against each other.…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Preface's operating-system redesign and Chapter 10's deflation, debt-reset, and Bretton Woods cases provide real grounding, but four generic placeholders leave a central concept's claimed recurrence under-explained."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Coordinated Transition from Policy Tradeoff and Incentive Trap; for example, Coordinated transition is the constructive redesign that resolves the tradeoffs over time. A policy tradeoff names the cost each lever imposes; transition is the multi-lever process that aims to dissolve the tradeoffs rather than live with them."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to Booth's argument rather than to a dictionary definition: Coordinated transition is the constructive alternative synthesized by Coordinated Transition Requires New Rules and Abundance Is a Design Problem as Well as a Production Problem, and timed by Future Stability Depends on Adapting Before Crisis Forces Adaptation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Technology-Driven Deflation Conflicts With a Debt-Dependent Economy",
+      "path": "threads/Technology-Driven Deflation Conflicts With a Debt-Dependent Economy.md",
+      "note_sha256": "88b3bb3fa16109948ff0cabccbc6e0b0f6f7d2bd7e5da70762dcd3091fb29a16",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Technology-driven cost decline can create abundance, but it conflicts with an economic system organized around inflation, rising nominal incomes, appreciating assets, and expanding credit, and pretending that system still works is the source of the mounting debt, inequality, and polarization we see."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Technology is deflationary by nature\" → premise \"Our systems were built for inflation\" → mechanism \"Credit masks the underlying deflation\" → implication \"The conflict drives polarization\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "$185 trillion of debt for $46 trillion of growth is a concrete source case whose evidentiary role is explained: The Introduction reports that since 2000 the world economy grew from about $33.5 trillion to $80 trillion, but to achieve that growth total debt grew to over $247 trillion, meaning it took about $185 trillion of global debt to produce $46 trillion of growth.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Technology's effects vary by sector, timing, and policy; the argument concerns the cumulative direction of an increasingly digital economy rather than an immediate uniform fall in all prices, and a single observed rise in house prices does not refute the underlying cost decline."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because the deflationary force is exponential and the inflationary system is debt-dependent, the central challenge is not whether technology is good or bad but whether money, debt, distribution, and incentives can be adapted to a new cost structure before the conflict manifests in deeper inequality, polarization, and conflict."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology Lowers the Cost of More Than Physical Goods (elaboration); Credit Sustains an Inflationary Growth Model (elaboration); Exponential Improvement Outruns Familiar Intuition (elaboration); Technology's Gains Are Distributed Through Institutions (elaboration); Institutions Are Locked Into Yesterday's Success Conditions (elaboration);…."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Technology Lowers the Cost of More Than Physical Goods",
+      "path": "threads/Technology Lowers the Cost of More Than Physical Goods.md",
+      "note_sha256": "d57dd793eece10bb6f2332ce23ed97b6364a72a3dd44cab24c489694ff621e86",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Digital systems reduce the cost of information, distribution, coordination, and increasingly production itself, so deflationary pressure follows the spread of technological capability rather than a single product category and will extend across the economy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "Two source-specific moves explain information efficiency and capability spread, but the generic third move prevents the major decoder from reaching its three-move floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The body echoes unit 10's information-efficiency claim, but the required major-thread concrete anchor is only a placeholder and cannot be independently decoded."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Some sectors retain physical, regulatory, or social constraints that slow cost decline and preserve scarcity, so the spread is uneven and the claim concerns the cumulative direction rather than an immediate, uniform price fall."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because cost decline follows the spread of capability, the deflationary pressure will broaden as technology reaches every industry, which means the inflationary system's central assumption, that we can outrun the trend, becomes less tenable with each doubling."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Digital Distribution Erodes Scarcity-Based Advantages (elaboration); Network Effects Can Concentrate Digital Value (qualification); Efficiency Removes Costs That Were Also Incomes (elaboration); Deflation Changes the Rules Rather Than Ending Prosperity (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Digital Distribution Erodes Scarcity-Based Advantages",
+      "path": "threads/Digital Distribution Erodes Scarcity-Based Advantages.md",
+      "note_sha256": "68b88bdc094a7120bd8fcdf3414c70e4e1801d032dae67bb16cd935b729abed1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: When information and services can be delivered cheaply at scale, firms whose power depended on controlling physical distribution or access face structural erosion of their advantage, because technology changes the route by which value reaches users and turns formerly valuable assets into liabilities."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Distribution power came from scarcity\" → mechanism \"Digital delivery changes the value route\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Blockbuster's 9,000 stores as a noose is a concrete source case whose evidentiary role is explained: Blockbuster at its peak had 84,000 employees and 9,000 stores built close to customers, but when digital delivery turned instantaneous and free its physical-distribution advantage became its disadvantage almost overnight, and the most innovative thing it could do was add candy aisles. The case shows a valued,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: New digital systems can create their own bottlenecks and concentration, so lowered distribution costs do not guarantee open competition; the erosion of one scarcity can give rise to another."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because digital delivery changes where value is derived from, incumbents whose balance sheets are built on the old distribution model face structural rather than managerial decline, which is why even good management cannot save them without changing the model."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology Lowers the Cost of More Than Physical Goods (prerequisite); Incumbents Optimize the Model That Is Disappearing (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Network Effects Can Concentrate Digital Value",
+      "path": "threads/Network Effects Can Concentrate Digital Value.md",
+      "note_sha256": "59715f9615df9816bbb24b9395f3c7e460a303f5564f19708c29a77c702c0125",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Technology can lower user costs while concentrating ownership and market power, because strong network effects create lock-in and winner-take-all markets in which abundance for consumers coexists with concentration of profits and control for the owners of the dominant network."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Network effects differ from scale\" → implication \"Abundance for consumers, concentration for owners\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Network effects as 70 percent of tech value is a concrete source case whose evidentiary role is explained: Chapter 2 cites an NFX three-year study finding that network effects accounted for 70 percent of the value in technology companies over the last twenty-three years, and the platforms aggregate all supply (on Amazon it is products, on YouTube it is videos) so the supplier base can scale indefinitely without the owner bearing the cost.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Network effects can be limited by interoperability, regulation, multi-homing, or a new technological shift, so the concentration is powerful but not permanent."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because abundance and concentration can coexist, the policy problem is not whether technology helps consumers but how the gains from cheap, networked production are distributed, which feeds directly into the inequality and participation threads."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology Lowers the Cost of More Than Physical Goods (qualification); Inequality Is a Systemic Distribution Problem (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Efficiency Removes Costs That Were Also Incomes",
+      "path": "threads/Efficiency Removes Costs That Were Also Incomes.md",
+      "note_sha256": "7be845876acafd9edc5bb32878f087ccc6f25b979e2fa1ccef131f327d170069",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Technological efficiency improves output and lowers prices while removing the jobs, markups, and intermediary revenues that previously supplied household income and demand, because what is waste from a production perspective is wages and revenue from a household perspective."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Waste and inefficiency are our jobs\" → implication \"Efficiency does not solve the income problem\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The source-specific premise establishes the mechanism, but the supporting-role floor still requires one concrete case and the rendered anchor provides none."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: New industries can create work and value, but the timing, scale, and accessibility of replacement income are uncertain, so the claim preserves the distributional risk rather than asserting permanent joblessness."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because efficiency removes costs that were incomes, lower prices alone do not produce shared prosperity; the transition requires institutions that distribute purchasing power, which connects efficiency directly to the inequality and demand threads."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology Lowers the Cost of More Than Physical Goods (elaboration); Labor Displacement Does Not Guarantee Replacement Work (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Deflation Changes the Rules Rather Than Ending Prosperity",
+      "path": "threads/Deflation Changes the Rules Rather Than Ending Prosperity.md",
+      "note_sha256": "be4d22958b4266c2b347f9342833395849ad602078df0b3e18608d36455dc3aa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Deflation is not intrinsically good or bad; it just matters where you put your money, with holders of currency winning and holders of debt struggling, so the fear of deflation reflects the rules of an inflation-based system rather than the nature of prosperity itself."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Deflation means more for your money\" → implication \"Winners and losers depend on position\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Stepping off the treadmill is a concrete source case whose evidentiary role is explained: The Introduction argues that if everything gave more performance and fell in price, a family making $75,000 could make $70,000 the next year with dollars going further, stepping off the treadmill of chasing ever-higher prices and jobs. The case shows deflation as the route to abundance, not the end of prosperity."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Abundance does not eliminate ecological, social, or political constraints; it changes one set of material constraints while leaving others to govern, so embracing deflation does not by itself solve distribution."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because deflation changes the winners and losers rather than ending prosperity, the choice between inflation and deflation is a choice of rules, which reframes the policy debate from fighting deflation to designing the institutions that let abundance be shared."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology Lowers the Cost of More Than Physical Goods (elaboration); Deflation Raises the Relative Weight of Fixed Debt (qualification)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Credit Sustains an Inflationary Growth Model",
+      "path": "threads/Credit Sustains an Inflationary Growth Model.md",
+      "note_sha256": "7c0b279a7a4983874fb8fe82387f4965e4f0cfda97c5c34ae7da07b642d1c8f2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Easy credit, created at a pace hard to comprehend, is the only thing driving growth today, and the rise of that credit and debt keeps the inflationary model alive by pulling demand forward while making the system dependent on its own continuous expansion."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The Ponzi analogy is source-responsive, but two missing moves leave the debt-to-demand-to-dependence inference under-explained for a major decoder."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Asset inflation funds more borrowing is a concrete source case whose evidentiary role is explained: Chapter 1 draws on Adair Turner's Between Debt and the Devil to describe unfettered borrowing financed not by creating goods and services but by the price inflation of assets already owned, which fuels further asset inflation and ever more debt like hamsters on a wheel. The case shows the model as a self-reinforcing credit loop."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Borrowing can finance productive investment, and debt-fueled spending is not always bad; the critique concerns debt expansion used to preserve an incompatible economic structure rather than to fund smart long-term investment."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because growth now depends on continuous credit expansion, the system cannot tolerate either the natural deflation technology produces or the slowing of debt growth, which sets up the deflation, debt-burden, and policy threads as direct consequences."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Deflation Raises the Relative Weight of Fixed Debt (elaboration); Debt-Deflation Feedback Converts Stress Into a System Problem (elaboration); Monetary Support Can Defer Rather Than Resolve Adjustment (qualification); Asset Inflation Rewards Existing Owners (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Deflation Raises the Relative Weight of Fixed Debt",
+      "path": "threads/Deflation Raises the Relative Weight of Fixed Debt.md",
+      "note_sha256": "93b9d9b989f7e1968a592ddaa2c0e94077344b0456ba5d52d2b0874418814f7f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Deflation raises the relative weight of fixed debt, because a loan does not automatically shrink with the price level, so as prices and incomes fall the real burden of repayment rises and the cash flows meant to service the debt become smaller or less certain."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "One valid premise and a strong numerical anchor are present, but the second source-responsive reasoning move is missing."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "A 1970 debt paid in 13 hours is a concrete source case whose evidentiary role is explained: Chapter 1 shows inflation eroding debt: a 1970 wage of $3.25/hour matches $25/hour today, so a 100-hour debt of $325 could be paid with 13 hours of work today, even with interest. The arithmetic reverses under deflation, making the same debt cost more hours of work, and the case makes the asymmetry concrete in numbers."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Debt contracts can be restructured, incomes may vary differently from prices, and some borrowers hold assets that offset the burden, so the rising real burden is a risk mechanism rather than a uniform outcome."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because deflation raises the real weight of fixed debt, any policy that allows deflation to proceed must also address the debt stock, which is why debt restructuring becomes unavoidable rather than optional."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Credit Sustains an Inflationary Growth Model (prerequisite); Debt-Deflation Feedback Converts Stress Into a System Problem (elaboration); Debt Service Narrows the Policy Menu (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Debt-Deflation Feedback Converts Stress Into a System Problem",
+      "path": "threads/Debt-Deflation Feedback Converts Stress Into a System Problem.md",
+      "note_sha256": "e6ff2a31efed85059a4818a41690bf81df132ac771c038364e2b6f0e8d52fd71",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Debt-deflation feedback converts localized stress into a system problem, because repayment and deleveraging reduce demand, stressed assets weaken collateral, and the attempt to preserve balance sheets spreads the contraction beyond the initial borrower or sector through the credit system's interconnections."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"The system runs on trust and interconnection\" → mechanism \"Stress spreads through balance sheets\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "2008's interconnections unwound globally is a concrete source case whose evidentiary role is explained: Chapter 1 traces the 2008 crisis to years of loose credit and financial engineering that built an unprecedented housing bubble; when housing unwound, the global interconnections that caused the run-up unwound with it, risking the entire economic system.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Policy, restructuring, and strong balance sheets can interrupt the loop, so the claim describes a risk mechanism rather than an inevitable sequence that must run to completion."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because the feedback can convert localized stress into a systemic crisis, policy cannot simply allow deflation to clear the system after a debt buildup, which is why governments feel compelled to intervene and why mere deferral leaves the danger intact."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Credit Sustains an Inflationary Growth Model (elaboration); Monetary Support Can Defer Rather Than Resolve Adjustment (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Monetary Support Can Defer Rather Than Resolve Adjustment",
+      "path": "threads/Monetary Support Can Defer Rather Than Resolve Adjustment.md",
+      "note_sha256": "5392e68283bb20665bf0704c2b29658619f21632f88f723f053a64b0c7d86ace",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Monetary support can defer rather than resolve adjustment, because easing and stimulus sustain demand and valuations by making borrowing easier while increasing claims on future income and leaving the underlying conflict between technology deflation and a debt-dependent system unresolved."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 0,
+          "rationale": "The required reasoning section contains no semantic moves at all; the claim and QE anchor cannot substitute for the missing inference."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Quantitative easing's pizza slicing is a concrete source case whose evidentiary role is explained: Chapter 1 explains quantitative easing as creating new balance-sheet credits to inject liquidity, which by nature causes currency devaluation: the government doesn't have more assets, it represents them with more units of currency, like cutting a pizza into twelve slices instead of eight,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Emergency support can prevent unnecessary collapse and was necessary in 2008 to avoid a breakdown of the global system; the concern is its indefinite use as a permanent substitute for structural adjustment, not its use in a crisis."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because monetary support defers rather than resolves the adjustment, each intervention leaves a larger debt stock and a larger mismatch to be resolved later, which narrows future options and makes the eventual reckoning larger."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Credit Sustains an Inflationary Growth Model (qualification); Monetary Guarantees Shift Costs Forward (elaboration); Low Rates Can Preserve Values While Increasing Dependence (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Asset Inflation Rewards Existing Owners",
+      "path": "threads/Asset Inflation Rewards Existing Owners.md",
+      "note_sha256": "eae0db30c741ebe20a86a7d01159032c9876b77c298e7bcb01b293292b85303c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Asset inflation rewards existing owners, because easy credit and the expectation of inflation lift the value of scarce claims, while people without those claims must save or borrow more to obtain the same assets, so the same policy that stabilizes the system widens the wealth gap."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "One source-specific premise is present, but the missing second move leaves the owner-versus-nonowner inference incomplete."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The body is source-aware, but the concrete-evidence section provides no actual episode or figures for this supporting decoder."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Asset ownership is not confined to a single social group, and lower borrowing costs can help some new entrants, so the effect depends on access and leverage rather than being absolute."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because asset inflation rewards existing owners, the policy that preserves the inflationary system simultaneously widens inequality and fuels the political polarization the book treats as a primary symptom of system failure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Credit Sustains an Inflationary Growth Model (elaboration); Inequality Is a Systemic Distribution Problem (elaboration); Asset Prices Depend on Expectations About Money and Credit (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Exponential Improvement Outruns Familiar Intuition",
+      "path": "threads/Exponential Improvement Outruns Familiar Intuition.md",
+      "note_sha256": "e3bf20ef961ad5038c3781c5853df67c9b0c005dcebc6b0f2d4e12d14e96e6d8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Exponential improvement outruns familiar intuition, because repeated percentage gains produce small-looking early changes and very large absolute effects after enough cycles, so institutions calibrated to linear change dismiss the trend for a long time and are then overtaken by it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "Two strong moves establish the mechanism, but the placeholder final move keeps this major decoder below its three-move floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Moore's law and the cost of a megabyte is a concrete source case whose evidentiary role is explained: Chapter 4 cites Moore's law as approximately thirty-three doublings of transistors so far, with a roughly 21 percent annual price-to-performance decline, and notes the cost of one megabyte of hard drive memory fell from about $1 million in 1967 to 2 cents today.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Exponential patterns can slow, plateau, or be constrained by physical and institutional limits, and the book notes Moore's law may follow sigmoid S-curves with step changes to new technologies; the claim concerns the danger of linear extrapolation rather than asserting endless doubling."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because exponential improvement outruns intuition, the deflationary transition will arrive faster than institutions expect, which is why delay is so dangerous and why the transition-risk threads treat timing as the critical variable."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Price-Performance Improvement Rewrites Cost Structures (elaboration); Cheap Energy Extends the Deflationary Transition (elaboration); Machine Intelligence Deepens the Labor Transition (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Price-Performance Improvement Rewrites Cost Structures",
+      "path": "threads/Price-Performance Improvement Rewrites Cost Structures.md",
+      "note_sha256": "06dea592b17bebb78cb3995f3924cc142708ba5b463d3c137840243d625a5f58",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Price-performance improvement rewrites cost structures, because each doubling of compute, storage, communication, or production capability reduces its cost and opens applications that were previously uneconomic, lowering the marginal cost across an expanding set of industries."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Each improvement reduces cost and opens use\" → implication \"Deflation rides the exponential wave\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "3D printing collapses the production chain is a concrete source case whose evidentiary role is explained: Chapter 4 traces additive manufacturing from dismissed knickknacks to a $7.3 billion industry printing Adidas Yeezys from liquid, with materials expanding from metal to glass to food to cells; when most of a product's cost is in production, finance, storage, and transport,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Price-performance gains do not translate immediately into all consumer prices or all sectors, because adoption and complementary investments take time and existing infrastructure must be depreciated."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because price-performance improvement rewrites cost structures industry by industry, the deflationary pressure broadens as each new application becomes economic, which is why the book treats the spread of capability rather than any single device as the engine of the transition."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Exponential Improvement Outruns Familiar Intuition (elaboration); Efficiency Removes Costs That Were Also Incomes (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Cheap Energy Extends the Deflationary Transition",
+      "path": "threads/Cheap Energy Extends the Deflationary Transition.md",
+      "note_sha256": "723508a0d8a8122814840b605dec92139011aeeb6ff28a313e86bc91c2d5fca9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Cheap energy extends the deflationary transition, because energy is an input to almost everything, so a durable decline in its cost, driven by solar's exponential price fall, changes many downstream prices and investment assumptions and removes the jobs tied to the old inefficient energy infrastructure."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Energy is the universal input\" → mechanism \"Solar follows Swanson's law\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Coal already running at a loss is a concrete source case whose evidentiary role is explained: Chapter 5 cites Carbon Tracker finding that 42 percent of the world's coal plants already run at a loss and that it costs 35 percent more to keep existing coal plants running than to build new renewable generators, with Lazard data showing utility-grade solar's levelized cost dropping 88 percent in ten years.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Energy systems retain physical, environmental, and infrastructure constraints, and solar is intermittent so storage innovation is required, making the transition uneven across regions and uses rather than instantaneous."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because cheap energy is a near-universal input, its deflation ripples through almost every industry, so adding cheap-energy deflation to technology deflation makes the inflationary system's central problem substantially harder to outrun."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Exponential Improvement Outruns Familiar Intuition (elaboration); Efficiency Removes Costs That Were Also Incomes (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Machine Intelligence Deepens the Labor Transition",
+      "path": "threads/Machine Intelligence Deepens the Labor Transition.md",
+      "note_sha256": "cc22fdd6c73515f7e34573cbb878d74c1b6760dbe983a55bb5a93e6eac016535",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Machine intelligence deepens the labor transition, because when systems perform recognition, prediction, coordination, and decision support at scale, more categories of paid task can be reorganized or eliminated, and unlike electricity, AI is exponential and on a path toward capability that may not produce the replacement jobs past transitions did."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"AI is exponential, electricity was not\" → implication \"Narrow AI already reshapes domains\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "AlphaGo's creative move is a concrete source case whose evidentiary role is explained: Chapter 6 recounts AlphaGo's 2016 victory over Lee Sedol, including the thirty-seventh move of game 2 that human commentators first dismissed as a mistake and then recognized as brilliant, the first time an AI was called creative, and AlphaGo Zero's subsequent 100-0 defeat of its predecessor after teaching itself without human games.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Automation can complement workers and create new occupations, and historical analogy remains informative; the claim preserves uncertainty about the balance and timing of displacement versus replacement rather than asserting total replacement."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because machine intelligence deepens the labor transition, the demand-side problem of who earns income in a deflationary economy becomes more acute, raising the stakes for the distribution and participation threads."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Exponential Improvement Outruns Familiar Intuition (elaboration); Labor Displacement Does Not Guarantee Replacement Work (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Technology's Gains Are Distributed Through Institutions",
+      "path": "threads/Technology's Gains Are Distributed Through Institutions.md",
+      "note_sha256": "2a20a691d24f54cf5c11432a00d6b472ea2493902a6dfff93a0c9e4933cdbbc3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Technology's gains are distributed through institutions, so a lower-cost technology can benefit users, owners, and workers in very different proportions depending on how markets, assets, and policy allocate its gains, and the same force that could produce abundance has produced widening inequality and lost hope."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"The same force, different outcomes\" → mechanism \"Owners capture while wages lag\" → implication \"Institutions cannot assign gains without tradeoffs\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The squeezed middle class is a concrete source case whose evidentiary role is explained: The Introduction reports that in the United States the top 5 percent hold more than two-thirds of the wealth while the remaining 95 percent fight for the other third, and just three people (Bezos, Gates, Buffett) account for more wealth than 50 percent of the population, with much of the middle class feeling squeezed.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Individual conduct and public policy still matter, and asset ownership is not confined to a single social group; the claim emphasizes the structural conditions that make unequal outcomes self-reinforcing rather than denying agency."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because gains are distributed through institutions, the inequality and polarization the book diagnoses are not side effects of technology but consequences of the rules that allocate its gains, which is why the cooperation and coordinated-transition threads focus on rule redesign."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Labor Displacement Does Not Guarantee Replacement Work (elaboration); Inequality Is a Systemic Distribution Problem (elaboration); Economic Insecurity Can Become Political Polarization (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Labor Displacement Does Not Guarantee Replacement Work",
+      "path": "threads/Labor Displacement Does Not Guarantee Replacement Work.md",
+      "note_sha256": "bca1a1c30fac3849e7a3b6ffff63996700710fee4cb47bbb20276d6e73ae7d65",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Labor displacement does not guarantee replacement work, because new tasks and industries may emerge but workers must have time, training, location, and bargaining power to move into them, while automation continues to advance on an exponential curve that may not leave a human-comparable role behind."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"The electricity analogy breaks\" → implication \"Replacement is uncertain in timing and scale\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The source-specific analogy appears in a reasoning move, but the required supporting-thread anchor is not realized as a concrete case."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Historical analogy remains informative and new work can be substantial; uncertainty about timing is the material issue, and the claim preserves that uncertainty rather than asserting that no new work will appear."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because replacement work is not guaranteed in timing or accessibility, policy cannot assume retraining alone will close the gap, which raises the stakes for broad participation and the demand-preserving mechanisms the cooperation threads consider."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology's Gains Are Distributed Through Institutions (elaboration); Machine Intelligence Deepens the Labor Transition (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Inequality Is a Systemic Distribution Problem",
+      "path": "threads/Inequality Is a Systemic Distribution Problem.md",
+      "note_sha256": "c8b8b845a2b3f2e9e01bf3854788db076665ce89e908d18367dc6363e22665eb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Inequality is a systemic distribution problem, because owners of appreciating assets and scalable technologies capture gains while wages and access to assets lag, and the radical inequality of the period is a consequence of system structure, reinforced by the rules, rather than of particular villains."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Point at the system, not the wealthy\" → implication \"A rigged game breeds discontent\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Wealth concentration at 1920s levels is a concrete source case whose evidentiary role is explained: The Introduction reports that the concentration of wealth has not been this high since the late 1920s, with the top 5 percent of the US population holding more than two-thirds of the wealth and three people accounting for more wealth than half the population.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Individual conduct and public policy still matter, and asset ownership is not confined to a single social group; the claim emphasizes the structural conditions that make unequal outcomes self-reinforcing rather than denying agency."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because inequality is systemic, blaming villains or appealing to charity cannot resolve it; only changes to the rules that allocate gains can, which is why the cooperation and coordinated-transition threads focus on rule redesign."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology's Gains Are Distributed Through Institutions (elaboration); Economic Insecurity Can Become Political Polarization (elaboration); Asset Inflation Rewards Existing Owners (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Economic Insecurity Can Become Political Polarization",
+      "path": "threads/Economic Insecurity Can Become Political Polarization.md",
+      "note_sha256": "b60ac8e7acb3c56317cf22d7c5f15e16cb7698d6d1281ad3172bb5323a3c783a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Economic insecurity can become political polarization, because material anxiety and the loss of status heighten the appeal of simple explanations and in-group protection, so the squeeze of the middle class and the loss of hope can be redirected by politicians into us-versus-them narratives that consolidate power."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "One valid source-responsive premise and a strong Hitler-era anchor remain, but the second required reasoning move is absent."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Hitler's rise from economic despair is a concrete source case whose evidentiary role is explained: Chapter 8 traces Hitler's rise to the harsh conditions after World War I, food shortages, hyperinflation that wiped out savings (a dollar worth 4.2 trillion marks by 1923), and the 1929 collapse,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Political polarization has many causes and is not reducible to economic conditions alone; the claim identifies a reinforcing source of vulnerability rather than a single root cause."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because economic insecurity can become political polarization, the cost of failing to manage the deflationary transition is not merely economic but political and ultimately physical, which is why the cooperation threads treat polarization as a strategic threat to the transition itself."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Technology's Gains Are Distributed Through Institutions (elaboration); Transition Narratives Can Either Clarify or Divide (qualification)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Institutions Are Locked Into Yesterday's Success Conditions",
+      "path": "threads/Institutions Are Locked Into Yesterday's Success Conditions.md",
+      "note_sha256": "38f7832f0f5c083dc42adc4d1caf219959c22bb4322759465918dda3378a0695",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Institutions are locked into yesterday's success conditions, because repeated success hardens a mental and organizational model while short-term rewards make a costly departure from that model difficult to justify, so even capable organizations preserve the rules and assumptions that once worked after their environment has changed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The cognitive premise is source-specific, but two placeholder moves leave a major decoder with only one of its required three reasoning moves."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Kodak invented the digital camera and fell anyway is a concrete source case whose evidentiary role is explained: Chapter 3 recounts that Kodak employee Steve Sasson invented the first digital camera in 1975 and the first DSLR in 1989, yet executives protecting film sales failed to see the future, and after thriving for more than 130 years Kodak filed for bankruptcy in 2012.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Some organizations can redesign themselves early, and Microsoft is offered as a possible example of successful transition aided by activist investor support, so institutional lock-in identifies a tendency rather than an unbreakable fate."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because institutions are locked into yesterday's success conditions, the deflationary transition will not be met by smooth adaptation; the lock-in compounds the transition risk and explains why delay rather than smooth reform is the likely default."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Beliefs Filter Evidence Through Familiar Models (elaboration); Incumbents Optimize the Model That Is Disappearing (elaboration); Public Institutions Can Miss Their Own Transition Risk (elaboration); Delay Turns Adjustment Into Transition Risk (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Beliefs Filter Evidence Through Familiar Models",
+      "path": "threads/Beliefs Filter Evidence Through Familiar Models.md",
+      "note_sha256": "625ce7933552890d2d84a8bfabe2fb56bd7d1f36c487e53c3396713051c87db2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Beliefs filter evidence through familiar models, because people conserve attention by relying on learned mental models whose reinforcing patterns make unfamiliar evidence easier to dismiss than to integrate, so a changed economic reality can be missed even by informed observers."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Mental models conserve energy by filtering\" → mechanism \"Repetition hardens models against disconfirmation\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Sunk-cost bias holding a failing system is a concrete source case whose evidentiary role is explained: Chapter 3 names sunk-cost bias, drawn from Kahneman, as the mechanism by which systems keep investing in a failing status quo for fear of loss, and the author proposes this bias is precisely what is making us hold onto an economic system that is clearly failing. The case pins a specific,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Mental models are necessary for action and learning; the problem arises not from using them but from letting them become immune to disconfirming evidence, so the claim concerns rigidity rather than cognition itself."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because beliefs filter evidence through familiar models, the transition cannot be reached by facts alone; it requires ways to question the assumptions that determine which facts get noticed, which is why the cooperation and design threads treat narrative and governance as central rather than incidental."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Institutions Are Locked Into Yesterday's Success Conditions (prerequisite); Transition Narratives Can Either Clarify or Divide (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Incumbents Optimize the Model That Is Disappearing",
+      "path": "threads/Incumbents Optimize the Model That Is Disappearing.md",
+      "note_sha256": "d129c51438f318c60e1d9e4a3ebf3685bdb81bdf65ed87640fc36e7d69ba09fb",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Incumbents optimize the model that is disappearing, because capabilities, assets, and metrics tuned to an old form of distribution or scarcity reward incremental optimization while making a disruptive alternative appear uneconomic, so operational excellence cannot substitute for reassessing the conditions that made the operation valuable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 0,
+          "rationale": "The claim is precise, but the required two source-responsive moves are entirely missing."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "No actual evidence or case appears in the anchor section; the source binding is present only as an assertion."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Incumbents may have the resources to adapt if governance supports long-term investment and permits internal disruption; Microsoft is offered as a possible transition aided by activist investor support, so the claim identifies a tendency rather than an inevitable outcome."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because incumbents optimize the model that is disappearing, market leadership cannot be counted on to produce adaptation, which is why the book treats rule and incentive redesign, not better management, as the route through the transition."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Institutions Are Locked Into Yesterday's Success Conditions (elaboration); Digital Distribution Erodes Scarcity-Based Advantages (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Public Institutions Can Miss Their Own Transition Risk",
+      "path": "threads/Public Institutions Can Miss Their Own Transition Risk.md",
+      "note_sha256": "81b46a53807594eccbcb83aff01e8b7ac4e680c10d5cdddd69d13fe5c0b7e894",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Public institutions can miss their own transition risk, because the institutions we do not allow to fail, such as education, healthcare, and government, set the rules everyone else plays by, and their size and authority can reinforce an old delivery model and policy assumptions long after the environment that justified them has changed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Rule-setters are most at risk\" → implication \"Permanence is not proof of validity\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Economic dogma as a Kodak moment is a concrete source case whose evidentiary role is explained: Chapter 10 argues that economic dogma gives a false choice from frameworks built for a time before technology, and that as positions entrench we become blind to potential solutions, just like Kodak missing the digital camera,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Public institutions also have capacities for coordination, protection, and redesign that private firms may lack, so the claim concerns the absence of competitive feedback rather than an inherent inability to change."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because public institutions set the rules and can miss their own transition risk, society cannot rely on the survival of governing institutions as evidence that their rules still fit, which raises the stakes for the timing and design threads."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Institutions Are Locked Into Yesterday's Success Conditions (elaboration); Delay Turns Adjustment Into Transition Risk (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Delay Turns Adjustment Into Transition Risk",
+      "path": "threads/Delay Turns Adjustment Into Transition Risk.md",
+      "note_sha256": "d080c0f3298f8c3a47ab96220f6b0fab1196d0ba5260289491d344fe2c6e6154",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Delay turns adjustment into transition risk, because each deferral preserves current valuations and obligations while increasing the scale of the mismatch that a future policy, market, or crisis must resolve, so an earlier managed transition is replaced by a later forced one."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Deferral preserves today at the cost of tomorrow\" → implication \"Slowing growth alone can trigger the unwind\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The kick-the-can endgame is a concrete source case whose evidentiary role is explained: Chapter 10 spells out the only endgame of continued deferral: higher inequality, loss of hope in the system, more polarization, the rise of leaders who use us-versus-them narratives to consolidate power, and commonplace revolution and wars, calling the strategy a dissolution rather than a solution.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Rapid reform can itself cause harm, so the claim favors credible preparation and staged adjustment rather than indiscriminate acceleration; preparation should remain adaptive to evidence rather than rigidly forecast-driven."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because delay turns adjustment into transition risk, the timing of the response becomes the decisive variable, which is why the timing-imperative thread treats preparation, not prediction, as the way to reduce exposure to a known class of failure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Institutions Are Locked Into Yesterday's Success Conditions (elaboration); Future Stability Depends on Adapting Before Crisis Forces Adaptation (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Asset Prices Depend on Expectations About Money and Credit",
+      "path": "threads/Asset Prices Depend on Expectations About Money and Credit.md",
+      "note_sha256": "22b2dd19b93b84b8470effc0198f4cbfd112838dc92bb2221187ddc4351dba56",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Asset prices depend on expectations about money and credit, because inflation and credit make a fixed debt easier to service and support a rising asset value, so leveraged asset valuations embed the assumption that borrowing stays affordable, nominal incomes grow, and money keeps losing purchasing power,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Inflation makes leverage pay\" → mechanism \"Credit support lifts the claim\" → implication \"Deflation threatens the embedded assumption\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The parents' Vancouver house as leverage is a concrete source case whose evidentiary role is explained: The Introduction uses the author's parents' first house, bought in 1977 for $69,000 with a $59,000 mortgage and now worth about $1.5 million, as the classic case of leverage in an inflationary environment: rising incomes made the mortgage easier while inflation lifted the home's value.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Asset prices also reflect use value, scarcity, risk, and local conditions, so the claim identifies an important financial driver rather than a sole determinant; a single observed price rise does not refute the expectation mechanism or the underlying deflation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because asset prices depend on expectations about money and credit, the deflationary transition is not only a consumer-price event but a threat to the leverage structure on which household wealth and the banking system rest, which feeds directly into the debt-burden and policy threads."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Housing Leverage Depends on Nominal Growth (elaboration); Low Rates Can Preserve Values While Increasing Dependence (elaboration); Debt Service Narrows the Policy Menu (elaboration); Asset Inflation Rewards Existing Owners (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Housing Leverage Depends on Nominal Growth",
+      "path": "threads/Housing Leverage Depends on Nominal Growth.md",
+      "note_sha256": "703cd248bd199d44839f4966d6d6b41d8f67dd347ba314c581232524b9ec1bf5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Housing leverage depends on nominal growth, because the mortgage remains fixed in nominal terms while rising wages and a rising asset improve the owner's balance sheet, so the same household leverage that builds wealth under inflation becomes fragile when incomes and prices stop rising."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"The mortgage is fixed while incomes rise\" → implication \"Reversal under deflation\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "From $69,000 to $1.5 million on a fixed mortgage is a concrete source case whose evidentiary role is explained: The Introduction reports the author's parents bought their first house in 1977 for $69,000 with a $10,000 down payment and a $59,000 mortgage, and as incomes rose and inflation lifted values the home reached about $1.5 million today. The case fixes, in one household balance sheet,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Housing outcomes vary by location, loan terms, income security, and policy, so the example clarifies a mechanism operating on a representative balance sheet rather than describing every household's experience."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because housing leverage depends on nominal growth, housing is a central channel through which a macroeconomic assumption becomes a household distribution and stability issue, which is why falling prices threaten not just prices but the leveraged wealth of the middle class."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Asset Prices Depend on Expectations About Money and Credit (prerequisite); Deflation Raises the Relative Weight of Fixed Debt (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Low Rates Can Preserve Values While Increasing Dependence",
+      "path": "threads/Low Rates Can Preserve Values While Increasing Dependence.md",
+      "note_sha256": "498c26959ce96cf77dd236faf1f85d6c3fe684a68f28148d4320fceb70dc9e0f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Low rates can preserve values while increasing dependence, because lower borrowing costs reduce current financing costs and support discounted asset values, but they also encourage additional leverage and make later normalization more disruptive, so short-run relief raises sensitivity to any future rise in rates or fall in income."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 0,
+          "rationale": "The causal claim is stated, but the supporting decoder has no semantic reasoning moves."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The evidence section is entirely unrealized despite exact unit 9 cases being available."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Low rates can be appropriate in a crisis and were necessary in 2008 to prevent a breakdown; the concern is their use as a permanent substitute for structural adjustment rather than emergency support."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because low rates preserve values while increasing dependence, every cycle of accommodation leaves the system more sensitive to normalization, which narrows future policy options and enlarges the eventual reckoning."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Asset Prices Depend on Expectations About Money and Credit (elaboration); Monetary Guarantees Shift Costs Forward (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Debt Service Narrows the Policy Menu",
+      "path": "threads/Debt Service Narrows the Policy Menu.md",
+      "note_sha256": "1f54713d7d193c6756557e763a71c2f3db43d724453493e7b7062c5eb55a3c62",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Debt service narrows the policy menu, because governments, firms, and households must preserve enough cash flow and creditor confidence to meet fixed claims, so weaker growth, higher rates, or falling prices turn ordinary choices into financial risks and transform a preference for growth into a structural requirement for avoiding instability."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Fixed claims require nominal cash flow\" → implication \"Preference becomes requirement\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The mechanism is source-responsive, but the supporting-role evidence floor is unmet because no concrete case is rendered."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Debt can be restructured, written down, or supported by new institutions; constraint does not mean policy has no agency, so the claim describes a narrowing of the menu rather than the elimination of choice."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because debt service narrows the policy menu, the policy debate cannot be read as a free choice among options; it is constrained by a debt stock that makes the inflationary path feel compulsory, which is why structural debt reform is treated as a prerequisite rather than a preference."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Asset Prices Depend on Expectations About Money and Credit (elaboration); Policy Faces Painful Partial Adjustments (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Policy Faces Painful Partial Adjustments",
+      "path": "threads/Policy Faces Painful Partial Adjustments.md",
+      "note_sha256": "21a2ffb3770e77397dc33d6be9f077cb4b1ea45d01941865decc93965899317e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Policy faces painful partial adjustments, because in a highly indebted deflationary transition the four levers of austerity, restructuring, monetary guarantees, and transfers each distribute pain differently and none offers a costless way to preserve every existing claim,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Four levers, each with costs\" → mechanism \"Each lever changes who bears the cost\" → implication \"Two camps, neither resolving the debt\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The two camps that both ignore the debt is a concrete source case whose evidentiary role is explained: Chapter 10 maps the policy field into a lever-3 camp (continued low or negative rates, central bank printing, modern monetary theory, guarantees) and a lever-4 camp (higher taxes on the wealthy, guaranteed basic income),…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: The categories can be combined and designed in many ways; the claim is about the absence of painless resolution, not a fixed policy recipe, and it frames the tradeoffs rather than prescribing a single mix."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because policy faces painful partial adjustments, the relevant task is not to find a painless lever but to make the burdens and tradeoffs explicit and design a transition that distributes them legitimately, which sets up the four response-family threads that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Austerity and Restructuring Are Linked Under Deflation (elaboration); Monetary Guarantees Shift Costs Forward (elaboration); Transfers Preserve Demand but Create Distributional Conflict (elaboration); Debt Must Be Addressed as a Structural Constraint (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Austerity and Restructuring Are Linked Under Deflation",
+      "path": "threads/Austerity and Restructuring Are Linked Under Deflation.md",
+      "note_sha256": "69a3ebcf25ef71c8a3128247d78e8b5e0bb0b1402002a482233690efb4453f36",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Austerity and restructuring are linked under deflation, because lower spending depresses activity while fixed obligations remain, so attempts to improve public or private balance sheets can damage the cash flows needed to service them and make defaults and restructuring more likely, fusing levers 1 and 2 into a single adjustment."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Austerity sets off the feedback cycle\" → implication \"Either starting point ends in restructuring\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The silence around the first two levers is a concrete source case whose evidentiary role is explained: Chapter 10 observes there has been very little mention of the first two levers precisely because austerity and restructuring are the most painful for society to bear in the short term, which is why there is virtually no dialogue on either solution despite their being unavoidable under deflation.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: The effect depends on timing, external demand, monetary conditions, and how adjustment is distributed, so the claim identifies a risk pathway that makes restructuring likely rather than an invariant outcome in every contraction."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because austerity and restructuring are linked under deflation, the two levers cannot be honestly debated as separate options, which is why the book treats debt restructuring as an eventual requirement of the transition rather than an avoidable cost."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Policy Faces Painful Partial Adjustments (elaboration); Debt Must Be Addressed as a Structural Constraint (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Monetary Guarantees Shift Costs Forward",
+      "path": "threads/Monetary Guarantees Shift Costs Forward.md",
+      "note_sha256": "f9940b24d9a5e17a05106ce9207462bf465f4e57405bb01a7eb0315ae55bd209",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Monetary guarantees shift costs forward, because public or central-bank support replaces a present contraction with additional balance-sheet capacity, buying time while leaving the underlying debt and cost-structure conflict unresolved, so a policy that prevents immediate collapse still needs a credible path for ending dependence on ever more debt."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"The lever-3 camp juices today at tomorrow's cost\" → implication \"One endgame for deferral\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Growth at any cost to society is a concrete source case whose evidentiary role is explained: Chapter 10 frames the lever-3 strategy as kick-the-can-down-the-road, rearranging the deck chairs on the Titanic, and growth at any cost to society, arguing that as a by-product of not taking bold action for the long term the system is forced into bankruptcy later.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Emergency support can be necessary to prevent cascading failure and was necessary in 2008 to avoid a breakdown; the critique concerns its use without a transition plan rather than its use in a crisis."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because monetary guarantees shift costs forward, the most politically convenient lever accumulates the very dependence and inequality that produce polarization, which is why the cooperation threads treat deferral as a strategic threat to the transition itself."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Policy Faces Painful Partial Adjustments (elaboration); Low Rates Can Preserve Values While Increasing Dependence (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Transfers Preserve Demand but Create Distributional Conflict",
+      "path": "threads/Transfers Preserve Demand but Create Distributional Conflict.md",
+      "note_sha256": "20f90e34b27f4a7dfa34c8ffcfd6f95a25d9076010937b0714667e6c369c4856",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Transfers preserve demand but create distributional conflict, because redistribution moves purchasing power toward people excluded from market income while raising contested disputes about who pays, who receives, and how much, and a transfer that ignores the structural deflation does not resolve the root cause it tries to patch."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Capitalism needs buyers\" → implication \"Transfer does not reach the root cause\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The powder keg of setting the right wage is a concrete source case whose evidentiary role is explained: Chapter 10 details the execution problems of universal basic income, from differentiating wages by need and location to handling disabilities and dependents, and concludes that the higher the subsidy the higher the tax on the wealthy, creating a powder keg of division with each side believing it is taken advantage of.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Transfers have many designs and effects and can preserve participation that the market would otherwise exclude, so the claim identifies implementation and legitimacy challenges rather than rejecting support as such."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because transfers preserve demand but create distributional conflict, a durable transfer policy needs rules people can regard as legitimate rather than as permanent extraction or exclusion, which is why the cooperation threads treat legitimacy as a precondition for any distribution-oriented response."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Policy Faces Painful Partial Adjustments (elaboration); Technological Abundance Needs Broad Participation (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Debt Must Be Addressed as a Structural Constraint",
+      "path": "threads/Debt Must Be Addressed as a Structural Constraint.md",
+      "note_sha256": "916ab05545bbe640f43e0ac0f4639cf7c0e0a7135a289385dbffd6568821577b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Debt must be addressed as a structural constraint, because both the lever-3 and lever-4 camps rely on a central function of government in controlling money while ignoring that global debt is already so high a reset is needed in any viable solution, so leaving the debt stock and its growth assumption intact renews pressure for further credit,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Both camps skip the reset\" → implication \"Intact debt renews the pressure\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "A reset with winners and losers is a concrete source case whose evidentiary role is explained: Chapter 10 states that a debt reset will likely be painful and could erase vast fortunes overnight while also creating new ones, and that similar resets have happened in the past with winners and losers depending on where bets are placed. The case frames the reset as unavoidable and distributionally consequential,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: The book does not provide a fully specified implementation, and any restructuring must account for distribution, confidence, and short-term disruption, so the claim states a requirement rather than a detailed mechanism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because debt must be addressed as a structural constraint, no policy that preserves the debt stock and its growth assumption can be durable, which is why the coordinated-transition synthesis treats debt restructuring as a precondition for embracing deflation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Policy Faces Painful Partial Adjustments (elaboration); Coordinated Transition Requires New Rules (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "name": "Cooperation Requires Incentives That Protect the Common System",
+      "path": "threads/Cooperation Requires Incentives That Protect the Common System.md",
+      "note_sha256": "ba5c074f0f6417fb464916df433f3c3f1e1f3bc36d02f479d3ecc6a1bcbdbc9b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Cooperation requires incentives that protect the common system, because collective problems persist when each participant can gain by defecting while widespread defection makes everyone worse off, so transition policy must redesign incentives so that actions supporting long-term stability are not punished by short-term competition."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"The prisoner's dilemma binds rational actors\" → mechanism \"Cheating pays until it undermines the system\" → implication \"Rules change the payoff\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning is sufficient, but the major thread's sole concrete-anchor record is non-evidentiary."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Cooperation also depends on trust, identity, and information; incentive design is necessary but not always sufficient, so the claim concerns the payoff structure that makes cooperation rational rather than the full set of conditions that sustain it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because cooperation requires incentives that protect the common system, the international and domestic transition cannot rely on voluntary restraint, which is why the threads that follow treat rule redesign, broad participation, and protected long-term governance as the route to a coordinated transition."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Competition Can Trap Actors in Collectively Harmful Choices (elaboration); Technological Abundance Needs Broad Participation (elaboration); Long-Term Transition Requires Protection From Short-Term Incentives (elaboration); Coordinated Transition Requires New Rules (elaboration); Transition Narratives Can Either Clarify or Divide (qualification)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "name": "Competition Can Trap Actors in Collectively Harmful Choices",
+      "path": "threads/Competition Can Trap Actors in Collectively Harmful Choices.md",
+      "note_sha256": "efaa1ee8774a25e6a469187881f69c8bd03554dfde077ca2af12c1a390898b19",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Competition can trap actors in collectively harmful choices, because the fear that another participant will defect makes restraint feel unsafe, so mutual suspicion becomes a stable but inferior pattern of behavior and appeals to individual responsibility cannot solve a collective problem when the rules continue to reward defection."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "One source-responsive premise is present, but the second required reasoning move is missing."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The abstract payoff mechanism is present, but the supporting decoder lacks its required concrete case."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Repeated interaction, transparency, enforcement, and shared identity can change the pattern by making cooperation more credible, so the trap describes a payoff-driven tendency rather than an inescapable equilibrium."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because competition can trap actors in collectively harmful choices, the transition cannot begin from unilateral restraint; it requires coordinated rules that remove the payoff to defection, which is why the cooperation threads anchor the international response."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Cooperation Requires Incentives That Protect the Common System (elaboration); Coordinated Transition Requires New Rules (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "name": "Technological Abundance Needs Broad Participation",
+      "path": "threads/Technological Abundance Needs Broad Participation.md",
+      "note_sha256": "f6bce1b670c92018c0f5164000fb3745dcc2bc2ce160d23b124d69c3086b0ad8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Technological abundance needs broad participation, because the promise of lower costs becomes socially stabilizing only when people broadly share access, income security, and a credible role in the economy,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 0,
+          "rationale": "The claim and consequence state an outcome, but the required two source-responsive moves are entirely absent."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "No concrete source case is realized in the anchor section, making the supporting decoder ungrounded."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Participation can take forms beyond a traditional job or equal ownership, and the appropriate design remains a contested policy question, so the claim defines an outcome rather than a single mechanism for reaching it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because technological abundance needs broad participation, distribution is not an afterthought to innovation but a condition for an abundant economy to remain politically and socially durable, which is why the cooperation and design threads treat participation as an objective rather than a side effect."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Cooperation Requires Incentives That Protect the Common System (elaboration); Abundance Is a Design Problem as Well as a Production Problem (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "name": "Long-Term Transition Requires Protection From Short-Term Incentives",
+      "path": "threads/Long-Term Transition Requires Protection From Short-Term Incentives.md",
+      "note_sha256": "2ff9d447777d44c3fc6a057719f9b9cb65b70997e8e60060f37d08f6b7f9fe72",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Long-term transition requires protection from short-term incentives, because transition investments impose visible near-term costs, so actors need credible authority and support to act before crisis makes the alternative unavoidable,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Transition bets against today's market\" → implication \"Governance must shield the long view\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Microsoft's transition aided by an activist is a concrete source case whose evidentiary role is explained: Chapter 10 offers Microsoft as a possible example of successful transition, noting that one of the reasons it was able to make the step was that ValueAct Capital, an activist investor, took board seats understanding the need to support management in its longer-term thinking to allow the transition.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Protection from short-term pressure must remain accountable, or it can become an excuse for insulated power and untested plans, so the claim concerns credible, reviewable authority rather than unchecked discretion."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because long-term transition requires protection from short-term incentives, governance design becomes a precondition for adaptation rather than a detail, which is why the coordinated-transition synthesis treats protected long-horizon authority as one of its necessary elements."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Cooperation Requires Incentives That Protect the Common System (elaboration); Coordinated Transition Requires New Rules (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "name": "Coordinated Transition Requires New Rules",
+      "path": "threads/Coordinated Transition Requires New Rules.md",
+      "note_sha256": "b108d503ca0865288f82cf136b8feac5bc4b48e0f1e08f5d6f0c28ed75bf0de1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Coordinated transition requires new rules, because the operating system of the economy, including money, debt, distribution, and incentives, must be redesigned so that technological cost decline becomes broad abundance rather than destabilizing scarcity of income and hope, and no single intervention resolves a transition that spans fixed debt claims,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "One strong mechanism move and a concrete Bretton Woods anchor are present, but the second required reasoning move is missing."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "A new Bretton Woods for a deflationary world is a concrete source case whose evidentiary role is explained: Chapter 10 argues that while governments will not voluntarily give up control of their currencies, if there is not a coordinated international effort on a Bretton Woods-type framework that establishes rules around currency exchange, an alternative currency will emerge regardless,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: The source supplies a direction and diagnosis more than a complete institutional blueprint, so implementation requires public contestation and evidence-sensitive experimentation rather than a single imposed recipe."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because coordinated transition requires new rules, the transition is an operating-system redesign rather than a stimulus or a tax, which sets up the timing and abundance-design threads that state its imperative and objective."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Cooperation Requires Incentives That Protect the Common System (elaboration); Future Stability Depends on Adapting Before Crisis Forces Adaptation (elaboration); Abundance Is a Design Problem as Well as a Production Problem (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "name": "Transition Narratives Can Either Clarify or Divide",
+      "path": "threads/Transition Narratives Can Either Clarify or Divide.md",
+      "note_sha256": "c2ba2fb78ead039552a94ed006b853e71136f94e4636555793e79e1510f9f599",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Transition narratives can either clarify or divide, because narratives compress complex causes into moral categories that become tools for cooperation when they identify common interests and tools for polarization when they assign simple enemies,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The dividing-narrative move is specific, but the missing second move leaves the 'clarify or divide' contrast only half decoded."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Hitler's propaganda to a vacillating crowd is a concrete source case whose evidentiary role is explained: Chapter 8 quotes Hitler's Mein Kampf that propaganda must address a vacillating crowd ruled by sentiment rather than sober reasoning, presenting only the aspect of the truth favorable to its own side, and uses it to explain how us-versus-them narratives consolidated power from economic despair.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Narratives cannot replace material improvement or institutional trust; they shape interpretation but do not determine it alone, so the claim concerns how stories mediate the transition rather than treating narrative as sufficient on its own."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because transition narratives can either clarify or divide, the transition requires a public account of change that makes its distributed gains and burdens intelligible, which is why the cooperation threads treat narrative as part of the design problem rather than commentary on it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Cooperation Requires Incentives That Protect the Common System (qualification); Economic Insecurity Can Become Political Polarization (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T39",
+      "name": "Future Stability Depends on Adapting Before Crisis Forces Adaptation",
+      "path": "threads/Future Stability Depends on Adapting Before Crisis Forces Adaptation.md",
+      "note_sha256": "c67c6fdb4fdc8f892fb475af7ed866f2b08557a7af18d60ae5430aacc0af2271",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Future stability depends on adapting before crisis forces adaptation, because early recognition permits staged redesign and investment, whereas delay adds leverage, entrenches expectations, and narrows the set of politically acceptable responses,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Early preparation beats forced adaptation\" → implication \"Preparedness is not prediction\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Insanity as fighting a force that overwhelms is a concrete source case whose evidentiary role is explained: Chapter 10 argues that the deflationary aspect of technology is too great a force and will eventually overwhelm even the greatest efforts to stop it, and that those efforts, with their second-order consequences,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Premature or misdirected reform can cause harm, so preparation should remain adaptive and responsive to evidence rather than rigidly forecast-driven, and the claim favors credible staged adjustment over indiscriminate acceleration."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because future stability depends on adapting before crisis forces adaptation, the timing of the response becomes the decisive variable in whether abundance or conflict is the outcome, which is why the book treats early dialogue and design as the most consequential choice societies now face."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Coordinated Transition Requires New Rules (elaboration); Delay Turns Adjustment Into Transition Risk (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "name": "Abundance Is a Design Problem as Well as a Production Problem",
+      "path": "threads/Abundance Is a Design Problem as Well as a Production Problem.md",
+      "note_sha256": "dd8ca36c7687fe89554dbd72fbbf76495a092fee791a40981c4ea1d4481fa7f1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question receives a precise causal answer: Abundance is a design problem as well as a production problem, because technology changes what can be produced and at what cost while institutions decide how access, income, ownership, and responsibility are organized around that capacity, so the transition's success should be judged by whether people experience greater possibility and security,…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered move sequence is source-responsive and advances the inference: premise \"Capability alone does not determine outcomes\" → implication \"Design converts abundance into shared security\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Asking bigger questions instead of fixes is a concrete source case whose evidentiary role is explained: The Preface frames the whole book by arguing that technology changes the operating system of the world and that operating system will need an overhaul, with broad dialogue rather than second- and third-order fixes,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The qualification sets a material boundary on this exact claim: Design cannot abolish scarcity or conflict, but it can determine whether technological gains reinforce fragility or widen opportunity, so the claim names a design-dependent outcome rather than a guaranteed one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states what follows for Booth's larger model: Because abundance is a design problem as well as a production problem, the success of the transition should be judged by whether people experience greater possibility and security rather than by technical capability or aggregate output, which is the final evaluative standard the book offers."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The linked roles are explained rather than merely listed: Coordinated Transition Requires New Rules (elaboration); Technological Abundance Needs Broad Participation (prerequisite)."
+        }
+      ]
+    }
+  ]
+}

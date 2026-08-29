@@ -1,0 +1,2151 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "who-gets-what-and-why",
+  "generated_at": "2026-08-20T21:37:10Z",
+  "section_records_sha256": "7a5d6d1a312600a5f980d5ec08dd2d3f0e2873aa9d715bab674a4355d3e7145a",
+  "score_summary": {
+    "concepts": {
+      "total": 16,
+      "score2": 16,
+      "below2": 0
+    },
+    "threads": {
+      "total": 32,
+      "score2": 13,
+      "below2": 19
+    }
+  },
+  "flags": [
+    {
+      "kind": "thread",
+      "id": "M04",
+      "path": "threads/Safety and Simplicity Make Choice Actionable.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Amazon simplicity move is attributed to unit 017, but its storage, shipping, server, and encrypted-payment passage is in unit 010.",
+      "suggested_repair": "Add unit 010 to source_chapters and rebind the Amazon move to it, or replace that move with a simplicity case actually present in unit 017; then regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "M13",
+      "path": "threads/Common Timing Preserves a Shared Market.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The 1945 medical-school transcript embargo is assigned to unit 014, but the source passage is in unit 020.",
+      "suggested_repair": "Rebind the anchor to unit 020 and include 20 in source_chapters, or replace it with a common-timing case actually contained in unit 014; regenerate the note."
+    },
+    {
+      "kind": "thread",
+      "id": "M14",
+      "path": "threads/Exploding Offers Turn Choice into a Forced Gamble.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The law-firm/NALP/signing-bonus material is assigned to unit 015 even though those passages are in unit 014.",
+      "suggested_repair": "Rebind the current points and anchor to unit 014, or replace them with the judicial-clerkship or Japanese exploding-offer evidence actually present in unit 015; update source_chapters and regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "M17",
+      "path": "threads/Safe Rules Let Preferences Be Reported More Honestly.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Zach/Townsend Harris/Beacon anchor is assigned to unit 017, but the complete case is in unit 021.",
+      "suggested_repair": "Retain unit 017 for the Boston reasoning, add unit 021 for Zach, rebind the anchor, and regenerate the source references."
+    },
+    {
+      "kind": "thread",
+      "id": "M29",
+      "path": "threads/Market Rules Must Adapt as Participation Changes.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The mobile-payment and reverse credit-card network-effect move is attributed to unit 029 but occurs in unit 010.",
+      "suggested_repair": "Add and bind unit 010 for that move, or replace it with the bridge, real-estate, water-rights, or other adaptation evidence actually in unit 029; regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "M30",
+      "path": "threads/Access to Choice Is Part of Market Freedom.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The note binds the all-volunteer military and credit-card interest cases to unit 029, but they occur in units 027 and 010 respectively.",
+      "suggested_repair": "Keep unit 029 for the choice-and-liberty synthesis, add unit 027 for the military case and unit 010 for credit, correct every private/public source reference, and regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "path": "threads/Market Design Makes Decentralized Coordination Visible.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "A whole-book synthesis is positioned as a leaf under legitimacy, so the declared parent-child scope is inverted.",
+      "suggested_repair": "Move the synthesis under the root or make it a conclusion-level peer with a precise relationship; if it remains under legitimacy, narrow the claim to a genuine consequence of that parent."
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "path": "threads/Market Design Makes Decentralized Coordination Visible.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The botanist analogy is assigned to the conclusion and described as the book's closing image, but it occurs in unit 009's introduction.",
+      "suggested_repair": "Add unit 009, rebind the analogy, and change the temporal description to the introduction; or replace it with an actual unit 029 concluding image before regenerating."
+    },
+    {
+      "kind": "thread",
+      "id": "M03",
+      "path": "threads/Timing Failures Can Unravel a Market.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification is an unanchored general caveat about necessary planning lead time.",
+      "suggested_repair": "Add a source case of an early transaction justified by production or planning needs and state how it differs from the bowl-game and law-firm unraveling mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "M04",
+      "path": "threads/Safety and Simplicity Make Choice Actionable.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The counterpressure lists several abstract trade-offs without demonstrating one in the Boston or Amazon cases.",
+      "suggested_repair": "Use one developed case—for example, show how Boston's easy-to-describe procedure remained strategically hard to navigate, or how Amazon's simple interface can hide payment costs."
+    },
+    {
+      "kind": "thread",
+      "id": "M05",
+      "path": "threads/Matching Design Organizes Mutual Choice.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The stable-but-not-fair caveat names equity, efficiency, and priority without a source-specific conflict.",
+      "suggested_repair": "Add one medical or school assignment case showing exactly how stability can coexist with a contested priority, distribution, or efficiency outcome."
+    },
+    {
+      "kind": "thread",
+      "id": "M10",
+      "path": "threads/Platforms Can Build Self-Reinforcing Thickness.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The lock-in and exclusion caveat is not explained through the note's platform cases.",
+      "suggested_repair": "Tie the reservation to the iPhone/Android dominance mechanism, identifying which participants or rival platforms are excluded and how the feedback loop preserves an inferior rule."
+    },
+    {
+      "kind": "thread",
+      "id": "M11",
+      "path": "threads/Market Infrastructure Connects Complementary Exchanges.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Fees, dependency, and new failure points are generic rather than decoded from the complementary-market evidence.",
+      "suggested_repair": "Name a specific dependency in the credit-card/interbank/Internet chain and explain the failure or distributional cost it introduces."
+    },
+    {
+      "kind": "thread",
+      "id": "M13",
+      "path": "threads/Common Timing Preserves a Shared Market.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The flexibility caveat supplies no case in which a shared schedule is too rigid.",
+      "suggested_repair": "Add a source-grounded timing case that needs legitimate response flexibility and specify what schedule feature would preserve that need without reopening unraveling."
+    },
+    {
+      "kind": "thread",
+      "id": "M14",
+      "path": "threads/Exploding Offers Turn Choice into a Forced Gamble.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The legitimate-deadline caveat is not operationalized or source-anchored.",
+      "suggested_repair": "Add a concrete source case where delay imposes a real cost and state the test that distinguishes its deadline from a comparison-preventing exploding offer."
+    },
+    {
+      "kind": "thread",
+      "id": "M16",
+      "path": "threads/Rules Can Move Congestion to a Manageable Point.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note does not explain its declared parent edge to Timing Failures Can Unravel a Market, and its closest logical prerequisite is instead the congestion thread.",
+      "suggested_repair": "Either reparent it beneath Congestion Makes Apparent Abundance Unusable or add a precise explanation for why the anti-congestion remedy belongs directly under the timing-failure branch."
+    },
+    {
+      "kind": "thread",
+      "id": "M16",
+      "path": "threads/Rules Can Move Congestion to a Manageable Point.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The note asserts that anti-congestion remedies can create exclusion, delay, or gaming but gives no mechanism or case.",
+      "suggested_repair": "Extend one restaurant or Airbnb case to show the displaced bottleneck or newly excluded participant, and state how designers should detect it."
+    },
+    {
+      "kind": "thread",
+      "id": "M17",
+      "path": "threads/Safe Rules Let Preferences Be Reported More Honestly.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The uncertainty-and-information limit is detached from both the Boston and Zach cases.",
+      "suggested_repair": "Use a school-choice example such as limited information or a short preference list to show what strategy-proofness leaves unresolved."
+    },
+    {
+      "kind": "thread",
+      "id": "M18",
+      "path": "threads/Trust Requires Rules Against Hidden Harm.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The regulatory-cost caveat could apply to any oversight system and is not tested against the note's trust mechanisms.",
+      "suggested_repair": "Ground the limit in eBay feedback, payment guarantees, or restaurant inspection and explain the particular cost, capture risk, or adaptation lag."
+    },
+    {
+      "kind": "thread",
+      "id": "M19",
+      "path": "threads/Simplicity Can Conceal Valuable Internal Complexity.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The warning that simple interfaces can hide fees and governance is asserted without using the Amazon or payment evidence.",
+      "suggested_repair": "Trace one concealed fee or rule through Amazon's interface or the linked credit-card cost case and explain what a user cannot see."
+    },
+    {
+      "kind": "thread",
+      "id": "M20",
+      "path": "threads/Stable Procedures Protect Matches from Disruptive Side Deals.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The stability-versus-fairness boundary is a generic matching-theory caveat in this rendered note.",
+      "suggested_repair": "Add a book-specific assignment example that separates blocking-pair stability from equity, efficiency, or institutional priority."
+    },
+    {
+      "kind": "thread",
+      "id": "M21",
+      "path": "threads/Clearinghouses Can Replace Chaotic Bilateral Recruiting.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The note says clearinghouses need responsive governance and cannot be imposed from outside without source-specific support.",
+      "suggested_repair": "Add an episode from the medical Match's adoption or redesign showing voluntary legitimacy, participant governance, or failure of an externally mismatched rule."
+    },
+    {
+      "kind": "thread",
+      "id": "M24",
+      "path": "threads/Signals Help Mutual Choice Work Under Limited Attention.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Four possible signal failures are named, but none is explained through the AEA or Korean dating mechanisms.",
+      "suggested_repair": "Develop one source-backed limit—such as how extra virtual roses alter scarcity or how receiver incentives reshape a signal's meaning—and state its design implication."
+    },
+    {
+      "kind": "thread",
+      "id": "M26",
+      "path": "threads/Repugnant Markets Require Alternatives and Safeguards.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The persistent-value-conflict caveat does not identify a concrete unresolved concern in the kidney-exchange case.",
+      "suggested_repair": "Name the remaining legitimacy objection or safeguard limit after kidney exchange and explain why the noncash form does not dissolve it."
+    },
+    {
+      "kind": "thread",
+      "id": "M26",
+      "path": "threads/Repugnant Markets Require Alternatives and Safeguards.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning repeats the normative premise and then presents kidney exchange, leaving regulated compensation and safeguards unexplained.",
+      "suggested_repair": "Add an intermediate mechanism explaining how a named alternative addresses coercion, exploitation, or illicit trade, and distinguish in-kind exchange from regulated compensation."
+    },
+    {
+      "kind": "thread",
+      "id": "M28",
+      "path": "threads/Good Design Is Specific to the Market's Bottleneck.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The parent link to the legitimacy thread is thematic and does not state a logical qualification of repugnance.",
+      "suggested_repair": "Reparent the bottleneck-diagnosis claim under the root or another design-method thread, or rewrite the edge to show specifically how bottleneck diagnosis constrains legitimacy decisions."
+    },
+    {
+      "kind": "thread",
+      "id": "M29",
+      "path": "threads/Market Rules Must Adapt as Participation Changes.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The declared legitimacy parent does not logically govern the participation-and-technology adaptation claim.",
+      "suggested_repair": "Reparent the note under Good Design Is Specific to the Market's Bottleneck or the root design thread, or supply a source-specific edge showing how adaptation changes legitimacy."
+    },
+    {
+      "kind": "thread",
+      "id": "M29",
+      "path": "threads/Market Rules Must Adapt as Participation Changes.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The responsiveness-versus-stability caveat is not applied to any of the book's adaptation cases.",
+      "suggested_repair": "Use real-estate brokerage, water rights, or payment-system change to identify a concrete cost of changing too quickly and a criterion for retaining a stable rule."
+    },
+    {
+      "kind": "thread",
+      "id": "M30",
+      "path": "threads/Access to Choice Is Part of Market Freedom.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The meaningful-access-versus-equal-outcomes distinction has no source-based threshold.",
+      "suggested_repair": "State a concrete criterion—using the military or thin-credit case—for when lack of alternatives undermines voluntary choice without requiring equal outcomes."
+    },
+    {
+      "kind": "thread",
+      "id": "M30",
+      "path": "threads/Access to Choice Is Part of Market Freedom.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The moves do not establish when limited outside options turn nominal market freedom into coercion.",
+      "suggested_repair": "Build an explicit chain from thin alternatives or unsafe participation to constrained choice, then apply the criterion separately to credit and military service."
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "path": "threads/Market Design Makes Decentralized Coordination Visible.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The limit about conflict, uncertainty, and moral disagreement is not applied to any source case.",
+      "suggested_repair": "Tie the limit to a concrete unresolved design choice, such as organ-sale repugnance or contested school priorities, and explain what visibility cannot decide."
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "path": "threads/Market Design Makes Decentralized Coordination Visible.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two reasoning moves restate a whole-book synthesis rather than add a distinct inferential chain.",
+      "suggested_repair": "Show how observing one rule changes interpretation of one concrete market outcome, then infer why the same diagnostic method transfers across the book's cases."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "market-design",
+      "name": "Market Design",
+      "path": "concepts/Market Design.md",
+      "note_sha256": "5680f89f5b12de83191bc1b297616d9de73081ea0905f9112e87037fbd8bdb48",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Market Design is and its counting properties: Market design is the discipline of shaping the rules of a marketplace so that decentralized participants can find and complete beneficial transactions."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Market Design's role in Roth's market model rather than stopping at a label: Market design works by diagnosing which of the recurring failure modes a market suffers and changing the specific rules that cause it — a common time for transactions, a clearing process, a protection against hidden harm, an intelligible interface — rather than by choosing between market and state in the abstract."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Boxing as a rule-bound sport; Design pervades daily life; Kidney exchange as designed marketplace; Unraveling fixed by a common schedule; Smarter, thicker, faster as goals; Designing trustworthy markets; The medical Match redesigned; Repugnance as a design constraint; Free markets need an axle are bound to mapped source units 9 (Markets, Matching, and Rules), 10 (Everyday Market Infrastructure), 11 (Exchange Under Medical Constraints), 14 (Premature Transactions), 16 (Congestion), 17 (Safety and Simplicity), 20 (Professional Matching), 27 (Forbidden and Repugnant Transactions), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Market Design from Market Regulation and Matching Market with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Market design is the root concept of Markets Are Rules for Coordinating Scarcity and the method every other thread applies; Good Design Is Specific to the Market's Bottleneck qualifies it and Market Design Makes Decentralized Coordination Visible synthesizes it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "matching-market",
+      "name": "Matching Market",
+      "path": "concepts/Matching Market.md",
+      "note_sha256": "c8c6ed2d9b786a0040fc4d9873a64e1cb9e526d17e4a8c4e947c835b400accdf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Matching Market is and its counting properties: A matching market is a market in which price is not the only determinant of who gets what, because a transaction requires selection and consent from both sides."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Matching Market's role in Roth's market model rather than stopping at a label: Because each side must choose and be chosen, matching markets generate strategic decisions that depend on what others are doing — the concern of game theory."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Matching whenever price is not the only determinant; The commodity-matching spectrum at breakfast; Kidney exchange without money; Boston's school match was unsafe; The medical Match as organized mutual choice; School choice as public matching; Signaling inside a congested match; Repugnance constrains the matching form are bound to mapped source units 9 (Markets, Matching, and Rules), 10 (Everyday Market Infrastructure), 11 (Exchange Under Medical Constraints), 17 (Safety and Simplicity), 20 (Professional Matching), 21 (School Assignment), 23 (Signals), 27 (Forbidden and Repugnant Transactions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Matching Market from Commodity Market and Signal with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Matching market is the central object of Matching Design Organizes Mutual Choice and the condition Relationship-Specific Exchange Needs More Than Price names; Clearinghouses Can Replace Chaotic Bilateral Recruiting and Signals Help Mutual Choice Work Under Limited Attention are its applications."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "commodity-market",
+      "name": "Commodity Market",
+      "path": "concepts/Commodity Market.md",
+      "note_sha256": "487106c55a3ecd2e9754140dcdbfbf279037338e2afeb4b798f883e7d8ade1fb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Commodity Market is and its counting properties: A commodity market is a market for goods standardized enough that participants can trade anonymously at a common price, because any unit of a grade is interchangeable with any other."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Commodity Market's role in Roth's market model rather than stopping at a label: Commodity markets achieve thickness and speed simultaneously: because any buyer can buy from any seller and any seller can sell to any buyer, each offer to sell can be made to all buyers at once, and no one has to wait for an offer made to him personally."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Wheat turned into a commodity by grades are bound to mapped source units 10 (Everyday Market Infrastructure) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Commodity Market from Matching Market and Standardization with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Commodity market is the exchange form analyzed by The Type of Good Shapes the Type of Market and the outcome Standardization Can Convert Matching into Commodity Exchange produces; Commodity Exchange Combines Thickness with Faster Communication states its coordination advantage."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "thickness",
+      "name": "Thickness",
+      "path": "concepts/Thickness.md",
+      "note_sha256": "b7452832d1cb1504d15d430c72463933b8e4a467dd1e1f110661c35af85ab51c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Thickness is and its counting properties: Thickness is the presence of many participants who want to transact, so that each side can encounter meaningful options."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Thickness's role in Roth's market model rather than stopping at a label: Thickness is self-reinforcing: more sellers attract more buyers and vice versa, so thickness builds on itself through network effects and can make a platform dominant."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Amazon's self-reinforcing thickness; Kidney exchange built thick by a database; Timing rules preserve a thick moment; Thickness as the first design goal; A thick marketplace for restaurants are bound to mapped source units 10 (Everyday Market Infrastructure), 11 (Exchange Under Medical Constraints), 14 (Premature Transactions), 16 (Congestion), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Thickness from Congestion and Network Effect with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Thickness is the participation condition analyzed by Thickness Creates Usable Alternatives, preserved by Common Timing Preserves a Shared Market, and built by Platforms Can Build Self-Reinforcing Thickness."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "congestion",
+      "name": "Congestion",
+      "path": "concepts/Congestion.md",
+      "note_sha256": "616a1d43eb900c1ecaf9374614b5e0e798ce22ac55246c4f25c9d2ed411b8dff",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Congestion is and its counting properties: Congestion is the economic equivalent of a traffic jam — a curse of success that marketplaces face once they have achieved thickness."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Congestion's role in Roth's market model rather than stopping at a label: Congestion defeats thickness from the inside."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Commodity markets relieve congestion; Internet dating as congestion collapse; Congested economics job market; Three restaurants, three bottlenecks are bound to mapped source units 10 (Everyday Market Infrastructure), 16 (Congestion), 23 (Signals), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Congestion from Thickness and Unraveling with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Congestion is the failure diagnosed by Congestion Makes Apparent Abundance Unusable and addressed by Rules Can Move Congestion to a Manageable Point; it is the counterpressure Thickness Creates Usable Alternatives must survive."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "safety",
+      "name": "Safety",
+      "path": "concepts/Safety.md",
+      "note_sha256": "45760ba67816a8b0620d12d2da209a29189b8f162763ce2479fc937947fcc803",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Safety is and its counting properties: Safety is a property of market rules that lets participants act on their preferences without avoidable strategic risk or exposure to harm."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Safety's role in Roth's market model rather than stopping at a label: Safety turns a nominal opportunity into one people can responsibly use."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Credit cards as payment safety; Speed and safety in finance; eBay feedback and reliable information; Safe school preference reporting; Repugnance and participant protection; Regulation supplies restaurant safety are bound to mapped source units 10 (Everyday Market Infrastructure), 15 (Exploding Offers), 17 (Safety and Simplicity), 21 (School Assignment), 27 (Forbidden and Repugnant Transactions), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Safety from Simplicity and Deferred Acceptance with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Safety is the participation-quality requirement of Safety and Simplicity Make Choice Actionable, the benefit Safe Rules Let Preferences Be Reported More Honestly explains, and the trust condition Trust Requires Rules Against Hidden Harm names."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "simplicity",
+      "name": "Simplicity",
+      "path": "concepts/Simplicity.md",
+      "note_sha256": "4fc72e6e54a0be07533baed3596d5959e3b2ce73bc676aa5e5688b2a5c85b202",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Simplicity is and its counting properties: Simplicity is a market interface and procedure that participants can understand and use without excessive administrative or strategic burden."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Simplicity's role in Roth's market model rather than stopping at a label: Simplicity reduces the cost of participation and is a competitive tool that lets new platforms displace old ones (credit cards replaced paper checks by being simpler to use; mobile payments may displace credit cards for the same reason)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Simple to use, not simple underneath; Simple participation despite congestion; Trustworthy and simple; Simplicity displacing platforms are bound to mapped source units 10 (Everyday Market Infrastructure), 16 (Congestion), 17 (Safety and Simplicity), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Simplicity from Safety and Congestion with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Simplicity is one of the participation-quality requirements in Safety and Simplicity Make Choice Actionable and the subject of Simplicity Can Conceal Valuable Internal Complexity."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "standardization",
+      "name": "Standardization",
+      "path": "concepts/Standardization.md",
+      "note_sha256": "44ad8493d46f62916c3be9df33ae7caa2a54577a7e0eb3caf1f1afd429d6b104",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Standardization is and its counting properties: Standardization is the creation of common grades, specifications, or terms that make heterogeneous goods comparable, allowing them to be mixed, shipped, and traded without each transaction being inspected individually."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Standardization's role in Roth's market model rather than stopping at a label: Standardization reduces the cost of verifying every transaction individually and lets a posted price reach a broad market, which is why it is a major source of liquidity and scale."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Chicago Board of Trade grades wheat; Reliable description and trust are bound to mapped source units 10 (Everyday Market Infrastructure), 17 (Safety and Simplicity) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Standardization from Commodity Market and Safety with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Standardization is the mechanism of Standardization Can Convert Matching into Commodity Exchange and an infrastructural support for the trust analyzed in Trust Requires Rules Against Hidden Harm."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "network-effect",
+      "name": "Network Effect",
+      "path": "concepts/Network Effect.md",
+      "note_sha256": "dd76ec875a1d2d70da529746c32727fdd5200f69e22c7e4b8d1cde712591c076",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Network Effect is and its counting properties: A network effect is a feedback process in which a marketplace becomes more useful to one side as participation grows on the other, attracting still more participants."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Network Effect's role in Roth's market model rather than stopping at a label: Network effects build thickness, but they also explain why markets settle on a few dominant platforms (Visa, MasterCard, iPhone, Android) and why a platform that begins to lose users can unravel quickly: as some merchants stop accepting a high-fee card, the card becomes less attractive to consumers, which makes it less attractive to more merchants."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Smartphone platforms self-perpetuate; Reverse network effects unwind markets are bound to mapped source units 10 (Everyday Market Infrastructure), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Network Effect from Thickness and Unraveling with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Network effect is the feedback process behind Platforms Can Build Self-Reinforcing Thickness and a driver of the adaptation pressure analyzed in Market Rules Must Adapt as Participation Changes."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "unraveling",
+      "name": "Unraveling",
+      "path": "concepts/Unraveling.md",
+      "note_sha256": "59fa243158966a9369c53add6a80069b002c204295ffde49daea44c30ecad306",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Unraveling is and its counting properties: Unraveling is the migration of transactions earlier in time as participants fear that waiting will leave them with inferior options."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Unraveling's role in Roth's market model rather than stopping at a label: Unraveling is self-reinforcing: when some participants go early, others feel compelled to go early too, which accelerates the market's timing past the point at which meaningful information is available."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Bowl games chosen before the season ends; Speed and the unraveling chain; Medical residents hired two years out are bound to mapped source units 14 (Premature Transactions), 15 (Exploding Offers), 20 (Professional Matching) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Unraveling from Exploding Offer and Congestion with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Unraveling is the timing failure diagnosed by Timing Failures Can Unravel a Market, remedied by Common Timing Preserves a Shared Market, and accelerated by Exploding Offers Turn Choice into a Forced Gamble."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "exploding-offer",
+      "name": "Exploding Offer",
+      "path": "concepts/Exploding Offer.md",
+      "note_sha256": "21ba34ba1b337ddd953f093a532b19d10df8fbbcb1ec2c120f73186b38073c27",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Exploding Offer is and its counting properties: An exploding offer is a take-it-or-leave-it offer of such short duration that it does not leave enough time for another party to jump in and compete, or for the recipient to get another offer for comparison."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Exploding Offer's role in Roth's market model rather than stopping at a label: An exploding offer exploits uncertainty about future offers and rewards commitment before comparison."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Law firms prevent competing offers; Judges who flout the rules are bound to mapped source units 14 (Premature Transactions), 15 (Exploding Offers) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Exploding Offer from Unraveling and Safety with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Exploding offer is the tactical instrument analyzed by Exploding Offers Turn Choice into a Forced Gamble and the device Common Timing Preserves a Shared Market is designed to restrain."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "stable-match",
+      "name": "Stable Match",
+      "path": "concepts/Stable Match.md",
+      "note_sha256": "f8d05df5ce9f9b7cab77bf7ef6816c423eb048e1d63ee889e2ec33775b1849fd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Stable Match is and its counting properties: A stable match is an assignment in which no applicant and employer (or student and school) that are not matched to each other both prefer each other to their assigned matches."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Stable Match's role in Roth's market model rather than stopping at a label: Stability gives a clearinghouse durability."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples The 1952 Match held because stable; Unstable British clearinghouses abandoned are bound to mapped source units 20 (Professional Matching) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Stable Match from Deferred Acceptance and Safety with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Stable match is the stability objective of Stable Procedures Protect Matches from Disruptive Side Deals and the property that lets Clearinghouses Can Replace Chaotic Bilateral Recruiting attract voluntary participation."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "deferred-acceptance",
+      "name": "Deferred Acceptance",
+      "path": "concepts/Deferred Acceptance.md",
+      "note_sha256": "76292664353ed5aa7cfbc2b49a94700d5fd94ce34b7e5a0e5a2456c3c62d5c12",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Deferred Acceptance is and its counting properties: Deferred acceptance is the matching algorithm formulated by Gale and Shapley (and rediscovered independently by the doctors' 1952 Boston Pool Plan) in which acceptances are deferred until the end of a sequence of offer rounds."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Deferred Acceptance's role in Roth's market model rather than stopping at a label: Deferring acceptance until no more rejections occur yields two decisive properties."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Boston's old algorithm was unsafe; Gale-Shapley's deferred-acceptance steps; New York school choice rebuilt on DA are bound to mapped source units 17 (Safety and Simplicity), 20 (Professional Matching), 21 (School Assignment) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Deferred Acceptance from Stable Match and Safety with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Deferred acceptance is the mechanism behind Safe Rules Let Preferences Be Reported More Honestly and Assignment Rules Change What Families Can Safely Choose, and the procedure that makes Stable Procedures Protect Matches from Disruptive Side Deals work."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "signal",
+      "name": "Signal",
+      "path": "concepts/Signal.md",
+      "note_sha256": "10b5714dba26fbbb43e30e1e4c12324c870d86f9d1ddc1c39e6f73777a7b5164",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Signal is and its counting properties: A signal is information or an action used to communicate quality, seriousness, or interest to a party that must choose you."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Signal's role in Roth's market model rather than stopping at a label: Signals matter most in congested markets, where there is no time to explore every possibility."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Signaling interest and quality; The AEA signaling mechanism are bound to mapped source units 9 (Markets, Matching, and Rules), 23 (Signals) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Signal from Congestion and Matching Market with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Signal is the information mechanism analyzed by Signals Help Mutual Choice Work Under Limited Attention and the device Relationship-Specific Exchange Needs More Than Price shows price cannot supply."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "repugnance",
+      "name": "Repugnance",
+      "path": "concepts/Repugnance.md",
+      "note_sha256": "972d2b18f479dcaac15051c231c2314698bef25b73811565cf1e674fd2fb2659",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Repugnance is and its counting properties: Repugnance is a social judgment, in the eye of the beholder, that some transactions should not occur, or should not occur in a particular form."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Repugnance's role in Roth's market model rather than stopping at a label: Repugnance sets a boundary on what market design can do."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Horsemeat in California; Designed property rights reflect repugnance are bound to mapped source units 27 (Forbidden and Repugnant Transactions), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Repugnance from Market Regulation and Safety with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Repugnance is the normative boundary analyzed by Legitimacy Sets the Boundary of Exchange and Money Can Alter the Meaning of a Transaction, and the constraint Repugnant Markets Require Alternatives and Safeguards responds to."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-regulation",
+      "name": "Market Regulation",
+      "path": "concepts/Market Regulation.md",
+      "note_sha256": "f1f750d9024142f6b4569a248cbb809f8f3ae076ca8cc4552900c38de6a39b33",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder identifies the kind of thing Market Regulation is and its counting properties: Market regulation comprises the public laws and private rules that enforce rights, safety, eligibility, contracts, and the terms of participation in a market."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains Market Regulation's role in Roth's market model rather than stopping at a label: Regulation supplies the conditions under which decentralized transactions can be trusted: health inspections make restaurant meals safe, certification makes Internet strangers trustworthy, and contract law makes distant exchange enforceable."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The rendered examples Markets between invisible hand and plan; Commodity markets need designed rules; Certification and reputation as regulation; Prohibition as ham-handed design; Public and private regulation of restaurants are bound to mapped source units 9 (Markets, Matching, and Rules), 10 (Everyday Market Infrastructure), 17 (Safety and Simplicity), 27 (Forbidden and Repugnant Transactions), 29 (Free Markets as Designed Institutions) and each explains what the case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Market Regulation from Market Design and Repugnance with both positive contrasts and explicit statements of what the concept is not."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Why the Book Needs It section assigns a specific argumentative function: Market regulation is the institutional framework analyzed by Rules Can Enable Rather Than Replace Free Exchange and the setting within which Good Design Is Specific to the Market's Bottleneck operates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M00",
+      "name": "Markets Are Rules for Coordinating Scarcity",
+      "path": "threads/Markets Are Rules for Coordinating Scarcity.md",
+      "note_sha256": "2db999459f3d053f3f3f3caa947a8ab8d7cd23e07a5ded014bd1224ee5c87ded",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Markets Are Rules for Coordinating Scarcity: Markets allocate scarce opportunities through rules about participation, information, timing, and permissible transactions, not through price alone; to understand who gets what, inspect the market's operating rules rather than treating outcomes as rule-free."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its root decoder uses the ordered moves premise 'Scarcity requires allocation by rules', mechanism 'Rules organize decentralized choice', inference 'Inspect the rules, not the price', implication 'Free markets need an axle', then tests the chain against A morning of kidneys and airspace; Boxing as a rule-bound sport, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case A morning of kidneys and airspace; Boxing as a rule-bound sport are explicitly bound to unit-009-v1-introduction-every-market-tells-a-story.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Rules cannot remove scarcity or guarantee everyone a desired outcome; the thesis is that outcomes flow from rules, not that good rules abolish shortage, and money, wages, and fees may still matter inside a matching market."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because markets are rule-bound institutions, the practical question becomes how to design each market's rules — its timing, information, safety, and permissible transactions — rather than whether to have markets, which reframes political arguments about free markets as arguments about which rules enable participation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: The Type of Good Shapes the Type of Market (elaboration); Thickness Creates Usable Alternatives (elaboration); Timing Failures Can Unravel a Market (elaboration); Safety and Simplicity Make Choice Actionable (elaboration); Matching Design Organizes Mutual Choice (elaboration); Legitimacy Sets the Boundary of Exchange (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M01",
+      "name": "The Type of Good Shapes the Type of Market",
+      "path": "threads/The Type of Good Shapes the Type of Market.md",
+      "note_sha256": "27fe305691a992f299c5bb601b33bc11b44fd9a49f09e3bd74a7ccff39ad12be",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to The Type of Good Shapes the Type of Market: Whether participants need to know and choose a counterparty determines whether exchange can be commoditized into anonymous trade or must be organized as matching, and design begins by asking what identities, qualities, and consents a transaction must preserve."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its major decoder uses the ordered moves premise 'Commodity versus matching exchange', mechanism 'Standardization can shift the boundary', inference 'A spectrum, not a bright line', then tests the chain against Wheat from sample to grade, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Wheat from sample to grade are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: The boundary is a spectrum rather than a clean division in every real market, and standardization can suppress valuable differences when quality is inherently relationship-specific."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because the type of good shapes the market, design must begin with diagnosis — asking what identities, qualities, and consents a transaction must preserve — rather than importing a commodity template or a matching template without examining the good."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Standardization Can Convert Matching into Commodity Exchange (elaboration); Commodity Exchange Combines Thickness with Faster Communication (elaboration); Relationship-Specific Exchange Needs More Than Price (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M02",
+      "name": "Thickness Creates Usable Alternatives",
+      "path": "threads/Thickness Creates Usable Alternatives.md",
+      "note_sha256": "bf58a54ed3ab18737f8780d20759fea066b397a8b3817057691eb703e9c401fd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Thickness Creates Usable Alternatives: A market works better when enough participants are present for each side to encounter meaningful options, and because more buyers attract more sellers and vice versa, thickness can reinforce itself — but only if congestion, information, and exclusion do not make the abundance unusable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its major decoder uses the ordered moves premise 'The first task is to bring participants together', mechanism 'Thickness is self-reinforcing', inference 'Thickness alone is not enough', then tests the chain against Amazon builds thickness from both sides, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Amazon builds thickness from both sides are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Thickness can be counterproductive when it overwhelms evaluation or amplifies concentrated power, and network growth can lock in inferior rules or exclude viable alternatives."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because thickness is the participation condition and can be self-reinforcing, designers work to build and preserve it through timing rules, infrastructure, and clearinghouses, while remaining alert to the congestion and exclusion thickness can bring."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Platforms Can Build Self-Reinforcing Thickness (elaboration); Market Infrastructure Connects Complementary Exchanges (elaboration); Payment Systems Trade Convenience for Hidden Distributional Effects (qualification)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M03",
+      "name": "Timing Failures Can Unravel a Market",
+      "path": "threads/Timing Failures Can Unravel a Market.md",
+      "note_sha256": "8f864d55a605c37ebab3b4ac34b098f23d0905e440b58c67f5f0aae7d2c80e13",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Timing Failures Can Unravel a Market: When participants fear that waiting will leave them with inferior options, individually rational early commitments can make the entire market thinner and worse informed, because early deals remove participants from the common pool before their preferences and alternatives can be compared."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its major decoder uses the ordered moves premise 'A failure of self-control', mechanism 'Early deals come before information', inference 'A common schedule is the remedy', then tests the chain against The 1991 Orange Bowl mismatch, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case The 1991 Orange Bowl mismatch are explicitly bound to unit-014-v1-too-soon.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note distinguishes genuine production or planning lead time from strategic unraveling, but it supplies no source case or decision criterion for telling the two apart."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because unraveling is a self-reinforcing failure of self-control, it cannot be solved by individual restraint; it requires collective rules — common offer dates, information embargoes, deadlines on exploding offers — that hold participants in the pool long enough for a thick, well-informed moment of choice."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Common Timing Preserves a Shared Market (elaboration); Exploding Offers Turn Choice into a Forced Gamble (elaboration); Congestion Makes Apparent Abundance Unusable (counterpoint)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M04",
+      "name": "Safety and Simplicity Make Choice Actionable",
+      "path": "threads/Safety and Simplicity Make Choice Actionable.md",
+      "note_sha256": "42e979dd48880a0faa8c5b4c1ba444b2a3f503862b9640d0962077462db78924",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Safety and Simplicity Make Choice Actionable: A market with many theoretical opportunities may still fail if ordinary participants cannot safely and simply use it, so rules must let participants act on their real preferences without hazardous tactical guessing and procedures they can understand."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its major decoder uses the ordered moves premise 'A good marketplace is safe and simple', mechanism 'Unsafe rules force strategic guessing', inference 'Simplicity may hide valuable complexity', then tests the chain against Boston parents gambling on a first choice, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The Boston safety material belongs to unit 017, but the Amazon storage, shipping, server, and encrypted-payment simplicity move is bound to unit 017 even though that passage occurs in unit 010."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The limit lists flexibility, detail, speed, hidden fees, and governance as trade-offs without showing which Boston or Amazon mechanism creates any of them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because a market is only as free as it is safe and simple to use, designers must protect preference reporting and build intelligible interfaces, even at the cost of hiding complex machinery that participants never see."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Safe Rules Let Preferences Be Reported More Honestly (elaboration); Trust Requires Rules Against Hidden Harm (elaboration); Simplicity Can Conceal Valuable Internal Complexity (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M05",
+      "name": "Matching Design Organizes Mutual Choice",
+      "path": "threads/Matching Design Organizes Mutual Choice.md",
+      "note_sha256": "77ef064f194cbb90cac2853f1120185bc6c440c83c611b2089519d9cd0bd8658",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Matching Design Organizes Mutual Choice: In matching markets, a good procedure coordinates choices from both sides so that assignments are feasible, acceptable, and resistant to disruptive side deals, and the relevant alternative to ad hoc matching is not central command but decentralized choice inside a stable process."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its major decoder uses the ordered moves premise 'A clearing process combines preferences and capacity', mechanism 'Stability resists side deals', inference 'Decentralized choice inside a stable process', then tests the chain against The medical Match as the template, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case The medical Match as the template are explicitly bound to unit-020-v1-the-match-strong-medicine-for-new-doctors.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note names equity, efficiency, and priority disagreements but does not explain a medical-Match example in which a stable assignment diverges from one of those values."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because matching markets demand organized mutual choice, designers build clearinghouses and matching algorithms (deferred acceptance, top trading cycles) that make assignments stable and preferences safe to report, which is why matching design has become a practical discipline."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Stable Procedures Protect Matches from Disruptive Side Deals (elaboration); Clearinghouses Can Replace Chaotic Bilateral Recruiting (elaboration); Compatibility Can Be Reorganized into Exchange Chains (elaboration); Assignment Rules Change What Families Can Safely Choose (application); Signals Help Mutual Choice Work Under Limited Attention (elaboration)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M06",
+      "name": "Legitimacy Sets the Boundary of Exchange",
+      "path": "threads/Legitimacy Sets the Boundary of Exchange.md",
+      "note_sha256": "2ccd75e83edeb9523725a597cef77e7fe1c2fa40d7cbaa927aaba4250eba283d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Legitimacy Sets the Boundary of Exchange: A market's feasible rules are constrained by social judgments about coercion, dignity, safety, and which transactions should be permitted or monetized, so participants and institutions may reject a transaction even when demand exists and an exchange could increase measured surplus."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its major decoder uses the ordered moves premise 'Repugnance as a social judgment', mechanism 'Money can change the meaning', inference 'Design must address value conflict', then tests the chain against Kidney sale forbidden, kidney exchange designed, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Kidney sale forbidden, kidney exchange designed are explicitly bound to unit-027-v1-repugnant-forbidden-and-designed.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Social judgments vary across communities and time and may themselves need public scrutiny and revision, so repugnance is in the eye of the beholder and not immune from debate."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because legitimacy constrains feasible rules, designers cannot assume a cash market is always the answer; they must explore in-kind exchange, regulated compensation, and safeguards that address the underlying value conflict, treating repugnance as a design constraint rather than an obstacle to ignore."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Money Can Alter the Meaning of a Transaction (elaboration); Repugnant Markets Require Alternatives and Safeguards (elaboration); Rules Can Enable Rather Than Replace Free Exchange (application); Good Design Is Specific to the Market's Bottleneck (qualification); Access to Choice Is Part of Market Freedom (application); Market Design Makes Decentralized Coordination Visible (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M07",
+      "name": "Standardization Can Convert Matching into Commodity Exchange",
+      "path": "threads/Standardization Can Convert Matching into Commodity Exchange.md",
+      "note_sha256": "8dd3ad5e4428284cad4ee5d09638d0d8c9230117683c1f0ef0d8f6c53578a54e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Standardization Can Convert Matching into Commodity Exchange: Reliable grades and common specifications let buyers and sellers transact without inspecting every counterparty or unit individually, converting a matching market into a commodity market and creating a major source of liquidity and scale."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Grades make goods comparable', inference 'Standards as a source of liquidity', then tests the chain against Chicago Board of Trade grades wheat, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Chicago Board of Trade grades wheat are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Grades work only when they capture the qualities buyers truly need and can be credibly maintained, which is why Ethiopian coffee tasting must be blind — to prevent bribery that would inflate grades."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because standardization can convert matching into commodity exchange, it is a powerful design tool for creating thickness and speed, but it can also suppress valuable differences when quality is inherently relationship-specific."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Commodity Exchange Combines Thickness with Faster Communication (elaboration); Relationship-Specific Exchange Needs More Than Price (counterpoint)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M08",
+      "name": "Commodity Exchange Combines Thickness with Faster Communication",
+      "path": "threads/Commodity Exchange Combines Thickness with Faster Communication.md",
+      "note_sha256": "287b322407f038321da3938257b1d3dcf2e1b8ad4a0164be3837e6fb53118380",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Commodity Exchange Combines Thickness with Faster Communication: When a good is standardized, one price offer can reach many potential counterparties, reducing the need for separate bilateral negotiation, so commodity exchange combines thickness with faster communication and can relieve the congestion that matching markets suffer."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'One offer reaches the whole market', inference 'Commoditization relieves congestion', then tests the chain against Wheat futures as a purely financial transaction, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Wheat futures as a purely financial transaction are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: The gain disappears when quality, trust, or compatibility remains transaction-specific, so the commodity form's coordination advantage is conditional on the good being genuinely interchangeable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because commodity exchange combines thickness with faster communication, it is the form markets drift toward when identity no longer matters, and the form designers abandon when relationship-specific evaluation becomes essential."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: The Type of Good Shapes the Type of Market (prerequisite); Standardization Can Convert Matching into Commodity Exchange (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M09",
+      "name": "Relationship-Specific Exchange Needs More Than Price",
+      "path": "threads/Relationship-Specific Exchange Needs More Than Price.md",
+      "note_sha256": "3557b45093c352c24556875bbd65132d77981ead906d0cbf13d4aef93ca7ded5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Relationship-Specific Exchange Needs More Than Price: Jobs, schools, and other two-sided opportunities require each side to assess fit and interest, so price cannot perform all the allocation work; posting a price or ranking applicants is insufficient when consent and compatibility matter."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Both sides must choose', inference 'Price cannot do all the work', then tests the chain against College admissions as two-sided courtship, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case College admissions as two-sided courtship are explicitly bound to unit-009-v1-introduction-every-market-tells-a-story.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Money, wages, and fees may still matter inside a matching market — college is costly and jobs are paid — so the claim is that price cannot do all the work, not that price is irrelevant."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because relationship-specific exchange needs more than price, matching markets require organized procedures (clearinghouses, signaling mechanisms) and protections that commodity markets do not, which is why matching design is a distinct discipline."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Matching Design Organizes Mutual Choice (application); Signals Help Mutual Choice Work Under Limited Attention (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M10",
+      "name": "Platforms Can Build Self-Reinforcing Thickness",
+      "path": "threads/Platforms Can Build Self-Reinforcing Thickness.md",
+      "note_sha256": "c25d573ccbd14d70f6b67c06276a8d8770e86579d251445cfd6b71789e4a7055",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Platforms Can Build Self-Reinforcing Thickness: A platform becomes more valuable to one side as participation grows on the other, attracting still more participants, and early platform design often focuses on bringing both sides together before the market can sustain itself."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'A two-sided participation loop', inference 'Bring both sides together first', then tests the chain against iPhone and Android as self-perpetuating standards, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case iPhone and Android as self-perpetuating standards are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The warning about lock-in and exclusion is not applied to the iPhone/Android case or explained through the two-sided participation loop developed in the note."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because platforms can build self-reinforcing thickness, early design choices (open versus closed, which side to subsidize) can determine which platform dominates, and a platform that begins to lose users can unwind quickly through the same feedback in reverse."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Thickness Creates Usable Alternatives (prerequisite); Market Rules Must Adapt as Participation Changes (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M11",
+      "name": "Market Infrastructure Connects Complementary Exchanges",
+      "path": "threads/Market Infrastructure Connects Complementary Exchanges.md",
+      "note_sha256": "239a51036f72170c9d5c6b3f9ef7a62876dbf071e936053c26dcd81533cece4e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Market Infrastructure Connects Complementary Exchanges: Payment, communication, and technical systems enable other markets by making search, settlement, and trust feasible at scale, so a marketplace should be analyzed as part of a network of institutions rather than in isolation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Transactions depend on complements', inference 'Analyze the network, not the node', then tests the chain against Credit cards enabling Internet markets, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Credit cards enabling Internet markets are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Fees, dependency, and new failure points are listed generically without identifying a concrete credit-card, Internet, or interbank dependency from the breakfast unit."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because markets depend on complementary infrastructure, designers and regulators must consider the network of institutions a market sits inside, not just the marketplace itself, when diagnosing failures or planning changes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Thickness Creates Usable Alternatives (prerequisite); Payment Systems Trade Convenience for Hidden Distributional Effects (qualification)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M12",
+      "name": "Payment Systems Trade Convenience for Hidden Distributional Effects",
+      "path": "threads/Payment Systems Trade Convenience for Hidden Distributional Effects.md",
+      "note_sha256": "b6bdb25d35e70818cc5db3d88209519c3f8a6fcfad760cafc8589b32ee6dd1cf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Payment Systems Trade Convenience for Hidden Distributional Effects: A payment platform can simplify and insure transactions while its fee and reward structure redistributes costs across participants, so market performance should be judged by the allocation of costs as well as by transaction volume and convenience."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Safety and convenience attract users', inference 'Cash-back redistributes costs', then tests the chain against The cash customer subsidizing the card customer, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case The cash customer subsidizing the card customer are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Fees can fund valuable security, settlement, and access rather than being pure waste, so the distributional critique does not imply payment platforms are exploitative — only that their incidence must be evaluated."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because payment platforms trade convenience for hidden distributional effects, judging a market by transaction volume and convenience alone can mislead; the allocation of costs across participants is itself a design outcome worth scrutinizing."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Thickness Creates Usable Alternatives (qualification); Market Infrastructure Connects Complementary Exchanges (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M13",
+      "name": "Common Timing Preserves a Shared Market",
+      "path": "threads/Common Timing Preserves a Shared Market.md",
+      "note_sha256": "57fde7a922a43c588a7a352da17528282cb46c696027a16c015f4ef29aaec0f3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Common Timing Preserves a Shared Market: A market can protect thickness by setting a common time for offers and transactions rather than allowing a race to transact privately, and timing rules are a substantive part of market design rather than administrative decoration."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'A synchronized opening holds the pool', inference 'Timing rules are design, not decoration', then tests the chain against Medical schools embargo transcripts, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The farmers' market and bowl-game moves are grounded in unit 014, but the concrete 1945 medical-school transcript embargo is assigned there even though the passage occurs in unit 020."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note says common schedules need flexibility and response time but gives no source case showing when a shared date becomes too rigid."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because common timing preserves a shared market, designers treat the timing of offers as a substantive rule, often enforced by an information embargo or a clearinghouse, which is why shared offer dates appear in markets from farmers' markets to the NYSE to the medical Match."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Timing Failures Can Unravel a Market (prerequisite); Exploding Offers Turn Choice into a Forced Gamble (counterpoint)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M14",
+      "name": "Exploding Offers Turn Choice into a Forced Gamble",
+      "path": "threads/Exploding Offers Turn Choice into a Forced Gamble.md",
+      "note_sha256": "0fb712c24c48cfc961f27edfd805599bdbfbd62198d6a4e45123d83fc38268f4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Exploding Offers Turn Choice into a Forced Gamble: A rapidly expiring offer can force acceptance before a participant learns whether better feasible alternatives exist, because exploding offers exploit uncertainty about future offers and reward commitment before comparison."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Short deadlines prevent comparison', inference 'Rules can restrain premature deadlines', then tests the chain against The signing-bonus letter that evaded the rule, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The law-firm exploding-offer definition, NALP rule, and signing-bonus evasion are assigned to unit 015, but those specific passages occur in unit 014; unit 015 instead develops the judicial-clerkship and Japanese cases."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note allows short deadlines when delay is costly but provides no source example or test separating a legitimate deadline from an exploding offer."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because exploding offers turn choice into a forced gamble, rules that restrain them protect both individual participants and the collective thickness of the market, but the rules must anticipate evasion or participants will invent substitute devices."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Timing Failures Can Unravel a Market (prerequisite); Common Timing Preserves a Shared Market (counterpoint)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M15",
+      "name": "Congestion Makes Apparent Abundance Unusable",
+      "path": "threads/Congestion Makes Apparent Abundance Unusable.md",
+      "note_sha256": "d14c15fb8a2eae1405493ac6e3a5c305f4164d04ed50b64d2c0dc74b918ed5fa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Congestion Makes Apparent Abundance Unusable: A market loses practical value when participants receive more offers, messages, or options than they can evaluate in time, and congestion — not mere delay — changes strategic behavior, as overloaded participants respond superficially, delay, or stop responding."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'A curse of success', inference 'Overload changes behavior', then tests the chain against New York's mail-based school assignment collapse, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case New York's mail-based school assignment collapse are explicitly bound to unit-016-v1-congestion-why-thicker-needs-to-be-quicker.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Some waiting and filtering are useful; congestion begins when they prevent promising transactions from being recognized, so the failure is a threshold, not any delay at all."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because congestion makes apparent abundance unusable, thickness must be organized to survive it — through signaling, batching, clearinghouses, or procedures that match the flow of opportunities to evaluation capacity, which is why congestion is a make-or-break issue for platforms."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Timing Failures Can Unravel a Market (counterpoint); Rules Can Move Congestion to a Manageable Point (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M16",
+      "name": "Rules Can Move Congestion to a Manageable Point",
+      "path": "threads/Rules Can Move Congestion to a Manageable Point.md",
+      "note_sha256": "0dc0bbb1b0c78b0d5e66bca87d9c29b5dafb6914dfac69d04a8451e4ecefa51b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Rules Can Move Congestion to a Manageable Point: Reservations, queues, batching, and other procedures can organize when evaluation or service occurs so a bottleneck does not overwhelm the whole market, and there is no universal anti-congestion rule — the remedy must fit the location and nature of the bottleneck."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Match the flow to the capacity', inference 'No universal anti-congestion rule', then tests the chain against Airbnb's smartphone remedy, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Airbnb's smartphone remedy are explicitly bound to unit-016-v1-congestion-why-thicker-needs-to-be-quicker.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The reservation says a remedy may create exclusion, delay, or gaming elsewhere without showing how the restaurant or Airbnb procedure moves any of those harms."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because rules can move congestion to a manageable point, designers treat congestion as a solvable design problem — selecting reservations, queues, batching, or signaling to fit the specific bottleneck — rather than as a reason to thin the market."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The connections explain congestion as a prerequisite and signaling as an application, but they do not explain why this anti-congestion remedy is a direct child of the declared parent, Timing Failures Can Unravel a Market."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M17",
+      "name": "Safe Rules Let Preferences Be Reported More Honestly",
+      "path": "threads/Safe Rules Let Preferences Be Reported More Honestly.md",
+      "note_sha256": "9cfc6eae730c9eba1228f8730d1c80f2bd67e322817f473e29b00aabd9d4ac20",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Safe Rules Let Preferences Be Reported More Honestly: When a procedure reduces the penalty for naming a desired option, participants can focus on what they actually value rather than on tactical prediction, because protected reporting rules reduce the gain from misrepresenting preferences."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Misrepresenting to avoid a bad fallback', inference 'Deliberate about needs, not the mechanism', then tests the chain against Zach can safely list Beacon second, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The Boston reasoning belongs to unit 017, but the Zach/Townsend Harris/Beacon anchor is also assigned to unit 017 even though the complete case occurs in unit 021."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note says uncertain preferences and missing information remain hard but does not connect that limit to Boston or Zach or explain what deferred acceptance cannot solve."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because safe rules let preferences be reported more honestly, a strategy-proof procedure yields better matches (preferences reflect what participants actually value) and removes the strategic burden from those least able to bear it, which is why safety is a fairness criterion as well as an efficiency one."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Safety and Simplicity Make Choice Actionable (prerequisite); Assignment Rules Change What Families Can Safely Choose (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M18",
+      "name": "Trust Requires Rules Against Hidden Harm",
+      "path": "threads/Trust Requires Rules Against Hidden Harm.md",
+      "note_sha256": "5174cb93c572d04834d5dce7b649f67719132bb42b3ade87e315676339b17988",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Trust Requires Rules Against Hidden Harm: Markets need reliable standards, verification, and enforcement when participants cannot directly observe quality, payment, or safety conditions, so certification, reputation, contracts, and regulation reduce the risk that one side can profit from unseen defects or nonperformance."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Hidden defects create risk', inference 'Trust is a product of institutions', then tests the chain against eBay's anonymous feedback redesign, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case eBay's anonymous feedback redesign are explicitly bound to unit-017-v1-too-risky-trust-safety-and-simplicity.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Cost, capture, and slow adaptation are generic regulatory risks here; the note does not test them against eBay feedback, payment guarantees, or restaurant inspection."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because trust requires rules against hidden harm, markets that bring strangers together (Internet platforms, restaurants, credit cards) invest in certification, reputation systems, and enforcement as core design features, not as extras, which is why trustworthy markets are built rather than found."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Safety and Simplicity Make Choice Actionable (prerequisite); Rules Can Enable Rather Than Replace Free Exchange (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M19",
+      "name": "Simplicity Can Conceal Valuable Internal Complexity",
+      "path": "threads/Simplicity Can Conceal Valuable Internal Complexity.md",
+      "note_sha256": "573902b76084b9caf2bb9e0ac5e26e4342d7928fcf1254bfda57ba0844b7597b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Simplicity Can Conceal Valuable Internal Complexity: A market can be easy for participants to use precisely because it concentrates difficult search, logistics, and verification work in its underlying infrastructure, so design should reduce unnecessary user burden without confusing a simple experience for a simple system."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Simple to use, not simple underneath', inference 'Standardize tasks behind a clear interface', then tests the chain against Amazon's one-click simplicity, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Amazon's one-click simplicity are explicitly bound to unit-010-v1-markets-for-breakfast-and-through-the-day.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The claim that hidden complexity can veil fees and governance is not mapped back to Amazon's infrastructure or the payment-cost case linked by the note."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because simplicity can conceal valuable internal complexity, designers must build sophisticated infrastructure and present a clear interface on top of it, while remaining honest about the fees and risks the simplicity conceals."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Safety and Simplicity Make Choice Actionable (prerequisite); Payment Systems Trade Convenience for Hidden Distributional Effects (qualification)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M20",
+      "name": "Stable Procedures Protect Matches from Disruptive Side Deals",
+      "path": "threads/Stable Procedures Protect Matches from Disruptive Side Deals.md",
+      "note_sha256": "b4050184fcda0f93c92281c8f6fe622a73bee41b8397b2f2c2b199fa11391b26",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Stable Procedures Protect Matches from Disruptive Side Deals: A matching system is more durable when no feasible pair can improve by abandoning its assignment for a mutually preferred private arrangement, because stability removes the blocking pairs that would otherwise circumvent the process."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Blocking pairs can circumvent the process', inference 'Stability is the practical test', then tests the chain against Unstable British clearinghouses abandoned, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Unstable British clearinghouses abandoned are explicitly bound to unit-020-v1-the-match-strong-medicine-for-new-doctors.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note states that stability is not fairness but does not use the British-versus-American clearinghouse comparison to explain an equity, efficiency, or priority conflict."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because stability protects matches from disruptive side deals, durable clearinghouses are built on procedures (deferred acceptance, top trading cycles) that guarantee it, which is why stability became the central theoretical and practical concept of matching design."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Matching Design Organizes Mutual Choice (prerequisite); Clearinghouses Can Replace Chaotic Bilateral Recruiting (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M21",
+      "name": "Clearinghouses Can Replace Chaotic Bilateral Recruiting",
+      "path": "threads/Clearinghouses Can Replace Chaotic Bilateral Recruiting.md",
+      "note_sha256": "2675928a943062bcf6af00a0a92bdf2d6260aaa0e9106c44e9a442d765918586",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Clearinghouses Can Replace Chaotic Bilateral Recruiting: A shared matching process can coordinate a professional market that would otherwise be distorted by premature offers, fragmented information, and strategic timing, because participants submit preferences into a common process that aligns offers and commitments at a known time."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'A common process aligns timing', inference 'Centralized processing, decentralized choice', then tests the chain against From chaos to the Match, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case From chaos to the Match are explicitly bound to unit-020-v1-the-match-strong-medicine-for-new-doctors.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The requirement for credible, responsive governance and the claim that a clearinghouse cannot be imposed from outside are not established by a specific episode in the medical Match history."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because clearinghouses can replace chaotic bilateral recruiting, professional matching markets (doctors, lawyers, economists) have adopted them to solve unraveling and congestion at once, and the medical Match became the template copied in school choice and other markets."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Matching Design Organizes Mutual Choice (prerequisite); Stable Procedures Protect Matches from Disruptive Side Deals (prerequisite); Common Timing Preserves a Shared Market (evidence)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M22",
+      "name": "Compatibility Can Be Reorganized into Exchange Chains",
+      "path": "threads/Compatibility Can Be Reorganized into Exchange Chains.md",
+      "note_sha256": "fed3c5816a1ef3d01a04555771e08fa931b481bb3ee51e5561844145ee72f0cf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Compatibility Can Be Reorganized into Exchange Chains: When a direct donor-recipient pair is infeasible, a chain of compatible exchanges can create several transactions that no isolated pair could achieve, by linking medical compatibility constraints across multiple willing pairs and initiating exchange with a non-directed contribution."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Linking constraints across pairs', inference 'Search the whole network', then tests the chain against A three-way exchange of married couples, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case A three-way exchange of married couples are explicitly bound to unit-011-v1-lifesaving-exchanges.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Medical, logistical, ethical, and timing constraints limit which chains can be safely performed — closed-cycle exchanges are simultaneous to prevent reneging, and longer chains require relaxing that requirement."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because compatibility can be reorganized into exchange chains, kidney exchange expanded the feasible set of transplants without using money, turning a barter problem (the double coincidence of wants Jevons identified) into a solvable matching problem through database building and algorithmic search."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Matching Design Organizes Mutual Choice (prerequisite); Repugnant Markets Require Alternatives and Safeguards (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M23",
+      "name": "Assignment Rules Change What Families Can Safely Choose",
+      "path": "threads/Assignment Rules Change What Families Can Safely Choose.md",
+      "note_sha256": "4413c96e44d06e0a6e22b9166bfbbacd5400bbc91fb54ee03c347b212d55c3e1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Assignment Rules Change What Families Can Safely Choose: School assignment mechanisms shape whether families can list their actual preferences or must strategically sacrifice a desired option to avoid a worse result, because the interaction of rankings, priorities, capacity, and assignment order determines the cost of reporting a first choice."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Rankings, priorities, and capacity interact', inference 'Evaluate rules by the decisions they force', then tests the chain against Unassigned students drop from 30,000 to 3,000, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Unassigned students drop from 30,000 to 3,000 are explicitly bound to unit-021-v1-back-to-school.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Transparent choice cannot resolve unequal access to information, transport, or high-quality options, and caps on the number of choices (New York's twelve) mean some students still list too few and go unmatched."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because assignment rules change what families can safely choose, public school choice should be built on strategy-proof mechanisms that let families deliberate about schools rather than the algorithm, turning the choice system from a strategic gamble into a genuine expression of preference."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Matching Design Organizes Mutual Choice (prerequisite); Safe Rules Let Preferences Be Reported More Honestly (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M24",
+      "name": "Signals Help Mutual Choice Work Under Limited Attention",
+      "path": "threads/Signals Help Mutual Choice Work Under Limited Attention.md",
+      "note_sha256": "92f6d8728cf683e1fb2c69aa434198dffa0ad48e010daa5b9c7da31221634bab",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Signals Help Mutual Choice Work Under Limited Attention: Applicants and institutions use signals to communicate interest and quality because each side must decide which opportunities deserve scarce attention, and a well-designed signaling mechanism can restore informativeness when cheap messages become noise."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Two kinds of information', inference 'Limit signals to make them informative', then tests the chain against Roses on a Korean dating site, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Roses on a Korean dating site are explicitly bound to unit-023-v1-signaling.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Noise, manipulation, unequal access, and changing signal meanings are listed without applying any one limit to the AEA two-signal mechanism or the Korean virtual-rose experiment."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because signals help mutual choice work under limited attention, well-designed signaling mechanisms are part of market design — they cut through congestion by limiting the supply of signals so each one carries weight, restoring the informativeness that cheap talk destroys."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Matching Design Organizes Mutual Choice (prerequisite); Congestion Makes Apparent Abundance Unusable (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M25",
+      "name": "Money Can Alter the Meaning of a Transaction",
+      "path": "threads/Money Can Alter the Meaning of a Transaction.md",
+      "note_sha256": "b8d7c98406e64ed7cb20ff72957539a76767e42f3814be4da7768b5459502b9c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Money Can Alter the Meaning of a Transaction: A transaction that is acceptable as a gift, duty, or reciprocal exchange may become socially objectionable when framed as a cash purchase, because money can raise concerns about coercion, exploitation, dignity, and the kind of social relationship an exchange expresses."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Cash changes the meaning', inference 'Objectification, coercion, and unfairness', then tests the chain against Cash for dinner is not reciprocated, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Cash for dinner is not reciprocated are explicitly bound to unit-027-v1-repugnant-forbidden-and-designed.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Cash objections are neither universal nor immune from debate about consequences and autonomy, so the repugnance triggered by money varies across communities and may itself be worth revising."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because money can alter the meaning of a transaction, designers cannot assume that allowing a cash market is always the remedy for a shortage; sometimes the monetary form destroys the legitimacy the in-kind form preserves, which is why kidney exchange was designed rather than kidney sale legalized."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Legitimacy Sets the Boundary of Exchange (prerequisite); Repugnant Markets Require Alternatives and Safeguards (application)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M26",
+      "name": "Repugnant Markets Require Alternatives and Safeguards",
+      "path": "threads/Repugnant Markets Require Alternatives and Safeguards.md",
+      "note_sha256": "905d5878a65bd3a611b22fece3ebd81c049c99883e2cc1753e743a2fd552a002",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Repugnant Markets Require Alternatives and Safeguards: When a needed transaction cannot gain support as a cash market, design can explore in-kind exchange, regulated compensation, or other arrangements that preserve voluntary contribution and expand feasible exchange while reducing incentives for coercion or illicit trade."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The first move restates that normative constraints define the problem and the second jumps directly to kidney exchange; the chain never explains how regulated compensation or safeguards reduce coercion or illicit trade."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Kidney exchange in the shadow of the law are explicitly bound to unit-027-v1-repugnant-forbidden-and-designed.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note says deep value conflict may persist but does not identify which concern about kidney exchange remains unresolved after the in-kind redesign."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because repugnant markets require alternatives and safeguards, market design treats repugnance as a constraint that shapes the form of a solution (in-kind, regulated, non-monetary) rather than as an obstacle to be overridden, producing exchanges like kidney exchange that expand feasibility without violating legitimacy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Legitimacy Sets the Boundary of Exchange (prerequisite); Compatibility Can Be Reorganized into Exchange Chains (evidence)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M27",
+      "name": "Rules Can Enable Rather Than Replace Free Exchange",
+      "path": "threads/Rules Can Enable Rather Than Replace Free Exchange.md",
+      "note_sha256": "670eb636e24b9d142ff025abe3919e0d200e03a91a18797b44eea90d73f41bc7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Rules Can Enable Rather Than Replace Free Exchange: Markets function freely when participants can choose within rules that secure property, contracts, safety, and a workable process, so the relevant opposition is not rules versus freedom, but rules that enable participation versus rules that block or distort it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Public and private rule-makers supply the conditions', inference 'Enable versus block', then tests the chain against The wheel and its axle, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case The wheel and its axle are explicitly bound to unit-029-v1-free-markets-and-market-design.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Rules can also protect incumbents, impose burdens, or lag changing conditions, so enabling rules must themselves be evaluated rather than assumed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because rules can enable rather than replace free exchange, political arguments about free markets should be reframed as arguments about which rules enable participation, shifting the debate from whether to have markets to how to design each market's rules."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Legitimacy Sets the Boundary of Exchange (application); Trust Requires Rules Against Hidden Harm (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M28",
+      "name": "Good Design Is Specific to the Market's Bottleneck",
+      "path": "threads/Good Design Is Specific to the Market's Bottleneck.md",
+      "note_sha256": "52deeea687c7d3ca269db0eee142d7cbb97dbbffd867099243feb8ba63f87919",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Good Design Is Specific to the Market's Bottleneck: A rule that helps one market can harm another because quality, timing, congestion, trust, and social values differ across transactions, so design should begin with diagnosis of the actual failure rather than importing an ideological template."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Each market has a distinctive mix', inference 'Diagnose before designing', then tests the chain against Three restaurants, three bottlenecks, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The reasoning and concrete case Three restaurants, three bottlenecks are explicitly bound to unit-029-v1-free-markets-and-market-design.md, and the rendered explanations state what each case supports."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit materially narrows this claim: Specificity does not deny that broad legal rights and common standards can support many markets at once, so the thesis is contextual fit, not that no general rules exist."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because good design is specific to the market's bottleneck, designers must diagnose the actual failure (thickness, timing, congestion, safety, legitimacy) before choosing a remedy, which is why market design is an empirical discipline rather than an ideology."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The note calls itself a qualification of Legitimacy Sets the Boundary of Exchange, but its bottleneck-diagnosis claim does not logically qualify the parent's specific argument about repugnance and permissible exchange."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M29",
+      "name": "Market Rules Must Adapt as Participation Changes",
+      "path": "threads/Market Rules Must Adapt as Participation Changes.md",
+      "note_sha256": "bffae0a7d84e1f5740df1dfc17b08e234ec60f478b6f13235ecba0632bf72a82",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Market Rules Must Adapt as Participation Changes: A marketplace that works under one set of technologies and habits can require revision when new participants, capacities, or risks alter how people transact, because new infrastructure changes incentives and traffic while old rules persist."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its leaf decoder uses the ordered moves premise 'Infrastructure changes incentives', inference 'Old rules persist', then tests the chain against Real-estate brokers and the Internet, satisfying the role's reasoning floor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The real-estate and persistent-rule material is grounded in unit 029, but the mobile-payment displacement and reverse credit-card network-effect move occurs in unit 010 rather than the declared unit 029."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The responsiveness-versus-stability trade-off is asserted without tying it to real-estate brokerage, water rights, or the payment-system change used elsewhere in the note."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because market rules must adapt as participation changes, market governance is an ongoing process of observing failure and adjusting rules, not a one-time design; markets that fail to adapt (real-estate brokerage, water rights) can persist in bad designs for a long time."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The declared Legitimacy parent is described only as a general institutional account; the note never shows participation change qualifying repugnance, while Good Design Is Specific to the Market's Bottleneck is its actual stated dependency."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M30",
+      "name": "Access to Choice Is Part of Market Freedom",
+      "path": "threads/Access to Choice Is Part of Market Freedom.md",
+      "note_sha256": "a8ec2ad27b6425b6c3b7cfc49fee22a21cee83485245d914eb61b822dce144ea",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Access to Choice Is Part of Market Freedom: A market cannot be called fully free for participants who lack the information, protections, or outside options needed to make a meaningful choice, so assessing freedom requires looking at practical access and coercive constraints, not only at the absence of a command."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The note asserts that access needs thickness and safety, then shifts to military choice without supplying a criterion that connects outside options to market freedom rather than merely to unequal outcomes."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The conclusion supports the broad choice-and-liberty thesis, but the all-volunteer military case occurs in unit 027 and the credit-card interest-rate case in unit 010; both are incorrectly bound and cited as unit 029."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The distinction between meaningful access and equal outcomes lacks a source-based threshold for when thin options become coercive rather than merely unequal."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because access to choice is part of market freedom, designers and regulators must consider whether participants actually have the alternatives, information, and protections to choose meaningfully, not merely whether they are free from command — a criterion that reframes freedom as a property markets can have more or less of."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note gives explicit relationship roles rather than bare links: Legitimacy Sets the Boundary of Exchange (application); Rules Can Enable Rather Than Replace Free Exchange (prerequisite)."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "name": "Market Design Makes Decentralized Coordination Visible",
+      "path": "threads/Market Design Makes Decentralized Coordination Visible.md",
+      "note_sha256": "436033ee1f46d1187615211dcacdebdfa6af1dadabc095bb360a291075165044",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers its stated question with a scoped proposition specific to Market Design Makes Decentralized Coordination Visible: Seeing rules, timing, information, and legitimacy as design choices reveals that many apparent market outcomes are institutional choices open to critique and improvement, and the book's lasting question is not whether to have markets but how to make each thick, uncongested, safe, simple, and legitimate enough to work."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves list the book's design vocabulary and restate that outcomes are institutional choices; they do not reconstruct an additional causal or inferential step for this leaf decoder."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Unit 029 supports a new way of looking at markets, but the botanist hike and plants-and-animals analogy occurs in the introduction, unit 009; the note also incorrectly says the book closes with it."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The caveat that design cannot eliminate conflict, uncertainty, or moral disagreement is not tied to any particular market or design decision in the book."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The What Follows section translates the claim into a specific interpretive or design result: Because market design makes decentralized coordination visible, the book leaves readers with a permanent question — how to make each market thick, uncongested, safe, simple, and legitimate enough to work — and a vocabulary for asking it, turning markets from natural objects into designed institutions open to critique."
+        },
+        {
+          "dimension": "connections",
+          "score": 0,
+          "rationale": "The note is a whole-book synthesis but is positioned as a leaf under Legitimacy Sets the Boundary of Exchange; calling both the root and legitimacy threads prerequisites does not establish a coherent parent-child dependency."
+        }
+      ]
+    }
+  ]
+}

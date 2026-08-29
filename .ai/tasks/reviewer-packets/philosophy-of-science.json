@@ -1,0 +1,2514 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "philosophy-of-science",
+  "generated_at": "2026-08-20T20:25:57.732Z",
+  "section_records_sha256": "a22d625974f947c07e86e0a44039f10b802a19d3096c30746b7b77e2b7db7524",
+  "score_summary": {
+    "concepts": {
+      "total": 24,
+      "score2": 16,
+      "below2": 8
+    },
+    "threads": {
+      "total": 37,
+      "score2": 34,
+      "below2": 3
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "causal-inference",
+      "path": "concepts/Causal Inference.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared coverage spans source chapters 11, 12, and 15, but both unit-12 and unit-15 examples are generic placeholders; the only decoded cases come from chapter 2.",
+      "suggested_repair": "Replace the unit-12 placeholder with the flagpole/birth-control causal-relevance material and either add a precise unit-15 causal case or remove unit 15 from the concept’s declared material coverage."
+    },
+    {
+      "kind": "concept",
+      "id": "demarcation",
+      "path": "concepts/Demarcation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The concept declares source chapters 10 and 16, yet its only unit-16 example says merely that the concept is grounded in the designated unit.",
+      "suggested_repair": "Replace the unit-16 placeholder with the intelligent-design case or the chapter’s dispute over fixed scientific method, explaining exactly how that case tests demarcation."
+    },
+    {
+      "kind": "concept",
+      "id": "falsifiability",
+      "path": "concepts/Falsifiability.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The source-unit-16 recurrence is not decoded: the rendered example is generic despite the chapter’s concrete intelligent-design and “just a theory” discussion.",
+      "suggested_repair": "Add a unit-16 example explaining which intelligent-design moves evade evidential exposure and why that use of falsifiability remains only a partial standard."
+    },
+    {
+      "kind": "concept",
+      "id": "induction",
+      "path": "concepts/Induction.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Chapter 13 is declared as material coverage but appears only as “Induction in source unit 13,” with no source-responsive explanation.",
+      "suggested_repair": "Replace the placeholder with chapter 4’s explicit comparison between underdetermination and induction over unobserved cases, or remove chapter 13 from the concept’s material coverage."
+    },
+    {
+      "kind": "concept",
+      "id": "paradigm",
+      "path": "concepts/Paradigm.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The second example is an abstract survey of methods rather than a source-specific instance of a paradigm, and unit 10 does not develop Kuhn’s paradigm concept.",
+      "suggested_repair": "Use a second unit-14 case such as the Ptolemaic framework’s exemplary puzzle-solving or the Copernican replacement, and remove unit 10 coverage unless an exact paradigm-bearing passage is identified."
+    },
+    {
+      "kind": "concept",
+      "id": "scientific-realism",
+      "path": "concepts/Scientific Realism.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The unit-15 example asserts competing interpretations of quantum formalism, while the normalized chapter develops absolute versus relational space and mentions quantum physics only incidentally.",
+      "suggested_repair": "Replace the quantum-formalism example with the source’s Newton–Leibniz absolute-space dispute and rotating-bucket evidence, explaining how it limits automatic realist inference."
+    },
+    {
+      "kind": "concept",
+      "id": "theory-construction",
+      "path": "concepts/Theory Construction.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Units 12 through 16 are declared material recurrences but each renders as a generic placeholder rather than a source-responsive example.",
+      "suggested_repair": "Replace each placeholder with a concrete recurrence—such as Hempel’s law model, idealized models, paradigm-guided theory, the absolute-space dispute, and value-sensitive theory choice—or narrow source coverage to units actually decoded."
+    },
+    {
+      "kind": "concept",
+      "id": "theory-virtues",
+      "path": "concepts/Theory Virtues.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Two of the concept’s three source chapters are represented by generic placeholders, leaving the realism and value-ladenness uses of theory virtues ungrounded.",
+      "suggested_repair": "Add unit-13 evidence about simplicity, fit, and fewer hidden causes under underdetermination, plus a unit-16 case showing where values may enter theory choice; otherwise narrow the declared coverage."
+    },
+    {
+      "kind": "concept",
+      "id": "underdetermination",
+      "path": "concepts/Underdetermination.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The note passes on the strength of its gas and modularity cases, but its declared unit-11 recurrence is a generic “grounded in the designated unit” placeholder.",
+      "suggested_repair": "Either replace the unit-11 placeholder with a precise rival-hypothesis passage from the inference chapter or remove unit 11 from material coverage."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Evolutionary Explanation Requires Care About Function.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim is framed as a unit-15 evolutionary-explanation branch, but its defining function distinction is developed in unit 16 as support for the medical model.",
+      "suggested_repair": "Either re-scope the thread to unit 15’s actual species and selection material, or rebind and reposition the function claim under the unit-16 disorder/value-ladenness branch."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Evolutionary Explanation Requires Care About Function.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second reasoning move is attached to the wrong normalized section, and the first does not independently establish the claim about selected function versus current effect.",
+      "suggested_repair": "Replace both moves with a two-step argument found in unit 15, or correct the canonical source unit/section and graph placement before rerendering."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Evolutionary Explanation Requires Care About Function.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The sole concrete anchor and a reasoning move are attributed to unit 15, section “Is the mind modular?”, but the source text is in unit 16’s discussion of biological function and disorder.",
+      "suggested_repair": "Correct the canonical source pointer to unit 16 and reconsider the thread’s parent/claim assignment, or replace the anchor with evidence genuinely present in unit 15; then regenerate and rehash."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Evolutionary Explanation Requires Care About Function.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The limit is plausible but not source-responsive and combines distinct kinds of counterpressure without explaining their relation to the function claim.",
+      "suggested_repair": "Use a specific source-supported limit and distinguish developmental constraint, drift, and cultural influence only if the corrected source actually develops them."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Evolutionary Explanation Requires Care About Function.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The stated consequence introduces levels of selection without prior reasoning or evidence and does not specify what changes in interpreting a concrete biological explanation.",
+      "suggested_repair": "State a consequence tied to the corrected source—for example how selected function changes classification of malfunction—or add the missing levels-of-selection argument and evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Science Is Fallible Inquiry Under Public Criticism.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The root has four moves but does not reconstruct how the book’s chapter-2 through chapter-6 arguments jointly support its central answer; those regions are only listed under What Follows and Connections.",
+      "suggested_repair": "Add ordered synthesis moves showing how non-deductive inference, explanation’s relevance constraint, the realism dispute, Kuhnian change, and special-science cases jointly motivate fallible authority under criticism."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Science Is Fallible Inquiry Under Public Criticism.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The root’s only two anchors are from the final chapter even though its claim synthesizes seven substantive units.",
+      "suggested_repair": "Retain the chapter-7 anchors but add representative, explained anchors from earlier regions—for example the inductive proof gap, flagpole asymmetry, Fresnel’s ether, and a paradigm or special-science case."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Scientific Explanations Have Multiple Legitimate Forms.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Three forms named in the claim—statistical, functional, and unifying—receive no explanation or case, while the source-backed identificational form is omitted from the opening list.",
+      "suggested_repair": "Narrow the claim to the forms actually developed in unit 12, explicitly including theoretical identification, or add source-bound moves and cases that explain every additional named form."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Scientific Explanations Have Multiple Legitimate Forms.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning jumps from one non-causal identification case to a broad pluralism thesis without reconstructing the mechanisms or domains of the other claimed forms.",
+      "suggested_repair": "Build an ordered comparison from the unit’s covering-law model, causal repair, and H2O/temperature identifications, stating what question each answers and where each stops."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Scientific Explanations Have Multiple Legitimate Forms.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "One identificational anchor supports the rejection of causal monism but not the full taxonomy asserted by the thread.",
+      "suggested_repair": "Add distinct source anchors for every retained explanatory form, or revise the thread to the narrower source-supported conclusion that covering-law and causal accounts are not exhaustive."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "causal-inference",
+      "name": "Causal Inference",
+      "path": "concepts/Causal Inference.md",
+      "note_sha256": "085b29d1df754ccbeaac9804491a33386b41bb21f4a822fff707c0df62ea89cd",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Causal Inference in source-specific terms: Causal inference is reasoning that establishes that one factor causes an outcome, distinguishing genuine causal dependence from mere correlation. The core lesson is that correlation does not imply causation: a regular association between obesity and depression could reflect reverse causation (depression causing obesity) or a…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Causal Inference works in this book’s model: Causal inference operates by testing candidate explanations through statistical control (holding a suspected confound fixed) or experimental control (randomized allocation to groups), and by examining the mechanism connecting cause to effect. Controlled experiments and randomized controlled trials are mainstays, but…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The obesity/depression and randomized-trial cases are specific to source unit 11, but the declared recurrences in units 12 and 15 render only “the concept is grounded” placeholders. A central concept spanning three units is therefore not grounded across its material recurrence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Causal Inference from Covering-Law Explanation, Inference to the Best Explanation with positive and negative contrasts; for example, A covering-law derivation may be valid without naming the cause; causal inference supplies the relevance and direction that pure derivation lacks."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Causal inference is the constraint analyzed by [[Causal Claims Need More Than Correlation]] and the corrective applied to explanation in [[Good Explanations Track Relevant Directional Dependence]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "covering-law-explanation",
+      "name": "Covering-Law Explanation",
+      "path": "concepts/Covering-Law Explanation.md",
+      "note_sha256": "632f86099ff40070faf24376ddfbc6eb1ce47ac3a8b9e00ccd1b32e366f3a082",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Covering-Law Explanation in source-specific terms: The covering-law model, due to Hempel, holds that a scientific explanation is a deductive argument: the phenomenon to be explained (the explanandum) follows from at least one general law plus particular facts (the explanans), all of which must be true. Schematically, $L_1,\\ldots,L_n,C_1,\\ldots,C_m\\Rightarrow E$."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Covering-Law Explanation works in this book’s model: The model operates by showing that an event had to occur given the laws and conditions, removing mystery and rendering the phenomenon intelligible. Hempel drew a striking consequence: explanation and prediction are structurally symmetric — the laws and facts that explain an event after it happens would have predicted it…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific cases \"Newton explaining planetary ellipses\", \"The flagpole and the shadow\" across declared source chapter 12, explaining how the cases instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Covering-Law Explanation from Explanation Asymmetry, Causal Inference with positive and negative contrasts; for example, Explanation asymmetry is the feature the model fails to respect: it permits derivation in the wrong direction, as the flagpole–shadow case shows."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Covering-law explanation is the model introduced by [[Laws Can Make Events Intelligible]] and the target of the limits in [[Prediction and Explanation Can Come Apart]] and [[Good Explanations Track Relevant Directional Dependence]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "demarcation",
+      "name": "Demarcation",
+      "path": "concepts/Demarcation.md",
+      "note_sha256": "d15d9fa394b8867a7c09a9083128b7fa51aeb51f0e28e304c47df2c3ec95704a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Demarcation in source-specific terms: Demarcation is the philosophical task of finding what, if anything, marks an activity as science rather than pseudo-science, religion, or mere opinion. The challenge is that a list of approved disciplines is not yet an account of what makes them scientific, because religion, astrology, and history also explain or predict in…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Demarcation works in this book’s model: Demarcation operates by testing candidate criteria — experimental method, falsifiability, theory construction — against both clear cases and recalcitrant ones, exposing whether any single feature is shared by all and only the sciences. The history of attempts shows a slide from a single essential feature toward a looser…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Popper’s comparison and the Neptune case strongly decode unit 10, but the unit-16 recurrence is represented only by a generic designated-unit assertion. The note does not show how the final chapter’s intelligent-design or scientism discussion reactivates demarcation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Demarcation from Falsifiability, Theory Construction with positive and negative contrasts; for example, Falsifiability is one proposed solution to the demarcation problem; demarcation is the question, falsifiability a partial answer that itself fails in cases like Adams and Leverrier's postulation of Neptune."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Demarcation is the question opened by [[No Single Feature Settles What Counts as Science]] and revisited in [[Alternative Claims Need More Than a Scientific Label]], and its failure as a single-criterion project motivates the book's plural, fallible model of science."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "empirical-adequacy",
+      "name": "Empirical Adequacy",
+      "path": "concepts/Empirical Adequacy.md",
+      "note_sha256": "0c586cae6425f2ed86f0c031352dba2f4d7981919345093ff5cff68e09ffefa1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Empirical Adequacy in source-specific terms: Empirical adequacy, the anti-realist target, is a theory's success in correctly predicting and organizing observable phenomena, without commitment that its unobservable posits literally exist. On this view — also called instrumentalism — theories are instruments for predicting observations, not attempts to describe hidden…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Empirical Adequacy works in this book’s model: Empirical adequacy operates as the selective stance: the anti-realist uses a theory for prediction and organization but treats its unobservable ontology as a useful representation rather than established fact. The position needs a workable account of where the observable/unobservable line falls and why that line carries…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific cases \"The kinetic theory as instrument\", \"Van Fraassen and the usable vague line\" across declared source chapter 13, explaining how the cases instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Empirical Adequacy from Scientific Realism, Observability with positive and negative contrasts; for example, Realism commits to the approximate truth of unobservable posits; the two are rival interpretations of the same successful theory, not compatible stances."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Empirical adequacy is the anti-realist position stated in [[Empirical Adequacy Can Be Accepted Without Ontological Belief]] and the stance whose premise is tested in [[Observability Has a Vague Boundary but a Real Role]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "explanation-asymmetry",
+      "name": "Explanation Asymmetry",
+      "path": "concepts/Explanation Asymmetry.md",
+      "note_sha256": "f03a5988d0472d552b4b2fcd9fdecc0377748adcd2f859cf91a73047060d93f2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Explanation Asymmetry in source-specific terms: Explanation asymmetry is the feature, illustrated by the flagpole and shadow, that if x explains y given the laws and facts, then y does not explain x given the same laws and facts. Explanation is a directional relation, and causal accounts trace this asymmetry to the asymmetry of causation itself."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Explanation Asymmetry works in this book’s model: Asymmetry operates as a diagnostic: it exposes that the covering-law model is too liberal, because it permits derivations in either direction. The asymmetry is preserved if explanation is tied to causal dependence — the height of the flagpole causes the shadow's length, but not vice versa — which is why many philosophers moved…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"The shadow does not explain the flagpole\" across declared source chapter 12, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Explanation Asymmetry from Covering-Law Explanation, Causal Inference with positive and negative contrasts; for example, The covering-law model is a formal derivation that ignores direction; it fails the asymmetry test, which is why the flagpole counterexample refutes it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Explanation asymmetry is the feature that defeats the symmetry thesis in [[Prediction and Explanation Can Come Apart]] and motivates the causal repair in [[Good Explanations Track Relevant Directional Dependence]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "falsifiability",
+      "name": "Falsifiability",
+      "path": "concepts/Falsifiability.md",
+      "note_sha256": "c97783c7e2fdb8744497e54840f03004b21ed95f18e3fbfb18ff3cce89736d9f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Falsifiability in source-specific terms: Falsifiability, Popper's proposed demarcation criterion, is the property of a theory that makes definite predictions capable of being tested against experience and of being found wrong. A falsifiable theory is one we might discover to be false — it is not compatible with every possible course of experience. Popper contrasted…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Falsifiability works in this book’s model: Falsifiability operates by exposing a theory to possible counterinstances: a universal claim rules out particular cases, so an observed prohibited case deductively conflicts with the theory. This logical asymmetry — one counterinstance can refute, many confirming instances cannot prove — gives critical testing genuine force,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Eddington and the metal counterinstance decode chapters 1 and 2, while the declared chapter-7 recurrence is a bare placeholder. The public-facing use of testability against intelligent design is named only in the book-role link, not source-grounded as an example."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Falsifiability from Demarcation, Induction with positive and negative contrasts; for example, Demarcation is the broader problem; falsifiability is one partial answer that fails to fully classify science, as the Neptune case shows."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Falsifiability is the partial criterion assessed by [[Falsifiability Marks Exposure, Not a Complete Boundary]] and [[Refutation Is Logically Stronger Than Confirmation]], and its public-facing role is tested in [[Alternative Claims Need More Than a Scientific Label]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "incommensurability",
+      "name": "Incommensurability",
+      "path": "concepts/Incommensurability.md",
+      "note_sha256": "c8f24788905dce7f70fa01886e0dbd5d29935833a1c4304e925d27fcb5bb5c72",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Incommensurability in source-specific terms: Incommensurability, in Kuhn's sense, is the partial difficulty of translating between rival paradigms: concepts derive their meaning from the theory in which they are embedded, so a term like 'mass' may mean something different for Newton and Einstein, and proponents of different paradigms may disagree about what a good…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Incommensurability works in this book’s model: Incommensurability operates by complicating the comparison of rival paradigms: if there is no fully neutral language into which both can be translated, and no shared standards for what counts as a good solution, then theory choice is not a simple scoring of data. Kuhn moderated the thesis to allow partial translation, but…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"Mass for Newton and Einstein\" across declared source chapter 14, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Incommensurability from Scientific Revolution, Underdetermination with positive and negative contrasts; for example, A scientific revolution is the episode of replacement; incommensurability is a feature of the comparison across that episode, not the episode itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Incommensurability is the complication analyzed in [[Rival Frameworks Can Be Only Partly Translatable]] and the qualifier that [[Historical Change Does Not Make Science Irrational]] must accommodate."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "induction",
+      "name": "Induction",
+      "path": "concepts/Induction.md",
+      "note_sha256": "5320ead6431469ee965bc7edc641eb4d003a8e0179f965067ee0f6845c0bd5d6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Induction in source-specific terms: Induction is reasoning from premises about examined objects to conclusions about unexamined objects of the same kind — from 'the first five eggs were good' to 'the sixth egg will be good'. Unlike deduction, true premises can still yield a false conclusion, because induction presumes that unobserved cases will resemble observed…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Induction works in this book’s model: Induction operates by extrapolating from finite samples to broader generalizations, and scientists use it whenever they move from limited data to a more general conclusion. It is indispensable yet logically insecure: Popper tried to show science could use only deduction, but since the goal of science includes establishing…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The chromosome and exploding-computer examples explain unit 11 well, but the declared unit-13 recurrence is a generic placeholder. The note omits the chapter-4 argument that underdetermination is Hume’s induction problem in another form."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Induction from Inference to the Best Explanation with positive and negative contrasts; for example, Inference to the best explanation infers a hypothesis because it explains the data better than rivals; the two are distinct forms of non-deductive inference, though some philosophers group IBE under induction broadly."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Induction is the central form analyzed by [[Induction Extends Evidence Beyond What Was Seen]] and the target of the foundational challenge in [[Induction Cannot Be Justified by Its Own Past Success]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "inference-to-the-best-explanation",
+      "name": "Inference to the Best Explanation",
+      "path": "concepts/Inference to the Best Explanation.md",
+      "note_sha256": "42d3adf3c460421fb8d028308c3f224c3b93a14fdd8109b4757526457d11358c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Inference to the Best Explanation in source-specific terms: Inference to the best explanation (IBE) is reasoning from data to a hypothesis that explains them better than alternatives — inferring 'a mouse ate the cheese' from the missing cheese and scratching noises because it explains both facts with one cause rather than requiring a dishonest maid and an overheating boiler. The…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Inference to the Best Explanation works in this book’s model: IBE operates by comparing rival accounts against explanatory criteria — simplicity, unification, causal coherence — and accepting the one that best accounts for the evidence. It is central to science: Darwin argued for evolution by appealing to facts that separate creation could only explain piecemeal, and Einstein's Brownian…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific cases \"Darwin's explanatory unification\", \"Einstein and the reality of atoms\", \"The 'no miracles' argument for realism\" across declared source chapters 11, 13, explaining how the cases instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Inference to the Best Explanation from Induction, Theory Virtues with positive and negative contrasts; for example, Induction generalizes from examined to unexamined instances of a kind; IBE need not share that enumerative structure, though both are non-deductive."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: IBE is the inferential pattern behind [[Explanation Can Support a Theory Without Entailing It]] and the structure of the realist argument in [[Realism Treats Success as Evidence of Approximate Truth]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "medical-model",
+      "name": "Medical Model",
+      "path": "concepts/Medical Model.md",
+      "note_sha256": "7b39f23155c57df6047cb18a663dabd6e541749ff62b1a5248d21495d9c1ab36",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Medical Model in source-specific terms: The medical model holds that whether something is a mental (or physical) disorder is a fully objective matter of malfunction — the mind or body not working as it should — involving no value judgements. On this view, mental and physical disorder are alike in objectivity."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Medical Model works in this book’s model: The medical model operates by grounding disorder in biological function: the heart pumps blood (its function, selected for) rather than thumping (a side effect), so a heart that does not pump is objectively malfunctioning, and similarly a brain sub-component failing its evolved function constitutes mental disorder. The view is…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"Homosexuality and the DSM\" across declared source chapter 16, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Medical Model from Value-Ladenness, Natural Selection with positive and negative contrasts; for example, Value-ladenness is the thesis that values enter science; applied to disorder, it argues the category may be normative at its core, directly challenging the medical model."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: The medical model is the position tested in [[Disorder Categories May Combine Biology and Normativity]] and the concrete case where value-ladenness is hardest to remedy."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "modularity-of-mind",
+      "name": "Modularity of Mind",
+      "path": "concepts/Modularity of Mind.md",
+      "note_sha256": "4c5f12a16f595c68a1dd1b44919e83e36202cc86cd7a61fff404c89180544276",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Modularity of Mind in source-specific terms: The modularity of mind hypothesis holds that the human mind contains specialized sub-systems — modules — each designed for a specific task, rather than being wholly a general-purpose problem solver. Fodor specified modules as domain-specific, mandatory in operation, and informationally encapsulated (insulated from background…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Modularity of Mind works in this book’s model: Modularity operates as a hypothesis tested by deficit studies (selective impairment suggesting separate systems), by phenomena like the Müller-Lyer illusion (where knowing the lines are equal does not stop them looking unequal, suggesting encapsulation), and by arguments from evolutionary adaptiveness. But the evidence is…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"Wernicke's area and selective impairment\" across declared source chapter 15, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Modularity of Mind from Underdetermination with positive and negative contrasts; for example, Underdetermination is the general thesis that data fit multiple theories; modular and non-modular accounts can both interpret the same deficit evidence, a case of underdetermination within the hypothesis."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Modularity of mind is the hypothesis examined in [[Evidence for Mental Modules Is Fallible and Concept-Dependent]] and the case showing that conceptual and empirical work must proceed together within an active science."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "natural-selection",
+      "name": "Natural Selection",
+      "path": "concepts/Natural Selection.md",
+      "note_sha256": "c06f223704416cbb9340f214c9d5a35e0c41d1a2a27cc0139ca52fc43d30c038",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Natural Selection in source-specific terms: Natural selection is Darwin's mechanism of evolution: organisms with inherited characteristics suited to their environment leave more offspring, so those characteristics become more common over generations. It is a population-level process, not a force acting on individuals, and it explains both adaptation and the origin of…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Natural Selection works in this book’s model: Natural selection operates as the central explanatory mechanism of biology, but its application requires care: a genuine selection explanation must distinguish a trait's current effects from the historical role for which it was selected, consider alternative evolutionary processes (genetic drift, constraints), and avoid…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific cases \"Darwin's adaptive explanation\", \"Function versus current effect\" across declared source chapters 15, 16, explaining how the cases instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Natural Selection from Species as Individuals, Medical Model with positive and negative contrasts; for example, Species as individuals is an ontological thesis about what a species is; selection explains change within and between lineages but does not by itself settle the metaphysical category of a species."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Natural selection is the mechanism whose careful use [[Evolutionary Explanation Requires Care About Function]] prescribes and the substrate of the ontological claims in [[Species Can Be Historical Individuals Rather Than Kinds]] and the functional grounding tested in [[Disorder Categories May Combine Biology and Normativity]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "observability",
+      "name": "Observability",
+      "path": "concepts/Observability.md",
+      "note_sha256": "abeb8b1bf7fd2c969015cbcba2e655bbc92fe66412c7e72eda9bcbb0245c4ff0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Observability in source-specific terms: Observability is the distinction, central to the realism debate, between entities that can be directly observed (chairs, trees) and those known only through instruments or theory-mediated detection (electrons, quarks). Anti-realists propose to stop epistemic commitment at the observable boundary; realists argue the boundary…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Observability works in this book’s model: Observability operates as the contested cutoff: Maxwell argued that naked-eye sight, glasses, binoculars, low- and high-powered microscopes form a continuum with no principled dividing line, threatening the anti-realist position. Van Fraassen replied that 'observable' is vague but usable — there are clear cases at either end —…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"Maxwell's continuum of instruments\" across declared source chapter 13, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Observability from Empirical Adequacy with positive and negative contrasts; for example, Empirical adequacy is the epistemic stance; observability is the line that stance relies on, whose vagueness tests but does not automatically erase it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Observability is the distinction tested in [[Observability Has a Vague Boundary but a Real Role]] and the premise on which [[Empirical Adequacy Can Be Accepted Without Ontological Belief]] depends."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "paradigm",
+      "name": "Paradigm",
+      "path": "concepts/Paradigm.md",
+      "note_sha256": "93b937cf894042b86b49eead032220ec282e760859dd262085ae3137f3e59fa8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Paradigm in source-specific terms: A paradigm, in Kuhn's sense, is a shared framework combining fundamental theoretical assumptions with exemplary solved problems (exemplars) that unite a scientific community. It is more than a theory: when scientists share a paradigm they agree on which problems matter, which methods solve them, and what an acceptable solution…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Paradigm works in this book’s model: A paradigm operates by structuring normal science — the puzzle-solving activity that extends, refines, and applies the inherited framework without questioning its foundations. Normal scientists accept the paradigm unquestioningly; if an experiment conflicts with it, they assume their technique is faulty, not that the paradigm…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Newtonian mechanics is a strong Kuhnian example from unit 14, but “methodological pluralism across paradigms” is not a concrete paradigm case from unit 10 and retrofits Kuhn’s vocabulary onto a chapter that does not develop it. The central role therefore lacks two well-bound examples."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Paradigm from Scientific Revolution, Incommensurability with positive and negative contrasts; for example, A scientific revolution is the replacement of one paradigm by another after crisis; the paradigm is the stable structure, the revolution the discontinuity."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Paradigm is the concept that grounds [[Normal Science Solves Puzzles Within a Framework]] and the framework whose replacement [[Anomalies Can Trigger Framework Replacement]] describes, with translation across paradigms analyzed in [[Rival Frameworks Can Be Only Partly Translatable]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "pessimistic-meta-induction",
+      "name": "Pessimistic Meta-Induction",
+      "path": "concepts/Pessimistic Meta-Induction.md",
+      "note_sha256": "3c794ccb6d3cfbb96bd6f0601a012032860a011c4040291ef693eea9652227a5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Pessimistic Meta-Induction in source-specific terms: The pessimistic meta-induction is the anti-realist argument that because many past theories were empirically successful in their day yet later turned out to be false — phlogiston, the ether — we should not assume that current success guarantees truth. It pressures the realist to explain why present theories will escape the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Pessimistic Meta-Induction works in this book’s model: The argument operates by listing historical counterexamples to the inference from success to truth: Laudan catalogued over thirty once-successful, now-rejected theories. Realists respond by weakening 'true' to 'approximately true' and refining empirical success to require novel predictions, but cases like Fresnel's ether-based…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"Fresnel's ether and novel predictions\" across declared source chapter 13, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Pessimistic Meta-Induction from Underdetermination, Scientific Realism with positive and negative contrasts; for example, Underdetermination is a logical concern that the same data fit multiple theories; the meta-induction uses the historical record of replacement, not logical non-uniqueness."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Pessimistic meta-induction is the challenge mounted in [[Past Success Gives Reason for Ontological Caution]] and the pressure that forces realism to refine its success-to-truth inference."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "public-criticism",
+      "name": "Public Criticism",
+      "path": "concepts/Public Criticism.md",
+      "note_sha256": "a948fe193af44fb167904ff174629a7538ac5de4c786524e074765d6458f00e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Public Criticism in source-specific terms: Public criticism is the book's alternative to both uncritical deference and indiscriminate distrust: reasoned scrutiny of science's methods, claims, applications, and social effects. A claim's standing depends on whether it risks evidence, engages alternatives, and handles the values that shape research and classification."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Public Criticism works in this book’s model: Public criticism operates by applying the same evidential standards to challengers as to established science: a rival earns intellectual standing by exposing itself to evidence and offering disciplined alternatives, not merely by calling itself a theory. It also extends inward, scrutinizing the values, priorities, and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific cases \"Intelligent design's failed standing\", \"Kuhn's later, rational reading\" across declared source chapters 14, 16, explaining how the cases instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Public Criticism from Falsifiability, Value-Ladenness with positive and negative contrasts; for example, Falsifiability is one criterion such scrutiny applies; criticism uses testability among other standards, not falsifiability alone, which is not a complete decision procedure."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Public criticism is the stance prescribed by [[Science Is Criticizable Without Being Discredited]] and the activity that gives [[Alternative Claims Need More Than a Scientific Label]] its standard, while remaining central to the root [[Science Is Fallible Inquiry Under Public Criticism]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "scientific-realism",
+      "name": "Scientific Realism",
+      "path": "concepts/Scientific Realism.md",
+      "note_sha256": "2c76d4a657e77503d5d31493ccbf893a19948804dd3179fde90d93edf749e7c1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Scientific Realism in source-specific terms: Scientific realism is the view that science aims to give a true description of the world and often succeeds, so that a good theory's unobservable posits — atoms, electrons, genes — really exist and behave roughly as the theory says. Realists treat a mature theory's sustained empirical success as evidence of its approximate…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Scientific Realism works in this book’s model: Realism operates as the default interpretation of scientific success: the 'no miracles' argument says it would be a miraculous coincidence if theories positing electrons and atoms made accurate predictions unless those entities existed. Realists must then handle the historical challenge that past successful theories were later…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The no-miracles case is securely grounded in unit 13, but the claimed “quantum interpretation” example is not developed in unit 15, whose actual ontology case is Leibniz versus Newton on absolute space. A central two-unit concept thus has one mischaracterized anchor."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Scientific Realism from Empirical Adequacy, Pessimistic Meta-Induction with positive and negative contrasts; for example, Empirical adequacy accepts a theory's observable predictions while withholding belief in its unobservable ontology; realism and empirical adequacy are rival stances toward the same successful theory."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Scientific realism is the position defended in [[Realism Treats Success as Evidence of Approximate Truth]] and challenged by [[Past Success Gives Reason for Ontological Caution]] and [[Physical Theory Can Outrun a Single Ontological Reading]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "scientific-revolution",
+      "name": "Scientific Revolution",
+      "path": "concepts/Scientific Revolution.md",
+      "note_sha256": "f0fea3c199c114f99ec6c952654406162e51e24ad96ede8bc326d0ddab2d0bf1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Scientific Revolution in source-specific terms: A scientific revolution, in Kuhn's sense, is the discontinuous replacement of one paradigm by another after accumulating anomalies erode confidence in the old framework. The Copernican, Einsteinian, and Darwinian revolutions are examples — each involved a fundamental change in worldview, not a smooth addition of facts."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Scientific Revolution works in this book’s model: A revolution operates through a crisis-to-replacement sequence: anomalies initially invite repair, but accumulating failure makes a rival way of seeing and solving problems more compelling to the community, until a new paradigm becomes established, often taking a generation to win over all members. This challenges the picture…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"The Copernican revolution\" across declared source chapter 14, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Scientific Revolution from Paradigm, Incommensurability with positive and negative contrasts; for example, A paradigm is the stable framework; the revolution is the discontinuity between two paradigms, not the framework itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Scientific revolution is the discontinuity analyzed by [[Anomalies Can Trigger Framework Replacement]] and the historical limit explored in [[Scientific Change Is Structured but Not Merely Cumulative]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "species-as-individuals",
+      "name": "Species as Individuals",
+      "path": "concepts/Species as Individuals.md",
+      "note_sha256": "7e97f6dee777f102700fa1fcac29e1d1932176af494c67cadd9876b694ddcdf7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Species as Individuals in source-specific terms: The 'species as individuals' thesis, due to Ghiselin and Hull, holds that a biological species is a historically connected lineage extended in space and time — coming into existence at a particular place, persisting, and going extinct — rather than a timeless natural kind defined by an intrinsic essence like gold is defined by…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Species as Individuals works in this book’s model: The thesis operates by making ancestry, not similarity, constitutive of species membership: once a species goes extinct it can never return, unlike a genuine kind such as gold. It reconciles the intuition that species are real (not arbitrary groupings) with the facts of intra-specific genetic variation and the absence of a…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"The Martian housefly\" across declared source chapter 15, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Species as Individuals from Natural Selection with positive and negative contrasts; for example, Natural selection is the process driving evolutionary change; the ontological thesis concerns the category that results, not the mechanism."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Species as individuals is the ontological claim argued in [[Species Can Be Historical Individuals Rather Than Kinds]] and the case showing how evolutionary history changes the categories appropriate to science."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "theory-construction",
+      "name": "Theory Construction",
+      "path": "concepts/Theory Construction.md",
+      "note_sha256": "335abdc1cbf2b94bfd7ce8de4085b02addd026b96b2de0624f718539df2672c0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Theory Construction in source-specific terms: Theory construction is the scientific activity of building general accounts that explain why observed phenomena occur and that predict phenomena not yet seen. A theory is more than a data log: it organizes results into a framework capable of further testing, and its mathematical formulation — pioneered by Galileo for falling…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Theory Construction works in this book’s model: A theory operates by subsuming many observations under fewer assumptions, generating predictions, and surviving or failing critical tests; its construction is what lets science reach beyond the observed record to unexamined cases, hidden causes, and future events. Without theory, science would be a collection of facts; with…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Newtonian unification and Darwinian explanatory reach are strong, but five of seven declared source units are represented only by identical grounding placeholders. The note therefore does not decode how theory construction changes across explanation, realism, Kuhnian history, special sciences, and criticism."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Theory Construction from Demarcation, Inference to the Best Explanation with positive and negative contrasts; for example, Demarcation is the philosophical question of what makes an activity science; theory construction is one core activity, but not by itself a demarcation criterion, since religions and astrologies also construct general accounts."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Theory construction is the activity described by [[Science Links Observation, Experiment, and Theory]] and the substrate every inference thread — from [[Evidence Supports Science Without Deductively Proving It]] to [[Physical Theory Can Outrun a Single Ontological Reading]] — reasons about."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "theory-virtues",
+      "name": "Theory Virtues",
+      "path": "concepts/Theory Virtues.md",
+      "note_sha256": "b6258423cffc3ed673c1b570bb569708dcdbfc9bc1e388658ef0957ed8174d5c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Theory Virtues in source-specific terms: Theory virtues are features — simplicity, parsimony, unification, coherence, broad scope — that scientists use to compare theories when data alone do not decide. They explain why a mouse hypothesis beats a maid-and-boiler hypothesis, and why Darwin's theory beat separate creation: each explains more with fewer assumptions."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Theory Virtues works in this book’s model: Theory virtues operate as criteria for theory choice beyond bare fit to data, and they help specify what counts as the 'best' in inference to the best explanation. But they raise a deep question: do we have objective grounds for thinking a simpler or more unified theory is more likely to be true, or are such virtues practical…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The mouse-versus-maid case explains parsimony in unit 11, but units 13 and 16 are generic placeholders despite carrying distinct issues about underdetermination and value-sensitive theory choice. One example does not decode this supporting concept’s several declared distinctions."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Theory Virtues from Inference to the Best Explanation, Underdetermination with positive and negative contrasts; for example, IBE is the inferential pattern of accepting the best explanation; the virtues are the criteria that determine which is best, not the inference itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Theory virtues are the criteria examined in [[Simplicity Guides Inquiry but Needs a Warrant]] and invoked under pressure in [[Data May Leave Competing Theories Open]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "underdetermination",
+      "name": "Underdetermination",
+      "path": "concepts/Underdetermination.md",
+      "note_sha256": "d8cabdcf6c77c8d51ed362b3ecbbd605c2fbe8c95a83335f0e4752560aedd0ba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Underdetermination in source-specific terms: Underdetermination is the thesis that the empirical data to which a theory is responsible can in principle be explained by multiple mutually incompatible theories. The kinetic theory's observable predictions (a gas expands when heated) could be derived from rival accounts of the hidden mechanism, so the data do not uniquely…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Underdetermination works in this book’s model: Underdetermination operates as a standing pressure on theory choice: if data fit multiple theories, confidence in any one seems misplaced unless criteria like simplicity, fit with other theories, or fewer hidden causes can discriminate. Realists argue such criteria do discriminate in practice and that history offers few…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The gas-mechanism and mental-module cases give two source-specific examples across units 13 and 15, sufficient for the central role, but the additional unit-11 placeholder contributes no decodable evidence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Underdetermination from Pessimistic Meta-Induction, Theory Virtues with positive and negative contrasts; for example, The pessimistic meta-induction is a historical argument from past theory replacement; both challenge realism but along different axes."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Underdetermination is the challenge raised in [[Data May Leave Competing Theories Open]] and the source of conceptual openness in [[Physical Theory Can Outrun a Single Ontological Reading]] and [[Evidence for Mental Modules Is Fallible and Concept-Dependent]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "uniformity-of-nature",
+      "name": "Uniformity of Nature",
+      "path": "concepts/Uniformity of Nature.md",
+      "note_sha256": "03c855cc22530d1f0e471a25868d277dbb878f63691f2b3ffd5d1262b30030ba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Uniformity of Nature in source-specific terms: The uniformity of nature is the background assumption, identified by Hume, that objects we have not examined will resemble, in relevant respects, objects of the same sort that we have examined. Every inductive inference — from eggs, to chromosomes, to non-exploding computers — tacitly depends on this presupposition."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Uniformity of Nature works in this book’s model: Uniformity operates as the silent premise of induction: it cannot be proven, because a non-uniform world is conceivable, and it cannot be empirically established without circularity, because appealing to its past success already presumes that the past resembles the future. Its role is to expose why induction, however…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific case \"Hume's circularity argument\" across declared source chapter 11, explaining how the case instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Uniformity of Nature from Induction with positive and negative contrasts; for example, Induction is the mode of reasoning; uniformity is the unprovable background presupposition that makes the reasoning presume its conclusion is licensed."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Uniformity of nature is the presupposition whose unjustifiability drives [[Induction Cannot Be Justified by Its Own Past Success]] and sets up the broader fallibilism of [[Evidence Supports Science Without Deductively Proving It]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "value-ladenness",
+      "name": "Value-Ladenness",
+      "path": "concepts/Value-Ladenness.md",
+      "note_sha256": "64239f3685c26e230768b8c6800b1dda396dcd980dbc01f53370b643c0244233",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Value-Ladenness in source-specific terms: Value-ladenness is the thesis that values can enter science at several levels — what gets studied, how evidence is interpreted, which theories are preferred, and how findings are applied — rather than entering only after the facts are discovered. It complicates the ideal of science as wholly neutral information gathering,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Value-Ladenness works in this book’s model: Value-ladenness operates as a graduated challenge: at the shallow end, scientists must choose what to study (a value judgement about importance); more deeply, data underdetermine theory, leaving room for values in choice; and at the deepest level, a category like mental disorder may be normative at its core. The appropriate…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses the source-specific cases \"Evolutionary psychology's research focus\", \"Theory choice under open data\" across declared source chapter 16, explaining how the cases instantiate or test the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Value-Ladenness from Medical Model, Public Criticism with positive and negative contrasts; for example, The medical model is the specific claim that disorder is objective malfunction; value-ladenness challenges it by arguing disorder categories may be normative at their core."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in this book’s argument: Value-ladenness is the complication analyzed in [[Values Can Enter Science at Several Levels]] and the pressure that makes [[Disorder Categories May Combine Biology and Normativity]] a hard test case."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "name": "Alternative Claims Need More Than a Scientific Label",
+      "path": "threads/Alternative Claims Need More Than a Scientific Label.md",
+      "note_sha256": "1c89db7bd8e7b406a197185dade0b9fb17c491f063c70167e2125ef4bd5eeac6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What does a rival claim need to earn intellectual standing as a scientific alternative?\" with a scoped, contestable proposition: A challenge to established science earns intellectual standing by exposing itself to evidence and offering disciplined alternatives, not merely by presenting an unfalsifiable or endlessly adjustable story that borrows the label 'theory'."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Standing requires evidential exposure\", \"'Just a theory' cuts no special ice\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Intelligent design's failed standing\" from source chapter 16 and explains its evidentiary role: Proponents of intelligent design argue that biological organisms exhibit 'irreducible complexity' that could not have evolved, but the arguments are uniformly unsound — detailed evolutionary sequences exist for complex organs like the eye — and they do not engage the evidence on its own terms, earning no scientific standing…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Falsifiability is one important criterion but not a complete decision procedure for every controversial claim, so the standard is discriminating without being mechanical."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because alternative claims need more than a scientific label, public criticism can distinguish genuine scientific disagreement from imitation of scientific authority, protecting both science and reasonable critique."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Science Is Criticizable Without Being Discredited (elaboration), Falsifiability Marks Exposure, Not a Complete Boundary (prerequisite); for example, This branch specifies the evidential standard for challengers within the parent's critical stance."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Anomalies Can Trigger Framework Replacement",
+      "path": "threads/Anomalies Can Trigger Framework Replacement.md",
+      "note_sha256": "b76c5a6cc5c66a23334b4ca5977d25e6025f8e65633997a4cb880210a5d906fa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What happens when the puzzles of normal science resist solution within the existing framework?\" with a scoped, contestable proposition: When persistent anomalies resist the resources of an established paradigm, accumulating crisis can let a rival framework reorganize the field's questions, standards, and accepted solutions — a revolutionary rather than incremental transition."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Anomalies accumulate into crisis\", \"Replacement, not mere addition\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The Copernican replacement of Ptolemy\" from source chapter 14 and explains its evidentiary role: The shift from Ptolemaic to Copernican astronomy — the earth moving from the centre to orbiting the sun — is a paradigm case of revolutionary replacement: an established framework, accumulating anomalies, a rival that reorganized the field, and a generation-long conversion of the community. The case fixes revolution as…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Anomalies are common and do not automatically cause revolution; social, technical, and evidential conditions affect whether a rival succeeds, so crisis is necessary but not sufficient for replacement."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because anomalies can trigger framework replacement, scientific change is genuinely discontinuous, which raises the question of how rational comparison across frameworks is even possible."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Change Is Structured but Not Merely Cumulative (elaboration), Rival Frameworks Can Be Only Partly Translatable (elaboration); for example, This branch explains the discontinuity within the parent's structured change."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Causal Claims Need More Than Correlation",
+      "path": "threads/Causal Claims Need More Than Correlation.md",
+      "note_sha256": "1b446ae9d5f5374067e6556f42041403365e11e43dad0ce8ea7303acaaf06387",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"When does a correlation between two variables justify a causal claim, and when does it not?\" with a scoped, contestable proposition: A regular association between two variables is not enough to establish causation, because the direction may be reversed or a common cause may produce both, so causal inference requires controlling for confounds, examining mechanisms, or experimental intervention."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Correlation has rival explanations\", \"Control and intervention discriminate\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The randomized controlled trial\" from source chapter 11 and explains its evidentiary role: In Fisher's randomized controlled trial, patients are allocated to treatment and control groups at random, so confounding factors are unlikely to be over-represented in either; a significant difference in outcome is then strong, if not conclusive, evidence that the drug is causally effective. The case fixes the experimental…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: The appropriate causal method varies across fields and is often limited by ethical or practical barriers to experiment, so the RCT, though important, is not the only route to causal knowledge."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because causal claims need more than correlation, science must combine method (control, intervention) with mechanistic reasoning, a lesson that recurs when causal accounts repair the covering-law model of explanation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Evidence Supports Science Without Deductively Proving It (elaboration), Good Explanations Track Relevant Directional Dependence (application); for example, This branch adds a causal constraint to the parent's non-deductive support."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Data May Leave Competing Theories Open",
+      "path": "threads/Data May Leave Competing Theories Open.md",
+      "note_sha256": "d4b7ff0ea631cce502096f4ce2995ee5cc9d04bf1749f4fb9da10384e9885b76",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"If the same data fit multiple theories, how can evidence choose among them, and does it reveal truth?\" with a scoped, contestable proposition: Empirical evidence can be compatible with multiple incompatible theories, so theory choice needs criteria beyond bare fit — simplicity, coherence, unification — and remains vulnerable to the question of whether those criteria reliably indicate truth."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Data fit multiple theories\", \"Criteria narrow but may not prove truth\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Rival mechanisms for gas behaviour\" from source chapter 13 and explains its evidentiary role: The kinetic theory's observable prediction — that a gas expands when heated at constant pressure — could in principle be derived from alternative accounts of the hidden mechanism, so the data underdetermine the conclusion that molecules in motion are real. The case fixes underdetermination in the very theory realists cite as…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Actual scientific history often supplies fewer credible alternatives than abstract underdetermination arguments suggest, and the realist argues that theory-laden criteria do discriminate in practice — though whether they track truth remains contested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because data may leave competing theories open, theory choice invokes virtues that are useful but philosophically contestable, keeping pressure on the realist claim that success reveals truth."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Success Does Not Settle Ontology Automatically (elaboration), Simplicity Guides Inquiry but Needs a Warrant (application); for example, This branch states the evidential challenge within the parent's open dispute."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "name": "Disorder Categories May Combine Biology and Normativity",
+      "path": "threads/Disorder Categories May Combine Biology and Normativity.md",
+      "note_sha256": "cc43f07257e02433a5dc35bcd10aa2e858d507e7e47151219d65a32639f5bfd0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Is the category of mental disorder a purely objective biological classification, or does it involve values at its core?\" with a scoped, contestable proposition: Whether a condition counts as mental disorder may involve biological malfunction, social expectations, diagnostic thresholds, and contested ideas about how minds should function, so the category can combine biology and normativity rather than being purely objective."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Two rival accounts of disorder\", \"Function talk may smuggle in norms\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Homosexuality and the DSM\" from source chapter 16 and explains its evidentiary role: Homosexuality was classified as a mental disorder until the American Psychiatric Association removed it from the DSM in 1973, and not all members agreed. The reclassification is cited as evidence that disorder categories track social expectations, not pure malfunction — a concrete case where a diagnostic category visibly…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Biological evidence about brains can strengthen an objective account without settling every boundary or eliminating cultural variation, so the category is empirically informed yet still philosophically contestable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because disorder categories may combine biology and normativity, value-ladenness here is deeper and harder to remedy than mere research bias, making psychiatry a hard test case for science's objectivity and self-criticism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Science Is Criticizable Without Being Discredited (elaboration), Values Can Enter Science at Several Levels (prerequisite); for example, This branch provides a concrete test case for the parent's critical stance."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Empirical Adequacy Can Be Accepted Without Ontological Belief",
+      "path": "threads/Empirical Adequacy Can Be Accepted Without Ontological Belief.md",
+      "note_sha256": "0b25ba678b4d0fbf3c2fb3d3c0c0092b0306b7699961aa52299e0b0a0b6d139e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Can one use a successful theory without believing in its unobservable posits?\" with a scoped, contestable proposition: An anti-realist can accept a theory as accurately representing observable phenomena — using it for prediction and organization — while withholding belief that its unobservable entities literally exist, treating the theory as an instrument rather than a description of hidden reality."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Acceptance without belief\", \"The observable line does the work\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The kinetic theory as instrument\" from source chapter 13 and explains its evidentiary role: Anti-realists argue that the kinetic theory of gases — molecules in motion — serves only to deduce observable consequences like expansion on heating; whether gases really contain molecules in motion does not matter, since the theory is an instrument for prediction. The case fixes instrumentalism as a selective stance toward a…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: The view needs a workable account of observability and of why the boundary carries epistemic weight, and it is not a denial that unobservables exist — only a withholding of belief that the theory has established them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because empirical adequacy can be accepted without ontological belief, the anti-realist provides the standing alternative to realism, forcing the realist to argue that success licenses more than instrumental use."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Success Does Not Settle Ontology Automatically (elaboration), Observability Has a Vague Boundary but a Real Role (prerequisite); for example, This branch states the anti-realist alternative within the parent's open dispute."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "name": "Evidence for Mental Modules Is Fallible and Concept-Dependent",
+      "path": "threads/Evidence for Mental Modules Is Fallible and Concept-Dependent.md",
+      "note_sha256": "2a7c8b43e2234875448b5343c611e0a08c4d994ba920856f30691dd1b48a7b7b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does the evidence from cognitive psychology decisively establish that the mind is modular?\" with a scoped, contestable proposition: Selective cognitive impairments and specialized abilities support the modularity hypothesis, but the evidence is fallible: deciding what counts as a task or module is partly a conceptual question, so competing accounts can interpret the same evidence differently."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Deficit studies suggest modules\", \"Counting tasks is conceptual\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The Müller-Lyer illusion and encapsulation\" from source chapter 15 and explains its evidentiary role: In the Müller-Lyer illusion, two equal lines look unequal even when you know they are equal, which Fodor took to show that visual perception is informationally encapsulated — it cannot access the belief that the lines are equal. The case fixes one criterion of modularity while illustrating that the interpretation of such…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Evidence does not currently settle whether the mind is wholly modular, partly modular, or primarily general-purpose, so the debate remains open and the architecture undecided."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because evidence for mental modules is fallible and concept-dependent, cognitive science needs both empirical tests and principled concepts for counting capacities — philosophy and experiment working together inside an active science."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Special Sciences Carry Their Own Philosophical Questions (elaboration); for example, This branch shows philosophy's role within the parent's special-science cases."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Evidence Supports Science Without Deductively Proving It",
+      "path": "threads/Evidence Supports Science Without Deductively Proving It.md",
+      "note_sha256": "363bdbd92a7c12024299fb49a731a1764985d9ee295afdd57c3ee4690154d0c3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"How can evidence support a scientific theory when the inference from data to theory is not deductive?\" with a scoped, contestable proposition: Scientific evidence usually warrants conclusions through ampliative reasoning, so support can be strong enough for rational belief without making a theory logically certain, which is why science is fallible but not arbitrary."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, mechanism, inference) through \"From finite data to broader claims\", \"Degrees of support, not all-or-nothing proof\", \"Strong support short of certainty\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Newspaper 'proof' that maize is safe\" from source chapter 11 and explains its evidentiary role: A report that scientists have 'experimental proof' that GM maize is safe really means they tested it on many people and none were harmed; strictly, the inference from 'it did not harm those tested' to 'it will not harm anyone' is inductive, not deductive — showing that everyday talk of proof obscures the non-deductive…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Non-deductive support can be weak, biased, or defeated by new evidence, so it requires methodological safeguards; the fallibility is real, not merely a philosopher's worry."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because support is non-deductive, the inference branches each decode a distinct ampliative form — induction, the problem of its justification, the asymmetry of refutation, explanatory inference, simplicity, and causal inference."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Induction Extends Evidence Beyond What Was Seen (elaboration), Induction Cannot Be Justified by Its Own Past Success (elaboration), Refutation Is Logically Stronger Than Confirmation (elaboration), Explanation Can Support a Theory Without Entailing It (elaboration), Simplicity Guides Inquiry but Needs a Warrant (elaboration), Causal Claims Need More Than Correlation (elaboration); for example, This branch defines the central ampliative form."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Evolutionary Explanation Requires Care About Function",
+      "path": "threads/Evolutionary Explanation Requires Care About Function.md",
+      "note_sha256": "55d96a9c54a4840c3f2cc9dccf3537552ba1018c695cf4a8a09c45202f74a751",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The distinction between selected function and present effect is intelligible, but its decisive heart/thump material belongs to unit 16’s medical-model discussion, not the thread’s declared unit-15 special-science section. The claim is therefore weakly assigned and anchored."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The first move gives a general selection premise, while the second imports the heart-function argument and labels it as the unit-15 “Is the mind modular?” section. With one of two required moves misbound, the supporting-thread inference cannot be reconstructed from its declared source."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The heart pumps/thumps passage occurs in normalized unit 16 under the medical-model discussion; it does not occur in unit 15’s “Is the mind modular?” section, where both the point and anchor are bound. This is an exact source-assignment failure."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The qualification invokes cultural and developmental influences and “alternative evolutionary processes” without explaining which source passage supports them, and it conflates non-genetic influences with evolutionary mechanisms such as drift or constraint."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The consequence promises discipline about “levels of selection,” yet neither the note nor its cited source develops levels of selection. “The biology branches” is also too broad to state the result of this particular argument."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Special Sciences Carry Their Own Philosophical Questions (elaboration), Disorder Categories May Combine Biology and Normativity (application); for example, This branch uses biology to qualify function talk within the parent's special-science cases."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Explanation Can Support a Theory Without Entailing It",
+      "path": "threads/Explanation Can Support a Theory Without Entailing It.md",
+      "note_sha256": "3de389fae4fd0bf4d847d30efb2f9e3dd2fd027577e7947f9ed8b8d3b3620d4d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"How can explanatory power count as evidence for a theory when the same facts could be explained in other ways?\" with a scoped, contestable proposition: Scientists often infer a hypothesis because it explains diverse facts more coherently or parsimoniously than alternatives, so explanatory success supports a theory even though the facts remain compatible with other imaginable stories."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"A hypothesis earns support by unifying\", \"Explanatory comparison is central\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Darwin's explanatory unification\" from source chapter 11 and explains its evidentiary role: Darwin argued that his theory of evolution could explain diverse facts — anatomical similarities between horses and zebras, the fossil record, embryology — that separate creation could only explain piecemeal, writing that a false theory could hardly explain so many facts so satisfactorily. The case fixes IBE as the structure…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Competing explanations can share evidence, and explanatory success does not automatically settle ontology or truth, so IBE requires independent scrutiny of what makes one explanation 'best'."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because explanatory success can support a theory without entailing it, IBE becomes a route both to ordinary scientific conclusions and to the realist's inference from success to approximate truth."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Evidence Supports Science Without Deductively Proving It (elaboration), Realism Treats Success as Evidence of Approximate Truth (application); for example, This branch adds the explanatory route to the parent's non-deductive support."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Explanation Requires More Than Derivation",
+      "path": "threads/Explanation Requires More Than Derivation.md",
+      "note_sha256": "05d4725305bd3a8c7cafd63c284fb9d5c19ae25624b1b3d2ee7391cedb2582b1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What makes a scientific account an explanation rather than a mere derivation, prediction, or restatement?\" with a scoped, contestable proposition: A scientific explanation must make an outcome intelligible through relevant dependence — often causal — rather than merely derive it from true statements, because formal derivation can run in the wrong direction or include irrelevant truths."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, objection, reply) through \"Law-based derivation organizes phenomena\", \"Derivation can run backward\", \"Causal dependence supplies direction\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The birth-control-pill irrelevance\" from source chapter 12 and explains its evidentiary role: A doctor 'explains' that John is not pregnant because he takes birth-control pills, deducing the conclusion from a true law and fact — yet the real explanation is that he is male. The case shows the covering-law model fails the requirement of relevance, since the pills are causally irrelevant to his not being pregnant."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Not all explanations are straightforward causal narratives, particularly in probabilistic and highly abstract sciences, so a purely causal account may not cover every case."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because explanation requires relevant dependence, the explanation branches decode the law-based model, its asymmetry and prediction limits, the causal repair, and the plurality of legitimate explanatory forms."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Laws Can Make Events Intelligible (elaboration), Prediction and Explanation Can Come Apart (elaboration), Good Explanations Track Relevant Directional Dependence (elaboration), Scientific Explanations Have Multiple Legitimate Forms (elaboration); for example, This branch provides the initial covering-law model."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Falsifiability Marks Exposure, Not a Complete Boundary",
+      "path": "threads/Falsifiability Marks Exposure, Not a Complete Boundary.md",
+      "note_sha256": "bc9d3aa118e0945141e56d83a60d243c6deba24842f99ff8278190d27434e41a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does Popper's falsifiability criterion successfully demarcate science from pseudo-science?\" with a scoped, contestable proposition: Falsifiability marks a theory's exposure to possible counterexamples and is scientifically healthier than insulation, but as a complete demarcation criterion it fails, because respectable science sometimes uses the very protective moves Popper condemned."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, objection) through \"Definite predictions risk refutation\", \"Good science protects theories too\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Freud, Marx, and Einstein\" from source chapter 10 and explains its evidentiary role: Popper contrasted Freud's psychoanalytic theory and Marx's theory of history — each reconcilable with any data through ad hoc moves — with Einstein's general relativity, which made the definite, testable prediction that starlight would be deflected by the sun. The contrast fixes the appeal of falsifiability, while the Neptune…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Auxiliary assumptions, measurement questions, and theory development complicate the judgment that a single result has conclusively falsified a theory, so falsifiability is an important but incomplete criterion."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because falsifiability marks exposure but not a complete boundary, it functions as one important strand in a cluster demarcation rather than as the single essential feature Popper sought."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles No Single Feature Settles What Counts as Science (elaboration), Alternative Claims Need More Than a Scientific Label (application); for example, This branch supplies Popper's partial criterion for the parent's demarcation question."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Good Explanations Track Relevant Directional Dependence",
+      "path": "threads/Good Explanations Track Relevant Directional Dependence.md",
+      "note_sha256": "7f4a30277f2d544e185899306b6450b770fb010f3bc9e9f25b13e6a7cf5d3798",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What repairs the covering-law model's tolerance of irrelevant and backward derivations?\" with a scoped, contestable proposition: An explanation should identify factors that make a difference to the outcome in the relevant causal direction, excluding truths that are merely derivationally available, so causal dependence — not mere derivability — does the explanatory work."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Causal dependence fixes direction\", \"Relevance excludes derivational truths\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The carpenter and the shadow\" from source chapter 12 and explains its evidentiary role: The real explanation of why the flagpole is 15 metres high is that a carpenter made it so; the length of the shadow it casts is causally irrelevant to its height. The case fixes the causal-relevance repair: explanation tracks the dependence that produced the outcome, not any algebraically available truth."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Causal analysis itself is difficult in probabilistic, quantum, and highly abstract contexts, so it may not cover every explanation — but it repairs the central cases the covering-law model got wrong."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because good explanations track relevant directional dependence, the causal account becomes the leading repair of the covering-law model, though the plurality of explanatory forms remains to be acknowledged."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Explanation Requires More Than Derivation (elaboration), Scientific Explanations Have Multiple Legitimate Forms (application); for example, This branch repairs the limitations of the parent's covering-law model."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Historical Change Does Not Make Science Irrational",
+      "path": "threads/Historical Change Does Not Make Science Irrational.md",
+      "note_sha256": "d8aff733692e371f5cf095edccb9583734ca3d62e79159f909db81e041a5890f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does the discontinuous, socially embedded character of scientific change imply that theory choice is irrational?\" with a scoped, contestable proposition: Even when theory change is historically discontinuous and socially embedded, evidence, problem-solving power, and critical comparison can constrain scientific choice, so rejecting a purely algorithmic image of progress need not entail relativism."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"No algorithm, but real constraints\", \"A relaxed, not absent, rationality\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Kuhn's later moderation\" from source chapter 14 and explains its evidentiary role: In his 1970 Postscript, Kuhn distanced himself from the reading that he had portrayed science as non-rational, arguing he was not trying to cast doubt on the rationality of science but to offer a more realistic, historically accurate picture — and that the absence of an algorithm leaves room for judgment, evidence, and…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: There may be no context-free rule that mechanically decides every transition, and historical judgment can remain contested, so the rationality preserved is relaxed and pragmatic, not algorithmic."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because historical change does not make science irrational, the structured account of revolutions survives the charge of relativism, and the book can treat scientific authority as earned even through discontinuous change."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Change Is Structured but Not Merely Cumulative (elaboration); for example, This branch qualifies the historical account of the parent's structured change."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "History Reveals Methodological Pluralism",
+      "path": "threads/History Reveals Methodological Pluralism.md",
+      "note_sha256": "c0d795ebb072c05d7a0dec3e94da6fa40b18bdfbe3e2ee78246846714fd2372c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does the history of science support a single defining method, or a plurality of methods?\" with a scoped, contestable proposition: The history of scientific development shows methodological pluralism: mathematics, instruments, experiment, theoretical unification, and changing concepts have all been essential at different times, so reflection should start from varied successes rather than impose a single recipe."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Major advances reorganized evidence and language\", \"Start from varied successes\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The scientific revolution's many methods\" from source chapter 10 and explains its evidentiary role: The period 1500–1750 saw Copernicus reorganize astronomy theoretically, Kepler discover mathematical laws, Galileo pioneer experimental mechanics and the telescope, and Newton unify celestial and terrestrial physics — a single historical episode drawing on theory, mathematics, instrument, and experiment together. The case…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Pluralism does not imply that all methods are equally reliable or that standards of evidence disappear; it blocks a single universal recipe, not the possibility of evaluating methods."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because history reveals methodological pluralism, the demarcation question is qualified historically as well as logically, preparing the later account of paradigms and revolutions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles No Single Feature Settles What Counts as Science (elaboration); for example, This branch qualifies the parent's account by appeal to historical diversity."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Induction Cannot Be Justified by Its Own Past Success",
+      "path": "threads/Induction Cannot Be Justified by Its Own Past Success.md",
+      "note_sha256": "12cef028049db4359c454cd79abae7120209f3ba717187db4826c4a451fdcc82",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Can induction be given a rational justification, given that it is indispensable but not deductive?\" with a scoped, contestable proposition: A defence of induction that cites its past reliability is circular, because it presupposes the very uniformity of nature — that the future will resemble the past — that the defence is meant to establish, so induction resists a non-circular rational justification."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, inference) through \"Induction presupposes uniformity\", \"The circularity of empirical defence\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Persuading the inductive doubter\" from source chapter 11 and explains its evidentiary role: To persuade someone who distrusts induction, one might say it has worked well — splitting atoms, landing on the moon — so it will pay to reason inductively; but this very argument is inductive, so it carries no weight with someone who does not already trust induction. The case fixes the circularity in a vivid attempted…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: The absence of a classical justification need not make induction irrational; Strawson and others argued that asking whether induction itself is justified is incoherent, leaving competing accounts of its status open."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because induction cannot be non-circularly justified, the foundations of science look less solid than hoped, which is part of why the book treats science as fallible rather than certain."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Induction Extends Evidence Beyond What Was Seen (prerequisite); for example, The challenge this branch states targets the induction the parent defines."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Induction Extends Evidence Beyond What Was Seen",
+      "path": "threads/Induction Extends Evidence Beyond What Was Seen.md",
+      "note_sha256": "cb1322fd51ece11fd9ccfc367c5d9baf23674fdd6f2b4f6606a7b1aef382d4e5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What is the structure of the reasoning by which scientists generalize from finite samples to broader claims?\" with a scoped, contestable proposition: Induction is the ampliative move from observed cases and past regularities to unexamined cases and future outcomes, and science needs it repeatedly even though the conclusion can be false while the premises are true."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"From examined to unexamined cases\", \"Indispensable yet non-deductive\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Down's syndrome and chromosome 21\" from source chapter 11 and explains its evidentiary role: Geneticists examined many people with Down's syndrome, found each had an extra copy of chromosome 21, and inferred that all people with the condition do — a textbook inductive move from examined to unexamined cases that is indispensable to the science yet could, in principle, be wrong if the sample were unrepresentative. The…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: An unrepresentative sample or changing conditions can make an inductive conclusion false despite true premises, so induction requires care about sampling and conditions, not blind extrapolation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because induction extends evidence beyond what was seen yet cannot be deductively secured, the next branch examines whether its past success can justify it — and finds that it cannot, non-circularly."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Induction Cannot Be Justified by Its Own Past Success (elaboration), Refutation Is Logically Stronger Than Confirmation (counterpoint); for example, This branch states the foundational challenge to the induction the parent defines."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Laws Can Make Events Intelligible",
+      "path": "threads/Laws Can Make Events Intelligible.md",
+      "note_sha256": "74414e902ee14dd9a9a1133ef992528494691251592b1ff6245c511bbf4555e3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"How does deriving an event from general laws make it intelligible, and what is the structure of such an explanation?\" with a scoped, contestable proposition: A law-based covering-law explanation shows how an event follows deductively from general laws and particular conditions, locating it in an intelligible pattern and removing mystery about why it had to occur."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Explanation as deductive argument\", \"Symmetry of explanation and prediction\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Newton explaining elliptical orbits\" from source chapter 12 and explains its evidentiary role: Newton showed that Kepler's elliptical planetary orbits follow deductively from his law of universal gravitation plus minor assumptions, removing the mystery of why orbits are elliptical — the archetype of a covering-law explanation that fits Hempel's model exactly and made planetary motion intelligible."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Many everyday and special-science explanations omit explicit laws, and the law-based form may be a reconstruction rather than their full meaning, so the model captures a structure without exhausting actual explanatory practice."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because laws can make events intelligible, the covering-law model provides the initial account of explanation — but its symmetry thesis and its tolerance of irrelevant or backward derivations provoke the repairs that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Explanation Requires More Than Derivation (elaboration), Prediction and Explanation Can Come Apart (counterpoint); for example, This branch provides the initial model the parent tests."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "No Single Feature Settles What Counts as Science",
+      "path": "threads/No Single Feature Settles What Counts as Science.md",
+      "note_sha256": "25cda58e4744892f9bfafc556d6da428b922abe404165d3747216bb75696ac79",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Is there a single feature — prediction, explanation, experiment, or method — that all and only the sciences share?\" with a scoped, contestable proposition: Attempts to define science by one simple feature fail, because explanation, prediction, observation, experiment, and theory occur in different combinations across disciplines and in neighbouring non-scientific practices, so the demarcation question resists a single universal answer."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, mechanism, inference) through \"A list of disciplines is not yet an account\", \"Shared aims, differing methods\", \"A cluster, not an essence\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Astronomy versus social science on experiment\" from source chapter 10 and explains its evidentiary role: Not all sciences are experimental — astronomers cannot experiment on the heavens but rely on careful observation, and many social sciences likewise — so the experimental method, however characteristic of modern science, cannot be the single defining feature. The case shows that a plausible criterion fails under inspection."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Methodological diversity does not mean that no distinctions can be drawn between disciplined inquiry and insulated assertion; it blocks a single universal criterion, not the very possibility of demarcation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because no single feature settles demarcation, the book's methodological branches each examine a different candidate — constructive practice, falsifiability, and historical pluralism — rather than declaring one decisive."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Science Links Observation, Experiment, and Theory (elaboration), Falsifiability Marks Exposure, Not a Complete Boundary (elaboration), History Reveals Methodological Pluralism (elaboration); for example, This branch identifies the constructive core practices within science."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Normal Science Solves Puzzles Within a Framework",
+      "path": "threads/Normal Science Solves Puzzles Within a Framework.md",
+      "note_sha256": "63eadc94385e06b910c2f6aa99a1e39c8e9b464a4b2d6e61921d87a36daabbbb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What characterizes the ordinary, day-to-day activity of a mature science?\" with a scoped, contestable proposition: Most scientific work proceeds as normal science — puzzle-solving within a shared paradigm that defines legitimate problems, standards, techniques, and exemplary solutions, accepted unquestioningly by its practitioners."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"A paradigm organizes the community\", \"Normal science is conservative\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Ptolemaic astronomers at work\" from source chapter 14 and explains its evidentiary role: Ptolemaic astronomers shared a paradigm based on the earth's stationary central position, which formed the unquestioned backdrop to their investigations and let them pursue detailed puzzle-solving for centuries. The case fixes normal science as framework-guided routine work whose productivity depends on unquestioned consensus."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Consensus can also delay recognition of persistent anomalies or alternative approaches, so the productivity of normal science has a cost: the very conservatism that enables puzzle-solving can postpone paradigm change."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because normal science solves puzzles within a framework, the accumulation of anomalies it cannot absorb is what eventually triggers the revolutionary replacement of the framework itself."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Change Is Structured but Not Merely Cumulative (elaboration), Anomalies Can Trigger Framework Replacement (elaboration); for example, This branch describes the stable phase of the parent's structured change."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Observability Has a Vague Boundary but a Real Role",
+      "path": "threads/Observability Has a Vague Boundary but a Real Role.md",
+      "note_sha256": "bea281bce65dc39a6af14fff34b36fdfa95f4c964eef52fd6b34c020df720f36",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Can the observable/unobservable distinction be drawn sharply enough to bear the weight anti-realism places on it?\" with a scoped, contestable proposition: Instrumental detection makes the line between direct observation and unobservable posits difficult to draw sharply, yet the vagueness alone does not erase the distinction, since there remain clear cases at either end even if intermediate cases resist a non-arbitrary cutoff."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, reply) through \"A continuum of instruments\", \"Vagueness does not erase the distinction\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Cloud chambers and the detecting/observing line\" from source chapter 13 and explains its evidentiary role: A cloud chamber lets us follow an electron's path by watching liquid droplets condense around ions, yet most philosophers say this detects rather than observes the electron — much as a vapour trail detects a high-speed jet rather than observing it. The case fixes the borderline that makes the observable/unobservable line…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Showing a real distinction exists is not yet showing it merits the epistemic significance anti-realism accords it, so an argument is still needed for why knowledge of unobservable reality is impossible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because observability has a vague boundary but a real role, the anti-realist's stopping point survives the continuum objection in qualified form, while the realist retains the demand for a further argument."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Success Does Not Settle Ontology Automatically (elaboration), Empirical Adequacy Can Be Accepted Without Ontological Belief (prerequisite); for example, This branch tests a key premise of the parent's open dispute."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Past Success Gives Reason for Ontological Caution",
+      "path": "threads/Past Success Gives Reason for Ontological Caution.md",
+      "note_sha256": "9919128c353d10ff46c5766e61b9ab3bbcc0ba01b119f7dee273f3b65f59e66e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does the historical record of successful-but-false theories undermine the realist's inference from success to truth?\" with a scoped, contestable proposition: The replacement of empirically successful past theories — phlogiston, the ether — warns against assuming that current success guarantees truth, pressuring the realist to explain why present theories will escape the fate of earlier successful failures."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Past theories succeeded yet were false\", \"The realist must explain continuity\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Fresnel's ether and novel predictions\" from source chapter 13 and explains its evidentiary role: Fresnel's wave theory of light made surprising novel predictions confirmed by experiment, yet modern physics says there is no ether — a theory successful even by the strict standard of novel prediction, yet not even approximately true, since its central posit does not exist. The case is the hardest counterexample to the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Historical replacement does not show that all scientific content is lost; some structures, methods, or empirical achievements may survive, so the challenge pressures claims of truth or approximation rather than refuting realism outright."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because past success gives reason for ontological caution, the realist's inference from success to truth remains under historical pressure, keeping the realism dispute open."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Success Does Not Settle Ontology Automatically (elaboration), Realism Treats Success as Evidence of Approximate Truth (counterpoint); for example, This branch supplies the historical challenge to the parent's open dispute."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Physical Theory Can Outrun a Single Ontological Reading",
+      "path": "threads/Physical Theory Can Outrun a Single Ontological Reading.md",
+      "note_sha256": "f040e7392fb95e576b492a0e2fe83ad400896497e747a509e435d230b55dbfb6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does empirical success in physics settle what the theory says reality is fundamentally like?\" with a scoped, contestable proposition: In foundational physics, empirically successful formalism can leave competing interpretations of what the theory says reality is like, so the same predictive apparatus can be paired with different accounts of space, time, probability, or the entities described."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"One formalism, many interpretations\", \"Empirical success does not settle metaphysics\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Leibniz, Newton, and absolute space\" from source chapter 15 and explains its evidentiary role: Newton defended absolute space as a real container, while Leibniz argued space was only the totality of relations between objects, using the identity of indiscernibles to reject absolute space; more than three centuries later, modern interpretations of relativity have still not decisively resolved the descendant of this…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Interpretations are not all equally compatible with the full theory and evidence, so conceptual plurality is real but not unrestricted — some readings are ruled out by the formalism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because physical theory can outrun a single ontological reading, conceptual work on interpretation remains a proper part of physics, not a removable philosophical commentary."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Special Sciences Carry Their Own Philosophical Questions (elaboration); for example, This branch illustrates conceptual work within the parent's special-science cases."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Prediction and Explanation Can Come Apart",
+      "path": "threads/Prediction and Explanation Can Come Apart.md",
+      "note_sha256": "e3bf7b5937b2e75e4155152fea27ccf2e30dea5641873f8e70146032e86cc637",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does the ability to predict an event guarantee the ability to explain it?\" with a scoped, contestable proposition: Information sufficient to predict a fact need not explain why that fact obtained, because a derivation can run from an effect back to a cause, so Hempel's thesis that explanation and prediction are structurally symmetric fails."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Derivation can run backward\", \"Prediction and explanation are not coextensive\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Predicting height from a shadow\" from source chapter 12 and explains its evidentiary role: If you did not know the flagpole's height, the shadow's length and the sun's angle would let you predict it using trigonometry — yet that information clearly does not explain why the flagpole has that height (the carpenter does). The case cleanly separates prediction from explanation within a single covering-law derivation."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Many explanations are potentially predictive; the point is that the two ideals are not coextensive, so the failure of symmetry is a genuine limit, not a rare exception."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because prediction and explanation can come apart, the covering-law model must be repaired by an account that supplies explanatory direction, which the causal branch provides."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Explanation Requires More Than Derivation (elaboration); for example, This branch limits the symmetry the parent's covering-law model claims."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Realism Treats Success as Evidence of Approximate Truth",
+      "path": "threads/Realism Treats Success as Evidence of Approximate Truth.md",
+      "note_sha256": "92033c9ffad91574ac44e2f31426da97cc492ff23c94fff0eca43c4a3ebee4bc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What is the realist's argument that a theory's unobservable posits really exist?\" with a scoped, contestable proposition: Realists argue, via the 'no miracles' argument, that the sustained empirical success of mature theories is best explained if their descriptions of unobservable reality are at least approximately true — otherwise the success would be miraculous."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Success calls for explanation\", \"Approximate truth accommodates revision\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Putnam's 'no miracles' argument\" from source chapter 13 and explains its evidentiary role: Putnam argued that it would be an extraordinary coincidence if a theory positing electrons and atoms made accurate predictions unless those entities actually exist — being an anti-realist is akin to believing in miracles. The argument fixes realism as an inference to approximate truth as the best explanation of predictive and…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Approximate truth must accommodate idealization, error, and later revision without becoming empty, and the refinement must handle cases like Fresnel's ether, which resist even the modified argument."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because realism treats success as evidence of approximate truth, it stands as the positive position in the ontology dispute, challenged by the anti-realist alternative, the historical record, and underdetermination."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Success Does Not Settle Ontology Automatically (elaboration), Past Success Gives Reason for Ontological Caution (counterpoint); for example, This branch states the positive argument for realism within the parent's open dispute."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Refutation Is Logically Stronger Than Confirmation",
+      "path": "threads/Refutation Is Logically Stronger Than Confirmation.md",
+      "note_sha256": "199b197b0f408dfc73aa94bf40db6ae5f839b12f33324a60eb56613cbf685df5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What logical asymmetry between confirmation and refutation did Popper exploit, and what are its limits?\" with a scoped, contestable proposition: A single genuine counterinstance conflicts deductively with a universal theory, whereas many confirming instances cannot deductively establish it, so refutation is logically stronger than confirmation — though choosing and retaining theories still requires non-deductive judgment."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Universal claims rule out particular cases\", \"Critical testing has genuine force\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"One non-conducting piece of metal\" from source chapter 11 and explains its evidentiary role: Even if every piece of metal examined conducts electricity, this does not prove all metal does; but a single non-conducting piece conclusively refutes the universal claim. The example fixes the asymmetry in a simple deductive contrast that anyone can reproduce, while showing why Popper thought science could proceed by…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Whether an observation is a genuine counterinstance can depend on background assumptions about instruments, conditions, and auxiliary hypotheses, so the asymmetry is real but its application is not always mechanical."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because refutation is logically stronger yet science also needs positive support, Popper's deductivism fails, and the non-deductive forms — induction, IBE, simplicity, causal inference — remain indispensable."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Evidence Supports Science Without Deductively Proving It (elaboration); for example, This branch contrasts the logic of refutation with the non-deductive support the parent describes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Rival Frameworks Can Be Only Partly Translatable",
+      "path": "threads/Rival Frameworks Can Be Only Partly Translatable.md",
+      "note_sha256": "ca478f99c818ed68b881c0bf80fc9ab36f5354d6914deb19f7faa82271a4656b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"If rival paradigms use different concepts and standards, can they be compared objectively?\" with a scoped, contestable proposition: Theory change can alter the meanings of central terms, standards of adequacy, and salient problems, so comparison between paradigms is more difficult than a neutral data ledger suggests — though partial translation remains possible."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Meaning is theory-embedded\", \"Standards themselves may differ\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Mass for Newton and Einstein\" from source chapter 14 and explains its evidentiary role: Kuhn argued that 'mass' meant something different for Newton and Einstein because the theories embedding the term were so different, so a Newtonian and an Einsteinian physicist would in part talk past each other. The case fixes meaning incommensurability, while Kuhn's moderation allowed partial translation rather than total…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Partial incommensurability does not make communication impossible or reduce theory choice to mere conversion; Kuhn allowed partial translation and some shared observation between paradigms."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because rival frameworks can be only partly translatable, rational comparison across paradigms is harder than a neutral scorecard suggests, which the next branch must address to preserve the rationality of science."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Scientific Change Is Structured but Not Merely Cumulative (elaboration), Historical Change Does Not Make Science Irrational (elaboration); for example, This branch qualifies rational comparison during the parent's structured change."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Science Is Criticizable Without Being Discredited",
+      "path": "threads/Science Is Criticizable Without Being Discredited.md",
+      "note_sha256": "dc1fc8ab4f49e86cf544cccfb3637dcc6639f2be53f44e83d9243864edd34a90",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"How should one criticize science without falling into either credulous deference or indiscriminate rejection?\" with a scoped, contestable proposition: Reasoned criticism of science distinguishes evidence-responsive inquiry from pseudo-scientific insulation while also confronting the values, applications, and social power that shape science — neither automatic deference nor blanket suspicion is an adequate stance."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, mechanism, inference) through \"Standing depends on evidential exposure\", \"Values enter but do not erase facts\", \"A discriminating middle stance\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Intelligent design's evidential evasion\" from source chapter 16 and explains its evidentiary role: Proponents of intelligent design argue that Darwinism is 'just a theory' and that students should hear alternatives, but they are not skeptical about science as a whole — only about evolution — and their 'irreducible complexity' arguments do not engage the evidence on its own terms, showing that a scientific label without…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Values can enter science in several ways without making facts optional or scientific disagreement merely political, so the criticism must be evidence-responsive rather than ideological."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because science is criticizable without being discredited, the appraisal branches decode the evidential standard for alternatives, the levels at which values enter, and a concrete category where biology and normativity combine."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Alternative Claims Need More Than a Scientific Label (elaboration), Values Can Enter Science at Several Levels (elaboration), Disorder Categories May Combine Biology and Normativity (elaboration); for example, This branch specifies the evidential standard for challengers."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Science Is Fallible Inquiry Under Public Criticism",
+      "path": "threads/Science Is Fallible Inquiry Under Public Criticism.md",
+      "note_sha256": "541537e22acb652ddce0f3fe9ce849056ece5dac19c343aed4ed970cc7310374",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What makes science a rational and authoritative way of knowing, given that it uses no single method and produces no certain conclusions?\" with a scoped, contestable proposition: Science is a plural, fallible practice that earns its authority through evidence, explanatory power, critical testing, and ongoing public scrutiny, not through certainty, a single universal recipe, or immunity from values and criticism."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The four typed moves satisfy the numeric root floor, but they remain a chapter-7 frame about plural method, scrutiny, and fallibility. The major arguments on induction, explanatory relevance, realism, revolutions, and special sciences appear only as branch labels rather than an integrated reconstruction of the whole book."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Both concrete anchors—the mad-cow advisory failure and the warning against dogmatic acceptance—come from unit 16. For a root that claims to reconstruct the whole book, no anchor directly binds the major evidential, explanatory, ontological, historical, or special-science regions."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Fallibility does not make all claims equally credible, and public criticism must itself be responsive to evidence and argument — the stance is discriminating, not skeptical of everything indiscriminately."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because science earns authority through fallible, scrutinized practice, the book's branches each decode one dimension of that practice: demarcation, inference, explanation, ontology, history, special sciences, and public appraisal."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles No Single Feature Settles What Counts as Science (elaboration), Evidence Supports Science Without Deductively Proving It (elaboration), Explanation Requires More Than Derivation (elaboration), Scientific Success Does Not Settle Ontology Automatically (elaboration), Scientific Change Is Structured but Not Merely Cumulative (elaboration), Special Sciences Carry Their Own Philosophical Questions (elaboration), Science Is Criticizable Without Being Discredited (application); for example, This branch decodes the methodological scope of science's plural practice."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Science Links Observation, Experiment, and Theory",
+      "path": "threads/Science Links Observation, Experiment, and Theory.md",
+      "note_sha256": "a5228e91a69fbfa04782889f6a7faf89880e114d675840a8759668b164c75a01",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"What constructive practice distinguishes science from mere data collection or untested speculation?\" with a scoped, contestable proposition: Science gains power by connecting careful observation and experiment to general theories that explain results and reach beyond the observed record, so neither raw data nor abstract theory alone captures the scientific achievement."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Observation and experiment generate constraints\", \"Theory reaches beyond the observed\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Galileo's mathematical mechanics\" from source chapter 10 and explains its evidentiary role: Galileo was the first to show that mathematics could describe the behaviour of material objects like falling bodies, and he emphasized testing hypotheses experimentally — combining mathematical theory with experiment in a way that marked the beginning of modern empirical science. The case fixes the constructive practice in its…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Some sciences rely more on observation than experiment, and the balance of method varies with subject matter, so the practice is a cluster, not a single recipe."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because science links observation, experiment, and theory, the demarcation question cannot be answered by isolating any one of them — a lesson that motivates the partial-criterion and pluralism branches that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles No Single Feature Settles What Counts as Science (elaboration); for example, This branch identifies the constructive core practices within the parent's plural account."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Scientific Change Is Structured but Not Merely Cumulative",
+      "path": "threads/Scientific Change Is Structured but Not Merely Cumulative.md",
+      "note_sha256": "6ff4bea25c4478bf0202c8267bc72c7243e6f05cb5e9bba11db79007659263d8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Is scientific progress a smooth accumulation of facts, or does it involve discontinuous reorganization of frameworks?\" with a scoped, contestable proposition: Scientific change is structured but not merely cumulative: fields progress through framework-guided normal work, the accumulation of anomalies, and revolutionary reorganization, so theory change cannot be represented as a simple linear addition of facts."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, mechanism, inference) through \"Normal science solves puzzles within a framework\", \"Anomalies accumulate into crisis\", \"A philosophy must attend to history\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Einstein's relativity and Aristotelian echoes\" from source chapter 14 and explains its evidentiary role: Kuhn noted that Einstein's theory of relativity is in some respects more similar to Aristotelian than to Newtonian physics, so the history of mechanics is not a simple linear progression from wrong to right — illustrating that even a paradigm case of progress resists a merely cumulative reading."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Historical discontinuity does not imply that evidence is irrelevant or that theory choice lacks rational constraints; the structured account blocks simple accumulation without endorsing irrationalism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because change is structured but discontinuous, the history branches decode the stable phase, the crisis-to-replacement transition, the translation problem across frameworks, and the rationality preserved through it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Normal Science Solves Puzzles Within a Framework (elaboration), Anomalies Can Trigger Framework Replacement (elaboration), Rival Frameworks Can Be Only Partly Translatable (elaboration), Historical Change Does Not Make Science Irrational (elaboration); for example, This branch describes the stable phase."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Scientific Explanations Have Multiple Legitimate Forms",
+      "path": "threads/Scientific Explanations Have Multiple Legitimate Forms.md",
+      "note_sha256": "3b53dadb611efa640864b8e188f20734098f3afd4bb19469b16c8e67278a933b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The claim enumerates causal, law-based, statistical, functional, and unifying explanations, but the note and unit 12 actually demonstrate covering-law, causal, and theoretical-identification forms. The wider enumeration is under-anchored and not decoded."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "Two moves assert field diversity and question-relative understanding, but they do not explain how the named explanatory forms operate or differ. The H2O case establishes only that causal explanation is not exhaustive."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The H2O and mean-kinetic-energy material is a precise unit-12 anchor for theoretical identification, but it cannot by itself ground the thread’s broader list of statistical, functional, and unifying explanation."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Plural explanatory forms still require relevance, evidential support, and clarity about the dependence they claim, so pluralism does not collapse into anything-goes."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because explanations have multiple legitimate forms, the philosophy of explanation must be pluralist, accepting causal, law-based, identificational, and unifying accounts as answering different why-questions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Explanation Requires More Than Derivation (elaboration); for example, This branch broadens the account beyond the single covering-law template the parent tests."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Scientific Success Does Not Settle Ontology Automatically",
+      "path": "threads/Scientific Success Does Not Settle Ontology Automatically.md",
+      "note_sha256": "e600b953b0d38091d9a92f7a0a82de4ae806ad816051405ed1bf9eb2d6d4ad6f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Does the empirical success of a theory that posits unobservable entities give us reason to believe those entities really exist?\" with a scoped, contestable proposition: The empirical success of a theory raises but does not automatically settle the question of whether its unobservable posits are true descriptions of reality, opening a standing dispute between realism and anti-realism that evidence alone cannot close."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, mechanism, inference) through \"Success can be read two ways\", \"The dispute concerns the aim of science\", \"Both positions must explain practice\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Lasers and the reality of electrons\" from source chapter 13 and explains its evidentiary role: Laser technology rests on a theory of electrons dropping from higher to lower energy states, and lasers work — correcting myopia, printing text, guiding missiles. The realist asks how this could be unless electrons really exist; the anti-realist must treat the success as a remarkable coincidence or as mere instrumental…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Both positions must explain scientific practice, historical replacement, instruments, and the data–theory relation; neither is obviously victorious, and the dispute remains open."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because success does not settle ontology, the realism branches each decode one argument in the dispute — the no-miracles inference, the empirical-adequacy alternative, the historical challenge, the observability premise, and the underdetermination pressure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Realism Treats Success as Evidence of Approximate Truth (elaboration), Empirical Adequacy Can Be Accepted Without Ontological Belief (elaboration), Past Success Gives Reason for Ontological Caution (elaboration), Observability Has a Vague Boundary but a Real Role (elaboration), Data May Leave Competing Theories Open (elaboration); for example, This branch states the positive argument for realism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Simplicity Guides Inquiry but Needs a Warrant",
+      "path": "threads/Simplicity Guides Inquiry but Needs a Warrant.md",
+      "note_sha256": "94ce39b04fa7f53b75fc5435da1ec03316cf21454d935c83185f42f77fea0668",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Why should scientists prefer simpler theories, and does simplicity track truth?\" with a scoped, contestable proposition: A simpler theory that explains many facts through fewer assumptions is often preferable, yet simplicity itself does not transparently prove that the simpler theory is more likely to be true, so the virtue needs a philosophical warrant."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, inference) through \"Parsimony reduces independent causes\", \"The warrant question is open\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The mouse versus the maid and boiler\" from source chapter 11 and explains its evidentiary role: The mouse hypothesis explains the missing cheese and the scratching noises with one cause, while the maid-and-boiler hypothesis needs two; parsimony — fewer independent causes — is the virtue that makes the mouse hypothesis better. The case fixes simplicity as a guide to inference in a minimal example, while leaving open…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Simplicity may reflect practical intelligibility rather than a guarantee about the structure of nature, so preferring simpler theories is sensible without being obviously truth-tracking."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because simplicity guides inquiry but needs a warrant, the criterion remains useful yet philosophically contestable — a status that recurs when simplicity is invoked to resolve underdetermination in the realism debate."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Evidence Supports Science Without Deductively Proving It (elaboration), Data May Leave Competing Theories Open (application); for example, This branch qualifies a criterion used in the parent's non-deductive support."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Special Sciences Carry Their Own Philosophical Questions",
+      "path": "threads/Special Sciences Carry Their Own Philosophical Questions.md",
+      "note_sha256": "cedbf003512fc30c105bb762401de64115c678ea0add206c163ab0674fd17b39",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Do philosophical questions disappear once a science has enough empirical data, or do conceptual questions persist inside active science?\" with a scoped, contestable proposition: Concrete questions in physics, biology, and psychology show that conceptual analysis remains necessary inside science, because evidence must be interpreted through concepts like theory, function, kind, individual, and module — conceptual and empirical work are complementary."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 3 typed moves (premise, mechanism, inference) through \"Evidence is concept-mediated\", \"Conceptual and empirical work complement\", \"Concepts clarify what experiments discriminate\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Leibniz, Newton, and the ontology of space\" from source chapter 15 and explains its evidentiary role: The Leibniz–Newton debate over absolute space — resolved by neither's arguments, and revived by modern interpretations of relativity — shows that a successful physical theory can leave competing ontological readings open for centuries, with conceptual work remaining inside the science."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Conceptual questions do not replace experiments; they clarify the alternatives experiments can discriminate, so philosophy inside science is complementary, not a substitute for empirical work."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because special sciences carry their own philosophical questions, the special-science branches each decode one such case — physical interpretation, evolutionary function, species ontology, and cognitive architecture."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Physical Theory Can Outrun a Single Ontological Reading (elaboration), Evolutionary Explanation Requires Care About Function (elaboration), Species Can Be Historical Individuals Rather Than Kinds (elaboration), Evidence for Mental Modules Is Fallible and Concept-Dependent (elaboration); for example, This branch illustrates conceptual work in physics."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Species Can Be Historical Individuals Rather Than Kinds",
+      "path": "threads/Species Can Be Historical Individuals Rather Than Kinds.md",
+      "note_sha256": "33bf1ecbc7ac9b61a733c23a388c9ac0ea4a5aa662d839e07d2cf17e3d7549d7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"Is a biological species a timeless natural kind defined by an essence, or a historical lineage?\" with a scoped, contestable proposition: A species can be understood as a connected evolutionary lineage extended through time, so shared ancestry rather than intrinsic similarity alone determines membership — making a species an individual, not a natural kind."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Ancestry, not essence, constitutes membership\", \"Evolution changes the ontology of taxonomy\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The Martian housefly\" from source chapter 15 and explains its evidentiary role: A Martian organism indistinguishable from a housefly, able to interbreed, would count as a housefly if species were natural kinds, but not on a phylogenetic view — because it lacks the earthly ancestry. The thought experiment fixes the claim that ancestry, not intrinsic similarity, constitutes species membership."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Lineages can be difficult to delimit in practice, and alternative species concepts may serve different explanatory aims, so the individuals view is a compelling ontology, not a fully settled one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because species can be historical individuals rather than kinds, evolutionary history changes the very categories appropriate to biological science, showing ontology as an internal question of science."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Special Sciences Carry Their Own Philosophical Questions (elaboration); for example, This branch offers an ontological case from biology within the parent's special-science cases."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "name": "Values Can Enter Science at Several Levels",
+      "path": "threads/Values Can Enter Science at Several Levels.md",
+      "note_sha256": "9c81d69d77783e7ba21e7600cb8332c026d6ba1e3facbffc1bfb6f904e738987",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers \"At which levels can values shape science without making facts optional or evidence irrelevant?\" with a scoped, contestable proposition: Values can shape what scientists study, how evidence is interpreted, which theories are preferred, and how findings are applied, entering science at several levels even though factual claims remain answerable to evidence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders 2 typed moves (premise, implication) through \"Values enter at multiple stages\", \"The fact/value ideal needs qualification\", so the inference advances beyond the title and claim."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Evolutionary psychology's selective focus\" from source chapter 16 and explains its evidentiary role: Evolutionary psychology's focus on sex, mating, and innate gender differences — rather than the full range of human psychology — has been charged with reinforcing stereotypes, illustrating value-ladenness in the choice of which hypotheses to investigate. The case fixes values entering at the stage of research-priority and…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material source-responsive limit: Showing that values enter some stages does not establish that every result merely reflects ideology or that evidence has no constraining force; factual claims remain answerable to evidence."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or argumentative consequence: Because values can enter science at several levels, the fact/value ideal is qualified rather than abandoned, and the depth of value-ladenness varies — from remediable research bias to category-level normativity."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the graph roles Science Is Criticizable Without Being Discredited (elaboration), Disorder Categories May Combine Biology and Normativity (elaboration); for example, This branch identifies the social complication within the parent's critical stance."
+        }
+      ]
+    }
+  ]
+}

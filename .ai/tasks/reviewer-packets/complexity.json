@@ -1,0 +1,2016 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "complexity",
+  "generated_at": "2026-08-20T19:38:31.430Z",
+  "section_records_sha256": "3c0812263d8869f2610fdfa46f72935315676d4af8bd1e20525483e5b4f1cc7a",
+  "score_summary": {
+    "concepts": {
+      "total": 13,
+      "score2": 13,
+      "below2": 0
+    },
+    "threads": {
+      "total": 33,
+      "score2": 25,
+      "below2": 8
+    }
+  },
+  "flags": [
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Counteracting Feedback Can Stabilize a Pattern.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Unit 011 directly supports the observed stabilizing behavior—flipped genes usually unflip in two-input networks—but it does not itself name that mechanism “negative feedback.”",
+      "suggested_repair": "Have the reviewer confirm the interpretive bridge, or phrase the note as counteracting/stabilizing behavior unless a source passage explicitly identifies negative feedback."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Internal Models Make Expectations Causal.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The connection to “Computation Must Not Smuggle In Its Conclusion” collapses an agent’s Internal Model into an external modeler assumption, despite the concept note explicitly distinguishing those two things.",
+      "suggested_repair": "Rewrite or remove the connection so it explicitly distinguishes agent-level internal models from designer-specified simulation rules; make the reciprocal T20 connection consistent."
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "path": "threads/Evolution and Learning Use Variation, Selection, and Recombination.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Autocatalytic closure is attached as an elaboration of variation, selection, and recombination without a stated logical dependency; “relevant to adaptive organization” is generic.",
+      "suggested_repair": "Either move T14 under a self-organization/origins branch or add a source-backed inference showing how autocatalytic closure participates in variation, selection, or recombination."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Autocatalytic Closure Can Sustain an Organized Network.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note calls the variation-selection-recombination thread a prerequisite, but its explanation only says autocatalysis is a “relevant” network form and never establishes the dependency.",
+      "suggested_repair": "Reparent the note to the self-organization/positive-feedback branch or supply a specific source-backed bridge to the claimed adaptive mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "path": "threads/Competition Can Generate Conditions for Cooperation.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "The reasoning links the “ratchet” of cooperation to Niche, although the ratchet is Axelrod’s iterated-cooperation result rather than a niche.",
+      "suggested_repair": "Remove that alias or link Niche only where the note explains an actual opportunity structure created by repeated interaction."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Computation Must Not Smuggle In Its Conclusion.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Internal Models counterpoint mistakes an internal, action-guiding model inside an agent for assumptions a researcher installs in a simulation.",
+      "suggested_repair": "Remove that link or rewrite it around a valid distinction between simulated agents’ internal models and the external computational experiment."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Thresholds Can Reorganize a System's Behavior.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The note generalizes from a dense-versus-two-input comparison to a gradual control parameter crossing an abrupt threshold, which unit 011 does not show.",
+      "suggested_repair": "Bind the claim to Langton’s actual phase-transition sweep in unit 016, or narrow it to Kauffman’s observed sparse-versus-dense regime difference."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Thresholds Can Reorganize a System's Behavior.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Counteracting Feedback link claims stabilizing loops are overwhelmed at a threshold, a relation not established by this note’s source evidence.",
+      "suggested_repair": "Explain the actual relationship to the Edge of Chaos parent and either source the counteracting-loop transition or remove that connection."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Thresholds Can Reorganize a System's Behavior.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The policy warning about regime shifts is not connected to a source-specific use of Kauffman’s network result.",
+      "suggested_repair": "State the consequence for interpreting network connectivity, or add a source-backed bridge from the book to the broader policy implication."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Thresholds Can Reorganize a System's Behavior.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both reasoning moves supply generic threshold theory rather than reconstructing the specific Kauffman experiment declared as the source.",
+      "suggested_repair": "Add the tested connectivity conditions and observed network responses from the correct source, then derive only the transition the evidence supports."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Thresholds Can Reorganize a System's Behavior.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The evidence sentence adds “reduced below a threshold” and “snap” language absent from unit 011’s comparison of dense and two-input networks.",
+      "suggested_repair": "Replace the anchor with wording faithful to unit 011, or add the exact unit-016 phase-transition source and update the canonical source binding."
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "path": "threads/A New Science Needs Conditions for Cross-Field Exchange.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "One reasoning move aliases “cross-field community” to Complex Adaptive System; the concept is the common object of study, not the institution studying it.",
+      "suggested_repair": "Move the Complex Adaptive System link to the shared scientific object and leave the community language unlinked."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/Explicit Models Make Assumptions Discussable.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "Inline aliases map “assumption” to Reductionism and “cross-field community” to Complex Adaptive System, though the explicit thread-to-thread connections remain clear.",
+      "suggested_repair": "Retarget the links to the computational model and common object respectively, or remove aliases that do not denote the target concepts."
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "path": "threads/Rigor and Synthesis Must Reinforce Each Other.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Three inline aliases point “rigor,” “review,” and “cross-disciplinary program” to concepts that do not mean those things.",
+      "suggested_repair": "Retarget or remove the aliases; explain Computational Experiment as one rigor practice, and do not use Reductionism as a synonym for peer review or Complex Adaptive System for a research program."
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "path": "threads/A Simulation Establishes Conditional Possibility, Not Proof of Reality.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The declared source supports abstract existence demonstrations, not the broad claim that similar simulated patterns may arise from different real mechanisms.",
+      "suggested_repair": "Narrow the claim to conditional existence under stated rules, or bind the caution to unit 018’s source-specific debate over whether boid behavior was built in."
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "path": "threads/A Simulation Establishes Conditional Possibility, Not Proof of Reality.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The observation-and-rival-explanations requirement is generic model advice rather than a consequence derived from the declared source.",
+      "suggested_repair": "Connect the consequence to the source’s demonstrated limit—existence in a constructed medium—or add source evidence for the stronger empirical-validation requirement."
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "path": "threads/A Simulation Establishes Conditional Possibility, Not Proof of Reality.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Sensitivity analysis, excluded causes, observation, and rival explanations are introduced without support in the bound unit.",
+      "suggested_repair": "Rebuild the reasoning from the actual existence-proof/closure argument in unit 017 or add a correctly mapped source that develops these methodological steps."
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "path": "threads/A Simulation Establishes Conditional Possibility, Not Proof of Reality.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Langton anchor attributes a warning about losing biological, environmental, and historical detail that does not appear in unit 017.",
+      "suggested_repair": "Replace it with the source’s actual machine-self-reproduction question-of-principle passage, or cite the correct passage for the claimed caution."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Cross-Domain Analogies Need a Shared Mechanism.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Arthur’s appropriate/inappropriate-metaphor distinction is upgraded to an “only if shared mechanism” rule not stated in unit 022.",
+      "suggested_repair": "Narrow the claim to disciplined metaphor selection and the need for precise understanding, or add a source that explicitly requires a shared mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Cross-Domain Analogies Need a Shared Mechanism.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Reductionism parent relation is vague, while inline links misuse Nonlinearity as “mechanism” and Complex Adaptive System as “unconstrained holism.”",
+      "suggested_repair": "Explain the real methodological dependency on Rigor and Synthesis, retarget concept links to meanings they actually carry, and remove any unsupported parent relation."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Cross-Domain Analogies Need a Shared Mechanism.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The consequence repeats the unsupported requirement to specify and test a correspondence.",
+      "suggested_repair": "Use the source’s actual consequence: study enough complex systems to develop a precise vocabulary of recurring patterns and appropriate metaphors."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Cross-Domain Analogies Need a Shared Mechanism.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The agent/time-scale/constraint comparison and testing protocol are plausible but source-external.",
+      "suggested_repair": "Reconstruct the reasoning through Arthur’s clockwork and complexity metaphors, his policy examples, and his stated need for precise understanding."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Cross-Domain Analogies Need a Shared Mechanism.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The anchor explains Arthur’s metaphor remarks as if they established a shared-mechanism criterion.",
+      "suggested_repair": "Describe only what the passage establishes—metaphors are inevitable, can be apt or harmful, and need more precise scientific understanding—or provide a different source."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Complexity Remains an Unfinished Program.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "Inline aliases map “science” to Complex Adaptive System and “promising local results” to Edge of Chaos; the Connections section is coherent, but these aliases overstate what the concepts denote.",
+      "suggested_repair": "Link Complex Adaptive System to the object being studied and Edge of Chaos to the specific hypothesis, not to science or local success in general."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "artificial-life",
+      "name": "Artificial Life",
+      "path": "concepts/Artificial Life.md",
+      "note_sha256": "a92363e39e833715d1f096aea2b10407d211b7e59a05e7c82ef1f2d191aa64af",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Artificial Life: “Artificial life is the use of constructed systems, especially computational ones, to investigate the organizational principles associated with living processes. Unlike biological reconstruction, it abstracts from familiar carbon chemistry to study organization and dynamics, seeking to understand life-as-it-could-be in order to clarify what is distinctive about life-as-we-know-it.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Artificial life inverts conventional biology's analytic dissection by synthesizing lifelike behavior from simple components. Its credo is that life is not a property of matter per se but the organization of that matter, so by building populations of simple agents that interact under alternative rules, researchers can test which properties of life depend on a particular chemistry and which depend only on organization. It…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 3 source-backed examples include Genetic algorithms as synthetic evolution; Life is the organization of matter; Life-as-it-could-be, bound to Chapter 5, on adaptation in natural and artificial systems; Chapter 7, on life by synthesis; Chapter 8, on life-as-it-could-be."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Computational Experiment: Artificial life is a research program aimed at the organization of life. A computational experiment is the general model-based method; artificial life is one research program that uses that method, aimed specifically at lifelike organization. Biology: Artificial life explores possible organizations of life, life-as-it-could-be. Biology studies life-as-we-know-it by analysis of actual carbon-based organisms; artificial life complements it by synthesis and abstraction from familiar chemistry."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Artificial life is the research program applied by Artificial Life Abstracts Organization From Material Substrate and the synthetic method behind Synthesis Tests Organizational Explanations.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "autocatalytic-set",
+      "name": "Autocatalytic Set",
+      "path": "concepts/Autocatalytic Set.md",
+      "note_sha256": "60fc74978be2f052c49ba3537bcc3cd79902a4a7b015b47438901b7f083f9f16",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Autocatalytic Set: “An autocatalytic set is a network in which processes help generate or accelerate other processes in the same network, making the network collectively self-supporting. Unlike a single self-replicating object, an autocatalytic set depends on closure across a web of mutually enabling processes, so organization arises through reciprocal catalysis rather than a central plan or a lone replicator.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Autocatalysis creates a reinforcing loop in which the presence of one process increases the production of another needed process, and the closure of the whole web sustains itself. This offers a model of how organized chemistry, and perhaps the origin of life, can arise far faster than random assembly would allow, through structured interaction rather than the isolated chance assembly of a finished object.”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 1 source-backed example include Mutually catalytic networks and the origin of order, bound to Chapter 3, on autocatalytic closure."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Positive Feedback: An autocatalytic set is a network property, closure across many mutually catalytic processes. Positive feedback is the generic amplifying loop; autocatalysis is the specific, network-closed form in which the loop is distributed across a set of processes, not a single recursive relation. Self-Replication: An autocatalytic set is collectively self-supporting as a web. A single self-replicating object carries its own blueprint; an autocatalytic set has no single replicator, only mutual catalysis across the network."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Autocatalytic set is the network form described by Autocatalytic Closure Can Sustain an Organized Network and a bridge from Positive Feedback Can Lock In Contingent Advantages to the origin of organized chemistry.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "coevolution",
+      "name": "Coevolution",
+      "path": "concepts/Coevolution.md",
+      "note_sha256": "48eca424e77838f1f31422b9d96733f2611bbd73d81f7f497cd8db89b2438725",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Coevolution: “Coevolution is reciprocal adaptation in which each participant's change alters the selection pressures and opportunities faced by others. Unlike one-way adaptation to a stable environment, coevolution makes the environment partly endogenous to the participants: there is no external referee and no single fixed fitness score, because what counts as effective behavior depends on the current behaviors, resources, and histories…”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Coevolution turns adaptation into a dance. An adaptation by one participant changes the pressures and opportunities experienced by others, which alters their future adaptations, and so on; the fitness landscape itself deforms with every step. This relational process can produce arms races of escalating offense and defense, but also, through repeated encounter and reciprocal dependence, can make cooperation an adaptive…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-backed examples include Fitness as a dancing landscape; Arms races, symbiosis, and the ratchet of cooperation, bound to Chapter 5, on coevolution and relational fitness; Chapter 7, on arms races and the origin of cooperation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Niche: Coevolution is the reciprocal process that continually reshapes the system. A niche is a relational opportunity within the system; coevolution is the moving dance of reciprocal adaptation that creates and destroys niches. Natural Selection: Coevolution makes the environment partly produced by the participants. Classical natural selection often assumes adaptation against a fixed background; coevolution denies that fixed background, making fitness relational and interactive."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Coevolution is the relational logic developed by Coevolution Makes Fitness Relational and extended by Competition Can Generate Conditions for Cooperation; it is what makes fitness in Adaptive Agents Improve Relatively, Not Absolutely a moving target.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "complex-adaptive-system",
+      "name": "Complex Adaptive System",
+      "path": "concepts/Complex Adaptive System.md",
+      "note_sha256": "b1defcc2e583722b3a90ac2d0eef439bf63abce48a700cb64d186764dea3c4b8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Complex Adaptive System: “A complex adaptive system is a system of many interacting agents that changes its behavior or organization in response to experience and to the evolving actions of other agents. Its agents act in parallel, each finds itself in an environment produced by its interactions with the others, and the control of the system is highly dispersed, so coherent behavior must arise from competition and cooperation among the agents…”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “A complex adaptive system works by continually revising and recombining its building blocks as it gains experience, by acting on internal models that anticipate the world, and by filling niches that its own activity creates. Because each agent's environment is produced by the other agents, essentially nothing in that environment is fixed; the system is always unfolding, always in transition, and if it ever reached…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 12 source-backed examples include Economies, embryos, flocks, and brains as one class; Arthur's economy as a path-dependent, evolving system; The institute founded to study complex systems whole; Founding workshops: every topic is agents in interaction, bound to Prologue, on visions of the whole; Chapter 1, on the living economy; Chapter 2, on the institute and complex systems; Chapter 2, on agents and emergence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Emergence: A complex adaptive system is the whole organized, self-modifying entity. Emergence is the appearance of a collective property from interaction; a complex adaptive system may produce emergent properties, but emergence can occur in non-adaptive systems as well. Reductionism: A complex adaptive system is the object whose organization must be reconstructed, not merely decomposed. Reductionism is an explanatory strategy of decomposition; it analyzes constituents but, by itself, cannot reconstruct the adaptive organization that makes the system a…"
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Complex Adaptive System is the book's root object, named in Complexity Studies Adaptive Order From Interaction and given its seven properties by Adaptation Revises the Building Blocks of Behavior; every other concept clarifies one facet of how such systems organize, change, and resist reduction.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "computational-experiment",
+      "name": "Computational Experiment",
+      "path": "concepts/Computational Experiment.md",
+      "note_sha256": "1fe3315a74d30bc708c74b541da7180ac1908a8731ff0907a4b386e74106e13a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Computational Experiment: “A computational experiment is a model-based inquiry that specifies rules and conditions, runs their interaction, and interprets the resulting behavior. Unlike an empirical observation, it establishes what follows from stated assumptions, not what nature must do; unlike a theorem, it yields behavior available for inspection rather than proof. It allows researchers to examine multi-agent dynamics that are too rich to solve…”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “A computational experiment makes assumptions operational, lets them interact through time, and produces behavior that can be inspected and compared. Building the case can reveal hidden dependencies that verbal description leaves vague, and it can structure debate by forcing vague claims into specified components, update rules, and observable outcomes. Its result is conditional possibility, not empirical confirmation:…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 7 source-backed examples include Classifier systems and genetic algorithms; Cellular automata on the Sun workstations; An Apple II artificial-life lab; Boids and an economy under glass, bound to Chapter 5, on classifier systems as experiments; Chapter 6, on cellular-automata experiments; Chapter 7, on early artificial-life experiments; Chapter 7, on boids and economies under glass."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Empirical Observation: A computational experiment establishes what follows from stated assumptions. Empirical observation establishes what nature does; a simulation shows conditional possibility under its rules, not that the same rules govern the target system. Mathematical Proof: A computational experiment produces behavior to inspect and compare. A proof establishes necessity within an axiomatic system; a simulation establishes possibility and is only as trustworthy as its explicitness about assumptions."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Computational experiment is the method introduced by Synthesis Tests Organizational Explanations, disciplined by Computation Must Not Smuggle In Its Conclusion and bounded by A Simulation Establishes Conditional Possibility, Not Proof of Reality.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "edge-of-chaos",
+      "name": "Edge of Chaos",
+      "path": "concepts/Edge of Chaos.md",
+      "note_sha256": "6eb4027195239604fe0017782e36fdb62510611e9d2c4dc2a1d03ca9b366e53a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Edge of Chaos: “The edge of chaos is a proposed regime between rigid order and uncontrolled turbulence where a system may retain enough stability to persist and enough flexibility to generate novelty. At this balance point the components of a system never quite lock into place, and yet never quite dissolve into turbulence, so the system can be spontaneous, adaptive, and alive. Unlike a settled universal law, it is a hypothesis and research…”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “The edge-of-chaos thesis organizes the search for conditions supportive of lifelike behavior. Too much constraint prevents new configurations from propagating; too much instability destroys the correlations needed to retain organization. The useful question is not whether a system is ordered or chaotic in the abstract, but which regime supports the capacities under study, and the proposal is that the most adaptive, novel…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 4 source-backed examples include The balance point where life lives; Order near the transition in genetic nets; Langton's cellular-automata phase transition; The economy at the edge, bound to Prologue, on the edge of chaos; Chapter 3, on order and chaos in networks; Chapter 6, on the edge-of-chaos phase transition; Chapter 9, on the economy at the edge of chaos."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Chaos: The edge of chaos combines ongoing change with persistent organization. Chaos is pure sensitivity and practical unpredictability without self-maintaining structure; the edge is the regime adjacent to chaos that retains organization. Complex Adaptive System: The edge of chaos is a proposed regime or condition. A complex adaptive system is the whole entity; the edge of chaos is a hypothesis about the regime in which such systems do their best work, not the system itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Edge of chaos is the proposed condition introduced by Adaptive Order May Depend on a Balance of Rigidity and Turbulence, bounded by Chaos and Complexity Are Different Explanatory Problems, and given transition logic by Thresholds Can Reorganize a System's Behavior.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "emergence",
+      "name": "Emergence",
+      "path": "concepts/Emergence.md",
+      "note_sha256": "669281c9a8995838d4a23bb8e144ebdc42ce57ae31b117af6cad75cb214a44b4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Emergence: “Emergence is the appearance of a collective pattern, capacity, or regularity from interactions among components when that result is not a property of any component in isolation. It is not a claim of magic or lawlessness; it concerns the scale at which a useful explanation is organized, showing why system-level description can be necessary without rejecting the constituent-level laws that the parts obey.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Emergence operates because, as Anderson argued, the ability to reduce everything to fundamental laws does not imply the ability to start from those laws and reconstruct the whole. At each level of complexity new properties appear, new laws and concepts are needed, and the whole acquires behaviors, such as liquidity, life, or flocking, that no component possesses alone. Repeated local interaction, not a central blueprint,…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 8 source-backed examples include Spontaneous self-organization across nature; Anderson's More Is Different; Order for free in random networks; Holland on emergence intertwined with adaptation, bound to Prologue, on self-organization and adaptation; Chapter 2, on more is different; Chapter 3, on order emerging without selection; Chapter 5, on emergence and adaptation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Complex Adaptive System: Emergence names the appearance of collective properties from interaction. A complex adaptive system is the whole self-modifying entity; emergence is one phenomenon such systems exhibit, and emergence can also occur in systems that do not adapt. Reductionism: Emergence holds that collective properties require collective-level explanation. Reductionism holds that knowledge of constituents suffices; emergence denies this sufficiency without denying the value of component analysis."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Emergence is the system-level phenomenon introduced by Emergent Properties Belong to Organized Wholes and given a constructive route by Local Rules Can Generate Global Form; it is what makes Reduction Explains Constraints but Not Every Organized Outcome a genuine limit rather than a slogan.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "internal-model",
+      "name": "Internal Model",
+      "path": "concepts/Internal Model.md",
+      "note_sha256": "cccdf6019ad6b3440cadc09d86fbf2b428bc99fefa249281eaa37693772ff044",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Internal Model: “An internal model is a rule, expectation, representation, or learned structure that guides an agent's behavior in relation to anticipated conditions. Unlike a complete description of the world, an internal model is partial, revisable, and action-guiding; it can be explicit, like a business plan, or implicit, like the enzyme system of a bacterium or the standard operating procedures of a firm.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “An internal model selects behavior in anticipated conditions, the behavior changes the shared environment, and later feedback revises the model. Because the model affects what the agent does, anticipated futures help bring about, defer, or transform the conditions anticipated: prediction in an adaptive system cannot be cleanly separated from the action the prediction induces. Models are building blocks of behavior, tested,…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-backed examples include From bacteria to corporations; GTYPE, PTYPE, and model-based behavior, bound to Chapter 5, on internal models everywhere; Chapter 7, on generalized genotype and phenotype."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Computational Experiment: An internal model lives inside the agent and helps change the system it describes. A computational experiment is an external scientific model run by a researcher; an internal model is part of the system it helps to change, not an outside description of it. Prediction: An internal model is the action-guiding structure that makes anticipation consequential. Prediction in the ordinary sense is a passive forecast; an internal model is partial, revisable, and embedded in behavior, so it acts on the future as well as foreseeing it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Internal model is the action-guiding mechanism identified by Internal Models Make Expectations Causal and the substrate Computation Must Not Smuggle In Its Conclusion warns modelers not to confuse with genuine emergence.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "niche",
+      "name": "Niche",
+      "path": "concepts/Niche.md",
+      "note_sha256": "d1042945bf9226cded12b031975b2699bc76ee9736701b545582e5fff339ef7b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Niche: “A niche is a role or opportunity within a system that an agent can exploit given its capabilities, relations, and environment. Unlike a fixed market slot or a pre-existing optimal position, a niche is relational: it is created, transformed, or eliminated by the system's own activity, so that filling one niche opens further niches for parasites, predators, prey, symbionts, or new specialists.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Niches make adaptation open-ended. Because filling a niche changes the resources, relationships, and problems of the system, it creates new viable roles for other agents and later versions of the agent itself. A complex adaptive system therefore need not converge on a final configuration: its own successful activity continually changes the opportunity set, which is why such systems are characterized by perpetual novelty…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-backed examples include Filling a niche opens more niches; Echo's resource niches and trade tags, bound to Chapter 5, on niches and perpetual novelty; Chapter 7, on Echo and niches."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Coevolution: A niche is the relational opportunity an agent can exploit. Coevolution is the reciprocal process that continually reshapes niches; a niche is a position, coevolution is the dance that moves it. Optimum: A niche is a relational, shifting opportunity. An optimum is a fixed best position on a static landscape; niches are created and destroyed by the system, so there is no fixed optimum to find."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Niche is the concept developed by Niches Create Perpetual Novelty and the relational opportunity that Coevolution Makes Fitness Relational continually reshapes.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "nonlinearity",
+      "name": "Nonlinearity",
+      "path": "concepts/Nonlinearity.md",
+      "note_sha256": "7259e864ab6d84e86f7425cc918135caf5adf7d63c637087d875f9061e6f7847",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Nonlinearity: “Nonlinearity is a relation in which effects are not simply proportional to causes, so combinations, thresholds, and feedback can amplify or transform change. In a nonlinear relation the output is not a scaled copy of the input, cause and effect occur in loops rather than a one-way chain, and small differences can be amplified, damped, or redirected until the later state of a system depends on its particular history.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Nonlinearity undermines linear intuition and the equilibrium default. Because an outcome changes the inputs for subsequent action, static balance is often an inadequate picture, and standard tools built for unchanging particles in a fixed environment, such as calculus and linear analysis, fail. It makes path dependence, abrupt transitions, and multiple possible outcomes intelligible, and it is the reason a system can be…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 8 source-backed examples include Order and chaos in special balance; Increasing returns as nonlinearity; The economy as a nonlinear, path-dependent system; Densely wired networks go chaotic, bound to Prologue, on the edge of chaos; Chapter 1, on increasing returns and lock-in; Chapter 1, on observing the living economy; Chapter 3, on sparse versus dense networks."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Positive Feedback: Nonlinearity is the general shape of a relation in which output is not proportional to input. Positive feedback is one specific nonlinear loop that amplifies deviation; nonlinearity also includes damping, thresholds, and non-monotonic curves that are not amplifying loops. Complexity: Nonlinearity is a property of a relation or model. Complexity is a property of an organized adaptive whole; a nonlinear relation need not produce adaptive organization, and complexity can involve much more than nonlinearity alone."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Nonlinearity is the dynamic mechanism identified by Nonlinear Feedback Makes History Matter, the amplifier in Positive Feedback Can Lock In Contingent Advantages, and the reason Simple Rules Can Produce Intricate Dynamics surprises us.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "path-dependence",
+      "name": "Path Dependence",
+      "path": "concepts/Path Dependence.md",
+      "note_sha256": "64ac308eac8d5e218c2fa482d737ce1613a986eae2b22d044ebdff31939cd7d8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Path Dependence: “Path dependence is the dependence of later possibilities on the sequence of earlier events, especially when feedback makes an initially small advantage self-reinforcing. Once investment, learning, and expectations accumulate around a trajectory, later choices are made from a changed landscape rather than the original menu of options, so the explanation of an outcome lies in the history that made it increasingly likely, not…”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Path dependence redirects explanation from equilibrium to history. Earlier actions build complements, expectations, and constraints that make reversal costly or invisible, so to explain an outcome one traces the sequence of self-reinforcing steps rather than treating the result as inevitable. History constrains but does not fully determine: shocks, reinterpretation, and changed costs can reopen possibilities.”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-backed examples include QWERTY and lock-in; Self-reinforcing mechanisms in economics, bound to Chapter 1, on lock-in and historical accident; Chapter 4, on path dependence and multiple equilibria."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Positive Feedback: Path dependence describes the trajectory-level result, the narrowed menu of futures. Positive feedback is the local amplifying loop that drives the narrowing; path dependence is the historical consequence, not the mechanism itself. Equilibrium: Path dependence makes the sequence of events explanatory. Equilibrium explanation treats the outcome as the unique balance of timeless forces; path dependence denies that the present can be understood without the route taken to it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Path dependence is the historical consequence stated by Path Dependence Narrows Later Possibilities and the trajectory-level reading of Nonlinear Feedback Makes History Matter; it is what makes Arthur's economics irreducibly historical.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "positive-feedback",
+      "name": "Positive Feedback",
+      "path": "concepts/Positive Feedback.md",
+      "note_sha256": "e14bde78ad6152c018251e8333c58429ca1f97828f1412dfda52aa9667bfb55a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Positive Feedback: “Positive feedback is a recursive process in which an outcome reinforces the conditions that produced it. Unlike negative feedback, which counteracts deviation, positive feedback amplifies deviation: each additional adoption, investment, or learned expectation increases the benefit or visibility of further adoption, recursively enlarging an early lead and turning contingencies into commitments.”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Positive feedback drives increasing returns. As more agents adopt an option, the option becomes more attractive to later adopters through network effects, learning, complementary investment, and compatibility, so a dominant outcome can emerge that an isolated comparison at the start would not have selected. The mechanism is nonlinear and historical, producing lock-in that can be broken only by changing costs, standards,…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 3 source-backed examples include Them that has gets; Autocatalysis as mutual positive feedback; Self-reinforcing mechanisms in economics, bound to Chapter 1, on increasing returns; Chapter 3, on autocatalytic closure; Chapter 4, on self-reinforcing mechanisms."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Negative Feedback: Positive feedback amplifies deviation and reinforces the conditions that produced it. Negative feedback counteracts deviation and seeks a goal; the two often coexist, and behavior shifts as dominance passes between them. Path Dependence: Positive feedback is the local amplifying loop that drives a process. Path dependence is the trajectory-level result, the narrowed menu of later possibilities; the loop is the mechanism, path dependence the consequence."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Positive feedback is the amplifying loop specified by Positive Feedback Can Lock In Contingent Advantages and the mechanism behind Path Dependence Narrows Later Possibilities and Autocatalytic Closure Can Sustain an Organized Network.”"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reductionism",
+      "name": "Reductionism",
+      "path": "concepts/Reductionism.md",
+      "note_sha256": "eaffa86235452b732877870906c0f61aaf24ea8f097410f5a7882f2cee179969",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained, source-shaped definition of Reductionism: “Reductionism is an explanatory strategy that analyzes a phenomenon by decomposing it into simpler constituents and laws. It is philosophically correct in the sense of believing the universe is governed by natural law, and it remains indispensable for explaining constraints. But unlike multi-level explanation, reductionism risks treating knowledge of the components as sufficient for reconstructing collective organization,…”"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept’s mechanism in the book’s model: “Reductionism explains the parts and the constraints they obey, but the ability to reduce everything to fundamental laws does not imply the ability to start from those laws and reconstruct the universe. At each level of complexity, new relations, scale-dependent properties, and feedback loops appear that are not recovered merely by listing component properties, so explanatory adequacy often requires moving back and forth…”"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 7 source-backed examples include Neoclassical economics as reductionist clockwork; Reversing the tide of reductionism; Anderson's guerrilla war on reductionism; Life as organization, not matter, bound to Chapter 1, on the unreality of equilibrium economics; Chapter 2, on reversing reductionism; Chapter 2, on More Is Different; Chapter 7, on inverting reductionist biology."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions against its nearest neighbors. Emergence: Reductionism explains constituents and the constraints they impose. Emergence holds that collective properties require collective-level concepts; reductionism as a complete strategy is what emergence is a limit on. Complexity: Reductionism is the method complexity seeks to complement, not abolish. Complexity insists on multi-level, interaction-based explanation; reductionism alone treats component knowledge as sufficient, which complexity denies."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The book-specific role is explicit: “Reductionism is the central methodological contrast stated by Reduction Explains Constraints but Not Every Organized Outcome and the program Complexity Began as a Challenge to Static and Fragmented Pictures was founded to rebalance.”"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "A New Science Needs Conditions for Cross-Field Exchange",
+      "path": "threads/A New Science Needs Conditions for Cross-Field Exchange.md",
+      "note_sha256": "fa61253079f01fb4390c791536e366ffb0a1c5eb76c34b807848155e4809ae9f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What kind of community does a science that spans physics, biology, economics, and computation require in order to exist?” with the scoped claim “Complexity research developed through communities designed to bring heterogeneous methods and problems into sustained contact rather than leaving each discipline to work in isolation, because workshops, shared problems, extended visits, and open debate create occasions for methods and metaphors to be criticized, translated, or recombined.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Cowan's vision of a unified science”, mechanism “Workshops create translation occasions”, inference “Inquiry's organization shapes its questions”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The founding workshops and their convergence (Chapter 2, on the founding workshops)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Interdisciplinary proximity does not automatically produce a common method or valid synthesis; without rigor and shared standards, the same proximity can yield unconstrained analogy or fragmentation.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because a new science needs conditions for cross-field exchange, the institutional design of inquiry matters as much as its ideas, and complexity research lives or dies by the community that hosts it.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Complexity Began as a Challenge to Static and Fragmented Pictures: This branch states the intellectual motivation for the cross-field community. elaboration → Explicit Models Make Assumptions Discussable: This branch identifies a shared research practice within the community. elaboration → Rigor and Synthesis Must Reinforce Each Other: This branch sets the quality condition the community must meet."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "A Simulation Establishes Conditional Possibility, Not Proof of Reality",
+      "path": "threads/A Simulation Establishes Conditional Possibility, Not Proof of Reality.md",
+      "note_sha256": "bb581b27dce710c09c5c111197bee5bb968b3bf02f20f77c635cdaaf4a777d47",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "Unit 017 supports abstract modeling and demonstrations of machine self-reproduction, but it does not establish the note’s general same-pattern/different-mechanism claim about what every simulation proves about a target system."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The moves about excluded causes, sensitivity analysis, observation, and rival explanations are sound general model criticism, but those steps are not developed in the note’s declared unit-017 source."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Langton anchor attributes an insistence that abstraction loses biological, environmental, and historical detail; the bound Artificial Life unit contains the abstraction program and existence demonstrations, but not that attributed caution."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Constructive demonstration remains valuable when its scope is stated honestly; conditional possibility is a genuine epistemic contribution, not a failure, so long as it is not overclaimed.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "Requiring observation and rival explanations is a useful methodological consequence, but it remains generic because the note does not derive it from Langton’s unit-017 argument or a correctly bound source passage."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Reduction Explains Constraints but Not Every Organized Outcome: This branch applies the parent's methodological limit to computational demonstrations. qualification → Artificial Life Abstracts Organization From Material Substrate: This branch bounds the claim that an artificial organism is alive in every relevant sense. elaboration → Computation Must Not Smuggle In Its Conclusion: This branch names the discipline required to keep a simulation from overclaiming."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Adaptation Revises the Building Blocks of Behavior",
+      "path": "threads/Adaptation Revises the Building Blocks of Behavior.md",
+      "note_sha256": "4c2aa3e3d164ae1f8fd441729a70f6a496a47f92714cdc4f4adcc3d42763caca",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How do complex systems change their behavior over time, and what do learning, evolution, and organizational change share at the deepest level?” with the scoped claim “Complex adaptive systems change by revising, recombining, selecting, and reorganizing the elements from which their behavior is built, so experience differentiates more useful from less useful arrangements while recombination supplies alternatives to test.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Seven properties of complex adaptive systems”, mechanism “Variation, retention, and recombination”, implication “Perpetual novelty, never equilibrium”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Holland's economy-as-adaptive-process lecture (Chapter 5, on the global economy as an adaptive process)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “The analogy between learning, evolution, and organizational change does not erase differences in speed, agency, inheritance, or evaluation across domains; adaptation takes materially different forms in a bacterium, a firm, and a species.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because adaptation revises the building blocks of behavior, complex systems can improve in a changing world without any external designer, which is why decentralized systems can match or outperform centrally planned ones.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Internal Models Make Expectations Causal: This branch identifies an action-guiding mechanism within adaptation. elaboration → Niches Create Perpetual Novelty: This branch explains why adaptation remains open-ended. qualification → Adaptive Agents Improve Relatively, Not Absolutely: This branch qualifies the goal of adaptation as relative, not absolute. elaboration → Evolution and Learning Use Variation, Selection, and Recombination: This branch introduces the family of mechanisms by which adaptation proceeds."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Adaptive Agents Improve Relatively, Not Absolutely",
+      "path": "threads/Adaptive Agents Improve Relatively, Not Absolutely.md",
+      "note_sha256": "7047e88ef9831fe5dcfff8b72489253d17855793b16aba770c41b9723b3dee24",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Against what standard do agents in a complex system improve, if the landscape itself keeps moving?” with the scoped claim “In a changing web of interactions, agents typically adapt relative to one another and their current conditions rather than optimize against a fixed, fully knowable landscape, because every successful adaptation changes the environment, incentives, or competition facing other agents and later versions of itself.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—premise “An immense space of possibilities”, implication “Stationary-optimization models miss the difficulty”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Chess as an open system (Chapter 5, on chess and open systems)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Optimization may remain useful within a bounded task or short time frame; the claim limits, rather than abolishes, the idea of optimization as the model of adaptive behavior.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because adaptive agents improve relatively, designs and policies that assume a fixed optimum will misread complex systems, which must instead be steered toward robust viability under an ill-defined, moving future.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. qualification → Adaptation Revises the Building Blocks of Behavior: This branch qualifies the goal of the parent's adaptive process as relative, not absolute. elaboration → Coevolution Makes Fitness Relational: This branch makes the reciprocal source of that relative motion explicit."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Adaptive Order May Depend on a Balance of Rigidity and Turbulence",
+      "path": "threads/Adaptive Order May Depend on a Balance of Rigidity and Turbulence.md",
+      "note_sha256": "90e018fea2c68a647b20a3cec78bcab554cd80a93b876ab80829e4e3f8aa82cd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Under what conditions can a system be both stable enough to persist and flexible enough to generate novelty, and is there a characteristic regime for adaptive order?” with the scoped claim “Systems may be most capable of persistent novelty when they avoid both frozen order and uncontrolled dynamics, operating near a critical regime often called the edge of chaos, because too much constraint prevents new configurations from propagating while too much instability destroys the correlations needed to retain organization.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Langton's phase-transition experiments”, mechanism “Two failure modes bracket the regime”, inference “Lifelike computation lives near the transition”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Cellular automata at the critical parameter (Chapter 6, on cellular automata across the phase transition)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “The edge-of-chaos thesis is a research hypothesis whose generality varies by model and application; it is a research orientation, not a settled universal law.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because adaptive order may depend on a balance of rigidity and turbulence, the design and understanding of adaptive systems should attend to the regime they inhabit, steering toward the critical boundary where persistence and novelty coexist.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Simple Rules Can Produce Intricate Dynamics: This branch provides a computational lesson behind the proposed balance. elaboration → Chaos and Complexity Are Different Explanatory Problems: This branch draws a boundary around the proposal. elaboration → Thresholds Can Reorganize a System's Behavior: This branch explains the transition logic within the proposed regime."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Artificial Life Abstracts Organization From Material Substrate",
+      "path": "threads/Artificial Life Abstracts Organization From Material Substrate.md",
+      "note_sha256": "67daed398d44c4e5726418a6339ef0f772ed6299b667c6cd1345e57140fda7b6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What is life, and how much of it is a matter of organization rather than of the particular carbon chemistry we happen to be made of?” with the scoped claim “Artificial-life research asks which properties associated with living systems depend on a particular chemistry and which depend on the organization and dynamics of interacting processes, so a constructed medium implements reproduction, interaction, adaptation, or development under alternative rules and materials.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Capture evolution in an abstract medium”, inference “Biological and cultural evolution as one process”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Langton's Apple II organisms and the demand for closure (Chapter 7, on early artificial-life experiments)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Abstraction gains experimental control while risking the loss of biological, environmental, and historical detail, so artificial life complements rather than replaces carbon-based biology.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because artificial life abstracts organization from material substrate, the study of life can proceed by synthesis across possible media, expanding biology from a single instance to a space of possible organizations.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Synthesis Tests Organizational Explanations: This branch applies the parent's synthetic method to the question of life. qualification → A Simulation Establishes Conditional Possibility, Not Proof of Reality: This branch bounds the claim that an artificial organism is alive."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Autocatalytic Closure Can Sustain an Organized Network",
+      "path": "threads/Autocatalytic Closure Can Sustain an Organized Network.md",
+      "note_sha256": "05596ae2b7b45f6229c3ec14efd964853d6209fc4a0bfd32e2f594d5ba3574fb",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How could organized, self-sustaining chemistry arise without a single replicator or a central plan?” with the scoped claim “A network becomes collectively self-supporting when its processes help produce the inputs or catalysts required for other processes in the same network, because mutual catalysis creates a reinforcing loop in which the presence of one process increases the production of another needed process.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Mutual catalysis closes the loop”, inference “Structured interaction, not random assembly”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Kauffman's and Holland's spontaneous emergence models (Chapter 3, on spontaneous emergence)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “A conceptual or computational autocatalytic network does not by itself establish the historical path by which life arose; it establishes a possibility, not the actual route.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because autocatalytic closure can sustain an organized network, the origin of life and of organized chemistry need not await a single improbable replicator; organization can arise through the collective closure of a mutually catalytic web.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Positive Feedback connection explains mutual amplification, but the asserted prerequisite relation to Evolution and Learning Use Variation, Selection, and Recombination never shows how autocatalytic closure depends on variation, selection, or recombination."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Bottom-Up Design Can Be More Adaptable Than Exhaustive Control",
+      "path": "threads/Bottom-Up Design Can Be More Adaptable Than Exhaustive Control.md",
+      "note_sha256": "2daf5a5acd36cad81bd2019df04d15be318b787b5d6f0befe294edd35ea55a3e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How should organized systems be designed so they can cope with conditions their designers did not anticipate?” with the scoped claim “Systems built from local interaction rules can respond fluidly to novel combinations of conditions because no central script must enumerate every possible global situation, so robust behavior may come from constrained local autonomy rather than increasingly detailed centralized instructions.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Local autonomy lets organization re-form”, inference “Top-down is touchy and fragile”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Flocks, plants, and the failure of top-down (Chapter 8, on boids and graphical plants)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Local rules can also yield failure, instability, or harmful outcomes; decentralization is not a general guarantee, and the quality of the rules still matters.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because bottom-up design can be more adaptable than exhaustive control, the design ethos of complexity favors constrained local autonomy over centralized scripting, with implications for software, organizations, and policy.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Synthesis Tests Organizational Explanations: This branch shows a design implication of the parent's synthetic method. prerequisite → Self-Organization Needs No Central Director: This branch relies on the distributed coordination mechanism the parent describes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Chaos and Complexity Are Different Explanatory Problems",
+      "path": "threads/Chaos and Complexity Are Different Explanatory Problems.md",
+      "note_sha256": "2f8cb4d685f3e770b377336545e6d722c55b1f2da4b33df1c92479418048d16d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Is complexity just chaos by another name, or does it pose a distinct explanatory problem?” with the scoped claim “Chaotic dynamics explain how deterministic systems become highly sensitive and practically unpredictable, while complexity asks how interacting systems also acquire coherent, adaptive organization, so invoking chaos is not enough to explain a cell, market, ecosystem, or mind as an organized system.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—premise “Sensitivity without organization”, inference “Complexity includes organization and adaptation”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The prologue's distinction (Prologue, on chaos versus complexity)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Chaotic processes may participate in complex systems and can be relevant to their dynamics, so the distinction is between explanatory targets, not a claim that the two never interact.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because chaos and complexity are different explanatory problems, importing chaos theory alone cannot explain organized adaptive systems; complexity must add the study of emergence, adaptation, and self-maintenance.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. qualification → Adaptive Order May Depend on a Balance of Rigidity and Turbulence: This branch draws a boundary around the parent's proposed regime. counterpoint → Simple Rules Can Produce Intricate Dynamics: This branch marks where intricate dynamics are chaos rather than adaptive complexity."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Coevolution Makes Fitness Relational",
+      "path": "threads/Coevolution Makes Fitness Relational.md",
+      "note_sha256": "9ec53ebc009b33f8bb25100250a9675513270d54e3273200c40eab01f3e40ec2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “If every participant is adapting at once, what does it mean to be fit, and can fitness be assigned to an agent in isolation?” with the scoped claim “What counts as effective behavior depends on the current behaviors, resources, and histories of other participants, so no single fixed score can fully capture fitness across changing contexts, because an adaptation by one participant changes the pressures and opportunities experienced by others.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Fitness is a relation, not a number”, implication “Identify the interaction field”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Cheetahs, gazelles, bees, and flowers (Chapter 7, on the dance of coevolution)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Relational fitness does not prevent local comparisons under explicitly defined environmental conditions; within a bounded context, fitter and less-fit can still be ranked.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because coevolution makes fitness relational, models that assign fixed abilities to isolated agents will mislead, and explanation must locate agents within the interaction field that jointly produces their fortunes.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Evolution and Learning Use Variation, Selection, and Recombination: This branch places adaptive success in the interactive context within which the parent's mechanisms operate. elaboration → Adaptive Agents Improve Relatively, Not Absolutely: This branch sharpens the relative-improvement claim that coevolution keeps in motion. elaboration → Competition Can Generate Conditions for Cooperation: This branch extends the relational logic to cooperation as a possible outcome."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Competition Can Generate Conditions for Cooperation",
+      "path": "threads/Competition Can Generate Conditions for Cooperation.md",
+      "note_sha256": "622f814e9cb7d1cf9afc501a942b5c3e7a696d79f5379533ab97efe7d62a1181",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “In a world of self-interested, coevolving agents, how could cooperation ever arise and persist?” with the scoped claim “Repeated interaction and reciprocal dependence can make cooperation an adaptive pattern even in systems where participants also compete for resources and survival, because the payoff to immediate defection changes when future encounters, reputation, complementarity, or mutual vulnerability alter the interaction.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “TIT FOR TAT and the ratchet of cooperation”, implication “Competition and cooperation are interacting strategies”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Lichens, ant-acacias, and live-and-let-live in the trenches (Chapter 7, on cooperation in nature and war)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Cooperation can be fragile and is not guaranteed by complexity alone; it depends on the frequency of encounter, the shadow of the future, and the cost of being exploited.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because competition can generate the conditions for cooperation, self-interest need not produce a war of all against all, and institutions that lengthen the shadow of the future can make cooperative outcomes stable.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Coevolution Makes Fitness Relational: This branch extends the relational logic of the parent to a striking possible outcome. prerequisite → Evolution and Learning Use Variation, Selection, and Recombination: This branch relies on the variation-and-selection logic that lets cooperative strategies spread."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Complexity Began as a Challenge to Static and Fragmented Pictures",
+      "path": "threads/Complexity Began as a Challenge to Static and Fragmented Pictures.md",
+      "note_sha256": "ed96f75493d831178f8193c6736a7298519ebc2728e757f000b089a1a9006411",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What intellectual dissatisfaction brought the complexity community into being in the first place?” with the scoped claim “The historical project united dissatisfaction with equilibrium-only accounts, narrowly separated specialties, and the belief that component analysis alone can reconstruct changing wholes, so a field formed around a recurrent explanatory mismatch before it possessed a final theory.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—premise “Dissatisfaction with equilibrium economics”, inference “A field can form around a mismatch”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Arthur's rebellion against equilibrium (Chapter 1, on the education of a dissident)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Critique of an established method is productive only when paired with tractable alternatives and evidence; a field cannot live on dissent alone.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because complexity began as a challenge to static and fragmented pictures, its founding energy is critical as well as constructive, and its credibility depends on delivering the tractable alternatives the critique promised.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → A New Science Needs Conditions for Cross-Field Exchange: This branch states the intellectual motivation for the parent's cross-field community. elaboration → Reduction Explains Constraints but Not Every Organized Outcome: This branch generalizes the critique into a methodological limit."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Complexity Remains an Unfinished Program",
+      "path": "threads/Complexity Remains an Unfinished Program.md",
+      "note_sha256": "dea86bdcfa195443bcfc4b4ed490420443542a57da7c2a0cb7ad175aa85db433",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How should we regard a science that has striking local successes but no unifying theory, and what epistemic posture does that demand?” with the scoped claim “The search for general principles of emergence, adaptation, and pattern formation remains provisional because promising concepts, simulations, and local successes have not yet become a universal explanatory law, so the responsible use of complexity is disciplined curiosity that builds, compares, revises, and preserves uncertainty about scope.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—premise “Open problems persist”, implication “Disciplined curiosity”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Arrow on a research program, not a finished theory (Chapter 9, on Arrow's assessment)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Incompleteness does not make the program empty; it directs attention to specific questions and methods, so disciplined curiosity is active inquiry, not an excuse for inaction.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because complexity remains an unfinished program, its claims must be held with appropriate uncertainty, its local successes celebrated without overgeneralization, and its concepts revised as evidence accumulates.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Reduction Explains Constraints but Not Every Organized Outcome: This branch sets the epistemic posture for the parent's methodological limit. elaboration → A Simulation Establishes Conditional Possibility, Not Proof of Reality: This branch names one source of the uncertainty the parent's posture demands. elaboration → Cross-Domain Analogies Need a Shared Mechanism: This branch names another source of the uncertainty about scope."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Complexity Studies Adaptive Order From Interaction",
+      "path": "threads/Complexity Studies Adaptive Order From Interaction.md",
+      "note_sha256": "3b0a5781b2183afc991739bcd6e2673a8f3f99a1eb0a984866530d6d65675d48",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How can markets, cells, brains, ecosystems, and societies generate organized, adaptive behavior even though no one is in charge, and what common science could span them all?” with the scoped claim “Complexity research studies how many interacting components can generate organized, changing, and adaptive system-level behavior without a central controller specifying the outcome, because local interactions among agents continually reshape the conditions each agent faces.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The root decoder supplies 4 typed moves—premise “A common pattern across nature and society”, mechanism “Self-organization without a controller”, inference “A shared grammar across disparate problems”, implication “Order and chaos in special balance”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchors—Economies, embryos, flocks, and brains self-organizing (Prologue, on self-organization across domains); The Santa Fe Institute as the nerve center (Prologue, on the Santa Fe Institute)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Shared mechanisms do not license a single model or conclusion across every domain; coevolution, adaptation, and emergence take different forms in cells, markets, and minds, and the common grammar must be earned case by case.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because organized adaptive order can arise without a controller, science must develop multi-level, interaction-based methods, including computer simulation, that can reconstruct collective behavior without reducing it to the components alone.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Emergent Properties Belong to Organized Wholes: This branch introduces the system-level phenomenon, emergence, that gives complexity its distinctive object. elaboration → Nonlinear Feedback Makes History Matter: This branch identifies the dynamic mechanism, nonlinear feedback, that lets local interaction generate global pattern. elaboration → Adaptation Revises the Building Blocks of Behavior: This branch introduces the adaptive process through which complex systems change their own organization over time. elaboration → Synthesis Tests Organizational Explanations: This branch…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Computation Must Not Smuggle In Its Conclusion",
+      "path": "threads/Computation Must Not Smuggle In Its Conclusion.md",
+      "note_sha256": "df4eb6f71c897fad8f2b8f149ebcc0e89665fad8438c64e057882285a622f112",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “When is a simulation actually telling us something we did not already build into it?” with the scoped claim “A simulation is informative only when its generated behavior can be distinguished from assumptions, constraints, objectives, and desired patterns already encoded by its designer, because rules, initial conditions, scoring systems, and excluded interactions determine what a computational experiment can produce and what its output means.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Rules determine what can emerge”, implication “Vary assumptions and test novel conditions”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The boid that bumped the pole (Chapter 7, on testing whether boid behavior is emergent)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “All models simplify; the issue is not whether simplification occurs but whether it is explicit, appropriate, and robust to challenge, so the standard is honesty about assumptions, not their elimination.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because computation can smuggle in its conclusion, simulation results must be read with disciplined skepticism, varying assumptions and connecting to observation before they are taken as genuine discovery.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The links to Synthesis Tests Organizational Explanations and Local Rules Can Generate Global Form are functional, but the counterpoint to Internal Models Make Expectations Causal conflates agents’ action-guiding internal models with assumptions installed by a simulation designer."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Counteracting Feedback Can Stabilize a Pattern",
+      "path": "threads/Counteracting Feedback Can Stabilize a Pattern.md",
+      "note_sha256": "97ef105842a6cb4526e4e61f320bfa13ba5b5f3c3a46b4b1e9a522d42d6747ae",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “If positive feedback amplifies and destabilizes, what keeps complex systems organized and resistant to disturbance?” with the scoped claim “Negative feedback limits deviation by generating responses that oppose a change, allowing a system to remain organized despite disturbance, because stability is an achievement of interaction and constraint rather than evidence that the system lacks dynamics.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Deviation triggers compensation”, inference “Stability is an active achievement”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Two-input networks that pull themselves into order (Chapter 3, on convergence in two-input networks)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Stabilizing loops can become brittle when the environment shifts beyond the range they can absorb, so counteracting feedback is a source of robustness within a range, not a guarantee against all shocks.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because counteracting feedback can stabilize a pattern, organized systems can persist through disturbance, but their stability is conditional and can fail abruptly when perturbations exceed what the loops can absorb.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Nonlinear Feedback Makes History Matter: This branch contrasts with amplification within the parent's general dynamic. elaboration → Thresholds Can Reorganize a System's Behavior: This branch explains what happens when stabilizing feedback is overwhelmed at a threshold."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Cross-Domain Analogies Need a Shared Mechanism",
+      "path": "threads/Cross-Domain Analogies Need a Shared Mechanism.md",
+      "note_sha256": "20257204cbf88d3a0887e2296efdc2cd7a2ad07ef2c2f03cb400cbe28c51fef3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "Arthur says science works mainly by metaphor and distinguishes appropriate from inappropriate policy metaphors, but unit 022 does not state that an analogy is scientifically useful only when a shared mechanism is specified and examined."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The claims about matching agents, time scales, constraints, feedbacks, and testing limits are plausible methodological rules, yet they are not reconstructed from Arthur’s Newtonian-versus-complex metaphor discussion in unit 022."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Arthur anchor supports the power and risk of metaphor, but its explanation silently upgrades “appropriate metaphor” into a shared-mechanism criterion that the cited passage does not provide."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Analogies can be productive early in inquiry even before a full formal translation is available, so the demand for a shared mechanism should not straitjacket the opening phase of a research program.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The instruction to specify and test cross-domain correspondences is concrete, but it repeats an under-grounded criterion rather than drawing the source’s stated consequence: studying enough systems to build a more precise vocabulary of patterns."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Rigor and Synthesis link is relevant, but the parent relation to Reductionism is only asserted, and inline aliases equate Nonlinearity with “mechanism” and Complex Adaptive System with “unconstrained” holism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Emergent Properties Belong to Organized Wholes",
+      "path": "threads/Emergent Properties Belong to Organized Wholes.md",
+      "note_sha256": "a69c8fda475ff3a6c8debbaf943723ba1c5af52db251e66aa6e3f8665a307efd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How can a collection acquire properties, like liquidity or life, that none of its parts possesses, and what does that imply about where explanation must live?” with the scoped claim “A collection can acquire a property or pattern that none of its components possesses alone when interaction organizes the collection at a new scale, so explanations may need variables at the collective level even when all components obey known lower-level laws.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Reduction does not reconstruct”, mechanism “New properties at each level”, inference “A hierarchy of concepts”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Water, weather, life, and mind (Chapter 2, on emergent properties and behaviors)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “An emergent description must still connect to observable organization and interactions; it is not license for vague holism, and higher-level concepts should be constrained by lower-level evidence rather than detached from it.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because emergent properties belong to organized wholes, the science of complexity must build multi-level explanations and cannot expect to reconstruct collective behavior from component laws alone.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Local Rules Can Generate Global Form: This branch shows a constructive route by which emergent global form can arise from local rules. elaboration → Self-Organization Needs No Central Director: This branch identifies the coordination mechanism behind emergent organization. elaboration → New Scales Require New Explanatory Concepts: This branch draws out the methodological implication that new scales demand new concepts."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Evolution and Learning Use Variation, Selection, and Recombination",
+      "path": "threads/Evolution and Learning Use Variation, Selection, and Recombination.md",
+      "note_sha256": "a8a7dcd772594298ec8528b4e0746d5e0b9d7317111975bf7cf4d69cd1786559",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What family of mechanisms lets evolution, learning, and computation produce adaptive change, and how are they related?” with the scoped claim “Evolutionary and learning processes can generate adaptation by producing alternatives, retaining some consequences, and recombining effective building blocks into new possibilities, so variation explores, feedback differentiates, and retained components participate in later combinations.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Genetic adaptation as the long-term case”, mechanism “Variation, selection, recombination”, inference “Recombination beats exhaustive search”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The genetic algorithm (Chapter 5, on the genetic algorithm)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “The source of variation, the unit of selection, and the meaning of success differ substantially between learning systems and living populations, so the analogy unifies the logic of search without erasing the differences between domains.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because evolution and learning share the logic of variation, selection, and recombination, adaptive computation can borrow across biology, mind, and computation, giving complexity science a common algorithmic core.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Coevolution and cooperation branches extend selection coherently, but Autocatalytic Closure is described only as a network form “relevant” to adaptive organization and is not connected to this note’s variation-selection-recombination mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Explicit Models Make Assumptions Discussable",
+      "path": "threads/Explicit Models Make Assumptions Discussable.md",
+      "note_sha256": "1e0e011279f3f0264f419981333d7225e2f0219ff477f97861551e4df4324e61",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How can researchers from different fields argue productively when their assumptions are buried in verbal accounts?” with the scoped claim “Computer simulations can improve cross-field debate by naming variables, rules, and interactions that otherwise remain implicit in verbal arguments, because a runnable model forces a claim about interaction into specified components, update rules, and observable outcomes.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “A runnable model forces specification”, implication “Shared catalog of parameters”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Cowan's argument for adaptive computation (Chapter 8, on the adaptive computation program)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Formal precision does not substitute for empirical relevance, measurement, or interpretive care; a precise model can still be precisely wrong.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because explicit models make assumptions discussable, computational experimentation can raise the quality of cross-field debate, turning verbal disputes into comparable, revisable claims.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → A New Science Needs Conditions for Cross-Field Exchange: This branch identifies a shared research practice within the parent's community. elaboration → Synthesis Tests Organizational Explanations: This branch rests on the synthetic method that explicit models employ."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Internal Models Make Expectations Causal",
+      "path": "threads/Internal Models Make Expectations Causal.md",
+      "note_sha256": "b9a2b6e53540805063dec4ff45036af7de047fcbb6d0b9b22be5cce85aa5f9c4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How can an agent's expectations shape the very future it anticipates, and what does that imply for prediction?” with the scoped claim “An agent's expectation or learned representation affects its actions, so anticipated futures can help bring about, defer, or transform the conditions anticipated, because a partial model selects behavior, the behavior changes the shared environment, and later feedback revises the model.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Models everywhere, from bacteria to firms”, implication “Prediction and action cannot be separated”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The viceroy butterfly's DNA-encoded model (Chapter 5, on the viceroy and the monarch)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Internal models can be mistaken, incomplete, or mutually incompatible, and when many agents act on incompatible models the aggregate outcome can diverge sharply from any agent's anticipation.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because internal models make expectations causal, prediction in adaptive systems is reflexive, and policy must account for how the predictions of agents reshape the very dynamics the policy is trying to steer.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent link is clear, but the connection to Computation Must Not Smuggle In Its Conclusion treats an agent-level Internal Model as if it were a designer-specified simulation assumption, contradicting the note set’s own internal-versus-external model distinction."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Local Rules Can Generate Global Form",
+      "path": "threads/Local Rules Can Generate Global Form.md",
+      "note_sha256": "83e07e8c6b52aa3008b62b845529be01001f09698de11ae7059331b0805ae3f7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Can coherent global structure arise from rules that refer only to local conditions, and how would we know?” with the scoped claim “Simple rules applied only to nearby conditions can produce coherent large-scale movement, structure, or coordination without containing a global blueprint, because each agent's responses reshape the cues that later agents receive.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Local rules, no global specification”, implication “The challenge of distinguishing emergence from built-in behavior”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Boids splitting around a pillar (Chapter 7, on boids flowing around obstacles)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Whether a model reveals an unanticipated pattern depends on the richness and scope of the rules it starts with; trivial rules can only produce behavior already obvious from inspecting them.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Local-rule generation underwrites the bottom-up design ethos of artificial life and adaptive computation: coherent global behavior can be achieved without a global blueprint, which reshapes how we design and explain organized systems.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Emergent Properties Belong to Organized Wholes: This branch supplies the constructive route that makes the parent's emergent claim concrete. qualification → Computation Must Not Smuggle In Its Conclusion: This branch sets the discipline for telling genuine local-rule emergence from behavior built in by the designer."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "New Scales Require New Explanatory Concepts",
+      "path": "threads/New Scales Require New Explanatory Concepts.md",
+      "note_sha256": "42f45a1c0c8f4f5cc05973b84579ce954ac752143fa9403c493454a68f8e2c68",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does knowing the parts and the laws not automatically let us reconstruct the whole?” with the scoped claim “Knowing the constituents of a system does not automatically yield the concepts needed to describe phase changes, collective behavior, or functions that appear at larger scales, because a change in scale alters the relevant interactions, observables, and regularities.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—premise “Scale changes what is observable”, implication “A hierarchy demands new laws at each level”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Psychology is not applied biology (Chapter 2, on levels and new laws)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Higher-level concepts should be constrained by lower-level evidence, not detached from it; the claim limits reductionism as a complete method, not the value of component analysis.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because new scales require new concepts, complexity science cannot be pure reduction; it must develop multi-level vocabularies and methods that connect levels without collapsing them.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Emergent Properties Belong to Organized Wholes: This branch sets the methodological implication of the parent's emergent claim. elaboration → Reduction Explains Constraints but Not Every Organized Outcome: This branch generalizes the scale argument into the central methodological limit."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Niches Create Perpetual Novelty",
+      "path": "threads/Niches Create Perpetual Novelty.md",
+      "note_sha256": "2a8206134823f8730673f8633e6ec375b2ca541c614e4ce2922bdbbf0bbf3652",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does adaptation in complex systems remain open-ended rather than converging on a final configuration?” with the scoped claim “When agents exploit existing opportunities, their activity can create or reshape further opportunities for competitors, collaborators, and new forms of specialization, because filling one niche changes resources, relationships, and problems, making new roles viable or valuable.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Filling a niche opens more niches”, implication “No optimum, no equilibrium”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Rain forest and economic niches (Chapter 5, on many niches)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Novelty can slow or halt when resources, constraints, or diversity are severely restricted, so perpetual novelty is a tendency of rich, diverse systems, not a guarantee under all conditions.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because niches create perpetual novelty, complex adaptive systems do not converge on a final optimum; they continually generate new roles, which is why diversity and specialization keep increasing in active ecosystems and economies.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Adaptation Revises the Building Blocks of Behavior: This branch explains why the parent's adaptive process remains open-ended. elaboration → Adaptive Agents Improve Relatively, Not Absolutely: This branch sharpens the relative-improvement claim that niches keep in motion."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Nonlinear Feedback Makes History Matter",
+      "path": "threads/Nonlinear Feedback Makes History Matter.md",
+      "note_sha256": "595a2659f157fc8dd0ad4d104026d990f7337795e72eab51983075de500b6ca9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why do complex systems so often depart from equilibrium, and why does their later state depend on the path taken rather than a timeless balance of forces?” with the scoped claim “When interactions are nonlinear and recursive, small differences can be amplified, damped, or redirected until the later state of a system depends on its particular history, because an outcome changes the inputs for subsequent action and cause and effect occur in loops rather than a one-way chain.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Feedback closes the causal loop”, mechanism “Increasing returns drive away from equilibrium”, inference “Equilibrium is the wrong default”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The world is not stable (Chapter 1, on instability and increasing returns)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Nonlinearity can also yield stable patterns; it does not imply continual upheaval, and many nonlinear systems settle into durable regularities.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because nonlinear feedback makes history matter, prediction in complex systems must yield to explanation of mechanisms and paths, and policies must be designed for an evolving, path-dependent world rather than a static equilibrium.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Positive Feedback Can Lock In Contingent Advantages: This branch specifies the amplifying loop within nonlinear feedback. elaboration → Counteracting Feedback Can Stabilize a Pattern: This branch specifies the contrasting stabilizing loop. elaboration → Path Dependence Narrows Later Possibilities: This branch states the historical consequence of nonlinear feedback."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Path Dependence Narrows Later Possibilities",
+      "path": "threads/Path Dependence Narrows Later Possibilities.md",
+      "note_sha256": "4613c57431a7a3bd0bb2c71f04f578e3a1b162e350ec10f70325ccb7deca2f38",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How does the history of a self-reinforcing process constrain what futures remain possible?” with the scoped claim “Once feedback, investment, and learned expectations accumulate around one trajectory, later choices are made from a changed landscape rather than the original menu of options, so earlier actions build complements, expectations, and constraints that make reversal costly or invisible.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Self-reinforcing mechanisms lock the economy in”, implication “Explain outcomes by tracing sequences”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—QWERTY, possible inefficiencies, and the origins of Silicon Valleys (Chapter 4, on lock-in and multiple equilibria)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “History constrains but does not fully determine the future; shocks, reinterpretation, and changed costs or institutions can reopen possibilities and break a lock-in.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because path dependence narrows later possibilities, explanations of social and economic outcomes must be historical, and interventions must aim at the self-reinforcing mechanisms rather than at the symptoms they produce.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Nonlinear Feedback Makes History Matter: This branch states the historical consequence of the parent's nonlinear dynamic. elaboration → Positive Feedback Can Lock In Contingent Advantages: This branch names the local loop that drives the narrowing described here."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Positive Feedback Can Lock In Contingent Advantages",
+      "path": "threads/Positive Feedback Can Lock In Contingent Advantages.md",
+      "note_sha256": "4c3f4dbd9ce78bc0bf545a9e2c61d39ada1f2257298f909eee2a4ee01d908f47",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How does a small early advantage harden into a dominant outcome, and does dominance imply superiority?” with the scoped claim “An early lead can become self-reinforcing when adoption, investment, learning, or compatibility makes the already common option more attractive to later participants, so a dominant outcome need not be the option an isolated comparison would have selected at the start.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Each adoption enlarges the lead”, implication “Dominance is not optimality”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Silicon Valley and VHS versus Beta (Chapter 1, on them that has gets)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Lock-in can be broken by changing costs, standards, technologies, or institutions; it is a strong tendency, not an iron law, and in bulk-commodity industries diminishing returns keep the standard theory intact.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because positive feedback can lock in contingent advantages, market outcomes cannot be equated with optimality, and policy toward high-technology industries must reckon with increasing returns rather than assuming perfect competition.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Nonlinear Feedback Makes History Matter: This branch specifies the amplifying loop within the parent's general dynamic. elaboration → Path Dependence Narrows Later Possibilities: This branch names the trajectory-level result of the amplification described here."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Reduction Explains Constraints but Not Every Organized Outcome",
+      "path": "threads/Reduction Explains Constraints but Not Every Organized Outcome.md",
+      "note_sha256": "391b431b88ece7f2ed05ed777bbe0b250f2b24cde4990e88732a421cda7a4a47",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How far can reduction take us, and where must it be supplemented by other modes of explanation?” with the scoped claim “Analysis of constituents and fundamental laws is indispensable, yet it does not by itself determine the historical organization, adaptive behavior, or new regularities that appear when many components interact, because large collections introduce relations, scale-dependent properties, and feedback loops not recovered merely by listing component properties.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Reduction is philosophically correct”, mechanism “Collections introduce new relations”, inference “Move back and forth between levels”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The rest is chemistry (Chapter 2, on the rest is chemistry)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “The argument rejects reductionism as a complete reconstruction strategy, not natural law or careful analysis; reduction remains indispensable for explaining the constraints within which organized outcomes appear.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because reduction explains constraints but not every organized outcome, complexity science must be multi-level, pairing component analysis with the study of interaction, history, and adaptation.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. application → A Simulation Establishes Conditional Possibility, Not Proof of Reality: This branch applies the methodological limit to computational demonstrations. application → Cross-Domain Analogies Need a Shared Mechanism: This branch guards the transfer of concepts beyond the limit. application → Complexity Remains an Unfinished Program: This branch sets the epistemic posture consistent with the limit."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Rigor and Synthesis Must Reinforce Each Other",
+      "path": "threads/Rigor and Synthesis Must Reinforce Each Other.md",
+      "note_sha256": "badd24059eca4b0253fca8d875289a76e346989386b9e478aa2562456f1af5ed",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How can a cross-disciplinary program pursue bold synthesis without sliding into unconstrained analogy or fragmented routine?” with the scoped claim “A cross-disciplinary program needs both imaginative synthesis and demanding review if it is to avoid becoming either fragmented routine or unconstrained analogy, because shared standards require models and claims to be open to criticism while unusual combinations of fields remain possible.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—premise “Breadth needs a connecting mechanism”, implication “Freedom paired with method”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Reviewed proceedings for the artificial-life workshop (Chapter 8, on rigor in the A-Life papers)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “No single standard of proof fits every kind of complexity question, especially across theory, simulation, and observation, so rigor itself must be plural and context-sensitive.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because rigor and synthesis must reinforce each other, the credibility of complexity science depends on institutions that hold bold cross-field claims to demanding, plural standards of evidence.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The thread-to-thread roles are intelligible, but the reasoning aliases “rigor” to Computational Experiment, “review” to Reductionism, and “cross-disciplinary program” to Complex Adaptive System; those concepts do not denote the linked terms."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Self-Organization Needs No Central Director",
+      "path": "threads/Self-Organization Needs No Central Director.md",
+      "note_sha256": "d9ba5436bb7b39e42310fa63063435fc2f159b5b88a279c0d892d7fdffafcaee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “If no one is in charge, where does the coherence of a brain, an economy, or an embryo come from?” with the scoped claim “Coherent organization can arise through mutual adjustment among distributed agents rather than through a command that dictates the final arrangement, because agents compete, cooperate, and react to conditions jointly produced by their parallel activity.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Dispersed control and mutual adjustment”, inference “No controller does not mean no regularity”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The economy with no one in charge (Chapter 5, on the economy as self-organizing)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Distributed organization can coexist with institutions, laws, and constraints; it is not a claim that all control vanishes, only that the final arrangement is not dictated by a central command.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because coherent organization can arise without a director, attempts to design or govern complex systems can rely on distributed, bottom-up rules rather than exhaustive top-down control.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Emergent Properties Belong to Organized Wholes: This branch identifies the coordination mechanism behind the emergent wholes the parent describes. application → Bottom-Up Design Can Be More Adaptable Than Exhaustive Control: This branch turns distributed self-organization into a design principle."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Simple Rules Can Produce Intricate Dynamics",
+      "path": "threads/Simple Rules Can Produce Intricate Dynamics.md",
+      "note_sha256": "8bf7b31d500f5375640cc55954935cddd315563eaa4aab17f12149175564fd4a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How much of the intricacy we see in nature and computation is already latent in simple rules, and what does that imply for explanation?” with the scoped claim “A system with simple deterministic local rules can generate elaborate patterns and trajectories that are difficult to anticipate from the rules alone, because repeated application multiplies interactions across time, allowing small local changes to propagate through many configurations.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 2 typed moves—mechanism “Complex behavior need not have complex roots”, implication “Elaborate behavior does not prove elaborate rules”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—The Game of Life boiling on the screen (Chapter 6, on the Game of Life)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Simplicity of rules does not guarantee explanatory simplicity, because interpretation and relevant boundary conditions can remain difficult even when the generating rules are trivial.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because simple rules can produce intricate dynamics, the visible complexity of a system is not evidence of complex causes, and discovering the actual rules becomes an empirical and computational task rather than a matter of assuming elaboration.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. prerequisite → Adaptive Order May Depend on a Balance of Rigidity and Turbulence: This branch provides a computational lesson behind the parent's proposed balance. elaboration → Local Rules Can Generate Global Form: This branch gives a constructive instance of simple rules generating form."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Synthesis Tests Organizational Explanations",
+      "path": "threads/Synthesis Tests Organizational Explanations.md",
+      "note_sha256": "7c36a0d2c7cfc7b63091333816fa1f47620e765d6ff4a505e788ea3e76778e4e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How can we test whether a proposed organization is really sufficient to produce the behavior we want to explain?” with the scoped claim “Constructing a system from explicit components and rules can test whether a proposed organization is sufficient to generate the behavior it is meant to explain, because a model makes assumptions operational, lets them interact through time, and produces behavior available for inspection and comparison.”"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 typed moves—premise “Analysis is not enough; build the case”, mechanism “Assumptions made operational”, inference “Undecidability makes running it essential”—in a coherent inferential order."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The concrete source anchor—Holland's genetic algorithm and Arthur's economy under glass (Chapter 8, on peasants under glass and adaptive agents)—is explained as evidence for the specific claim rather than left as an anecdote."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “Successful generation of a behavior shows sufficiency under the model's assumptions, not that the model is the unique or real cause; synthesis establishes possibility, not empirical truth.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a specific implication: “Because synthesis tests organizational explanations, complexity science can mount arguments that analysis alone cannot, but every synthetic result must be checked against observation and rival explanations before it is taken as more than conditional possibility.”"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note names and explains its graph relationships. elaboration → Artificial Life Abstracts Organization From Material Substrate: This branch applies synthesis to the question of life's organization. elaboration → Bottom-Up Design Can Be More Adaptable Than Exhaustive Control: This branch shows a design implication of synthesis. qualification → Computation Must Not Smuggle In Its Conclusion: This branch sets the interpretive discipline that synthesis requires. qualification → A Simulation Establishes Conditional Possibility, Not Proof of Reality: This branch bounds what a synthetic demonstration can claim."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Thresholds Can Reorganize a System's Behavior",
+      "path": "threads/Thresholds Can Reorganize a System's Behavior.md",
+      "note_sha256": "90dee634fabf58f615a4339c625e28d4c79e83d715ea622b379b02141e3eca26",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The claim states a general gradual-control/abrupt-phase-boundary rule, while bound unit 011 only contrasts densely connected chaotic networks with two-input networks; it does not report a parameter sweep, critical value, or abrupt crossing."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves about feedback changing stability and abrupt effects from gradual causes are coherent threshold theory, but they are generic additions rather than a reconstruction of the specific sparse-versus-dense Kauffman passage in unit 011."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Kauffman anchor says connectivity was reduced below a threshold and the networks “snap” into cycles, but unit 011 reports dense networks versus precisely two-input networks without the claimed threshold sweep or sudden transition."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and scoped to this claim: “A threshold description must identify the relevant conditions and observable shift rather than merely label surprise; otherwise the appeal to a threshold is explanatory only in name.”"
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The advice that policy and prediction should watch for regime shifts is actionable, but the note supplies no source-specific bridge from Kauffman’s genetic-network comparison to that broad policy consequence."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Edge of Chaos parent is relevant, but the Counteracting Feedback connection says stabilizing loops are overwhelmed at a threshold even though neither the bound unit-011 evidence nor the linked note establishes that transition for this case."
+        }
+      ]
+    }
+  ]
+}
+
+

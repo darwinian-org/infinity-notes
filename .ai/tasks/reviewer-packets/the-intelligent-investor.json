@@ -1,0 +1,576 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-intelligent-investor",
+  "generated_at": "2026-08-20T20:59:22Z",
+  "section_records_sha256": "0d5ac0d099db28363b581f8ce5669c2d9ddcfd50c5dc08952bcb46eb6d18999f",
+  "score_summary": {
+    "concepts": {"total": 18, "score2": 7, "below2": 11},
+    "threads": {"total": 30, "score2": 14, "below2": 16}
+  },
+  "flags": [
+    {"kind": "concept", "id": "book-value", "path": "concepts/Book Value.md", "dimension": "definition", "score": 1, "concern": "The definition equates tangible book value with liquidation value, although Chapter 11 warns that recorded assets can lose much of their reputed value when earning power is deficient.", "suggested_repair": "Define book value as the accounting net tangible-asset amount per share and separately explain that realizable or liquidation value can diverge from it."},
+    {"kind": "concept", "id": "book-value", "path": "concepts/Book Value.md", "dimension": "operation", "score": 1, "concern": "The operation says a price at or below tangible-asset value leaves little room for permanent loss, overstating a screen that Graham combines with earning power, financial strength, and price discipline.", "suggested_repair": "Explain book value as one independent valuation check and add Graham's warning that weak earning power can erode the protection apparently shown by assets."},
+    {"kind": "concept", "id": "book-value", "path": "concepts/Book Value.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 11 example generalizes a property-value safety test that the source applies chiefly to bonds and preferreds in utilities, real estate, and investment companies.", "suggested_repair": "Ground the common-stock use primarily in Chapter 14's price-to-book criterion and qualify Chapter 11's narrower property-value discussion."},
+    {"kind": "concept", "id": "convertible-securities", "path": "concepts/Convertible Securities.md", "dimension": "definition", "score": 1, "concern": "The definition turns Graham's historically mistrustful treatment into an intrinsic issuer advantage, while Chapter 16 explicitly says the form itself guarantees neither attractiveness nor unattractiveness.", "suggested_repair": "Define the conversion right neutrally, then distinguish the historically weak late-bull-market issues Graham criticizes from sound or modern protected convertibles."},
+    {"kind": "concept", "id": "convertible-securities", "path": "concepts/Convertible Securities.md", "dimension": "operation", "score": 1, "concern": "The operation says calls surrender much of the upside and implies discount purchase is the governing mechanism, but Chapter 16 presents a sell/hold/convert dilemma and issue-specific scrutiny rather than a universal discount rule.", "suggested_repair": "Reconstruct the quality-or-yield trade, late-cycle issuance risk, call/conversion dilemma, and Graham's issue-specific tests without converting them into a single discount mechanism."},
+    {"kind": "concept", "id": "convertible-securities", "path": "concepts/Convertible Securities.md", "dimension": "source_grounding", "score": 1, "concern": "The lone example omits Chapter 16's explicit counterevidence: strong issuers sometimes used convertibles, the ideal secured convertible can be attractive, and the modern commentary says call protection and credit quality improved.", "suggested_repair": "Add the AT&T or ideal-convertible counterexample and the commentary's modern qualification, while retaining the weak late-bull-market cohort as the negative evidence."},
+    {"kind": "concept", "id": "convertible-securities", "path": "concepts/Convertible Securities.md", "dimension": "book_role", "score": 1, "concern": "The note makes convertibles an enterprising bargain field, but Graham's three positive fields are unpopular large companies, bargain issues, and special situations; convertibles are a separate security-form analysis.", "suggested_repair": "Place the concept in the book's security-quality and capital-structure critique, and treat bargain pricing as a possible application rather than its graph role."},
+    {"kind": "concept", "id": "investment-funds", "path": "concepts/Investment Funds.md", "dimension": "source_grounding", "score": 1, "concern": "The index-fund example is labeled and bound to Commentary on Postscript, but the funnel, cost arithmetic, and index conclusion occur in the commentary embedded in Chapter 9's normalized unit; the Postscript commentary contains none of them.", "suggested_repair": "Change the canonical source binding and public reference from unit 032/Commentary on Postscript to unit 019/Commentary on Chapter 9."},
+    {"kind": "concept", "id": "investment-vs-speculation", "path": "concepts/Investment vs Speculation.md", "dimension": "source_grounding", "score": 1, "concern": "The note assigns the canonical three-part definition to the Introduction and labels Chapter 1 as having four criteria; the exact definition is in Chapter 1 and contains three requirements.", "suggested_repair": "Use the Introduction only for the framing distinction, bind the defining sentence to Chapter 1, and rename the Chapter 1 example as the three requirements."},
+    {"kind": "concept", "id": "margin-of-safety", "path": "concepts/Margin of Safety.md", "dimension": "source_grounding", "score": 1, "concern": "The first example says Graham's preface names margin of safety as the central thread, but the preface is by Warren Buffett and does not name the concept; it directs readers to Chapters 8 and 20.", "suggested_repair": "Attribute the preface to Buffett and describe its actual Chapter 8/20 emphasis, or remove this example and rely on the Introduction, Chapter 20, and Postscript anchors that explicitly develop the margin."},
+    {"kind": "concept", "id": "market-fluctuations", "path": "concepts/Market Fluctuations.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 2 example invents a general lesson about secular value swings, and the Chapter 8 example calls the two policies buy-and-hold versus trading; Chapter 8 actually distinguishes timing from pricing.", "suggested_repair": "Replace the Chapter 2 anchor with its specific inflation/earnings fluctuation warning and render Chapter 8's timing-versus-pricing distinction accurately."},
+    {"kind": "concept", "id": "net-current-assets", "path": "concepts/Net Current Assets.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 13 example says its four-company comparison identifies a bargain by net current assets, but that chapter compares valuation, profitability, financial position, and book backing without applying the net-current-asset bargain rule.", "suggested_repair": "Use Chapter 7's 85-company net-current-asset study and Chapter 15's working-capital screen as the concrete evidence; retain Chapter 18 only for cases that actually state a working-capital floor."},
+    {"kind": "concept", "id": "risk-and-safety", "path": "concepts/Risk and Safety.md", "dimension": "source_grounding", "score": 1, "concern": "The note calls the preface Graham's and says it locates the chief risk in the investor; Buffett wrote that preface and discusses emotional discipline, while Graham's true-risk definition is developed in Chapter 5 and the self-enemy formulation appears elsewhere.", "suggested_repair": "Attribute Buffett's emotional-discipline statement correctly and bind permanent-loss versus quotation-risk to Chapter 5 and probability/consequence to the Chapter 20 commentary."},
+    {"kind": "concept", "id": "special-situations", "path": "concepts/Special Situations.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 6 example says special situations are placed among the positive fields, but Chapter 6 is the negative approach and does not develop that field; Chapters 1 and 7 do.", "suggested_repair": "Remove the Chapter 6 anchor and use Chapter 1's merger/arbitrage discussion plus Chapter 7's acquisition, reorganization, and legal-proceeding cases."},
+    {"kind": "concept", "id": "stock-option-warrants", "path": "concepts/Stock-Option Warrants.md", "dimension": "definition", "score": 1, "concern": "The definition conflates Graham's detachable financing warrants with options granted to insiders, even though Chapter 16 defines warrants as long-term subscription rights commonly issued with financing packages.", "suggested_repair": "Define financing warrants separately from employee or executive stock options and remove the unsupported claim that they are often insider grants."},
+    {"kind": "concept", "id": "stock-option-warrants", "path": "concepts/Stock-Option Warrants.md", "dimension": "source_grounding", "score": 1, "concern": "The insider-grant warning is not supported by the Chapter 16 warrant discussion, whose concrete cases concern financing packages, preemptive-right value, and effective capitalization.", "suggested_repair": "Ground the note in CleveTrust, National General, the preemptive-right transfer, and Graham's market-value capitalization adjustment; source employee options separately if retained."},
+    {"kind": "concept", "id": "stock-option-warrants", "path": "concepts/Stock-Option Warrants.md", "dimension": "boundaries", "score": 1, "concern": "The nearest likely confusion—detachable stock-purchase warrants versus employee stock options—is not addressed, while the note itself mixes the two.", "suggested_repair": "Add a two-sided boundary distinguishing financing warrants from employee options, including issuer, holder, issuance context, and how each affects dilution."},
+    {"kind": "concept", "id": "the-graham-number", "path": "concepts/The Graham Number.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 11 example says its capitalization-rate logic yields the 15-times-earnings and 1.5-times-book factors, but those factors and their 22.5 product appear in Chapter 14, not Chapter 11.", "suggested_repair": "Bind the factors and square-root derivation to Chapter 14; use Chapter 11 only for the broader capitalization-rate method and explicitly label the square-root expression as an editorial derivation."},
+    {"kind": "concept", "id": "the-graham-number", "path": "concepts/The Graham Number.md", "dimension": "definition", "score": 2, "concern": "The definition is sufficient as a modern shorthand, but a reader could mistake the name and square-root formula for Graham's own presentation; the source states a blended-multiplier product rule instead.", "suggested_repair": "Add one sentence saying that 'Graham number' is a later label and that the square-root ceiling is algebraically derived from Graham's Chapter 14 rule."},
+    {"kind": "thread", "id": "N17", "path": "threads/A Bargain Is Worth at Least Fifty Percent More Than Its Price.md", "dimension": "reasoning", "score": 1, "concern": "The thread does not reconstruct Chapter 7's actual bargain logic or realization mechanisms; it substitutes Chapter 13 and Chapter 18 comparisons that do not establish the 50%-above-price definition.", "suggested_repair": "Build the moves from Chapter 7's appraisal/private-owner tests, asset and earnings bases, 85-company study, and dividend/reinvestment/market-adjustment realization paths."},
+    {"kind": "thread", "id": "N17", "path": "threads/A Bargain Is Worth at Least Fifty Percent More Than Its Price.md", "dimension": "source_grounding", "score": 1, "concern": "The exact 50% bargain definition occurs in Chapter 7, which is absent from the source bindings; Chapter 13 explicitly declines to predict short-term outperformance, and Chapter 18 does not show that every cheaper member wins.", "suggested_repair": "Add unit 017/Chapter 7 as the primary source, replace the overstated paired-company claims, and use the source's actual diversified bargain evidence."},
+    {"kind": "thread", "id": "N28", "path": "threads/A Sound Dividend Policy Favors a Normal Payout or Proven Reinvestment.md", "dimension": "source_grounding", "score": 1, "concern": "The first reasoning move and source reference call unit 029 'Chapter 29'; the normalized source and book chapter are Chapter 19.", "suggested_repair": "Correct 'Chapter 29' to 'Chapter 19' in the canonical point and regenerate the reference."},
+    {"kind": "thread", "id": "N28", "path": "threads/A Sound Dividend Policy Favors a Normal Payout or Proven Reinvestment.md", "dimension": "connections", "score": 1, "concern": "The connection says earnings stability is the denominator the payout tests, but Chapter 19 tests whether retained profits produced satisfactory per-share earnings growth, not stability as a denominator; the body also links Investment vs Speculation without explaining that role.", "suggested_repair": "Connect the thread to the ownership claim and to per-share earnings growth or normalized earnings with the exact role explained; remove or justify the Investment vs Speculation link."},
+    {"kind": "thread", "id": "N16", "path": "threads/Buy Relatively Unpopular Large Companies.md", "dimension": "reasoning", "score": 1, "concern": "The only concrete anchor is Chapter 13's four-company comparison, but that source says there was no reason to expect the low-multiplier pair to outperform in a short period; the thread omits Chapter 7's direct 53-year low-multiplier study.", "suggested_repair": "Use Chapter 7's resource-and-recovery mechanism and its 34 one-year tests/53-year study as the main reasoning and evidence, then use Chapter 13 only as a qualified value-versus-glamour illustration."},
+    {"kind": "thread", "id": "N16", "path": "threads/Buy Relatively Unpopular Large Companies.md", "dimension": "source_grounding", "score": 1, "concern": "The note claims the Chapter 13 unpopular large issue outperformed its flashier peer, which the source does not establish and explicitly refuses to predict over a short horizon.", "suggested_repair": "Replace that claim with Chapter 13's actual conclusion—preference for protected value without a short-term outperformance forecast—and anchor performance evidence in Chapter 7."},
+    {"kind": "thread", "id": "N23", "path": "threads/Closed-End Funds at a Discount Beat Open-End Funds at a Premium.md", "dimension": "qualification", "score": 2, "concern": "The qualification handles discount widening and no-load funds, but the main claim's present tense can make Graham's 1961-1970 load/discount regime sound timeless.", "suggested_repair": "State explicitly that the 9% load, 10%-15% closed-end discount, and one-fifth advantage are Graham's historical conditions and require current verification before application."},
+    {"kind": "thread", "id": "N13", "path": "threads/Convertible Securities Favor the Issuer Unless Bought at a Discount.md", "dimension": "claim", "score": 1, "concern": "The claim says convertibles favor the issuer unless bought at a discount, while Chapter 16 says their form itself guarantees neither attractiveness nor unattractiveness and gives issue-specific positive cases.", "suggested_repair": "Scope the claim to weak late-bull-market convertibles and state that quality, yield, conversion terms, call protection, and the related common jointly determine attractiveness."},
+    {"kind": "thread", "id": "N13", "path": "threads/Convertible Securities Favor the Issuer Unless Bought at a Discount.md", "dimension": "reasoning", "score": 1, "concern": "The two-move chain reduces Chapter 16 to issuer-written terms followed by a discount rule, omitting the quality/yield sacrifice, bull-market cohort evidence, sell/hold/convert dilemma, and issue-specific counterexamples.", "suggested_repair": "Rebuild the reasoning around those four source moves and explain when a strong secured convertible or modern call protection changes the conclusion."},
+    {"kind": "thread", "id": "N13", "path": "threads/Convertible Securities Favor the Issuer Unless Bought at a Discount.md", "dimension": "source_grounding", "score": 1, "concern": "The call feature is described as a heads-I-win trap and the discount requirement as Graham's conclusion, but the source treats calls as a conversion dilemma and recommends hostile scrutiny, not a universal discount threshold.", "suggested_repair": "Use the Eversharp loss, AT&T counterexample, 1946/1967-1970 cohort data, and the source's actual 'look more than twice' conclusion."},
+    {"kind": "thread", "id": "N13", "path": "threads/Convertible Securities Favor the Issuer Unless Bought at a Discount.md", "dimension": "qualification", "score": 1, "concern": "The qualification mentions bargains and special situations but omits the source's material counterpressure that strong secured convertibles can be attractive and that modern credit quality and call protection weakened some criticisms.", "suggested_repair": "Add the ideal-convertible criteria, AT&T example, and modern commentary's changed-market qualification."},
+    {"kind": "thread", "id": "N13", "path": "threads/Convertible Securities Favor the Issuer Unless Bought at a Discount.md", "dimension": "connections", "score": 1, "concern": "The thread is connected as an application of the three enterprising positive fields, although convertibles are not one of those fields in Chapter 7.", "suggested_repair": "Reconnect it to security-quality/capital-structure analysis and margin of safety; make any bargain-thread link conditional rather than treating convertibles as a named field."},
+    {"kind": "thread", "id": "N29", "path": "threads/Diversification Is the Correlative of Margin of Safety.md", "dimension": "consequence", "score": 1, "concern": "The consequence mandates twenty or more issues, but Chapter 20's roulette and insurance argument gives no such number in this source binding.", "suggested_repair": "Either remove the number and state the source's aggregation principle, or add the separate chapter source that supports the chosen portfolio-count range and explain its scope."},
+    {"kind": "thread", "id": "N01", "path": "threads/Investment Requires Thorough Analysis, Safety of Principal, and an Adequate Return.md", "dimension": "source_grounding", "score": 1, "concern": "The premise and first anchor assign the exact definition to the Introduction, while it appears in Chapter 1; the second anchor also calls the three requirements 'four tests.'", "suggested_repair": "Bind the defining sentence and three requirements to unit 011/Chapter 1, and use the Introduction only for the book's framing and investor typology."},
+    {"kind": "thread", "id": "N05", "path": "threads/Market History Shows the Future Will Surprise the Confident.md", "dimension": "reasoning", "score": 1, "concern": "The fourth typed move claims the Appendixes provide longer-run market data and multiplier reversion evidence, but unit 033 is principally Buffett's value-investor performance appendix and does not perform that role.", "suggested_repair": "Remove or replace the appendix move and deepen the Chapter 3 chain with its 1948, 1953, 1959, 1964, and 1971 forecast-versus-outcome comparisons."},
+    {"kind": "thread", "id": "N05", "path": "threads/Market History Shows the Future Will Surprise the Confident.md", "dimension": "source_grounding", "score": 1, "concern": "The appendix anchor is assigned to the wrong evidentiary role; its material concerns Graham-and-Dodd value-investor records, not a century table showing extrapolation and multiplier reversion.", "suggested_repair": "Bind all historical-market evidence to Chapter 3 or identify a precise appendix passage that actually supports the claim and explain that passage's role."},
+    {"kind": "thread", "id": "N19", "path": "threads/Most Funds Cannot Beat the Market They Collectively Are.md", "dimension": "source_grounding", "score": 1, "concern": "The index-fund implication and funnel anchor are bound to Commentary on Postscript/unit 032, but both occur in Commentary on Chapter 9 inside unit 019; unit 032 discusses uncertainty and Graham's GEICO concentration.", "suggested_repair": "Move both bindings to unit 019 and render their source reference as Commentary on Chapter 9."},
+    {"kind": "thread", "id": "N21", "path": "threads/Stock-Option Warrants Dilute Existing Shareholders.md", "dimension": "claim", "score": 1, "concern": "The claim shifts Graham's financing-warrant critique toward large positions granted to insiders, conflating detachable subscription warrants with employee options.", "suggested_repair": "State the claim for financing warrants and their transfer of preemptive-right value; treat executive options as a distinct, separately sourced modern comparison."},
+    {"kind": "thread", "id": "N21", "path": "threads/Stock-Option Warrants Dilute Existing Shareholders.md", "dimension": "source_grounding", "score": 1, "concern": "Chapter 16 supports dilution and effective-capitalization adjustment but does not support the repeated insider-grant framing; Chapter 18's National General case concerns warrants and convertibles in a financing structure.", "suggested_repair": "Replace the insider framing with CleveTrust and National General, and explain Graham's method of adding warrant market value to effective common capitalization."},
+    {"kind": "thread", "id": "N21", "path": "threads/Stock-Option Warrants Dilute Existing Shareholders.md", "dimension": "qualification", "score": 1, "concern": "The qualification excuses small executive-compensation grants, while the source's actual limit is that small warrant totals attached to moderate bond issues need not be taken too seriously.", "suggested_repair": "Use Graham's small-financing-warrant exception and separately distinguish employee compensation options if they remain in scope."},
+    {"kind": "thread", "id": "N21", "path": "threads/Stock-Option Warrants Dilute Existing Shareholders.md", "dimension": "connections", "score": 1, "concern": "The parent connection treats warrant analysis as an application of the three sound and unpopular enterprising fields, but Chapter 7 does not name warrants as one of those fields.", "suggested_repair": "Connect the thread to reported-earnings adjustment, capital structure, and valuation; make any enterprising-policy connection an unconventional-application link grounded in Chapter 20 rather than a named positive field."},
+    {"kind": "thread", "id": "N03", "path": "threads/The Enterprising Investor Must Earn His Extra Return.md", "dimension": "source_grounding", "score": 1, "concern": "The premise attributes the explicit effort-not-risk rule to Chapter 1, but that formulation and the bargain-versus-bond contrast are in Chapter 4, which is missing from this thread's source bindings.", "suggested_repair": "Add unit 014/Chapter 4 as the source for effort rather than risk, while retaining Chapter 1 for the demand for sound and unpopular policies."},
+    {"kind": "thread", "id": "N06", "path": "threads/The Enterprising Investor Must Follow Sound and Unpopular Policies.md", "dimension": "reasoning", "score": 1, "concern": "The reasoning correctly names the three Chapter 7 fields but then treats convertibles and warrants as an extension of those fields, even though Chapter 16 analyzes them as security forms and strongly condemns large warrants.", "suggested_repair": "Keep the reasoning limited to unpopular large companies, bargain issues, and special situations; move instrument-specific analysis to a separate qualified branch."},
+    {"kind": "thread", "id": "N06", "path": "threads/The Enterprising Investor Must Follow Sound and Unpopular Policies.md", "dimension": "source_grounding", "score": 1, "concern": "The 'convertible and warrant fields' anchor assigns Chapter 16 to a role the source does not give it and obscures Graham's explicit warning against wanton warrant creation.", "suggested_repair": "Remove that anchor or recast it as a counterexample showing why an instrument still needs bargain-level analysis, with Chapter 16's negative evidence preserved."},
+    {"kind": "thread", "id": "N06", "path": "threads/The Enterprising Investor Must Follow Sound and Unpopular Policies.md", "dimension": "connections", "score": 1, "concern": "The Convertible Securities child is labeled an application alongside the three actual positive fields, creating a false hierarchy.", "suggested_repair": "Retain children for N16, N17, and N18; move the convertible thread to a security-form or qualification relationship elsewhere in the graph."},
+    {"kind": "thread", "id": "N00", "path": "threads/The Intelligent Investor Combines a Sound Framework with Emotional Discipline.md", "dimension": "source_grounding", "score": 1, "concern": "The note repeatedly calls the preface Graham's although Warren Buffett wrote it, and two of five concrete anchors are generic Endnotes and Footnote apparatus that establish no particular move in the root argument.", "suggested_repair": "Attribute the framework-and-emotion claim to Buffett, remove the apparatus-only anchors, and replace them with source cases that specifically show framework plus discipline."},
+    {"kind": "thread", "id": "N00", "path": "threads/The Intelligent Investor Combines a Sound Framework with Emotional Discipline.md", "dimension": "qualification", "score": 1, "concern": "The qualification says reaching beyond the defensive path carries added risk, conflicting with the book's explicit effort-not-risk principle and the linked N03/N08 threads.", "suggested_repair": "Say that superior results demand added effort, skill, patience, and judgment without implying that accepting more risk earns the return; separately acknowledge that mistakes can still cause loss."},
+    {"kind": "thread", "id": "N09", "path": "threads/The Investor Is His Own Worst Enemy.md", "dimension": "source_grounding", "score": 1, "concern": "The note attributes the internal-enemy warning to Graham's preface, but Buffett wrote the preface and it does not contain Graham's 'worst enemy' formulation; the source binding omits the Introduction where that theme is framed.", "suggested_repair": "Attribute Buffett's framework/emotion statement correctly and add the Introduction or another exact Graham source for the investor-as-enemy claim."},
+    {"kind": "thread", "id": "N07", "path": "threads/The Investor Should Price, Not Time, the Market.md", "dimension": "source_grounding", "score": 1, "concern": "The premise and second anchor place the price-versus-time distinction and its two policies in Chapter 1, but Chapter 8 explicitly defines timing and pricing and supplies that comparison.", "suggested_repair": "Bind the timing-versus-pricing definition and two-policy anchor to unit 018/Chapter 8; retain Chapter 1 only for its failed market-formula and anti-trading context."},
+    {"kind": "thread", "id": "N08", "path": "threads/The Return Sought Should Depend on Effort, Not on Risk Tolerance.md", "dimension": "source_grounding", "score": 2, "concern": "The correct Chapter 4 anchor is present, but one reasoning move says Chapter 5 supplies the bargain-safer-than-bond conclusion even though that exact 1965 aside is in Chapter 4.", "suggested_repair": "Change the reasoning move's reference to Chapter 4 and use Chapter 5 only for its distinct definition of true risk versus temporary quotation decline."},
+    {"kind": "thread", "id": "N10", "path": "threads/Valuation Anchors a Stock Price to Its Earnings Power.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 11 move says its capitalization-rate method is the source of the 15-times-earnings and 1.5-times-book factors, but those numerical factors and their 22.5 product appear in Chapter 14.", "suggested_repair": "Keep Chapter 11 for future-earnings capitalization and bind the defensive numerical ceilings and any derived Graham-number formula solely to Chapter 14."},
+    {"kind": "thread", "id": "N20", "path": "threads/Margin of Safety Is the Central Concept of Investment.md", "dimension": "source_grounding", "score": 1, "concern": "The first move says Graham's preface names margin of safety as the thread through every policy; Buffett wrote the preface and it only recommends special attention to Chapters 8 and 20 without naming the concept.", "suggested_repair": "Attribute Buffett accurately and ground the unifying role in Chapter 20's bond, stock, bargain, diversification, and investment-versus-speculation discussion."}
+  ],
+  "notes": [
+    {
+      "kind": "concept", "id": "book-value", "name": "Book Value", "path": "concepts/Book Value.md", "note_sha256": "904bf83d671a77df32e26d65b7cd9d7f8ae08bcb50e902db0eb9bf5a6431882f", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 1, "rationale": "It identifies tangible net assets per share but incorrectly treats the accounting amount as liquidation value, despite Chapter 11's warning that asset values may not survive weak earning power."},
+        {"dimension": "operation", "score": 1, "rationale": "It explains price-to-book screening but overstates low book multiples as protection independent of Graham's earnings and financial-strength tests."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 14 supports the 1.5-times-book ceiling, but the Chapter 11 property-value discussion is broadened beyond its bond/preferred and industry-specific scope."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes book value from both the blended Graham-number ceiling and the stricter current-assets-minus-all-liabilities floor."},
+        {"dimension": "book_role", "score": 2, "rationale": "It specifically supplies the asset-side check used alongside earnings power in N10's valuation method."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "convertible-securities", "name": "Convertible Securities", "path": "concepts/Convertible Securities.md", "note_sha256": "253459d91415fd4a0684ef396b8559d73c34de6573672d1890edefb41f838d2d", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 1, "rationale": "The exchange right is present, but the definition turns Chapter 16's historically mistrustful evidence into an intrinsic issuer advantage that the source expressly refuses to universalize."},
+        {"dimension": "operation", "score": 1, "rationale": "The call-and-discount mechanism omits Graham's quality/yield trade, sell-hold-convert dilemma, and issue-specific test."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The sole negative example omits Chapter 16's strong-issuer and ideal-convertible counterexamples and its modern commentary on improved quality and call protection."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It clearly separates a senior security with a conversion option from a standalone warrant and from event-driven special situations."},
+        {"dimension": "book_role", "score": 1, "rationale": "It wrongly casts the instrument as an enterprising bargain field rather than a separate capital-structure and security-quality problem."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "dollar-cost-averaging", "name": "Dollar-Cost Averaging", "path": "concepts/Dollar-Cost Averaging.md", "note_sha256": "1281383f3e81431edc88ca7e357327153da8deec501a9956d0eea05c2e144f34", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines the fixed-dollar, regular-interval purchase rule and the resulting purchase of more shares at lower prices."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how fixed dollars convert Graham's anti-timing discipline into an automatic response to price changes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's monthly-or-quarterly outline and Chapter 5's Tomlinson study and cycle examples supply role-sufficient recurring evidence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the funding method from the defensive-investor policy and from the market fluctuations the method exploits."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is tied specifically to N15 and to the book's mechanical alternative to forecasting."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "earnings-stability", "name": "Earnings Stability", "path": "concepts/Earnings Stability.md", "note_sha256": "197c24de25b5d11078978cda913aa2b9dfb74d1e5906be1cf8709d4dabea25f3", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It identifies multi-year consistency, including Chapter 14's positive earnings in each of ten years, as the property that makes earnings usable."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how averaging and adjustment prevent a cyclical peak or accounting distortion from becoming the valuation denominator."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 5 averaging rule, Chapter 14 ten-year criterion, and Chapter 18 pair comparisons ground the function across its recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes denominator quality from the accepted P/E multiplier and from the separate point-in-time asset stock."},
+        {"dimension": "book_role", "score": 2, "rationale": "It explains why N14's earnings adjustment and N10's earnings-power valuation require this concept."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "intrinsic-value", "name": "Intrinsic Value", "path": "concepts/Intrinsic Value.md", "note_sha256": "e5d996f311708d380ef5320f1cdb37437ac81fa6ae9ebccfca12865b3a1fd6ef", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines an estimated fact-based worth from assets, earning power, dividends, and definite prospects rather than a precise quotation."},
+        {"dimension": "operation", "score": 2, "rationale": "It makes value the standard for identifying Mr. Market's low and high offers and for measuring a safety margin."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 3, 8, 11, and 20 provide distinct historical, market-parable, appraisal, and margin applications."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes estimated worth from the price-to-value cushion and from the quotation's fluctuation."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is explicitly the anchor needed by N10's appraisal method and N11's Mr. Market test."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "investment-funds", "name": "Investment Funds", "path": "concepts/Investment Funds.md", "note_sha256": "f6d3f0543824d66f1c68e710f598ebe51ced96ab0e1c834c3098b2259ec56ee5", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines open-end redemption at net asset value and closed-end market trading while identifying diversification and professional management."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains the aggregate-market ceiling, cost drag, index-fund response, and closed-end-discount alternative."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 9 original evidence is sound, but the modern index evidence is falsely bound and labeled as Commentary on Postscript instead of Commentary on Chapter 9."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes a delegation vehicle from the defensive policy and diversification of specific loss from market-beating performance."},
+        {"dimension": "book_role", "score": 2, "rationale": "It connects directly to N19's aggregate ceiling and N23's premium-discount comparison."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "investment-vs-speculation", "name": "Investment vs Speculation", "path": "concepts/Investment vs Speculation.md", "note_sha256": "6efb14c4bd830394ee7235f4cdabb0130291c53b1a866fd6481faa41d285f590", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It gives Graham's three requirements and correctly makes classification depend on the operation and price rather than the security label."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how analysis, price relative to value, and margin of safety sort commitments away from forecasting gambles."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The exact definition is misassigned to the Introduction and the Chapter 1 example is mislabeled as four criteria despite naming three."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the classification rule from its margin-of-safety evidence and from the separate probability and magnitude of loss."},
+        {"dimension": "book_role", "score": 2, "rationale": "It identifies the distinction as the founding frame governing the root and both investor policies."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "margin-of-safety", "name": "Margin of Safety", "path": "concepts/Margin of Safety.md", "note_sha256": "28b9a5a3ffa453d95145f4bc25d2320e585e09d3f10fa79300be2e122bca731a", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines the value-price cushion and differentiates its bond coverage, common-stock earning-power, and bargain forms."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how the cushion absorbs miscalculation and bad luck so exact forecasting is unnecessary."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 20 and the Postscript are strong, but the preface example is misattributed to Graham and claims language not present in Buffett's preface."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the cushion from estimated intrinsic value and from the broader state of exposure to loss."},
+        {"dimension": "book_role", "score": 2, "rationale": "It names the capstone concept and ties it to N20 and N29's diversification correlative."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "market-fluctuations", "name": "Market Fluctuations", "path": "concepts/Market Fluctuations.md", "note_sha256": "61983be0d444e172517f6ded38765ac2432122e8db17a3fcd5e3fdfcc422a4b6", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines quotation swings around business value and identifies their opportunity and behavioral danger."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how pricing acts on material value divergence while refusing price movements as policy commands."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 2 anchor invents a general secular-value lesson and the Chapter 8 anchor misstates timing versus pricing as buy-and-hold versus trading."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the price phenomenon from the Mr. Market teaching device and the intrinsic-value standard."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies the phenomenon acted on by N07 and contextualized by N05's history."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "mr-market", "name": "Mr. Market", "path": "concepts/Mr. Market.md", "note_sha256": "2daef539400a29daec240cfe76562343e985bbd96bdc6001f34f11c557df7d21", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It reconstructs Chapter 8's obliging partner, daily offer, mood swings, and optionality for the business owner."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how the parable converts a quotation from a verdict into an offer judged against business results."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The parable and A&P's working-capital bargain provide two explained Chapter 8 anchors for this central concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the personifying device from fluctuations themselves and from the intrinsic-value standard needed to use it."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is tied to N11 and N07 as the emotional mechanism of pricing rather than timing."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "net-current-assets", "name": "Net Current Assets", "path": "concepts/Net Current Assets.md", "note_sha256": "f7c85dbef1bc64080e30453e11b8e7f6ec87b96605ca676991341077861db4cd", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It gives current assets minus all liabilities per share and the two-thirds purchase rule."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains why excluding fixed assets makes the working-capital test stricter than ordinary asset backing and why survival matters."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 7 is strong, but the Chapter 13 four-company comparison is incorrectly presented as applying a net-current-asset bargain floor."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the liquid-current-asset floor from full tangible book and from the general price-to-value margin."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies the concrete bargain floor needed by N17 and the enterprising low-value branch."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "pe-ratio-discipline", "name": "Price-Earnings Ratio Discipline", "path": "concepts/Price-Earnings Ratio Discipline.md", "note_sha256": "943f2f723602827b9eef7ccf68e39c3544c1de1ee46dc315b25d55d5495da361", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines price relative to averaged earnings and gives Graham's 25/20 and 15 times defensive ceilings."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how a multiplier cap rejects quotations that embed unreliable perpetual-growth forecasts."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 1, 5, 14, and 18 show the warning, numerical ceilings, bond-yield relation, and paired-company application."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the earnings multiplier from the blended asset-and-earnings ceiling and from denominator stability."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is specifically the quantitative core of N10 and N12's defensive valuation rules."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "risk-and-safety", "name": "Risk and Safety", "path": "concepts/Risk and Safety.md", "note_sha256": "36c4a013dd5486411bbce69eca74e7cc4401fb856c2ac1b27d6c31fe2ec06f1f", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines true risk as permanent loss rather than temporary quotation decline and includes probability and magnitude."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how margin, diversification, and behavioral disciplines manufacture safety rather than merely suppress volatility."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapters 5, 17, and 20 support the concept, but the preface anchor is misattributed and overstates what Buffett's preface says about risk."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the broad loss condition from the margin mechanism and from Mr. Market's daily quotations."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is tied to N09's behavioral danger and N29's aggregation of favorable odds."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "special-situations", "name": "Special Situations", "path": "concepts/Special Situations.md", "note_sha256": "a997161e3763416e43f0a06286bed5d1a9d16b35edd1e8b8c0c7c81a9f8655e4", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It identifies mergers, arbitrages, workouts, recapitalizations, and litigation as event-dependent commitments."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains calculable event value, probability, timing, and the specialized effort needed to avoid a market-direction bet."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapters 1 and 7 support the field, but the Chapter 6 positive-field example is assigned to a chapter that does not develop it."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the technical field from the enterprising person and from balance-sheet-driven net-current-asset bargains."},
+        {"dimension": "book_role", "score": 2, "rationale": "It locates the concept as the third positive field decoded by N18."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "stock-option-warrants", "name": "Stock-Option Warrants", "path": "concepts/Stock-Option Warrants.md", "note_sha256": "79704cf7cb0d08c2cbb865113ac9718ef8a3a9267560080c627c2fedd148155b", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 1, "rationale": "It defines a long-term purchase right but conflates Graham's detachable financing warrants with options granted to insiders."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains share-count dilution, transfer of common-share value, and the need to adjust effective capitalization."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 16 supports the financing-warrant mechanism but not the note's repeated insider-grant framing."},
+        {"dimension": "boundaries", "score": 1, "rationale": "It distinguishes convertibles and general risk but omits the decisive boundary between financing warrants and employee stock options."},
+        {"dimension": "book_role", "score": 2, "rationale": "It identifies the capital-structure dilution problem decoded by N21, independent of the flawed parent placement."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "the-defensive-investor", "name": "The Defensive Investor", "path": "concepts/The Defensive Investor.md", "note_sha256": "89b7d01a75d5b3abf2cd2b98d24302d5e24c3264058445c36a9c70961078be8a", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines the passive investor by freedom from effort and concern as well as safety and satisfactory return."},
+        {"dimension": "operation", "score": 2, "rationale": "It reconstructs the 50-50 allocation, 25-75 band, rebalancing, dollar-cost funding, and selection screens as a low-maintenance program."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Introduction and Chapters 1, 4, 5, and 14 supply five explained examples across the concept's material recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the defensive policy from the effort-intensive enterprising policy and from one funding technique within it."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is placed as one pole of the policy map and linked to N02 and N15."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "the-enterprising-investor", "name": "The Enterprising Investor", "path": "concepts/The Enterprising Investor.md", "note_sha256": "320064e91cbad3de4ceadc4275df2a492fedd983e683a0e266021e24737a2a4a", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines the active investor by time, care, skill, and a justified attempt at better-than-average return."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains how sound and unpopular policies replace popular new-issue and hot-stock methods."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Introduction, Chapters 1, 6, and 7, and Postscript ground the typology, exclusions, positive fields, and effort-risk reframe."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the active policy from defensive freedom from bother and from one specialized field within the policy."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the active pole decoded by N03 and N06."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "the-graham-number", "name": "The Graham Number", "path": "concepts/The Graham Number.md", "note_sha256": "959a55d78ba99402113ec64d2ed276968add7e21b72818960c2904bdf9f1786d", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It correctly derives the square-root ceiling from Chapter 14's product of a 15 earnings multiplier and 1.5 book multiplier, with a reservation that the later label is not disclosed."},
+        {"dimension": "operation", "score": 2, "rationale": "It explains the calculation and how the joint ceiling permits tradeoff between the earnings and book legs."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 14 supports the 22.5 rule, but Chapter 11 is incorrectly claimed as the source of the two numerical factors."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the combined ceiling from P/E alone and from standalone book value."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies the single-figure shorthand used in N10's defensive valuation."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N17", "name": "A Bargain Is Worth at Least Fifty Percent More Than Its Price", "path": "threads/A Bargain Is Worth at Least Fifty Percent More Than Its Price.md", "note_sha256": "d03e1f68f915614b225216106ca1a3481d6d20ce4f088d31eabb782baffd80e1", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 7's exact indicated-value threshold and names both asset and normal-earnings appraisal bases."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The moves omit Chapter 7's appraisal/private-owner tests and realization mechanisms, substituting comparisons that do not establish the rule."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 7 is missing even though it contains the definition and 85-company study; the Chapter 13 and 18 outcome claims are overstated."},
+        {"dimension": "qualification", "score": 2, "rationale": "It materially limits the bargain by uncertain realization timing, analytical error, and the need for a large cushion."},
+        {"dimension": "consequence", "score": 2, "rationale": "It turns the rule into asset- or earnings-value screening without market-direction forecasting."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its application role under N06 and its dependence on margin of safety and net current assets."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N28", "name": "A Sound Dividend Policy Favors a Normal Payout or Proven Reinvestment", "path": "threads/A Sound Dividend Policy Favors a Normal Payout or Proven Reinvestment.md", "note_sha256": "1cc121f3265a035dd983c5e3e6bdda82eb6bea8fdbed165e96936b5172899656", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 19's two-thirds normal payout or clear proof of satisfactory per-share earnings improvement."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The profits-belong-to-owners premise and payout-or-proof implication reconstruct Graham's dividend-policy inference."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The unit is correct, but one canonical point and public reference mislabel Chapter 19 as Chapter 29."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves legitimate profitable growth retention and weak-balance-sheet necessity while targeting unsubstantiated retention."},
+        {"dimension": "consequence", "score": 2, "rationale": "It specifically turns dividend policy into an ownership demand for cash or demonstrated reinvestment results."},
+        {"dimension": "connections", "score": 1, "rationale": "The parent ownership role is clear, but the earnings-stability link is described as a denominator rather than the per-share improvement test and another inline concept link is unexplained."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N16", "name": "Buy Relatively Unpopular Large Companies", "path": "threads/Buy Relatively Unpopular Large Companies.md", "note_sha256": "12e9ad2eaab697d36042b5162fe089cf0b8a334dcb7a3819352e71db2e784424", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 7's large-company recovery and market-response reasons for concentrating on temporarily unpopular leaders."},
+        {"dimension": "reasoning", "score": 1, "rationale": "It omits the direct 53-year low-multiplier study and uses a Chapter 13 comparison the source says should not imply short-term outperformance."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 7 premise is grounded, but the sole concrete anchor falsely turns Chapter 13 into an outperformance result."},
+        {"dimension": "qualification", "score": 2, "rationale": "It distinguishes temporary trouble from permanent business decline and requires judgment about recovery."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why large-company unpopularity can be a less severe enterprising screen than net-current-asset bargains."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its application under N06 and its dependence on earnings-power valuation."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N23", "name": "Closed-End Funds at a Discount Beat Open-End Funds at a Premium", "path": "threads/Closed-End Funds at a Discount Beat Open-End Funds at a Premium.md", "note_sha256": "e3e161c08df2ef818987a12cb6b560db55628a22bef044d421722a0f76042975", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Graham's roughly 9% open-end load, closed-end discount, and resulting one-fifth purchase advantage under equal performance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The premium-discount asymmetry and discount-widening arithmetic form a complete two-move leaf argument."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 9 directly supplies the load, representative discounts, equal-performance premise, and 27% break-even discount calculation."},
+        {"dimension": "qualification", "score": 2, "rationale": "It addresses widening discounts and small/no-load funds, with a reservation that the historical regime should be dated explicitly."},
+        {"dimension": "consequence", "score": 2, "rationale": "It identifies the closed-end discount as a structural improvement within the aggregate fund ceiling."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains the elaboration of N19 and the prerequisite role of the investment-funds concept."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N13", "name": "Convertible Securities Favor the Issuer Unless Bought at a Discount", "path": "threads/Convertible Securities Favor the Issuer Unless Bought at a Discount.md", "note_sha256": "9fc1686d71a1b2ee94a028369d29092b1dbdac729ac0abc9079e986e4a4ded03", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "It universalizes issuer advantage and a discount requirement despite Chapter 16's explicit issue-specific conclusion."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Two moves omit the quality/yield sacrifice, cohort evidence, conversion dilemma, and positive counterexamples required to decode the chapter."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The call feature and discount conclusion are overstated relative to the Eversharp, AT&T, and modern commentary evidence."},
+        {"dimension": "qualification", "score": 1, "rationale": "It does not preserve the ideal secured-convertible case or the source's improved modern credit quality and call protection."},
+        {"dimension": "consequence", "score": 2, "rationale": "Given its stated claim, it gives a concrete purchase posture—treat the instrument as requiring a protective margin rather than free safety plus upside."},
+        {"dimension": "connections", "score": 1, "rationale": "It falsely places convertibles as an application of the three named enterprising positive fields."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N12", "name": "Defensive Stock Selection Requires Size, Stability, and a Price-Earnings Ceiling", "path": "threads/Defensive Stock Selection Requires Size, Stability, and a Price-Earnings Ceiling.md", "note_sha256": "ac815dc634fb2f069d641565f683ef40feb04dbecd8d66f4396a6cb40d91e4e2", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the large, prominent, conservatively financed, dividend-paying, moderately priced defensive universe."},
+        {"dimension": "reasoning", "score": 2, "rationale": "It moves from Chapter 5's four rules to Chapter 14's seven quantitative criteria."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The DJIA test, five qualifying constituents, small eligible percentage, and multiplier ceiling provide explained concrete anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves Graham's admitted gray zones around size and prominence and treats the criteria as conservative screens."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains how the screens reduce the defensive investor's ongoing research burden."},
+        {"dimension": "connections", "score": 2, "rationale": "It supplies the stock-selection application under N02 and explains financial strength, valuation, and P/E dependencies."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N29", "name": "Diversification Is the Correlative of Margin of Safety", "path": "threads/Diversification Is the Correlative of Margin of Safety.md", "note_sha256": "3d628beee4c9d8a6bcd6d34e2ca840d2806abeebc80696e7ec1fecf229040588", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 20's correlative relationship: a favorable margin changes odds but does not prevent an individual loss."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The odds premise and aggregation implication are ordered and explained through insurance and roulette."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 20 directly supports the favorable-margin aggregation logic and both analogies."},
+        {"dimension": "qualification", "score": 2, "rationale": "It correctly explains that diversification cannot turn a negative-margin set of bets into safety."},
+        {"dimension": "consequence", "score": 1, "rationale": "It adds a twenty-or-more-issues mandate not supplied by the Chapter 20 source binding."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its elaboration of N20 and its dependence on margin of safety and risk."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N15", "name": "Dollar-Cost Averaging Is the Simplest Sound Formula", "path": "threads/Dollar-Cost Averaging Is the Simplest Sound Formula.md", "note_sha256": "87804baac2bde87d7fc59ba7ccebbf03fb9220ccb09720b35060c65ebe7c8587", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the equal-dollar regular-purchase formula and its more-shares-low, fewer-shares-high result."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The Chapter 1 outline and Chapter 5 cycle result form a sufficient supporting-thread chain."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 5's Tomlinson study and modern fixed-contribution examples ground the method beyond a label."},
+        {"dimension": "qualification", "score": 2, "rationale": "It identifies persistence through declines as the condition needed to capture the formula's advantage."},
+        {"dimension": "consequence", "score": 2, "rationale": "It turns anti-timing discipline into a repeatable defensive routine."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains the method's roles under the defensive portfolio, pricing-not-timing, and its concept decoder."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N26", "name": "Financial Strength Is an Independent Requirement of Investment Quality", "path": "threads/Financial Strength Is an Independent Requirement of Investment Quality.md", "note_sha256": "f15d7f11dcd9660a86ce59eb0df0040b5a1e331225eb6808eb2692466bca1388", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It gives Chapter 14's two-to-one current ratio and debt-not-over-working-capital industrial tests."},
+        {"dimension": "reasoning", "score": 2, "rationale": "It explains balance-sheet strength as the survival condition independent of reported earning power."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 14 supplies the exact ratios and identifies financial strength as the most severe recent screen."},
+        {"dimension": "qualification", "score": 2, "rationale": "It correctly adapts rather than waives the test for utilities and financial companies."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why the asset-side cushion lets earnings survive operating adversity."},
+        {"dimension": "connections", "score": 2, "rationale": "It isolates the balance-sheet leg of N12 and explains the book-value and risk dependencies."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N25", "name": "Growth-Stock Valuation Is Intrinsically Unreliable", "path": "threads/Growth-Stock Valuation Is Intrinsically Unreliable.md", "note_sha256": "37a01b58f9f85bbc6fab27041375c6db90be19f50d9f1e6a2a8ccb1dfaf9ae72", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 11's paradox that valuation becomes most mathematical where future-dependent inputs are least reliable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "It links high-multiple sensitivity, the EPS-times-(8.5-plus-2g) shorthand, and the required margin against a growth miss."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 11 directly supplies the formula, seven-to-ten-year horizon, 8% infinite-value paradox, and forecast warning."},
+        {"dimension": "qualification", "score": 2, "rationale": "It allows conservatively valued growth stocks while rejecting guaranteed-growth pricing."},
+        {"dimension": "consequence", "score": 2, "rationale": "It classifies a no-margin growth purchase as speculation and specifies the required response."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies N10 and explains its intrinsic-value and P/E dependencies."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N24", "name": "Investment Advice Is Structurally Compromised", "path": "threads/Investment Advice Is Structurally Compromised.md", "note_sha256": "0063f9bdf7c172696b84a651482713e74a2b4bafbe303b1cbdb59dd8387d4858", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It scopes the conflict to transaction- and sales-paid advice and requires the client to retain informed judgment."},
+        {"dimension": "reasoning", "score": 2, "rationale": "It moves from compensation incentives to explicit conservative instructions and explained recommendations."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 10's broker, investment banker, and established investment-counsel distinctions provide concrete support."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves the value of modest, established fee-based counsel while locating the sharpest conflict in brokers and salesmen."},
+        {"dimension": "consequence", "score": 2, "rationale": "It changes the investor-adviser relation from trusting patient to informed customer."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains the delegation application of N09 and its risk-and-safety dependency."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N01", "name": "Investment Requires Thorough Analysis, Safety of Principal, and an Adequate Return", "path": "threads/Investment Requires Thorough Analysis, Safety of Principal, and an Adequate Return.md", "note_sha256": "bfd23506eebb55d1e5fb2328b71d7a67d8e34815ab50b7fb3879fbf50e2942bf", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Graham's three-part definition and correctly makes price and analysis, not security type, decisive."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The operational definition, price-relative mechanism, and policy implication form a coherent major-thread chain."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The canonical definition is assigned to the Introduction rather than Chapter 1, and the valid three requirements are mislabeled as four."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves Graham's practical blur from the unavoidable speculative component in fluctuating common stocks."},
+        {"dimension": "consequence", "score": 2, "rationale": "It directs every commitment toward price-relative analysis and away from forecast-only classification."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its foundation role under N00 and its valuation and margin-of-safety applications."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N20", "name": "Margin of Safety Is the Central Concept of Investment", "path": "threads/Margin of Safety Is the Central Concept of Investment.md", "note_sha256": "2969382e10c30fa6b5341c18e9b750fea402919120ea43fb4fdad80456d1b861", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It unifies bond coverage, stock earning-power spread, bargain discount, diversification, and the investment touchstone."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The unifying premise, value-gap mechanism, and investment-versus-speculation implication satisfy the major role."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 8 and 20 anchors are strong, but the opening preface claim is misattributed to Graham and not stated in Buffett's preface."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves uncertainty and the historically thin common-stock margin when earnings yields approach bond rates."},
+        {"dimension": "consequence", "score": 2, "rationale": "It lets the reader reinterpret each book policy as a way to manufacture an evidence-based cushion."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its root elaboration, diversification and bargain applications, and concept prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N05", "name": "Market History Shows the Future Will Surprise the Confident", "path": "threads/Market History Shows the Future Will Surprise the Confident.md", "note_sha256": "38cf638d18aa437e0d1f0da70027c0e7d222488896e9b2da37cb1ef2fb7effa6", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 3's lesson that historical conditions and confident forecasts do not repeat predictably."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Three Chapter 3 moves work, but the fourth move assigns unrelated appendix material as market-history evidence."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The century table is apt, while unit 033 does not contain the claimed longer-run multiplier and extrapolation data."},
+        {"dimension": "qualification", "score": 2, "rationale": "It distinguishes behavioral guidance from a timing formula and recognizes long cycle duration."},
+        {"dimension": "consequence", "score": 2, "rationale": "It specifically replaces confident forecasts with value, margin, and humility."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains the pricing application, fluctuation prerequisite, and growth-valuation elaboration."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N19", "name": "Most Funds Cannot Beat the Market They Collectively Are", "path": "threads/Most Funds Cannot Beat the Market They Collectively Are.md", "note_sha256": "7a9b8505a1b762cab8d5576aba5ac15be19e56009fd2a6551923a3b81e86086f", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the professional aggregate ceiling, cost implication, and poor predictive value of past performance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Aggregate identity, performance-fund collapse, and low-cost-index implication form a complete supporting chain."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 9 supports every substantive claim, but the index and funnel evidence are falsely bound to unit 032 rather than the commentary in unit 019."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves scarce, capacity-limited specialist exceptions without presenting them as predictably selectable."},
+        {"dimension": "consequence", "score": 2, "rationale": "It gives the fund investor the actionable shift from performance chasing to predictable cost control."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its defensive delegation role, N23's structural elaboration, and the fund-concept prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N11", "name": "Mr. Market Is There to Serve, Not to Lead", "path": "threads/Mr. Market Is There to Serve, Not to Lead.md", "note_sha256": "9a601edaacfb5e72d402578736cdca1f48bb4bdd9c703d522c97db2bd4f6a69d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It precisely states the daily-offer parable and the business-results standard for accepting or ignoring the offer."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The partner premise and business-value implication form a sufficient supporting argument."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 8's parable and A&P working-capital purchase directly ground both behavior and case."},
+        {"dimension": "qualification", "score": 2, "rationale": "It notes that the market is usually mostly right and requires independent valuation before acting."},
+        {"dimension": "consequence", "score": 2, "rationale": "It turns daily volatility from anxiety into optional bargain raw material."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its elaboration of N07 and the Mr. Market and intrinsic-value prerequisites."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N22", "name": "Preferred Stocks Are a Weak Form; Bonds and Preferreds Need Earnings Coverage", "path": "threads/Preferred Stocks Are a Weak Form; Bonds and Preferreds Need Earnings Coverage.md", "note_sha256": "98039dc7a78cb177b490a430939f9452217ba7a593ae6e886518971083fa2fb2", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the straight preferred's missing bond claim/common upside and the fixed-charge coverage requirement."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Weakness by security form and safety by past earnings coverage are distinct, ordered moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 4 and 11 provide the preferred-form critique, call problem, and historical coverage tests."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves exceptional good preferreds and the corporate tax advantage while explaining why individuals differ."},
+        {"dimension": "consequence", "score": 2, "rationale": "It specifies coverage and call protection over extra yield for the fixed-income allocation."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its application under N02 and its margin-of-safety and risk prerequisites."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N14", "name": "Reported Earnings Must Be Adjusted Before Use", "path": "threads/Reported Earnings Must Be Adjusted Before Use.md", "note_sha256": "5fd80a46730566ba76af59071b959fc99c9538036b7c24fe75af0a0ea6b4fda5", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It requires multi-year normalization of per-share earnings before applying a valuation multiplier."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Management-shaped statements lead to adjustment and averaging through a clear two-move mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 11 and 12 supply the analyst's modifications and specific dilution, depreciation, write-off, pension, and special-item distortions."},
+        {"dimension": "qualification", "score": 2, "rationale": "It identifies normalization as conservative judgment rather than a uniquely true mechanical number."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains how adjustment prevents a cyclical or accounting peak from corrupting the multiplier."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies N10's denominator and explains earnings stability as the prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N18", "name": "Special Situations Exploit Legal and Corporate Events", "path": "threads/Special Situations Exploit Legal and Corporate Events.md", "note_sha256": "486afe7dedda788be7b4d07c5cb7125928ff25f75524129f3f5b494f51bd868e", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It identifies the event-dependent payoff of mergers, arbitrages, workouts, litigation, and reorganizations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The identifiable-event premise and probability/timing valuation mechanism satisfy the leaf role."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1 supplies merger and workout forms, while Chapter 7 supplies acquisition, reorganization, and legal-proceeding cases."},
+        {"dimension": "qualification", "score": 2, "rationale": "It limits the field to specialists able to judge nonconsummation, delay, and technical legal conditions."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains how an event-based return can avoid dependence on general market direction."},
+        {"dimension": "connections", "score": 2, "rationale": "It clearly develops the third N06 field and depends on the special-situations concept."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N21", "name": "Stock-Option Warrants Dilute Existing Shareholders", "path": "threads/Stock-Option Warrants Dilute Existing Shareholders.md", "note_sha256": "f4bbb1982d7a456de4c2f7cb1ed7dfd59016c964d52bcb6ab9469b04b33fac25", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The dilution claim is sound, but the insider-grant framing conflates Graham's financing warrants with employee options."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Standing dilution followed by effective-capitalization adjustment reconstructs Chapter 16 and 18's core analytical mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The warrant capitalization evidence is source-specific, while the repeated insider claim is unsupported by those cases."},
+        {"dimension": "qualification", "score": 1, "rationale": "It substitutes an executive-compensation exception for Graham's actual exception for small warrant totals tied to moderate financing."},
+        {"dimension": "consequence", "score": 2, "rationale": "It tells the analyst to include warrant value in the common's effective capitalization before trusting per-share valuation."},
+        {"dimension": "connections", "score": 1, "rationale": "It falsely presents warrant analysis as an application of N06's three positive enterprising fields."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N04", "name": "Stocks Are Not a Reliable Inflation Hedge", "path": "threads/Stocks Are Not a Reliable Inflation Hedge.md", "note_sha256": "a2236a749c7f9e0e2e04774d477e57d35b2b868fcf38014034a125e673504003", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 2's historical rejection of automatic stock superiority under inflation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The earnings-on-capital record leads directly to refusing inflation as a reason for an all-stock allocation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 2's earnings, book-value, wholesale-price, and allocation discussion provides an explained empirical anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "It distinguishes class-wide reliability from the possibility that selected pricing-power businesses may hedge inflation."},
+        {"dimension": "consequence", "score": 2, "rationale": "It removes inflation as a stand-alone reason to exceed the defensive balanced policy."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies N02 and explains the market-fluctuation context."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N02", "name": "The Defensive Investor Holds a Balanced Bond-Stock Portfolio", "path": "threads/The Defensive Investor Holds a Balanced Bond-Stock Portfolio.md", "note_sha256": "f8b2e83900ba8d103a7e61784dda8c9a63d2b74493719272529591c1200d4431", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the 50-50 guide, 25-75 bounds, high-grade components, and rule-based rebalancing."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The two-media premise, bull-market-restraint mechanism, and stock-selection completion satisfy the major role."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 1, 4, and 5 provide the allocation, Yale failure, rebalancing arithmetic, and defensive stock program."},
+        {"dimension": "qualification", "score": 2, "rationale": "It allows yield-dependent tilts and rejects the formula as a guarantee of maximum return."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains how countercyclical rebalancing removes forecasting and limits bull-market overcommitment."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its root application, dollar-cost funding, stock selection, and investor-type prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N03", "name": "The Enterprising Investor Must Earn His Extra Return", "path": "threads/The Enterprising Investor Must Earn His Extra Return.md", "note_sha256": "1469ed76ca1065beedc1f8455188245e15d098bf0d58e585f84b6301e1f6dccc", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states that better-than-average results require intelligent effort applied to inherently sound and unpopular policies."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Effort, refusal of popular strategies, and cultivation of Chapter 7's positive fields form a coherent major chain."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapters 1, 6, and 7 support most of the thread, but the explicit effort-not-risk principle is misattributed to Chapter 1 and its primary Chapter 4 source is omitted."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves recognition delay, patience, financial capacity, and lack of guarantee."},
+        {"dimension": "consequence", "score": 2, "rationale": "It narrows active practice to demanding methods rather than popular attempts to beat the average."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains N06 as method elaboration, the investor-type prerequisite, and pricing discipline as counterpressure."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N06", "name": "The Enterprising Investor Must Follow Sound and Unpopular Policies", "path": "threads/The Enterprising Investor Must Follow Sound and Unpopular Policies.md", "note_sha256": "7fec1b50848f6911c3677b7a4856be074f64748aaa2c5ec539a551b965ede10f", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It correctly names unpopular large companies, bargain issues, and special situations as the three Chapter 7 approaches."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The twin test and three fields are sound, but the convertible-and-warrant extension distorts the field structure."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 16 anchor assigns convertibles and warrants as positive fields despite the source's separate and often negative analysis."},
+        {"dimension": "qualification", "score": 2, "rationale": "It identifies research, patience, and temptation toward popular strategies as material limits."},
+        {"dimension": "consequence", "score": 2, "rationale": "It locates the enterprising edge in neglected search domains rather than superior market forecasts."},
+        {"dimension": "connections", "score": 1, "rationale": "N13 is falsely labeled an application alongside the three actual field children."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N00", "name": "The Intelligent Investor Combines a Sound Framework with Emotional Discipline", "path": "threads/The Intelligent Investor Combines a Sound Framework with Emotional Discipline.md", "note_sha256": "d6d8b2cdc1e8e916decca0d7c696716664031f3e80bd6cd00f1981fbaed44f0c", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Buffett's lifetime-investing synthesis of an ordinary intellectual framework and emotional discipline."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves cover the framework, investor policies, Mr. Market's behavioral test, and margin-of-safety capstone."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The preface authorship is wrong and Endnotes/Footnote are generic apparatus rather than concrete proof of the root claim."},
+        {"dimension": "qualification", "score": 1, "rationale": "It says the enterprising path brings added risk, contradicting the book's explicit effort-not-risk return principle."},
+        {"dimension": "consequence", "score": 2, "rationale": "It turns the synthesis into margin, diversification, automation, and refusal to follow market mood."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains the margin prerequisite, investment-definition elaboration, behavioral qualification, and founding concept."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N09", "name": "The Investor Is His Own Worst Enemy", "path": "threads/The Investor Is His Own Worst Enemy.md", "note_sha256": "f44cf783c606f0d30c5ef09f5f27569a4dc59a8ac7aa122c58c514ac915ded51", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It makes self-defeating temperament the chief obstacle and distinguishes attitude from selection arithmetic."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Internal danger, precommitted mechanical defenses, and Chapter 17 case failures form a major-thread argument."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 8 and 17 support the mechanism and cases, but the preface is misattributed and does not contain Graham's worst-enemy formulation."},
+        {"dimension": "qualification", "score": 2, "rationale": "It explains why disciplines must be adopted before panic rather than trusted to in-the-moment willpower."},
+        {"dimension": "consequence", "score": 2, "rationale": "It redirects investing work from forecasts to behavioral systems that survive panic."},
+        {"dimension": "connections", "score": 2, "rationale": "It develops the root's emotional half and explains the adviser and risk dependencies."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N07", "name": "The Investor Should Price, Not Time, the Market", "path": "threads/The Investor Should Price, Not Time, the Market.md", "note_sha256": "57d6e86f5c02cf766c2e7aa490aa08d6fb6a62303f51ee1a729db0f751ad568f", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states buying below fair value rather than forecasting market direction and treats quotations as optional offers."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Offer-versus-guidance, Mr. Market's mechanism, and nonforecasting policy form a coherent major chain."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "A&P and Mr. Market are correct, but the explicit timing-versus-pricing definition and two policies are incorrectly bound to Chapter 1 instead of Chapter 8."},
+        {"dimension": "qualification", "score": 2, "rationale": "It rejects top-and-bottom calling and makes inaction normal unless value divergence is material."},
+        {"dimension": "consequence", "score": 2, "rationale": "It confines the investor's task to judging quotations against value rather than predicting direction."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains Mr. Market as elaboration, self-discipline as qualification, dollar-cost averaging as application, and fluctuation as prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N08", "name": "The Return Sought Should Depend on Effort, Not on Risk Tolerance", "path": "threads/The Return Sought Should Depend on Effort, Not on Risk Tolerance.md", "note_sha256": "812ec743469687acb684f2d1da765838203d3a3dc75e425871b58432c2d90dc6", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states Chapter 4's reversal of conventional risk-return advice and assigns maximum return to maximum intelligent effort."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The effort premise and bargain-versus-bond implication form a complete supporting argument."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 4 directly supplies both the rule and 1965 bargain-versus-4.5%-bond aside; one duplicate reasoning reference is mislabeled Chapter 5 but does not leave the note without the correct anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "It conditions the reframe on genuine work and a real bargain rather than self-description."},
+        {"dimension": "consequence", "score": 2, "rationale": "It makes investors match return ambition to their actual capacity and effort."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies N02, elaborates N03, and explains margin of safety as effort's protection mechanism."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N27", "name": "The Shareholder Is an Owner, Not a Spectator", "path": "threads/The Shareholder Is an Owner, Not a Spectator.md", "note_sha256": "85103fb7aceb71d3a8baebc36badf27c055f62699db7c1734ba31160d643e860", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states ownership rights, historical shareholder passivity, proxy reading, peer comparison, and action against unproductive management."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Owner authority, passivity-enabled entrenchment, and proxy/voting duty form a distinct major branch."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 19 and its commentary provide the takeover mechanism, Graham's earlier plea, and Enron proxy disclosure case."},
+        {"dimension": "qualification", "score": 2, "rationale": "It recognizes the limited power of a small holder while preserving realistic duties to read, vote, and avoid conflicts."},
+        {"dimension": "consequence", "score": 2, "rationale": "It makes governance, compensation, and dividend policy part of security analysis."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains the dividend-policy application and the ownership and governance-risk relationships."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "N10", "name": "Valuation Anchors a Stock Price to Its Earnings Power", "path": "threads/Valuation Anchors a Stock Price to Its Earnings Power.md", "note_sha256": "cc616dc96c7f3b61139c256a9ee256ef29ae30d6e8a186673aa55d9473396e81", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states price-relative investment merit and combines normalized earnings, book value, and the defensive blended ceiling."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Price-relative value, future-earnings capitalization, and the Chapter 14 product ceiling form a coherent supporting method."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 3 and 14 evidence is useful, but Chapter 11 is incorrectly said to generate the 15 and 1.5 numerical factors."},
+        {"dimension": "qualification", "score": 2, "rationale": "It requires averaged, adjusted, conservatively estimated earnings rather than a single reported year."},
+        {"dimension": "consequence", "score": 2, "rationale": "It makes thorough analysis operational by comparing each quotation with an earnings-and-assets anchor."},
+        {"dimension": "connections", "score": 2, "rationale": "It explains its application under N01, two qualification children, and Graham-number and intrinsic-value prerequisites."}
+      ]
+    }
+  ]
+}

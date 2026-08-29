@@ -1,0 +1,819 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "intellectuals-and-society",
+  "generated_at": "2026-08-20T20:04:48Z",
+  "section_records_sha256": "61de603d9bf5991a5902db380c505a16dd4026a843f0c9b477affac4ae2f462b",
+  "score_summary": {
+    "concepts": {
+      "total": 14,
+      "score2": 13,
+      "below2": 1
+    },
+    "threads": {
+      "total": 31,
+      "score2": 28,
+      "below2": 3
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "dispersed-knowledge",
+      "path": "concepts/Dispersed Knowledge.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The definition turns the source's qualified statement that it is 'doubtful whether' one person has one percent of consequential knowledge into the categorical claim that no one does.",
+      "suggested_repair": "Restore the source's epistemic hedge in the opening definition while retaining the Soviet-price, retail-clustering, and post-planning examples that support the broader dispersion claim."
+    },
+    {
+      "kind": "concept",
+      "id": "track-record",
+      "path": "concepts/Track Record.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its sole example, 'Track record as the missing test,' restates the definition and Chapter 9 prescription but never shows a prediction or policy being compared with its later outcome.",
+      "suggested_repair": "Add and explain a concrete Chapter 9 record, such as a named failed prediction or policy and its observed consequence, then show how comparison with the feasible alternative operationalizes track record."
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The root claim captures the Preface's institutional transmission mechanism but not the book's central answer about why influential ideas persist without external accountability across economics, law, media, and war.",
+      "suggested_repair": "Rewrite the root claim to join transmission through the intelligentsia to the feedback and accountability deficit, while naming that dispersed knowledge and vision-driven filtering explain why the resulting errors persist."
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "All four moves remain within Preface-level transmission; they do not reconstruct the causal chain from intellectual facility and internal validation through institutional insulation to domain-level consequences.",
+      "suggested_repair": "Replace or extend the moves with a book-spanning chain: idea production, second-hand institutional diffusion, weak external tests and feedback, selective or vision-led persistence, and consequences demonstrated in the domain chapters."
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Both anchors and every reasoning move bind only to the Preface, so the root lacks evidence from the economic, media, legal, strategic, and professional-status branches it must decompress.",
+      "suggested_repair": "Retain one Preface transmission anchor and add explained cross-chapter anchors showing external-test failure and at least two materially different consequences, with exact bindings to their normalized source units."
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The democratic-versus-totalitarian scope limit bounds where influence can be studied, but it does not supply the major counterpressure required of a root thread, such as externally tested intellectual work or cases where facts and common sense constrain influence.",
+      "suggested_repair": "Add a book-grounded counterpressure that distinguishes intellectual work corrected by empirical tests and acknowledges the source's credited successes or limits on intelligentsia influence, then explain why the main mechanism still holds."
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The consequence only advises readers to inspect institutional vehicles; it does not state the book-wide consequence that uncorrected ideas can alter rules and impose costs on people who neither originated nor implemented them.",
+      "suggested_repair": "State the predictive and institutional consequence of accepting the full thesis: assess ideas by externally visible results and carrier-institution track records before allowing insulated influence to harden into policy."
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The root omits explicit relationships to four major child threads: I03 on dispersed knowledge, I04 on economic process, I05 on social visions, and I09 on professional incentives.",
+      "suggested_repair": "Add role-labeled connections to all four omitted major branches and explain how each supplies a distinct premise, mechanism, application, or institutional condition in the root argument."
+    },
+    {
+      "kind": "thread",
+      "id": "I17",
+      "path": "threads/Business Performance Is a Partial External Test.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The note says only that businesspeople can do wrong and that competitor losses are part of competition; it never explains why market performance is only a partial external test, despite that limitation appearing in the title.",
+      "suggested_repair": "Add a source-grounded boundary on what revenue, customer switching, and bankruptcy can establish, and distinguish firm performance from a complete test of external costs, legality, or social merit."
+    },
+    {
+      "kind": "thread",
+      "id": "I18",
+      "path": "threads/Rhetoric Can Conceal Trade-Offs.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The only anchor lists asserted rights and repeats that no obligation was agreed; it does not terminate in a concrete case or consequence, so it is insufficient for a supporting decoder.",
+      "suggested_repair": "Use one of Chapter 4's concrete cases—terrorists and the Geneva Convention or the unborn generation and Social Security—and explain exactly how the 'right' or 'contract' label hides the absent agreement and cost bearer."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "deterrence",
+      "name": "Deterrence",
+      "path": "concepts/Deterrence.md",
+      "note_sha256": "755da439b0fafd0b12889b4da11bca8f9c4e83fb1945a8d92c43c8dde9ca21be",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines deterrence as an adversary's cost-risk judgment produced by perceived capability and will, not as weapons or peaceful intent alone."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how unenforced commitments and delayed responses make aggression look winnable by eroding credibility."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Rhineland admission, the sequence through Munich, Reagan's buildup, and crime incentives give explained anchors across source units 11–13."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the strategic mechanism from both the anointed vision's focus on arms and feedback received after a decision."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects deterrence to the strategic root branch, credible capability, and the later replay of context-free anti-war lessons."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dispersed-knowledge",
+      "name": "Dispersed Knowledge",
+      "path": "concepts/Dispersed Knowledge.md",
+      "note_sha256": "dc831f7de24d574ae30cbe90b538ca1bff828303281d82892cc3a4dca35127f1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the Hayekian category as consequential local and often unarticulated knowledge dispersed among many holders."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows why upward transmission fails and why markets, prices, traditions, and restraint mobilize information no planner can collect."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Twenty-four million Soviet prices, retail clustering, and post-planning growth concretely support dispersion, though the opening removes the source's hedge about the one-percent estimate."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the informational substrate from corrective feedback and from the vision that presumes elite concentration of knowledge."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the knowledge premise legible for the major thread and for the price mechanism that follows from it."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "external-test",
+      "name": "External Test",
+      "path": "concepts/External Test.md",
+      "note_sha256": "2def1fee25a8546218d114e39e720aca79dce1b7f7a16149e81fba80c454109b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an independent empirical criterion that can falsify a claim regardless of professional opinion."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how consequences outside peer control correct science, engineering, business, and comparative policy claims."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Einstein's eclipse, Lenin's New Economic Policy reversal, and Chapter 9's track-record test anchor the function across five source units."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Cleanly separates a falsifying standard from the feedback channel carrying results and from peer-controlled internal validation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the missing criterion in the accountability argument and the standard enforced by the track-record remedy."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "feedback",
+      "name": "Feedback",
+      "path": "concepts/Feedback.md",
+      "note_sha256": "d3da55012eb226ccae160e2da81a1f030bd8b5389842746fd678b28ad616e3d7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines feedback as consequential external information that forces adjustment rather than merely prompting debate."},
+        {"dimension": "operation", "score": 2, "rationale": "Links losses, prices, and empirical tests to correction, then explains why separation from implementation severs that loop."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Ten explained cases span the Preface and Chapters 1–9, including business loss, crime-policy reversal, courts, media, and war."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the running corrective signal from an external-test event and from like-minded peer approval."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explicitly makes feedback the hinge connecting accountability to the domain chapters and the contrasting business case."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "idea-producing-occupation",
+      "name": "Idea-Producing Occupation",
+      "path": "concepts/Idea-Producing Occupation.md",
+      "note_sha256": "fb6b7c696672ee83dbdc9d419fc2a78825d87b9073c0662655e9d4fcc5a803ec",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the occupation by ideas as end-product rather than intelligence, prestige, virtue, or work complexity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains why an ideas-only output creates a distinctive separation from implementation and its consequences."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Salk, Gates, Smith, Marx, the Preface scope, and Chapter 9 recognition all illuminate the occupational boundary and incentive effect."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates occupational output from intellectual facility and the broader disseminating intelligentsia in both positive and negative terms."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the first premise for defining the population whose feedback and incentive structure the book studies."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "institutional-insulation",
+      "name": "Institutional Insulation",
+      "path": "concepts/Institutional Insulation.md",
+      "note_sha256": "9f60e44aab26d8f8edae953ed5540c5e0b8f088a1fb303943429f0a644cef9e0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines tenure, appointments, press protections, and endowments as arrangements detaching idea-producers from error costs."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how lower error costs and successor selection preserve a vision and make insulation self-perpetuating."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The retained reputations of Sartre, Ehrlich, and Nader and tenure defended as academic freedom concretely support the mechanism."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the structural shield from internal peer judgment and from the track record whose consequences it prevents."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates the structural cause of untested generalization and the reason external track-record visibility is needed."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "intellectual-facility",
+      "name": "Intellectual Facility",
+      "path": "concepts/Intellectual Facility.md",
+      "note_sha256": "b5b8592e11709730369a17787bc818e92e8a47814b73ab396bc47e9cb6da6c93",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines intellect as manipulating complex abstractions and distinguishes it from judgment-bearing intelligence and experience-bearing wisdom."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how brilliance can lend prestige and durability to error rather than selecting for truth."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Marx's labor theory and the source's 'intelligence minus judgment' formulation bind the distinction to Chapter 1."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates mental capacity from occupational output and from the empirical tests that decide whether elaborated ideas fit reality."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why the accountability deficit matters: impressive elaboration increases the influence of uncorrected mistakes."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "intelligentsia",
+      "name": "Intelligentsia",
+      "path": "concepts/Intelligentsia.md",
+      "note_sha256": "f26120ec9e94a0ba6a008f2aed6934b53962d8effa1a3d167bf0f9e88a1105c2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the broader penumbra of educators, journalists, aides, clerks, and activists that includes but exceeds idea-producers."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains second-hand diffusion and coordinated-looking filtering produced by a shared vision without conspiracy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Preface penumbra, media filtering, and Chapter 9 climate of opinion show transmission across three material recurrences."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the disseminating class from the narrower producing occupation and from selective salience as an effect."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the carrier that links idea production to institutional power and public filtering."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "internal-validation",
+      "name": "Internal Validation",
+      "path": "concepts/Internal Validation.md",
+      "note_sha256": "6f1b090e8d7b35449c6fd77f8e0ae39c5c9cade457d0dcf5e109dd776c61b379",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines peer-controlled judgments of interest, originality, elegance, or ingenuity within the realm of ideas."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how like-minded consensus becomes circular and preserves error when no external correction can override it."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Deconstructionism, non-empirical terms of esteem, and plausibility-driven media criteria provide explained Chapter 1 and 5 cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts peer opinion with both independent external tests and the feedback capable of overturning peer judgment."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the self-sealing test at the center of the accountability thread's contrast."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "results-doctrine",
+      "name": "Results Doctrine",
+      "path": "concepts/Results Doctrine.md",
+      "note_sha256": "17dcc52a2fd775a205022825c32902abb9cf754dfda7ee62772dd68c5afd295c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines deciding by preferred social outcomes rather than rules known in advance and applied as written."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how changed rules alter incentives while courts cannot monitor dispersed second-order consequences or reverse precedents."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unmonitorable judicial repercussions and the farm-wheat commerce case concretize both the institutional limit and doctrinal expansion."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the law-specific doctrine from its parent vision and from the corrective feedback courts lack."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the legal mechanism used by the causation and crime-policy branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "revealed-preference",
+      "name": "Revealed Preference",
+      "path": "concepts/Revealed Preference.md",
+      "note_sha256": "096df877ce2dcec2c391a2d4f411c5dc791591d36bdfd78ffe4f06122a949a7c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines priorities disclosed by costly behavior rather than costless claims, surveys, or self-conceptions."},
+        {"dimension": "operation", "score": 2, "rationale": "Uses observed choice both as an economic value signal and as a diagnostic of intellectuals' allocation of attention."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The lawn-versus-television test, ignored poverty reductions, and Pavarotti valuations map real choices to stated priorities."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates costly conduct from professed vision and from feedback returned to a decision-maker."},
+        {"dimension": "book_role", "score": 2, "rationale": "Provides the source's own diagnostic for testing whether professed concern matches intelligentsia behavior."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "selective-salience",
+      "name": "Selective Salience",
+      "path": "concepts/Selective Salience.md",
+      "note_sha256": "703c7d8468e4c36852e105ce5b7267d404d27d21320c22398ea39d9af0476ce5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a patterned selection of atypical samples, omissions, and frames that yields a vision-aligned public picture."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how shared plausibility makes confirming facts prominent and complicating facts disappear without coordinated deception."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Asian-American omission and the atypical 1983 unemployment broadcast demonstrate how the filtering changes the received picture."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the act of filtering from the vision guiding selection and from the intelligentsia performing it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the mechanism connecting institutional filtering to the optional-reality thread."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "track-record",
+      "name": "Track Record",
+      "path": "concepts/Track Record.md",
+      "note_sha256": "78b544f3ad7f0d36aeac447e0a87879677b03e52eb15705fd194a3dd4bdf9d7a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines accumulated predictions and policy consequences evaluated empirically against alternatives rather than intentions."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how reputational or material enforcement selects against repeated error and why missing enforcement permits recurrence."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The only example repeats Chapter 9's missing-test prescription; it supplies no worked prediction-policy-outcome comparison that decodes the concept in use."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes accumulated history from a single external test and from insulation that prevents the history from carrying costs."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept to the explicit track-record thread, the accountability remedy, professional incentives, and repeated strategic error."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "vision",
+      "name": "Vision",
+      "path": "concepts/Vision.md",
+      "note_sha256": "86daf830a5731dd675704e20761972b8b9bc393c7800b351e6659c675a610052",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a pre-analytic causal conception and distinguishes constrained and anointed versions of how social problems are understood."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the vision determines questions, salient facts, and reinterpretations before evidence is assessed."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Income distribution, interwar disarmament, equality assumptions, knowledge concentration, judging, and replayed slogans span the concept's major recurrences."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the upstream lens from peer validation of particular ideas and the downstream act of selective salience."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains the recurring cross-domain pattern and links directly to causal substitution and misapplied historical lessons."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I20",
+      "name": "Abstract Categories Can Erase Human Variation",
+      "path": "threads/Abstract Categories Can Erase Human Variation.md",
+      "note_sha256": "8818a75faf0545280172f986911c3efaa6b378ad7bd5224c54b666b3a300f9e9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims specifically that representative group categories erase consequential individual variation and make equality in one dimension look sufficient."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from abstract people through multidimensional difference to an unjustified presumption of equal outcomes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Combs versus Ruth and industry dominance by different groups show why equal aggregates do not establish equal relevant characteristics."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly preserves the possibility of real barriers while limiting the objection to treating equality as the unsupported default."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows that category-first reasoning replaces investigation of real people and can manufacture problems that are theory-reality gaps."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as an elaboration of social vision and an application point for outcome-first legal causation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I02",
+      "name": "Accountability Depends on How Claims Meet Reality",
+      "path": "threads/Accountability Depends on How Claims Meet Reality.md",
+      "note_sha256": "abfe056deb4c80bf7124c8c27661a84f53fec91cb3de8e37afa92f6452e9b339",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the occupational fault line between claims corrected by consequences and claims governed mainly by internal validation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects external criteria, result-driven esteem, circular peer criteria, and differing occupational behavior in three ordered moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Collapsed bridges, ruined financiers, and Einstein's demanded eclipse explain what independent correction does."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that internally validated ideas can be powerful and that peer esteem exists in tested fields but follows empirical results."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies persistence without contrary evidence as the condition later traced across every domain."},
+        {"dimension": "connections", "score": 2, "rationale": "Labels self-sealing approval and implementation separation as elaborations and business performance as the counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I10",
+      "name": "An Occupation Is Defined by Its Output, Not Its Prestige",
+      "path": "threads/An Occupation Is Defined by Its Output, Not Its Prestige.md",
+      "note_sha256": "8ea6ad0b1ae97ee0b8e18ebb922b90a02215dda065f9b5ea92e75fa6aa11282c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines the relevant occupation by ideas as end-product and explains why this boundary enables incentive analysis."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from output rather than brainpower, through the non-criterion of complexity, to the distinct feedback structure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Salk, Gates, Smith, Marx, and campus-field comparisons make both the occupational boundary and its consequences concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "Bounds the category as descriptive rather than honorific and notes that originality is not required."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the later accountability claims apply to idea-producers rather than everyone doing complex mental work."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates capacity as prerequisite context, implementation separation as elaboration, and business performance as counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I17",
+      "name": "Business Performance Is a Partial External Test",
+      "path": "threads/Business Performance Is a Partial External Test.md",
+      "note_sha256": "c6cfd13ad5488bab130ec751ca06d1c7d5ddfbf25b4c87e6087ac8f027b6d530",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies revenue, cost, customer switching, and competition as external corrections absent from insulated intellectual claims."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from forced response to losses, through consumer exit, to the fragility of retrospective market dominance."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Smith Corona's collapse and Lenin's New Economic Policy reversal show separate firm-level and system-level encounters with performance."},
+        {"dimension": "qualification", "score": 1, "rationale": "The disclaimer that businesspeople can do wrong does not explain the title's 'partial' limit or what market performance fails to test."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects the misreading of ex post share as power to antitrust rules that punish price-cutters in consumers' name."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the case as both the accountability counterpoint and an application of process-aware economic analysis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I24",
+      "name": "Crime Policy Depends on Expected Consequences",
+      "path": "threads/Crime Policy Depends on Expected Consequences.md",
+      "note_sha256": "916fb6123095dec0e5e5f092200afaac1141b214195a7bee5ebf67b10383549a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that crime responds to perceived detection, punishment, and victim-defense costs rather than only to theorized root causes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Traces simultaneous reductions in crime costs through offender incentives to the observed rise and later reversal."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "US murder-rate changes and Singapore-versus-Britain crime and handgun figures tie the mechanism to comparative outcomes."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges unequal background causes while distinguishing that injustice from the empirical effect of deterrence and incarceration."},
+        {"dimension": "consequence", "score": 2, "rationale": "Predicts how legal rules changing perceived costs affect crime and why public feedback eventually reversed policy."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies crime as the concrete application of the legal parent's omitted incentive analysis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I25",
+      "name": "Deterrence Requires Credible Capability",
+      "path": "threads/Deterrence Requires Credible Capability.md",
+      "note_sha256": "502075e0e6b3aaae13c013df3a31f5af9df9da08a914951272b43cab7fd22a1a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that deterrence depends on the adversary expecting both capacity and willingness to enforce commitments."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two sufficient supporting-role moves show cumulative credibility erosion and the lost low-cost Rhineland intervention."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The crisis sequence, Hitler's Rhineland admission, and Czech tanks later used against France show the mechanism and cost."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that credibility was partly restored by 1939 but only after the cheap deterrent opportunity had disappeared."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how an avoidable low-cost response became the costliest war after repeated signals of non-enforcement."},
+        {"dimension": "connections", "score": 2, "rationale": "Names the parent relationship as an elaboration of the credibility mechanism in the broader strategic claim."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I16",
+      "name": "Distributional Judgments Need Feasible Comparisons",
+      "path": "threads/Distributional Judgments Need Feasible Comparisons.md",
+      "note_sha256": "a6a29ee36b97c05fed51b07a6693b883e97fa2d14632de6e14d77ff69ec4f96b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that visible prices and disparities underdetermine causes, alternatives, and effects of changing rules."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from price-as-signal through multicausal group differences to interventions that remove options without removing conditions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Oregon payday closures and cross-national rent-control shortages show how symptom-directed rules change feasible options."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves real barriers and possible opportunity-widening action while rejecting automatic causal inference from outcomes."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why taking sides against a visible symptom can harm all parties across housing, wages, lending, and crime."},
+        {"dimension": "connections", "score": 2, "rationale": "Specifies process analysis and prices as prerequisites and outcome-first legal reasoning as the application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I04",
+      "name": "Economic Abstractions Need Incentive and Process Checks",
+      "path": "threads/Economic Abstractions Need Incentive and Process Checks.md",
+      "note_sha256": "57325ea70e8015f810a3c7797206b1ad439034bac2dc345ec1abda362d025cc3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that distributional and market critiques fail when they omit scarcity, incentives, prices, and production processes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from scarcity through the misleading fixed-pot frame to the hidden zero-sum premise and consumer valuation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Price-cutting fortunes and longitudinal taxpayer mobility test the process view against two distinct economic abstractions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes institutional comparison from denying business wrongdoing and productivity from moral merit."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why interventions built on the fixed-pot vision suppress mutually beneficial transactions and harm intended beneficiaries."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns prices and distributional comparison as elaborations and business performance as the external-test application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I13",
+      "name": "Experience Can Encode Knowledge Before Theory Explains It",
+      "path": "threads/Experience Can Encode Knowledge Before Theory Explains It.md",
+      "note_sha256": "ed2f1d8aa6e916361a8cebef77aa0f97f45be538425c0500ba0e7010c4e65966",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that surviving practices can embody trial-and-error knowledge participants cannot fully articulate."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains practices as selected adaptations, systemic feedback as the carrier, and override as informational loss."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Retail clustering and Holmes's experience-over-logic maxim instantiate tacit coordination in markets and law."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats deference as comparative and defeasible, preserving a role for experts and reform rather than making tradition infallible."},
+        {"dimension": "consequence", "score": 2, "rationale": "Predicts that uninformed override tends to recreate failures that selected practices had learned to avoid."},
+        {"dimension": "connections", "score": 2, "rationale": "Makes dispersed knowledge the prerequisite and empirical discipline the complementary limit on reason."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I26",
+      "name": "Historical Analogy Can Repeat Error When Context Is Ignored",
+      "path": "threads/Historical Analogy Can Repeat Error When Context Is Ignored.md",
+      "note_sha256": "b871b4b2174a093324734cb3d674f59653470a12f86a82c23ed09a4c05605a03",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that anti-war analogies mislead when they omit changed incentives, preparedness, timing, and credibility."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Traces replayed slogans through omitted strategic variables to outcomes opposite the vision's predictions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 2007 surge and Tet cases show concrete predictions and perceptions diverging from measured military outcomes."},
+        {"dimension": "qualification", "score": 2, "rationale": "Accepts the First World War as genuinely futile while limiting the error to treating that valid case as a universal axiom."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why context-free disarmament and withdrawal can undermine peace and why non-enforced records permit recurrence."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the note to strategic incentives and identifies track-record enforcement as the test that would catch replayed error."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I00",
+      "name": "Ideas Gain Power Through Institutions",
+      "path": "threads/Ideas Gain Power Through Institutions.md",
+      "note_sha256": "0f3986ea925ba79b15ffe318bcd326596a7d3958a115a70e32496eb313d01415",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The Preface-specific transmission claim is coherent but insufficient as the root answer because it omits the book-wide feedback and accountability thesis."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Four typed moves satisfy the count floor but remain a Preface synopsis rather than reconstructing how insulation, vision, and weak external tests produce persistent cross-domain error."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The two explained anchors are source-specific, yet every move and anchor comes from source unit 004 and does not ground the root across its economic, legal, media, war, and status branches."},
+        {"dimension": "qualification", "score": 1, "rationale": "The totalitarian-scope caveat is real but does not present the root role's major counterpressure to the claimed social danger or its limits."},
+        {"dimension": "consequence", "score": 1, "rationale": "Advising attention to institutional vehicles is useful but under-explains the imposed social costs and external-accountability response that follow from the full book."},
+        {"dimension": "connections", "score": 1, "rationale": "Role explanations are present for six links, but the root omits major children I03, I04, I05, and I09, leaving four branches out of the decode map."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I06",
+      "name": "Institutions Can Filter the Social World",
+      "path": "threads/Institutions Can Filter the Social World.md",
+      "note_sha256": "fd281409ff7e8278633e1d986b23cd00405a376ba4e64598e342dc58ed87ad38",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that shared-vision selection by media and academia can make a partial world-picture feel complete."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from non-conspiratorial filtering through plausibility-based selection to coherence achieved by omission."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Asian-American omission case explains exactly how excluded comparison data would disrupt a racism-centered story."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes shared perception and selection from a cabal or deliberate lying."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how systematic misinformation can coexist with public confidence and preserve counterproductive policies."},
+        {"dimension": "connections", "score": 2, "rationale": "Links emotional framing and subjective truth as elaborations and identifies media filtering as an application of institutional transmission."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I01",
+      "name": "Intellectual Facility Is Not Practical Wisdom",
+      "path": "threads/Intellectual Facility Is Not Practical Wisdom.md",
+      "note_sha256": "e0604d38df60d8d6fea81b03e30efbe9c66d0d3da69b97ed55b2e95fb9fb0663",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that abstraction skill does not establish judgment about complex society and can support unwise conclusions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates intellect from judgment, shows elaboration serving false premises, and explains prestige persisting without feedback."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Marx's labor theory and Rawls's categorical priority of justice are explained as distinct forms of ingenious but testable error."},
+        {"dimension": "qualification", "score": 2, "rationale": "Affirms intellect as genuine capacity and specifies judgment, empirical testing, experience, and knowledge as the missing complements."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why selection for ingenuity rather than correctness lets brilliant errors retain policy influence."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates occupational definition and empirical discipline as elaborations and accountability as the prerequisite correction mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I11",
+      "name": "Internal Approval Can Become Self-Sealing",
+      "path": "threads/Internal Approval Can Become Self-Sealing.md",
+      "note_sha256": "8f0466a93218a079913f97145140c3ae2d721c66aded1e370e60e41c76acd76f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that consensus among people sharing prior beliefs tests group compatibility rather than external validity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from prior-dependent plausibility through circular consensus to lethal ideas surviving an in-group test."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The source's vocabulary of 'innovative,' 'nuanced,' and 'reactionary' demonstrates evaluation without empirical reference."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the danger to like-minded validators and notes that dissent or externally exposed members would break pure circularity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how confident claims persist and shape policy independently of fit with the world."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies accountability as the prerequisite frame and selective salience as the downstream extension of consensus over evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I03",
+      "name": "Knowledge Exceeds What Can Be Fully Articulated",
+      "path": "threads/Knowledge Exceeds What Can Be Fully Articulated.md",
+      "note_sha256": "eee5c36dfbed35252db8398a8453ce7e8fcbe3ac397b15176f56d891ffef12e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that centralized plans omit local, practical, and unarticulated social knowledge that cannot be fully gathered."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from dispersion through impossible upward transmission to the asymmetry between concentrated power and unconcentrated knowledge."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Twenty-four million Soviet prices and China and India's post-planning growth make the scale and comparative consequence concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves a circumscribed expert role and acknowledges fallible evolved practices while arguing comparative knowledge capacity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why overriding systemic processes discards coordinating information while insulating surrogate decision-makers from error costs."},
+        {"dimension": "connections", "score": 2, "rationale": "Links encoded practice and empirical discipline as elaborations and the price mechanism as an application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I07",
+      "name": "Legal Aims Must Be Tested Through Consequences",
+      "path": "threads/Legal Aims Must Be Tested Through Consequences.md",
+      "note_sha256": "643c922b7a47ca471b8e9b8131596b79ee1d19cd1df70e31763260e0b254016e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that preferred-result doctrines require causal and incentive knowledge courts cannot obtain as effects spread."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts rule of law with outcome choice, identifies absent monitoring, and shows actual results outrunning judicial intent."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The farm-wheat commerce expansion and Kelo's unrealized redevelopment show doctrine and irreversible consequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows cautious reversal of some precedents and limits the objection to imagined-results adjudication rather than all judicial review."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains uncertainty, increased litigation, irreversible precedent, and costs imposed far beyond the parties."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates aggregate causation and crime incentives as elaboration and application, with accountability as the prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I23",
+      "name": "Outcome-First Doctrine Can Misread Causation",
+      "path": "threads/Outcome-First Doctrine Can Misread Causation.md",
+      "note_sha256": "0b227ae3810cef9d2cf487f97223386f129f5c85ae06723daac15c7ef99791ad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that aggregate under-representation cannot by itself establish wrongdoing because it assumes unsupported even outcomes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the false distribution presumption through costly-to-disprove accusations to settlements recycled as evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Sears's complaint-free fifteen-year case and Wards Cove's two recruiting markets expose different causal failures of aggregate inference."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly allows real discrimination while rejecting burden-shifting from an aggregate that does not identify its cause."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how cases, settlements, and media citation form a self-reinforcing evidentiary cycle."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies the legal parent and the economic underdetermination argument as distinct prerequisites."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I30",
+      "name": "Powerful Ideas Need Stronger Accountability",
+      "path": "threads/Powerful Ideas Need Stronger Accountability.md",
+      "note_sha256": "e12baf14b05d4ba7ca4ffe3277f720c59e02ae49df2e63c6099d9b02efe8306c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that institutions imposing ideas on non-originators owe visible track-record accountability."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Links uncritical acceptance to bureaucratic conversion of vision into law and then to public track-record scrutiny."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The NEA and French teachers' union comparison shows similar institutional propagation across countries and eras."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes facts, experience, common sense, and lower US deference as real countervailing limits on influence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why failing to inspect carrier institutions cedes rule-changing power uncorrected by consequences."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects track-record enforcement as elaboration and indirect institutional influence as the application target."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I15",
+      "name": "Prices and Incentives Coordinate Knowledge and Action",
+      "path": "threads/Prices and Incentives Coordinate Knowledge and Action.md",
+      "note_sha256": "7d3a6fdbba9f986a62b98c9fedd69938f28133df26da32141d69f25448b6e20a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that prices, gains, and losses transmit scarcity information and shape choices beyond aggregate planning."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from prices as signals through unavoidable loss feedback to the comparatively evadable signals facing political actors."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Engels's beet-sugar and button example and Soviet warehouses beside queues explain both information transmission and its absence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that prices and profits convey rather than create scarcity, so removing them removes the signal, not the constraint."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects suppression of price signals to recurrent control failures and costless third-party preference imposition."},
+        {"dimension": "connections", "score": 2, "rationale": "Makes economic process the prerequisite and distributional causation the price-signal application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I09",
+      "name": "Professional Status Can Reward Untested Generalization",
+      "path": "threads/Professional Status Can Reward Untested Generalization.md",
+      "note_sha256": "eb30b2cbc766e880dee5a37247ddd3a240200f365d303074183928364a0e744b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that public recognition rewards going beyond expertise while insulation prevents proportional exposure to implementation failure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from peer validation and public commentary through Posner's citation-recognition gap to the absence of malpractice costs."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Russell, Chomsky, Ehrlich, specialist acclaim, and the DDT consequence make the incentive contrast concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects a necessary bad-faith motive and explains how rationalization can produce the same structural effect sincerely."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why the incentive structure selects sweeping claims and can expose whole societies to untested ideas."},
+        {"dimension": "connections", "score": 2, "rationale": "Maps indirect influence and durable insulation as elaborations, track record as remedy, and accountability as prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I27",
+      "name": "Public Influence Can Be Indirect and Cumulative",
+      "path": "threads/Public Influence Can Be Indirect and Cumulative.md",
+      "note_sha256": "f8b8f43d3af5359e232cca7d78de45a45a7f1572134b48e60f10ca67dfac2fc7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that institutional carriers can propagate a vision to people who never read or accurately understand its originator."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from absorbed frameworks through media and education filters to cumulative effects in law, defense, and cohesion."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "French teachers' unions rewriting interwar textbooks shows a carrier altering a generation's strategic frame."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes general vision influence from ignored particular predictions and denies influence to every individual producer."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why an idea's reach can exceed its evidence and why weakly corrected carriers become the accountability target."},
+        {"dimension": "connections", "score": 2, "rationale": "Names professional incentive as prerequisite and stronger carrier accountability as the resulting application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I14",
+      "name": "Reason Needs Empirical Discipline",
+      "path": "threads/Reason Needs Empirical Discipline.md",
+      "note_sha256": "5b2b161a9c26ce93b153053bd735032bbcbca8ad12e7c85ae2fbcf29f2b06b30",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that coherent deduction from mistaken premises requires observation and comparison to decide fit with the world."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from verbal evasion through non-transferable authority to notions overriding dispersed knowledge when tests are absent."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Russell's 1930s disarmament advocacy and the nonexistent timber famine show transferred authority and failed expert prediction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves reason's legitimate use within circumscribed expertise and rejects only its conversion into general social authority."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why untested premises preserve vision-fitting conclusions across economics, law, and war."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the thread to intellectual facility as mechanism and dispersed knowledge as the prerequisite limit on justification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I19",
+      "name": "Revealed Choices Can Challenge Observer-Centered Plans",
+      "path": "threads/Revealed Choices Can Challenge Observer-Centered Plans.md",
+      "note_sha256": "1a08542dbc4946e73d620b2f3d1aceecd0b0ef826c9ce5003dd34161eec0902e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that behavior under real options can reveal priorities divergent from generous stated intentions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the costly-choice test through applying it to intelligentsia effort to neglected successes outside the vision."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The lawn choice and monthly Chinese and Indian poverty exits show the diagnostic at individual and institutional scales."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats behavior as diagnostic rather than conclusive about motive and preserves the source's explicit bad-faith disclaimer."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes allocation of attention and scrutiny evidence of actual priority rather than relying on professed concern."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this decoder as the behavioral test applied to the parent thread's vision-versus-analysis conflict."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I18",
+      "name": "Rhetoric Can Conceal Trade-Offs",
+      "path": "threads/Rhetoric Can Conceal Trade-Offs.md",
+      "note_sha256": "c14568f90e3332a748272475f9d0307ee74d4685196625dd3d6ec268bf69a167",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that rights language hides mechanisms and cost-bearing obligations by presenting a contested benefit as costless."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from rights implying obligations through vision-hidden trade-offs to unauthorized third-party sovereignty."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The lone anchor restates asserted living-wage, housing, and health-care rights but supplies no concrete actor, agreement, or observed consequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows legal obligations while distinguishing physical imposition from a logical or empirical basis for calling the benefit a right."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how hidden trade-offs shift costs to absent parties across wages, housing, and lending."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies the parent vision as the prerequisite frame that converts trade-offs into apparent solutions."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I21",
+      "name": "Selective Salience Can Create an Optional Reality",
+      "path": "threads/Selective Salience Can Create an Optional Reality.md",
+      "note_sha256": "320e1e1a1c25f895c96043f808b1eb376584086b43a949dd20bfed7041b5c58c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that emotionally satisfying selection can create a compelling incomplete world by omitting mundane explanations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from dramatic preference through vision-first fact checking to corrections that never match the original story's reach."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The disproven black-church-arson epidemic and five-question hunger claim each show omitted base facts and buried corrections."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that shared vision and low error cost can produce the distortion without deliberate lying."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why the vivid false version, rather than the later correction, becomes the public's durable memory."},
+        {"dimension": "connections", "score": 2, "rationale": "Makes emotional framing the specific elaboration of the parent institution-filtering mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I12",
+      "name": "Separation from Implementation Weakens Error Correction",
+      "path": "threads/Separation from Implementation Weakens Error Correction.md",
+      "note_sha256": "487f325f6de35977e832860123ab149d0a704500fda4bfe029b921544b575a1a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that policy design without administration weakens access to costs and unintended effects."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from ideas-only wonk output through misleading 'applied' labels to the originator's lack of error costs."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The wonk-versus-physician-or-engineer comparison identifies the missing direct exposure rather than merely naming it."},
+        {"dimension": "qualification", "score": 2, "rationale": "Locates the deficit in role rather than intent and allows sincere motives without changing the severed feedback structure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why ideas can recur across decades and failures without the learning a practitioner would receive immediately."},
+        {"dimension": "connections", "score": 2, "rationale": "Names accountability as the parent mechanism and external track-record visibility as the substitute correction."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I05",
+      "name": "Social Visions Can Replace Causal Analysis",
+      "path": "threads/Social Visions Can Replace Causal Analysis.md",
+      "note_sha256": "94d63f17c4088941c2588d40f7522293d5f37505024f0a52391acd4fbdf83acf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that a prior social vision can make moral labels and aspirations substitute for evidence and causal analysis."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from pre-analytic self-confirmation through labels that preempt questions to argument-shaped internal validation without analysis."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The status-quo charge and counterexamples of school choice and market reform show a flattering label failing a factual check."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that the constrained vision is not pessimism but recognition that compassion cannot eliminate trade-offs and limits."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how rhetoric closes inquiry and allows policies to proceed without analysis of their actual effects."},
+        {"dimension": "connections", "score": 2, "rationale": "Maps rights rhetoric and abstract categories as elaborations and revealed preference as the behavioral application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I28",
+      "name": "Status and Security Can Weaken Intellectual Humility",
+      "path": "threads/Status and Security Can Weaken Intellectual Humility.md",
+      "note_sha256": "1b3d1ca34d0806b98b778ddb16a48b0f5546712a29f6d68ff96b142eb3632d9d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that tenure, appointments, endowments, and recognition lower exposure to evidence that would make confident error costly."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from vision-contingent peer protection through removed error costs to unaccountability defended as principle."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Endowed foundations without donor survival pressure concretely extend the insulation beyond tenure and judges."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes self-imposed standards and audience constraints while showing why tenure and endowment make external pressure unusually weak."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains persistent confidence and successor selection as the mechanism making insulation self-perpetuating."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates durable insulation to professional incentive and identifies stronger external accountability as the application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I08",
+      "name": "Strategic Judgment Requires Attention to Deterrence and Timing",
+      "path": "threads/Strategic Judgment Requires Attention to Deterrence and Timing.md",
+      "note_sha256": "4525d678ea1a17b223b2c0fe718ac2a2c68a5f63850131af3ed9828d07a7034a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that war-and-peace judgments must model adversary incentives, preparedness, credibility, and delay costs rather than only peaceful intent."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from war-as-enemy vision through one-sided disarmament making attack winnable to neglected costs of inaction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Suppressed French intelligence and unenforced German and Japanese treaty violations show information and capability failures feeding aggressor expectations."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges France's immense First World War losses and separates understandable pacifist motive from strategic effect."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how weakness intended to prevent conflict helped make the next war appear winnable and produced the opposite outcome."},
+        {"dimension": "connections", "score": 2, "rationale": "Maps credible capability as mechanism, later analogy as application, and absent feedback as the prerequisite for persistence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I22",
+      "name": "Subjective Standards Can Reduce Falsifiability",
+      "path": "threads/Subjective Standards Can Reduce Falsifiability.md",
+      "note_sha256": "40fd1e30be5b399f2880f2bdaed0b33c492ea3cf9241df5ecca2ec9c305a18ba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that treating truth as perspective dissolves the obligation to name evidence capable of defeating a claim."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from subjective truth through abandoned validation processes to consensus as the only remaining standard."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Robert Reich's response to factually challenged meeting accounts shows personal perception invoked to deflect an external check."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows mediated perception while using the lion-cage test to distinguish construction from a reality outside the observer's control."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how claims become immune to disconfirmation and thereby protect filtered institutional pictures."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies subjective truth as philosophical cover elaborating the parent institution-filtering mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "I29",
+      "name": "Track Record Is a Necessary Check on Rhetorical Authority",
+      "path": "threads/Track Record Is a Necessary Check on Rhetorical Authority.md",
+      "note_sha256": "62e7649a70d89194823238d89a3b34466dfa4f886e2726713acee0a8d5bf8125",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that influential ideas require comparative assessment of predictions, policies, consequences, and feasible alternatives."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the unasked follow-up question through asymmetric burden of proof to comparison as the missing external test."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "James Q. Wilson's value in rebutting disastrous criminology and the Chamberlain-Reagan and crime contrasts show the test in use."},
+        {"dimension": "qualification", "score": 2, "rationale": "Credits Zola, civil-rights advocacy, and possible net benefit, making the remedy comparative rather than blanket condemnation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why forgotten failures recur and why enforced comparison is the specific correction for replayed ideas."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the test to professional incentive, the historical-analogy application, and institutional responsibility for visibility."}
+      ]
+    }
+  ]
+}

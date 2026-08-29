@@ -1,0 +1,549 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "finite-and-infinite-games",
+  "generated_at": "2026-08-20T19:58:13Z",
+  "section_records_sha256": "ab32415304fecc07a72513af60ca62770ec081da052d6fe65509d94947827d7f",
+  "score_summary": {
+    "concepts": {"total": 14, "score2": 0, "below2": 14},
+    "threads": {"total": 31, "score2": 5, "below2": 26}
+  },
+  "flags": [
+    {"kind": "concept", "id": "boundary", "path": "concepts/Boundary.md", "dimension": "source_grounding", "score": 1, "concern": "The examples are source-specific, but the first and third locators are not: Chapter 1 boundaries occur chiefly in sections 3 and 11 rather than Section 1, and horizonal sexuality is in original Chapter 3 section 60 rather than Chapter 2.", "suggested_repair": "Rebind the boundary examples to unit 010 sections 3 and 11 and unit 014 section 60, then render reader-facing references as Chapters 1 and 3."},
+    {"kind": "concept", "id": "culture", "path": "concepts/Culture.md", "dimension": "source_grounding", "score": 1, "concern": "Several canonical bindings and visible references are wrong: culture as an infinite game is in unit 012 Chapter 2 section 35, cultural variety is in unit 020 Chapter 6 section 87, and the horizonal people discussion is in unit 012 Chapter 2 sections 45-47.", "suggested_repair": "Correct those three source objects and chapter labels in the Culture section record, regenerate the note, and verify every rendered Source Reference against the normalized units."},
+    {"kind": "concept", "id": "finite-game", "path": "concepts/Finite Game.md", "dimension": "source_grounding", "score": 1, "concern": "Two key examples are shifted to the wrong units: the terminal-move passage is in unit 010 Chapter 1 section 20, not unit 014 section 51, and the defeated-opponent prize is in unit 014 Chapter 3 section 58, not unit 020 section 80.", "suggested_repair": "Move the terminal-move anchor to unit 010 section 20 and the sexuality anchor to unit 014 section 58, correct the public chapter labels, and regenerate."},
+    {"kind": "concept", "id": "freedom", "path": "concepts/Freedom.md", "dimension": "source_grounding", "score": 1, "concern": "The natural-freedom example is bound to nonexistent unit 014 section 83 instead of unit 020 Chapter 6 section 83, while the claim that freedom affirms the other is bound to unit 022 instead of unit 012 Chapter 2 section 47; the Chapter 1 freedom principle is also section 2, not Section 1.", "suggested_repair": "Rebind the three examples to unit 010 section 2, unit 020 section 83, and unit 012 section 47, then regenerate accurate Chapter 1, Chapter 6, and Chapter 2 references."},
+    {"kind": "concept", "id": "garden", "path": "concepts/Garden.md", "dimension": "source_grounding", "score": 1, "concern": "Both examples correctly draw from unit 020 sections 80 and 87, but the rendered note calls that source Chapter 4 even though the original contents and unit map identify it as Chapter 6.", "suggested_repair": "Change both reader-facing references to Chapter 6 while preserving the unit 020 section bindings, then regenerate."},
+    {"kind": "concept", "id": "horizon", "path": "concepts/Horizon.md", "dimension": "source_grounding", "score": 1, "concern": "The evidence is substantively matched, but the locators identify Chapter 1 section 6 as Section 1 and relabel original Chapters 3, 4, and 7 as Chapters 2, 3, and 5.", "suggested_repair": "Correct the four visible locators to Chapter 1 section 6, Chapter 3 section 60, Chapter 4 section 68, and Chapter 7 section 99, then regenerate."},
+    {"kind": "concept", "id": "ideology", "path": "concepts/Ideology.md", "dimension": "source_grounding", "score": 1, "concern": "The finite-history precursor is in original Chapter 4 section 67 and the explicit ideology passage is in Chapter 7 section 98, but the note labels them Chapters 3 and 5.", "suggested_repair": "Retain the unit 016 and unit 022 evidence while correcting the public references to Chapters 4 and 7; explicitly label the first example as a precursor rather than the definition itself."},
+    {"kind": "concept", "id": "infinite-game", "path": "concepts/Infinite Game.md", "dimension": "source_grounding", "score": 1, "concern": "The seven-unit recurrence is strong, but most visible chapter labels are displaced: units 014, 016, 018, 020, and 022 are original Chapters 3, 4, 5, 6, and 7, while the Chapter 1 rule and boundary examples are sections 10 and 11 rather than Section 1.", "suggested_repair": "Normalize every example locator to the original chapter and subsection shown in source-normalized, then regenerate the Source References list."},
+    {"kind": "concept", "id": "myth", "path": "concepts/Myth.md", "dimension": "source_grounding", "score": 1, "concern": "Both examples are correctly bound to unit 022 sections 94-95, but the rendered reference calls the unit Chapter 5; the source contents identify it as Chapter 7.", "suggested_repair": "Change both visible references to Chapter 7 and regenerate without altering the substantive examples."},
+    {"kind": "concept", "id": "narrative", "path": "concepts/Narrative.md", "dimension": "source_grounding", "score": 1, "concern": "The narrative and speech examples in unit 018 are original Chapter 5 rather than Chapter 3, the finite-observer example in unit 016 is Chapter 4 rather than Chapter 3, and the true-storyteller example is incorrectly bound to unit 022 even though it appears in unit 018 near section 79.", "suggested_repair": "Rebind the storyteller example to unit 018, correct all original chapter labels, and regenerate the five source references."},
+    {"kind": "concept", "id": "power", "path": "concepts/Power.md", "dimension": "source_grounding", "score": 1, "concern": "The latter three examples are labeled Chapters 2, 4, and 5 although units 014, 020, and 022 are original Chapters 3, 6, and 7; the self-defeating-power example is also located at section 99, not section 94.", "suggested_repair": "Correct the sexuality, machine, and Caesar/loudspeaker locators to Chapters 3, 6, and 7 and move the final section locator to 99, then regenerate."},
+    {"kind": "concept", "id": "resonance", "path": "concepts/Resonance.md", "dimension": "source_grounding", "score": 1, "concern": "The three examples are bound to the right units but rendered as Chapters 3, 4, and 5; unit 018 is original Chapter 5, unit 020 Chapter 6, and unit 022 Chapter 7.", "suggested_repair": "Correct the visible source references to Chapters 5, 6, and 7 and retain the existing section-level bindings."},
+    {"kind": "concept", "id": "rule", "path": "concepts/Rule.md", "dimension": "source_grounding", "score": 1, "concern": "Both examples are sourced to generic Section 1, but rule validity and rule change are developed in Chapter 1 sections 9 and 10; the current locator cannot take a reviewer to the evidence.", "suggested_repair": "Bind the agreement example to section 9 and the finite/infinite rule-change example to section 10, then render those specific Chapter 1 references."},
+    {"kind": "concept", "id": "seriousness", "path": "concepts/Seriousness.md", "dimension": "source_grounding", "score": 1, "concern": "The role and unpredictability material is in Chapter 1 section 14 rather than generic Section 1, and the unforgotten-past example is in original Chapter 3 section 54 rather than Chapter 2.", "suggested_repair": "Correct the first locator to Chapter 1 section 14 and the final locator to Chapter 3 section 54, preserving the valid unit 012 Chapter 2 anchor."},
+
+    {"kind": "thread", "id": "F00", "path": "threads/Play Has Finite and Infinite Orientations.md", "dimension": "source_grounding", "score": 1, "concern": "Every Chapter 1 point and anchor is collapsed to Section 1 even though freedom, horizon, rules, and boundary play occur in sections 2, 6, 10, and 11.", "suggested_repair": "Assign each point and concrete anchor its actual Chapter 1 subsection and regenerate the Source References."},
+    {"kind": "thread", "id": "F00", "path": "threads/Play Has Finite and Infinite Orientations.md", "dimension": "qualification", "score": 2, "concern": "The qualification is semantically sufficient but contains the corrupted token 'valu ably,' which distracts from the finite-within-infinite distinction.", "suggested_repair": "Correct 'valu ably' to 'valuably' in the canonical qualification and regenerate."},
+    {"kind": "thread", "id": "F01", "path": "threads/Finite Games Require Agreed Boundaries.md", "dimension": "source_grounding", "score": 1, "concern": "The note labels all evidence Section 1, while the agreement claim is section 1 and the temporal, spatial, numerical, eligibility, and World War II material is chiefly sections 3-4.", "suggested_repair": "Split the generic locator into Chapter 1 sections 1, 3, and 4 for the relevant points and anchor, then regenerate."},
+    {"kind": "thread", "id": "F02", "path": "threads/Infinite Play Changes Rules to Continue.md", "dimension": "source_grounding", "score": 1, "concern": "Rule change, living grammar, inclusion, and taking limits into play occur in Chapter 1 sections 10-11, but every source record and visible reference says Section 1.", "suggested_repair": "Rebind the first two moves and anchor to section 10 and the limit-handling move to section 11, then regenerate."},
+    {"kind": "thread", "id": "F03", "path": "threads/Freedom Is the Condition of Genuine Play.md", "dimension": "source_grounding", "score": 1, "concern": "The freedom and oppression argument is developed in Chapter 1 section 2, while the packet source records and rendered references collapse it to Section 1.", "suggested_repair": "Point the claim, moves, and puppet-subject anchor to Chapter 1 section 2 and regenerate."},
+    {"kind": "thread", "id": "F04", "path": "threads/Finite Results Can Be Moments in Continuing Play.md", "dimension": "source_grounding", "score": 1, "concern": "The note's distinct evidence spans Chapter 1 sections 6 and 13-14, but all four rendered references and canonical locators say Section 1.", "suggested_repair": "Bind the containment/result material to section 6 and the playfulness/self-veiling material to sections 13-14, then regenerate."},
+    {"kind": "thread", "id": "F06", "path": "threads/Power Seeks Secure Outcomes.md", "dimension": "source_grounding", "score": 1, "concern": "All sexuality, resentment, and vision evidence is in unit 014, original Chapter 3 sections 58 and 60, but the note labels every reference Chapter 2.", "suggested_repair": "Correct the reader-facing chapter to Chapter 3 while preserving the section 58 and 60 bindings, then regenerate."},
+    {"kind": "thread", "id": "F08", "path": "threads/Narrative Opens a Horizon Beyond Explanation.md", "dimension": "claim", "score": 1, "concern": "The opening answers with finite theater, world-as-audience, and invisible poiesis, but only asserts in its last clause that these amount to open narrative; it does not state the source's defining narrative-versus-explanation contrast.", "suggested_repair": "Rewrite the claim around the Chapter 5 proposition that narrative sets necessities in the context of the possible and raises rather than settles issues, then relate world/audience material as support."},
+    {"kind": "thread", "id": "F08", "path": "threads/Narrative Opens a Horizon Beyond Explanation.md", "dimension": "reasoning", "score": 1, "concern": "The three moves reconstruct Chapter 4's game/world/audience argument but never explain how narrative works or why explanation closes possibility, leaving the titled mechanism under-explained.", "suggested_repair": "Add the Chapter 5 narrative/explanation mechanism from unit 018 section 73 and show explicitly how the observer-to-beginner transition follows from it."},
+    {"kind": "thread", "id": "F08", "path": "threads/Narrative Opens a Horizon Beyond Explanation.md", "dimension": "source_grounding", "score": 1, "concern": "The existing evidence is from original Chapter 4 sections 63-69, mislabeled Chapter 3, and the note omits the direct narrative-versus-explanation passage in original Chapter 5 section 73.", "suggested_repair": "Correct unit 016 references to Chapter 4 and add a unit 018 Chapter 5 section 73 anchor for the thread's central contrast."},
+    {"kind": "thread", "id": "F09", "path": "threads/Finite Rules Make Winning Decidable.md", "dimension": "source_grounding", "score": 1, "concern": "Rules as restraints, validation by agreement, and game constitution are in Chapter 1 sections 8-9, but all references are the generic and inaccurate Section 1.", "suggested_repair": "Bind each move and the restraint anchor to sections 8-9 and regenerate specific Chapter 1 references."},
+    {"kind": "thread", "id": "F10", "path": "threads/Finite Membership Makes Rank Possible.md", "dimension": "source_grounding", "score": 1, "concern": "Selection, numerical boundaries, ranking, and the French Revolution example are in Chapter 1 sections 3-4 rather than Section 1.", "suggested_repair": "Replace the generic source bindings with Chapter 1 sections 3 and 4 and regenerate."},
+    {"kind": "thread", "id": "F11", "path": "threads/Seriousness Turns Roles into Final Identities.md", "dimension": "reasoning", "score": 1, "concern": "Both reasoning moves repeat the unforgotten-past/audience mechanism; neither reconstructs the promised transition from freely worn role to role-as-final-self, whose defining material is in Chapter 1 section 14.", "suggested_repair": "Add a distinct premise on roles, masks, and self-veiling from Chapter 1 section 14, then use Chapter 3 section 54 as the mechanism by which the audience freezes the role."},
+    {"kind": "thread", "id": "F11", "path": "threads/Seriousness Turns Roles into Final Identities.md", "dimension": "source_grounding", "score": 1, "concern": "The current anchors are original Chapter 3 section 54 but are labeled Chapter 2, while the core claim that seriousness is related to roles comes from Chapter 1 section 14 and is absent from the source set.", "suggested_repair": "Add unit 010 section 14 to source_chapters and the relevant point, correct unit 014 to Chapter 3 section 54, and regenerate."},
+    {"kind": "thread", "id": "F12", "path": "threads/Infinite Players Play with Boundaries.md", "dimension": "source_grounding", "score": 1, "concern": "Rule-regulated limit handling is in Chapter 1 section 11 and death in the course of play is in sections 23-24, but the note labels all three anchors Section 1.", "suggested_repair": "Rebind the moves to section 11 and the mortality anchor to sections 23-24, then regenerate."},
+    {"kind": "thread", "id": "F13", "path": "threads/Open Rules Invite More Participants.md", "dimension": "source_grounding", "score": 1, "concern": "The inclusion criterion and living-grammar case are in Chapter 1 section 10, with threat-responsive rules continuing into section 11, not generic Section 1.", "suggested_repair": "Bind the rule/inclusion evidence to sections 10-11 and regenerate specific locators."},
+    {"kind": "thread", "id": "F14", "path": "threads/Infinite Time Is Horizon Rather Than Schedule.md", "dimension": "source_grounding", "score": 1, "concern": "Finite and infinite time, each moment as beginning, and time as a function of freedom are in original Chapter 4 sections 67-68, but the note labels them Chapter 3.", "suggested_repair": "Correct all reader-facing references to Chapter 4 sections 67-68 and regenerate."},
+    {"kind": "thread", "id": "F16", "path": "threads/Infinite Play Reframes Loss.md", "dimension": "claim", "score": 1, "concern": "The claim narrows the parent's result-as-moment sentence without adding a distinct mechanism, qualification, or case; it functions as a restatement rather than a new supporting proposition.", "suggested_repair": "Either merge this decoder into F04 or recast it around a distinct source-supported mechanism of mortal play, grief, or continuing relation not already stated by the parent."},
+    {"kind": "thread", "id": "F16", "path": "threads/Infinite Play Reframes Loss.md", "dimension": "reasoning", "score": 1, "concern": "The first move repeats F04's horizon point and the second repeats Chapter 1's laughter passage without explaining an additional loss-reframing mechanism; descent adds almost no new explanatory state.", "suggested_repair": "Replace the repeated parent material with a distinct ordered chain showing how mortality, defeat, and continuation interact, or merge the thread into F04."},
+    {"kind": "thread", "id": "F16", "path": "threads/Infinite Play Reframes Loss.md", "dimension": "source_grounding", "score": 0, "concern": "Every point and anchor is bound to unit 014 Chapter 3 section 51, but the horizon/result, laughter, mortal-play, and death-in-the-course passages are in unit 010 Chapter 1 sections 6 and 23-24; the declared unit does not contain the cited evidence.", "suggested_repair": "Rebind the entire record to unit 010 with exact sections 6 and 23-24, then reconsider whether the corrected evidence supports a distinct note rather than F04."},
+    {"kind": "thread", "id": "F16", "path": "threads/Infinite Play Reframes Loss.md", "dimension": "consequence", "score": 1, "concern": "Its proposal to preserve learning and participation after failure substantially repeats F04's consequence and does not state a distinct implication of this child thread.", "suggested_repair": "Give the repaired thread a consequence specific to its distinct mechanism, or remove the redundant child and retain F04's consequence."},
+    {"kind": "thread", "id": "F17", "path": "threads/Selfhood Continues Through Change.md", "dimension": "claim", "score": 1, "concern": "The claim is already the central mechanism and conclusion of parent F05, including the same continuity-through-change formulation, so it does not establish a distinct supporting claim.", "suggested_repair": "Merge F17 into F05 or redefine F17 around a narrower source-grounded problem that the parent does not already resolve."},
+    {"kind": "thread", "id": "F17", "path": "threads/Selfhood Continues Through Change.md", "dimension": "reasoning", "score": 1, "concern": "Its two moves and concrete anchor recycle F05's continuity, fluidity, freedom, and seriousness steps; the child adds no new evidence or mechanism below the parent.", "suggested_repair": "Introduce distinct evidence and an incremental mechanism, or collapse this duplicate branch into F05 and update the graph."},
+    {"kind": "thread", "id": "F17", "path": "threads/Selfhood Continues Through Change.md", "dimension": "consequence", "score": 1, "concern": "The consequence repeats F05's conclusion that growth and revision are conditions of continuity, merely substituting vocation for traditions.", "suggested_repair": "State a genuinely narrower consequence supported by new reasoning, or merge the consequence into the parent with the rest of the duplicate note."},
+    {"kind": "thread", "id": "F18", "path": "threads/Relation Is Not an Audience Arrangement.md", "dimension": "reasoning", "score": 1, "concern": "The moves juxtapose theatrical politics and a people without enemies but never explain the claimed mechanism by which mutual response creates a future between persons; the audience critique and relational alternative remain disconnected.", "suggested_repair": "Add an explicit inferential bridge using the source's reciprocal relation or later responsive-speech material, showing why answerability changes participants rather than merely inviting them."},
+    {"kind": "thread", "id": "F18", "path": "threads/Relation Is Not an Audience Arrangement.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 2 anchors are real, but they establish theatrical politics, culture without enemies, and society as a finite game—not the note's central assertion about mutual response and co-created futurity.", "suggested_repair": "Add a direct source anchor for reciprocal relation from unit 012 or responsive address from unit 018 and explain how it supports the claim."},
+    {"kind": "thread", "id": "F19", "path": "threads/Power Can End the Relation It Seeks to Control.md", "dimension": "source_grounding", "score": 1, "concern": "The premise that power presupposes resistance and deference comes from unit 010 Chapter 1 sections 28-30, not unit 022 section 94; the loudspeaker and Caesar material is in original Chapter 7 section 99 but is labeled Chapter 5.", "suggested_repair": "Add unit 010 sections 28-30 for the premise, retain unit 022 section 99 for the implication and case, and correct the visible labels to Chapters 1 and 7."},
+    {"kind": "thread", "id": "F21", "path": "threads/Culture Grows Through Difference.md", "dimension": "source_grounding", "score": 1, "concern": "Variety, complex soil, and reciprocal genius are correctly bound to unit 020 section 87, but the source contents identify that unit as Chapter 6 rather than the rendered Chapter 4.", "suggested_repair": "Change all three visible references to Chapter 6 section 87 and regenerate."},
+    {"kind": "thread", "id": "F23", "path": "threads/Language Lives Through Responsive Speech.md", "dimension": "source_grounding", "score": 1, "concern": "Infinite address, meaning after utterance, and knowing how to go on occur in unit 018 original Chapter 5 section 76, but the note labels the source Chapter 3.", "suggested_repair": "Correct all references to Chapter 5 section 76 while preserving the unit 018 binding, then regenerate."},
+    {"kind": "thread", "id": "F24", "path": "threads/Explanation Can Become a Boundary Against Wonder.md", "dimension": "reasoning", "score": 1, "concern": "The moves show finite time and timeless titles, then call that structure an explanatory system without reconstructing the source's actual explanation-versus-narrative or explanation-versus-myth argument.", "suggested_repair": "Add the direct mechanism from unit 018 section 73 or unit 022 sections 94 and 99, and explain how explanatory settlement converts possibility into necessity."},
+    {"kind": "thread", "id": "F24", "path": "threads/Explanation Can Become a Boundary Against Wonder.md", "dimension": "source_grounding", "score": 1, "concern": "The current unit 016 evidence is original Chapter 4, not Chapter 3, and it grounds finite temporal closure rather than the core claim about explanation; the direct explanation passages in Chapters 5 and 7 are absent.", "suggested_repair": "Correct the unit 016 label to Chapter 4 and add the relevant unit 018 or unit 022 evidence for explanatory closure."},
+    {"kind": "thread", "id": "F25", "path": "threads/A Machine Is Designed to Disappear into Its Result.md", "dimension": "source_grounding", "score": 1, "concern": "The machine, masked domination, and perfect-machine passages are correctly in unit 020 sections 80 and 85, but that source is original Chapter 6 rather than rendered Chapter 4.", "suggested_repair": "Correct all visible references to Chapter 6 sections 80 and 85 and regenerate."},
+    {"kind": "thread", "id": "F26", "path": "threads/A Garden Cultivates Ongoing Vitality.md", "dimension": "source_grounding", "score": 1, "concern": "Garden, source-versus-resource, and becoming-a-gardener evidence is correctly in unit 020 sections 80 and 87-88, but every reference calls it Chapter 4 instead of original Chapter 6.", "suggested_repair": "Correct the source labels to Chapter 6 sections 80 and 87-88 and regenerate."},
+    {"kind": "thread", "id": "F27", "path": "threads/Myth Gives Meaning Without Settling It.md", "dimension": "source_grounding", "score": 1, "concern": "Myth, meaning-giving, and Freud/Oedipus are correctly bound to unit 022 sections 94-95, but the reader-facing references call original Chapter 7 Chapter 5.", "suggested_repair": "Change all three references to Chapter 7 sections 94-95 and regenerate."},
+    {"kind": "thread", "id": "F28", "path": "threads/Resonance Multiplies Voices Without Erasing Difference.md", "dimension": "source_grounding", "score": 1, "concern": "The resonance, listening, and New York cases are in unit 022 original Chapter 7 sections 96-98, but the note labels them Chapter 5.", "suggested_repair": "Correct the three visible references to Chapter 7 sections 96-98 and regenerate."},
+    {"kind": "thread", "id": "F29", "path": "threads/Ideology Amplifies One Voice into Closure.md", "dimension": "source_grounding", "score": 1, "concern": "Ideology, choral history, and bells recast as cannon are correctly bound to unit 022 section 98, but the note presents the source as Chapter 5 instead of original Chapter 7.", "suggested_repair": "Change the source label to Chapter 7 section 98 for all three anchors and regenerate."},
+    {"kind": "thread", "id": "F30", "path": "threads/The Infinite Game Is the Continuing Creation of Possibility.md", "dimension": "source_grounding", "score": 1, "concern": "The Chapter 7 closing material is mislabeled Chapter 5, and the freedom-affirms-freedom inference is incorrectly bound to unit 022 section 94 even though it appears in unit 012 Chapter 2 section 47.", "suggested_repair": "Correct units 022 sections 99-101 to Chapter 7, rebind the freedom point to unit 012 Chapter 2 section 47, and regenerate."}
+  ],
+  "notes": [
+    {
+      "kind": "concept", "id": "boundary", "name": "Boundary", "path": "concepts/Boundary.md", "note_sha256": "22575256ff689dfbac1103d5ef91cd35706cd89f50a0612e36067c413191dca9", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines boundary as the externally agreed temporal, spatial, numerical, and internal limits that make finite victory decidable, while also naming its oppositional social character."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how boundaries fix eligibility and victory and how infinite players take imposed limits into play rather than abolishing them."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "World War II, society/horizon, and sexuality examples are concrete, but their section/chapter locators drift from unit 010 sections 3 and 11 and unit 014 original Chapter 3 section 60."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Positively distinguishes oppositional boundary from receding horizon and external arena limit from an internal rule."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept specifically to finite-game decidability, infinite limit handling, and the society/culture contrast."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "culture", "name": "Culture", "path": "concepts/Culture.md", "note_sha256": "3a4e185f701e79b3a995b3b1989db65b5b0fda02ebd025dfd0a9dfe7a43b3e28", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines culture through Carse's undirected choice, infinite participation, poiesis, and transformed tradition rather than reducing it to the arts."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how deviation, unrepeatable making, variety, and reciprocal genius keep a horizonal tradition alive."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The cases are explanatory, but culture-as-infinite-game and horizonal-people evidence is misbound, and original Chapter 6 variety is labeled Chapter 4."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes culture from constrained society and from the garden metaphor while preserving Carse's claim that society is a self-contradicting species of culture."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places culture as the social realization of infinite play and connects it to difference, undirected choice, and garden cultivation."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "finite-game", "name": "Finite Game", "path": "concepts/Finite Game.md", "note_sha256": "d01b1cd0d1f45f07fc84d1e82106dcb94fc08a861e814cbeb0ec598a8744cfb8", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines finite play by winning, agreed ending, fixed boundaries, and unchanging contractual rules."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains titles, audience recognition, theatrical hindsight, terminal moves, and the contradiction of seeking continuing recognition through concluded play."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The winning, terminal-move, and sexuality material is source-specific, but terminal death is wrongly bound to unit 014 and sexuality to unit 020 rather than units 010 and 014."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates finite game from infinite continuation and from power as one result and mechanism of the contest."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies finite game as the root contrast developed by boundary, rule, membership, rank, and serious-role threads."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "freedom", "name": "Freedom", "path": "concepts/Freedom.md", "note_sha256": "ca4b751c37f7082ba65ae5743a91dfb3cae5bda38e4b083f060a25a74b7ef14c", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines freedom as both uncoerced entry into play and reflective recognition that chosen social limits can be recast."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains self-limitation, seriousness as concealment, political fluidity, and freedom for society rather than freedom from it."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The examples are diagnostic, but natural freedom is misbound to unit 014 instead of unit 020 and mutual affirmation to unit 022 instead of unit 012; the Chapter 1 principle is also mislocated."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes freedom from seriousness's self-veiling and from title-born power while preserving the role of chosen limits."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows why both finite and infinite play require freedom and how reflective freedom enables boundary revision and continuing possibility."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "garden", "name": "Garden", "path": "concepts/Garden.md", "note_sha256": "d380651ecbc880ab74fc7bbea45ed5a0f6b7f3389fa041e6853596980ea26291", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines garden as a lived, horizonal practice of cultivating spontaneity and adapting culture to surprise, not a bounded plot."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains internally generated growth, source rather than resource, transformation of the worker, and renewal beyond harvest."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The machine/garden and reciprocal-genius examples match unit 020, but both are mislabeled Chapter 4 rather than original Chapter 6."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes garden from machine without making them absolute enemies and distinguishes the metaphor from culture's general social field."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes garden the source-specific alternative to machine instrumentality and the image through which cultural variety becomes vitality."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "horizon", "name": "Horizon", "path": "concepts/Horizon.md", "note_sha256": "fea3bae01ad0a9baff90b211ac959732f77ef7fa14d3ad688510ba3139185e72", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines horizon as the unreached, moving limit of vision that opens beyond itself rather than enclosing a field."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how receding vision generates time, reopens the past as narrative, and keeps each present capable of beginning."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The four examples match the source's horizon uses, but Chapter 1 section 6 is collapsed to Section 1 and original Chapters 3, 4, and 7 are mislabeled 2, 3, and 5."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Provides positive and negative distinctions from oppositional boundary and from infinite game as the activity for which horizon is the visual-temporal figure."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects horizon to results-as-moments, generated time, culture, and the closing myth of a future with a future."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "ideology", "name": "Ideology", "path": "concepts/Ideology.md", "note_sha256": "e526645337955c06c3989ba3eb794873d07e25b262439cba96c1889910351612", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines ideology with Carse's precise formula of amplified myth, known beginning and end, and history commanded as a finished script."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how abstracted thought fixes one meaning, converts resonance into cannon-like amplification, and hides history's chorus."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The finite-observer precursor and explicit amplification passage are useful, but original Chapters 4 and 7 are mislabeled Chapters 3 and 5."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes ideology from open myth and from metaphysics as the broader abstraction that ideology applies to collective history."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places ideology as the collective closure opposed by myth, resonance, provisional explanation, and living relation."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "infinite-game", "name": "Infinite Game", "path": "concepts/Infinite Game.md", "note_sha256": "8bb31da55aa661999daa2ef9e8e19cafe133c2efd41e9b6de00408a22940ce2c", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines infinite game through continuation, open time/place/membership, revisable grammar-like rules, and the prevention of terminal victory."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the orientation takes exhaustion, hostility, resources, and death into play, generates time, and plays with boundaries toward surprise."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Eight examples span the book and explain their evidentiary roles, but the Chapter 1 subsections and original Chapters 3-7 are repeatedly mislabeled in the rendered references."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes continuation from finite winning and distinguishes the infinite game's formal logic from culture as its social realization."},
+        {"dimension": "book_role", "score": 2, "rationale": "Functions as the positive pole linking the root contrast to rule change, boundary play, generated time, culture, speech, garden, and the closing synthesis."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "myth", "name": "Myth", "path": "concepts/Myth.md", "note_sha256": "3888d54abc41d3668621ac086f282c4d7e3c213cf71bed8b763c5f7072abc650", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines myth as a story retold for its own sake that gives meanings, provokes but refuses final explanation, and makes experience possible."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains resonance, authorless transmission, original answer, and the magic-tree image by which retelling increases generative force."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Both examples are accurately drawn from unit 022 sections 94-95, but the note identifies original Chapter 7 as Chapter 5."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes myth from ideology's single command and from explanation's absorption of the unspeakable."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects myth specifically to the book's strongest narrative form, resonance, and ideological capture."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "narrative", "name": "Narrative", "path": "concepts/Narrative.md", "note_sha256": "71d2f9049d8f3d9eca75f23a85ac32b0968a7accd7d26d11c591572c645a4387", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines narrative by non-necessary sequence, placing necessities in possibility, raising issues, and keeping outcomes open to retelling."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how narrative resists finished scripts, reinterprets the past, carries culture, enables listening speech, and prevents storytellers from knowing the whole story."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Five specific cases are present, but several chapter labels are displaced and the true-storyteller passage is canonically bound to unit 022 instead of its actual unit 018 location."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes narrative from necessary explanation and from myth as narrative with enduring generative resonance."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes narrative the temporal language joining history, explanation, living speech, and myth in the open-play argument."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "power", "name": "Power", "path": "concepts/Power.md", "note_sha256": "ad57d97f3f2e826105fe336512907518476f24991478f99a2c794e6662374ae9", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines power as audience-bestowed deference to a title in a closed finite field, measurable only after competition."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains theatrical command, obedient silence, perpetual title defense, and the contrast with unmeasurable strength."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Ranking, sexuality, bomb, and self-defeating domination are concrete, but three original chapters are mislabeled and the final unit 022 passage is section 99 rather than 94."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes power from strength and from seriousness as the affective posture that defends power's outcomes."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects finite control to sexuality, politics, machine domination, self-defeat, and culture's alternative."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "resonance", "name": "Resonance", "path": "concepts/Resonance.md", "note_sha256": "ce6b9e9feee0b3ac0656f0bc281cdbed63def951bee78bb96e297925c3d1a28e", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines resonance as one voice awakening an original, non-identical answer in another within a choral relation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains reciprocal touching, story/telling collapse, attentive silence, and the multiplication of distinct voices."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Living speech, reciprocal genius, and bell/cannon examples match units 018, 020, and 022, but the note mislabels original Chapters 5, 6, and 7 as 3, 4, and 5."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes resonance from one-way amplification and from conformity or imitation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places resonance as the listening practice joining responsive speech, cultural vitality, myth, and resistance to ideology."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "rule", "name": "Rule", "path": "concepts/Rule.md", "note_sha256": "dd45d75b0359b517866700a1d40d6fa83fd0899993f16ec033f8cd1f7b37b7dd", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a rule as an agreed internal limitation and differentiates fixed finite contracts from revisable infinite grammar."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains validation by free agreement, decidable winning, evolving meaningful discourse, and inclusion as the test of revision."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The two examples correctly paraphrase Chapter 1, but the rendered and canonical locators say Section 1 rather than the actual sections 9-10."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes internal rule from external boundary and generative rule frame from the script composed under it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects finite decidability, infinite rule change, and inclusive participation as distinct branches of the central contrast."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "seriousness", "name": "Seriousness", "path": "concepts/Seriousness.md", "note_sha256": "4cdd7db0304e82c448d509e0b6e708163f612959161615c84a59010d53184c49", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines seriousness as dread of open possibility and the self-veiling that treats freely assumed roles and outcomes as final."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains masks becoming faces, repeated defense of titles, political terminality, and energetic but non-serious finite play by infinite players."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The examples match Carse's role, fluidity, and humiliating-memory discussions, but Chapter 1 section 14 is collapsed to Section 1 and original Chapter 3 section 54 is labeled Chapter 2."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes seriousness from consequential playfulness and from power as the standing produced by defended outcomes."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept to final identities, political ends, and the closing opposition between terminal seriousness and continuing possibility."}
+      ]
+    },
+
+    {
+      "kind": "thread", "id": "F00", "name": "Play Has Finite and Infinite Orientations", "path": "threads/Play Has Finite and Infinite Orientations.md", "note_sha256": "ad0205897c8b5f1cbc22562e8e85f38506caa26da2e7f5b1c7ed495ecf693e1e", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's master contrast as winning-oriented versus continuation-oriented play and names the domains it organizes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves reconstruct orientation, fixed versus revisable rules, asymmetric containment, and freedom as shared precondition."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The living-language and boundary anchors are exact in substance, but all Chapter 1 evidence is collapsed to Section 1 instead of sections 1, 2, 6, 10, and 11."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly prevents moral dualism by preserving valuable finite play within infinite play; the visible token 'valu ably' is a minor reservation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how boundaries, rules, time, identity, power, culture, language, and myth become successive tests of the master contrast."},
+        {"dimension": "connections", "score": 2, "rationale": "Seven role-labeled branches cover the finite pole, infinite pole, freedom, power, culture, narrative, and closing synthesis."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F01", "name": "Finite Games Require Agreed Boundaries", "path": "threads/Finite Games Require Agreed Boundaries.md", "note_sha256": "5aa6c0085ab79f73dd038453161d47b131be7c31c13996b8c3d0499483c6c7c3", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly claims that agreed time, place, membership, and procedure make a recognizable finite winner possible."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from agreed ending through three boundary types to external eligibility, with each step advancing decidability."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "World War II, Sherman, and French Revolution material is source-specific, but the note cites generic Section 1 instead of Chapter 1 sections 1 and 3-4."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the claim by noting boundaries can be revised between games and contested by excluded people rather than treated as natural facts."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a concrete interpretive practice: trace titles, property, and ranks back to the agreements and boundaries that produced them."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how rules, membership, and serious identity each elaborate a different consequence of finite boundaries."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F02", "name": "Infinite Play Changes Rules to Continue", "path": "threads/Infinite Play Changes Rules to Continue.md", "note_sha256": "e70300112b90dde7678dea5f650d5372df3723a12431aee78abd3671a7a8b0b4", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the governing criterion for infinite rule change: prevent terminal victory and keep participation possible."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Reconstructs required rule change, living grammar, and threat-responsive limits as a coherent continuation mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The inclusion and grammar case matches Chapter 1, but every locator says Section 1 rather than sections 10-11."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects arbitrary change and requires revisions to preserve meaningful relation and future action."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns the mechanism into a specific test for institutions and conventions: whether rules preserve continued participation."},
+        {"dimension": "connections", "score": 2, "rationale": "Separately links limit handling, inclusion, and horizonal time as elaborations of revisable rules."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F03", "name": "Freedom Is the Condition of Genuine Play", "path": "threads/Freedom Is the Condition of Genuine Play.md", "note_sha256": "73716b80c457e6a83618cd75cfeb04ebc76970ed22abef0a85c471938ceea916", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Carse's difficult proposition that play requires free participation even where oppression attempts to command a role."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the invariant principle through self-limitation to why threats reveal the subject is not a puppet."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Huxley's Gammas, Orwell's Proles, and Capek's robots concretize the source, but the Chapter 1 section 2 material is incorrectly cited as Section 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifically acknowledges partial and unequal choice under material and social constraint, avoiding denial of coercion."},
+        {"dimension": "consequence", "score": 2, "rationale": "Provides a diagnostic distinction between freely renewed participation and behavior sustained only by threat or necessity."},
+        {"dimension": "connections", "score": 2, "rationale": "Links reflective boundary choice and seriousness's self-veiling as two distinct developments of the freedom claim."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F04", "name": "Finite Results Can Be Moments in Continuing Play", "path": "threads/Finite Results Can Be Moments in Continuing Play.md", "note_sha256": "8e578033f1dde588229874e760a8e0c08961a5daa9d7f98418f47bc1e240ce67", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states the asymmetric containment by which wins and losses remain moments rather than terminal identities."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains containment, non-serious self-veiling, and the horizon that keeps a result's meaning open."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The playfulness and moments evidence is specific, but references collapse distinct Chapter 1 sections 6 and 13-14 into Section 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves irreversible injury, accountability, and material repair instead of dissolving outcomes through interpretation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why practices can preserve learning and participation after failure and treat achievement as an opening."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the thread to its root prerequisite and to a nominal loss-focused child with explicit roles."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F05", "name": "Social Identity Is Formed in Relation", "path": "threads/Social Identity Is Formed in Relation.md", "note_sha256": "2a15540c8d43ef9db1ade7ac85d569a4575779f808b703ce0436a5b6f0ecd04d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Carse's relational selfhood claim: no self outside community, with continuity grounded in changing relations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from no solitary play through the Zen stream image to the conflict between fluid personhood and finite seriousness."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The claim, stream image, and only-what-can-change principle are accurately tied to unit 012 original Chapter 2 section 32."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits voluntarism by naming embodiment, history, and institutions as constraints on remaking selves."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the specific implication that revision can sustain rather than betray identity, roles, and traditions."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains child links for continuity and audience relation plus culture as the social field sustaining relational selfhood."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F06", "name": "Power Seeks Secure Outcomes", "path": "threads/Power Seeks Secure Outcomes.md", "note_sha256": "f3e52aefca7b848ea1875078db2f2e73efe2a6d0a1a85ffe1af75a79b8ecf717", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that finite power converts relation into visible property and title, contrasting that security drive with vision and strength."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Reconstructs sexual possession, civilizational resentment, and the infinite alternative of suffering and seeing the other."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Sexual property and the Afghanistan/Argentina/Grenada catalogue match unit 014 sections 58-60, but original Chapter 3 is labeled Chapter 2."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes finite power's logic from every protective, coordinating, or resistant exercise of authority."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a source-responsive test: whether power protects continuing relation or turns others into obstacles to title."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects self-defeating domination, political terminality, and culture as counterpoint with explicit roles."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F07", "name": "Culture Keeps Social Possibility Open", "path": "threads/Culture Keeps Social Possibility Open.md", "note_sha256": "ddc95314d862d0bede6652ff8f7b8d9c3af7a90179722250b1f8e8b50b80432f", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines culture's social claim through undirected choice, open membership, and horizon rather than boundary."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from society/culture through culture as infinite game to a people without enemies and mutually affirmative freedom."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Burckhardt, culture as infinite game, horizon, and the Renaissance people are accurately grounded in unit 012 Chapter 2 sections 33, 35, 45, and 47."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that culture and society interpenetrate and that culture can reproduce exclusion, avoiding a clean empirical dualism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why spaces of undirected relation matter for unprescribed voices, styles, and meanings."},
+        {"dimension": "connections", "score": 2, "rationale": "Links variety, undirected choice, and garden as three distinct elaborations of cultural openness."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F08", "name": "Narrative Opens a Horizon Beyond Explanation", "path": "threads/Narrative Opens a Horizon Beyond Explanation.md", "note_sha256": "6f1330f0d9c772b20ef4d72857bb765e2422ab453781974536c4062e95869f23", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The opening is a detailed theater/world claim, but it does not define narrative's source-specific operation against explanation and only labels the result narrative in its final clause."},
+        {"dimension": "reasoning", "score": 1, "rationale": "World, audience, and invisible poiesis form a Chapter 4 sequence, yet the note omits Chapter 5's mechanism of possibility versus necessity that its title promises."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The unit 016 cases are real but mislabeled Chapter 3 rather than Chapter 4, and no unit 018 section 73 anchor grounds the central narrative/explanation contrast."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clearly limits the critique to total explanatory closure and preserves explanation's necessity for action and understanding."},
+        {"dimension": "consequence", "score": 2, "rationale": "States a concrete standard for histories, biographies, and institutions: preserve further voice rather than declare the ending known."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how horizonal time, responsive speech, explanatory closure, and myth extend or qualify the branch."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F09", "name": "Finite Rules Make Winning Decidable", "path": "threads/Finite Rules Make Winning Decidable.md", "note_sha256": "fd825baccb2e4b0779f2ee3d69589ee7f2700c6b22ab71f6ea504834b89d0c5d", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that finite rules are freely agreed contractual terms making procedure and winner decidable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains rules as game constitution and free agreement as their ultimate validation."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The restraint case and Senate/god contrast are exact in substance, but Chapter 1 sections 8-9 are cited as Section 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifically notes apparent compliance may coexist with unjust, coerced, or opaque rules."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects title legitimacy to scrutiny of procedure and the freedom behind agreement."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates internal rules to external boundaries and numerical membership as complementary conditions."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F10", "name": "Finite Membership Makes Rank Possible", "path": "threads/Finite Membership Makes Rank Possible.md", "note_sha256": "8dc520b729342fc937770f71561580f5d0c62bf094df12471f0a542705063def", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how fixed eligibility preserves a stable competitor set from which victory and rank can be assigned."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from external selection and removability to rank at conclusion without treating membership as neutral."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The French Revolution question concretely tests open membership, but Chapter 1 sections 3-4 are cited only as Section 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that bounded membership enables finite ranking without making exclusion a universal virtue."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the specific scrutiny of who selects participants and on what terms before rank is accepted."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains numerical boundary as part of the parent and serious identity as a consequence of rank and title."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F11", "name": "Seriousness Turns Roles into Final Identities", "path": "threads/Seriousness Turns Roles into Final Identities.md", "note_sha256": "7155a5fd30da547b0a1fdae81ab958a8cac251877268551721bf4e936fca7bf8", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states that seriousness treats role or title as the definitive self and therefore every challenge as self-threat."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Both moves repeat the audience and unforgotten-past mechanism; the role-to-final-identity transition from Chapter 1 masks and self-veiling is not reconstructed."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Alamo, Maine, Pearl Harbor, and Darius material is exact, but original Chapter 3 section 54 is labeled Chapter 2 and Chapter 1 section 14 is missing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes total identity closure from roles and commitments that genuinely provide responsibility and coordination."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why acknowledging roles as masks preserves change and relation without eliminating finite roles."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects bounded contests as the source of roles and freedom as what seriousness conceals."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F12", "name": "Infinite Players Play with Boundaries", "path": "threads/Infinite Players Play with Boundaries.md", "note_sha256": "8d62acad2fd8e6d26642255387075219613e778ea1dbe27f522340f316221ac4", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the source's precise within/with-boundaries distinction and makes limit integration, not limit denial, the answer."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains rule-governed taking-in of limits and applies it to exhaustion, resources, hostility, and death."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Death in the course of play is a strong limit case, but section 11 and sections 23-24 are all mislabeled Section 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifically rejects silent absorption of irreversible harm and preserves support, grief, and justice."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a concrete resilient practice of acknowledging and integrating limits rather than merely defeating or denying them."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains rule change as prerequisite and loss reframing as one application of limit handling."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F13", "name": "Open Rules Invite More Participants", "path": "threads/Open Rules Invite More Participants.md", "note_sha256": "5caecb59327053d56c2c6c236325ee1652cc4e9665cdd10cc9eca05c973276fb", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a usable inclusion criterion for revisable rules: keep relation, conversation, and future action possible."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from bringing persons into play to judging changes by the voices and possibilities they enable."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Living grammar versus debate is a precise anchor, but the Chapter 1 sections 10-11 material is cited as Section 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names safety, resources, and conflicting claims as reasons inclusion cannot be a simple open-door rule."},
+        {"dimension": "consequence", "score": 2, "rationale": "Applies the criterion specifically to governance, association, procedure, and grammar."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains revisable rule capacity as prerequisite and culture as the social field the inclusion criterion protects."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F14", "name": "Infinite Time Is Horizon Rather Than Schedule", "path": "threads/Infinite Time Is Horizon Rather Than Schedule.md", "note_sha256": "79922cd2b472993a74cadaa06df63d8e80c8cbf0fab7967bac834614abbe499b", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly contrasts consumed scheduled time with time generated as each event begins within infinite play."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains finite diminution, lived dramatic time, qualitative beginnings, and horizonally being in passage."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The hour-of-love and time-as-function-of-freedom cases are exact, but original Chapter 4 sections 67-68 are mislabeled Chapter 3."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves chronological commitments and deadlines while denying them status as final measures."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a specific evaluative shift from milestones reached to futures opened in work, love, and learning."},
+        {"dimension": "connections", "score": 2, "rationale": "Links rule revision and narrative as the structural and linguistic supports of horizonal time."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F15", "name": "Freedom Appears in the Choice of Limits", "path": "threads/Freedom Appears in the Choice of Limits.md", "note_sha256": "7dfe46cb5711f395f57dd907627b4e797b8bed493f004b1ea9907525a059d94d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States reflective freedom as recognizing and renegotiating socially maintained boundaries rather than merely entering play."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from choosing to be Americans versus America to being political without a terminal politics."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "America, political fluidity, and Bismarck's fixed possible are accurately grounded in unit 012 Chapter 2 section 33."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly says recognition alone cannot dissolve coercion, unequal power, or material dependency."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the practical distinction between physical necessities and negotiable conventions."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects entry freedom as prerequisite and boundary play as the mechanism for reflective freedom."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F16", "name": "Infinite Play Reframes Loss", "path": "threads/Infinite Play Reframes Loss.md", "note_sha256": "57c5331ce5c9ce6e93ba66bd807130f78fb1e3f50d419c4e9c13c6d7fa6749d3", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The loss-as-nonterminal claim is a narrower restatement of F04's result-as-moment proposition rather than a distinct supporting claim."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The horizon premise repeats F04 and the laughter move supplies imagery but no additional loss-reframing mechanism."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "All evidence is assigned to unit 014 section 51, which does not contain it; the result, laughter, mortality, and death passages are in unit 010 Chapter 1 sections 6 and 23-24."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clearly preserves accountability, injury, and material repair against a denialist reading of reframing."},
+        {"dimension": "consequence", "score": 1, "rationale": "Preserving learning and participation after failure substantially repeats F04's consequence rather than adding a child-specific implication."},
+        {"dimension": "connections", "score": 2, "rationale": "Names the parent as prerequisite and boundary play as the limit-handling method, even though the note itself remains redundant."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F17", "name": "Selfhood Continues Through Change", "path": "threads/Selfhood Continues Through Change.md", "note_sha256": "62e3e5977aad04a98f59a263758885e48943923ebf596c88991854a64e4009f6", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Continuity-through-change is already F05's central mechanism and conclusion, so this child does not add a distinct proposition."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Both moves and the seriousness anchor recycle F05's fluidity, freedom, continuity, and challenge without new evidence or inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The only-what-can-change principle and seriousness challenge are accurately grounded in unit 012 Chapter 2 section 32."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes growth from imposed traumatic change rather than treating every alteration as beneficial."},
+        {"dimension": "consequence", "score": 1, "rationale": "The identity, vocation, and affiliation consequence repeats F05's roles, traditions, and affiliations conclusion."},
+        {"dimension": "connections", "score": 2, "rationale": "The parent and reciprocal-relation links are intelligible, though they do not cure the duplicate body."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F18", "name": "Relation Is Not an Audience Arrangement", "path": "threads/Relation Is Not an Audience Arrangement.md", "note_sha256": "d4c36dff4062ef56d43ababfae2776519d423a59a6f468721526ed07f1714830", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a clear contrast between mutual response that changes participants and audience recognition that freezes a result."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The politics/audience and people-without-enemies moves are source-specific but do not explain the mechanism of mutual response or bridge it to co-created futurity."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 2 anchors are accurate passages, but they establish theatrical politics and open culture rather than directly supporting the note's mutual-response claim."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves audiences that support art, learning, and accountability while targeting audience validation as sole identity source."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the specific institutional aim of turning spectators or consumers into answering co-authors."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects relational selfhood as prerequisite and resonance as the quality of voice mutual relation requires."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F19", "name": "Power Can End the Relation It Seeks to Control", "path": "threads/Power Can End the Relation It Seeks to Control.md", "note_sha256": "a6911604e55ff9e16b22278086d4fe4d303f60393a2647b86d2578964c10df9b", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the self-defeating finite-power claim: total victory removes the independent response that made contest and speech meaningful."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from resistance and deference through the loudspeaker's loss of voice to domination as relation-destroying success."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Caesar and loudspeaker evidence is concrete, but the resistance/deference premise is misbound from Chapter 1 to unit 022 and original Chapter 7 section 99 is labeled Chapter 5."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates total victory from legitimate limits on harmful action and false claims."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the counterintuitive leadership standard that independent voices are a condition of durable power."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains finite power as prerequisite and ideology as the collective-voice form of domination."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F20", "name": "Political Seriousness Can Turn Means into Final Ends", "path": "threads/Political Seriousness Can Turn Means into Final Ends.md", "note_sha256": "a321cbe17c4f573ad348ba65c2b7fc6d0162ae1f881bcd68dca774bc89550e15", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly claims that politics becomes finite when a necessary final victory subordinates continuing freedom and dissent."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects Bismarck's bounded possible to theatrical politics and the missing final scene of the Southeast Asia war."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bismarck, John Quincy Adams, and the lost audience for war are accurately grounded in unit 012 Chapter 2 section 33."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves collective goals and institutions while targeting terminal closure that makes them ends in themselves."},
+        {"dimension": "consequence", "score": 2, "rationale": "Provides a precise political test: whether people can revise relations and meanings after the declared goal."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates finite power as prerequisite and horizonal culture as the counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F21", "name": "Culture Grows Through Difference", "path": "threads/Culture Grows Through Difference.md", "note_sha256": "db5dd90bb0ce00b3cbaa66df6893c9b07e1619bbaf04b89caa1c02454129a7db", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that cultural vigor comes from multiple sources, unlikeness, and distinct voices stimulating further creation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from variety as possibility to reciprocal genius through the garden's internal vitality."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Complex soil and the genius-in-you line directly support the claim, but unit 020 original Chapter 6 section 87 is labeled Chapter 4."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that difference is generative but does not by itself guarantee justice, understanding, or care."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives institutional protection of difference as a creative source rather than merely tolerated diversity."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects open culture as prerequisite and garden cultivation as the mechanism for variety's generativity."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F22", "name": "Culture Is Created by Undirected Choice", "path": "threads/Culture Is Created by Undirected Choice.md", "note_sha256": "fcd02522bacf689208990624d9b2f9bfbf597f5894c3735cf204eff4969f2fb1", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that culture arises from relation beyond compulsory roles and prescribed outcomes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains undirected relation and society as a culture that conceals its own chosen organization."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Burckhardt, society-as-species, and socialist realism are accurately grounded in unit 012 original Chapter 2."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges unequal resources and the possibility that unregulated association reproduces exclusion."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why play, art, and association need space whose value is ongoing relation rather than official productivity."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the open-culture parent and variety as the creation undirected association makes possible."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F23", "name": "Language Lives Through Responsive Speech", "path": "threads/Language Lives Through Responsive Speech.md", "note_sha256": "516e0497e503a3a120ba08124eda7b2ab3d577a79dca74db3be4a83b40e2893e", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that living language is responsive address whose meaning emerges with listeners rather than fixed command."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from infinite speech as listening to meaning located in what comes after utterance."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Wittgenstein's knowing how to go on and the address/listening passages are exact, but unit 018 original Chapter 5 section 76 is labeled Chapter 3."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves grammar, convention, and precise definitions as supports for rather than replacements of discourse."},
+        {"dimension": "consequence", "score": 2, "rationale": "Applies responsive language specifically to teaching, dialogue, and institutions of speech."},
+        {"dimension": "connections", "score": 2, "rationale": "Links narrative as the parent mode and resonance as the quality of voice living speech requires."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F24", "name": "Explanation Can Become a Boundary Against Wonder", "path": "threads/Explanation Can Become a Boundary Against Wonder.md", "note_sha256": "ee2903ce75d2e6848857872a84de6532cd33342455b820cd81218c5d1a5154fb", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a clear claim that explanatory closure can turn exhausted time and timeless reference points into a barrier against an open future."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Finite time and timeless titles are described, but the inference from those structures to explanation is asserted without the source's direct possibility/necessity or myth/elimination mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The finite observer evidence is real but mislabeled Chapter 3 rather than original Chapter 4 and does not directly ground explanation; Chapters 5 and 7 contain the missing evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly preserves explanation for knowledge and action while rejecting its conversion into a final ban on questions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the specific discipline of provisional explanation in science, history, and doctrine."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates narrative openness as prerequisite and ideology as explanatory closure's collective form."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F25", "name": "A Machine Is Designed to Disappear into Its Result", "path": "threads/A Machine Is Designed to Disappear into Its Result.md", "note_sha256": "9021455ef858233b2183ef747852417435b5c1622d2815f3a226ccb4c55026f4", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that machine instrumentality hides both its operations and a social power aim behind predictable output."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from hostile-nature machinery to masked power over persons and operator discipline."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Bomb, radio, film, car, and perfect-machine examples match unit 020 sections 80-85, but original Chapter 6 is labeled Chapter 4."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves machines that relieve hardship and serve the garden rather than condemning all technology."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a concrete design critique asking what relation or vitality disappears when an activity is treated only as a tool."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects culture as the open alternative and garden as the direct countermodel."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F26", "name": "A Garden Cultivates Ongoing Vitality", "path": "threads/A Garden Cultivates Ongoing Vitality.md", "note_sha256": "975c228014afb8389b00fc5d0187fe9eaf53d41a558c2c90b6b16656b76ab6a7", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that responsive care, variation, and renewal preserve living growth beyond a final product or harvest."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from garden as lived natural order to source rather than resource and transformation of the gardener."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Harvest, becoming-a-gardener, and culture-as-gardening cases match unit 020 sections 80 and 87-88, but original Chapter 6 is labeled Chapter 4."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves selection, labor, discipline, and ecological limits against a passive-nature reading."},
+        {"dimension": "consequence", "score": 2, "rationale": "Applies cultivation to education, family, craft, and institutions that preserve diversity and renewal."},
+        {"dimension": "connections", "score": 2, "rationale": "Links culture as prerequisite, machine as counterpoint, and difference as the variety cultivation protects."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F27", "name": "Myth Gives Meaning Without Settling It", "path": "threads/Myth Gives Meaning Without Settling It.md", "note_sha256": "978c5488d70bed543a1d4d21f18783ddca28b95a6ed0825e526ecb0be3848c6f", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the source's paradox that myth provokes but accepts no final explanation and gives rather than contains meaning."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from reintroduced silence to retelling, original narration, and the magic-tree model of inexhaustible meaning."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Freud and Oedipus concretely show myth shaping experience, but unit 022 original Chapter 7 sections 94-95 are labeled Chapter 5."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names ideological capture and violent exclusion as ways mythic generativity can be turned into command."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a specific practice for scripture, tradition, and collective memory: continued interpretation rather than authorized extraction."},
+        {"dimension": "connections", "score": 2, "rationale": "Links narrative as prerequisite, resonance as transmission, and ideology as the counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F28", "name": "Resonance Multiplies Voices Without Erasing Difference", "path": "threads/Resonance Multiplies Voices Without Erasing Difference.md", "note_sha256": "d4f5c9f59dc99817927b91d693279927c1980f59f20098983eec13771b983af3", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that resonance carries a voice forward through an original answer rather than imitation or uniformity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts choir and loudspeaker, then explains myth as listening through distinct voices."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The New York voice, bell/cannon, and authorless myth examples match unit 022 sections 96-98, but original Chapter 7 is labeled Chapter 5."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges the practical difficulty of separating resonance from manipulation, affiliation, and contagion."},
+        {"dimension": "consequence", "score": 2, "rationale": "Applies original reply rather than authorized repetition to teaching, tradition, and deliberation."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates narrative openness, mythic transmission, and ideological amplification with precise roles."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F29", "name": "Ideology Amplifies One Voice into Closure", "path": "threads/Ideology Amplifies One Voice into Closure.md", "note_sha256": "32af1fbecf2d1ba650ff9d54ed82a2764d05d61a0be252efbdc416a8ff805662", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States ideology as amplified myth that declares history complete and suppresses its choral voices."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from known historical beginning/end to the hidden symphony of opposed voices."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Bells melted into cannon is an exact material image for the mechanism, but unit 022 original Chapter 7 section 98 is labeled Chapter 5."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes ideological closure from shared convictions and coordination that remain revisable and plural."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the practice of finding silenced voices whenever doctrine, propaganda, or political theology claims finality."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects narrative as the open parent, myth as captured prerequisite, and resonance as counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "F30", "name": "The Infinite Game Is the Continuing Creation of Possibility", "path": "threads/The Infinite Game Is the Continuing Creation of Possibility.md", "note_sha256": "721a7d9e6d29d980e2e2c6a982ac15ca7887c7a2af5dd05a4d9f030d4864f2d8", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Synthesizes the one infinite game as continued possibility through freedom, boundary revision, relation, culture, narrative, and myth."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the closing proposition through joyful unfinished poiesis to freedom that affirms the other."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Abraham, Buddha, Jesus, joyful poets, and the closing line are source-specific, but original Chapter 7 is labeled Chapter 5 and the freedom point is misbound from Chapter 2 to unit 022."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves finite decisions, commitment, conflict, and repair rather than presenting openness as a universal solution."},
+        {"dimension": "consequence", "score": 2, "rationale": "States the book's practical ethic: make achievement an opening for more voices rather than a claim to mastery."},
+        {"dimension": "connections", "score": 2, "rationale": "Five prerequisite links explicitly gather the root contrast, freedom, culture, narrative, and myth."}
+      ]
+    }
+  ]
+}

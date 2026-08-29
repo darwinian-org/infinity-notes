@@ -1,0 +1,2529 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "efficiently-inefficient",
+  "generated_at": "2026-08-20T19:56:43.346Z",
+  "section_records_sha256": "184c8fb5ca3c96438de53f5031a072b49f272c31e853bc4d5e801a4f831bafee",
+  "score_summary": {
+    "concepts": {
+      "total": 22,
+      "score2": 22,
+      "below2": 0
+    },
+    "threads": {
+      "total": 38,
+      "score2": 18,
+      "below2": 20
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "benchmark",
+      "path": "concepts/Benchmark.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Chapter 11 example treats carry earned when conditions stay unchanged as a benchmark, but unit-025 defines carry and never uses it as a reference portfolio; the Chapter 1, 2, and 10 anchors still independently ground the Benchmark decoder.",
+      "suggested_repair": "Remove the Chapter 11 carry example and source unit 25 from Benchmark, or replace it with a source passage that explicitly defines a reference portfolio; leave the carry mechanism in the Carry decoder."
+    },
+    {
+      "kind": "concept",
+      "id": "funding-liquidity",
+      "path": "concepts/Funding Liquidity.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Chapter 2 example combines stale-price alpha with a claim that funding liquidity underlies crash risk, while unit-014 discusses stale marks and leverage or margin scaling without developing funding liquidity as the distinct forced-sale mechanism; the many Chapter 1, 3, 5, 8, 10, 11, and 14 anchors remain sufficient overall.",
+      "suggested_repair": "Narrow the Chapter 2 example to leverage and margin scaling, or replace it with a direct funding-liquidity passage; keep the forced-sale and crisis mechanism anchored to Chapters 3 and 5."
+    },
+    {
+      "kind": "thread",
+      "id": "E02",
+      "path": "threads/Performance Must Be Separated from Familiar Exposure.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The final reasoning move links the visible word “beta” to Benchmark, even though Beta is a separate decoder and the note elsewhere correctly distinguishes benchmark choice from beta exposure.",
+      "suggested_repair": "Change [[Benchmark|beta]] to [[Beta|beta]] and retain a separate Benchmark link only where the reference portfolio is discussed."
+    },
+    {
+      "kind": "thread",
+      "id": "E05",
+      "path": "threads/Relative Value Is a Bound Rather Than a Free Lunch.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The mechanism links the phrase “efficiently inefficient” to Funding Liquidity, assigning the book’s equilibrium concept to the wrong note.",
+      "suggested_repair": "Replace [[Funding Liquidity|efficiently inefficient]] with [[Efficient Inefficiency|efficiently inefficient]] and, if funding is meant to remain connected, add a separate phrase explaining how financing widens the bound."
+    },
+    {
+      "kind": "thread",
+      "id": "E07",
+      "path": "threads/Competition Limits Active Capital Before It Eliminates Every Gap.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The mechanism links the generic equilibrium itself to Liquidity Provision; that decoder explains a paid service, while Efficient Inefficiency names the equilibrium being pinned.",
+      "suggested_repair": "Link “equilibrium” to Efficient Inefficiency and mention Liquidity Provision separately as the limited service demand that helps determine capacity."
+    },
+    {
+      "kind": "thread",
+      "id": "E08",
+      "path": "threads/Fees Need a Net Value-Added Case.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The phrase “fee layer” links to Capacity, but Capacity is the scale at which impact and crowding erode returns, not a layer of management, incentive, fund-of-funds, consulting, or trading cost.",
+      "suggested_repair": "Remove the Capacity link from “fee layer”; connect Capacity only through a sentence explaining that manager scale can erode gross edge before fees are paid."
+    },
+    {
+      "kind": "thread",
+      "id": "E09",
+      "path": "threads/Mandates Trade Flexibility for Investor Constraints.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The word “mandate” links to Benchmark, although a mandate is the fund’s legal and contractual permissions and restrictions, whereas a benchmark is its performance reference.",
+      "suggested_repair": "Remove the Benchmark link from “mandate,” or add a distinct sentence explaining which performance benchmark the mandate adopts."
+    },
+    {
+      "kind": "thread",
+      "id": "E12",
+      "path": "threads/Reported Records Can Overstate Repeatable Skill.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both typed moves explain only stale-price alpha; they do not develop backfill, survivorship, limited samples, or selective reporting named in the claim, and the premise label says databases are self-selected and backfilled while its prose discusses stale marks.",
+      "suggested_repair": "Add ordered moves for voluntary database reporting, backfilled good histories, disappearing poor performers, and sample uncertainty, then retain stale-price regression as a separate mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "E12",
+      "path": "threads/Reported Records Can Overstate Repeatable Skill.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note binds only to unit-014’s Late Capital Management example, but the source’s backfill, survivorship, and voluntary-reporting evidence is in unit-013; most of the claim therefore lacks the correct source anchor.",
+      "suggested_repair": "Add unit-013 Chapter 1’s performance-database passage to source_chapters and render a concrete anchor for voluntary reporting, backfill bias, and survivorship bias alongside the unit-014 stale-price case."
+    },
+    {
+      "kind": "thread",
+      "id": "E12",
+      "path": "threads/Reported Records Can Overstate Repeatable Skill.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The phrase “self-interpreting” links to Benchmark even though it describes an evidentiary mistake, and the generic word “costs” links to Implementation Shortfall without explaining a trading-implementation relation.",
+      "suggested_repair": "Remove both semantic aliases; link Benchmark only to the exposure comparison and Implementation Shortfall only if the repaired reasoning explicitly addresses live trading costs."
+    },
+    {
+      "kind": "thread",
+      "id": "E13",
+      "path": "threads/Portfolio Survival Requires More Than an Attractive Forecast.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The phrase “positive expected return” links to Sharpe Ratio, but a positive expectation is not a Sharpe ratio and the student blow-up example is about concentration, margin calls, and funding survival.",
+      "suggested_repair": "Remove the Sharpe Ratio alias from “positive expected return,” or connect Sharpe Ratio in a separate sentence that explicitly contrasts average risk-adjusted performance with path-dependent ruin."
+    },
+    {
+      "kind": "thread",
+      "id": "E15",
+      "path": "threads/Limits of Arbitrage Let Public Information Adjust Slowly.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The mechanism links the broad phrase “liquidity risk” to Liquidity Spiral, which is a specific feedback process rather than a synonym for the market and funding liquidity risks that limit arbitrage.",
+      "suggested_repair": "Describe market and funding liquidity risk in prose, then link Liquidity Spiral only as the possible feedback outcome when forced selling becomes self-reinforcing."
+    },
+    {
+      "kind": "thread",
+      "id": "E16",
+      "path": "threads/Backtests Need an Economic Counterparty and Live Frictions.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The phrase “whether the mechanism predicts when it should weaken” links to Capacity, but mechanism decay can arise from competition, regime change, data leakage, or regulation as well as scale.",
+      "suggested_repair": "Reserve the Capacity link for a specific scale or market-impact prediction and state the broader falsifiability test without assigning it to Capacity."
+    },
+    {
+      "kind": "thread",
+      "id": "E17",
+      "path": "threads/Liquidity Risk Earns a Premium Because Exit Is State Dependent.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The second move develops market-liquidity commonality and costly exit but links “liquidation” to Funding Liquidity without explaining a financing constraint, blurring the book’s explicit distinction between costly selling and being forced to sell.",
+      "suggested_repair": "Keep the move focused on market-liquidity risk, or add a separate causal sentence showing how margin or financing pressure converts costly exit into funding-liquidity-driven forced liquidation."
+    },
+    {
+      "kind": "thread",
+      "id": "E20",
+      "path": "threads/Optimal Execution Depends on the Shape of Costs.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The phrase “cost structure” links to Capacity, although the immediate concept is the shape of transaction costs; Capacity is the later scale consequence, not the cost curve itself.",
+      "suggested_repair": "Link the transaction-cost trade-off to Implementation Shortfall and connect Capacity only in the consequence explaining how rising impact limits deployable capital."
+    },
+    {
+      "kind": "thread",
+      "id": "E22",
+      "path": "threads/Value and Quality Need a Price-Relative Combination.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The value-trap move links “book value” to Fundamental Value, even though book value is an accounting input that can fall and is not identical to the model-based intrinsic value decoder.",
+      "suggested_repair": "Leave book value as plain accounting terminology and link Fundamental Value where the note discusses intrinsic value or the margin-of-safety estimate."
+    },
+    {
+      "kind": "thread",
+      "id": "E24",
+      "path": "threads/Quantitative Portfolios Need Both Signal Breadth and Liquidity Awareness.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The typed moves explain breadth, discipline, and book-to-market normalization, but neither move derives the shared-model crowding, simultaneous deleveraging, or infrastructure mechanism that supplies the claim’s endogenous-risk half.",
+      "suggested_repair": "Replace or extend the second move with the August 2007 chain: overlapping signals plus redemptions and financing pressure caused common unwinds, cross-signal correlation, liquidity losses, and snapback."
+    },
+    {
+      "kind": "thread",
+      "id": "E26",
+      "path": "threads/Macro and Carry Trades Are Conditional Compensation, Not Yield Harvesting.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note calls carry a macro “signal” but links that word to Benchmark; unit-025 defines carry as the return if prices are unchanged, not as a reference portfolio.",
+      "suggested_repair": "Remove the Benchmark alias from “signal” and link Carry directly; add Benchmark only if a specific comparative portfolio is introduced."
+    },
+    {
+      "kind": "thread",
+      "id": "E29",
+      "path": "threads/Option Prices Reflect Both Replication and Insurance Demand.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The demand-premium move is anchored to section 13.1 rather than 13.3 Demand-Based Option Pricing, and the sole evidence case is put-call parity’s short-sale exception, which grounds a friction but not the source’s excess demand for index-put crash insurance.",
+      "suggested_repair": "Bind the demand move to section 13.3 and add a concrete anchor explaining excess index-put demand, the car-insurance analogy, and intermediaries’ costly dynamic hedge; retain put-call parity as separate evidence for arbitrage discipline."
+    },
+    {
+      "kind": "thread",
+      "id": "E31",
+      "path": "threads/Convertible Arbitrage Is a Bundle of Hedged and Unhedged Risks.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The word “arbitrageur” links to Dynamic Hedging, assigning the trader to a method decoder; the later delta-hedging link already provides the correct relationship.",
+      "suggested_repair": "Remove the Dynamic Hedging alias from “arbitrageur” and keep the explicit [[Dynamic Hedging|delta hedging]] connection in the second move."
+    },
+    {
+      "kind": "thread",
+      "id": "E32",
+      "path": "threads/Merger Spreads Price Completion Risk Rather Than Market Direction.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The phrase “efficiently inefficient” links to Liquidity Provision, conflating the equilibrium with the service that merger arbitrageurs provide.",
+      "suggested_repair": "Link “efficiently inefficient” to Efficient Inefficiency and retain Liquidity Provision on the sentence explaining that arbitrageurs buy from natural owners seeking insurance."
+    },
+    {
+      "kind": "thread",
+      "id": "E34",
+      "path": "threads/Distressed Investing Requires Active Claim and Business Analysis.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The word “business” links to Capital Structure even though business survival and claim priority are separate analyses in the source.",
+      "suggested_repair": "Leave “business” unlinked and connect Capital Structure specifically to legal priority, recovery, and the position of the distressed claim."
+    },
+    {
+      "kind": "thread",
+      "id": "E35",
+      "path": "threads/Active Edge Decays Unless Its Economic Source Persists.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The first move links “edge” to Capacity, but an edge is the return source while capacity is the scale at which that source is eroded; the alias collapses the distinction the note is meant to test.",
+      "suggested_repair": "Remove the Capacity alias from “edge” and keep Capacity linked to the later sentence about how durability changes with scale."
+    },
+    {
+      "kind": "thread",
+      "id": "E36",
+      "path": "threads/Market Efficiency Should Be Judged Net of the Costs of Making Prices Informative.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The closing phrase links the word “investor” to Efficient Inefficiency, which is an equilibrium concept rather than a person or investor type.",
+      "suggested_repair": "Link Efficient Inefficiency to the equilibrium or net-efficiency standard and leave “marginal investor” as plain prose."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "efficient-inefficiency",
+      "name": "Efficient Inefficiency",
+      "path": "concepts/Efficient Inefficiency.md",
+      "note_sha256": "aef4df871084f971b7df7e699dd3e2bc11f8b6ec98a72b1bf3b4fdea5d97a56b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Efficient Inefficiency in source-responsive terms: Efficient inefficiency is a competitive market equilibrium in which prices deviate enough from fundamental values to compensate active investors for the costs and risks of producing information and providing liquidity, but not enough that additional entry of capital…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: The concept explains why prices can be nearly efficient in net-of-cost returns while still deviating substantially from fundamental value, because the expected return to exploiting a gap depends on the uncertain future price path and the costs of waiting. It lets the book treat…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-011-v1-09-intro.md, unit-013-v1-11-chapter1.md, unit-015-v1-13-chapter3.md, including “The equilibrium between efficiency and inefficiency” and “The equilibrium level of mispricing and information”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Efficient Inefficiency from Fundamental Value and Liquidity Provision; for Fundamental Value, Efficient inefficiency is the equilibrium relation between price and value after costs and competition. Fundamental value is the assessed worth of a single security; efficient inefficiency is a property of the whole market's competitive process…"
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Efficient inefficiency is the root claim's equilibrium and the answer the whole decoder set expands; it is decoded centrally by Markets Are Efficient Only Enough to Finance Their Own Improvement and applied by Active Management Has an Equilibrium Economic Role and Market Efficiency…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fundamental-value",
+      "name": "Fundamental Value",
+      "path": "concepts/Fundamental Value.md",
+      "note_sha256": "86cc47a324397489ec9ac4e2b479a55f7c16c653a8b0558651abe9e18e9ff493",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Fundamental Value in source-responsive terms: Fundamental value is an investor's assessment of a security's economic worth, built from its expected future cash flows, risks, contractual claims, and the discount rates appropriate to them. It is not the market price and is not known with certainty; a model produces a…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Fundamental value supplies the benchmark that turns a price difference into a hypothesis: the gap $P_t - V_t$ is either a trading opportunity or evidence that the value model is wrong, and the book's method is to implement the trade and let the outcome decide. It also disciplines…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 6 mapped source examples across unit-011-v1-09-intro.md, unit-015-v1-13-chapter3.md, unit-019-v1-17-chapter6.md, unit-020-v1-18-chapter7.md, unit-021-v1-19-chapter8.md, unit-028-v1-26-chapter13.md, including “The price-value gap as opportunity or wrong model” and “Relative value via replication of cash flows”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Fundamental Value from Efficient Inefficiency and Value Investing; for Efficient Inefficiency, Fundamental value is the assessed worth of a single claim. Efficient inefficiency is the market-wide equilibrium; fundamental value is one input to it, not the competitive process itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Fundamental value is the benchmark that every discrepancy thread presupposes; it is decoded by Equity Value Requires a Model of Cash Flows and Discounting and Replication Creates a Price Relation Before It Creates a Trade and misused when read as certainty by An Edge Must Survive Its…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "information-production",
+      "name": "Information Production",
+      "path": "concepts/Information Production.md",
+      "note_sha256": "ecd921661a9577b0033d8797b5eb1558e333f9bca69f2319f00228f9a19d5a68",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Information Production in source-responsive terms: Information production is the costly activity of collecting, processing, and trading on data and analysis to form a more useful view of a security's future cash flows, risks, or the market's expectations. It includes fundamental analysis, proprietary-but-legal data, and…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Information production explains why prices can be informative without all information being free: if prices perfectly reflected all information, no one would have the incentive to collect it, so an equilibrium must leave a reward for being first. Trading on the insight…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-011-v1-09-intro.md, unit-015-v1-13-chapter3.md, unit-019-v1-17-chapter6.md, including “The Grossman-Stiglitz incentive to collect information” and “Fundamental analysis as information production in equity investing”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Information Production from Efficient Inefficiency and Liquidity Provision; for Efficient Inefficiency, Information production is one of the two services that the equilibrium compensates. Efficient inefficiency is the equilibrium that sets the reward; information production is the costly activity that earns part of it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Information production is the edge source behind Information Cannot Be Fully Priced Without Paying for It and the persistence test of Active Edge Decays Unless Its Economic Source Persists, and it distinguishes skill from Liquidity Provision's balance-sheet reward."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "liquidity-provision",
+      "name": "Liquidity Provision",
+      "path": "concepts/Liquidity Provision.md",
+      "note_sha256": "649965000aa6a85a4002a41594f179161ea26637cb54d9885a8c82cbcd389e62",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Liquidity Provision in source-responsive terms: Liquidity provision is the market service of taking the other side of an investor's urgent or motivated trade, carrying inventory and the risk that comes with it until natural counterparties arrive. Money managers profit because demanders of liquidity value transacting…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Liquidity provision reframes active profits as compensation for a service rather than a puzzle, and it identifies a distinct alpha source: buying securities with high liquidity risk or being sold under demand pressure, then waiting out the risk. Its reward is bounded by…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 7 mapped source examples across unit-011-v1-09-intro.md, unit-013-v1-11-chapter1.md, unit-015-v1-13-chapter3.md, unit-016-v1-14-chapter4.md, unit-017-v1-15-chapter5.md, unit-028-v1-26-chapter13.md, unit-031-v1-29-chapter16.md, including “Providing liquidity as a paid market service” and “Distressed investors providing liquidity to forced sellers”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Liquidity Provision from Information Production and Implementation Shortfall; for Information Production, Liquidity provision rewards balance-sheet risk and immediacy. Information production rewards a superior forecast; a liquidity provider can earn without forecasting better, by carrying the risk others cannot."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Liquidity provision is the second alpha source and the service lens for Active Management Has an Equilibrium Economic Role, the mechanism of Liquidity Risk Earns a Premium Because Exit Is State Dependent, and the protected option of Risk Controls Preserve the Option to Exploit Future…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "alpha",
+      "name": "Alpha",
+      "path": "concepts/Alpha.md",
+      "note_sha256": "0b25c7a3dcd82be6539ac62393eb6404a9e79e06fe3cfd4bac71063b545d349b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Alpha in source-responsive terms: Alpha is the component of a strategy's expected return that remains after controlling for its chosen benchmark and factor exposures. In the relation $R_p - R_f = alpha + beta(R_m - R_f) + epsilon$, alpha is the intercept, the market-neutral expected excess return that…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Alpha isolates skill or a distinct premium from ordinary market exposure by netting out the beta that could be obtained cheaply, so an investor does not pay active fees for index returns. Because it depends on the benchmark and factor model chosen, alpha is model-dependent…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 2 mapped source examples across unit-013-v1-11-chapter1.md, unit-014-v1-12-chapter2.md, including “The alpha-beta decomposition and the CAPM” and “Alpha as the regression intercept beyond beta and factors”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Alpha from Beta and Sharpe Ratio; for Beta, Alpha is the residual return after benchmark exposure is removed. Beta is the exposure itself, the part of return explained by the market or factor; alpha is what beta leaves behind."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Alpha is the central decomposition inside Alpha Is Residual Return, Not a Label for Any Gain and the test behind Fees Need a Net Value-Added Case, and its model-dependence is the warning of Performance Must Be Separated from Familiar Exposure."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "beta",
+      "name": "Beta",
+      "path": "concepts/Beta.md",
+      "note_sha256": "20dd6e36ec31f41c4cac9ea647edde38177df584d006e0e4b010e864055b1402",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Beta in source-responsive terms: Beta is the sensitivity of a strategy's return to a market or factor, the exposure whose risk premium can be obtained cheaply through index funds, ETFs, or futures. In the market-model regression it is the coefficient on the market's excess return, measuring how much…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Beta prevents a manager from receiving skill credit for ordinary market direction or style exposure: because market beta is easy and cheap to obtain, investors should not pay high fees for it, and the decomposition leaves only alpha as evidence of manager-specific edge. It also…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 1 mapped source example across unit-014-v1-12-chapter2.md, including “Beta as market exposure and the hedge ratio”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Beta from Alpha and Benchmark; for Alpha, Beta is the exposure component, the part of return explained by the market. Alpha is the residual after beta is removed; beta is not bad performance, it is compensated exposure rather than manager-specific edge."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Beta is the exposure that Alpha Is Residual Return, Not a Label for Any Gain nets out, and its cheapness is the reason Fees Need a Net Value-Added Case refuses to pay active fees for index returns."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "benchmark",
+      "name": "Benchmark",
+      "path": "concepts/Benchmark.md",
+      "note_sha256": "4afbb20e1b1fe359a934382a2b192a64f1c93554434936eaff66a6dfd46499eb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Benchmark in source-responsive terms: A benchmark is the return or portfolio against which an investor's objective, active deviation, and performance are measured. Mutual funds typically benchmark to a market index and try to outperform it, while hedge funds often target a cash (absolute return) benchmark…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: The benchmark fixes what counts as skill: it sets the tracking error that defines active risk, the alpha that survives after controlling for it, and the hurdle against which a manager's net value added is judged. Because alpha and the information ratio depend on the benchmark…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Three direct anchors establish cash-versus-market benchmarks, alpha and information-ratio dependence, and Chapter 10’s policy portfolio; the additional Chapter 11 carry example is a flagged overextension because unit-025 does not define carry as a benchmark."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Benchmark from Alpha and Sharpe Ratio; for Alpha, The benchmark is the reference that defines what is residual. Alpha is the residual return beyond the benchmark; the benchmark is the standard, alpha is what exceeds it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: The benchmark is the standard that Performance Must Be Separated from Familiar Exposure applies, the reference for Fees Need a Net Value-Added Case, and the risk-budget frame of Asset Allocation Is a Choice of Risk Budgets and Constraints."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "sharpe-ratio",
+      "name": "Sharpe Ratio",
+      "path": "concepts/Sharpe Ratio.md",
+      "note_sha256": "d9b2cf18bca82396028f13c11cca94c49a36652a65f79deb16f8bfc80978c6ad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Sharpe Ratio in source-responsive terms: The Sharpe ratio is the risk-adjusted return, expected excess return over the risk-free rate divided by the standard deviation of those excess returns: $SR = E(R - R_f)/sigma(R - R_f)$. It compares strategies whose raw returns and leverage differ by scaling reward per…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: The Sharpe ratio lets investors compare the quality of a strategy independent of how it is scaled, since leverage multiplies both expected return and volatility, leaving the ratio unchanged. It also links to statistical significance, as a strategy's Sharpe ratio corresponds…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-014-v1-12-chapter2.md, unit-016-v1-14-chapter4.md, unit-024-v1-22-chapter10.md, including “The Sharpe ratio and its scaling properties” and “Risk-budgeting and the Sharpe ratio in allocation”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Sharpe Ratio from Alpha; for Alpha, The Sharpe ratio scales reward by total volatility. Alpha is the residual after a benchmark; the Sharpe ratio can be computed without one, and leverage changes alpha but not the Sharpe ratio."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: The Sharpe ratio is the scaling lens of Risk-Adjusted Ratios Need Tail and Scaling Context, the risk measure qualified in Portfolio Survival Requires More Than an Attractive Forecast, and the optimization target of Asset Allocation Is a Choice of Risk Budgets and Constraints."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "implementation-shortfall",
+      "name": "Implementation Shortfall",
+      "path": "concepts/Implementation Shortfall.md",
+      "note_sha256": "35fde9c92050e4a5e66d6e1fa95a46c2499da6846061bbeb9191c3bbaae079ea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Implementation Shortfall in source-responsive terms: Implementation shortfall is the measure that captures the total gap between a frictionless paper portfolio and live performance, defined as the sum of transaction cost and opportunity cost: $IS = TC + OC$. The transaction cost is what executed trades paid; the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Implementation shortfall makes trading costs part of a strategy's economic logic rather than an afterthought, because the optimal trading speed depends on the relative size of transaction cost (rising with speed) and opportunity cost (falling with speed). It also drives the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 5 mapped source examples across unit-011-v1-09-intro.md, unit-014-v1-12-chapter2.md, unit-015-v1-13-chapter3.md, unit-017-v1-15-chapter5.md, unit-026-v1-24-chapter12.md, including “Transaction and opportunity costs in the introduction” and “Trend following and live frictions”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Implementation Shortfall from Capacity and Liquidity Provision; for Capacity, Implementation shortfall is the per-trade cost that scales with size. Capacity is the aggregate scale at which accumulated shortfall erodes the strategy's net return; shortfall is the mechanism, capacity is the consequence."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Implementation shortfall is the cost frame of An Edge Must Survive Its Route to the Market, the test of Backtests Need an Economic Counterparty and Live Frictions, and the mechanism behind Optimal Execution Depends on the Shape of Costs and Market Efficiency Should Be Judged Net of…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "capacity",
+      "name": "Capacity",
+      "path": "concepts/Capacity.md",
+      "note_sha256": "a09cccc9e381a14e1aa908cc530e675ffaa128f8b6a18edb9faea060840dd069",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Capacity in source-responsive terms: Capacity is the amount of capital a strategy or manager can deploy before price impact, crowding, funding needs, or a limited opportunity set reduce its net return below an attractive level. It is not assets under management alone; it depends on turnover, liquidity…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Capacity links implementation shortfall to aggregate scale: because shortfall rises with the dollars invested, total profit eventually peaks and declines, so a strategy has limited capacity and a hedge fund must diversify across strategies or accept style drift to grow. The…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 4 mapped source examples across unit-013-v1-11-chapter1.md, unit-015-v1-13-chapter3.md, unit-017-v1-15-chapter5.md, unit-022-v1-20-chapter9.md, including “Bounded active management size” and “Quant breadth and crowding”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Capacity from Implementation Shortfall and Efficient Inefficiency; for Implementation Shortfall, Capacity is the aggregate scale at which a strategy stops paying. Implementation shortfall is the per-trade cost; capacity is the cumulative consequence of shortfall across all the capital deployed."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Capacity is the equilibrium constraint of Competition Limits Active Capital Before It Eliminates Every Gap, the scale limit of An Edge Must Survive Its Route to the Market, and the crowding concern of Quantitative Portfolios Need Both Signal Breadth and Liquidity Awareness."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "funding-liquidity",
+      "name": "Funding Liquidity",
+      "path": "concepts/Funding Liquidity.md",
+      "note_sha256": "691d9d4d91e2cf5f6381e75a8f69955ed08410c439a96a40c8cfcf3f5024f5f5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Funding Liquidity in source-responsive terms: Funding liquidity is the ability to maintain positions through available capital, borrowing, collateral, and margin capacity; its risk is funding liquidity risk, the risk that a trader cannot continue to finance positions and is forced to liquidate in a fire sale. It…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Funding liquidity connects balance-sheet design to whether an investor can wait for a trade to converge: borrowed positions require collateral and are marked to market, so losses raise margin needs and reduce the cash required to sustain the trade, and two investors with the same…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The decoder is grounded across unit-013-v1-11-chapter1.md, unit-014-v1-12-chapter2.md, unit-015-v1-13-chapter3.md, unit-016-v1-14-chapter4.md, unit-017-v1-15-chapter5.md, unit-021-v1-19-chapter8.md, unit-024-v1-22-chapter10.md, unit-025-v1-23-chapter11.md, unit-029-v1-27-chapter14.md with direct margin, forced-sale, short-borrow, risk-parity leverage, carry-unwind, and fixed-income financing cases; the Chapter 2 stale-price wording is a flagged reservation, not a loss of overall sufficiency."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Funding Liquidity from Liquidity Spiral; for Liquidity Spiral, Funding liquidity names the investor's capacity to hold. A liquidity spiral is the market feedback that funding-illiquid investors help create when they are forced to sell; funding liquidity is a precondition, the spiral is the dynamic."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Funding liquidity is the survival constraint behind Funding Constraints Turn Leverage into Path Risk, the priced risk in Liquidity Risk Earns a Premium Because Exit Is State Dependent, and the financing limit of An Edge Must Survive Its Route to the Market and Mandates Trade…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "liquidity-spiral",
+      "name": "Liquidity Spiral",
+      "path": "concepts/Liquidity Spiral.md",
+      "note_sha256": "6c93dabf4948196fa32afe05cd24120b3533e88f00a7ff6fd47e8a0576e59705",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Liquidity Spiral in source-responsive terms: A liquidity spiral is an adverse feedback loop in which a shock causes leveraged traders to lose money and reduce positions; the selling depresses prices, which generates further losses, raises volatility and margins, and triggers more selling, until the fire sale ends…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: A liquidity spiral explains why prices can move far from value precisely when arbitrage capital is least able to respond, since the forced sellers are the usual liquidity providers in normal times. It also changes correlations across securities, as positions held by…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 4 mapped source examples across unit-015-v1-13-chapter3.md, unit-016-v1-14-chapter4.md, unit-017-v1-15-chapter5.md, unit-022-v1-20-chapter9.md, including “Liquidity spirals and the limits of arbitrage” and “Crowding and quant deleveraging”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Liquidity Spiral from Funding Liquidity and Liquidity Provision; for Funding Liquidity, A liquidity spiral is the market feedback dynamic. Funding liquidity is an investor's capacity to hold; the spiral is what happens when many funding-illiquid investors are forced to sell at once."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: The liquidity spiral is the crisis dynamic of Liquidity Spirals Convert Selling Pressure into Feedback, the counterpressure of Portfolio Survival Requires More Than an Attractive Forecast, and the contagion risk of Quantitative Portfolios Need Both Signal Breadth and Liquidity…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "short-sale-constraint",
+      "name": "Short-Sale Constraint",
+      "path": "concepts/Short-Sale Constraint.md",
+      "note_sha256": "61518e14edd5a0267e99d8d10f07ac78f27b3837adc66db9a4bd8eb8c2f99d7b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Short-Sale Constraint in source-responsive terms: A short-sale constraint is any of the borrowing, collateral, fee, recall, and regulatory frictions that make expressing a negative view more costly and difficult than buying. To short, an investor borrows shares, sells them, posts margin, and faces the risk of being…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Short-sale constraints change who can trade and at what cost: skeptical investors may hold no position rather than short, while optimistic owners capitalize the lending income and continued demand, allowing prices to settle above a broader average assessment of value. The…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 2 mapped source examples across unit-021-v1-19-chapter8.md, unit-031-v1-29-chapter16.md, including “Borrow fees, recall, and short squeezes” and “Shorting difficulty in event separations”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Short-Sale Constraint from Funding Liquidity and Event Risk; for Funding Liquidity, A short-sale constraint is a funding friction specific to negative views. Funding liquidity is the general ability to finance any position; short-sale constraints apply asymmetrically to shorts and add borrow fees and recall risk on top of…"
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Short-sale constraint is the friction behind Short-Sale Frictions Can Leave Pessimism Out of Price and a cost complicating Corporate Separations Can Create Forced-Flow Discounts and Fragile Arbitrage, explaining why pessimism can stay out of prices."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "value-investing",
+      "name": "Value Investing",
+      "path": "concepts/Value Investing.md",
+      "note_sha256": "52701d03b1c11e38d791a24ebd06686112649bb0cb66dc2674be21231cca4583",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Value Investing in source-responsive terms: Value investing is the style of buying securities that are cheap relative to an assessment of their cash flows, assets, or other fundamentals, often while shorting expensive counterparts. It is not merely buying stocks whose prices fell; the comparison requires a…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Value investing monetizes the observation that cheap securities can compensate for risk or excessive pessimism, and it pairs naturally with quality, since combining a reasonable price with a strong business improves the question being asked. It is one of the styles that…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-015-v1-13-chapter3.md, unit-019-v1-17-chapter6.md, unit-020-v1-18-chapter7.md, including “Value as a transcendent investment style” and “Value combined with quality”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Value Investing from Quality Investing and Fundamental Value; for Quality Investing, Value investing compares price to fundamentals. Quality investing compares the business's traits; the two are complements, and value without quality can buy a correctly cheap weak firm."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Value investing is the style behind Styles Convert Market Imperfections into Conditional Portfolios and Value and Quality Need a Price-Relative Combination, and it anchors Equity Value Requires a Model of Cash Flows and Discounting."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "quality-investing",
+      "name": "Quality Investing",
+      "path": "concepts/Quality Investing.md",
+      "note_sha256": "8fa7a56e6074f27f464cf891d32e078e88f56762d5a763a0c601ffdb190549a3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Quality Investing in source-responsive terms: Quality investing is the style of favouring securities of firms with durable profitability, growth, safety, payout discipline, or shareholder-oriented management, often while shorting low-quality counterparts. It distinguishes a strong business from a merely low-priced…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Quality investing explains how high-quality firms can outperform when their favourable characteristics adjust into price slowly, and it refines value by preventing the investor from buying a correctly cheap but weak business. Quality is not a guarantee of return if the favourable…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 2 mapped source examples across unit-015-v1-13-chapter3.md, unit-020-v1-18-chapter7.md, including “Quality as a style alongside value” and “Combining quality with a reasonable price”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Quality Investing from Value Investing and Fundamental Value; for Value Investing, Quality investing evaluates the business's durable traits. Value investing evaluates the price relative to fundamentals; quality without a price check can buy a correctly expensive strong firm."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Quality investing is the complement to value in Value and Quality Need a Price-Relative Combination and a style within Styles Convert Market Imperfections into Conditional Portfolios."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "quantitative-investing",
+      "name": "Quantitative Investing",
+      "path": "concepts/Quantitative Investing.md",
+      "note_sha256": "461f3d2d12a2239cfeda706d7cf82223d344ecfc70e6de442713cb7ce25c64ed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Quantitative Investing in source-responsive terms: Quantitative investing is a systematic process that defines trading rules explicitly and builds computer systems to implement them, using models and large data sets to rank, combine, size, and trade many securities or relative-value signals. It includes high-frequency…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Quantitative investing makes diversified signal extraction and disciplined implementation possible at scale, applying a small edge across thousands of securities and using portfolio optimization to balance conviction, risk, and cost. Its breadth reduces idiosyncratic risk but…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-015-v1-13-chapter3.md, unit-022-v1-20-chapter9.md, unit-026-v1-24-chapter12.md, including “Quants, high-frequency, and statistical arbitrage” and “Trend following as systematic implementation”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Quantitative Investing from Time-Series Momentum and Value Investing; for Time-Series Momentum, Quantitative investing is the systematic method that can implement many styles. Time-series momentum is one specific style; quant is the process, and it can apply to value, quality, or momentum signals."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Quantitative investing is the method behind Quantitative Portfolios Need Both Signal Breadth and Liquidity Awareness and Trend Following Converts Delayed Adjustment into Diversified Convexity, and a style within Styles Convert Market Imperfections into Conditional Portfolios."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "time-series-momentum",
+      "name": "Time-Series Momentum",
+      "path": "concepts/Time-Series Momentum.md",
+      "note_sha256": "96afdf50f05c90c8423a4420b131d4b8af92bf73a7a5b4b5c9c5e5583ca2166f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Time-Series Momentum in source-responsive terms: Time-series momentum is a trend-following rule that takes long or short positions in an asset based on that asset's own past return, scaling exposure to a target risk. It differs from cross-sectional momentum, which ranks assets against each other, and from a permanent…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Time-series momentum provides a cross-asset implementation of gradual information incorporation and delayed overreaction: when information adjusts slowly, trends form, and the rule goes long rising markets and short falling ones, volatility-scaling so no single high-volatility…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 2 mapped source examples across unit-015-v1-13-chapter3.md, unit-026-v1-24-chapter12.md, including “Trends start as underreaction” and “Managed futures and volatility scaling”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Time-Series Momentum from Carry and Quantitative Investing; for Carry, Time-series momentum trades on the direction of an asset's own past return. Carry trades on the return expected if prices do not move; momentum bets on continuation, carry bets on stasis, and the two can be combined."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Time-series momentum is the style behind Trend Following Converts Delayed Adjustment into Diversified Convexity and a behavioral application of Limits of Arbitrage Let Public Information Adjust Slowly."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "carry",
+      "name": "Carry",
+      "path": "concepts/Carry.md",
+      "note_sha256": "8f97950e8a904be12e44473dc7b5a670a8b135dd1be33d3fc0eb286abed44ce2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Carry in source-responsive terms: Carry is the return a position is expected to earn if market conditions and prices remain unchanged over a specified horizon: the interest-rate differential in a currency carry trade, the yield on a bond, the dividend yield on a stock, or the roll return on a commodity…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Carry gives macro and fixed-income traders a way to observe compensation for risk: high carry can be attractive because it reflects a risk premium or friction, but it must be evaluated against the states in which the carry trade unwinds, since adverse price moves or liquidity…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-015-v1-13-chapter3.md, unit-025-v1-23-chapter11.md, unit-029-v1-27-chapter14.md, including “Carry as a transcendent investment style” and “Fixed-income spreads and carry”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Carry from Time-Series Momentum and Benchmark; for Time-Series Momentum, Carry is the expected return if prices do not move. Time-series momentum bets on price continuation; carry bets on stasis, and a carry trade loses when the price moves adversely."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Carry is the style behind Macro and Carry Trades Are Conditional Compensation, Not Yield Harvesting, the spread measure of Fixed-Income Spreads Are Small Because Their Risks Are Concentrated, and a style within Styles Convert Market Imperfections into Conditional Portfolios."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "arbitrage-bound",
+      "name": "Arbitrage Bound",
+      "path": "concepts/Arbitrage Bound.md",
+      "note_sha256": "7b4d19e21b21b0be684127bf8a5547844d534c44c1e4035c1d335e04ef6bf85e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Arbitrage Bound in source-responsive terms: An arbitrage bound is the range around a theoretical relative value within which transaction costs, financing, hedge error, and uncertain convergence make a price gap non-actionable. It does not deny no-arbitrage logic; it restates how real trading turns a frictionless…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Arbitrage bounds explain why linked prices need not be exactly equal: a trader buys the cheap claim and sells or hedges the expensive one only when the gap exceeds the costs and risks, so the surviving spread reveals the cost and scarcity of arbitrage capital rather than refuting…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 6 mapped source examples across unit-011-v1-09-intro.md, unit-017-v1-15-chapter5.md, unit-028-v1-26-chapter13.md, unit-029-v1-27-chapter14.md, unit-030-v1-28-chapter15.md, unit-031-v1-29-chapter16.md, including “The Law of One Price breaks down under frictions” and “Merger spreads as completion-risk bounds”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Arbitrage Bound from Dynamic Hedging and Implementation Shortfall; for Dynamic Hedging, An arbitrage bound is the interval that survives hedging costs and risks. Dynamic hedging is the method used to enforce the relation; the bound is the result, the hedge is the means, and hedge error widens the bound."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Arbitrage bound is the range behind Relative Value Is a Bound Rather Than a Free Lunch and Replication Creates a Price Relation Before It Creates a Trade, and the spread logic of Fixed-Income Spreads Are Small Because Their Risks Are Concentrated and Merger Spreads Price Completion…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dynamic-hedging",
+      "name": "Dynamic Hedging",
+      "path": "concepts/Dynamic Hedging.md",
+      "note_sha256": "1165b6e93d3633823754a1687ea8e22940d331cccb328cf7266a5df0c6692965",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Dynamic Hedging in source-responsive terms: Dynamic hedging is the practice of repeatedly adjusting positions in an underlying security and cash to replicate or offset a derivative's changing exposure as the underlying price, volatility, and time evolve. It connects option pricing theory to the live trading…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Dynamic hedging lets a trader enforce a relative-value relation involving options by continually rebalancing the underlying position, but each rebalance incurs costs and faces adverse moves, jumps, and uncertain volatility. These frictions mean an expensive option can reflect a…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 2 mapped source examples across unit-028-v1-26-chapter13.md, unit-030-v1-28-chapter15.md, including “Intermediaries rebalancing option exposure” and “Convertible arbitrage and equity hedge adjustment”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Dynamic Hedging from Arbitrage Bound and Capital Structure; for Arbitrage Bound, Dynamic hedging is the method used to enforce a relation. The arbitrage bound is the resulting interval; dynamic hedging is the costly means, and its errors widen the bound."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Dynamic hedging is the method behind Option Prices Reflect Both Replication and Insurance Demand and the hedge logic of Convertible Arbitrage Is a Bundle of Hedged and Unhedged Risks, and a source of the residual risk in Replication Creates a Price Relation Before It Creates a Trade."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "event-risk",
+      "name": "Event Risk",
+      "path": "concepts/Event Risk.md",
+      "note_sha256": "0f2e6fd6840ca13f150d016a72969ab2d0b577d93be748add1293fa09a6b5dc4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Event Risk in source-responsive terms: Event risk is the uncertainty that a merger, restructuring, distribution, default process, or other corporate event will complete on the expected terms and timetable. It is not ordinary market beta; it is linked to discrete contractual, regulatory, financing, and legal…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Event risk sets the spread on event trades: after a bid, a target trades below the offer because investors require compensation for the probability, duration, regulatory, financing, and contractual risks that the deal will not close as expected. Because a small quoted spread can…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 2 mapped source examples across unit-031-v1-29-chapter16.md, including “Event-driven strategies and discrete outcomes” and “The merger deal spread as completion-risk compensation”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Event Risk from Capital Structure and Arbitrage Bound; for Capital Structure, Event risk is uncertainty about a discrete corporate outcome. Capital structure is the set of claims; event risk is what happens to those claims at a discrete outcome like a merger, restructuring, or default."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Event risk is the spread source behind Event Returns Compensate for Discrete Outcomes, Merger Spreads Price Completion Risk Rather Than Market Direction, Corporate Separations Can Create Forced-Flow Discounts and Fragile Arbitrage, and Distressed Investing Requires Active Claim and…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "capital-structure",
+      "name": "Capital Structure",
+      "path": "concepts/Capital Structure.md",
+      "note_sha256": "4bbf710d65f20e0931f90fa534f537f8d4bdcad1ebdebc3f7b23c4df6a0196ea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Capital Structure in source-responsive terms: A capital structure is the ordered set of a firm's equity, debt, and hybrid claims, each with different payoffs, priority, control rights, and financing implications. It enables relative-value and distressed investors to compare linked claims instead of betting on a…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Its mechanism in this book is explicit: Capital structure lets an investor value a firm by comparing its claims: a convertible bond, straight bond, and equity on the same firm should relate through their payoffs, and distressed investors analyze legal priority and stakeholder bargaining across the structure. The…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "It uses 3 mapped source examples across unit-028-v1-26-chapter13.md, unit-030-v1-28-chapter15.md, unit-031-v1-29-chapter16.md, including “Capital structure arbitrage across linked claims” and “Distressed claim priority and bargaining”."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "It distinguishes Capital Structure from Event Risk and Dynamic Hedging; for Event Risk, Capital structure is the set of claims being compared. Event risk is the uncertainty about a discrete outcome affecting those claims; the structure is the menu, the event is what happens to it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Its decoder role is tied to named arguments: Capital structure is the claim-set behind Relative Value Is a Bound Rather Than a Free Lunch, Convertible Arbitrage Is a Bundle of Hedged and Unhedged Risks, and Distressed Investing Requires Active Claim and Business Analysis."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E00",
+      "name": "Markets Are Efficient Only Enough to Finance Their Own Improvement",
+      "path": "threads/Markets Are Efficient Only Enough to Finance Their Own Improvement.md",
+      "note_sha256": "4fd5e32962fd29e47623e3703845ea7d7038270e503c93fbf0b0f000df834194",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If sophisticated investors compete fiercely to exploit every price gap, why do price discrepancies and active management persist rather than disappearing toward perfect efficiency?” and answers with the contestable, scoped proposition: Financial markets are efficiently inefficient: competition makes net excess returns difficult to earn, yet price discrepancies remain sufficient to compensate investors for producing information and providing liquidity under real costs and risks."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The root decoder supplies 4 ordered typed moves—premise — Perfect efficiency is self-defeating; mechanism — Demand pressures and frictions move prices, competition checks them; inference — Gross deviations coexist with near-efficient net returns; implication — Frictions overturn neoclassical benchmarks—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-011-v1-09-intro.md § I. Efficiently Inefficient Markets and made concrete by “The Grossman-Stiglitz paradox of costly information” and “Liquidity provision as a paid service”: The introduction grounds the equilibrium in the Grossman and Stiglitz (1980) result that the theory of efficient markets entails a paradox since investors must have an incentive to collect information; they concluded that securities markets must…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A historical profit does not establish a permanent edge, because competition, costs, and market design can change; the root is an equilibrium account of market structure, not a claim that every individual price gap is exploitable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because the market is efficiently inefficient, active management is neither a paradox nor a free lunch: prices can be nearly efficient in net-of-cost returns while still deviating substantially from value, which makes the evaluation, implementation, and risk discipline of active…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relations Active Management Has an Equilibrium Economic Role (elaboration); Performance Must Be Separated from Familiar Exposure (elaboration); An Edge Must Survive Its Route to the Market (elaboration); Styles Convert Market Imperfections into Conditional Portfolios (elaboration); Relative Value Is a Bound Rather Than a Free Lunch (elaboration); Event Returns Compensate for Discrete Outcomes (elaboration) are named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E01",
+      "name": "Active Management Has an Equilibrium Economic Role",
+      "path": "threads/Active Management Has an Equilibrium Economic Role.md",
+      "note_sha256": "4c28ab42a54a276862dffd80b1e6e54a17c2498f493c681da768a71d53a621a4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If competition drives excess returns toward zero, why does active management survive and get paid rather than being competed away entirely?” and answers with the contestable, scoped proposition: Active investors make markets more informative and tradable by incorporating research into prices and absorbing others' demand for immediacy, so their compensation can be understood as payment for services rather than a puzzle."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 ordered typed moves—premise — Hedge funds make markets more efficient and tradable; mechanism — Two services: information and liquidity; implication — Service framing resolves the active-management puzzle—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-011-v1-09-intro.md § I. Efficiently Inefficient Markets and made concrete by “The catalog of liquidity demanders”: The introduction enumerates who demands liquidity—commodity hedgers like farmers and airlines, investors raising or deploying cash, mutual funds rebalancing on flows, owners selling merger targets to avoid event risk, pension funds trading for…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: The service can be overpriced or poorly delivered, so a fee alone is not proof of value added; the existence of active fees is compatible with competition only when investors receive services that passive holders do not supply."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because active management performs identifiable market services, the right evaluation question is not why active investors exist but whether a particular manager's expected service exceeds the layer of fees and costs charged relative to a passive alternative, which leads directly to…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relations Competition Limits Active Capital Before It Eliminates Every Gap (qualification); Fees Need a Net Value-Added Case (application); Mandates Trade Flexibility for Investor Constraints (application) are named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E02",
+      "name": "Performance Must Be Separated from Familiar Exposure",
+      "path": "threads/Performance Must Be Separated from Familiar Exposure.md",
+      "note_sha256": "90aa2acc482a5be140c4e4d9b2e5a3e149e78fc4a52cb3c8ca1261af434f91a1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “When is a manager's strong return genuine skill rather than ordinary market exposure, lucky scaling, or a biased record?” and answers with the contestable, scoped proposition: A manager's raw return is not evidence of skill until it is separated from benchmark and factor exposures, implementation effects, and the risks used to produce it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 ordered typed moves—premise — Return decomposes into beta and alpha; mechanism — Risk-adjusted ratios scale reward by the risk taken; inference — Separate the process from biases and survival—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-014-v1-12-chapter2.md § 2.1. Alpha and Beta; unit-014-v1-12-chapter2.md § 2.2. Risk-Reward Ratios; unit-014-v1-12-chapter2.md § 2.7. Adjusting Performance Measures for Illiquidity and Stale Prices and made concrete by “Late Capital Management and stale-price alpha”: Chapter 2's Late Capital Management example invests 100% in the stock market but always marks to market one month late, so its beta appears near zero and its alpha appears positive in a standard regression; adjusting for stale prices by regressing on…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Any alpha estimate depends on the benchmark and factor model chosen, and a regression cannot validate an omitted risk factor, so residual alpha is only as informative as the exposure model; alpha can also miss nonlinear, illiquid, or crash-like exposures that volatility does not…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because raw returns conflate market exposure, scaling, biases, and skill, performance evaluation must decompose return into beta, alpha, and risk before judging a manager, which makes attribution and bias-adjusted records the entry point to paying for active management."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent and child roles are explicit, but the reasoning misroutes the visible word “beta” to Benchmark instead of the Beta decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E03",
+      "name": "An Edge Must Survive Its Route to the Market",
+      "path": "threads/An Edge Must Survive Its Route to the Market.md",
+      "note_sha256": "a06c16805167e32b24f019c1eaac092530d804d313e10107b276331e5c2420dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why does a strategy that looks profitable on paper often fail in live trading, and what determines whether an idea can actually be monetized?” and answers with the contestable, scoped proposition: A trading idea becomes investable only when its expected benefit exceeds the transaction costs, funding costs, risk limits, and capacity effects required to implement it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 ordered typed moves—premise — Implementation costs eat into every strategy; mechanism — Costs change the optimal trading rule and security choice; inference — Leverage introduces path-dependent survival risk—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-017-v1-15-chapter5.md § Market and Funding Liquidity; unit-017-v1-15-chapter5.md § 5.1. Optimal Trading in Light of Transaction Costs; unit-017-v1-15-chapter5.md § 5.9. Funding Liquidity Risk and Gambler's Ruin; unit-017-v1-15-chapter5.md § 5.4. Implementation Shortfall: The Costs of Trading and Not Trading and made concrete by “Implementation shortfall as the wedge between paper and live”: Chapter 5 defines implementation shortfall as the sum of transaction cost and the opportunity cost of altered trading, measured by comparing live performance with a zero-cost paper portfolio; the decomposition tells a manager whether to improve alpha…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Lower observed costs today do not ensure low costs in a crisis, when liquidity and financing can deteriorate together; a careful backtest remains a model, and live markets can alter capacity, counterparties, data quality, and costs."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because an edge survives only if its net benefit exceeds the full stack of trading, funding, risk, and capacity costs, strategy design must treat implementation as part of the economic logic from the start, not a fee deducted afterward, which connects evaluation to the execution…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relations Liquidity Risk Earns a Premium Because Exit Is State Dependent (elaboration); Funding Constraints Turn Leverage into Path Risk (elaboration); Liquidity Spirals Convert Selling Pressure into Feedback (elaboration); Optimal Execution Depends on the Shape of Costs (elaboration); Risk Controls Preserve the Option to Exploit Future Dislocations (application) are named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E04",
+      "name": "Styles Convert Market Imperfections into Conditional Portfolios",
+      "path": "threads/Styles Convert Market Imperfections into Conditional Portfolios.md",
+      "note_sha256": "9f85eb2b889e9d39aadda9c2268b3d4929225e966c6357be2c84f95dd2d7bcf1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How can the many different hedge fund strategies across asset classes be compared and organized rather than treated as unrelated black boxes?” and answers with the contestable, scoped proposition: Value, quality, quantitative selection, macro, carry, and trend strategies translate recurring patterns in information, demand, and constraints into portfolios whose returns depend on disciplined sizing and implementation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 ordered typed moves—premise — Two sources of repeatable profit; mechanism — Styles are asset-class-general investment methods; implication — Styles share portfolio construction and crowding risk—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-015-v1-13-chapter3.md § Profiting in Efficiently Inefficient Markets; unit-015-v1-13-chapter3.md § Providing Liquidity to Demand Pressure; unit-015-v1-13-chapter3.md § Behavioral Finance and the Limits of Arbitrage and made concrete by “The two-source profit map”: Chapter 3's figure 3.1 decomposes all hedge fund profits into compensation for liquidity risk and information advantages, and then decomposes each further—information into fundamental analysis, access to information, and behavioral limits of…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A style label is not a proof of distinctness; crowded portfolios can share hidden liquidity and funding exposures, and historical style returns can decay after discovery, after regulation, or once competitors reproduce the signal."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because styles are comparable asset-class-general methods tied to identifiable sources of profit, the remaining branches develop each style's implementation—information, behavioral limits, backtesting discipline, equity value and quality, short-sale constraints, quantitative…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relations Information Cannot Be Fully Priced Without Paying for It (elaboration); Limits of Arbitrage Let Public Information Adjust Slowly (elaboration); Backtests Need an Economic Counterparty and Live Frictions (elaboration); Equity Value Requires a Model of Cash Flows and Discounting (elaboration); Value and Quality Need a Price-Relative Combination (elaboration); Short-Sale Frictions Can Leave Pessimism Out of Price (elaboration); Quantitative Portfolios Need Both Signal Breadth and Liquidity Awareness (elaboration); Asset Allocation Is a Choice of Risk Budgets and Constraints (elaboration); Macro and Carry Trades Are Conditional Compensation, Not Yield Harvesting (elaboration); Trend Following Converts Delayed Adjustment into Diversified Convexity (elaboration) are named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E05",
+      "name": "Relative Value Is a Bound Rather Than a Free Lunch",
+      "path": "threads/Relative Value Is a Bound Rather Than a Free Lunch.md",
+      "note_sha256": "a944c657ac11b235fc3e59a68c7531184ada93f702a5b0c666511464cc858d88",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If two securities have matching cash flows, why doesn't arbitrage immediately force their prices to be exactly equal?” and answers with the contestable, scoped proposition: Replication and linked cash flows create powerful relative-value benchmarks, but live arbitrage spreads persist because hedging, borrowing, funding, model error, and uncertain convergence are costly and risky."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 ordered typed moves—premise — Convergence trades rest on linked cash flows; mechanism — Frictions turn an equality into a costly interval; inference — Spread size reveals cost and scarcity, not pricing failure—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-028-v1-26-chapter13.md § Introduction to Arbitrage Pricing and Trading; unit-028-v1-26-chapter13.md § 13.1. Arbitrage Pricing and Trading: A General Framework and made concrete by “Arbitrage as the most direct symptom of efficiently inefficient markets”: Chapter 13 argues that arbitrage opportunities arise as compensation for liquidity risk and deal risk in connection with corporate events, convertible bonds, and fixed-income markets, and that arbitrage is the most direct symptom of efficiently…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Some relations are very tight when exchangeability and a known convergence date make implementation easy, while others are only loose bounds; a model-based replication can be wrong or expensive to maintain, and a hedged portfolio's calm ordinary returns do not make it safe when…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because relative-value spreads compensate for real costs and risks rather than signaling a pricing failure, arbitrage strategies must be evaluated by the same implementation and risk discipline as directional styles, which leads to the replication, option, fixed-income, and…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The four child relations are explained, but “efficiently inefficient” is assigned to Funding Liquidity rather than the Efficient Inefficiency decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E06",
+      "name": "Event Returns Compensate for Discrete Outcomes",
+      "path": "threads/Event Returns Compensate for Discrete Outcomes.md",
+      "note_sha256": "28003ec0cae61df45ed595e0722b371140ec30fc8469fab06684d5112a83a04b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why do prices leave a spread around corporate events like mergers and restructurings, and what determines whether that spread is worth taking?” and answers with the contestable, scoped proposition: Merger, restructuring, separation, and distress strategies earn spreads by analyzing event completion and claim priority while bearing legal, financing, timing, and liquidity risks that other holders prefer to avoid."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder supplies 3 ordered typed moves—premise — Event-driven trades isolate a discrete outcome; mechanism — Spreads compensate for completion and claim risks; implication — Specialization and diversification across events—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-031-v1-29-chapter16.md § Event-Driven Investments; unit-031-v1-29-chapter16.md § Merger Arbitrage and Why It Works: Efficiently Inefficient Deal Spreads; unit-031-v1-29-chapter16.md § The Life of a Merger Arbitrage Trade and made concrete by “The deal spread as insurance sold to natural owners”: Chapter 16 shows that when a merger is announced many natural owners sell the target because their expertise lies in selecting the stock, not in evaluating deal risk, so they demand insurance against deal failure by selling; merger arbitrage managers…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Some apparent event bargains reflect a broken contractual link or a deteriorating business rather than a mispricing, and a broad market move may still matter through financing, buyer solvency, or contractual escape clauses even when a deal is nominally market-neutral."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because event returns compensate for discrete, specialized risks that other holders prefer to avoid, the event-driven branches decompose the strategy into merger spreads, corporate separations, and distressed claim analysis, each with its own completion mechanism, legal structure, and…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relations Merger Spreads Price Completion Risk Rather Than Market Direction (elaboration); Corporate Separations Can Create Forced-Flow Discounts and Fragile Arbitrage (elaboration); Distressed Investing Requires Active Claim and Business Analysis (elaboration) are named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E07",
+      "name": "Competition Limits Active Capital Before It Eliminates Every Gap",
+      "path": "threads/Competition Limits Active Capital Before It Eliminates Every Gap.md",
+      "note_sha256": "50306ea6025971190f972de39f88eb2822048534f4352c509551ac523b06a61c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If active strategies earn a premium, why doesn't capital flood in until every gap disappears and the premium vanishes?” and answers with the contestable, scoped proposition: The supply of skilled active capital expands toward opportunities, but capacity, fees, risk, and the limited demand for liquidity prevent either unlimited active growth or perfectly frictionless prices."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder supplies 3 ordered typed moves—premise — Active capital cannot grow without limit; mechanism — Impact and crowding narrow spreads as capital arrives; implication — Capital can exit abruptly, widening the gaps it had compressed—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-013-v1-11-chapter1.md § Understanding Hedge Funds and Other Smart Money; unit-013-v1-11-chapter1.md § 1.2. Performance and made concrete by “Bounded efficient size of the active industry”: Chapter 1 cites the estimate that the active management industry has a large but bounded efficient size, consistent with the argument that, given a limited demand for liquidity, there is a limited amount of profit to be made and a limited need for…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Capital can exit abruptly in stress, temporarily widening the very opportunities it had compressed, so the competitive equilibrium is dynamic rather than a one-time settling; estimating the industry's efficient size is itself uncertain."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because active capital is bounded by capacity, risk, and the limited demand for liquidity, the persistence of spreads is compatible with competition, which leads to asking what makes an edge durable enough to survive that competition and how efficiency should be judged net of the…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The two child branches are explained, but the mechanism assigns “equilibrium” to Liquidity Provision instead of distinguishing the service from Efficient Inefficiency."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E08",
+      "name": "Fees Need a Net Value-Added Case",
+      "path": "threads/Fees Need a Net Value-Added Case.md",
+      "note_sha256": "71319d9683350783fd86bc59ded4c5ac932b2383ebcf6de9e393feebaf9a52f9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “When is a hedge fund's fee actually worth paying rather than a transfer that erodes compound return?” and answers with the contestable, scoped proposition: A management fee, incentive fee, and trading cost are justified to an end investor only when the manager's expected gross edge exceeds every layer of cost relative to an appropriate passive alternative."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Fees are layered and large for investors; mechanism — A double inefficiency is required to beat the market net—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-013-v1-11-chapter1.md § 1.1. Objectives and Fees and made concrete by “The retirement-saving cost stack”: Chapter 1 traces how costs build up for a household saving for retirement: the pension fund pays staff, hires investment consultants who charge fees to pick managers, the managers charge another layer, a fund-of-funds adds yet another layer, and…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A fee may pay for diversification, liquidity management, or access as well as forecast skill, so the value-added case must make those benefits explicit; a fee alone is never proof of skill, and a low-fee index tracker can still be the better deal when no manager clears the…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because each fee layer subtracts from compound investor return, the investor test is whether expected gross outperformance exceeds every layer of cost relative to a passive alternative, which reframes active management as a product whose price must be justified by net service rather…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The prerequisite relation to Active Management is clear, but “fee layer” is incorrectly assigned to Capacity."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E09",
+      "name": "Mandates Trade Flexibility for Investor Constraints",
+      "path": "threads/Mandates Trade Flexibility for Investor Constraints.md",
+      "note_sha256": "1c4278bd95c56c8046d969eee2c1ddab79078250d08a5fc17d60f2100cdc46ae",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How does the legal and contractual form of a hedge fund change the economic value of the strategy it runs?” and answers with the contestable, scoped proposition: A hedge-style mandate can use leverage, short positions, derivatives, and performance incentives, but investor eligibility, redemption terms, disclosure limits, and financing arrangements shape the risks that freedom creates."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Freedom is exchanged for restrictions on raising capital; mechanism — Structure separates fund, manager, and service providers—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-013-v1-11-chapter1.md § Understanding Hedge Funds and Other Smart Money; unit-013-v1-11-chapter1.md § 1.3. Organization of Hedge Funds and made concrete by “Lock-ups, gates, and the run risk they create”: Chapter 1 explains that redemption notice periods help a fund trade out of illiquid positions slowly and net outflows against inflows, while gates limit the fraction of capital that can leave in a period and side pockets isolate very illiquid…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Flexibility does not imply market neutrality, and restricted liquidity can amplify investor losses in stress; the same apparent strategy can have different economic value when its contract changes leverage, liquidity, or the manager's incentives, so structure is not merely legal…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because mandate terms determine leverage, liquidity, and manager incentives, two funds running the same strategy can deliver different investor outcomes, which makes contract design part of active management rather than an afterthought to it."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The prerequisite relation to Active Management is clear, but “mandate” is incorrectly assigned to Benchmark."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E10",
+      "name": "Alpha Is Residual Return, Not a Label for Any Gain",
+      "path": "threads/Alpha Is Residual Return, Not a Label for Any Gain.md",
+      "note_sha256": "bbf254c2a04c1a6653ec50fdcec31b7cd8935fb8047df675d1e40db6765b0392",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “What exactly is alpha measuring, and why can the same return correspond to different alpha depending on the model?” and answers with the contestable, scoped proposition: Alpha measures the abnormal component of performance after controlling for chosen market and factor exposures, while beta is the return earned for carrying those exposures."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — The regression decomposes excess return; inference — Alpha depends on the factor model chosen—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-014-v1-12-chapter2.md § 2.1. Alpha and Beta and made concrete by “CAPM predicts alpha of zero”: Chapter 2 notes that the classic capital asset pricing model states that the expected return on any security is determined solely by systematic risk, beta, so CAPM predicts alpha equal to zero for any investment; a hedge fund's search for alpha is…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A regression cannot validate an omitted risk factor, so residual alpha is only as informative as the exposure model; alpha also depends on how the strategy is scaled, since a twice-leveraged version has twice the alpha of the same strategy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because alpha is the residual after a chosen factor model, calling a return alpha is a claim relative to that model rather than a label for any gain, which forces evaluators to specify the benchmark and to suspect alpha that survives only because a risk factor was omitted."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Performance Must Be Separated from Familiar Exposure (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E11",
+      "name": "Risk-Adjusted Ratios Need Tail and Scaling Context",
+      "path": "threads/Risk-Adjusted Ratios Need Tail and Scaling Context.md",
+      "note_sha256": "a7e5d11e614ace80cf38723a2746ec9bcef6efbce2b52eeae0b5e0e449c655db",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why can two strategies with identical Sharpe ratios still be very different in quality and safety?” and answers with the contestable, scoped proposition: Sharpe and information ratios compare reward to volatility or tracking error, but they cannot by themselves reveal leverage, crash exposure, skewness, or the ability to scale an attractive process."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Ratios scale reward by risk to enable comparison; inference — Volatility hides tails, skew, and scalability—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-014-v1-12-chapter2.md § 2.2. Risk-Reward Ratios and made concrete by “You can't eat risk-adjusted returns”: Chapter 2 reports the trader saying that you can't eat risk-adjusted returns: a fund beating the risk-free rate by 3% at 2% risk has an excellent Sharpe ratio of 1.5, yet some investors object that the absolute return is too small, so the question…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Volatility remains useful when interpreted with stress scenarios, downside-risk measures like the Sortino ratio, and economic-capital concepts rather than treated as a complete risk description, but no single ratio captures the full distribution or the strategy's capacity to scale."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because ratios hide tails, skew, and scalability, a high ratio is the start of due diligence rather than its end, prompting deeper questions about return distribution, benchmark, financing, and how much of an attractive process can actually be run at scale."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Performance Must Be Separated from Familiar Exposure (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E12",
+      "name": "Reported Records Can Overstate Repeatable Skill",
+      "path": "threads/Reported Records Can Overstate Repeatable Skill.md",
+      "note_sha256": "fd84a795ee8ec2c78c9ca42a90db9796e811225118c5968a97e3878b2f72d08e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why might a hedge fund's reported track record show skill that the underlying process does not actually possess?” and answers with the contestable, scoped proposition: Backfill, survivorship, stale pricing, limited samples, and selective reporting can materially distort observed manager performance and make a weak process look stronger than it is."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two typed moves both explain stale-price alpha and never develop backfill, survivorship, limited samples, or selective reporting; the premise label itself promises self-selected and backfilled databases that its prose does not cover."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The sole Late Capital Management anchor in unit-014 specifically grounds stale-price alpha, but the backfill, survivorship, and voluntary-reporting evidence named by the claim appears in unit-013 and is absent from this note’s source_chapters and references."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Bias correction does not prove a manager lacks skill; it narrows what the available record can establish, and persistence of top-manager status is real but not strong, so asset allocators should avoid chasing performance and pulling money out at the bottom."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because reported records overstate repeatable skill through several large biases, performance evaluation must adjust the record and seek economic corroboration of the process rather than treating a track record as proof, which protects investors from paying active fees for luck or…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is named, but “self-interpreting” is mislinked to Benchmark and generic “costs” is assigned to Implementation Shortfall without an execution argument."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E13",
+      "name": "Portfolio Survival Requires More Than an Attractive Forecast",
+      "path": "threads/Portfolio Survival Requires More Than an Attractive Forecast.md",
+      "note_sha256": "cf9fc5ba33a650444a248abad6e71809584fe49e2b25c4c5aa17483a25679006",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why does a positive expected return not guarantee that a strategy survives to collect it, and what keeps a single bad path from ending the game?” and answers with the contestable, scoped proposition: Diversification, position limits, correlation control, stress testing, and drawdown rules prevent a single adverse path from forcing liquidation before a strategy's long-run logic can play out."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Leverage means you cannot always ride out a drawdown; mechanism — Position limits and drawdown control protect the process—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-016-v1-14-chapter4.md § Portfolio Construction and Risk Management; unit-016-v1-14-chapter4.md § 4.1. Portfolio Construction; unit-016-v1-14-chapter4.md § 4.3. Drawdown Control and made concrete by “Chanos's 5% position limit and the strongest-weak-hand loss”: Chapter 4 cites James Chanos keeping every position under 5% of net asset value to ensure diversification, and uses the poker maxim that the strongest weak hand suffers the largest loss: weak hands that panic first suffer lower losses than those who…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Risk rules can themselves sell into stressed markets, so limits must balance survival against unnecessary turnover and missed recovery; stress tests explore cases without enough data to estimate accurately, and what actually happens in a crisis never corresponds exactly to any test."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because a positive expected return cannot protect against a path that forces liquidation before convergence, survival discipline—diversification, position limits, stress testing, and drawdown control—is what allows a strategy's long-run logic to play out, linking risk management…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but “positive expected return” is incorrectly linked to Sharpe Ratio rather than kept distinct from risk-adjusted performance."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E14",
+      "name": "Information Cannot Be Fully Priced Without Paying for It",
+      "path": "threads/Information Cannot Be Fully Priced Without Paying for It.md",
+      "note_sha256": "8e6a9e02d72352451c1f8f3bd3b1af303c302e7ca7be7628194ded469fd893ef",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why can't prices simply reflect all information immediately, and what does that imply about the value of research?” and answers with the contestable, scoped proposition: Markets cannot perfectly and costlessly reflect all information because perfect pricing would remove investors' incentive to collect, process, and trade on the information that makes prices informative."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Perfect pricing removes the incentive to produce information; inference — Information advantages decay as trading disseminates them—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-015-v1-13-chapter3.md § 3.1. Prices Reflect an Efficiently Inefficient Level of Information and made concrete by “Legal versus illegal information access”: Chapter 3 distinguishes producing information through extensive fundamental analysis—a repeatable, legal process—from illegal insider trading that brings down a fund when discovered, and notes legal proprietary access such as calling doctors to learn…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: The persistence of an information edge depends on legality, speed, implementation, and competitors' ability to reproduce it; an edge tied to inside information is illegal and unstable, and even a legal edge erodes as it becomes visible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because information cannot be fully priced without paying for it, research has an equilibrium value and active management contributes to price informativeness, which justifies the information-intensive styles and the backtesting discipline that asks who takes the other side."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Styles Convert Market Imperfections into Conditional Portfolios (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E15",
+      "name": "Limits of Arbitrage Let Public Information Adjust Slowly",
+      "path": "threads/Limits of Arbitrage Let Public Information Adjust Slowly.md",
+      "note_sha256": "9dc3748eacf2e52c37fa8f67c62ed2a5387be947d5e7232ce9a15e7ffb9d2e4a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If sophisticated investors recognize a mispricing, why doesn't it correct immediately, and what allows trends to form?” and answers with the contestable, scoped proposition: Behavioral underreaction, noise-trader risk, and the danger that a mispriced security moves further away from value can allow public information to generate trends and delayed corrections."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Public information is not always immediately priced; mechanism — Three limits keep arbitrage from fully correcting prices—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-015-v1-13-chapter3.md § Behavioral Finance and the Limits of Arbitrage and made concrete by “Post-earnings-announcement drift and Soros riding bubbles”: Chapter 3 reports that when a company announces earnings, prices move on the news but on average too little, so the price continues to drift for weeks, and it cites George Soros riding the Internet bubble rather than trading against it, especially…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A continuing price move can signal new fundamentals rather than underreaction, so momentum is not a mechanical proof of irrationality; the existence of sophisticated investors does not imply immediate correction when their risk-bearing and horizon are constrained."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because the limits of arbitrage let public information adjust slowly, trends and momentum can persist as a compensated style rather than being instantly arbitraged away, which provides the economic basis for the trend-following and momentum branches within the style framework."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but broad liquidity risk is collapsed into the narrower Liquidity Spiral feedback decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E16",
+      "name": "Backtests Need an Economic Counterparty and Live Frictions",
+      "path": "threads/Backtests Need an Economic Counterparty and Live Frictions.md",
+      "note_sha256": "637a784170904b1dce1916c650c5577a5f55babb8171f4e94efa975c94fc50a4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “When does a profitable historical simulation actually predict live profitability rather than just fitting the past?” and answers with the contestable, scoped proposition: A backtest is informative only when it identifies why another investor takes the other side, uses information available at the decision time, and deducts realistic costs, constraints, and implementation lags."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — A backtest simulates history but is not reality; mechanism — Data mining and look-ahead bias inflate results—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-015-v1-13-chapter3.md § 3.3. How to Backtest a Trading Strategy; unit-015-v1-13-chapter3.md § Data Mining and Biases and made concrete by “Who is the sucker and the S&P survivorship bias”: Chapter 3 opens with the saying that if you don't know who the sucker is, it's you, meaning you must understand who takes the other side and why they will continue to do so, and it warns that using only the current S&P 500 membership introduces…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A careful backtest remains a model; live markets can alter capacity, counterparties, data quality, and costs, and historical profits become stronger evidence only when the mechanism predicts when it should weaken, not merely when it should appear."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because a backtest is informative only with an economic counterparty, time-correct data, and realistic frictions, strategy discovery becomes a discipline of falsifiable economic mechanisms rather than curve fitting, which protects the style framework from data-mined mirages."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but a broad mechanism-decay test is assigned to Capacity even though capacity is only one possible cause."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E17",
+      "name": "Liquidity Risk Earns a Premium Because Exit Is State Dependent",
+      "path": "threads/Liquidity Risk Earns a Premium Because Exit Is State Dependent.md",
+      "note_sha256": "5654bb36f36e10fa45721128693d56819b2d42f36bd549c743c93407b70ebf4e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why are illiquid securities cheap, and why does their premium appear exactly when exit is hardest?” and answers with the contestable, scoped proposition: Illiquid securities can offer higher expected gross returns because their transaction costs rise and trading capacity disappears precisely when investors are most likely to need cash."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Market liquidity risk is the risk of costly exit; inference — A cheap illiquid security can be rationally priced—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-015-v1-13-chapter3.md § Market Liquidity Risk and made concrete by “Convertible spreads in the fall of 2008 and Harvard's illiquidity premium”: Chapter 3 reports that during the fall of 2008 bid-ask spreads on convertible bonds and other illiquid securities went from less than 1% to more than 5%, and in many cases dealers simply had no bid, and it quotes Harvard Management's CEO Jane…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A liquidity premium can coexist with further forced-selling discounts, so expected compensation does not remove timing risk; buying securities falling in value as others sell in a liquidity spiral can be dangerous because it is impossible to know when the bottom has been reached."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because illiquidity is compensated precisely when exit is hardest, the liquidity risk premium is a core source of alpha for strategies that can bear it, which explains why convertible, fixed-income, and event strategies earn calm ordinary returns tied to state-dependent crash risk."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but a market-liquidity costly-exit argument is linked to Funding Liquidity without the financing step that would make the connection coherent."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E18",
+      "name": "Funding Constraints Turn Leverage into Path Risk",
+      "path": "threads/Funding Constraints Turn Leverage into Path Risk.md",
+      "note_sha256": "5c933ee3e1550d6747547e99766979f4bdc30b5461cdce0f42a28bf9083fafae",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How can the same leveraged trade be profitable for one investor and ruinous for another, and what makes leverage path-dependent?” and answers with the contestable, scoped proposition: Leverage can improve capital efficiency but introduces margin and refinancing demands that can force a trader to close a position before its expected payoff arrives."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Leverage is borrowing against collateral with a haircut; inference — Survival horizon depends on the balance sheet—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-017-v1-15-chapter5.md § 5.8. Limits of Leverage: Margin Requirements; unit-017-v1-15-chapter5.md § 5.9. Funding Liquidity Risk and Gambler's Ruin and made concrete by “Gambler's ruin and funding liquidity risk”: Chapter 5 links gambler's ruin—the risk of going bankrupt despite having the odds in your favor, as when a card counter at blackjack loses all capital before the edge plays out—to funding liquidity risk in investment management: a hedge fund hopes to…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Conservative leverage and stable financing reduce but do not eliminate exposure to changing margins and counterparty behavior; the overall portfolio must satisfy the funding inequality that capital covers the sum of all margin requirements, a condition whose violation has triggered…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because funding constraints turn leverage into path risk, the same trade can have different value depending on the investor's balance sheet, which is why financing structure, margin policy, and redemption terms are part of strategy design rather than accounting detail."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation An Edge Must Survive Its Route to the Market (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E19",
+      "name": "Liquidity Spirals Convert Selling Pressure into Feedback",
+      "path": "threads/Liquidity Spirals Convert Selling Pressure into Feedback.md",
+      "note_sha256": "2d318aeec7888d611ca75b736e505c3623e8472b742c83c4315aaceb08757d4a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How can selling pressure feed on itself until prices fall far below fundamentals, and what ends the spiral?” and answers with the contestable, scoped proposition: When falling prices weaken leveraged investors' funding and force sales, the sales can depress prices further and create a self-reinforcing liquidity spiral followed by a potentially sharp reversal."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — A shock triggers deleveraging and selling; mechanism — Higher margins and risk cuts compound the selling—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-017-v1-15-chapter5.md § 5.10. Liquidity Spirals: When Everyone Runs for the Exit and made concrete by “Contagion across markets in 2007-2009”: Chapter 5 shows that a liquidity spiral is contagious since losses in one market lead to fire sales in others, and it traces the 2007-2009 crisis spreading from the subprime market to other mortgage markets, then broadly to credit, then to…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Identifying a liquidity spiral does not reveal its endpoint, and adding to a trade without sufficient financing can worsen failure risk; prices rebound as releveraging and new investors arrive, but the new equilibrium price can remain temporarily lower due to the exit of traders…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because liquidity spirals convert selling pressure into self-reinforcing feedback, risk management must consider endogenous market impact and not only a security's stand-alone volatility, which is why drawdown discipline and survival are the precondition for harvesting any efficiently…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation An Edge Must Survive Its Route to the Market (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E20",
+      "name": "Optimal Execution Depends on the Shape of Costs",
+      "path": "threads/Optimal Execution Depends on the Shape of Costs.md",
+      "note_sha256": "cb0a45db6aecf99e3ab2f11603246189ba16f8fd34a0644be808e82357659c25",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How should a trader actually execute a large order, and why does the best rule depend on how costs scale with size?” and answers with the contestable, scoped proposition: Increasing market impact favors patient partial adjustment, proportional costs create no-trade regions, and decreasing per-unit costs can justify lumpy execution, so a single paper trading rule is not generally optimal."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Three cost shapes yield three rules; inference — Trading faster raises one cost and lowers another—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-017-v1-15-chapter5.md § 5.1. Optimal Trading in Light of Transaction Costs; unit-017-v1-15-chapter5.md § 5.4. Implementation Shortfall: The Costs of Trading and Not Trading; unit-017-v1-15-chapter5.md § 5.3. Estimating Expected Transaction Costs and made concrete by “The 10%-of-volume rule of thumb”: Chapter 5 reports that transaction costs rise sharply once a trade exceeds about 10% of a stock's typical daily volume—about 40 basis points at that level versus 4.9 basis points median for small trades—so traders usually avoid larger trades and use…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Cost estimates are noisy and can change with volatility, urgency, security characteristics, and the trader's own footprint; what looks like predatory trading often reflects other traders protecting similar positions rather than exploitation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because optimal execution depends on the shape of costs, implementation is a strategic choice over how and whether to trade rather than a fee deducted after the fact, which makes execution part of the strategy's edge and a determinant of its capacity."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but the transaction-cost shape is assigned to Capacity instead of connecting Capacity only as the scale consequence."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E21",
+      "name": "Equity Value Requires a Model of Cash Flows and Discounting",
+      "path": "threads/Equity Value Requires a Model of Cash Flows and Discounting.md",
+      "note_sha256": "261f68b16bb1b3f9913f43fe3978004f47e1092cde4fb7e66bc0a0cec70bc8a8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How does an equity investor turn a company's future into a number that can be compared with its price?” and answers with the contestable, scoped proposition: Equity investing begins by relating price to expected payouts, earnings, assets, growth, and required return, then treating the gap between market price and model value as a hypothesis to test rather than a certainty."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Intrinsic value is discounted future cash; mechanism — Residual income and relative valuation extend the model—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-019-v1-17-chapter6.md § 6.2. Intrinsic Value and the Dividend Discount Model; unit-019-v1-17-chapter6.md § 6.3. Earnings, Book Values, and the Residual Income Model; unit-019-v1-17-chapter6.md § 6.1. Efficiently Inefficient Equity Markets and made concrete by “The efficiently inefficient spread between price and fundamentals”: Chapter 6 argues that the efficiently inefficient equity market has the property that prices can wander further from their fundamental values for illiquid stocks that are expensive to trade, volatile stocks that are risky to trade, stocks with large…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Intrinsic value is an elusive concept sensitive to estimates of the discount rate and growth, and different models can be appropriate for different firms; accounting measures can be incomplete, manipulated, or slow to reveal economic change, so valuation produces a hypothesis to test…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because equity value rests on a model of cash flows and discounting, the price-to-value gap is a testable hypothesis whose exploitation requires both a defensible model and the patience and financing to wait for convergence, which grounds the value, quality, and quantitative equity…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Styles Convert Market Imperfections into Conditional Portfolios (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E22",
+      "name": "Value and Quality Need a Price-Relative Combination",
+      "path": "threads/Value and Quality Need a Price-Relative Combination.md",
+      "note_sha256": "ef5df8ed92ae2a711a114e0b9e31ee46ad9f9c0d93f9207efe7f7d4dcc21e725",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How can an investor avoid buying cheap stocks that are cheap for good reason, and why combine value with quality?” and answers with the contestable, scoped proposition: Cheap securities can compensate for risk or excessive pessimism, while high-quality firms can outperform when favorable characteristics adjust into price slowly; combining quality with a reasonable price improves the question being asked."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Value traps reveal the limit of cheapness alone; inference — Quality at a reasonable price combines the two—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-020-v1-18-chapter7.md § 7.1. Value Investing; unit-020-v1-18-chapter7.md § 7.2. Quality Investing and Quality at a Reasonable Price and made concrete by “Buffett on a wonderful company at a fair price”: Chapter 7 quotes Warren Buffett's 1989 annual report that it is far better to buy a wonderful company at a fair price than a fair company at a wonderful price, and it presents the margin-of-safety principle with error bands around intrinsic value so…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A cheap low-quality firm can be correctly cheap and a strong business can be correctly expensive, so the value-quality combination does not eliminate valuation error; value and growth are not necessarily opposites because a firm's intrinsic value can rise faster than its…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because cheapness alone risks the value trap and quality alone risks overpaying, combining quality with a reasonable price refines equity selection into a sharper question about which firms will deliver cash flows that the price does not yet reflect."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but accounting book value is assigned to Fundamental Value even though the note’s own value-trap mechanism distinguishes them."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E23",
+      "name": "Short-Sale Frictions Can Leave Pessimism Out of Price",
+      "path": "threads/Short-Sale Frictions Can Leave Pessimism Out of Price.md",
+      "note_sha256": "183706946f52d93a59211ac4dc203c3cc708a03f70d2958375a7365d1ba03e6e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why might a stock trade above the average investor's assessment of its value, and what prevents skeptics from correcting it?” and answers with the contestable, scoped proposition: Borrow fees, collateral, recall risk, short squeezes, and regulatory limits make negative views costly to express, allowing optimists to set prices above a broader average assessment of value."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Shorting is costly and constrained relative to buying; inference — Frictions let optimists set the price—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-021-v1-19-chapter8.md § 8.1. How Short-Selling Works and Why It Can Be Difficult; unit-021-v1-19-chapter8.md § 8.2. Short Sale Frictions Mean That Companies Can Be Overvalued; unit-021-v1-19-chapter8.md § Loan Fees and Stock Valuation in an Efficiently Inefficient Market and made concrete by “High short interest and lending fees predict low returns”: Chapter 8 reports that stocks with high short interest have low subsequent returns and stocks with high lending fees have low future returns both gross and net of the fee, and it cites Cohen, Diether, and Malloy (2007) finding that an increase in…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Shorting difficulty does not prove fraud or inevitable decline; the position can remain costly while optimists or new information support the price, and a short squeeze can force closure before the thesis plays out, so high short interest contains information but also marks an…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because short-sale frictions make pessimism costly to express, overvaluation can persist in an efficiently inefficient way, which gives dedicated short bias and long-short equity a distinct economic role and explains why cheapness on the long side does not automatically imply symmetry…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Styles Convert Market Imperfections into Conditional Portfolios (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E24",
+      "name": "Quantitative Portfolios Need Both Signal Breadth and Liquidity Awareness",
+      "path": "threads/Quantitative Portfolios Need Both Signal Breadth and Liquidity Awareness.md",
+      "note_sha256": "1be27aa80731313fca3cd504ef588d36614458d78b63aac0d3ace3c297a75fd4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “What does quantitative equity investing gain from breadth, and what hidden risk does its shared methodology create?” and answers with the contestable, scoped proposition: Systematic equity investing can diversify many value, momentum, quality, and relative-price signals, but shared models, crowded exits, and trading infrastructure make its risk partly endogenous."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The breadth premise and book-to-market inference explain diversification and value signals, but neither typed move derives shared-model crowding or the August 2007 deleveraging mechanism that carries the claim’s endogenous-risk half."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-022-v1-20-chapter9.md § Quantitative Equity Investing; unit-022-v1-20-chapter9.md § Value Investing, Quant Style and made concrete by “The August 2007 quant equity unwind”: Chapter 9's context and the broader book show that quantitative breadth does not remove common liquidity and funding risk: when many similarly positioned quant funds faced redemptions and financing pressure in August 2007, their simultaneous…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A historical signal can be data-mined, decay after discovery, or become temporarily correlated with other signals during deleveraging; the Heisenberg uncertainty principle of finance limits how precisely an HFT's execution can be simulated because submitting the order changes the…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because quantitative portfolios combine signal breadth with shared infrastructure, they reduce idiosyncratic risk while retaining common liquidity and funding risk, which makes crowding and execution capacity part of the strategy's risk rather than side effects of scale."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Styles Convert Market Imperfections into Conditional Portfolios (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E25",
+      "name": "Asset Allocation Is a Choice of Risk Budgets and Constraints",
+      "path": "threads/Asset Allocation Is a Choice of Risk Budgets and Constraints.md",
+      "note_sha256": "4fa3d0345ebb6216a5ade24f53e467eaaa019f7203e1baf585d2bba4e7935c73",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How should an investor decide how much to put in each asset class, and what does it mean to allocate in risk rather than dollar terms?” and answers with the contestable, scoped proposition: Strategic allocation chooses enduring exposures to market, credit, term, liquidity, and alternative premiums, while tactical allocation changes those exposures when conditional expected returns and risks justify it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Macro separates strategic from tactical allocation; inference — Allocate in risk units, not just dollars—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-024-v1-22-chapter10.md § 10.1. Strategic Asset Allocation and made concrete by “The market portfolio as the macro-consistent benchmark”: Chapter 10 argues that the only truly passive portfolio is the market portfolio, which is passive because it requires minimal trading and is macro-consistent in the sense that everyone can hold it without assuming someone else is the sucker, a…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Risk-parity and market-timing allocations depend on unstable estimates of covariance and expected return, and leverage used to scale safer assets adds funding risk, so a risk-based allocation is not automatically superior to a market-weighted one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because asset allocation is a choice of risk budgets and constraints, an investor's largest returns are decided at the allocation level before any security selection, which makes the macro and risk-premium framework a style in its own right alongside equity selection."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Styles Convert Market Imperfections into Conditional Portfolios (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E26",
+      "name": "Macro and Carry Trades Are Conditional Compensation, Not Yield Harvesting",
+      "path": "threads/Macro and Carry Trades Are Conditional Compensation, Not Yield Harvesting.md",
+      "note_sha256": "368eb51adb006978a937b162ccb89cff344fc4c36d2bf7a9e1369dcb35eb7414",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “What distinguishes a macro trade that earns compensation from one that simply harvests yield until it blows up?” and answers with the contestable, scoped proposition: Global macro positions use growth, inflation, policy, yield curves, currencies, and country conditions to infer conditional returns, while carry identifies the payoff expected if prices and conditions do not move adversely."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Carry is the return if nothing changes; inference — Carry crashes are episodic and correlated—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-025-v1-23-chapter11.md § 11.1. Carry Trades and made concrete by “The peso problem and pegged currencies”: Chapter 11 warns that if a currency is pegged or managed, the carry trade may look like a perfect arbitrage until the peg breaks, at which point the carry trade gets crushed, a pattern called a peso problem after the Mexican peso in the 1970s; macro…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Macro forecasts can be wrong, policy can shift abruptly, and carry strategies can lose sharply during global risk repricing; the return from a macro trade combines carry with the gain or loss from future price changes, so neither component is sufficient on its own."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because macro and carry trades are conditional compensation tied to the states in which they unwind, evaluating them requires combining the carry signal with a view on policy, valuation, and funding conditions, which integrates macro into the same risk-premium logic as the other…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but the carry signal is assigned to Benchmark even though no reference portfolio is involved."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E27",
+      "name": "Trend Following Converts Delayed Adjustment into Diversified Convexity",
+      "path": "threads/Trend Following Converts Delayed Adjustment into Diversified Convexity.md",
+      "note_sha256": "6fae68c5b477ababadb2aa6e66a92be61ba70da905b2dc6c0e8f253d932174b8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why do trends exist at all in efficient-looking futures markets, and how does trend following diversify traditional portfolios?” and answers with the contestable, scoped proposition: Time-series momentum takes positions in the direction of an asset's own persistent move and can earn returns across futures markets when information adjusts gradually and trends continue."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Trends arise from underreaction and delayed overreaction; inference — Cross-asset diversification and crisis convexity—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-026-v1-24-chapter12.md § 12.1. The Life Cycle of a Trend; unit-026-v1-24-chapter12.md § Trend-Following Investing and made concrete by “Explaining managed futures returns and the cost drag”: Chapter 12 reports that regressing managed futures indices and manager returns on time-series momentum yields large R-squares and significant loadings at each horizon, and controlling for time-series momentum drives the alphas of most managers below…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Abrupt reversals, range-bound markets, fees, turnover, and margin requirements can substantially reduce live results relative to gross backtests, and all trends must eventually end as deviation from fair value cannot continue indefinitely."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because trend following converts delayed price adjustment into a diversified, crisis-convex payoff, it occupies a distinct place in the style framework as a cross-asset implementation of the same underreaction that drives equity momentum, which explains its diversification benefit and…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Styles Convert Market Imperfections into Conditional Portfolios (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E28",
+      "name": "Replication Creates a Price Relation Before It Creates a Trade",
+      "path": "threads/Replication Creates a Price Relation Before It Creates a Trade.md",
+      "note_sha256": "f0d868f7731519fd6f3bf34cecd6ade8a722d2c55c3f8a32d0140722ae21a187",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How does arbitrage pricing turn a cash-flow equivalence into a benchmark, and where does the benchmark stop being a free trade?” and answers with the contestable, scoped proposition: If two claims or a self-financing hedge have matching cash flows, their prices provide a relative-value benchmark, but real transactions turn exact no-arbitrage equalities into tradable ranges."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Three replication methods price by arbitrage; inference — Frictions turn equality into a bound—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-028-v1-26-chapter13.md § 13.1. Arbitrage Pricing and Trading: A General Framework; unit-028-v1-26-chapter13.md § Put-Call Parity for European Options and made concrete by “Put-call parity and the short-sale exception”: Chapter 13 derives the classic put-call parity by constructing a synthetic stock from a call, a short put, and cash in the bank, and notes that the parity usually holds well because a deviation opens a buy-and-hold arbitrage with a known convergence…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A model-based replication can be wrong or expensive to maintain, especially when dynamic hedging encounters jumps and changing volatility; relations without a natural convergence time can persist as mispricings for long periods without being actionable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because replication creates a price relation that frictions then widen into a bound, relative-value trading begins with a theoretical benchmark and then asks whether the live spread exceeds the costs and risks of enforcing it, which frames every arbitrage strategy that follows."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Relative Value Is a Bound Rather Than a Free Lunch (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E29",
+      "name": "Option Prices Reflect Both Replication and Insurance Demand",
+      "path": "threads/Option Prices Reflect Both Replication and Insurance Demand.md",
+      "note_sha256": "600bb3cde1a1cb5c803637cf9a84fe63eb5c7ac912897feabc4e88f7d0c894e2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If options can be replicated by dynamic hedging, why do their prices deviate from model values?” and answers with the contestable, scoped proposition: Put-call and dynamic-hedging relations discipline option prices, but crash-insurance demand, short-sale costs, jump risk, and hedging expense allow implied volatility patterns and demand-driven premiums to persist."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Options are valued by replication; inference — Demand pressure and hedging costs leave a premium—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Put-call parity in unit-028 grounds arbitrage discipline and a short-sale exception, but the demand-premium move points to section 13.1 rather than 13.3 and provides no concrete anchor for the source’s excess index-put insurance demand."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Simple model deviations can also arise because estimated volatility or other model assumptions are wrong, not because demand alone is mispricing the contract; jump risk and changing volatility make dynamic hedging costly and imperfect."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because option prices reflect both replication and insurance demand, the implied volatility surface is a joint product of arbitrage discipline and risk-transfer compensation, which makes option arbitrage a business of pricing and hedging risk rather than collecting model deviations…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Relative Value Is a Bound Rather Than a Free Lunch (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E30",
+      "name": "Fixed-Income Spreads Are Small Because Their Risks Are Concentrated",
+      "path": "threads/Fixed-Income Spreads Are Small Because Their Risks Are Concentrated.md",
+      "note_sha256": "3e9fb920eb0c3ed2f3a2a3188a5cae67234e586848dc2d391b193e881492fe45",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why are fixed-income arbitrage spreads so small, and what hidden risk justifies the leverage used to magnify them?” and answers with the contestable, scoped proposition: Bonds, futures, swaps, credit claims, and mortgages offer closely linked relative-value trades, but small spreads can still compensate for leverage, liquidity, model, prepayment, and crisis risks."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Close co-movement enables tight relative trades; inference — Small spreads require leverage that concentrates crisis risk—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-029-v1-27-chapter14.md § Fixed-Income Arbitrage and made concrete by “Nickels in front of a steamroller”: Chapter 14 opens with the trader saying that fixed-income arbitrage is like picking up nickels in front of a steamroller, capturing how the strategy's small steady profits from convergent on-the-run/off-the-run, butterfly, and swap-spread trades are…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: The relation can tighten quickly in normal markets yet widen dramatically when arbitrage capital is forced to reduce positions; a hedged portfolio's calm ordinary returns do not make it safe when funding markets or liquidity conditions change together."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because fixed-income spreads are small but their risks are concentrated in crisis states, the strategy's economics depend on leverage and survival discipline rather than on the size of the everyday spread, which is why funding-liquidity risk is the central danger in relative-value…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Relative Value Is a Bound Rather Than a Free Lunch (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E31",
+      "name": "Convertible Arbitrage Is a Bundle of Hedged and Unhedged Risks",
+      "path": "threads/Convertible Arbitrage Is a Bundle of Hedged and Unhedged Risks.md",
+      "note_sha256": "b03a8f32a60035e879cd7c3843bf619ca5d8a0d5b6e220939941532491a0b021",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “What exactly is a convertible arbitrage trader buying and hedging, and which risks remain unhedged?” and answers with the contestable, scoped proposition: A convertible bond combines debt, equity-option, credit, liquidity, and contractual features, allowing a trader to hedge some exposures while earning compensation for the risks that remain."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — A convertible is a bond plus an option; inference — The trade earns the cheapness of the bundle—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-030-v1-28-chapter15.md § 15.1. What Is a Convertible Bond; unit-030-v1-28-chapter15.md § 15.2. The Life of a Convertible Bond Arbitrage Trade and made concrete by “Convertible cheapness as a liquidity risk premium”: Chapter 15 explains that convertibles are issued by firms needing to raise cash quickly and are mostly bought by leveraged convertible-arbitrage hedge funds, so when the supply of convertibles is large relative to funds' capital and leverage, or when…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Convertible terms, call features, dividends, short-sale availability, and issuer distress can disrupt a seemingly clean hedge; the trade is usually long the convertible because convertibles have historically been cheap, but it can be reversed when the convertible is overpriced."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because a convertible bundles debt, equity-option, credit, and liquidity features, convertible arbitrage decomposes the bundle into hedgeable and unhedgeable risks and earns compensation for the latter, which makes it a relative-value trade whose returns are tied to the funding…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation and delta-hedging link are sound, but the trader (“arbitrageur”) is also incorrectly assigned to the Dynamic Hedging method decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E32",
+      "name": "Merger Spreads Price Completion Risk Rather Than Market Direction",
+      "path": "threads/Merger Spreads Price Completion Risk Rather Than Market Direction.md",
+      "note_sha256": "ee168fe52ed4962d43cacd64a7dcde4f108a5ac3944d489991fc18eaf82dd480",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “What exactly does the gap between a target's price and the bid price compensate, and why isn't it a free arbitrage?” and answers with the contestable, scoped proposition: After a bid, a target can trade below the offer because investors require compensation for the probability, duration, regulatory, financing, and contractual risks that the deal will not close as expected."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — The deal spread is the profit if the deal closes; inference — The spread is insurance sold to natural owners—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-031-v1-29-chapter16.md § Merger Arbitrage and Why It Works: Efficiently Inefficient Deal Spreads; unit-031-v1-29-chapter16.md § Risk in Merger Arbitrage; unit-031-v1-29-chapter16.md § The Case of Arcata Corp. and made concrete by “Arcata Corp. and Buffett's four questions”: Chapter 16 retells Warren Buffett's arbitrage of Arcata Corp., whose bid from KKR included a contingent claim on a redwood-litigation settlement, and quotes Buffett's four questions for evaluating arbitrage—how likely the event is, how long capital…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A broad market move may still matter through financing, buyer solvency, or contractual escape clauses even when the deal is nominally market-neutral; annualizing a small spread is meaningful only alongside the asymmetric loss if the deal fails."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because the merger spread prices completion risk rather than market direction, merger arbitrage is a specialized liquidity and insurance service whose return depends on accurate assessment of legal, regulatory, and financing obstacles rather than on forecasting the overall market."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but the equilibrium phrase “efficiently inefficient” is assigned to Liquidity Provision rather than Efficient Inefficiency."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E33",
+      "name": "Corporate Separations Can Create Forced-Flow Discounts and Fragile Arbitrage",
+      "path": "threads/Corporate Separations Can Create Forced-Flow Discounts and Fragile Arbitrage.md",
+      "note_sha256": "72ea4971b98c8249c5c25997571c6ad74b7eba91aecf1ef90311db65417684d8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “How can splitting a company into pieces create a tradeable discount, and why might that discount be risky to exploit?” and answers with the contestable, scoped proposition: Spin-offs, split-offs, and carve-outs can create temporary demand imbalances or negative-stub relations, but trading them requires attention to distribution terms, shorting costs, liabilities, and whether the contractual link survives."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Separations create supply and demand imbalances; inference — Negative stubs are real arbitrages with fragile links—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-031-v1-29-chapter16.md § 16.2. Spin-Offs, Split-Offs, Carve-Outs; unit-031-v1-29-chapter16.md § Trading on Carve-Outs and made concrete by “3Com/Palm and severed links in negative-stub samples”: Chapter 16 presents the 3Com/Palm carve-out during the tech bubble, where the stub value started highly negative and eventually turned positive, and it cites Mitchell, Pulvino, and Stafford (2002) finding that for 30% of 82 negative-stub situations…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: A negative stub can reflect debt, taxes, governance, failed distribution, or costly stock borrowing rather than a free residual asset; if the parent has large liabilities exceeding its non-subsidiary assets, there is nothing strange about a negative stub value."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because corporate separations can create forced-flow discounts and fragile contractual links, exploiting them requires identifying both the forced seller and the precise mechanism that closes the gap, which makes the trade an event specialist's analysis rather than a mechanical…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation Event Returns Compensate for Discrete Outcomes (prerequisite) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E34",
+      "name": "Distressed Investing Requires Active Claim and Business Analysis",
+      "path": "threads/Distressed Investing Requires Active Claim and Business Analysis.md",
+      "note_sha256": "cc3fe5a663e0ba020e27c52355db9342b0c7b6600e365808a69096abc2bffdfc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why do distressed securities trade cheap, and why is buying them cheap not enough to earn a return?” and answers with the contestable, scoped proposition: Distressed debt and equity can become cheap when forced selling meets uncertainty about survival and recovery, but a successful investor must analyze the business, legal priority, financing, and stakeholder bargaining process."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Forced selling meets survival and recovery uncertainty; inference — Active protection and restructuring drive the return—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-031-v1-29-chapter16.md § Distressed Investments; unit-031-v1-29-chapter16.md § Capital Structure Arbitrage and made concrete by “Capital structure arbitrage and active restructuring”: Chapter 16 links distressed investing to capital structure arbitrage—trading one security against another issued by the same firm, such as buying a corporate bond while shorting the equity—and to active restructuring where the manager participates in…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Distress can destroy value faster than a restructuring can preserve it, and illiquidity can prevent exit even when a thesis changes; a high yield or low price can reflect a deteriorating business rather than a mispricing, so recovery analysis and active involvement are essential."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because distressed investing requires active claim and business analysis, the strategy earns its return through legal, financial, and operational work on the position rather than through passive cheapness, which makes it the most analytically intensive branch of event-driven…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but business survival is assigned to Capital Structure instead of reserving that decoder for claim priority and recovery."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E35",
+      "name": "Active Edge Decays Unless Its Economic Source Persists",
+      "path": "threads/Active Edge Decays Unless Its Economic Source Persists.md",
+      "note_sha256": "e4cec9748c637ff3bc8af419ddfd432f4de2c3779f9fe1ae4d2c5c7082e66eb0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “What distinguishes a repeatable edge from a transitory one, and why do most apparent edges disappear over time?” and answers with the contestable, scoped proposition: A manager's durable advantage depends on an enduring information, liquidity, institutional, or implementation advantage whose net reward remains above fees and costs as competitors adapt."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Two repeatable sources face competitive erosion; inference — Diligence asks which source is hard to replicate—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-015-v1-13-chapter3.md § Profiting in Efficiently Inefficient Markets and made concrete by “Who is the sucker and why they keep trading”: Chapter 3 frames persistence through the saying that if you don't know who the sucker is, it's you, meaning a trader must understand who takes the other side and why they will continue to do so; an edge endures only when the counterparty's…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: Even a genuine source can disappear after regulation, technological change, wider dissemination, or a shift in who needs liquidity, so persistence is never guaranteed and must be re-examined as the competitive environment evolves."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because an edge decays unless its economic source persists, manager evaluation should focus on the durability and capacity of the source rather than on historical returns alone, which connects competition to the diligence standard investors apply."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but “edge” is assigned to Capacity even though source and scale are distinct concepts."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E36",
+      "name": "Market Efficiency Should Be Judged Net of the Costs of Making Prices Informative",
+      "path": "threads/Market Efficiency Should Be Judged Net of the Costs of Making Prices Informative.md",
+      "note_sha256": "1294bf8aa129c0a51781c8f99bdee4072416c63f3e9a1f151134474891bd4738",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “If price discrepancies persist, in what sense can the market still be called efficient?” and answers with the contestable, scoped proposition: The relevant efficiency standard is not zero gross return for every active trade but near-elimination of excess net rewards after the costs and risks required to discover, execute, finance, and hold the trade."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Net returns approach efficiency even when gross gaps persist; inference — Large gross deviations and small net profits coexist—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-011-v1-09-intro.md § I. Efficiently Inefficient Markets and made concrete by “Returns very close to fully efficient levels net of frictions”: The introduction states explicitly that because of competition, securities' returns net of all the relevant market frictions—transaction costs, liquidity risk, and funding costs—are very close to their fully efficient levels in the sense that…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: This equilibrium view does not excuse opaque fees or poor process; investor outcomes still require manager-specific evaluation, and the net-return standard is a welfare criterion, not a defense of every active product."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because efficiency should be judged net of the costs of making prices informative, the persistence of gross price discrepancies is compatible with a near-efficient market, which reframes the efficiency debate from whether gaps exist to whether they remain after the costs of exploiting…"
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent relation is explicit, but the word “investor” is assigned to the Efficient Inefficiency equilibrium decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "E37",
+      "name": "Risk Controls Preserve the Option to Exploit Future Dislocations",
+      "path": "threads/Risk Controls Preserve the Option to Exploit Future Dislocations.md",
+      "note_sha256": "6a0f98f4dcb5f9481203d68acec00d648c655e2202bf9e85c8beff7a8ec31829",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It asks “Why is risk management not just loss avoidance, and how does it create future opportunity?” and answers with the contestable, scoped proposition: Keeping diversification, liquidity reserves, and drawdown discipline during normal times preserves an investor's ability to provide liquidity when stressed markets create the largest but most dangerous opportunities."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder supplies 2 ordered typed moves—premise — Leverage means you cannot always ride out a drawdown; inference — Resilience preserves the option to provide liquidity—that reconstruct the mechanism rather than merely restating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its evidence is bound to unit-016-v1-14-chapter4.md § Portfolio Construction and Risk Management; unit-016-v1-14-chapter4.md § 4.3. Drawdown Control and made concrete by “Strong hands, weak hands, and the casino outlook”: Chapter 4 distinguishes strong hands, which have the deep pockets and emotional strength to hold or add through a crisis, from weak hands that must sell, and it quotes Warren Buffett's casino analogy that a diversified arbitrageur should adopt the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states material counterpressure rather than a generic caveat: No rule can guarantee survival, and reserving too much liquidity can sacrifice return in normal conditions; a sound drawdown policy planned in advance without emotional stress is a good idea, but risk limits must balance survival against unnecessary turnover and missed recovery."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It derives a specific interpretive or investment consequence: Because risk controls preserve the option to exploit future dislocations, risk management is a source of alpha rather than a cost center, which links the implementation and survival discipline back to the opportunity set that efficiently inefficient markets create."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The graph relation An Edge Must Survive Its Route to the Market (application) is named with an explanatory role, while the reasoning links the concepts that carry the claim’s mechanism."
+        }
+      ]
+    }
+  ]
+}

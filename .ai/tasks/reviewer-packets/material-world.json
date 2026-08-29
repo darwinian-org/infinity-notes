@@ -1,0 +1,2227 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "material-world",
+  "generated_at": "2026-08-20T19:20:33.454Z",
+  "section_records_sha256": "c124f84c44ac72b57411c4346891476575942f71eb3d116ddb5523d0cf21c6d4",
+  "score_summary": {
+    "concepts": {
+      "total": 20,
+      "score2": 17,
+      "below2": 3
+    },
+    "threads": {
+      "total": 36,
+      "score2": 32,
+      "below2": 4
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "silicon-and-semiconductor-manufacturing",
+      "path": "concepts/Silicon and Semiconductor Manufacturing.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Czochralski/Spruce Pine example cites Chapter 3 in reader-facing prose but binds private evidence to material-world-unit-009 (Chapter 1); the Shin-Etsu and Spruce Pine passage occurs in material-world-unit-011 (Chapter 3).",
+      "suggested_repair": "Change that example’s source.file to unit-011-v1-the-longest-journey.md and source.chapter_index to 11, retain the Chapter 3 reference, then rerender and refresh the note hash."
+    },
+    {
+      "kind": "concept",
+      "id": "the-learning-curve",
+      "path": "concepts/The Learning Curve (Wright's Law).md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Wright aeronautics and Model T example cites Chapter 3/material-world-unit-011, which discusses Moore’s law but not the stated Wright history; the exact account appears in the Conclusion, material-world-unit-034.",
+      "suggested_repair": "Rebind the Wright/Model T example to unit-034-v1-text00033.md with chapter_index 34 and a Conclusion reference, then rerender and refresh the note hash."
+    },
+    {
+      "kind": "concept",
+      "id": "supply-chain-concentration-and-geopolitics",
+      "path": "concepts/Supply Chain Concentration and Geopolitics.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Spruce Pine concentration example is assigned to material-world-unit-010 (Chapter 2), whose mapped role is construction sand and emplacement; the crucible dependency and crop-duster scenario are in material-world-unit-011 (Chapter 3).",
+      "suggested_repair": "Rebind the Spruce Pine example to unit-011-v1-the-longest-journey.md with chapter_index 11 and a Chapter 3 reference, then rerender and refresh the note hash."
+    },
+    {
+      "kind": "thread",
+      "id": "MW03",
+      "path": "threads/Salt Is the Chemical Foundation of Modern Industry.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The thread’s central chloralkali mechanism cites Chapter 6/material-world-unit-015, while the Runcorn process and 98-percent-of-Britain detail occur in Chapter 5/material-world-unit-014; unit 14 is also omitted from source_chapters.",
+      "suggested_repair": "Rebind the chloralkali point to unit-014-v1-salt-of-the-earth.md with chapter_index 14 and a Chapter 5 reference, add 14 to source_chapters, then rerender and refresh the note hash."
+    },
+    {
+      "kind": "thread",
+      "id": "MW14",
+      "path": "threads/The Modern Chemical Industry Grew from Salt.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The thread omits material-world-unit-014 (Chapter 5), the primary source unit for both Leblanc’s soda-ash process and the detailed Runcorn chloralkali mechanism; its two core moves instead point to Chapter 6 and the postscript.",
+      "suggested_repair": "Add source chapter 14; rebind the Leblanc and Runcorn moves to unit-014-v1-salt-of-the-earth.md with accurate Chapter 5 section labels; retain unit 16 only for the postscript synthesis it actually supports, then rerender and refresh the note hash."
+    },
+    {
+      "kind": "thread",
+      "id": "MW23",
+      "path": "threads/The Resource Curse Correlates Geology with Poverty.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The curse-mechanism point and concrete anchor cite the Introduction/material-world-unit-007, but that unit does not develop the stated tax-accountability and clientelism mechanism; moreover, chapter 7 is missing from source_chapters.",
+      "suggested_repair": "Locate the mechanism in its actual source passage—principally Chapter 18/material-world-unit-033 if confirmed—rebind the point and anchor there, and reconcile source_chapters before rerendering."
+    },
+    {
+      "kind": "thread",
+      "id": "MW25",
+      "path": "threads/Wright's Law Drives the Long-Run Cost Decline of Materials.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Wright/Model T premise cites Chapter 17/material-world-unit-032, but the source’s Theodore Wright history and 15-percent rule occur in material-world-unit-034 (Conclusion).",
+      "suggested_repair": "Rebind the Wright/Model T premise to unit-034-v1-text00033.md with chapter_index 34 and a Conclusion section label, then rerender and refresh the note hash."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "the-six-materials",
+      "name": "The Six Materials",
+      "path": "concepts/The Six Materials.md",
+      "note_sha256": "7e85855cafe7b03b5967c25ca58f5048823bb23dffb0b8479c93bc223dcbbd9f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Six Materials are the six substances - sand, salt, iron, copper, oil and lithium - selected because they are the hardest materials for which to find an ideal substitute, and on which modern civilization therefore most fundamentally depends. The definition uses the book’s own distinctions and is supported across material-world-unit-007 (Introduction), material-world-unit-033 (18. Unmanufacturing), material-world-unit-034 (Conclusion)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The six define the book's scope and frame every chapter. Conway argues that these substances are the irreplaceable substrate of modern life, distinct from critical-but-substitutable minerals, and that losing access to any one would throw civilization into chaos. They also organize the book's narrative structure: each material. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “The substitutability criterion”, “The Unmanufacturing boundary test”, “The capstone synthesis” bind the concept to material-world-unit-007 (Introduction), material-world-unit-033 (18. Unmanufacturing), material-world-unit-034 (Conclusion) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes The Six Materials from The Dematerialization Myth and Supply Chain Concentration and Geopolitics. For The Dematerialization Myth, it states both that The Six Materials is the categorization of the substances themselves; the Dematerialization Myth is the false narrative that our dependence on them is shrinking. and that One can list the six without confronting the myth, and the myth can be debunked without naming all six, though Conway uses the six as the counter-evidence."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the foundational category that gives the book its title and structure: every chapter is a beat of the argument that these six irreplaceable substances underpin and increasingly constrain civilization, underlying the root thread [[The Material World Underpins Modern Civilization]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dematerialization-myth",
+      "name": "The Dematerialization Myth",
+      "path": "concepts/The Dematerialization Myth.md",
+      "note_sha256": "f6ec35c373dee5066c3527826ef9644a439cf0b6ad760ad29ba1cf26b1ba8983",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Dematerialization Myth is the false narrative that rich economies are using fewer materials per dollar of output and are therefore dematerialising - getting 'more from less'. The definition uses the book’s own distinctions and is supported across material-world-unit-007 (Introduction), material-world-unit-018 (7. You Don't Have a Country), material-world-unit-028 (15. The Everything Thing), material-world-unit-034 (Conclusion)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the central misconception the book exists to correct. GDP statistics show a vanishing fraction attributed to mining, energy and manufacturing, encouraging the illusion that the ethereal service economy has decoupled from physical stuff. Conway uses material flow analysis and the extraction-growth evidence to show the. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “The GDP paradox”, “Offshored steel and the ethereal world”, “Petrochemicals as the invisible footprint”, “The extraction-growth capstone” bind the concept to material-world-unit-007 (Introduction), material-world-unit-018 (7. You Don't Have a Country), material-world-unit-028 (15. The Everything Thing), material-world-unit-034 (Conclusion) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes The Dematerialization Myth from Material Flow Analysis and the Hidden Footprint and The Six Materials. For Material Flow Analysis and the Hidden Footprint, it states both that The Dematerialization Myth is the false narrative; material flow analysis is the corrective accounting discipline that exposes it. and that The myth can be asserted without any data; material flow analysis is the empirical method that refutes it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the misconception the whole book overturns, motivating the material-flow analysis and directly underlying the major thread [[The Dematerialization Myth Hides a Growing Material Footprint]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "material-flow-analysis",
+      "name": "Material Flow Analysis and the Hidden Footprint",
+      "path": "concepts/Material Flow Analysis and the Hidden Footprint.md",
+      "note_sha256": "ace176c746eecf47e6701f86c1d2b7540134c66be6381940f45b9fd55128f4e6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Material Flow Analysis (MFA) is the accounting discipline, practised by the UN and national statistics bodies, that measures the substances humanity extracts, consumes and discards. The definition uses the book’s own distinctions and is supported across material-world-unit-007 (Introduction), material-world-unit-034 (Conclusion)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It supplies the empirical core of the dematerialization critique. By showing that copper mining disturbs more of the planet's surface than any other metal per tonne of product, that gold mining displaces thousands of tonnes of rock per bar, and that Chilean copper miners moved 75 per cent more ore for a 2.6 per cent production. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “The Cortez gold bar calculation”, “Chile's copper productivity paradox” bind the concept to material-world-unit-007 (Introduction), material-world-unit-034 (Conclusion) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Material Flow Analysis and the Hidden Footprint from The Dematerialization Myth and Supply Chain Concentration and Geopolitics. For The Dematerialization Myth, it states both that MFA is the measurement method; the Dematerialization Myth is the false narrative those measurements correct. and that MFA can be improved without invoking the myth, and the myth can be rebutted anecdotally without formal MFA."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the empirical engine of [[The Dematerialization Myth Hides a Growing Material Footprint]] and the analytical basis for the [[Decarbonisation Is Materially Intensive Not Dematerialising]] claim about the energy transition's true material cost. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "silica-and-sand-variability",
+      "name": "Silica and Sand Variability",
+      "path": "concepts/Silica and Sand Variability.md",
+      "note_sha256": "d56af6fcc42cb595b72da2602f1bfee018aaf2a96ef4fdad159813c91ad03f09",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Silica and Sand Variability is the geophysical fact that sand is defined by grain size (the Udden-Wentworth scale classifies any loose grain between 0.0625mm and 2mm as sand) but its usefulness is determined by composition - chiefly silica (silicon dioxide) content - and grain shape. The definition uses the book’s own distinctions and is supported across material-world-unit-009 (1. Homo Faber), material-world-unit-010 (2. Built upon Sand)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the sand-shortage paradox: desert sand grains are too rounded by wind to lock together in concrete, so desert nations import construction sand; high-purity silica sands above 95 per cent silica are rare enough to be deemed critical raw materials; and only a handful of deposits (Lochaline, Fontainebleau, Spruce Pine). This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Desert sand cannot make concrete”, “Lochaline's 99 per cent silica” bind the concept to material-world-unit-009 (1. Homo Faber), material-world-unit-010 (2. Built upon Sand) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Silica and Sand Variability from Glass and Concrete Manufacturing and Silicon and Semiconductor Manufacturing. For Glass and Concrete Manufacturing, it states both that Silica variability is the material-science basis (composition and grain shape); glass and concrete manufacturing are the two largest-volume uses that depend on it. and that You can study grain composition without making concrete, and concrete can be poured with less-than-ideal sand, but the variability determines what each use can achieve."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the material-science premise of the entire Sand section, underpinning [[Sand Bookends Civilization from Glass to Silicon]] and explaining why [[Concrete Is the Overlooked Foundation of the Built World]] depends on the right kind of sand, not just any sand. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "glass-and-concrete-manufacturing",
+      "name": "Glass and Concrete Manufacturing",
+      "path": "concepts/Glass and Concrete Manufacturing.md",
+      "note_sha256": "277adff7bd2483b065c73e64370f33a9ec4b39a24cbf84b38e7e0cbebec8cd0a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Glass and Concrete Manufacturing are the two largest-volume transformations of sand. The definition uses the book’s own distinctions and is supported across material-world-unit-009 (1. Homo Faber), material-world-unit-010 (2. Built upon Sand)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "They show how an abundant material becomes civilization-defining through processing. Concrete's cement (Portland cement, patented 1824) sets when water reacts with calcium and silicon to grow microscopic calcium-silicate-hydrate tendrils that lock in the aggregate - a rock you can pour. Glass needs a flux (originally natron,. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “The Phoenician beach and the flux principle”, “Edison's rotary kiln and the scale of concrete” bind the concept to material-world-unit-009 (1. Homo Faber), material-world-unit-010 (2. Built upon Sand) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Glass and Concrete Manufacturing from Silica and Sand Variability and Silicon and Semiconductor Manufacturing. For Silica and Sand Variability, it states both that Glass and concrete are the uses of sand; silica variability is the material property that determines which sands suit each use. and that Manufacturing can proceed with sub-optimal sand; variability sets the quality ceiling but is not the manufacturing process itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "These two uses carry the bulk of the Sand section's argument about scale, and concrete specifically underlies [[Concrete Is the Overlooked Foundation of the Built World]], while glass underlies [[Glass Was the Original Strategic Technology]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "silicon-and-semiconductor-manufacturing",
+      "name": "Silicon and Semiconductor Manufacturing",
+      "path": "concepts/Silicon and Semiconductor Manufacturing.md",
+      "note_sha256": "ba1b95bc619b436fa4377aec03840885085f6d691d51ee1fa23ef4e5bf0f11bc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Silicon and Semiconductor Manufacturing is the multi-step, multi-continent supply chain that upgrades fist-sized quartz to metallurgical silicon, then to ten-nines-purity (99.99999999 per cent) polysilicon, then to single-crystal wafers etched with nanometre-scale transistors. The definition uses the book’s own distinctions and is supported across material-world-unit-009 (1. Homo Faber), material-world-unit-011 (3. The Longest Journey)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It demonstrates the book's thesis at its most extreme: the most ethereal-seeming product (a smartphone) rests on a physical supply chain of extraordinary length, purity and concentration. A grain of silicon circumnavigates the world multiple times; is heated above 1,000 degrees Celsius three times; is transformed into one of. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Siemens-process example is correctly anchored to material-world-unit-011 (Chapter 3), but the Czochralski/Spruce Pine example names Chapter 3 while its locator points to material-world-unit-009 (Chapter 1). The Czochralski and Spruce Pine passage is in material-world-unit-011, so the note is source-specific but one of its two central examples is misbound."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Silicon and Semiconductor Manufacturing from Glass and Concrete Manufacturing and Supply Chain Concentration and Geopolitics. For Glass and Concrete Manufacturing, it states both that Semiconductor manufacturing demands the highest-purity subset of silicon-bearing materials and the most concentrated supply chain; glass and concrete use sand at vast volume but low purity. and that A concrete plant can be built almost anywhere; a leading-edge fab cannot, because its purity and intellectual-property requirements are far more concentrated."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the paradigmatic case of hidden material dependence and supply-chain concentration, underlying [[The Silicon Supply Chain Is the Longest Journey in Manufacturing]] and supplying the central evidence for the root thesis [[The Material World Underpins Modern Civilization]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "salt-production-methods",
+      "name": "Salt Production Methods",
+      "path": "concepts/Salt Production Methods.md",
+      "note_sha256": "7f9bf19891cabdf2a0d433a59a772d967dd0b3633a7379a2ba78ce24f859266d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Salt Production Methods are the three broad ways to obtain salt (sodium chloride): evaporating it from seawater (the oldest method, still used for fleur de sel), digging rock salt (halite) directly from the ground (as at Khewra or Winsford), and solution mining, in which pressurised water is pumped underground to dissolve the salt and the resulting brine is pumped back up for processing. The definition uses the book’s own distinctions and is supported across material-world-unit-013 (4. Salt Routes), material-world-unit-014 (5. Salt of the Earth)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The method chosen determines the salt's economics and end use. Solar evaporation suits hot climates and produces artisanal flakes; rock mining yields the grit that de-ices roads; solution mining, invisible at the surface, is the main source for the chemical industry because it delivers the vast, steady brine volumes the. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Boulby's Neolithic brine-boilers”, “Cheshire's invisible solution mines” bind the concept to material-world-unit-013 (4. Salt Routes), material-world-unit-014 (5. Salt of the Earth) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Salt Production Methods from Salt as Preservative, Currency, and Chemical Feedstock. For Salt as Preservative, Currency, and Chemical Feedstock, it states both that Production methods concern how the salt is obtained; the chemical-feedstock concept concerns what it is then turned into. and that You can produce salt by any method and still use it as a preservative; the method does not change the chemistry, only the cost and scale of supply."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It supplies the material and economic basis for the Salt section, grounding [[Salt Routes and Currency Shaped Settlement]] and [[The Modern Chemical Industry Grew from Salt]] in the actual mechanics of how salt is obtained at scale. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "salt-as-preservative-currency-and-chemical-feedstock",
+      "name": "Salt as Preservative, Currency, and Chemical Feedstock",
+      "path": "concepts/Salt as Preservative, Currency, and Chemical Feedstock.md",
+      "note_sha256": "75a468928d06d3cb132f9a7a7d66d5c4b0f1faff185e302318932f10b323b6f5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Salt as Preservative, Currency, and Chemical Feedstock is the cumulative concept of salt's economic roles. The definition uses the book’s own distinctions and is supported across material-world-unit-013 (4. Salt Routes), material-world-unit-014 (5. Salt of the Earth), material-world-unit-015 (6. The Fire Drug), material-world-unit-016 (Postscript: Many Salts)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the through-line that justifies salt's inclusion among the six. Each successive role compounds: preservation enables long-distance trade; trade and taxation build state power and finance war; and the chloralkali process (electrolysing brine into chlorine and caustic soda) plus the Solvay process (turning brine into soda. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “The chloralkali process at Runcorn”, “Saltpetre and the War of the Pacific”, “The polyhalite pivot at Boulby”, “The Neolithic salt factory and the origins of trade” bind the concept to material-world-unit-013 (4. Salt Routes), material-world-unit-014 (5. Salt of the Earth), material-world-unit-015 (6. The Fire Drug), material-world-unit-016 (Postscript: Many Salts) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Salt as Preservative, Currency, and Chemical Feedstock from Salt Production Methods and Petrochemicals. For Salt Production Methods, it states both that This concept concerns what salt does and means across history; production methods concern how it is physically obtained. and that Salt's economic roles are independent of the extraction method used, though solution mining is best suited to the volumes the chemical role demands."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the unifying concept of the Salt section, underlying [[Salt Is the Chemical Foundation of Modern Industry]], [[Salt Routes and Currency Shaped Settlement]], and [[The Modern Chemical Industry Grew from Salt]], and it provides the chemical-bridge evidence for the root thesis. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "iron-smelting-and-the-blast-furnace",
+      "name": "Iron Smelting and the Blast Furnace",
+      "path": "concepts/Iron Smelting and the Blast Furnace.md",
+      "note_sha256": "4da23a06ef2b7a37cc445d69481260d3ef7ac33277b9a71b841d1995e35f7df5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Iron Smelting and the Blast Furnace is the production mechanics of iron: iron ore (iron oxide), coke and a flux are loaded into a blast furnace, heated above 1,400 degrees Celsius, and blasted with hot air so that the carbon from the coke strips the oxygen from the ore, yielding molten pig iron and, as the principal end product, large quantities of carbon dioxide. The definition uses the book’s own distinctions and is supported across material-world-unit-019 (8. Inside the Volcano)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the mechanism behind Conway's central iron claim that iron is a fossil-fuel product: for every tonne of pig iron you need just under a tonne of coal, over a billion tonnes of coal are emptied into the world's roughly one thousand blast furnaces each year, and iron and steel production accounts for 7-8 per cent of global. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Port Talbot's blast furnace and the carbon balance”, “The basic oxygen converter and rolling” bind the concept to material-world-unit-019 (8. Inside the Volcano) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Iron Smelting and the Blast Furnace from Steel as the Universal Metal and Energy Transitions. For Steel as the Universal Metal, it states both that Smelting and the blast furnace are the production process; steel as the universal metal is the resulting product and its civilizational role. and that Steel can in principle be made without a blast furnace (electric arc furnaces melting scrap, or direct-reduced iron using hydrogen), which is the frontier Conway points to."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the technological-economic core of the Iron section, directly underlying [[Iron Smelting Is an Energy-Intensive Fossil-Fuel Process]] and supplying the carbon-accounting evidence for [[The Renewable Transition Reverses the Energy-Density Ladder]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "steel-as-the-universal-metal",
+      "name": "Steel as the Universal Metal",
+      "path": "concepts/Steel as the Universal Metal.md",
+      "note_sha256": "0d46060a866758c3f506ff22b4d1e1337e00593b9b2548de3e4068ede08d15b5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Steel as the Universal Metal is iron's civilizational role: an alloy of iron and a small fraction of carbon (typically below 1 per cent) that constitutes roughly 95 per cent of all the metal humanity produces. The definition uses the book’s own distinctions and is supported across material-world-unit-018 (7. You Don't Have a Country), material-world-unit-019 (8. Inside the Volcano), material-world-unit-020 (9. The Last Blast)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It connects material to development and geopolitics. Because steel underpins everything from ploughs to bridges to the frames of chip-making machines, leaders from Trump to Mao fixate on it; the Bessemer converter made it cheap in minutes rather than weeks; and its unequal distribution (the 'steel inequality' between rich and. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “The plough and the labour cost of food”, “Mao's backyard furnaces and the Great Leap Famine”, “The Azovstal siege and neon”, “China's record output and the scrap-steel horizon”, “The Bessemer converter and the cheapness of steel” bind the concept to material-world-unit-018 (7. You Don't Have a Country), material-world-unit-019 (8. Inside the Volcano), material-world-unit-020 (9. The Last Blast) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Steel as the Universal Metal from Iron Smelting and the Blast Furnace and Supply Chain Concentration and Geopolitics. For Iron Smelting and the Blast Furnace, it states both that Steel as the universal metal is the product and its uses; smelting is the primary production process. and that Steel's ubiquity depends on cheap smelting, but the metal's value to civilization is defined by what is built from it, not how it is made."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the central concept of the Iron section, underlying [[Iron and Steel Are the Fossil-Fuel Skeleton of Modernity]] and grounding the steel-inequality evidence for [[The Race to Control Materials Shapes Geopolitics]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "copper-conductivity-and-electromagnetism",
+      "name": "Copper Conductivity and Electromagnetism",
+      "path": "concepts/Copper Conductivity and Electromagnetism.md",
+      "note_sha256": "b97b1bc086731f2bfefd9acb31adc463b4f5fd018a2496bc55c7df876c7722b5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Copper Conductivity and Electromagnetism is the material property set that earns copper its place among the six: its ability to conduct electricity and heat through its atomic matrix, its ductility (it can be drawn into wire without snapping), its corrosion resistance and its recyclability. The definition uses the book’s own distinctions and is supported across material-world-unit-022 (10. The Next Greatest Thing)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the physical basis of the copper chapter's central claim that 'every solution drives you to copper'. We still generate almost all electricity by rotating a magnet around copper (or vice versa), as Faraday did in 1831; electrolytically refined copper is the only grade pure enough for modern generators and motors; and the. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Edison's copper anxiety and the AC solution” bind the concept to material-world-unit-022 (10. The Next Greatest Thing) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Copper Conductivity and Electromagnetism from Copper Refining and Provenance Opacity and Energy Transitions. For Copper Refining and Provenance Opacity, it states both that Conductivity and electromagnetism concern the metal's physical properties and uses; refining and provenance concern how it is processed and the resulting loss of origin information. and that The properties are intrinsic; the provenance opacity is a consequence of globalised electrolytic refining."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the material-property premise of the Copper section, underlying [[Copper Is the Nervous System of the Electrified World]] and supplying the conductivity evidence for [[Decarbonisation Is Materially Intensive Not Dematerialising]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "copper-refining-and-provenance-opacity",
+      "name": "Copper Refining and Provenance Opacity",
+      "path": "concepts/Copper Refining and Provenance Opacity.md",
+      "note_sha256": "803be3d8091577cce36d7e5790afe637982845d54298f6596a04a1b911010018",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Copper Refining and Provenance Opacity is the consequence of electrolytic refining: passing impure copper anodes through an electrolysis cell to produce 99.99-per-cent-pure cathodes. The definition uses the book’s own distinctions and is supported across material-world-unit-023 (11. The Hole), material-world-unit-024 (12. The Deep)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the mechanism by which globalisation hides material origin. Chilean concentrate is shipped to Chinese refiners; cathodes from many mines are melted together; and the resulting wire carries no provenance. This opacity is the modern extension of Swansea's nineteenth-century 'Copperopolis' model, in which a country (then. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Chuquicamata and the journey of concentrate”, “Swansea's Copperopolis and the Chinese successor” bind the concept to material-world-unit-023 (11. The Hole), material-world-unit-024 (12. The Deep) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Copper Refining and Provenance Opacity from Copper Conductivity and Electromagnetism and Supply Chain Concentration and Geopolitics. For Copper Conductivity and Electromagnetism, it states both that Refining and provenance concern processing and the loss of origin data; conductivity concerns the physical property that makes the refining worthwhile. and that Refining purifies the metal regardless of the end use; conductivity is the property that demands that purity for electrical applications."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the globalisation-and-refining dimension of the Copper section, underlying [[Copper Refining Erases the Metal's Origin]] and feeding the broader [[The Race to Control Materials Shapes Geopolitics]] claim. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "crude-oil-and-energy-density",
+      "name": "Crude Oil and Energy Density",
+      "path": "concepts/Crude Oil and Energy Density.md",
+      "note_sha256": "5fe67d8af4a858f07f5658aa383189dc55360dd3ec668646178e905464323ca1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Crude Oil and Energy Density is the concept of oil as a near-ideal energy source and chemical feedstock. The definition uses the book’s own distinctions and is supported across material-world-unit-026 (13. The Elephant), material-world-unit-027 (14. Pipes), material-world-unit-028 (15. The Everything Thing), material-world-unit-029 (Postscript: Peak Oil)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It underwrites the third great energy transition and the consumer economy. Because oil is so energy-dense it enabled powered flight and the internal combustion engine; because it is pumpable it could be moved by pipeline and ship rather than by miners; and because its refining by-products (notably ethylene) turned out to be the. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Ghawar and the effortlessness of Saudi oil”, “Energy density and the climb up the ladder”, “The tomato as a fossil-fuel product”, “Ras Tanura and the arterial flow” bind the concept to material-world-unit-026 (13. The Elephant), material-world-unit-027 (14. Pipes), material-world-unit-028 (15. The Everything Thing), material-world-unit-029 (Postscript: Peak Oil) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Crude Oil and Energy Density from The Oil Refinery and Cracking and Petrochemicals. For The Oil Refinery and Cracking, it states both that Crude oil and energy density concern the raw material and its thermodynamic properties; the refinery is the apparatus that separates and upgrades it. and that Density is intrinsic to the hydrocarbon; cracking is the engineering applied to it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the central concept of the Oil section, underlying [[Oil Became the Energy-Dense Engine of the Consumer Age]], [[The Refinery Turns Crude Into the Modern Economy]], and [[Oil Infrastructure Concentrates Power at Vulnerable Chokepoints]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-oil-refinery-and-cracking",
+      "name": "The Oil Refinery and Cracking",
+      "path": "concepts/The Oil Refinery and Cracking.md",
+      "note_sha256": "cf10be7a9353c811d74334cad5c73ce9a7b8347e925e07ba83f5bc737fbeec66",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Oil Refinery and Cracking is the apparatus that transforms crude oil into usable products. The definition uses the book’s own distinctions and is supported across material-world-unit-027 (14. Pipes)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the technological core of the oil section and the explanation of Saudi's structural cost advantage. Light, sweet crudes like Saudi Arabian Light need less refining than heavy, sour crudes, so they fetch a higher price and cost less to process. The same refining cleverness that produced 100-octane aviation fuel (which. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Sweet-and-sour and Saudi's cost advantage” bind the concept to material-world-unit-027 (14. Pipes) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes The Oil Refinery and Cracking from Crude Oil and Energy Density and Petrochemicals. For Crude Oil and Energy Density, it states both that The refinery is the processing apparatus; crude oil and energy density is the raw material and its thermodynamic property. and that The refinery is useless without crude; crude is useless as a modern fuel without refining."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the refining mechanics underlying [[The Refinery Turns Crude Into the Modern Economy]] and the mechanism specifying [[Saudi Arabia's Oil Cost Advantage Is Structural]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "petrochemicals",
+      "name": "Petrochemicals",
+      "path": "concepts/Petrochemicals.md",
+      "note_sha256": "f5d808f471ceacde926ca8706e5d356fbacef65c53e4ab7d1d264e2c543c352a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Petrochemicals are the roughly 10 per cent by-product of refining oil and gas that is reconstituted into the fabric of modern consumer life: plastics (polyethylene above all), fertilisers (via Haber-Bosch using natural gas), pharmaceuticals, packaging, preservatives, resins, dyes and adhesives. The definition uses the book’s own distinctions and is supported across material-world-unit-028 (15. The Everything Thing)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It shows that oil is a feedstock as well as a fuel, and that the two roles are historically entangled. Refiners seeking gasoline and diesel necessarily produced ethylene, and Rockefeller's alleged instruction not to waste it seeded the plastics industry. Polyethylene, discovered (or rather re-discovered) by accident at ICI's. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Polyethylene and the Battle of the Atlantic”, “The recycling impasse and the nurdle glut” bind the concept to material-world-unit-028 (15. The Everything Thing) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Petrochemicals from Crude Oil and Energy Density and Salt as Preservative, Currency, and Chemical Feedstock. For Crude Oil and Energy Density, it states both that Petrochemicals are the downstream by-product sector; crude oil and energy density is the upstream raw material. and that Most hydrocarbons are burned as fuel; petrochemicals are the minority fraction that is built with."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the strongest statement of the book's thesis and the central concept underlying [[Petrochemicals Are the Hidden Fossil-Fuel Fabric of Everyday Life]], while supplying evidence for the root [[The Material World Underpins Modern Civilization]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "lithium-and-battery-chemistry",
+      "name": "Lithium and Battery Chemistry",
+      "path": "concepts/Lithium and Battery Chemistry.md",
+      "note_sha256": "35d268eb6b7c9732d501c895350b5a5dec27d2a06a2619b3bc0baa46cc3eb66a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Lithium and Battery Chemistry is the concept of lithium as the missing-link element for electrification. The definition uses the book’s own distinctions and is supported across material-world-unit-031 (16. White Gold), material-world-unit-032 (17. Jelly Rolls)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the physical basis for the sixth material's claim. Because decarbonising transport and buffering renewable intermittency both require energy storage, and because no other element (including sodium) matches lithium's weight-adjusted energy storage, both roads run through lithium-ion chemistry. The brine of the Salar de. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Whittingham, Goodenough and Yoshino”, “The Salar de Atacama brine and the chemistry of refinement” bind the concept to material-world-unit-031 (16. White Gold), material-world-unit-032 (17. Jelly Rolls) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Lithium and Battery Chemistry from The Learning Curve (Wright's Law) and Energy Transitions. For The Learning Curve (Wright's Law), it states both that Lithium chemistry is the material property that makes the batteries possible; the learning curve is the cost-decline mechanism that makes them affordable. and that Lithium chemistry is intrinsic to the element; the learning curve is an empirical economic regularity that applies across many products."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the central concept of the Lithium section, underlying [[Lithium and Batteries Are the Missing Link for Electrification]] and the storage-evidence for [[The Renewable Transition Reverses the Energy-Density Ladder]]. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-learning-curve",
+      "name": "The Learning Curve (Wright's Law)",
+      "path": "concepts/The Learning Curve (Wright's Law).md",
+      "note_sha256": "99f14c5cdb083c1e749992b0a9c3cd0248c6a72f01e29fead0afdafff9863a75",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Learning Curve, or Wright's Law, is the empirical regularity formalised by aeronautical engineer Theodore Wright in the 1930s: every time the cumulative production of an item doubles, its cost falls by a constant fraction (Wright observed roughly 15 per cent). The definition uses the book’s own distinctions and is supported across material-world-unit-011 (3. The Longest Journey), material-world-unit-032 (17. Jelly Rolls), material-world-unit-034 (Conclusion)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the engine that turns clever inventions into civilization-defining commodities, and Conway's chief reason for cautious optimism. The cost of computer memory fell from $5.2 million per megabyte in 1960 to under a cent by 2016; of solar modules by a factor of 500 between 1975 and 2019; and of lithium-ion batteries by 97 per. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Battery-cost and capstone examples are anchored to material-world-unit-032 (Chapter 17) and material-world-unit-034 (Conclusion), but the Theodore Wright and Model T example is assigned to material-world-unit-011 (Chapter 3). The source’s Wright/Model T/15-percent account appears in material-world-unit-034, so one defining example is misbound."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes The Learning Curve (Wright's Law) from Energy Transitions and The Dematerialization Myth. For Energy Transitions, it states both that The learning curve is the cost-decline mechanism; energy transitions are the fuel-history pattern it has historically ridden on. and that Previous transitions climbed to denser, cheaper fuels, which accelerated the learning curve; the renewable transition moves to less dense sources with no such cost incentive, so the curve must do all the work."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the cost-decline mechanism underlying [[Wright's Law Drives the Long-Run Cost Decline of Materials]] and the chief reason the book holds out hope for the energy transition, while also explaining the [[The Renewable Transition Reverses the Energy-Density Ladder]] tension. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "supply-chain-concentration-and-geopolitics",
+      "name": "Supply Chain Concentration and Geopolitics",
+      "path": "concepts/Supply Chain Concentration and Geopolitics.md",
+      "note_sha256": "fb5278f5dff350746c582efc40e09a3e3d056b0ceaf2aa04795e93ac1c05b622",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Supply Chain Concentration and Geopolitics is the recurring pattern, running through every material in the book, whereby a critical material's supply chain concentrates at a few bottleneck nodes (a single mine, a single refiner, a single equipment maker), creating the dependencies that have shaped empire, colonisation and war, and that have re-emerged as a central concern of states as just-in-time globalisation frays. The definition uses the book’s own distinctions and is supported across material-world-unit-007 (Introduction), material-world-unit-009 (1. Homo Faber), material-world-unit-010 (2. Built upon Sand), material-world-unit-011 (3. The Longest Journey), material-world-unit-013 (4. Salt Routes), material-world-unit-015 (6. The Fire Drug), material-world-unit-016 (Postscript: Many Salts), material-world-unit-018 (7. You Don't Have a Country), material-world-unit-020 (9. The Last Blast), material-world-unit-022 (10. The Next Greatest Thing), material-world-unit-023 (11. The Hole), material-world-unit-024 (12. The Deep), material-world-unit-026 (13. The Elephant), material-world-unit-029 (Postscript: Peak Oil), material-world-unit-031 (16. White Gold), material-world-unit-033 (18. Unmanufacturing), material-world-unit-034 (Conclusion)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the geopolitical through-line. The First World War 'glass famine' (Britain's reliance on Zeiss for binoculars), the Spruce Pine single point of failure for semiconductor crucibles, the China-relies-on-Australia iron-ore asymmetry, China's near-monopoly on battery and cathode-material production, Chile and the DRC as. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Sixteen examples trace concentration across the Introduction and material chapters, but the Spruce Pine single-point-of-failure example is bound to material-world-unit-010 (Chapter 2). Its crucible, crop-duster, and six-month semiconductor-shutdown evidence occurs in material-world-unit-011 (Chapter 3), leaving one material anchor incorrect."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Supply Chain Concentration and Geopolitics from The Resource Curse and Container Shipping Is the Artery of the Material World. For The Resource Curse, it states both that Supply chain concentration concerns where the bottleneck nodes of a material chain sit; the resource curse concerns the political-economic syndrome that afflicts countries with concentrated geological endowments. and that A chain can be concentrated in a country without cursing it (Australia and iron), and a country can be cursed without its material being chain-concentrated globally."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the geopolitical spine of the book, underlying [[The Race to Control Materials Shapes Geopolitics]], [[Container Shipping Is the Artery of the Material World]], and the concentration evidence for the root thesis. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-resource-curse",
+      "name": "The Resource Curse",
+      "path": "concepts/The Resource Curse.md",
+      "note_sha256": "5c291180959d47d4c27055ed245053cf695f1df44204c859d582bb8296bf6ed1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Resource Curse is the finding that countries rich in extractable minerals tend to be poorer, more unequal and more conflict-prone than their resource-poor neighbours, because mineral rents sever the state's accountability to its citizens (it need not tax them), fund oversized militaries and security apparatuses, and concentrate wealth in a few hands. The definition uses the book’s own distinctions and is supported across material-world-unit-015 (6. The Fire Drug), material-world-unit-023 (11. The Hole), material-world-unit-031 (16. White Gold), material-world-unit-033 (18. Unmanufacturing)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the political-economy dimension that runs through every material section and culminates in the lithium chapter's 'electrostate' question. Mineral wealth allowed Leopold II's Congo and its successor Union Minière to extract colossal riches (copper, cobalt, uranium - including the Hiroshima bomb's uranium) while leaving the. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Saltpetre, caliche and Chile's resource war”, “Cobalt, copper and the provenance question”, “Lithium's Pachamama and the electrostate dilemma”, “Union Minière and the Belgian Congo” bind the concept to material-world-unit-015 (6. The Fire Drug), material-world-unit-023 (11. The Hole), material-world-unit-031 (16. White Gold), material-world-unit-033 (18. Unmanufacturing) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes The Resource Curse from Supply Chain Concentration and Geopolitics and The Substitutability Criterion. For Supply Chain Concentration and Geopolitics, it states both that The resource curse afflicts the country with the deposit; supply chain concentration describes where the global chain's bottleneck nodes sit. and that A deposit can be cursed locally without its chain being globally concentrated, and a chain can be concentrated in a country (Australia and iron) that is not cursed."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the political-economy mechanism underlying [[The Resource Curse Correlates Geology with Poverty]] and its founding case [[The Belgian Congo Is the Paradigmatic Resource-Curse Case]], and the moral counterweight to the book's celebration of material progress. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "energy-transitions",
+      "name": "Energy Transitions",
+      "path": "concepts/Energy Transitions.md",
+      "note_sha256": "5d3790d4156d80fe115123b883d786d9bbe3d5f7a459b5f3511352855fed70f8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Energy Transitions are the historical sequence of humankind's primary fuels, each more energy-dense and cheaper than the last: wood to coal (the first transition, enabling iron and the industrial revolution), coal to oil (the third, enabling transport and the consumer age), and oil to natural gas (the fourth, the most efficient converter of fuel to power). The definition uses the book’s own distinctions and is supported across material-world-unit-019 (8. Inside the Volcano), material-world-unit-026 (13. The Elephant), material-world-unit-029 (Postscript: Peak Oil), material-world-unit-034 (Conclusion)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It is the book-level framework that binds every material section. Each transition was enabled by a material (coal by iron's shift from charcoal, oil by the internal combustion engine, gas by the gas turbine) and in turn reshaped material demand. Conway measures the fossil-fuel dominance by its stability: just over 80 per cent. This explains the concept’s mechanism or diagnostic use in the material-world model rather than merely restating its name."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples “Charcoal to coke and the first transition”, “Oil saves the whales and gas overtakes coal”, “Ras Laffan and the North Field”, “The fifth transition reverses the ladder” bind the concept to material-world-unit-019 (8. Inside the Volcano), material-world-unit-026 (13. The Elephant), material-world-unit-029 (Postscript: Peak Oil), material-world-unit-034 (Conclusion) and explain how each case demonstrates the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note distinguishes Energy Transitions from The Learning Curve (Wright's Law) and Decarbonisation Is Materially Intensive Not Dematerialising. For The Learning Curve (Wright's Law), it states both that Energy transitions describe the fuel history; the learning curve describes the cost-decline mechanism that, in the renewable case, must substitute for the missing density incentive. and that Previous transitions had both density gains and learning curves; the renewable transition has only the learning curve."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "It is the framework underlying [[The Renewable Transition Reverses the Energy-Density Ladder]], and it binds each material section to the book's central argument about the unprecedented difficulty of decarbonisation. The rationale names the argument threads that lose explanatory information without this concept."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW00",
+      "name": "The Material World Underpins Modern Civilization",
+      "path": "threads/The Material World Underpins Modern Civilization.md",
+      "note_sha256": "afff1700209b497b87cbf108197e44ec15668207ad70e89f6c49e32fbbbe8dcd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What are the physical ingredients without which civilization would grind to a halt, where do they come from, and is our dependence on them growing or shrinking?” with the scoped claim: Modern civilization rests on six hard-to-substitute materials (sand, salt, iron, copper, oil and lithium), and humanity's dependence on this Material World is deepening rather than shrinking, even as the ethereal service economy hides it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The substitutability criterion”, mechanism move “Hidden dependence via long supply chains”, evidence move “Petrochemicals as the invisible substrate”, implication move “The renewable transition intensifies dependence” reconstruct the inference using material-world-unit-007 (Introduction), material-world-unit-011 (3. The Longest Journey), material-world-unit-028 (15. The Everything Thing), material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-007 (Introduction), material-world-unit-011 (3. The Longest Journey), material-world-unit-028 (15. The Everything Thing), material-world-unit-034 (Conclusion). Its concrete anchors—“Source anchor 1: Introduction”, “Source anchor 2: Chapter 3”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The six were chosen by a substitutability criterion, not because they are the only important substances (cobalt, rare earths and boron matter but have workable substitutes), and the book argues by accumulation of source-grounded cases rather than by a single deductive proof."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Accepting the thesis inverts the usual economic reading: GDP statistics that show a vanishing share for mining and manufacturing are not evidence of dematerialisation but of offshoring, and the price of a good is a poor guide to its importance."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Six Materials as prerequisite, The Dematerialization Myth as prerequisite, The Learning Curve (Wright's Law) as prerequisite. In particular, The root depends on the substitutability criterion that defines the six and justifies the book's scope."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW01",
+      "name": "The Dematerialization Myth Hides a Growing Material Footprint",
+      "path": "threads/The Dematerialization Myth Hides a Growing Material Footprint.md",
+      "note_sha256": "28dd1d116130c3ea10ec285eb4e615f9e14b6b140d3b4879fe4539f6327f3912",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Is the rich world really weaning itself off physical stuff, as the 'more from less' narrative claims?” with the scoped claim: The claim that rich economies are dematerialising (getting 'more from less') is a statistical illusion: material consumption has merely been offshored to producer nations, and humanity now extracts more materials each year than in all of history before 1950."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The GDP paradox”, evidence move “Extraction exceeding all prior history”, implication move “The policy consequence of the myth” reconstruct the inference using material-world-unit-007 (Introduction), material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-007 (Introduction), material-world-unit-034 (Conclusion). Its concrete anchors—“Source anchor 1: Introduction”, “Source anchor 2: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Some genuine relative decoupling does occur - rich nations really do use less material per dollar - but Conway's point is that absolute global extraction keeps rising, and even UN material flow accounts understate the true footprint by omitting waste rock."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: If the myth is false, then policy based on it - running down strategic stockpiles, offshoring dirty industries, ignoring material supply chains - is built on sand, which is why Conway frames the post-Cold-War just-in-time assumption as a dangerous oversight."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Dematerialization Myth as prerequisite, Material Flow Analysis and the Hidden Footprint as evidence. In particular, This thread is the debunking of the myth, which it presupposes as the target."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW02",
+      "name": "Sand Bookends Civilization from Glass to Silicon",
+      "path": "threads/Sand Bookends Civilization from Glass to Silicon.md",
+      "note_sha256": "f41c7cae3d7b3b3e72e6fa67bd793661eba44dff6ac0c6e4b6a6bc261e9129d9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How does a single, abundant substance span both the earliest and the most advanced human manufacturing?” with the scoped claim: Sand is the oldest and newest manufactured substance: it bookends civilization as both the original Homo Faber material (glass beads, flint) and the substrate of the twenty-first-century silicon chip, and the technology war over it has been fought for centuries."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Sand as Homo Faber's first material”, evidence move “The silicon journey from quartz to chip”, evidence move “Concrete and the built world” reconstruct the inference using material-world-unit-009 (1. Homo Faber), material-world-unit-011 (3. The Longest Journey), material-world-unit-010 (2. Built upon Sand); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-009 (1. Homo Faber), material-world-unit-011 (3. The Longest Journey), material-world-unit-010 (2. Built upon Sand). Its concrete anchors—“Source anchor 1: Chapter 1”, “Source anchor 2: Chapter 3”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Sand's ubiquity by grain count is not abundance by usefulness: the Udden-Wentworth scale classifies any grain of the right size as sand, but only high-silica, correctly-shaped grains suit glass, concrete or chips, which is why specific deposits are rare and contested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Recognising sand's bookend role reframes the technology war over chips as the latest episode in a centuries-long struggle to control sand-derived technologies, from Venetian glass to today's semiconductor export controls."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Silica and Sand Variability as prerequisite, Concrete Is the Overlooked Foundation of the Built World as elaboration, The Silicon Supply Chain Is the Longest Journey in Manufacturing as elaboration, The Technology War Over Sand Is Centuries Old as elaboration. In particular, The thread presupposes the material-science fact that not all sand is alike, which determines what each age can make from it."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW03",
+      "name": "Salt Is the Chemical Foundation of Modern Industry",
+      "path": "threads/Salt Is the Chemical Foundation of Modern Industry.md",
+      "note_sha256": "60c25392eaf554d03e6b109ed560974ae3f04bfc35bb1061017343e76297f88a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How does a trivial-seeming condiment underwrite both the chemical industry and the semiconductor supply chain?” with the scoped claim: Salt is the chemical foundation of modern industry: beginning as a biological necessity and food preservative, it became currency, a weapon of war, and then the feedstock for the chlorine, fertiliser and explosive chemistry that underwrites population growth and the semiconductor supply chain."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Salt as the stuff of life and trade”, mechanism move “The chloralkali process and the chemical industry”, implication move “Salt feeds the silicon supply chain” reconstruct the inference using material-world-unit-013 (4. Salt Routes), material-world-unit-015 (6. The Fire Drug), material-world-unit-016 (Postscript: Many Salts); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The salt-life premise and postscript bridge are grounded in material-world-unit-013 and material-world-unit-016, but the central Runcorn chloralkali mechanism is assigned to material-world-unit-015 (Chapter 6). The Runcorn cell-room, Liverpool power use, and 98-percent chlorine evidence is in material-world-unit-014 (Chapter 5), which is absent from source_chapters."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Salt's place among the six is earned by its chemical indispensability rather than its scarcity: it is one of the most abundant substances on earth, but no other substance can supply the chlorine, caustic soda and soda ash the modern economy runs on."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Recognising salt's chemical role dissolves the boundary between the historical salt trade and the modern chemical and pharmaceutical industries, which is why those industries still cluster atop ancient salt deposits like those at Cheshire and Teesside."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Salt as Preservative, Currency, and Chemical Feedstock as prerequisite, Salt Routes and Currency Shaped Settlement as elaboration, The Modern Chemical Industry Grew from Salt as elaboration. In particular, The thread depends on the cumulative concept of salt's roles across history and chemistry."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW04",
+      "name": "Iron and Steel Are the Fossil-Fuel Skeleton of Modernity",
+      "path": "threads/Iron and Steel Are the Fossil-Fuel Skeleton of Modernity.md",
+      "note_sha256": "cd66cf82c708cca5c71e97de90a40ea7938d84855e151c22d7c33e3880c2f5a5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why is the most commonplace metal also the measure of a civilization, and why is it properly understood as a fossil-fuel product?” with the scoped claim: Iron and steel are the fossil-fuel skeleton of modernity: they constitute roughly 95 per cent of all metal produced, are a better measure of living standards than GDP, and their blast-furnace production is so coal-intensive that iron is properly understood as a fossil-fuel product."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Steel as the universal metal”, mechanism move “Iron as a fossil-fuel product”, evidence move “Geology decides who mines iron ore” reconstruct the inference using material-world-unit-018 (7. You Don't Have a Country), material-world-unit-019 (8. Inside the Volcano), material-world-unit-020 (9. The Last Blast); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-018 (7. You Don't Have a Country), material-world-unit-019 (8. Inside the Volcano), material-world-unit-020 (9. The Last Blast). Its concrete anchor—“Source anchor 1: Chapter 7”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Steel's civilizational role depends on cheap fossil-fuel smelting, but the material itself is unusually recyclable (magnetic sorting, electric-arc mini-mills), which points toward a future 'scrap steel age' as rich nations reach saturation - so the fossil-fuel character is contingent, not permanent."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Accepting that iron is a fossil-fuel product reframes climate policy: decarbonising steel is not optional, and the shift from blast furnaces to hydrogen direct-reduced iron and electric-arc mini-mills is one of the largest single levers in the energy transition."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Steel as the Universal Metal as prerequisite, Iron Smelting Is an Energy-Intensive Fossil-Fuel Process as elaboration, Geology Not Policy Decides Who Mines Iron Ore as elaboration. In particular, The thread depends on the concept of steel's civilizational ubiquity and its per-capita distribution."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW05",
+      "name": "Copper Is the Nervous System of the Electrified World",
+      "path": "threads/Copper Is the Nervous System of the Electrified World.md",
+      "note_sha256": "d18bc34d76d39910bdaf22fc72222401e04c22e2328927783c6f1b5a2f95d226",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does the metal we almost never see carry the entire electrical modernity that defines the twentieth century, and why will decarbonisation need more of it?” with the scoped claim: Copper is the nervous system of the electrified world: its unmatched conductivity, ductility and corrosion resistance made rural electrification possible, and every solution to the environmental problem ('every solution drives you to copper') increases demand for it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Copper as the substrate of electricity”, evidence move “Electrolytic refining and provenance opacity”, implication move “The deep seabed as the next frontier” reconstruct the inference using material-world-unit-022 (10. The Next Greatest Thing), material-world-unit-023 (11. The Hole), material-world-unit-024 (12. The Deep); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-022 (10. The Next Greatest Thing), material-world-unit-023 (11. The Hole), material-world-unit-024 (12. The Deep). Its concrete anchor—“Source anchor 1: Chapter 10”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Copper is not the only conductor (aluminium is used for long-distance cables, silver is more conductive), but its combination of conductivity, ductility, abundance and a century of refining expertise makes it irreplaceable for most electrical uses."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: If every decarbonisation solution drives demand to copper, then the political resistance to new copper mines (in Chile, Peru and Europe) becomes a binding constraint on the energy transition itself: the question is less whether copper exists than whether societies will tolerate the extraction needed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Copper Conductivity and Electromagnetism as prerequisite, Copper Refining Erases the Metal's Origin as elaboration, The Deep Seabed Is the Next Mineral Frontier as elaboration. In particular, The thread depends on the material-property premise that copper is the substrate of electricity."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW06",
+      "name": "Oil Became the Energy-Dense Engine of the Consumer Age",
+      "path": "threads/Oil Became the Energy-Dense Engine of the Consumer Age.md",
+      "note_sha256": "2215037d8e2b85f695b585039ef5262bb7a517ecdabf38eab7b8c2bbaa8c1c21",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How did a single hydrocarbon become both the fuel and the feedstock of modern consumer life, and what does that imply for the energy transition?” with the scoped claim: Oil is the energy-dense fuel that became the consumer economy: it feeds half the planet (via fertiliser), powers transport, and supplies the 10 per cent refining by-product (petrochemicals) from which plastics, pharmaceuticals and packaging make everyday life a fossil-fuel product."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Ghawar and the energy-density ladder”, evidence move “The tomato as a fossil-fuel product”, implication move “Ras Tanura and the vulnerability of the artery” reconstruct the inference using material-world-unit-026 (13. The Elephant), material-world-unit-028 (15. The Everything Thing), material-world-unit-029 (Postscript: Peak Oil); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-026 (13. The Elephant), material-world-unit-028 (15. The Everything Thing), material-world-unit-029 (Postscript: Peak Oil). Its concrete anchor—“Source anchor 1: Chapter 13”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: US fracking has overtaken Saudi Arabia in volume, but Saudi's effortless cost advantage at fields like Ghawar (light, sweet crude needing little refining) makes it the producer of last resort, so reports of Saudi's wane are premature."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because oil is a near-perfect fuel and a near-irreplaceable feedstock, weaning off it is structurally harder than previous energy transitions and will require both unprecedented renewable build-out and a continued role for hydrocarbons as chemical building blocks (graphite anodes, plastics) rather than fuel."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Crude Oil and Energy Density as prerequisite, The Refinery Turns Crude Into the Modern Economy as elaboration, Petrochemicals Are the Hidden Fossil-Fuel Fabric of Everyday Life as elaboration, Oil Infrastructure Concentrates Power at Vulnerable Chokepoints as elaboration. In particular, The thread depends on the concept of oil's near-ideal energy density and chemical versatility."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW07",
+      "name": "Lithium and Batteries Are the Missing Link for Electrification",
+      "path": "threads/Lithium and Batteries Are the Missing Link for Electrification.md",
+      "note_sha256": "0889f1681488d734c7a936eefce0de68a0147daf05004e37650d205b55a6cd55",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What single element enables the electrification needed to escape fossil fuels, and what does its supply chain look like?” with the scoped claim: Lithium and the batteries built from it are the missing link for electrification: no other element matches lithium's combination of lightness and energy storage, so decarbonising transport and buffering renewable intermittency both run through lithium-ion chemistry."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Lithium's unmatched electrochemistry”, evidence move “Gigafactories and the learning curve”, implication move “The substitutability criterion and the cobalt boundary” reconstruct the inference using material-world-unit-031 (16. White Gold), material-world-unit-032 (17. Jelly Rolls), material-world-unit-033 (18. Unmanufacturing); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-031 (16. White Gold), material-world-unit-032 (17. Jelly Rolls), material-world-unit-033 (18. Unmanufacturing). Its concrete anchor—“Source anchor 1: Chapter 16”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Lithium is the missing link, not the only link: the cathode active materials, graphite anodes and gigafactory capacity are equally concentrated (mostly in China), and even future chemistries (solid-state, lithium-air) still rely on lithium."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because both transport electrification and renewable-intensity buffering run through lithium, the race to secure it (and the cathode materials and refining capacity that go with it) is structurally shaping a new set of 'electrostates' - Chile, Argentina, Australia and above all China - whose whims will matter as the petrostates' once did."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Lithium and Battery Chemistry as prerequisite, Battery Gigafactories Turn Clever Chemistry into Mass Affordability as elaboration. In particular, The thread depends on lithium's unmatched electrochemistry as its material premise."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW08",
+      "name": "The Race to Control Materials Shapes Geopolitics",
+      "path": "threads/The Race to Control Materials Shapes Geopolitics.md",
+      "note_sha256": "48ffb095d13f11852fae7518dd7d885a8a74f6c3d4e0dfa368ea2dc996ca1aa4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How has the geography of the six materials shaped political history, and why is that geography re-emerging as a strategic concern?” with the scoped claim: The struggle to control these six materials has shaped geopolitical history - empire, colonisation and war - and is again becoming a central concern of states as they realise that post-Cold-War just-in-time supply chains concealed a dependence they can no longer take for granted."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Concentration creates dependency”, evidence move “Geology defeats policy at the Pilbara”, evidence move “Provenance opacity in copper and cobalt”, implication move “The lithium triangle and the electrostate future” reconstruct the inference using material-world-unit-007 (Introduction), material-world-unit-020 (9. The Last Blast), material-world-unit-023 (11. The Hole), material-world-unit-033 (18. Unmanufacturing); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-007 (Introduction), material-world-unit-020 (9. The Last Blast), material-world-unit-023 (11. The Hole), material-world-unit-033 (18. Unmanufacturing). Its concrete anchor—“Source anchor 1: Introduction”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Re-shoring the entire supply chain is impossible: no single country possesses the hundreds of specialist firms (ARM, ASML, Zeiss, Shin-Etsu, CATL) a modern material chain requires, so the geopolitics is about diversifying dependencies, not eliminating them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: The re-emergence of material geopolitics means the era of taking supply chains for granted is over: where something is mined and made is, once again, everything, and the maps Conway draws of these chains may become as consequential as GDP."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Supply Chain Concentration and Geopolitics as prerequisite, The Resource Curse Correlates Geology with Poverty as elaboration, The Substitutability Criterion Separates the Six from Critical Minerals as elaboration, Container Shipping Is the Artery of the Material World as elaboration. In particular, The thread depends on the concentration-and-dependency concept as its analytical frame."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW09",
+      "name": "Concrete Is the Overlooked Foundation of the Built World",
+      "path": "threads/Concrete Is the Overlooked Foundation of the Built World.md",
+      "note_sha256": "df49e9d715095e3fd727141351238f02da6a9e38d2ff1d44eeea10f13933cf08",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How did a mixture of sand, aggregate and cement become 80 per cent of construction material, and why is it both overlooked and carbon-intensive?” with the scoped claim: Concrete is the overlooked foundation of the built world: a mixture of sand, aggregate and calcium-silicate-hydrate cement that is pourable as liquid stone, accounts for 80 per cent of construction material, and is both the most underrated material and one of the largest single sources of carbon emissions (7-8 per cent of the."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Liquid stone and the magic of cement”, evidence move “Edison's rotary kiln and mass production” reconstruct the inference using material-world-unit-010 (2. Built upon Sand); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-010 (2. Built upon Sand). Its concrete anchor—“Source anchor 1: Chapter 2”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Concrete's chemical carbon emissions (from calcining limestone) are far harder to eliminate than its fuel emissions, which is why the industry's hopes rest on carbon capture and storage and on alkali-activated cements whose long-term durability is still unproven."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because concrete is cheap, pourable and ubiquitous, it is overused as well as used, and its carbon intensity makes the search for a green concrete one of the largest single levers in decarbonising the built world."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Glass and Concrete Manufacturing as prerequisite. In particular, The thread depends on the manufacturing concept that defines concrete's chemistry and mass production."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW10",
+      "name": "The Silicon Supply Chain Is the Longest Journey in Manufacturing",
+      "path": "threads/The Silicon Supply Chain Is the Longest Journey in Manufacturing.md",
+      "note_sha256": "6f6bb8dc25be281e0e9026ba7e8fb7a4f15f65ced70eec7490225e9910508036",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What does the journey from a Galician quartz quarry to a Taiwanese fab reveal about hidden material dependence?” with the scoped claim: The silicon supply chain is the longest journey in manufacturing: turning a fist-sized quartz lump into a fingernail-sized processor requires smelting, distilling to ten-nines polysilicon, pulling a perfect crystal, and etching sub-virus transistors with extreme-ultraviolet light - a multi-continent, multi-company chain of."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Quartz to metallurgical silicon”, mechanism move “The Siemens process and Czochralski pulling” reconstruct the inference using material-world-unit-011 (3. The Longest Journey); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-011 (3. The Longest Journey). Its concrete anchor—“Source anchor 1: Chapter 3”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: China dominates solar-grade (8-9 nines) polysilicon and lower-value chip manufacture, but has not yet cracked semiconductor-grade (10 nines) polysilicon, leading-edge Czochralski wafers, or ASML's EUV lithography - so the chain is stratified by purity and concentration, not monolithic."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because no single country possesses all the specialist firms in this chain, political talk of semiconductor sovereignty is largely empty: even an invasion of Taiwan would not give China the design IP (ARM, in Cambridge) or the equipment (ASML, in the Netherlands) the fabs need."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Silicon and Semiconductor Manufacturing as prerequisite. In particular, The thread depends on the manufacturing concept that defines the chain's stages and purity requirements."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW11",
+      "name": "The Technology War Over Sand Is Centuries Old",
+      "path": "threads/The Technology War Over Sand Is Centuries Old.md",
+      "note_sha256": "db418efcae9115b41860e2f6cc421e5cdc5c0e7b6a5bf491fd398677ee35ca61",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Is the technology war over silicon chips a new phenomenon, or the latest phase of a much older struggle?” with the scoped claim: The technology war over sand is centuries old: today's semiconductor export controls are merely the latest episode in a long struggle to control sand-derived technologies, from the death-threats keeping Murano's glassmakers on their island to Prussian industrial strategy for Schott and Zeiss."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Glass as the original strategic technology”, evidence move “The chip war and China's lag” reconstruct the inference using material-world-unit-009 (1. Homo Faber), material-world-unit-011 (3. The Longest Journey); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-009 (1. Homo Faber), material-world-unit-011 (3. The Longest Journey). Its concrete anchor—“Source anchor 1: Chapter 1”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The pattern recurs but the stakes escalate: a glass shortage cost Britain binoculars in 1915, but losing access to Spruce Pine quartz or TSMC fabs would end global semiconductor and solar production within months, so the modern phase is structurally more concentrated than the historical ones."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Seeing the chip war as the latest phase of an old struggle reframes semiconductor export controls not as a novel economic weapon but as the continuation of a centuries-old pattern of states trying to control sand-derived strategic advantage."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Glass Was the Original Strategic Technology as elaboration. In particular, The historical origin case is decoded by the glass-strategic-technology leaf thread."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW28",
+      "name": "Glass Was the Original Strategic Technology",
+      "path": "threads/Glass Was the Original Strategic Technology.md",
+      "note_sha256": "e1d16ab36011a43437b8f97cc8750b68a31a72d266c164ffa154560062d3a88c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Conway treat glass, not the steam engine, as a foundational general-purpose technology, and what does its history reveal about strategic materials?” with the scoped claim: Glass was the original strategic technology: a foundational general-purpose technology (like the wheel or the steam engine) whose control shifted with economic power - from Egypt and Rome to thirteenth-century Murano, sixteenth-century Holland, eighteenth-century Britain and France, and 1914 Germany - and which enabled lenses,."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Glass as a general-purpose technology”, evidence move “The 1915 glass famine” reconstruct the inference using material-world-unit-009 (1. Homo Faber); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-009 (1. Homo Faber). Its concrete anchor—“Source anchor 1: Chapter 1”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Glass's civilizational role is a hypothesis (Macfarlane and Martin's), not a settled consensus, and regions like China and the Middle East that abandoned glassmaking did not necessarily languish for that reason alone - but the correlation between glassmaking centres and economic ascendancy is striking across millennia."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Treating glass as strategic reframes the modern semiconductor and borosilicate-vial dependencies as the latest phase of a very old pattern, and explains why states keep trying to control sand-derived technologies."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Glass and Concrete Manufacturing as prerequisite. In particular, The leaf depends on the manufacturing concept that defines glass's properties and historical uses."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW12",
+      "name": "Salt Routes and Currency Shaped Settlement",
+      "path": "threads/Salt Routes and Currency Shaped Settlement.md",
+      "note_sha256": "27833d47bc8c6b545e133862395372f3e9bc4a181ef6a088ec3c4e7f236a1054",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How did a biological necessity shape the geography of settlement and the architecture of state power?” with the scoped claim: Salt routes and currency shaped settlement: because salt preserved food and was a biological necessity, it became a currency, a taxable commodity and a tool of state power that shaped settlement patterns (the Roman Via Salaria, the medieval salt roads, the Venetian Camera Salis), financed states (China's 2,000-year salt."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Salt and the origins of trade”, evidence move “The gabelle, the monopoly and the salt march” reconstruct the inference using material-world-unit-013 (4. Salt Routes); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-013 (4. Salt Routes), material-world-unit-014 (5. Salt of the Earth). Its concrete anchors—“Source anchor 1: Chapter 4”, “Source anchor 2: Chapter 5”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Salt's fiscal power depended on its indispensability as a preservative, which refrigeration has now eroded - so the historical pattern is real but historically bounded, and salt's modern strategic role is chemical rather than fiscal."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because salt routes shaped settlement, today's chemical and pharmaceutical industries still cluster along them (Cheshire, Teesside, Michigan), which is why understanding salt's history illuminates the modern economic geography of chemistry."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Salt Was Weaponised Long Before Oil as elaboration. In particular, The military mechanism inside the routes-and-currency story is decoded by the weaponisation leaf thread."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW13",
+      "name": "Haber-Bosch Broke the Natural-Nitrate Limit",
+      "path": "threads/Haber-Bosch Broke the Natural-Nitrate Limit.md",
+      "note_sha256": "534265dc3700a9ca3da8365f472260bbae0948419abfa4a452a4c0428c0fbf01",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How did a synthetic-chemistry breakthrough end dependence on a salt-derived fertiliser and reshape the planet's population?” with the scoped claim: Haber-Bosch broke the natural-nitrate limit: by fixing atmospheric nitrogen into ammonia using heat, pressure and a catalyst, Fritz Haber and Carl Bosch ended dependence on Chilean caliche (a salt-derived fertiliser), enabled the planet's population to grow beyond its Malthusian limits, and now leaves roughly half the nitrogen."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Nitrogen as the limit on growth”, mechanism move “Haber-Bosch and the population explosion” reconstruct the inference using material-world-unit-015 (6. The Fire Drug); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-015 (6. The Fire Drug), material-world-unit-016 (Postscript: Many Salts). Its concrete anchors—“Source anchor 1: Chapter 6”, “Source anchor 2: Postscript”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Haber-Bosch lifted the Malthusian limit but at an environmental cost: roughly half the nitrogen scattered on fields ends up in air and water, fuelling algal blooms and degrading soils, and the process itself is energy-intensive and now runs on natural gas."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because half the planet's food depends on Haber-Bosch fertiliser, the process is both a triumph and a vulnerability: decarbonising it (via green hydrogen) is essential to the energy transition, and any disruption to natural-gas supply (as in 2022) threatens the food system."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Salt as Preservative, Currency, and Chemical Feedstock as prerequisite. In particular, The thread depends on salt's chemical-feedstock role as the baseline Haber-Bosch displaced."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW14",
+      "name": "The Modern Chemical Industry Grew from Salt",
+      "path": "threads/The Modern Chemical Industry Grew from Salt.md",
+      "note_sha256": "f30d0d67918f4415a4e799a54c537ffc3cf754ad6cf8190b0c28e606138a3ba0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How did a preservative substance become the literal foundation of the modern chemical and pharmaceutical industries?” with the scoped claim: The modern chemical industry grew from salt: from Leblanc's 1791 soda-ash process (turning salt into the alkali for glass and soap) to the chloralkali process (electrolysing brine into chlorine and caustic soda) and the Solvay process, the chemical and pharmaceutical industries are literally built atop ancient salt deposits,."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Leblanc and the birth of industrial chemistry”, mechanism move “Chloralkali as the unrecognised keystone” reconstruct the inference using material-world-unit-015 (6. The Fire Drug), material-world-unit-016 (Postscript: Many Salts); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Both reasoning moves are materially misbound: Leblanc is assigned to material-world-unit-015 (Chapter 6), while its industrial-chemistry account is in material-world-unit-014 (Chapter 5); the Runcorn chloralkali details are assigned to material-world-unit-016 (Postscript), although the specific cell-room and 98-percent evidence is also in unit 14. Because unit 14 is absent from source_chapters, the thread’s core mechanism lacks a correct canonical source assignment."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The chemical industry's salt-based foundations are real, but oil and gas have since overtaken salt as the dominant feedstock (via petrochemicals), so the relationship is now one of interlocking inheritances rather than salt primacy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the chemical industry still clusters along salt deposits, the geography of clean water, soap and pharmaceuticals is set by ancient geology - a fact with real implications for industrial strategy and decarbonisation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Salt as Preservative, Currency, and Chemical Feedstock as prerequisite. In particular, The thread depends on the chemical-feedstock role as its material premise."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW29",
+      "name": "Salt Was Weaponised Long Before Oil",
+      "path": "threads/Salt Was Weaponised Long Before Oil.md",
+      "note_sha256": "6e7bcdf23a2a177ca8310bce5f34917d6d4523ec598606e1bd5d76c626f34d9e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “In what sense was salt a weapon of war, and how does that history compare to oil's modern strategic role?” with the scoped claim: Salt was weaponised long before oil: from the British blockade of American saltworks in the War of Independence and the Union's destruction of Confederate saltworks in the Civil War, to the 2,000-year Chinese salt monopoly enforced by a 25,000-strong salt police, salt has been a recurring instrument and target of war, a."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Salt as a military necessity”, implication move “The monopoly as military-fiscal infrastructure” reconstruct the inference using material-world-unit-013 (4. Salt Routes); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-013 (4. Salt Routes). Its concrete anchor—“Source anchor 1: Chapter 4”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Salt's military role was historically bounded by its preservative function, which refrigeration and modern logistics have eroded - so the pattern is historically real but not a live strategic concern in the way oil's chokepoints are."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Seeing salt as a historical strategic material reframes the modern preoccupation with oil and lithium chokepoints as the latest phase of a very old pattern of states fighting over indispensable materials."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Salt as Preservative, Currency, and Chemical Feedstock as prerequisite. In particular, The leaf depends on salt's preservative-currency role as the basis of its military function."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW15",
+      "name": "Iron Smelting Is an Energy-Intensive Fossil-Fuel Process",
+      "path": "threads/Iron Smelting Is an Energy-Intensive Fossil-Fuel Process.md",
+      "note_sha256": "92a6285d63d3ef2acd020f94893c1b00d8bb1dd80df6bf7e3bd871307da48b66",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Conway insist that iron is properly understood as a fossil-fuel product rather than a metal?” with the scoped claim: Iron smelting is an energy-intensive fossil-fuel process: for every tonne of pig iron you need just under a tonne of coal, over a billion tonnes of coal are emptied into the world's roughly one thousand blast furnaces each year, and iron and steel production accounts for 7-8 per cent of global greenhouse gas emissions - so iron."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Coal as reducer and fuel”, evidence move “The charcoal-to-coke transition” reconstruct the inference using material-world-unit-019 (8. Inside the Volcano); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-019 (8. Inside the Volcano), material-world-unit-034 (Conclusion). Its concrete anchors—“Source anchor 1: Chapter 8”, “Source anchor 2: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Iron's fossil-fuel character is contingent, not permanent: direct-reduced iron using hydrogen and electric-arc mini-mills melting scrap both avoid coal, and rich nations are approaching a 'scrap steel age' in which most steel comes from recycling rather than blast furnaces."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because iron smelting is so carbon-intensive, decarbonising steel is one of the largest single levers in climate policy, and the race to develop green steel (hydrogen direct-reduced iron) is a frontier of both climate and industrial strategy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Iron Smelting and the Blast Furnace as prerequisite. In particular, The thread depends on the smelting concept that defines the process and its carbon balance."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW16",
+      "name": "Geology Not Policy Decides Who Mines Iron Ore",
+      "path": "threads/Geology Not Policy Decides Who Mines Iron Ore.md",
+      "note_sha256": "c90ad43af2909d040be9378684209c78afe77271525fea820c207768dbc81f35",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why can China dominate steel production but not iron-ore supply, and what does that reveal about the limits of industrial policy?” with the scoped claim: Geology not policy decides who mines iron ore: the Pilbara's hematite is so unmatched (Australia extracts more than twice as much as Brazil and three times as much as China) that China, despite dominating steel, concrete, batteries and smartphones, remains structurally dependent on Australian iron ore - the paradigmatic case."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The Pilbara's hematite anomaly”, evidence move “The China-Australia asymmetry” reconstruct the inference using material-world-unit-020 (9. The Last Blast); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-020 (9. The Last Blast). Its concrete anchor—“Source anchor 1: Chapter 9”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Geology decides who mines iron ore, but green steel may shift the constraint: hydrogen direct-reduced iron needs higher-grade pellets than the Pilbara's falling-quality hematite, so the geological advantage may move to Brazil's Carajas or Sweden's Kiruna."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because geology defeats policy for iron ore, China's industrial dominance has a structural ceiling, and the Australia-China iron-ore trade is one of the few remaining material dependencies that no amount of Chinese strategic intent can resolve."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Steel as the Universal Metal as prerequisite, Supply Chain Concentration and Geopolitics as prerequisite. In particular, The thread depends on steel's civilizational ubiquity to explain why the iron-ore constraint matters."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW17",
+      "name": "Copper Refining Erases the Metal's Origin",
+      "path": "threads/Copper Refining Erases the Metal's Origin.md",
+      "note_sha256": "f08a3766878f87e78b110d7bd31ff84b8cafef97455de7534c2c18f50c42a828",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Conway say that 'no one is really sure where it came from any more' of the copper near you, and what does that opacity mean?” with the scoped claim: Copper refining erases the metal's origin: because about 80 per cent of copper is refined far from where it is mined (mostly in China) and electrolytic refining blends atoms from all over the world into a single cathode, the resulting wire and plate carry no provenance - the paradigm of how globalised processing hides material."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The journey of Chuquicamata's concentrate”, implication move “The ethical and strategic cost of opacity” reconstruct the inference using material-world-unit-023 (11. The Hole); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-023 (11. The Hole). Its concrete anchor—“Source anchor 1: Chapter 11”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Provenance opacity is a feature of electrolytic refining and globalised smelting, not of copper itself; blockchain 'battery passports' and the Global Battery Alliance are emerging attempts to restore provenance to opaque chains."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because copper's origin is erased, ethical and strategic questions about its supply (DRC cobalt, Chilean water) are hidden from end consumers, which complicates both corporate responsibility and industrial policy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Copper Refining and Provenance Opacity as prerequisite. In particular, The thread depends on the refining-and-opacity concept as its analytical frame."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW18",
+      "name": "The Deep Seabed Is the Next Mineral Frontier",
+      "path": "threads/The Deep Seabed Is the Next Mineral Frontier.md",
+      "note_sha256": "db022c75999d6ded86f2948cd2ec923333e5e8e6f680fb09025732b33e329d68",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “As terrestrial copper grades fall and demand soars, where is the next mining frontier, and at what cost?” with the scoped claim: The deep seabed is the next mineral frontier: polymetallic nodules (in the Clarion-Clipperton Zone) and seafloor massive sulphides (along mid-ocean ridges) offer copper, cobalt and nickel in grades unobtainable on land, opening a contested new mining frontier governed by the International Seabed Authority and resisted by."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Polymetallic nodules and the Clarion-Clipperton Zone”, objection move “The moratorium counterpressure” reconstruct the inference using material-world-unit-024 (12. The Deep); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-024 (12. The Deep). Its concrete anchor—“Source anchor 1: Chapter 12”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The deep seabed's copper grades are real but the ecosystem is barely understood, and the comparison to Project SLOOP (1960s nuclear mining, abandoned when heap leaching arrived) suggests that the most exciting frontier may be overtaken by prosaic advances like Jetti's chalcopyrite-extraction technology."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: If the deep-sea frontier is closed by moratorium, the copper for the energy transition must come from expanded terrestrial mining whose political acceptance is also fraying - so the material constraint on decarbonisation is as much political as geological."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Supply Chain Concentration and Geopolitics as prerequisite. In particular, The thread is an instance of the concentration-and-frontier pattern."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW19",
+      "name": "The Refinery Turns Crude Into the Modern Economy",
+      "path": "threads/The Refinery Turns Crude Into the Modern Economy.md",
+      "note_sha256": "1461e36e45ccf202a86426c871cf9f1741615846a24235bf19a3df96b5cadbb1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What happens inside an oil refinery, and why does that chemistry matter to the modern economy?” with the scoped claim: The refinery turns crude into the modern economy: distillation columns separate crude into fractions by boiling point (gases, petrol, diesel, kerosene, lubricants, asphalt) and catalytic crackers and reformers break large molecules into smaller ones and re-form small ones into larger ones, sometimes yielding more than a barrel."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Fractional distillation and the six fractions”, evidence move “Cracking, reforming and the 100-octane edge” reconstruct the inference using material-world-unit-027 (14. Pipes); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-027 (14. Pipes), material-world-unit-026 (13. The Elephant). Its concrete anchors—“Source anchor 1: Chapter 13”, “Source anchor 2: Chapter 14”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Refining is sophisticated but increasingly unfashionable: even oil majors are selling refineries as electric cars rise, and some (like Wesseling) are being repurposed for green hydrogen and biofuels - so the refinery's role may shrink faster than oil's overall role."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because refining determines which crudes are usable and which products are possible, the geography of refining capacity (and its shift toward China and away from Europe) is a strategic variable in its own right, not just a downstream consequence of oil production."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Oil Refinery and Cracking as prerequisite, Saudi Arabia's Oil Cost Advantage Is Structural as elaboration. In particular, The thread depends on the refinery concept that defines the process."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW20",
+      "name": "Petrochemicals Are the Hidden Fossil-Fuel Fabric of Everyday Life",
+      "path": "threads/Petrochemicals Are the Hidden Fossil-Fuel Fabric of Everyday Life.md",
+      "note_sha256": "6f032bc76b0ac0c21bb39660a29c0713384de5f519e9dd6f53976be79494630a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “In what sense is a tomato a fossil-fuel product, and what does that reveal about the hidden chemistry of everyday life?” with the scoped claim: Petrochemicals are the hidden fossil-fuel fabric of everyday life: the roughly 10 per cent refining by-product - plastics, fertilisers, pharmaceuticals, packaging - is the invisible substrate of everyday consumption, demonstrable in the greenhouse tomato whose chlorophyll is built from natural gas and Haber-Bosch fertiliser."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The tomato as fossil-fuel product”, evidence move “Polyethylene from ICI's Northwich lab” reconstruct the inference using material-world-unit-028 (15. The Everything Thing); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-028 (15. The Everything Thing). Its concrete anchor—“Source anchor 1: Chapter 15”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Petrochemicals are a minority fraction of hydrocarbon volume but a disproportionate part of everyday life, and they are far harder to substitute than oil-as-fuel, because no comparable feedstock combines carbon, hydrogen and energy density so cheaply."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because petrochemicals are hard to substitute, even a fully renewable electricity system will still need hydrocarbons as chemical building blocks (graphite anodes, plastics, fertiliser), so the oil age does not end so much as transform from burning to building."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Petrochemicals as prerequisite. In particular, The thread depends on the petrochemicals concept as its material premise."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW21",
+      "name": "Oil Infrastructure Concentrates Power at Vulnerable Chokepoints",
+      "path": "threads/Oil Infrastructure Concentrates Power at Vulnerable Chokepoints.md",
+      "note_sha256": "6535d05e3e11f547717b1b54f7b5813d7f461f6826d4855ab9a62528a9ae4694",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does the physical infrastructure of oil export concentrate geopolitical power, and where are its most vulnerable points?” with the scoped claim: Oil infrastructure concentrates power at vulnerable chokepoints: the arterial flow of oil from Ghawar through Ras Tanura (the world's biggest export facility) and the Strait of Hormuz, alongside Qatar's Ras Laffan and the North Field, concentrates global energy power at a few militarily vulnerable nodes within range of Iranian."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Ras Tanura and the Strait of Hormuz”, evidence move “Ras Laffan and the North Field” reconstruct the inference using material-world-unit-029 (Postscript: Peak Oil); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-029 (Postscript: Peak Oil). Its concrete anchor—“Source anchor 1: Postscript”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: US fracking has reduced Western dependence on Gulf oil in volume terms, but the Gulf remains the central bank of the global oil market (the producer of last resort), so the chokepoints retain their strategic weight even as their share of Western imports falls."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the oil artery is concentrated and vulnerable, the geopolitics of the Gulf remains a permanent strategic concern, and the 2022 Russian invasion of Ukraine showed how quickly energy chokepoints can translate into cost-of-living crises when threatened."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Supply Chain Concentration and Geopolitics as prerequisite. In particular, The thread is an instance of the concentration-and-vulnerability pattern."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW30",
+      "name": "Saudi Arabia's Oil Cost Advantage Is Structural",
+      "path": "threads/Saudi Arabia's Oil Cost Advantage Is Structural.md",
+      "note_sha256": "0710cc2a6ba46c2cec4879d623db9d78f8ec2179e36cdc2ed2bab44b5c519942",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Saudi Arabia remain the central bank of oil even after US fracking overtook it in volume?” with the scoped claim: Saudi Arabia's oil cost advantage is structural: its onshore crude (Arabian Light) is less viscous and lower in sulphur (sweeter) than heavy, sour competitors, so it needs far less work and expense to pump and refine - a geological advantage that persists even though US fracking now produces more volume."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Sweet-and-sour economics”, evidence move “Ghawar's geological endowment” reconstruct the inference using material-world-unit-027 (14. Pipes), material-world-unit-026 (13. The Elephant); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-027 (14. Pipes), material-world-unit-026 (13. The Elephant). Its concrete anchors—“Source anchor 1: Chapter 13”, “Source anchor 2: Chapter 14”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Saudi's cost advantage is structural but not eternal: Ghawar's daily output has fallen (to 3.8 million barrels a day from an assumed 5 million), and the energy return on investment of oil overall has fallen from 100:1 in early exploration to perhaps 5:1 today."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because Saudi's advantage is geological, no volume of US fracking will dethrone it as the producer of last resort, which is why presidents from Nixon to Biden have continued the ritual pilgrimage to Jeddah despite campaign promises to shun the kingdom."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Oil Refinery and Cracking as prerequisite. In particular, The leaf depends on the refining concept to explain why crude quality translates into cost."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW22",
+      "name": "Battery Gigafactories Turn Clever Chemistry into Mass Affordability",
+      "path": "threads/Battery Gigafactories Turn Clever Chemistry into Mass Affordability.md",
+      "note_sha256": "63342d5a9f4b943d55fc61e1212f49536b6f354429beb1e353a6b8b60057aa3c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “How does clever lithium-ion chemistry become affordable enough to electrify transport at scale?” with the scoped claim: Battery gigafactories turn clever chemistry into mass affordability: vast plants like Tesla and Panasonic's Gigafactory Nevada turn out billions of jelly-roll cells a year, and Wright's law has driven battery costs down 97 per cent from 1991 to 2018 - the manufacturing-scale revolution that makes electric vehicles affordable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The jelly roll and reel-to-reel manufacturing”, evidence move “Wright's law and the 97 per cent cost decline” reconstruct the inference using material-world-unit-032 (17. Jelly Rolls); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-032 (17. Jelly Rolls), material-world-unit-034 (Conclusion). Its concrete anchors—“Source anchor 1: Chapter 17”, “Source anchor 2: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Wright's law is powerful but not automatic: it requires sustained production growth and material supply, and the 2022 battery-cost reversal shows it can stall - which is why Conway pairs the gigafactory optimism with supply-chain anxiety."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because gigafactories concentrate the cost-decline gains inside a Chinese-dominated supply chain, Western attempts to re-shore battery production face a structural ceiling, and the energy transition's pace depends on material supply as much as on factory capacity."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Learning Curve (Wright's Law) as prerequisite. In particular, The thread depends on the learning curve as the cost-decline mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW23",
+      "name": "The Resource Curse Correlates Geology with Poverty",
+      "path": "threads/The Resource Curse Correlates Geology with Poverty.md",
+      "note_sha256": "068aca9322ffc02fad0dcb497bfdcfe1446bfa64e4ba7350c2185ca80c63dbc3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does geological abundance so often correlate with poverty and conflict, and does the pattern still hold for today's critical minerals?” with the scoped claim: The resource curse correlates geology with poverty: mineral-rich countries tend to be poorer, more unequal and more conflict-prone than their resource-poor neighbours, because mineral rents sever the state's accountability to its citizens (it need not tax them), fund oversized militaries, and concentrate wealth - a pattern."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The curse mechanism”, evidence move “Cobalt, copper and the lithium triangle” reconstruct the inference using material-world-unit-007 (Introduction), material-world-unit-033 (18. Unmanufacturing); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Chapter 18 lithium-age evidence in material-world-unit-033 is source-specific, but the resource-curse mechanism and its sole concrete anchor are assigned to material-world-unit-007 (Introduction), where the stated tax-accountability, military, clientelism, and poverty mechanism is not developed. Unit 7 is also absent from source_chapters, so the note has partial rather than complete grounding."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The resource curse is a statistical tendency, not an iron law: institutions and policy (Norway, Botswana) can break the pattern, which is why Conway pairs the curse with questions of governance rather than treating geological abundance as deterministic immiseration."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the resource curse can afflict any concentrated extractable rent, the race for critical minerals risks reproducing the petrostate pathologies of the oil age in a new set of electrostates, unless governance and provenance transparency are built in from the start."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Resource Curse as prerequisite, The Belgian Congo Is the Paradigmatic Resource-Curse Case as elaboration. In particular, The thread depends on the resource-curse concept as its analytical frame."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW24",
+      "name": "The Substitutability Criterion Separates the Six from Critical Minerals",
+      "path": "threads/The Substitutability Criterion Separates the Six from Critical Minerals.md",
+      "note_sha256": "6a83b876b267308627479d82539d6b4c81d5e82b0d54f872849124ad782a1632",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “On what principled basis does Conway separate the six materials from the many other critical minerals?” with the scoped claim: The substitutability criterion separates the six from critical minerals: a material belongs to the six only if there is no ideal substitute for it, which admits sand, salt, iron, copper, oil and lithium while excluding cobalt, rare earths and boron - all important, but all with workable substitutes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The criterion stated”, evidence move “Cobalt as the boundary case” reconstruct the inference using material-world-unit-007 (Introduction), material-world-unit-033 (18. Unmanufacturing); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-007 (Introduction), material-world-unit-033 (18. Unmanufacturing). Its concrete anchors—“Source anchor 1: Introduction”, “Source anchor 2: Chapter 18”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The substitutability criterion, not the list of six, is primary: Conway notes that nanomaterials may eventually replace some of the six (graphene for copper, carbon nanotubes for steel), so the list is contingent on current technology."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Applying the criterion rigorously disciplines both alarmism and complacency: it explains why a cobalt shortage is concerning but not civilizational, while a copper or lithium shortage would be, which sharpens industrial and climate policy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Six Materials as prerequisite. In particular, The thread is the rule that defines the six materials concept."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW31",
+      "name": "The Belgian Congo Is the Paradigmatic Resource-Curse Case",
+      "path": "threads/The Belgian Congo Is the Paradigmatic Resource-Curse Case.md",
+      "note_sha256": "e3f15e50719fa5b6fe8523f19b0225d6a26ba70585a969193477dea228d6cfcd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What single historical case best illustrates the resource curse, and how does its legacy persist into the renewable age?” with the scoped claim: The Belgian Congo is the paradigmatic resource-curse case: under Leopold II and the Union Miniere du Haut-Katanga, the colony extracted colossal mineral wealth (copper, cobalt, uranium - including the Hiroshima bomb's) while leaving Congo among the world's poorest and most conflict-prone nations, and its successor Umicore now."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Union Miniere and the architecture of extraction”, implication move “Umicore and the curse's renewable-age extension” reconstruct the inference using material-world-unit-033 (18. Unmanufacturing); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-033 (18. Unmanufacturing). Its concrete anchor—“Source anchor 1: Chapter 18”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The Belgian Congo is an extreme case (a personal royal fiefdom rather than a normal colony), so it illustrates the resource-curse mechanism at its most vivid rather than providing a statistically typical instance of it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because Umicore (Union Miniere's successor) now makes battery cathode materials and recycles old batteries at Hoboken, the resource-curse logic of Congolese extraction is extended into the renewable age, making provenance and ethical sourcing urgent questions for the energy transition."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Resource Curse as prerequisite. In particular, The leaf is the founding instance of the resource-curse concept."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW33",
+      "name": "Container Shipping Is the Artery of the Material World",
+      "path": "threads/Container Shipping Is the Artery of the Material World.md",
+      "note_sha256": "b24522a113f9642cc358c9fddee299c70511053e086e220c293bceb3f5c6cdaf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What is the logistics infrastructure that connects the concentrated nodes of the Material World, and how fragile is it?” with the scoped claim: Container shipping is the artery of the Material World: a single modern container ship carries more freight than the entire sixteenth-century English merchant fleet, and the arterial flows it enables (iron ore from Australia to China, copper and lithium from Chile to China and back, oil from Ghawar through Ras Tanura) are what."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The arterial flow and its scale”, objection move “The fragility of the artery” reconstruct the inference using material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-034 (Conclusion), material-world-unit-007 (Introduction). Its concrete anchors—“Source anchor 1: Introduction”, “Source anchor 2: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Container shipping's efficiency is what enables globalised concentration, but the same efficiency means just-in-time chains carry little buffer stock, so the artery's fragility is the flipside of its efficiency."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the artery is both enabling and fragile, the post-Cold-War assumption that materials will always flow is the dangerous oversight Conway most wants to correct, and rebuilding strategic stockpiles is a live policy question."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Supply Chain Concentration and Geopolitics as prerequisite. In particular, The thread is the logistics infrastructure of the concentration-and-dependency pattern."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW25",
+      "name": "Wright's Law Drives the Long-Run Cost Decline of Materials",
+      "path": "threads/Wright's Law Drives the Long-Run Cost Decline of Materials.md",
+      "note_sha256": "b36f893b9755e454a178d1a97867071d52444106768ae746465ccc4d6f0e9080",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What single empirical regularity explains why materials and products get cheaper over time, and what are its limits?” with the scoped claim: Wright's law drives the long-run cost decline of materials: every doubling of cumulative production cuts a product's cost by a constant fraction (Wright observed roughly 15 per cent), which is the mechanism behind the cheapening of glass, steel, plastic, silicon chips, solar panels and lithium-ion batteries - and Conway's chief."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “Wright's aeronautical observation and the cost-decline mechanism”, evidence move “The 97 per cent battery cost decline and its 2022 stall” reconstruct the inference using material-world-unit-032 (17. Jelly Rolls); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The battery-cost evidence is correctly grounded in material-world-unit-032 (Chapter 17) and the capstone anchor in material-world-unit-034, but the Theodore Wright, Model T, and 15-percent premise is assigned to Chapter 17. That historical formulation occurs in the Conclusion, so one of the two reasoning moves is misbound despite otherwise strong evidence."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Wright's law is an empirical regularity, not a physical law: it requires sustained production growth and material supply, and ore grades fall as the easy deposits are mined, fighting the curve with rising physical difficulty - so the curve is not guaranteed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because Wright's law is the engine of cost decline but can stall on material supply, the pace of the energy transition depends on keeping material chains flowing as much as on scaling factories - a policy implication often missed by techno-optimists."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Learning Curve (Wright's Law) as prerequisite. In particular, The thread depends on the learning-curve concept as its analytical engine."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW26",
+      "name": "The Renewable Transition Reverses the Energy-Density Ladder",
+      "path": "threads/The Renewable Transition Reverses the Energy-Density Ladder.md",
+      "note_sha256": "3cfd5d63ee2b2068ac522be4a0bd86f2a501af590319b6129d2a3b7ddc36a7a7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “In what structural sense is the renewable energy transition unlike every previous energy transition in human history?” with the scoped claim: The renewable transition reverses the energy-density ladder for the first time: previous transitions (wood to coal to oil to gas) moved to denser, cheaper fuels with a clear cost incentive, whereas the shift to renewables moves to less dense sources with no cost incentive, even as populous nations industrialise - which is why."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The density ladder and its historical climb”, implication move “The reversal and its material consequence”, evidence move “The fossil-fuel share that will not move” reconstruct the inference using material-world-unit-029 (Postscript: Peak Oil), material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-029 (Postscript: Peak Oil), material-world-unit-034 (Conclusion). Its concrete anchors—“Source anchor 1: Postscript”, “Source anchor 2: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The reversal is real for energy density, but renewable electricity itself is now cheaper per megawatt hour than new coal or gas in many regions (thanks to Wright's law on solar and wind), so the missing incentive is density rather than cost - a partial but important counterpoint."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the transition is structurally unlike its predecessors, neither market incentives nor historical analogy will deliver it automatically; it requires deliberate policy, unprecedented material extraction, and acceptance of near-term economic sacrifice for benefits that may not arrive until 2080."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Energy Transitions as prerequisite, Wright's Law Drives the Long-Run Cost Decline of Materials as qualification, Decarbonisation Is Materially Intensive Not Dematerialising as elaboration, Three Risks Threaten the Energy Transition as elaboration, A Nanomaterial Frontier May Eventually Replace the Six Materials as elaboration. In particular, The thread depends on the energy-transitions framework to define the density ladder and its reversal."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW27",
+      "name": "Decarbonisation Is Materially Intensive Not Dematerialising",
+      "path": "threads/Decarbonisation Is Materially Intensive Not Dematerialising.md",
+      "note_sha256": "58ff708d8263bd687c9d6731b9cc7135f6f01496355de1fdaecf81a1c3cc2172",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Why does Conway say that decarbonisation will require mining more materials, not fewer, in the coming decades?” with the scoped claim: Decarbonisation is materially intensive not dematerialising: replacing a 100-megawatt gas turbine with wind power requires nearly 30,000 tonnes of iron, almost 50,000 tonnes of concrete, 900 tonnes of plastics and fibreglass and 540 tonnes of copper (or three times that offshore), versus 300 tonnes of iron and 2,000 tonnes of."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The material bill of a wind turbine”, implication move “Copper and lithium as the binding constraints” reconstruct the inference using material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-034 (Conclusion), material-world-unit-007 (Introduction). Its concrete anchors—“Source anchor 1: Introduction”, “Source anchor 2: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The material intensity is real but partially offset by the fact that renewable materials are built with rather than burned: the carbon is embedded in turbines and panels rather than released, and the materials can in principle be recycled at end of life."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because decarbonisation is materially intensive, the political resistance to new copper and lithium mines (in Chile, Peru, Europe) becomes a binding constraint on climate policy itself, which is why Conway treats material supply as the transition's binding constraint, not a secondary concern."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Energy Transitions as prerequisite, Green Hydrogen Exposes the Scale Problem of Decarbonisation as elaboration. In particular, The thread depends on the energy-transitions framework to define the density-multiplying consequence."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW34",
+      "name": "Green Hydrogen Exposes the Scale Problem of Decarbonisation",
+      "path": "threads/Green Hydrogen Exposes the Scale Problem of Decarbonisation.md",
+      "note_sha256": "34da87cce9ca23bc953582bab8327d94df367000538e21efc6ec032e18e06a44",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What does green hydrogen reveal about the true scale of the decarbonisation challenge?” with the scoped claim: Green hydrogen exposes the scale problem of decarbonisation: hydrogen is essential to decarbonising fertiliser (Haber-Bosch), green steel (direct-reduced iron) and refining, but producing it by electrolysis is so inefficient that feeding just one medium-sized fertiliser plant (Billingham) with green hydrogen would consume the."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The Billingham-Hornsea One calculation”, implication move “Electricity is the easy bit” reconstruct the inference using material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-034 (Conclusion). Its concrete anchor—“Source anchor 1: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: Green hydrogen's inefficiency is real but may improve with scale and electrolysser cost decline (a Wright's-law hope), and not all industrial heat needs hydrogen - some can be electrified directly, which would reduce the scale burden."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because green hydrogen exposes the scale problem, the easy optimism about renewable electricity is misplaced: electricity is the easy bit, and the hard bit (industrial process heat, fertiliser, steel, refining) will require an order of magnitude more clean power than most models assume."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Energy Transitions as prerequisite. In particular, The leaf depends on the energy-transitions framework to define the scale problem."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW32",
+      "name": "Three Risks Threaten the Energy Transition",
+      "path": "threads/Three Risks Threaten the Energy Transition.md",
+      "note_sha256": "a6d88e27e6c2c5705bfb40c0a55eac31b0045e375679a06fa331e53f1bbc166a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “What could derail the renewable energy transition, even if the technology works?” with the scoped claim: Three risks threaten the energy transition: first, public despair and backlash at the near-term economic sacrifice (weaker incomes now) for benefits that may not arrive until 2080; second, political resistance and public apathy blocking the mines, wind farms and infrastructure the transition needs; and third, the disintegration."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The breakeven-year problem”, objection move “Political resistance and the mining talent gap” reconstruct the inference using material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-034 (Conclusion). Its concrete anchor—“Source anchor 1: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The risks are serious but not a forecast of failure: Conway pairs them with the Wright's-law optimism that has repeatedly defeated Malthusian predictions before, and notes that AI-accelerated materials science could shorten the timeline."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the transition faces these risks, success depends on political durability and material-supply policy as much as on technology, which is why Conway frames the material-world maps he draws as potentially as consequential as GDP."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify Energy Transitions as prerequisite. In particular, The thread depends on the energy-transitions framework to define what is at risk."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "MW35",
+      "name": "A Nanomaterial Frontier May Eventually Replace the Six Materials",
+      "path": "threads/A Nanomaterial Frontier May Eventually Replace the Six Materials.md",
+      "note_sha256": "873f74a85eebcb1456cfb1854caa784f87909666dc9d7daf180ef9e3380f863d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers “Is there any technological horizon that could eventually loosen civilization's dependence on the six materials?” with the scoped claim: A nanomaterial frontier may eventually replace the six materials: just as twentieth-century plastics allowed chemists to design entirely new materials and break free of reliance on molecular substances dug from the ground, twenty-first-century chemists may engineer graphene, carbon nanotubes and other nanomaterials (more."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Its ordered premise move “The plastics precedent”, implication move “The criterion stays primary” reconstruct the inference using material-world-unit-034 (Conclusion); the moves add mechanism, evidence, objection, or implication rather than repeating the title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note grounds its reasoning in material-world-unit-034 (Conclusion). Its concrete anchor—“Source anchor 1: Conclusion”—state what the cited case establishes for this claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and claim-specific: The nanomaterial frontier is prospective, not operational, and the substitutability criterion implies that until such materials are proven and mass-produced, the six remain civilizational substrates - so this is a hopeful caveat, not a current substitution."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a concrete implication rather than generic importance: Because the nanomaterial frontier could eventually loosen dependence on the six, the substitutability criterion (not the list of six) is the primary analytical tool, and continued materials research is itself a form of climate and industrial policy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connections identify The Six Materials as prerequisite. In particular, The thread depends on the six-materials concept and its substitutability criterion to define what might be replaced."
+        }
+      ]
+    }
+  ]
+}
+

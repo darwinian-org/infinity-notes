@@ -1,0 +1,2324 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-soros-lectures",
+  "generated_at": "2026-08-20T21:20:31.753Z",
+  "section_records_sha256": "018cfbd5dc42f9a298680f89df539a4a841875292130f9c07164c90530e6a5c6",
+  "score_summary": {
+    "concepts": {
+      "total": 22,
+      "score2": 12,
+      "below2": 10
+    },
+    "threads": {
+      "total": 34,
+      "score2": 28,
+      "below2": 6
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "agency-problem",
+      "path": "concepts/Agency Problem.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The visible source-unit-6 example is a reusable placeholder, so the note does not decode its declared Lecture Two grounding.",
+      "suggested_repair": "Replace the placeholder with the Lecture Two INET governance case: Soros identifies the conflict between being reflexivity’s protagonist and INET’s sponsor, creates a Chinese wall, declines governance, and instructs the jury to encourage alternatives."
+    },
+    {
+      "kind": "concept",
+      "id": "critical-mode",
+      "path": "concepts/Critical Mode.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Two of four declared source chapters are represented only by reusable “grounded in the source material” placeholders.",
+      "suggested_repair": "Replace the unit-8 placeholder with Lecture Four’s trial-and-error test of competing public-interest claims, and the unit-9 placeholder with the corrigible scenario method or G20 peer-review/new-Bretton-Woods mechanism."
+    },
+    {
+      "kind": "concept",
+      "id": "fallibility",
+      "path": "concepts/Fallibility.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note asserts, without explaining, how fallibility is materially developed in source units 6 and 9.",
+      "suggested_repair": "Replace the unit-6 placeholder with authorities and markets acting on imperfect understanding during the crisis, and the unit-9 placeholder with the lecture’s claim that reflexive misunderstandings make exact prediction impossible while only relative shifts are more predictable."
+    },
+    {
+      "kind": "concept",
+      "id": "market-values",
+      "path": "concepts/Market Values.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The source-unit-6 binding is not decoded and may be an overbroad source assignment.",
+      "suggested_repair": "Either remove source chapter 6 if it is not material, or replace the placeholder with a specific Lecture Two passage showing how market-fundamentalist belief treated deregulated market outcomes as self-validating."
+    },
+    {
+      "kind": "concept",
+      "id": "moral-values",
+      "path": "concepts/Moral Values.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note does not explain which Lecture Three evidence grounds moral values rather than the neighboring concepts of truth-seeking or individual freedom.",
+      "suggested_repair": "Bind source unit 7 to a specific passage—such as truthfulness as an explicit requirement or individual freedom as an intrinsic value—and explain how that passage supports moral restraint; otherwise remove chapter 7 from the concept binding."
+    },
+    {
+      "kind": "concept",
+      "id": "near-equilibrium",
+      "path": "concepts/Near Equilibrium.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The source-unit-5 recurrence is weakly anchored even though the source supplies a precise negative-feedback relation.",
+      "suggested_repair": "Replace the placeholder with Lecture One’s account of equilibrium as the extreme limiting case of self-correcting negative feedback, and explain how that account supplies the conceptual precursor to Lecture Two’s near-equilibrium regime."
+    },
+    {
+      "kind": "concept",
+      "id": "negative-feedback",
+      "path": "concepts/Negative Feedback.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note presents source unit 9 as direct grounding without identifying a supporting passage, leaving a potentially wrong source assignment.",
+      "suggested_repair": "Identify and explain a concrete Lecture Five corrective mechanism if one is intended, or remove chapter 9 from source_chapter and the Source References rather than retaining the generic assertion."
+    },
+    {
+      "kind": "concept",
+      "id": "open-society",
+      "path": "concepts/Open Society.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Half of the examples are interchangeable placeholders, so the central concept does not decode its book-wide recurrence.",
+      "suggested_repair": "Replace the placeholders with Popper’s occupation-grounded argument in Lecture One, money and agency contaminating open society in Lecture Four, and China’s need for individual freedom and rule of law to join a legitimate order in Lecture Five."
+    },
+    {
+      "kind": "concept",
+      "id": "open-society",
+      "path": "concepts/Open Society.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "A reader cannot tell when a democracy fails to count as an open society, one of the lecture’s main conceptual revisions.",
+      "suggested_repair": "Add a Democracy boundary stating positively that democracy supplies elections and peaceful replacement, while open society additionally requires rule of law, protected freedoms, truth-seeking, and corrigibility; also distinguish it from a closed society imposed by force."
+    },
+    {
+      "kind": "concept",
+      "id": "reflexivity",
+      "path": "concepts/Reflexivity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The central concept’s political and international recurrences are asserted rather than decoded.",
+      "suggested_repair": "Replace unit 7 with the Bush manipulation/backfire case and unit 9 with a specific belief-policy-reality loop in the crisis or international order, explaining how each instantiates two-way causation."
+    },
+    {
+      "kind": "concept",
+      "id": "systemic-risk",
+      "path": "concepts/Systemic Risk.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note does not explain how the center-originated crisis and unequal guarantee capacity instantiate systemic risk internationally.",
+      "suggested_repair": "Replace the placeholder with Lecture Five’s post-Lehman case: center governments guaranteed commercial-bank liabilities while peripheral states could not provide equally credible guarantees, transmitting the crisis to Eastern Europe."
+    },
+    {
+      "kind": "thread",
+      "id": "S33",
+      "path": "threads/Critical Institutions Preserve the Option to Correct.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The third reasoning move is generated filler and a self-link, leaving a major thread with only two actual reasoning steps.",
+      "suggested_repair": "Replace move 3 with a source-grounded inference that compares the corrective mechanisms in market regulation, open-society checks, and multilateral peer review, explaining why each prevents error from becoming insulated."
+    },
+    {
+      "kind": "thread",
+      "id": "S33",
+      "path": "threads/Critical Institutions Preserve the Option to Correct.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "A major synthesis thread has no concrete source anchor and relies on reusable provenance prose.",
+      "suggested_repair": "Anchor the thread in Lecture Five’s G20 peer-review process or proposed new Bretton Woods conference, then explain how revisable shared rules expose and correct institutional error; if the claim remains cross-book, bind and explain the relevant Lecture Two and Three cases too."
+    },
+    {
+      "kind": "thread",
+      "id": "S33",
+      "path": "threads/Critical Institutions Preserve the Option to Correct.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Two links in the reasoning encode false relationships: one points back to the same thread and one routes multilateralism to the wrong concept.",
+      "suggested_repair": "Remove the self-link and change “[[Open Society|multilateral]] cooperation” to a correctly worded Open Society relation plus a separate [[Multilateral Order|multilateral order]] link with an explicit role."
+    },
+    {
+      "kind": "thread",
+      "id": "S19",
+      "path": "threads/Emergency Support and Permanent Reform Have Opposite Timing.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The recovered second phase routes readers to the wrong regime concept.",
+      "suggested_repair": "Change “[[Far From Equilibrium|recovered]] phase” to [[Near Equilibrium|near-equilibrium or recovered phase]], or remove the link if the source does not claim full near-equilibrium."
+    },
+    {
+      "kind": "thread",
+      "id": "S09",
+      "path": "threads/Feedback Can Correct or Amplify Error.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note does not realize the supporting-role floor of one concrete anchor.",
+      "suggested_repair": "Use Lecture Two’s swimming-pool waves versus tidal waves as the concrete negative/positive-feedback contrast and add chapter 6 to the binding, or use a specific Lecture One example and explain which response corrects or amplifies the initiating error."
+    },
+    {
+      "kind": "thread",
+      "id": "S11",
+      "path": "threads/Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "A key concept link directly inverts near and far equilibrium.",
+      "suggested_repair": "Change “[[Far From Equilibrium|near-equilibrium]]” to [[Near Equilibrium|near-equilibrium]] and retain the existing Far From Equilibrium link only for the crisis regime."
+    },
+    {
+      "kind": "thread",
+      "id": "S32",
+      "path": "threads/Reflexive Forecasting Produces Scenarios, Not Certainty.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The major thread lacks a realized case showing how scenario forecasting differs from certainty.",
+      "suggested_repair": "Replace the placeholder with Lecture Five’s U.S.–China forecast: Soros treats the relative shift toward China as more predictable while repeatedly qualifying China’s absolute path, timing, and permanence."
+    },
+    {
+      "kind": "thread",
+      "id": "S24",
+      "path": "threads/Transparency Can Rebalance Asymmetric Representation.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The link assigns the Fertile Fallacy concept to Agency Problem and obscures why the transparency slogan was productive but overextended.",
+      "suggested_repair": "Change “[[Agency Problem|fertile fallacy]]” to [[Fertile Fallacy|fertile fallacy]] while keeping the separate Agency Problem link for the representation failure."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "agency-problem",
+      "name": "Agency Problem",
+      "path": "concepts/Agency Problem.md",
+      "note_sha256": "6d9e8d2aa3ff8401cd94ac986b1b498bc2482a7a6c1b207afcf4ccffc079a89b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Agency Problem in the lecture’s own model: The agency problem is the tendency of agents, who are supposed to represent the interests of their principals, to put their own interests ahead of those they serve. It appears wherever representation exists: in resource governance (governments capturing resource revenues against their people's interest), in…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: The agency problem links finance, politics, and resource governance to institutional ethics. An exclusively incentive-based account normalizes self-interest and weakens the moral norms (honesty, integrity, responsibility) needed precisely when principals cannot monitor every action. Its asymmetric form (managers of…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The resource-curse and CDO cases are source-specific, but the declared Lecture Two recurrence is rendered only as “Agency Problem in source unit 6” followed by a generic grounding assertion. That does not explain what the Lecture Two material contributes."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Moral Values, Systemic Risk and gives positive and negative distinctions; for Moral Values: The agency problem is the structural conflict of representation. Moral values are the restraints needed to manage it; the agency problem is the condition, moral values part of the remedy."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Agency problem is the conflict analyzed by Agency Problems Are Ethical as Well as Contractual and Transparency Can Rebalance Asymmetric Representation, and the mechanism behind Too-Big-to-Fail Guarantees Create a One-Way Institutional Commitment."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "boom-bust-process",
+      "name": "Boom–Bust Process",
+      "path": "concepts/Boom–Bust Process.md",
+      "note_sha256": "e0a1ab5cbb3752bddc11c212fef1c2208480f186ecce2603460c245ace5ded25",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Boom–Bust Process in the lecture’s own model: A boom-bust process, or bubble, has two components: an underlying trend that prevails in reality and a misconception relating to that trend. The process is set in motion when the trend and the misconception positively reinforce each other; it is tested by negative feedback along the way, and if the trend survives the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Boom-bust processes give financial disequilibrium an internal historical logic without supplying an exact clock. They proceed through distinct stages (inception, acceleration, successful tests, twilight, climax, downside acceleration, crisis) whose sequence is predictable but whose length and strength are not. They…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The conglomerate boom model” (Lecture Two, on the conglomerate boom and the bubble model) and “Real estate and the collateral misconception” (Lecture Two, on the real-estate and sovereign-debt bubbles); the first is explained as: Lecture Two presents the late-1960s conglomerate boom as the canonical bubble: earnings per share was the trend, stock prices the expectations, conglomerates improved earnings by acquisition until reality could not keep up, the trend…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Positive Feedback, Fertile Fallacy and gives positive and negative distinctions; for Positive Feedback: A boom-bust process is the full staged historical sequence. Positive feedback is the amplifying mechanism that drives it; the process is the pattern, not the loop."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Boom–bust process is the pattern analyzed by Boom–Bust Processes Amplify Trends and Misconceptions, leveraged by Credit and Collateral Can Form a Self-Validating Loop, and bounded by Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "center-periphery-finance",
+      "name": "Center–Periphery Finance",
+      "path": "concepts/Center–Periphery Finance.md",
+      "note_sha256": "dd7cc4c6f5343939bdf305420dc025d97dba35641b8930d90bd9d4dc0b7bc088",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Center–Periphery Finance in the lecture’s own model: Center–periphery finance is the two-tier structure of the international financial system: countries that can borrow in their own currency constitute the center, and those whose borrowings are denominated in a hard currency constitute the periphery. The structure was lopsided by design at Bretton Woods, where rich…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Center–periphery finance distributes crisis discipline asymmetrically. The center can suspend normal discipline to preserve the system (as in 1982 and 2008) because its credible guarantees and reserve-currency capacity allow it; the periphery faces conditional support and the costs of adjustment, and when a shock…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The two-tier structure” (Lecture Five, on the two-tier international system) and “Asymmetric crisis discipline in 1982 and 2008” (Lecture Five, on asymmetric crisis response); the first is explained as: Lecture Five explains that the international financial system has a two-tier structure: countries that can borrow in their own currency constitute the center, and those whose borrowings are denominated in a hard currency constitute the…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Reserve-Currency Privilege, Systemic Risk and gives positive and negative distinctions; for Reserve-Currency Privilege: Center–periphery finance is the overall two-tier hierarchy. Reserve-currency privilege is the specific monetary advantage of the issuer of the main international currency; it is a mechanism within the center, not the whole structure."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Center–periphery finance is the hierarchy diagnosed by International Crisis Discipline Is Asymmetric and The Financial Crisis Exposed a Failing International Architecture, and the structure Multilateral Reform Requires Equal Participation and Constraint seeks to reform."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "cognitive-function",
+      "name": "Cognitive Function",
+      "path": "concepts/Cognitive Function.md",
+      "note_sha256": "0387f77d78e280b69337d549063b48fe85c29aa7fa1fec688e7983b79fc9059d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Cognitive Function in the lecture’s own model: The cognitive function is one of the two functions that participants' thinking serves: it is the use of thought to understand the world in which we live. In it, the direction of causation is from the world to the mind, and reality is supposed to determine the participants' views. Its product is knowledge, expressed by…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: In isolation, the cognitive function could produce knowledge: a statement is true if it corresponds to the facts, and the facts serve as an independent criterion. But when the participating function operates at the same time, the facts become subject to the very actions the cognitive function is trying to describe…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The two functions defined” (Lecture One, on the cognitive and participating functions) and “Correspondence truth requires separation” (Lecture One, on correspondence truth and reflexivity); the first is explained as: Lecture One names the cognitive function as the attempt to understand the world and the participating function as the attempt to change it, connecting them in opposite directions (reality to mind, mind to world). This is the foundational…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Participating Function, Critical Mode and gives positive and negative distinctions; for Participating Function: The cognitive function aims to represent the situation. The participating function aims to change the situation; when both operate together, neither has a genuinely independent variable."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Cognitive function is one half of the engine analyzed by Cognitive and Participating Functions Interfere and the standard Manipulation Cannot Escape Objective Constraints defends against the postmodern fallacy."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "critical-mode",
+      "name": "Critical Mode",
+      "path": "concepts/Critical Mode.md",
+      "note_sha256": "29be2735fb58a4f71a994d17aa49eedc310251084b3e566fc1a46350c104ba38",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Critical Mode in the lecture’s own model: Critical mode is a mode of thinking, opposed to the dogmatic mode, that treats claims and institutions as provisional and revisable. It is the stance Popper's philosophy elevates: scientific laws are hypothetical and open to falsification, ideologies claiming ultimate truth can be imposed only by compulsion, and the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Critical mode operationalizes fallibility. It demands that social theories, market fundamentalism included, be judged on their merits rather than by false analogy with natural science, and it requires institutions that preserve feedback, scrutiny, and the ability to revise rules. It is the value the author's…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Popper’s falsificationism and the foundation’s critical-thinking mission specifically ground Lectures One and Three, but the entries for source units 8 and 9 are generic placeholders and do not explain the concept’s later institutional recurrence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Open Society, Fallibility and gives positive and negative distinctions; for Open Society: Critical mode is the corrigible stance that protects open society from within. Open society is the social order; critical mode is the disposition and the test that keeps it open, not the order itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Critical mode is the stance institutionalized by Critical Institutions Preserve the Option to Correct and the protective disposition Open Society Needs Truth-Seeking Alongside Freedom requires."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fallibility",
+      "name": "Fallibility",
+      "path": "concepts/Fallibility.md",
+      "note_sha256": "33587eb166cec13d4ba38b83b33b5ac14b5443a5faee999fa46ca7f090e16e23",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Fallibility in the lecture’s own model: Fallibility is the principle that in situations with thinking participants, the participants' view of the world is always partial and distorted. It arises because the complexity of the world exceeds the capacity of any mind to comprehend it, so participants are obliged to simplify through generalizations, dichotomies…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Fallibility supplies the epistemic premise that joins the rest of the framework. Because views are distorted, decisions are taken on imperfect understanding, and because those distorted views can be acted on, fallibility becomes the doorway to reflexivity: false views lead to inappropriate actions that change the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The drug-addiction, brain-capacity, and Enlightenment examples ground Lectures One and Three well, but the declared Lecture Two and Lecture Five recurrences are reduced to generic source-unit placeholders."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Reflexivity, Fertile Fallacy and gives positive and negative distinctions; for Reflexivity: Fallibility is the epistemic limit on what any participant can know. Reflexivity is the causal loop by which those imperfect views alter the situations they describe; fallibility explains why views are imperfect, reflexivity explains why that imperfection has historical…"
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Fallibility is the first pillar that Fallibility Makes Certainty a Political Hazard states and that Open Society Turns Fallibility Into Peaceful Correction answers institutionally; it is the premise every other thread inherits."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "far-from-equilibrium",
+      "name": "Far From Equilibrium",
+      "path": "concepts/Far From Equilibrium.md",
+      "note_sha256": "a08fee4a5410528c0075a043fe435e691270044475caf02036970b50fb6676b7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Far From Equilibrium in the lecture’s own model: Far-from-equilibrium conditions are those in which a self-reinforcing process (a bubble or the equivalent) predominates, giving rise to unique, historic events whose outcomes are generally uncertain but have the capacity to disrupt the statistical generalizations based on everyday events. In these conditions the range…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Far-from-equilibrium is the regime where the tools and assumptions of near-equilibrium fail: deviations are not random, distributions are not stable, exit is not liquid, and behavior reshapes the system. The rules that guide decisions near equilibrium do not apply; instead participants must act under immense time…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “Far-from-equilibrium uncertainty in 2008” (Lecture Two, on uncertainty and volatility in the crisis) and “Perceptions lag reality far from equilibrium” (Lecture Five, on perceptions lagging reality); the first is explained as: Lecture Two recounts that even the author was taken by surprise by the extent of uncertainty in 2008: he got the general direction right but not the volatility, took positions too big to withstand the swings, and learned that the range of…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Near Equilibrium, Systemic Risk and gives positive and negative distinctions; for Near Equilibrium: Far from equilibrium is the regime of unique, self-reinforcing, disruptive events. Near equilibrium is the regime of limited, repetitive, statistically tractable fluctuation."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Far from equilibrium is the regime diagnosed by Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises and Volatility Changes the Range of Feasible Positions, and the condition that sets the epistemic limit in Reflexive Forecasting Produces Scenarios, Not Certainty."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "feedback-loop",
+      "name": "Feedback Loop",
+      "path": "concepts/Feedback Loop.md",
+      "note_sha256": "b5ab03be9f2d38afdffa16215d9ec0f83c3856c7f52b0337e2c2f26c10d1c871",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Feedback Loop in the lecture’s own model: A feedback loop is the typical form reflexivity takes in the real world: the participants' views influence the course of events, and the course of events influences the participants' views, in a continuous and circular process that may be initiated from either a change in views or a change in circumstances. Feedback…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Feedback loops make reflexivity a historical dynamic rather than a static correlation. Negative loops bring views and reality closer and can lead to equilibrium; positive loops drive them apart and can produce dynamic disequilibrium. The distinction organizes the book's diagnosis of markets, regulation, and politics…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “Reflexivity as feedback” (Lecture One, on feedback loops as the form of reflexivity) and “Authorities and markets as an ongoing loop” (Lecture Two, on authorities and markets as a reflexive process); the first is explained as: Lecture One states that in the real world participants' thinking finds expression in action and behavior, making reflexivity a broad phenomenon that typically takes the form of feedback loops between views and the course of events…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Positive Feedback, Reflexivity and gives positive and negative distinctions; for Positive Feedback: A feedback loop is the general circular mechanism. Positive feedback is the amplifying species; negative feedback is the correcting species, and either can dominate the same loop at different times."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Feedback loop is the dynamic classified by Feedback Can Correct or Amplify Error and the medium through which Crisis Rescue Can Inflate a Larger Vulnerability operates."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fertile-fallacy",
+      "name": "Fertile Fallacy",
+      "path": "concepts/Fertile Fallacy.md",
+      "note_sha256": "208cdd777a393818f0b2bce3d8ac68cb795b362090d52c40d2893d82a49cd1cc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Fertile Fallacy in the lecture’s own model: A fertile fallacy is a piece of knowledge that has proved useful and is therefore liable to be overexploited and extended to areas where it no longer applies, becoming a fallacy. It contains a valuable kernel of truth, which is what invites overuse. In financial markets the equivalent is a bubble; in intellectual…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Fertile fallacies link intellectual overreach to reflexive bubbles. The Enlightenment fallacy underwrites both Popper's unity of method and economic theory's imitation of Newtonian physics by ignoring reflexivity; the postmodern fallacy underwrites political propaganda and the confidence multiplier by ignoring…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The Enlightenment fallacy defined” (Lecture Three, on the Enlightenment fallacy) and “The postmodern fallacy defined” (Lecture Three, on the postmodern fallacy); the first is explained as: Lecture Three names the Enlightenment fallacy as the postmodernists' term for the dichotomy between reason and reality introduced by Enlightenment philosophers, calls it a fertile fallacy, and notes it worked well for natural phenomena but…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Fallibility, Boom–Bust Process and gives positive and negative distinctions; for Fallibility: A fertile fallacy is a specific overextended doctrine. Fallibility is the universal condition that makes overextension possible; a fertile fallacy is a particular instance of it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Fertile fallacy is the concept developed in Useful Simplifications Can Become Fertile Fallacies and the link between intellectual overreach and the bubbles of Markets Can Alter the Fundamentals They Price."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "manipulation",
+      "name": "Manipulation",
+      "path": "concepts/Manipulation.md",
+      "note_sha256": "bd82f183cc66ef9da6b70f877bb10abc460437f91dd6cd706da9cd6652b45c90",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Manipulation in the lecture’s own model: Manipulation is the participating function exercised for advantage rather than truth: the effort to shape beliefs, conditions, or events for the manipulator's interest, treating factual correction as secondary to control. It ranges from commercial advertising and political propaganda to the deliberate shaping of…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Manipulation is the mechanism by which the participating function can corrupt open society and markets. In politics it gives candidates who disregard facts a competitive advantage over those constrained by them; in markets it lets financial engineers earn fees while shifting risk to principals; in international…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “Right-wing propaganda and Orwell” (Lecture Three, on propaganda and the manipulative function) and “Commercial techniques spreading to politics” (Lecture Three, on the techniques of manipulation); the first is explained as: Lecture Three reports that Frank Luntz openly used Orwell's 1984 as a textbook for devising slogans, and that the Bush administration's right-wing propaganda machine felt no need to respect the facts, giving it a competitive advantage over…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Participating Function and gives positive and negative distinctions; for Participating Function: Manipulation is the participating function pursued for advantage at the expense of truth. The participating function includes all action on the world; manipulation is the subcase where factual correction is subordinated to control."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Manipulation is the danger diagnosed by Democratic Competition Can Reward Manipulation Over Truth and bounded by Manipulation Cannot Escape Objective Constraints."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-fundamentals",
+      "name": "Market Fundamentals",
+      "path": "concepts/Market Fundamentals.md",
+      "note_sha256": "760581f195d34e21f5a0bc5d8f5eaf6d2b5acd062b5be066907dbd48f013baad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Market Fundamentals in the lecture’s own model: Market fundamentals are the underlying economic conditions that prices are conventionally assumed to reflect, such as earnings prospects, financing capacity, debt ratios, and collateral values. The efficient market hypothesis holds that prices accurately reflect all available information about these fundamentals…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: In the reflexive account, fundamentals are not an independent given that prices passively measure; through leverage, credit, and collateral, prices feed back into the fundamentals themselves. Easier credit raises collateral values and improves apparent creditworthiness, which justifies further credit; inflated…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The two cardinal principles” (Lecture Two, on the two cardinal principles of markets) and “Sovereign debt ratios as reflexive fundamentals” (Lecture Two, on the real-estate and sovereign-debt bubbles); the first is explained as: Lecture Two states that market prices always distort the underlying fundamentals to some degree, and that markets can affect the fundamentals they are supposed to reflect, contradicting the efficient market hypothesis and identifying the…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Reflexivity and gives positive and negative distinctions; for Reflexivity: Market fundamentals are the specific economic conditions in question. Reflexivity is the general mechanism by which prices can alter them; fundamentals are the substrate reflexivity acts on in financial markets."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Market fundamentals are the substrate analyzed by Markets Can Alter the Fundamentals They Price and Tentative Expectations Create Persistent Price Distortions, and the object altered in Credit and Collateral Can Form a Self-Validating Loop."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-values",
+      "name": "Market Values",
+      "path": "concepts/Market Values.md",
+      "note_sha256": "2efc05a1700a30ae0ba861769bebbbed588bcae7c1cafd583e9e86403b16ce76",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Market Values in the lecture’s own model: Market values are the values expressed through prices, exchange, and the fungible medium of money: one person's dollar is worth exactly the same as another's, irrespective of how it was obtained, which makes markets efficient because participants need not exercise moral judgment in buy and sell decisions. They are the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Market values organize exchange efficiently but become dangerous when extended into politics and the professions. Market fundamentalism is the undue extension of market values to other spheres, endowing the amoral market mechanism with a moral character and turning the pursuit of self-interest into a civic virtue…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Lecture Four’s fungible-dollar and market-fundamentalism examples are specific, but the claimed Lecture Two recurrence is only “Market Values in source unit 6” plus a generic assertion."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Moral Values and gives positive and negative distinctions; for Moral Values: Market values organize exchange through fungible monetary calculation. Moral values constrain conduct beyond contractual payoff and cannot be reduced to a common monetary metric; markets need them but cannot generate them."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Market values are the values whose limits Market Values Cannot Fully Substitute for Moral Values states and whose overextension Agency Problems Are Ethical as Well as Contractual diagnoses."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "moral-values",
+      "name": "Moral Values",
+      "path": "concepts/Moral Values.md",
+      "note_sha256": "d6fad4bbf926eea4174dd0a2f1a4000e5bc988b79b0cfeeb9a276b6ee9c08138",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Moral Values in the lecture’s own model: Moral values are the norms, such as honesty, integrity, and concern for others, that constrain conduct beyond what contracts and incentives can specify. They are not reducible to a common monetary metric and cannot be generated by the market mechanism, which is precisely amoral. They are required wherever principals…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Moral values are the restraint that keeps agency problems tractable and the political process legitimate. The source argues that the decline of public morality fostered by market fundamentalism has penetrated areas where amorality does not belong, and that open society requires an explicit commitment to truthfulness…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Lecture Four examples about market fundamentalism and lobbying are concrete, but the declared Lecture Three recurrence is represented only by a generic source-unit-7 placeholder."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Market Values, Critical Mode and gives positive and negative distinctions; for Market Values: Moral values constrain conduct beyond contractual payoff. Market values are fungible monetary calculations; moral values cannot be reduced to a common metric and operate where markets cannot."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Moral values are the restraint Market Values Cannot Fully Substitute for Moral Values defends and that Agency Problems Are Ethical as Well as Contractual says agency relationships require."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "multilateral-order",
+      "name": "Multilateral Order",
+      "path": "concepts/Multilateral Order.md",
+      "note_sha256": "26c27ad69de791e3d570743e9745dbc92254dacc9330175605e9e4222381b6f6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Multilateral Order in the lecture’s own model: A multilateral order is a system of shared international rules and institutions, such as the Bretton Woods institutions, in which states cooperate on common financial and political problems. The source treats the prevailing postwar multilateral system as having been greatly weakened and challenged by a viable…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: A multilateral order is more durable when states help create its rules and when monetary and financial arrangements reduce incentives for destabilizing unilateral behavior. Its renewal requires shared rule-making, representation for rising powers, governed capital mobility, and cooperation that limits unilateral…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “Bretton Woods and a new conference” (Lecture Five, on a new Bretton Woods) and “Rising powers present at the creation” (Lecture Five, on the United States, China, and reform); the first is explained as: Lecture Five proposes that a new Bretton Woods conference could reconstitute the IMF to reflect the prevailing pecking order, decide how to treat too-big-to-fail institutions, and control capital movements, modeling renewal on the original…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Open Society and gives positive and negative distinctions; for Open Society: A multilateral order is the international institutional form. Open society is the domestic social order; the source argues domestic openness supports external legitimacy, but multilateral order is the cross-border analogue, not the same thing."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Multilateral order is the prescription of Multilateral Reform Requires Equal Participation and Constraint, the structure threatened by Bilateral Expansion Can Undermine a Fragile Multilateral Order, and the institutional form Critical Institutions Preserve the Option to Correct extends internationally."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "near-equilibrium",
+      "name": "Near Equilibrium",
+      "path": "concepts/Near Equilibrium.md",
+      "note_sha256": "82a869af55f0488bc120951d82eebd0b0cf9f2f0f578deafeb6fbc1a85ad737e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Near Equilibrium in the lecture’s own model: Near-equilibrium conditions are characterized by random, humdrum, everyday fluctuations that are repetitive and lend themselves to statistical generalization. They are the regime in which negative feedback dominates, deviations stay within reasonable bounds, and the risk-management and synthetic-product tools built on…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Near-equilibrium is the domain of ordinary routine inference. The rules that guide decisions here, including the assumptions of random deviation and liquid exit, do not apply in far-from-equilibrium situations, and the failure to recognize the regime boundary is what gets participants and regulators hurt in crises.…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Lecture Two’s near/far distinction and failed risk models are specific, but the claimed Lecture One contribution is a generic “Near Equilibrium in source unit 5” placeholder rather than an explanation of equilibrium as negative feedback’s limiting case."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Far From Equilibrium, Negative Feedback and gives positive and negative distinctions; for Far From Equilibrium: Near equilibrium is the regime of limited, repetitive deviation governed by negative feedback. Far from equilibrium is the regime of unique, disruptive, self-reinforcing events where routine statistical expectations break down."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Near equilibrium is the regime whose boundary Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises sets, and the domain whose tools Emergency Support and Permanent Reform Have Opposite Timing says must be replaced conditionally in a crisis."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "negative-feedback",
+      "name": "Negative Feedback",
+      "path": "concepts/Negative Feedback.md",
+      "note_sha256": "93086993377c7b3e90f2518032538d79c2460c04e291fe7a69bc039b76b36ebc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Negative Feedback in the lecture’s own model: Negative feedback is the self-correcting form of feedback: it brings the participants' views and the actual situation closer together. It can go on indefinitely and, if there are no significant changes in external reality, may lead to an equilibrium in which views correspond to the actual state of affairs.…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Negative feedback explains why most distortions remain limited and most fluctuations stay ordinary: in near-equilibrium conditions, market reactions and policy corrections offset deviations, producing humdrum, repetitive events amenable to statistical generalization. It is the stabilizing force that can abort a bubble…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Lecture One self-correction account and Lecture Two swimming-pool fluctuation are specific, but source unit 9 is asserted through a generic placeholder and the normalized Lecture Five unit does not name negative feedback."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Positive Feedback, Near Equilibrium and gives positive and negative distinctions; for Positive Feedback: Negative feedback counteracts an initial movement. Positive feedback amplifies it; diagnosis requires asking whether each response counteracts or confirms the movement that prompted it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Negative feedback is the stabilizing mechanism that Feedback Can Correct or Amplify Error names, that Bubble Prevention Requires Credit and Capital Tools tries to strengthen, and that Critical Institutions Preserve the Option to Correct institutionalizes."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "open-society",
+      "name": "Open Society",
+      "path": "concepts/Open Society.md",
+      "note_sha256": "5aad8c079656fdb74a883b1d849f3384a22977ace2ec26be0ea2f57d8e5a51c0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Open Society in the lecture’s own model: An open society is a form of social organization, resembling democracy, that is justified epistemologically by fallibility: since perfect knowledge is beyond the human intellect, a society characterized by freedom of speech and thought, free elections, the rule of law, and protection of individual freedom is…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Open society translates epistemic humility into an institutional ideal. Its legitimacy rests not on the assumption that citizens always seek truth but on its capacity to correct error without violence, through division of powers, checks and balances, the rule of law, freedom of the press, and citizens who can speak…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The three Lecture Three examples—Popper’s epistemological case, Bush’s reelection, and the Founding Fathers—are strong, but source units 5, 8, and 9 are all rendered as generic placeholders despite being declared material chapters."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The note distinguishes open society from Critical Mode, but it omits the source’s central boundary with democracy: Lecture Three says open society merely resembles democracy and uses Bush’s reelection to show that free elections can coexist with deception and rights violations."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Open society is the institutional ideal analyzed by Open Society Needs Truth-Seeking Alongside Freedom and Open Society Turns Fallibility Into Peaceful Correction, and the value Multilateral Reform Requires Equal Participation and Constraint extends internationally."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "participating-function",
+      "name": "Participating Function",
+      "path": "concepts/Participating Function.md",
+      "note_sha256": "50a59c4a24987851b1738ce72318e1c239ae894520c8401757976724ab901d0e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Participating Function in the lecture’s own model: The participating (or manipulative) function is the second function of participants' thinking: the use of thought and action to change the situation to our advantage. Its direction of causation is from the mind to the world, and the intentions of the participants have an effect on the world. It is what makes beliefs…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: By itself, the participating function can have an impact on the outcome but cannot determine it, because the situation resists full control and because slippage occurs between intentions, actions, and outcomes. When it operates alongside the cognitive function, it robs the latter of its independent variable. The…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The two directions of causation” (Lecture One, on the cognitive and participating functions) and “Politicians' primary objective” (Lecture Three, on the manipulative function in democracy); the first is explained as: Lecture One defines the participating function as causation from mind to world, in which the intentions of participants affect the world, contrasted with the cognitive function's causation from world to mind. The pairing establishes how…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Cognitive Function, Manipulation and gives positive and negative distinctions; for Cognitive Function: The participating function aims to influence or change the situation. The cognitive function aims to represent the situation; the two run in opposite directions and interfere when both are active."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Participating function is the other half of the engine in Cognitive and Participating Functions Interfere and the driving force diagnosed by Democratic Competition Can Reward Manipulation Over Truth."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "positive-feedback",
+      "name": "Positive Feedback",
+      "path": "concepts/Positive Feedback.md",
+      "note_sha256": "f538457fa4c5a4fbfc4400f3ba51e446dec98acdb71c2fc2e0d31edb44831e4f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Positive Feedback in the lecture’s own model: Positive feedback is the self-reinforcing form of feedback: it drives the participants' views and the actual situation further apart rather than bringing them together. It cannot go on forever, because eventually the divergence would become so extreme that participants must recognize it as unrealistic; nor can it…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Positive feedback is the engine of bubbles and of self-validating policy beliefs. A trend and a misconception reinforce each other, survive tests, and accelerate until a climax reverses the process, after which the feedback runs self-reinforcingly in the opposite direction. It explains boom-bust escalation in markets…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “Self-reinforcing disequilibrium” (Lecture One, on negative and positive feedback) and “The super-bubble grown by positive feedback” (Lecture Two, on the super-bubble and market fundamentalism); the first is explained as: Lecture One defines positive feedback as a self-reinforcing process that cannot go on forever and produces far-from-equilibrium situations rather than equilibrium, climaxing in a reversal that sets positive feedback running in the opposite…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Negative Feedback, Boom–Bust Process and gives positive and negative distinctions; for Negative Feedback: Positive feedback amplifies an initial movement. Negative feedback counteracts an initial movement and seeks equilibrium; real processes combine both, and diagnosis asks which dominates at a given moment."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Positive feedback is the amplifying mechanism in Boom–Bust Processes Amplify Trends and Misconceptions and Credit and Collateral Can Form a Self-Validating Loop, and the danger in Crisis Rescue Can Inflate a Larger Vulnerability."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reflexivity",
+      "name": "Reflexivity",
+      "path": "concepts/Reflexivity.md",
+      "note_sha256": "46893f17144f276fa8bee267d0114bae0f700b4a0ad2f5e65fcd65246854a576",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Reflexivity in the lecture’s own model: Reflexivity is the principle that in situations with thinking participants, distorted views can influence the situation to which they relate, because false views lead to inappropriate actions and those actions change the situation. The participants' thinking finds expression in statements, actions, and behavior, so…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Reflexivity operates by connecting any two or more aspects of reality through two-way feedback loops, depriving each connected function of a stable independent variable. It introduces uncertainty into both the participants' thinking and the actual course of events: outcomes diverge from intentions, and no statement…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The revolutionary-statement, market-fundamentals, and self-reflexive-theory examples ground Lectures One and Two, but the entries for Lectures Three and Five are generic source-unit placeholders."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Feedback Loop, Fallibility and gives positive and negative distinctions; for Feedback Loop: Reflexivity is the conceptual principle that views and events are mutually causal. A feedback loop is the observable historical mechanism through which reflexivity unfolds; reflexivity is the idea, the loop is its temporal instantiation."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Reflexivity is the engine defined by Reflexivity Connects Belief, Action, and Reality, applied by Markets Can Alter the Fundamentals They Price, and bounded by Manipulation Cannot Escape Objective Constraints."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reserve-currency-privilege",
+      "name": "Reserve-Currency Privilege",
+      "path": "concepts/Reserve-Currency Privilege.md",
+      "note_sha256": "023d12a8010c206194a1034f70f4d9fe98fbbf48f9b91f4a2e3015243435ab17",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Reserve-Currency Privilege in the lecture’s own model: Reserve-currency privilege is the advantage held by the issuer of the main international reserve currency: other states accumulate that currency and finance the issuer's deficits, giving the issuer unusual financing capacity and influence over global liquidity. The dollar has served this role since the Second World…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Reserve-currency privilege connects domestic policy choices to international imbalances. It makes the issuer more equal than others under rules nominally applying to all, transmits confidence shifts and adjustment costs internationally, and produces a flight from currencies into gold and commodities when confidence…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-specific anchors including “The dollar and global imbalances” (Lecture Five, on the dollar and global imbalances) and “SDRs as a corrective” (Lecture Five, on reforming the international currency system); the first is explained as: Lecture Five explains that the United States has derived immense benefits from the dollar's role but has abused the privilege since the 1980s by building an ever-increasing current account deficit, financed by Asian tigers and then China…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Center–Periphery Finance and gives positive and negative distinctions; for Center–Periphery Finance: Reserve-currency privilege is the specific monetary advantage of the reserve issuer. Center–periphery finance is the broader two-tier hierarchy; reserve-currency privilege is one mechanism within it, not the whole structure."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Reserve-currency privilege is the mechanism identified by Reserve-Currency Privilege Produces Global Imbalances and the monetary source of the asymmetry in International Crisis Discipline Is Asymmetric."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "systemic-risk",
+      "name": "Systemic Risk",
+      "path": "concepts/Systemic Risk.md",
+      "note_sha256": "b6ad64de30a8c9a67df378382aa90f840cf86848296718814c25260e22fb790e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Systemic Risk in the lecture’s own model: Systemic risk is the risk that arises when many participants hold similar exposures, interconnected positions, derivatives, and concentrated leverage create hidden correlations that can disrupt the functioning of the whole financial system. It is distinct from the risks affecting individual participants, who may…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its operative role rather than stopping at a label: Systemic risk is invisible to participants optimizing their own portfolios and therefore must be monitored by authorities. It calls for visibility into major exposures (including hedge funds and sovereign wealth funds), regulation or restriction of derivatives prone to hidden imbalances (such as credit default swaps…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The same-side liquidation and removed-firewall cases specifically ground Lecture Two, but the declared Lecture Five recurrence is only a generic source-unit-9 assertion."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Names the nearest neighbors Far From Equilibrium, Agency Problem and gives positive and negative distinctions; for Far From Equilibrium: Systemic risk is the correlated exposure that becomes dangerous. Far from equilibrium is the regime in which that exposure is realized; systemic risk describes positions, far from equilibrium describes conditions."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the exact argument branches that require it: Systemic risk is the danger named by Systemic Risk Cannot Be Delegated to Individual Exit and Too-Big-to-Fail Guarantees Create a One-Way Institutional Commitment, and the reason Bubble Prevention Requires Credit and Capital Tools assigns responsibility to authorities."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S23",
+      "name": "Agency Problems Are Ethical as Well as Contractual",
+      "path": "threads/Agency Problems Are Ethical as Well as Contractual.md",
+      "note_sha256": "268781d6a6ef3d3451df607068066056fadff9d9e974aaa20f48a6400dbdd50d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why do carefully designed contracts and incentives fail to keep agents honest, and what must be added to them?” with a scoped proposition: Agency failures persist when representatives or intermediaries put their own interests ahead of those they serve, because contracts and incentives cannot replace the integrity, honesty, and responsibility that make representation credible, so institutional design must include ethical expectations and accountability…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—An incentive-only account normalizes self-interest; evidence—The agency problem discovered everywhere. It advances from The agency problem has been analyzed by economists almost entirely in terms of contracts and incentives, which disregard questions of ethics and values, and establishing the… to Once noticed, the agency problem turned out to be ubiquitous: it is the bane of representative democracy, where elected representatives use their powers for their own interests…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “CDO agents earning fees at the principals' expense” (Lecture Four, on CDOs and the undoing of the financial system) and explains what it establishes: When financial engineers turned mortgages into securities by issuing collateralized debt obligations, they thought they were reducing risk through geographical diversification, but in reality they introduced a new risk by separating the interests of the agents who created and distributed the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Ethical language can itself be abused, so moral expectations must be joined to transparency and enforceable responsibility rather than invoked alone; the point is not to replace incentives with sermons but to stop treating incentives as a complete account of trustworthy behavior."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Institutional design must include ethical expectations and accountability alongside contracts and incentives, recognizing that representation involves an entrusted obligation to another party that ordinary market exchange does not, and that no contract can fully specify every action a principal cannot monitor."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Market Order Requires Ethical and Institutional Restraint (prerequisite: Explains the institutional mechanism behind the parent's argument about ethics and restraint.); Market Values Cannot Fully Substitute for Moral Values (elaboration: States the value conflict that makes the ethical dimension of agency intelligible.); Transparency Can Rebalance Asymmetric Representation (application: Provides a public-visibility…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S15",
+      "name": "Authorities and Markets Learn From Each Other Imperfectly",
+      "path": "threads/Authorities and Markets Learn From Each Other Imperfectly.md",
+      "note_sha256": "79ef04afefa17fbaee1fe783c4126e69d6f153001b724be95eb224162e5de4e9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “How do regulators and markets coevolve, and why does the same feedback sometimes correct and sometimes amplify error?” with a scoped proposition: Regulation and market behavior form an ongoing reflexive relationship in which authorities and market participants act on imperfect understanding, market reactions give feedback to authorities, and feedback can either correct errors or validate a mistaken policy belief."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—An ongoing, not occasional, process; mechanism—Self-validating mistakes. It advances from While bubbles occur only intermittently, the interplay between authorities and markets is an ongoing process: financial crises lead to regulatory reforms, and both sides act on… to Misunderstandings usually stay within reasonable bounds because market reactions give the authorities useful corrective feedback, but occasionally mistakes prove self-validating…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The evolution of central banking” (Lecture Two, on authorities and markets as a reflexive process) and explains what it establishes: The source traces central banking and financial regulation to this ongoing loop: financial markets are prone to periodic crises, and crises lead to regulatory reforms, so the institutional architecture of finance is itself the sedimented product of authority-market feedback over centuries."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Feedback is informative but not decisive; both authorities and participants act under incomplete understanding, so the same loop can correct or amplify depending on conditions neither side fully controls."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Policymaking must treat its own effects and market reactions as evidence while remaining alert to self-validating mistakes, designing policy that stays corrigible rather than locking in a belief about how markets work."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Markets Can Alter the Fundamentals They Price (prerequisite: Extends market reflexivity to the regulator-market relationship.); Crisis Rescue Can Inflate a Larger Vulnerability (elaboration: Shows the self-validating failure mode of this relationship.); Bubble Prevention Requires Credit and Capital Tools (application: Operationalizes regulatory responsibility within this relationship.); Emergency Support and…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S29",
+      "name": "Bilateral Expansion Can Undermine a Fragile Multilateral Order",
+      "path": "threads/Bilateral Expansion Can Undermine a Fragile Multilateral Order.md",
+      "note_sha256": "8c07f6e832707b1cd6e6fd9133de4abfb9823f4c0f0023c05bed28ce3da40058",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why might rising powers prefer bilateral deals to multilateral institutions, and what does that preference do to the international order?” with a scoped proposition: When a weakened multilateral system leaves rising powers underrepresented, bilateral arrangements become the path of least resistance, and as a major state expands through direct credit, resources, and currency relationships outside shared rules, rivalry and conflict increase, so reform must include rising powers as…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Rising powers expand bilaterally when underrepresented; mechanism—Bilateral resource deals generate friction. It advances from China is part of the multilateral system but within it does not occupy a position commensurate with its current strength, so its participation in the international financial… to In order to gain access to natural resources China deals with the rulers and neglects the people, helping oppressive and corrupt regimes stay in power in countries the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “China pushed toward Burma, Sudan, and Zimbabwe” (Lecture Five, on Unocal, Rio Tinto, and shunned countries) and explains what it establishes: When a Chinese company tried to buy Unocal it was rebuffed, and more recently Rio Tinto reneged on a deal to sell an interest to a Chinese company, which pushed China into dealing with those countries that the international financial institutions have shunned, among which Burma, Sudan, Zimbabwe…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Bilateral cooperation can be useful in itself; the risk is its dominance when cross-border problems require common rules, and not all friction is the rising power's fault, since exclusion by established powers contributes to the push toward bilateral channels."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Reform must include rising powers as active coauthors of common institutions if those institutions are to retain legitimacy and restrain rivalry, since otherwise bilateral expansion will continue to distribute power through separate bargains rather than shared governance."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: International Finance Is an Unequal Political Order (prerequisite: Explains the geopolitical feedback within the order the parent describes.); Multilateral Reform Requires Equal Participation and Constraint (application: States the reform that would draw rising powers back into shared rules.); Transparency Can Rebalance Asymmetric Representation (elaboration: Names the disclosure standards whose reach depends on…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S04",
+      "name": "Boom–Bust Processes Amplify Trends and Misconceptions",
+      "path": "threads/Boom–Bust Processes Amplify Trends and Misconceptions.md",
+      "note_sha256": "c1fc94cf0e51fc1f8eec6d3c374087d127300089c73093f42e3da12c648a745d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “How does a bubble join a real trend to a false belief, and why is the bust steeper than the boom?” with a scoped proposition: A boom-bust process joins an underlying trend to a misconception about that trend, and the two positively reinforce each other through tests and a twilight period until reversal makes the feedback self-reinforcing in the opposite direction, producing an asymmetric shape with a gradual boom and a steep bust."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—Two components of a bubble; mechanism—Stages and successful tests; inference—Asymmetric shape without a clock. It advances from Every bubble has two components: an underlying trend that prevails in reality and a misconception relating to that trend, and the process is set in motion when the two positively… to The model identifies stages and vulnerabilities but cannot predict whether a test will succeed or when reversal will occur, and because forced liquidation adds reinforcing…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The conglomerate boom of the late 1960s” (Lecture Two, on the conglomerate boom and the bubble model) and explains what it establishes: The source's original 1987 example uses the conglomerate boom, where earnings per share was the trend and stock prices the expectations: conglomerates improved earnings by acquisition until reality could not keep up, a twilight period ensued, and after the defeat of Leasco's bid for Manufacturer…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Not every distortion becomes a bubble; government intervention or negative feedback can abort the sequence at any time, and bubbles that follow the model exactly occur only on rare occasions when they are powerful enough to overshadow other processes."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Because markets are bubble-prone, regulators rather than participants must counteract bubbles, and participants can identify a process and its vulnerability without being able to time the turning point."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Shows the dramatic market form of the root claim.); Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises (elaboration: Sets the regime boundary within which boom-bust processes unfold.); Credit and Collateral Can Form a Self-Validating Loop (elaboration: Provides the leverage mechanism that drives the boom.); Volatility Changes the Range of Feasible…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S17",
+      "name": "Bubble Prevention Requires Credit and Capital Tools",
+      "path": "threads/Bubble Prevention Requires Credit and Capital Tools.md",
+      "note_sha256": "e40fbfc966d546432a878a52a02402b16cfde54862575b7193932118fa32d89e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If markets cannot recognize their own bubbles, what tools must regulators use to keep excess from growing into a bust?” with a scoped proposition: Because markets are bubble-prone, financial authorities must accept responsibility for preventing bubbles from growing too big and must control the availability of credit and the appetite for risk with margin, capital, sectoral lending, and issuance controls that vary across market conditions rather than with monetary…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Authorities must accept an assignment they cannot meet perfectly; mechanism—Varying margin and capital requirements against moods; evidence—Revived and new tools that worked when used. It advances from Since markets are bubble-prone, the financial authorities have to accept the assignment of preventing bubbles from growing too big, knowing that, under imperfect understanding… to The source points to central banks that once limited lending to overheating sectors, and to the Chinese authorities who raised reserve requirements seventeen times during the boom…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Greenspan's refusal and the Internet boom” (Lecture Two, on Greenspan and the Internet boom) and explains what it establishes: Alan Greenspan recognized the Internet boom early when he spoke of irrational exuberance in 1996 but did nothing apart from that speech, judging that reducing the money supply would be too blunt an instrument; he could have asked the Securities and Exchange Commission to freeze new share issues…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Accepting the assignment means regulators will make mistakes, because they cannot identify every bubble perfectly; the remedy is not omniscience but corrigibility through market feedback and public scrutiny, and the tools must remain adaptable rather than fixed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Regulatory reform must move beyond monetary policy alone to a countercyclical toolkit of margin, capital, sectoral lending, and issuance controls that varies with market conditions, and authorities must accept bubble containment as an explicit, revisable responsibility."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Authorities and Markets Learn From Each Other Imperfectly (prerequisite: Operationalizes the regulatory responsibility that follows from the authority-market feedback loop.); Credit and Collateral Can Form a Self-Validating Loop (prerequisite: Names the leverage mechanism these tools are designed to interrupt.); Crisis Rescue Can Inflate a Larger Vulnerability (qualification: Distinguishes preventive credit tools…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S08",
+      "name": "Cognitive and Participating Functions Interfere",
+      "path": "threads/Cognitive and Participating Functions Interfere.md",
+      "note_sha256": "9570163a9606635abc0122f3d4e1de3290989826882ad6de72cad20bf461c9ce",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why does acting on a belief make the belief harder to validate, and vice versa?” with a scoped proposition: When the cognitive and participating functions operate simultaneously, they interfere with each other by depriving each of the independent variable needed to determine its dependent variable, leaving intention unable to determine outcome and knowledge unable to fully determine decisions."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Each function needs an independent variable; implication—Slippage at two joints. It advances from The cognitive function needs reality as an independent variable to determine views, and the participating function needs the situation as an independent variable to determine… to Because of this interference there is bound to be slippage between intentions and actions and further slippage between actions and outcomes, so uncertainty enters both…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Driving a car versus a revolutionary moment” (Lecture One, on the structure of human situations) and explains what it establishes: The source notes the interference does not occur all the time: in everyday activities like driving a car or painting a house the two functions complement each other, but in moments like a revolutionary claim the participating function changes the facts the cognitive function tries to judge, showing…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: The two functions can be analytically distinguished even though they cannot be fully separated in practice, and the interference is intermittent rather than constant."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Participants must act with provisional models and expect slippage between intention, action, and result, and no decision procedure in human affairs can claim the determinacy of a controlled experiment."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Reflexivity Connects Belief, Action, and Reality (prerequisite: Explains the uncertainty generated inside the reflexive engine.); Manipulation Cannot Escape Objective Constraints (qualification: Shows why even successful manipulation cannot determine outcomes.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S13",
+      "name": "Credit and Collateral Can Form a Self-Validating Loop",
+      "path": "threads/Credit and Collateral Can Form a Self-Validating Loop.md",
+      "note_sha256": "3ceb179bc487ad26b5fc8900500b2a2347f122a43b9d0b55ef0846d7497ffe7f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Through what concrete mechanism do prices alter the fundamentals they supposedly reflect?” with a scoped proposition: Easier credit raises collateral values, improves apparent credit performance, relaxes lending standards, and justifies further credit in a self-validating loop, until reversal links falling values to contracting credit and produces forced liquidation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain mechanism—The real-estate reflexive loop; inference—Forced liquidation on the downside. It advances from When credit becomes cheaper and more easily available, activity picks up and real estate values rise, defaults fall, credit performance improves, and lending standards are… to At the height of the boom the amount of credit is at its maximum, so a reversal precipitates forced liquidation that depresses collateral values, linking falling values to…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The simplest case: real estate” (Lecture Two, on the real-estate and sovereign-debt bubbles) and explains what it establishes: The author identifies the real-estate boom as the simplest reflexive case, where the misconception is that the value of collateral is independent of the availability of credit, when in fact the relationship between credit availability and collateral value is reflexive, refuting the misconception at…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Credit is productive in many settings, and the risk lies in cumulative relaxation of standards and growing exposure rather than in credit as such."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: A credit boom must be assessed as a changing feedback system rather than as a neutral response to independently given collateral, which is why credit and capital tools, not money supply alone, are needed to manage it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Boom–Bust Processes Amplify Trends and Misconceptions (prerequisite: Provides the leverage mechanism for boom-bust dynamics.); Bubble Prevention Requires Credit and Capital Tools (application: Operationalizes the regulatory response to this loop.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S16",
+      "name": "Crisis Rescue Can Inflate a Larger Vulnerability",
+      "path": "threads/Crisis Rescue Can Inflate a Larger Vulnerability.md",
+      "note_sha256": "887ccd279b1250d0f670c34c34217774c27a42ccfa4596a13764eb56820ac399",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “How can a successful rescue make the next crisis worse?” with a scoped proposition: Repeated intervention can correctly prevent collapse while reinforcing the false belief that markets are self-correcting, and each successful rescue serves as a test that inflates a super-bubble, making the eventual bust more devastating."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain mechanism—Rescues as successful tests of a false belief; inference—The turning point that distinguishes the last crisis. It advances from Since the belief that markets self-correct was false, the super-bubble gave rise to a series of crises in which authorities intervened and applied stimulus; as long as the… to Previous crises functioned as successful tests that reinforced the process, but the subprime collapse of 2007 constituted the turning point: markets collapsed in quick succession…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The chain of crises from 1982 to 2000” (Lecture Two, on the super-bubble and market fundamentalism) and explains what it establishes: The author lists the international banking crisis of 1982, portfolio insurance in 1987, the savings and loan crisis, the emerging market crisis of 1997-1998, and the bursting of the Internet bubble in 2000, each resolved by intervention that reinforced the trend of credit expansion and the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Intervention may be indispensable in an acute crisis; the critique is of the inference drawn from its success, not of the rescue itself, which may have correctly prevented collapse."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: The success of a rescue should trigger examination of the exposure it preserved rather than complacency about the system's premise, and analysis should distinguish the rescues that reinforce a false belief from those that simply stabilize."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Authorities and Markets Learn From Each Other Imperfectly (prerequisite: Shows the self-validating failure mode of the regulator-market relationship.); Bubble Prevention Requires Credit and Capital Tools (application: Operationalizes what authorities must do once they accept markets are bubble-prone.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S33",
+      "name": "Critical Institutions Preserve the Option to Correct",
+      "path": "threads/Critical Institutions Preserve the Option to Correct.md",
+      "note_sha256": "69c47ca9af9368a13b0f7ea871ad1f2c22f1151c10ba442af9603fb5f026cf06",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If error is unavoidable under reflexivity, what single institutional imperative follows across markets, democracy, and world order?” with a scoped proposition: Because error is unavoidable under reflexivity, the common institutional implication across markets, democracy, and world order is to preserve feedback, scrutiny, and the ability to revise rules before a mistaken model hardens into a self-reinforcing crisis, so resilience lies less in eliminating error than in…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This major thread has two substantive moves, then a third move titled “Critical Institutions Preserve the Option to Correct — move 3” that self-links and says only that the claim is grounded. The third move adds no inference, so the major-role floor of three meaningful moves is not realized."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Evidence and Cases section says only that the claim is grounded in its source chapter, and two Source References are generic “Chapter” entries. No concrete Lecture Five case realizes the required major-thread anchor."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Correction itself can have unintended effects under reflexivity, so institutions must remain self-critical and proportionate; preserving the option to correct is not a license for constant intervention, and the corrective channels themselves require scrutiny."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Across markets, democracy, and world order, institutional design should preserve feedback, scrutiny, transparency, and the ability to revise rules before error hardens into crisis, treating resilience as the prevention of insulation from correction rather than as the elimination of mistake."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The explicit Connections list is useful, but the reasoning contains a self-link and aliases Open Society as “multilateral,” even though the concept notes distinguish domestic open society from Multilateral Order."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S21",
+      "name": "Democratic Competition Can Reward Manipulation Over Truth",
+      "path": "threads/Democratic Competition Can Reward Manipulation Over Truth.md",
+      "note_sha256": "3589070001d95feebf8e754b6223964315f853a732c63ccbb434a3f5c39190c9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why does free political competition not automatically produce truth-seeking, and what can make it do so?” with a scoped proposition: In a democracy political discourse is aimed at getting elected and staying power rather than at discovering reality, so a commitment to abide by the truth can become a competitive handicap, and open society therefore requires independent institutions and civic norms that make manipulation contestable and truth-seeking…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Political discourse aims at power, not understanding; mechanism—Fact-based restraint becomes a handicap. It advances from In a democracy political discourse is aimed not at discovering reality through the cognitive function but at getting elected and staying in power through the manipulative… to In the political battle to manipulate reality, a commitment to abide by the truth has become a handicap, because a right-wing propaganda machine that felt no need to respect the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Frank Luntz using Orwell's 1984 as a textbook” (Lecture Three, on Luntz, Orwell, and propaganda in open society) and explains what it establishes: Frank Luntz, one of the most successful right-wing propagandists in the United States, openly admitted that he used George Orwell's 1984 as his textbook in devising his slogans, which the author, as a believer in open society, found shocking because it showed Orwellian Newspeak succeeding in an…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Political persuasion is unavoidable in any democracy; the relevant distinction is not between persuasion and its absence but between persuasion that remains answerable to factual reality and criticism and persuasion that discards them, so the remedy is contestability rather than censorship."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Open society needs an electorate that punishes deception and cherishes truthfulness, supported by independent institutions and civic norms that raise the cost of manipulation, because free competition alone will not secure the precedence of the cognitive function in politics."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Open Society Needs Truth-Seeking Alongside Freedom (prerequisite: Identifies the political failure mode within open society that the parent addresses.); Manipulation Cannot Escape Objective Constraints (qualification: Sets the limit that prevents this failure mode from collapsing into the postmodern fallacy.); Open Society Turns Fallibility Into Peaceful Correction (qualification: Shows why the institutional…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S19",
+      "name": "Emergency Support and Permanent Reform Have Opposite Timing",
+      "path": "threads/Emergency Support and Permanent Reform Have Opposite Timing.md",
+      "note_sha256": "bdb3f6fcb5e05fa736e9e98ed98bda9f5bc9d44a2708984af803266f995fb1a1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why is the policy that stops a crisis almost the opposite of the policy that prevents the next one?” with a scoped proposition: Stabilizing a far-from-equilibrium collapse may require replacing evaporated credit with the state's credible balance sheet first, while the lasting restraints on leverage and profitability that prevent the next crisis must be phased in only after recovery becomes viable, so policy stance must be conditional on the…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Near- and far-from-equilibrium need opposite moves; mechanism—Phase one replaces credit, phase two shrinks it. It advances from The financial system and the economy are very far from equilibrium and cannot be brought back to near-equilibrium by a straightforward corrective move, just as when a car is… to In the first phase the credit that evaporated had to be replaced by the only source that remained credible, namely the state, increasing the national debt and extending the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Banks earning their way out of a hole” (Lecture Two, on banks, life support, and the phasing of reform) and explains what it establishes: After Lehman, financial markets had to be put on artificial life support, and the author observes that the banks are in the process of earning their way out of a hole, so that to reduce their profitability at that moment would be directly counterproductive, while the permanent reforms that will…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: The transition between phases is uncertain and poorly timed reforms can either interrupt recovery or entrench fragility, so the regime judgment itself remains fallible and the phasing must stay subject to revision rather than follow a fixed timetable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Policy must be regime-aware: use public credit and deficit financing to stop the skid, then shrink the monetary base and phase in leverage and profitability restraints as credit revives, and never treat the emergency stance as the permanent rule."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The argument correctly distinguishes crisis support from later reform, but it links the visible word “recovered” to Far From Equilibrium, reversing the regime distinction the note is meant to teach."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S01",
+      "name": "Fallibility Makes Certainty a Political Hazard",
+      "path": "threads/Fallibility Makes Certainty a Political Hazard.md",
+      "note_sha256": "fdb71017f5f06663108c959849c8af1e563eea7f6f96d90e1e8cd6ec6a2522cd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If perfect understanding is impossible, why is the pursuit of certainty not just futile but politically dangerous?” with a scoped proposition: Because participants must simplify a reality too complex to comprehend, claims to final knowledge are always mistaken, and imposing such a claim by force leads to repression; institutions should therefore treat fallibility as a reason for pluralism and correction rather than as an excuse for relativism."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—Simplification is unavoidable but distorting; mechanism—Ultimate-truth claims require compulsion; implication—Correction, not relativism. It advances from Confronted by reality of extreme complexity, participants are obliged to simplify through generalizations, dichotomies, metaphors, decision rules, and moral precepts, and these… to Fallibility does not make all views equally good: evidence and criticism can improve understanding, so the appropriate institutional response is a critical culture of testing and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Living through Nazi and Communist occupation” (Lecture One, on Popper and the appeal of open society) and explains what it establishes: The author recounts that having lived through both German and Russian occupation in Hungary, he found Popper's argument for an open society immensely persuasive, grounding the abstract claim about certainty and repression in personal historical experience of ideologies imposed by force."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Fallibility does not make all views equally good, and the author distinguishes his position from Cartesian subjective skepticism by giving objective reasons to believe perceptions and expectations may be wrong."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Institutions should be designed to expose error and revise arrangements without violence, treating fallibility as the warrant for pluralism, free discourse, and critical testing rather than as a license for imposed certainty or indifference."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: This major thread states the epistemic premise the root thread inherits.); Useful Simplifications Can Become Fertile Fallacies (elaboration: Qualifies how fallible models develop into overextended doctrines.); Open Society Turns Fallibility Into Peaceful Correction (application: States the institutional response that converts fallibility into correction.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S09",
+      "name": "Feedback Can Correct or Amplify Error",
+      "path": "threads/Feedback Can Correct or Amplify Error.md",
+      "note_sha256": "248bbf954d77fd637683d92d9943833e1065d5f43f418e1d57f4660f9c3bad0a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “What determines whether a feedback loop stabilizes a situation or drives it toward crisis?” with a scoped proposition: Feedback comes in two forms whose direction determines the dynamic: negative feedback counteracts an initial movement and can keep a process near equilibrium, while positive feedback reinforces the movement and can drive it far from equilibrium until reversal."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Two directions of feedback; inference—Equilibrium is the limiting case. It advances from A self-correcting response brings views and reality closer together and can lead to equilibrium, while a self-reinforcing response drives them further apart and produces dynamic… to Because negative feedback can lead to equilibrium where views correspond to reality, equilibrium is an extreme case of a feedback loop rather than its central tendency, which is…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The negative/positive feedback definitions are source-specific, but the required supporting-thread concrete anchor is replaced by a generic sentence claiming that the source chapter supplies the evidence and qualification."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Real processes combine both feedback types and rarely follow a pure model, and the same loop's dominant feedback can shift over time as conditions change."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Diagnosis of any reflexive process should ask whether each response counteracts or confirms the movement that prompted it, and institutional design should aim to keep corrective feedback available before amplifying feedback takes over."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Reflexivity Connects Belief, Action, and Reality (prerequisite: Classifies the dynamics the reflexive engine can produce.); Boom–Bust Processes Amplify Trends and Misconceptions (application: Applies the amplifying case to financial bubbles.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S00",
+      "name": "Human Affairs Must Be Understood as Reflexive",
+      "path": "threads/Human Affairs Must Be Understood as Reflexive.md",
+      "note_sha256": "e76ef32042c6707e136e7584584d3a3c46b01c7fa8577a0c0696acfb1daea8a3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why do the methods of natural science fail when applied to markets, politics, and history, and what kind of framework replaces them?” with a scoped proposition: Human affairs cannot be fully explained by timeless laws because imperfect participants act on their distorted views and thereby change the situations they are trying to understand, introducing an element of uncertainty absent from natural phenomena."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the root-role chain premise—The two principles stated together; mechanism—Thinking is part of the subject matter; inference—Equilibrium is a limiting case; implication—A different standard for social science. It advances from The framework rests on two propositions: the participants' view of the world is always partial and distorted (fallibility), and those distorted views can influence the situation… to The implication is that social science should not imitate physics but should recognize a critical, corrigible standard suited to a reflexive subject matter, and institutions…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Treating drug addicts as criminals” (Lecture One, on the core idea of fallibility and reflexivity) and explains what it establishes: The source's opening example of reflexivity shows a distorted view (treating addiction as crime) creating criminal behavior rather than merely describing it, demonstrating that a misconception can alter the very facts it misreads. The case makes the abstract two-way connection immediately concrete."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Reflexivity is not the only source of uncertainty in human affairs: participants cannot know what others know, interests conflict, and values may be inconsistent, and the author groups all of these into a broader human uncertainty principle of which reflexivity is one part."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Markets, politics, and institutions must be modeled as reflexive, feedback-driven processes rather than as systems tending to equilibrium, and the appropriate response is provisional scenarios, preserved correction, and institutions that can learn before a misconception becomes a crisis."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Fallibility Makes Certainty a Political Hazard (elaboration: States the epistemic premise that joins certainty to coercive hazard.); Reflexivity Connects Belief, Action, and Reality (elaboration: Defines the causal engine by which views alter the facts they describe.); Markets Can Alter the Fundamentals They Price (elaboration: Applies reflexivity to financial markets, the book's central testing ground.); Open…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S27",
+      "name": "International Crisis Discipline Is Asymmetric",
+      "path": "threads/International Crisis Discipline Is Asymmetric.md",
+      "note_sha256": "885477f71cc0ba4d72139aa9bed8034541644806b190cfad8c57b587d2772185",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “When the international financial system is endangered, who absorbs the losses and who sets the rules?” with a scoped proposition: The international financial system has a two-tier structure in which the center can suspend normal market discipline to preserve itself, while periphery countries whose borrowings are denominated in hard currencies face conditional support and absorb the costs of adjustment, so crisis policy must be evaluated by who…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—A two-tier structure of center and periphery; evidence—Periphery discipline, center rescue. It advances from The international financial system has a two-tier structure in which countries that can borrow in their own currency constitute the center and those whose borrowings are… to The pattern was set across successive crises: in 1982 the collective system of lending let banks earn their way out while debtor countries fell into severe recession and Latin…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The 1982 collective system of lending” (Lecture Five, on the collective system of lending) and explains what it establishes: In the international banking crisis of 1982, if the debtor countries had been allowed to default the banking system would have collapsed, so the financial authorities banded together and introduced a collective system of lending: lenders were induced to roll over their loans and debtor countries…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Center and periphery positions can change over time, and individual cases differ in their institutions and policy choices, so the asymmetry describes a structural tendency of the two-tier system rather than a fixed assignment of countries to permanent roles."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: International crisis policy should be evaluated by who absorbs the losses and who possesses the capacity to define the rules, and reform should aim to reduce the dependence of periphery countries on hard-currency borrowing rather than treating the asymmetry as a natural feature of markets."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: International Finance Is an Unequal Political Order (prerequisite: Explains the hierarchy within the international order the parent describes.); Reserve-Currency Privilege Produces Global Imbalances (elaboration: Names the monetary mechanism that underwrites the center's privilege in crisis.); The Financial Crisis Exposed a Failing International Architecture (evidence: Shows the asymmetry breaking down when a crisis…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S07",
+      "name": "International Finance Is an Unequal Political Order",
+      "path": "threads/International Finance Is an Unequal Political Order.md",
+      "note_sha256": "ec9ced94fc336233e2c4019240902852c140a324d075bc949cc54d2c00d0fcb2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why is the international financial system not a level playing field, and what kind of framework is needed to see it clearly?” with a scoped proposition: The international financial system is an unequal political order that distributes power through currency, credit, bailout capacity, and institutional voting rules, and it must be understood as political economy rather than as neutral market coordination governed by timeless laws."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—A system lopsided by design; mechanism—The visible hand behind global markets; implication—Markets as a branch of history. It advances from The postwar international financial system did not create a level playing field: the IMF and World Bank were organized as shareholding companies in which rich countries held… to Because rules are political and outcomes are shaped by reflexive feedback under imperfect understanding, financial markets must be treated as a branch of history rather than as an…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Bretton Woods: Keynes proposed, White disposed” (Lecture Five, on Bretton Woods and the Washington Consensus) and explains what it establishes: At Bretton Woods, Keynes proposed but the head of the American delegation Harry White disposed, and the system has since been dominated by the United States and guided by the Washington Consensus, giving the case its concrete institutional shape and showing who wrote the rules of the supposed level…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Relative power shifts can be identified more readily than the exact course or timing of future events, and center and periphery positions can change over time, with individual cases differing in institutions and policy choices."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: A durable international order requires institutional reform in which established and rising powers participate as equals, governed capital mobility, and leadership that convenes cooperation rather than imposing an inherited order."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Scales reflexivity to the international system.); International Crisis Discipline Is Asymmetric (elaboration: Explains the hierarchy within the international order.); The Financial Crisis Exposed a Failing International Architecture (elaboration: Identifies the institutional turning point in the order.); Reserve-Currency Privilege Produces Global…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S22",
+      "name": "Manipulation Cannot Escape Objective Constraints",
+      "path": "threads/Manipulation Cannot Escape Objective Constraints.md",
+      "note_sha256": "2f3976e866b5d76fcd7407947db6bd303f236bebee91fb96e60b7f1f5570c356",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If reality can be manipulated, why does manipulation nevertheless fail, and why does that matter for open society?” with a scoped proposition: Although participants can shape perceptions and events through manipulation, the outcomes of their actions are governed by an objective aspect of reality that resists total manipulation, so outcomes eventually diverge from the manipulator's intentions and the cognitive pursuit of truth remains instrumentally necessary."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Reality can be manipulated but not without limit; evidence—The Bush presidency achieved the opposite of its intent. It advances from While reality can be manipulated through the participating function, the outcome is bound to diverge from the manipulator's intentions, and that divergence can be kept to a… to The Bush presidency was remarkably successful in manipulating reality by declaring war on terror and paving the way to the invasion of Iraq, but it achieved the exact opposite of…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Death as the hard core of objective reality” (Lecture Three, on death and the objective aspect of reality) and explains what it establishes: To bring home objective reality the author draws attention to death as a fact of life, citing an Aztec ritual in which teams compete in a ball game and the winners are sacrificed to the gods: all kinds of narratives and myths spring up around life after death, yet the fact is that the winning team…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Objective constraints are not always quickly visible, which makes manipulation tempting and correction difficult, and the author concedes his insistence on the objective aspect of reality is a matter of personal belief with a curious resemblance to religious belief; nevertheless he argues that society ignores objective reality at its…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Because outcomes diverge from intentions whenever reality is ignored, the cognitive pursuit of truth must take precedence over and guide the manipulative function, which is the line of reasoning that introduces a commitment to truth as an explicit requirement for open society."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Open Society Needs Truth-Seeking Alongside Freedom (prerequisite: Sets the limit on the participating function that makes the cognitive requirement intelligible.); Democratic Competition Can Reward Manipulation Over Truth (qualification: Bounds the political failure mode by showing why manipulation cannot ultimately succeed.); Useful Simplifications Can Become Fertile Fallacies (elaboration: Classifies the…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S06",
+      "name": "Market Order Requires Ethical and Institutional Restraint",
+      "path": "threads/Market Order Requires Ethical and Institutional Restraint.md",
+      "note_sha256": "2ec5b74af10522b97a145e2cebf8c9b7e24ef78f0d0ebbe2eee7cf6e0a28a1ed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why do contracts and incentives fail to keep agents honest, and what must supplement them?” with a scoped proposition: Markets and representative institutions cannot resolve agency problems through contracts and incentives alone, because integrity, honesty, and accountability are moral values that the amoral market mechanism cannot generate and that must be protected institutionally."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—Agents serve themselves; mechanism—The visible hand behind the invisible; implication—Separate market and political roles. It advances from Representatives, managers, and intermediaries tend to put their own interests ahead of those they serve, and market values cannot restrain them because the market mechanism is by… to The remedy is to separate the roles: as market participants people should pursue profit within the rules, but as political participants they should be guided by the public…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The financial crisis as an agency failure” (Lecture Four, on the agency problem in finance) and explains what it establishes: The source traces the undoing of the financial system to agents who created and distributed CDOs being more interested in earning fees than in protecting the interests of the principals who owned the securities, showing the agency problem operating at scale inside the market mechanism itself."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Incentives and contracts remain necessary tools, and the author favors keeping government intervention to a minimum for better reasons than market fundamentalism offers, but they cannot substitute for the ethical norms that make representation credible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Political economy must judge institutions by fairness, responsibility, and human consequence as well as efficiency, and reform must combine transparency, enforceable responsibility, and a cultural separation of market and political participation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Extends reflexivity to agency and institutional ethics.); Agency Problems Are Ethical as Well as Contractual (elaboration: Explains the institutional mechanism behind this branch.); Transparency Can Rebalance Asymmetric Representation (elaboration: Provides an institutional remedy for the agency problem.); Market Values Cannot Fully Substitute for Moral…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S25",
+      "name": "Market Values Cannot Fully Substitute for Moral Values",
+      "path": "threads/Market Values Cannot Fully Substitute for Moral Values.md",
+      "note_sha256": "41eb8367eca270c1398d25cd4d999716b0599029ba0994e47f363f7ea67bfdb3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why does extending the market mechanism to every sphere of life corrode the institutions it was meant to serve?” with a scoped proposition: Treating all human values as fungible monetary preferences removes the moral judgments that markets and representative institutions need to remain legitimate, so political economy must judge institutions by fairness, responsibility, and human consequence as well as by efficiency."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—The market mechanism is amoral by design; mechanism—Market fundamentalism extends market values past their domain. It advances from The distinguishing feature of the market mechanism is that it is amoral, since one person's dollar is worth exactly the same as another's irrespective of how she came by it, which… to Market fundamentalism is the undue extension of market values to other spheres of social life, notably politics, and by claiming that people pursuing their self-interest…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The professions turned into businesses” (Lecture Four, on the professions becoming businesses) and explains what it establishes: The author observes that since his arrival in the United States the professions such as medicine, law, and journalism have become businesses, and that the blatant pursuit of self-interest is now openly admitted and admired irrespective of how success was achieved, a destabilizing transformation of…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Moral values do not eliminate the need for market mechanisms or for plural disagreement about ends; the claim identifies the domain that markets cannot settle by themselves, not a rejection of markets as useful tools for individual choice."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Political economy must judge institutions by fairness, responsibility, and human consequence as well as by efficiency, and reform must keep market values within their proper sphere rather than allowing them to replace the moral judgments on which both markets and representative institutions depend."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Market Order Requires Ethical and Institutional Restraint (prerequisite: States the value conflict that the parent's argument turns on.); Agency Problems Are Ethical as Well as Contractual (elaboration: Explains why the agency problem cannot be solved within market values alone.); Useful Simplifications Can Become Fertile Fallacies (elaboration: Classifies market fundamentalism as the overextension of a useful…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S03",
+      "name": "Markets Can Alter the Fundamentals They Price",
+      "path": "threads/Markets Can Alter the Fundamentals They Price.md",
+      "note_sha256": "12cdcb678161dfd729970b9535ac1486fec12cde6262276f84325494249e9e64",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why can a market price change the very thing it is supposed only to measure?” with a scoped proposition: Financial markets do not passively reflect fundamentals; through leverage, credit, and collateral, prices can alter the fundamentals they are supposed to reflect, making the relationship between price and value reflexive rather than representational."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—Prices always distort; mechanism—The active role of markets; inference—Self-validation is not accuracy. It advances from The first cardinal principle is that market prices always distort the underlying fundamentals, ranging from negligible to significant, in direct contradiction to the efficient… to Market mispricing can become temporarily self-validating through positive feedback without proving that prices were accurate representations all along, so the mechanism that…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Sovereign debt ratios as reflexive fundamentals” (Lecture Two, on the real-estate and sovereign-debt bubbles) and explains what it establishes: In the 1982 international banking crisis, sovereign debt ratios like debt-to-GDP were treated as objective criteria but were in fact reflexive: petro-dollar recycling improved the ratios, encouraging further inflows and a bubble that burst when Volcker raised rates, showing prices altering the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Many price deviations are corrected by negative feedback and remain ordinary fluctuations; reflexivity explains the dramatic, self-reinforcing cases rather than every market movement."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Financial theory must be rebuilt on a reflexive foundation rather than the efficient market hypothesis, and regulators must treat prices as potential inputs to fundamentals rather than as passive signals."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Applies reflexivity to the financial-market domain.); Tentative Expectations Create Persistent Price Distortions (elaboration: States the generic, non-bubble source of the distortions this thread analyzes.); Credit and Collateral Can Form a Self-Validating Loop (elaboration: Provides the specific leverage mechanism through which prices alter…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S31",
+      "name": "Multilateral Reform Requires Equal Participation and Constraint",
+      "path": "threads/Multilateral Reform Requires Equal Participation and Constraint.md",
+      "note_sha256": "37f8b4ead60382cf14958d0c2f958a1ba00e2fa78f5403f18ecead08b4628c6f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “What would a renewed international order require, and why must it rest on equal participation rather than imposed rules?” with a scoped proposition: A renewed international order requires shared rule-making in which established and rising powers participate as equals, governed capital mobility that curbs the instability of freely moving financial capital, and cooperation that limits unilateral advantage, with leadership that convenes rather than imposes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Global markets need global regulations; mechanism—A new Bretton Woods and governed capital mobility; inference—Rising powers must be present at the creation. It advances from Global markets need global regulations, but the regulations currently in force are rooted in national sovereignty, so without international scope financial markets cannot remain… to The process needs to be initiated by the United States, but China and other developing countries ought to participate as equals, because they are reluctant members of institutions…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Why the United States and China should each accept constraint” (Lecture Five, on why each side should accept constraint) and explains what it establishes: The author argues both sides of the bargain: the United States should initiate reform because the system cannot survive in its present form and it has more to lose if it is not in the forefront, and China should submit to a new multilateral system because to continue rising it must make itself…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Grand bargains are difficult and their exact design cannot be known in advance; the G20, the Pittsburgh peer-review process, and a new Bretton Woods are steps whose scenarios must remain provisional under the same uncertainty that afflicts all reflexive prediction."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: A durable international order must be built on jointly legitimate institutions in which rising powers help author the rules, capital mobility is governed rather than absolute, and leadership convenes cooperation and accepts constraints rather than imposing an inherited order."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: International Finance Is an Unequal Political Order (prerequisite: States the institutional prescription that follows from the order the parent describes.); Bilateral Expansion Can Undermine a Fragile Multilateral Order (counterpoint: Names the pathway the prescription is designed to avoid.); Reserve-Currency Privilege Produces Global Imbalances (elaboration: Identifies the monetary reform the multilateral…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S11",
+      "name": "Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises",
+      "path": "threads/Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises.md",
+      "note_sha256": "ed613ec7a4bc89d369cf1249c1081972e11b1ba8073b8af820accffa10253641",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why did the risk-management tools that had worked for decades break down in 2008?” with a scoped proposition: The rules and tools that guide decisions in near-equilibrium conditions, where deviations are random and statistically tractable, fail in far-from-equilibrium crises, where self-reinforcing feedback creates unique events and expands the range of uncertainty itself."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Two regimes with different rules; evidence—Models broke in the crisis. It advances from The source distinguishes near-equilibrium conditions, characterized by random fluctuations amenable to statistical generalization, from far-from-equilibrium situations in which a… to All the risk-management tools and synthetic products based on the assumption that price deviations occur randomly broke down in the recent crisis, and people who relied on models…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Regulators who succeeded on smaller storms” (Lecture Two, on hundred-year storms and regime failure) and explains what it establishes: The author compares the recent crisis to a hundred-year storm and notes that regulators who had successfully dealt with five- and ten-year storms were less successful when they applied the same methods to the hundred-year storm, showing the regime failure at the level of policy practice rather than…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: The near/far distinction is an analytical device the author introduces to make sense of a confusing reality and does not accurately describe it, since real situations contain mixed and changing dynamics."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Risk management needs a regime-aware response rather than blind extrapolation of models that worked in normal times, and policy must change stance conditional on whether the system is near or far from equilibrium."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The prose says the models had served participants in near-equilibrium conditions, but the visible “near-equilibrium” link targets Far From Equilibrium. That makes the decoder’s central contrast route to its opposite."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S05",
+      "name": "Open Society Needs Truth-Seeking Alongside Freedom",
+      "path": "threads/Open Society Needs Truth-Seeking Alongside Freedom.md",
+      "note_sha256": "fd450a721b1c454147a9642d69b0b92b283ff1d50a7bed8463974580c848c0f9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If freedom of thought and elections follow from fallibility, why are they not sufficient for an open society?” with a scoped proposition: An open society requires more than free discourse and elections: because political actors can use freedom to manipulate, it also needs an explicit public commitment to the cognitive pursuit of truth and respect for objective constraints."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—The flaw in Popper's concept; mechanism—Truth as an explicit requirement; inference—Instrumental and intrinsic value. It advances from Popper assumed the main purpose of thinking is to understand reality, but in a democracy the primary objective of politicians is to get elected, so the manipulative function can… to Open society is desirable both as a means (it deals with problems more successfully when cognitive function takes precedence) and as an end in itself (the intrinsic value of…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The 2004 reelection of George W. Bush” (Lecture Three, on reconsidering open society after 2004) and explains what it establishes: The event that forced the author to reconsider open society was the reelection of an administration that violated the principles it claimed to stand for through human rights abuses and the invasion of Iraq on false pretenses, yet was returned to power; the case demonstrates that free political…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Truth commitments remain fallible and must not become a new dogma imposed without criticism; the requirement is a cultural commitment to truthfulness, not a claim to possess final truth."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Democracy's legitimacy depends on an electorate that punishes deception and cherishes truthfulness, so institutional design must protect the cognitive function in politics rather than assume free elections will produce it automatically."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Applies fallibility and reflexivity to political order.); Open Society Turns Fallibility Into Peaceful Correction (elaboration: States the institutional response to the political failure this thread identifies.); Democratic Competition Can Reward Manipulation Over Truth (elaboration: Identifies the political failure mode within open society.); Manipulation…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S20",
+      "name": "Open Society Turns Fallibility Into Peaceful Correction",
+      "path": "threads/Open Society Turns Fallibility Into Peaceful Correction.md",
+      "note_sha256": "e8f691f03d803ee68826961e532ceb87ecc442dfebb35b10b32d566044f7c530",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If perfect knowledge is beyond the human intellect, what institutional arrangement does that premise recommend?” with a scoped proposition: Because perfect knowledge is beyond the scope of the human intellect, a society characterized by freedom of speech and thought, free elections, the rule of law, and reform without violence is preferable to one that imposes its ideology by force, since such an arrangement builds fallibility into the structure of social…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Popper's epistemological justification of democracy; mechanism—Division of powers blocks claims to ultimate truth; inference—Instrumental value conditional on truth-seeking. It advances from Popper justified democracy by an epistemological argument: since perfect knowledge is beyond the scope of the human intellect, a society characterized by the freedom of speech and… to Open society is desirable both as a means to an end, because it enables a society to understand the problems confronting it and deal with them more successfully provided it gives…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Popper's claim that only democracy permits reform without violence” (Lecture Three, on reform without violence) and explains what it establishes: Popper argued that only democracy provides an institutional framework that permits reform without violence, and so the use of reason in politics matters. The author treats this as the core institutional claim: the value of open society is that it substitutes the correction of error through…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Freedom alone does not guarantee critical discourse, because manipulative incentives can dominate it; the legitimacy of an open society rests on its capacity to correct, not on an assumption that its citizens always seek the truth."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Institutional design should protect freedom of speech and press, freedom of association and assembly, and the rule of law so that citizens can speak truth to power, treating fallibility as the warrant for pluralism and correction rather than as a license for imposed certainty."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Open Society Needs Truth-Seeking Alongside Freedom (prerequisite: States the institutional response to the political failure the parent identifies.); Democratic Competition Can Reward Manipulation Over Truth (qualification: Names the failure mode that shows why freedom alone is insufficient.); Fallibility Makes Certainty a Political Hazard (evidence: Supplies the epistemic premise from which peaceful correction…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S32",
+      "name": "Reflexive Forecasting Produces Scenarios, Not Certainty",
+      "path": "threads/Reflexive Forecasting Produces Scenarios, Not Certainty.md",
+      "note_sha256": "bfc81cbd1a93ec8ebf4fe4c0bb4c56ee7bbb304618b398b1daaeb66983f2f693",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If the future is inherently uncertain, what kind of forecast remains possible and useful?” with a scoped proposition: Because reflexivity makes the future inherently uncertain, participants can identify plausible directions and prescribe desirable outcomes but cannot reliably predict exact timing, paths, or the full range of uncertainty, so the appropriate posture is conditional scenarios, risk limits, and adaptable institutions…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—Uncertainty from the causal role of thinking; mechanism—Plausible scenarios rather than a determinate forecast; inference—Shifts in relative position are more predictable than paths. It advances from The reflexive, two-way connection between thinking and reality and the causal role of misunderstandings introduce an element of uncertainty that, except in the simplest… to Although the range of uncertainties for the actual course of events is very wide, shifts in relative positions can be predicted with greater certainty, so that even when timing…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The three reasoning moves accurately track Lecture Five’s limits on prediction, but the Evidence and Cases section is a generic placeholder rather than the required concrete anchor for a major thread."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Uncertainty does not eliminate the possibility of better or worse analysis; it limits the strength of any claim to foresight, and a directional judgment remains meaningful even when its timing and path cannot be known."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Analysis should deploy conditional scenarios, risk limits, and adaptable institutions rather than treating a directional judgment as a complete prediction, and decision-makers should budget for an uncertain range of uncertainty rather than plan against a single forecast."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Sets the practical epistemic limit that any application of the root claim must respect.); Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises (elaboration: Explains why forecasting fails precisely in the regime where standard tools break down.); Volatility Changes the Range of Feasible Positions (elaboration: Shows why the range of uncertainty is…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S02",
+      "name": "Reflexivity Connects Belief, Action, and Reality",
+      "path": "threads/Reflexivity Connects Belief, Action, and Reality.md",
+      "note_sha256": "0516e8b2870a9b038090bb1e10e4b1808de8fb4feb601962e391961d4156f1c3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “How exactly do participants' beliefs become part of the reality they are trying to describe?” with a scoped proposition: When the cognitive and participating functions operate together, participants' beliefs guide actions that alter the facts on which later beliefs depend, setting up a continuous circular process that denies either function a stable independent variable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the major-role chain premise—Two functions in opposite directions; mechanism—The continuous circular process; inference—Correspondence truth is not enough. It advances from The cognitive function runs from world to mind and the participating function from mind to world; when both operate at once, the independent variable of each is the dependent… to Because the participating function can change the facts, a statement that corresponds to current facts may have brought about that correspondence itself, so even a cognitive…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The reflexive statement about a revolutionary moment” (Lecture One, on reflexive statements and truth) and explains what it establishes: The source contrasts 'It is raining,' whose truth is independent of the statement, with 'This is a revolutionary moment,' whose truth value depends on the impact the statement makes, giving a precise linguistic test for when a description is reflexive and therefore self-altering."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: The loop's effects vary in strength and can be checked or reversed by other forces, and the two functions can be analytically distinguished even though they cannot be fully separated in practice."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Theories of markets, politics, and institutions must model correction and feedback rather than assume a fixed object of knowledge, and any forecast must treat its own publication as a potential input to the situation it describes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Human Affairs Must Be Understood as Reflexive (prerequisite: Defines the causal engine that powers the root claim.); Cognitive and Participating Functions Interfere (elaboration: Explains the uncertainty generated inside this engine.); Feedback Can Correct or Amplify Error (elaboration: Classifies the dynamics the engine can produce.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S30",
+      "name": "Reserve-Currency Privilege Produces Global Imbalances",
+      "path": "threads/Reserve-Currency Privilege Produces Global Imbalances.md",
+      "note_sha256": "9edda32f9905da1eed72a9361959bf46601a23e2add1a0e1900e3cf77fc43e7c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “What does it cost the world for one country's currency to serve as the main reserve asset, and what would reduce that cost?” with a scoped proposition: The use of one national currency as the central reserve asset gives its issuer unusual financing capacity while transmitting deficits, confidence shifts, and adjustment costs to the rest of the world, producing dangerous imbalances that a more balanced reserve arrangement such as expanded Special Drawing Rights could…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—The issuer of the reserve currency is more equal; mechanism—Deficits financed by others until confidence fades. It advances from Although the rules laid down by the Washington Consensus are supposed to apply equally, the United States as the issuer of the main international currency is more equal than the… to Starting in the 1980s the United States built up an ever-increasing current account deficit that could have continued indefinitely because Asian countries, first under Japan and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Special Drawing Rights as a partial remedy” (Lecture Five, on SDRs and reducing imbalances) and explains what it establishes: The author proposes that the United States ought not to shy away from the wider use of Special Drawing Rights, since SDRs are denominated in several national currencies so that no single currency enjoys an unfair advantage, that this should induce China to abandon pegging its currency to the dollar…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Changing a currency order is politically difficult and can create new problems if it outruns institutional capacity, since newly added currencies such as the renminbi may not be fully convertible, so the dollar could still reestablish itself as the preferred reserve currency provided it is prudently managed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: A more balanced international reserve arrangement, built around an expanded and appropriately governed role for Special Drawing Rights, can reduce the instability created by one state's privileged monetary role and the imbalances that privilege transmits to the rest of the world."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: International Finance Is an Unequal Political Order (prerequisite: Identifies the monetary mechanism within the order the parent describes.); International Crisis Discipline Is Asymmetric (elaboration: Shows how the privilege underwrites the asymmetry of crisis discipline.); Multilateral Reform Requires Equal Participation and Constraint (application: Names the reserve-arrangement reform that the multilateral…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S18",
+      "name": "Systemic Risk Cannot Be Delegated to Individual Exit",
+      "path": "threads/Systemic Risk Cannot Be Delegated to Individual Exit.md",
+      "note_sha256": "ef8262ad35f4f94c987d5f411fce97a3163390962c76b54364a035e4c1be2293",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why can individually rational risk management still produce a collapse, and what must regulators see that participants cannot?” with a scoped proposition: When many participants hold similar exposures, each may believe it can dispose of its positions in time, but collective liquidation creates a discontinuity or collapse that no individual can avoid, so systemic risk cannot be left to individual participants and regulators must monitor major positions, derivatives, and…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Individual exit fails when everyone is on the same side; mechanism—Hidden correlations through derivatives and leverage. It advances from Participants may ignore systemic risks in the belief that they can always dispose of their positions, but regulators cannot ignore them because if too many participants are on the… to Interconnected positions, derivatives such as credit default swaps and knockout options, and concentrated leverage create hidden imbalances that turn individually rational…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Firewalls removed and markets falling in quick succession” (Lecture Two, on interconnected markets and the Lehman collapse) and explains what it establishes: In the recent crisis the collapse of the subprime mortgage market led to the collapse of one market after another in quick succession because the markets were all interconnected and the firewalls had been removed by deregulation, and the collapse reached its climax with the bankruptcy of Lehman…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Monitoring systemic risk does not require eliminating all risk-taking or innovation; the aim is visibility into major exposures and the power to restrict or forbid the instruments that create hidden imbalances, not to suppress markets as such."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Regulators must monitor the positions of all major participants, including hedge funds and sovereign wealth funds, restrict or forbid derivatives that create hidden imbalances, and treat aggregate exposure as a distinct object of policy that cannot be reduced to the sum of individual portfolio risks."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Markets Can Alter the Fundamentals They Price (prerequisite: States the collective-risk implication that follows when prices move fundamentals.); Credit and Collateral Can Form a Self-Validating Loop (evidence: Names the leverage channel through which collective positions become fragile.); Too-Big-to-Fail Guarantees Create a One-Way Institutional Commitment (application: Shows the institutional commitment that…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S12",
+      "name": "Tentative Expectations Create Persistent Price Distortions",
+      "path": "threads/Tentative Expectations Create Persistent Price Distortions.md",
+      "note_sha256": "5ac3d8acbef2935a1cfe2901138dd41380a0042a66db08794474b7041737d5cd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “If most distortions do not become bubbles, why are prices still systematically distorted?” with a scoped proposition: Because participants must act on uncertain expectations about decisions no one has yet made, prices are persistently distorted by tentative, biased views, producing ordinary fluctuation even in the absence of a full boom-bust process."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Decisions under unavoidable uncertainty; objection—Rational expectations refuted. It advances from Market participants cannot base decisions on knowledge because they must anticipate a future contingent on decisions not yet made, so under fallibility they are obliged to act on… to Rational expectations theory tried to circumvent this by postulating a single correct set of expectations around which views converge, but that postulate has no resemblance to…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Sloshing waves as ordinary distortion” (Lecture Two, on ordinary fluctuation versus bubbles) and explains what it establishes: The author compares the everyday price distortions produced by tentative expectations to waves sloshing in a swimming pool, distinct from the tidal waves of bubbles; the case shows that distortion is the normal condition of markets, not an exceptional event requiring a full boom-bust."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Some distortions remain small and are checked by negative feedback, producing ordinary fluctuation rather than crisis; only occasionally does a distortion escalate into a boom-bust process."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Price movement should not be treated as proof that all available information has been correctly aggregated, and analysis of markets must build in the tentative, biased character of expectations rather than assuming convergence to a single correct view."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Markets Can Alter the Fundamentals They Price (prerequisite: States the generic source of distortion in the market thread.); Boom–Bust Processes Amplify Trends and Misconceptions (application: Shows what happens when a distortion escalates rather than stays small.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S28",
+      "name": "The Financial Crisis Exposed a Failing International Architecture",
+      "path": "threads/The Financial Crisis Exposed a Failing International Architecture.md",
+      "note_sha256": "f47069ffb1cb54164f3b6a096f2f6ff33e338a333eee29db8b2a234f776d70d3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why did the 2007-2008 crisis reveal that the existing international institutions could no longer do their job?” with a scoped proposition: Because the 2007-2008 crisis originated at the center and spread to the periphery only after Lehman, it showed that institutions designed to discipline peripheral borrowers lacked the capital, tools, and legitimacy to manage a storm in globally interconnected private finance, and must be redesigned for the actual…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—A storm that originated at the center; mechanism—Institutions built for the wrong problem. It advances from The financial crisis of 2007-2008 was different from earlier ones because it originated at the center and drew the periphery in only after the bankruptcy of Lehman Brothers, so… to The IMF was faced with a novel task of protecting the periphery from a storm that originated at the center, it did not have enough capital, and it was designed to deal with…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “A trillion dollars raised to protect the periphery from the center” (Lecture Five, on raising a trillion dollars and the IMF's adaptation) and explains what it establishes: When the crisis originated at the center and spread to the periphery, the IMF did not have enough capital, so member countries banded together and raised a trillion dollars, and even so the IMF had difficulty coping because it was designed for public-sector problems while the credit shortage…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Adaptation by existing institutions, however remarkable, can mitigate immediate damage without resolving the underlying representational imbalance that left them undercapitalized and misaligned with the actual channels of crisis."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Global institutions must be redesigned for the actual sources and channels of crisis rather than only the problems they were originally created to manage, which means more capital, tools for private-sector credit shortages, and representation that matches the current distribution of economic power."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: International Finance Is an Unequal Political Order (prerequisite: Identifies the institutional turning point within the order the parent describes.); International Crisis Discipline Is Asymmetric (evidence: Supplies the two-tier structure whose breakdown this thread narrates.); Multilateral Reform Requires Equal Participation and Constraint (application: States the redesign that follows once the architecture's…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S26",
+      "name": "Too-Big-to-Fail Guarantees Create a One-Way Institutional Commitment",
+      "path": "threads/Too-Big-to-Fail Guarantees Create a One-Way Institutional Commitment.md",
+      "note_sha256": "0361bb47d6834afda28c78f1239022519eb52110c50e7201888390844792e626",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why does rescuing systemically important institutions create a permanent obligation, and what must follow from it?” with a scoped proposition: Once authorities credibly rescue institutions whose collapse threatens the system, they cannot withdraw the guarantee without first reducing the leverage, risk-taking, compensation, and concentration that make it necessary, so too-big-to-fail banks must accept restrictions that make the guarantee less likely to be…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—An implicit guarantee that cannot be credibly withdrawn; mechanism—Restrictions that make the guarantee less likely to be called. It advances from In carrying out the duty of preventing the system from collapsing, the financial authorities have extended an implicit guarantee to all institutions that are too big to fail, and… to Because the guarantee cannot be withdrawn, too-big-to-fail banks must use less leverage and accept restrictions on how they invest depositors' money, deposits should not finance…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “After Lehman, guaranteeing every systemically dangerous institution” (Lecture Two, on life support and the post-Lehman guarantee) and explains what it establishes: After the bankruptcy of Lehman Brothers financial markets had to be put on artificial life support, which meant that governments had to effectively guarantee that no other institution whose failure could endanger the system would be allowed to fail. The case shows the guarantee emerging from crisis…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Breaking up or constraining institutions can have transition costs and must be designed with systemic conditions in view; the point is that the guarantee is a path-dependent commitment created by prior crisis response, not a freely chosen policy that can be switched off at will."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Once a too-big-to-fail guarantee exists, regulators must impose the leverage, investment, compensation, and structural restrictions that make it less likely to be invoked, treating the guarantee as a permanent institutional commitment that demands corresponding constraint rather than as a temporary liquidity measure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Market Order Requires Ethical and Institutional Restraint (prerequisite: Applies agency and systemic responsibility to a specific institutional commitment.); Systemic Risk Cannot Be Delegated to Individual Exit (evidence: Names the systemic-risk condition that makes the guarantee necessary in the first place.); Emergency Support and Permanent Reform Have Opposite Timing (qualification: Sets the timing within which…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S24",
+      "name": "Transparency Can Rebalance Asymmetric Representation",
+      "path": "threads/Transparency Can Rebalance Asymmetric Representation.md",
+      "note_sha256": "5aecfb76b45e235513e15eb9819149a46af256c02ba973c073b1dfcec1eee7ee",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “How can public visibility counter an agency problem in which one side represents its interests all too well and the other barely at all?” with a scoped proposition: Disclosure and multi-stakeholder standards can make resource and governance relationships more accountable by giving citizens information about what agents receive and do, working best when disclosure covers both sides of an exchange and is supported by institutions able to use the information."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—An asymmetric agency problem behind the resource curse; evidence—Publish What You Pay and the Extractive Industries Transparency Initiative. It advances from In the resource curse the natural resources of a country belong to the people, but governments that are supposed to be their agents put their own interests first and engage in… to The Publish What You Pay campaign sought to get oil and mining companies to disclose the payments they make to governments so the amounts could be added up and governments held…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “From a fertile-fallacy slogan to a multi-stakeholder standard” (Lecture Four, on EITI and positive results in Nigeria and Azerbaijan) and explains what it establishes: The Publish What You Pay idea was a fertile fallacy: public opinion could pressure the big oil companies, but fly-by-night operators and companies in nondemocratic states were less susceptible, so the amounts could not simply be added up. The remedy came when the British government took up the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Disclosure alone can fail when important actors remain outside the standard or when citizens lack the power to demand accountability, so transparency works only when it covers both sides of an exchange and is backed by institutions able to act on the information."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Where agency problems span governments and corporations, reform should build public, multi-stakeholder standards of disclosure that expose what agents receive and do on both sides of the relationship, giving citizens the information needed to hold representatives accountable."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Publish What You Pay paragraph calls the slogan a visible “fertile fallacy” but links that phrase to Agency Problem, sending the reader to the wrong decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S10",
+      "name": "Useful Simplifications Can Become Fertile Fallacies",
+      "path": "threads/Useful Simplifications Can Become Fertile Fallacies.md",
+      "note_sha256": "fff90064c7d3cc1f6df439467575f897fdddcc63190b7d56382bea44678303e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “How can a genuinely productive idea become a source of systematic error?” with a scoped proposition: A useful piece of knowledge is liable to be overextended past its domain of validity, becoming a fertile fallacy: a doctrine that still contains a valuable kernel but misleads wherever reflexivity changes the object being studied."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain premise—Knowledge invites overexploitation; mechanism—The Enlightenment and postmodern fallacies. It advances from We can acquire knowledge but never enough to base every decision on it, so if a piece of knowledge has proved useful we are liable to overexploit it and extend it to areas where… to The Enlightenment fallacy separated reason from reality and served natural science but was misleading for human affairs, while the postmodern fallacy gave precedence to…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “The Enlightenment fallacy in economics” (Lecture Three, on the Enlightenment fallacy and economics) and explains what it establishes: The Enlightenment fallacy led economic theory to model itself on Newtonian physics and to proclaim the unity of method across natural and social science, ignoring reflexivity; its influence on the efficient market hypothesis was exposed by the collapse of the financial system, showing a fertile…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Rejecting overextension does not discard the useful kernel of the original insight; the Enlightenment dichotomy remains valid for natural science even though it misleads in human affairs."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: The test of a framework is its domain of validity rather than its earlier success or elegance, so intellectual and policy claims should be checked against the boundary where reflexivity begins rather than accepted on the strength of past performance."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Fallibility Makes Certainty a Political Hazard (prerequisite: Qualifies how fallible models develop within the epistemic premise.); Manipulation Cannot Escape Objective Constraints (qualification: Sets the limit the postmodern fallacy ignores.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S14",
+      "name": "Volatility Changes the Range of Feasible Positions",
+      "path": "threads/Volatility Changes the Range of Feasible Positions.md",
+      "note_sha256": "4563cd1fd10b06b022ae06ad4ffd121f410c76e5d1deeb48f5277a6a3bbfa16d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the source-specific question “Why can a correct directional view still lose money, and why does uncertainty itself expand during a crisis?” with a scoped proposition: When uncertainty expands, volatility and liquidity preference force risk reduction and liquidation that can override a participant's broader view, and the range of uncertainty is itself uncertain and can become practically infinite in far-from-equilibrium conditions."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Provides the supporting-role chain evidence—The author's 2008 surprise; mechanism—Liquidity preference as feedback. It advances from The author got the general direction of the 2008 markets right but did not allow for the volatility, took positions too big to withstand the swings, and was forced to reduce them… to Increased volatility requires reduced risk exposure and produces what Keynes called increased liquidity preference, which becomes an additional factor in the forced liquidation of…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the claim in “Smaller positions would have done better” (Lecture Two, on uncertainty and volatility in the crisis) and explains what it establishes: The author reports he would have done better in 2008 had he taken smaller positions and stuck with them, a concrete admission that position size and liquidity mattered as much as directional judgment, and that the rebound when liquidity preference stopped rising was almost automatic."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic complexity disclaimer: Reduced uncertainty can produce an almost automatic rebound as liquidity preference stops rising and eventually falls, but the timing and magnitude of the rebound remain uncertain."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific implication for analysis, policy, or institutional design: Position size and liquidity matter as much as directional judgment in far-from-equilibrium conditions, and risk management must budget for volatility that is itself a moving target."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains why linked decoders matter through explicit relationship roles: Boom–Bust Processes Amplify Trends and Misconceptions (prerequisite: Adds the constraint mechanism to boom-bust dynamics.); Near-Equilibrium Rules Fail in Far-From-Equilibrium Crises (prerequisite: Explains the constraint the far-from-equilibrium regime imposes on participants.)"
+        }
+      ]
+    }
+  ]
+}

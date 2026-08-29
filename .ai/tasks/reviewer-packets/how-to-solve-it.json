@@ -1,0 +1,986 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "how-to-solve-it",
+  "generated_at": "2026-08-20T19:59:44Z",
+  "section_records_sha256": "08c37a17f4acc14a714b7eeee1fbb37cbadcd1f55871f57cca2a4d05bf37cb9f",
+  "score_summary": {
+    "concepts": {"total": 15, "score2": 12, "below2": 3},
+    "threads": {"total": 32, "score2": 20, "below2": 12}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "analogy",
+      "path": "concepts/Analogy.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note attributes the Dictionary claim that analogy pervades all thinking to the Part II checklist in unit 009, while the passage is in unit 015; unit 015 is also absent from source_chapter.",
+      "suggested_repair": "Bind the definition and 'Analogy pervades all thinking' example to unit-015's Analogy article and add source chapter 15 before regenerating."
+    },
+    {
+      "kind": "concept",
+      "id": "looking-back",
+      "path": "concepts/Looking Back.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The 'Discovery versus presentation' example is bound to the Dictionary's 'Pedantry and mastery' section, which does not contain the claimed route-of-invention versus direct-explanation discussion.",
+      "suggested_repair": "Replace the misbound example with the actual 'derive the result differently' frustum passage or Pappus analysis/synthesis passage, and record that exact section and locator."
+    },
+    {
+      "kind": "concept",
+      "id": "problem-to-find",
+      "path": "concepts/Problem to Find.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note calls its third example the Dialogue's principal-parts passage, but the canonical anchor points to unit 009; the quoted idea appears in unit 014 and chapter 14 is omitted from source_chapter.",
+      "suggested_repair": "Rebind the dialogue example to unit-014 line/section 'How to Solve It: a dialogue' and include chapter 14, or rewrite the example explicitly as the unit-009 checklist."
+    },
+    {
+      "kind": "thread",
+      "id": "P06",
+      "path": "threads/Identify the Unknown, Data, and Condition.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The boundary that the principal parts may need revision is plausible but generic; the note does not tie it to Polya's later restatement or variation prompts.",
+      "suggested_repair": "Anchor the qualification to the source's restatement/variation sequence and explain exactly when revisiting unknown, data, or condition is warranted."
+    },
+    {
+      "kind": "thread",
+      "id": "P07",
+      "path": "threads/Test Whether the Condition Can Determine the Unknown.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The claim that a provisional feasibility guess can remain unresolved until later is not supported by the five checklist questions or another cited source passage.",
+      "suggested_repair": "Add a source case where determinacy emerges only during solving, or narrow the qualification to what the checklist itself establishes."
+    },
+    {
+      "kind": "thread",
+      "id": "P11",
+      "path": "threads/Recall a Related Problem Through the Unknown.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The phrase 'same or a similar unknown' links the visible word 'unknown' to [[Analogy]] instead of [[The Unknown]], assigning the source's retrieval cue to the wrong concept note.",
+      "suggested_repair": "Change [[Analogy|unknown]] to [[The Unknown|unknown]] and retain Analogy only where the note explicitly discusses structural comparison."
+    },
+    {
+      "kind": "thread",
+      "id": "P12",
+      "path": "threads/Transfer Methods, Not Just Prior Results.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second move says to identify and adapt a structural relation but supplies no worked transfer, so it largely restates the claim rather than reconstructing the adaptation mechanism.",
+      "suggested_repair": "Add the parallelepiped-to-right-triangle sequence: identify the shared target relation, introduce the auxiliary triangle, apply Pythagoras, and verify the adapted conditions."
+    },
+    {
+      "kind": "thread",
+      "id": "P12",
+      "path": "threads/Transfer Methods, Not Just Prior Results.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its only anchor repeats the Part II transfer questions; it does not show a source case in which a remembered method is actually adapted and made operative.",
+      "suggested_repair": "Bind a concrete Part I case, such as transferring the right-triangle method to the parallelepiped after adding the face diagonal, and explain what the case proves."
+    },
+    {
+      "kind": "thread",
+      "id": "P12",
+      "path": "threads/Transfer Methods, Not Just Prior Results.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The phrase 'recalled method' links to [[Auxiliary Problem]], conflating a general transferred method with one optional device; [[Analogy|adaptation]] also overassigns adaptation to analogy.",
+      "suggested_repair": "Remove the misleading aliases, link 'auxiliary element' only to Auxiliary Problem, and explain separately when transfer uses analogy, a prior result, or an auxiliary construction."
+    },
+    {
+      "kind": "thread",
+      "id": "P13",
+      "path": "threads/Restatement Can Expose a New Route.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both moves paraphrase the checklist instruction to restate; neither shows how a changed formulation reveals a relation that was previously hidden.",
+      "suggested_repair": "Use Polya's parabola/directrix restatement or the conical-vessel rate restatement to show the original wording, the transformed relation, and the newly available operation."
+    },
+    {
+      "kind": "thread",
+      "id": "P13",
+      "path": "threads/Restatement Can Expose a New Route.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The concrete anchor is only the Part II prompt 'Could you restate the problem?'; it never demonstrates restatement producing the claimed new route.",
+      "suggested_repair": "Bind the thread to the unit-015 parabola example or another worked source restatement and explain which technical terms or relations change."
+    },
+    {
+      "kind": "thread",
+      "id": "P14",
+      "path": "threads/Specialization Tests a Simpler Instance.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning claims a simpler case guides discovery of the original solution, but the only worked material specializes an already-derived frustum formula as a check.",
+      "suggested_repair": "Either reconstruct the less-ambitious auxiliary-problem route that feeds back into the original problem, or narrow the thread to specialization as verification."
+    },
+    {
+      "kind": "thread",
+      "id": "P14",
+      "path": "threads/Specialization Tests a Simpler Instance.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The prism-and-pyramid frustum anchor supports checking a general formula, not the planning claim that a special instance reveals a method for solving the original.",
+      "suggested_repair": "Add the Dictionary's less-ambitious stepping-stone example and explain the supplementary step back to the original, or realign the claim and parent with looking-back verification."
+    },
+    {
+      "kind": "thread",
+      "id": "P14",
+      "path": "threads/Specialization Tests a Simpler Instance.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The sole graph role says the note elaborates planning, while its concrete evidence and final sentence primarily establish a checking function.",
+      "suggested_repair": "Clarify with source evidence how specialization supports A Plan Is a Discovered Connection, or connect/reparent the note to the looking-back verification branch."
+    },
+    {
+      "kind": "thread",
+      "id": "P16",
+      "path": "threads/Analogy Reduces the Unfamiliar to a Known Structure.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "In the contrast between unknown-based recall and analogy, the visible word 'unknown' links to [[Analogy]], assigning the unknown-based route to the wrong concept.",
+      "suggested_repair": "Change [[Analogy|unknown]] to [[The Unknown|unknown]] and keep the separate Analogy link on the analogy-based route."
+    },
+    {
+      "kind": "thread",
+      "id": "P22",
+      "path": "threads/Intuition and Formal Proof Can Complement Each Other.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The visible word 'proof' links to [[Problem to Prove]], conflating the act or standard of proof with Polya's distinct task type 'problem to prove.'",
+      "suggested_repair": "Remove the [[Problem to Prove|proof]] alias unless the prose explicitly discusses that task type; keep Verification as the concept governing the two checking modes."
+    },
+    {
+      "kind": "thread",
+      "id": "P24",
+      "path": "threads/Alternative Derivations Expose the Point of a Method.md",
+      "dimension": "claim",
+      "score": 2,
+      "concern": "The claim is coherent and decoder-worthy, but 'exposes the transferable core' is broader than the cited source's explicit benefits of a clearer route and independent confirmation.",
+      "suggested_repair": "During human review, confirm the broader transfer inference or narrow the claim to clarity and independent corroboration before acceptance."
+    },
+    {
+      "kind": "thread",
+      "id": "P24",
+      "path": "threads/Alternative Derivations Expose the Point of a Method.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves assert essence-versus-detour and pedagogical value abstractly; neither reconstructs one of Polya's actual second derivations or shows what structural feature it reveals.",
+      "suggested_repair": "Use the frustum's long calculation and clearer geometric derivation as ordered moves, identifying exactly which relation the second route makes visible."
+    },
+    {
+      "kind": "thread",
+      "id": "P24",
+      "path": "threads/Alternative Derivations Expose the Point of a Method.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Both reasoning points are bound to 'Pedantry and mastery,' which contains no route-of-invention discussion, and the concrete anchor substitutes the Inventor's Paradox for an alternative derivation.",
+      "suggested_repair": "Replace all three bindings with the Dictionary's 'Can you derive the result differently?' discussion and frustum second-derivation example, using exact section locators."
+    },
+    {
+      "kind": "thread",
+      "id": "P24",
+      "path": "threads/Alternative Derivations Expose the Point of a Method.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The caveat that indirect or exploratory routes may be more illuminating is sensible but generic and not supported by the note's declared source anchors.",
+      "suggested_repair": "Ground the qualification in a specific source comparison between a longer discovery route and a clearer second derivation, stating what each route preserves."
+    },
+    {
+      "kind": "thread",
+      "id": "P24",
+      "path": "threads/Alternative Derivations Expose the Point of a Method.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The parent relationship is explained, but [[Heuristic|transferable core]] assigns a broad phrase to Heuristic without explaining which reusable operation is transferred.",
+      "suggested_repair": "Name the actual heuristic operation revealed by the second derivation and link it explicitly, or leave 'transferable core' unlinked."
+    },
+    {
+      "kind": "thread",
+      "id": "P25",
+      "path": "threads/Reuse Methods and Results in New Problems.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The cafeteria and center-to-corner applications are labeled [[Generalization|altered parameters]], but the note does not show that they broaden a problem into a containing family rather than merely reapply it.",
+      "suggested_repair": "Distinguish analogy/application from generalization in the connection prose, and reserve the Generalization link for an explicit broader-family move."
+    },
+    {
+      "kind": "thread",
+      "id": "P30",
+      "path": "threads/Discovery and Presentation Serve Different Purposes.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The Pappus analysis/synthesis move is concrete, but the second move about preserving a pedagogical exploratory route is a generic assertion bound to an unrelated Dictionary section.",
+      "suggested_repair": "Keep the reversed-order analysis/synthesis chain and replace the second move with a source-backed inference from the algebraic example, or provide a valid pedagogical source passage."
+    },
+    {
+      "kind": "thread",
+      "id": "P30",
+      "path": "threads/Discovery and Presentation Serve Different Purposes.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The algebraic Pappus anchor is valid, but the second point is incorrectly bound to 'Pedantry and mastery,' which does not discuss discovery routes or presentation.",
+      "suggested_repair": "Remove the invalid Pedantry binding and ground every remaining assertion in the Pappus analysis/synthesis passage or another exact source section."
+    },
+    {
+      "kind": "thread",
+      "id": "P30",
+      "path": "threads/Discovery and Presentation Serve Different Purposes.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The statement that an exploratory route can be pedagogically valuable could apply to any book on mathematical exposition and has no valid source-specific anchor here.",
+      "suggested_repair": "Cite and explain a Polya passage that preserves exploratory procedure for teaching, or replace the caveat with a boundary directly supported by analysis and synthesis."
+    },
+    {
+      "kind": "thread",
+      "id": "P31",
+      "path": "threads/Mathematics Has an Inventive as Well as Deductive Face.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The link to Heuristics Teach Mental Operations Rather Than Answers is labeled 'prerequisite,' but its explanation says the current two-faces claim is the philosophical premise for that target, reversing the declared direction.",
+      "suggested_repair": "Relabel the edge to show that P31 supports or provides context for P05, and state the dependency direction consistently."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "heuristic",
+      "name": "Heuristic",
+      "path": "concepts/Heuristic.md",
+      "note_sha256": "eea70ccd6e2418bf285073a750bd86b4f0aedecc65015cc822851a0942d4fb56",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines both heuristic as the study of invention and as a non-guaranteeing prompt such as 'What is the unknown?'"},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how prompts cue recall or restatement and become independently usable mental habits through repetition."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses specific evidence from the four-phase list, dialogue, Dictionary scaffolding analogy, preface, and Part IV hints."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates heuristic from Plan, Algorithm, and Hint with positive distinctions and explicit non-equivalence."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions heuristic as the namesake engine of P05, the four-phase P00 cycle, and reflective P04 practice."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-unknown",
+      "name": "The Unknown",
+      "path": "concepts/The Unknown.md",
+      "note_sha256": "0096263d4dadc2e4ae14854fddc0d749ca7ae1ee5bbdc830062b2e99ed7bfc35",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the unknown as the sought object, quantity, construction, or proposition and locates it among a find-problem's parts."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows the unknown acting as both planning target and retrieval key for formerly solved problems."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The parallelepiped diagonal, conical-vessel rate restatement, and checklist prompt each illuminate a distinct use."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the sought target from given Data and from the Condition relating target to givens."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept specifically to identifying problem parts, related-problem recall, and planning."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "data",
+      "name": "Data",
+      "path": "concepts/Data.md",
+      "note_sha256": "68fbd6422d14c183497fa7296b337359cd8f5d1435b6a1417f6c66fd0ad67c29",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines data as given facts, quantities, objects, or assumptions, including their proof-task analogue in a hypothesis."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains data as constraints on legitimate transformations and as a completeness check on a result."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses a, b, c in the parallelepiped and the checklist's repeated data questions to show operation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Cleanly separates given Data from the sought Unknown and the relational Condition."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places Data in the principal-parts, whole-condition, and independent-checking arguments."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "condition",
+      "name": "Condition",
+      "path": "concepts/Condition.md",
+      "note_sha256": "12be69ee8210644b0370984705223a5f33537194618ae465d29d360cd369a653",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines condition as the relation the unknown and data must satisfy, not merely another given."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains adequacy testing and deliberate weakening of a condition to create loci and auxiliary questions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The parallelepiped sufficiency check, inscribed-square locus, and checklist battery directly support the account."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes relational constraint from both target and given elements in positive and negative terms."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links Condition to determinacy testing and to the planning discipline of dropping and recovering constraints."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "auxiliary-problem",
+      "name": "Auxiliary Problem",
+      "path": "concepts/Auxiliary Problem.md",
+      "note_sha256": "74afa1143cf4deb25ac555970a1fa9542ddf8f3f20721afdb72949fbe7c200e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an auxiliary problem as an intermediate task used as a means toward the original problem."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how an intermediary quantity or task supplies a missing relation while remaining tethered to the original."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The face diagonal y and the checklist's auxiliary-problem prompt provide two source-specific examples."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a constructed subproblem from perceived Analogy and from mere Restatement."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the concept as the mechanism of P17 and its concrete spatial realization in P18."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "analogy",
+      "name": "Analogy",
+      "path": "concepts/Analogy.md",
+      "note_sha256": "a88a5e9accb68073909623af2bf4408eea63ad10d10c3e0d66ee173f9fbbf0b6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines analogy as agreement among relations of parts and contrasts it with surface similarity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains role-mapping from rectangle diagonal to parallelepiped diagonal and the need to verify transfer."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Two parallelepiped examples are specific, but the Dictionary-wide claim is bound to unit 009 instead of its actual unit 015 source."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes structural comparison from an Auxiliary Problem and from same-problem Specialization."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects analogy to the dedicated P16 bridge, planning transformations, and later method reuse."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "specialization",
+      "name": "Specialization",
+      "path": "concepts/Specialization.md",
+      "note_sha256": "320a326ca7f9fd33638a9c5f797e4e6a05694320ab4597adcda3ccf509aed5b6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines specialization as movement from a set or broad task to a contained, concrete case."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how restricting the state space exposes patterns while requiring proof back to the full case."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The frustum limiting cases and warning against unduly specialized figures show both productive and misleading uses."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates narrowing from Generalization's broadening and from Analogy's comparison across problems."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places specialization in the dedicated P14 planning/checking thread and P23's structural tests."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "generalization",
+      "name": "Generalization",
+      "path": "concepts/Generalization.md",
+      "note_sha256": "c3a53346b2bec3912b565f110d1fdc2e824caccf07621c4ea37774f8cdd6ed12",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines generalization as passing from one object or restricted set to a containing family."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how letters and parameters expose symmetry, variation, and governing relations hidden by one instance."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Numbers-to-letters, the conical-vessel variables, and the Inventor's Paradox ground the mechanism across recurrences."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts scope-broadening with Specialization and with cross-problem Analogy."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept to P15's governing-relation claim and P25's reuse repertoire."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "plan",
+      "name": "Plan",
+      "path": "concepts/Plan.md",
+      "note_sha256": "dc71593c79ee0f175fe6f512dddfb24c389360a432dab37dcf9c9e116400bc65",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a plan as the outline of operations connecting givens to the sought result."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains planning as discovering a connection that execution later fills in and verifies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Conceiving the plan, connecting data to unknown, securing the main connection, and Pappus analysis supply recurring evidence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the concrete route from a general Heuristic and from later Verification."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places Plan at the center of the major planning, execution, and structure-versus-detail threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "looking-back",
+      "name": "Looking Back",
+      "path": "concepts/Looking Back.md",
+      "note_sha256": "90b9bc7a89409bd28f3b5968673c1bba56e7a08131cc465651a55d5a24dd49e0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the fourth phase as reexamining both result and route for checks, alternatives, simplification, and reuse."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how structural tests and reuse questions convert a finished answer into transferable method."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The checklist, Classroom, and Part IV anchors are strong, but 'Discovery versus presentation' is bound to an unrelated Pedantry section."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the broad reflective phase from step-level Verification and pre-execution Plan."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Looking Back to P04 and its checking, alternative-derivation, reuse, and presentation branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "independent-work",
+      "name": "Independent Work",
+      "path": "concepts/Independent Work.md",
+      "note_sha256": "f7053de5477deab8d2d69bd7543b8466639b189a23d9d58915f68f61a3efeae7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines independent work as the learner's active share in finding and justifying a solution."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains calibrated teacher help and the transfer from external prompts to self-posed questions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Classroom calibration, the preface's independent thinking, and Part IV's earnest attempt ground the concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes learner ownership from Hint as intervention and Heuristic as the prompt system."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions independence as the capacity protected by P26, built by P27, and presupposed by P28."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "hint",
+      "name": "Hint",
+      "path": "concepts/Hint.md",
+      "note_sha256": "36f5e49491deaf12def5ba755a7926db8500f45c71148b6240f42e1410796d81",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a hint as a calibrated suggestion that directs attention while withholding the whole solution."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains descent from general prompts to specific ones until the learner supplies the decisive response."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The bad Pythagoras question, Part IV hint design, and gradual questioning method are concrete and explanatory."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates external intervention from Independent Work and a particular hint from general Heuristic."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places Hint in the help-calibration, honest-attempt, and worked-solution arguments."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "verification",
+      "name": "Verification",
+      "path": "concepts/Verification.md",
+      "note_sha256": "72e6df3d1f70544a596b1c4ecdc8d64988ee7adfa76e7454189e883818c2a25d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines verification as logical, structural, numerical, or independent checking of a step, result, or argument."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains closing gaps during execution and corroborating finished results through distinct tests."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Intermediate-result tests, intuition/formal proof, and great-versus-small step checks show recurring operation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes checking from the broader Looking Back phase and from inventing a Plan."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Verification to execution, intuition-and-proof, and independent structural testing."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "problem-to-find",
+      "name": "Problem to Find",
+      "path": "concepts/Problem to Find.md",
+      "note_sha256": "8e7d3a75237568c0a2ede20ace85e1f4bba5541869a4101ba58a15e46f46f46c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the task type by its unknown, data, and condition and its goal of determining an object or value."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how recognizing the type selects the appropriate find-questions and planning transformations."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The parallelepiped and Classroom restriction are grounded, but the claimed Dialogue anchor points to unit 009 instead of unit 014."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the task from Problem to Prove and from The Unknown as only one of its parts."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept in P09's task-type distinction and P06's principal-parts procedure."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "problem-to-prove",
+      "name": "Problem to Prove",
+      "path": "concepts/Problem to Prove.md",
+      "note_sha256": "9ed6d4eff04637ea7e08dd517a3343e3f2a2b22f348f9814150edc529465e92b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the task as establishing a conclusion from a hypothesis rather than determining an unknown."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains replacing unknown-oriented prompts with conclusion, hypothesis, theorem, and auxiliary-element questions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The different-planes angle proof, 'look at the conclusion,' and preface's two faces supply concrete grounding."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates proof tasks from find tasks and from Verification as an act within either task."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept to P09's orientation distinction and P22's account of proof and intuition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P00",
+      "name": "Solving Is a Recursive Cycle of Discovery and Control",
+      "path": "threads/Solving Is a Recursive Cycle of Discovery and Control.md",
+      "note_sha256": "d114bf85aaf49805c34e15389ee0dd2358c8270f207652155bffa5c3d90cd818",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the four phases and the recursive return from condition checks and reuse to renewed problem work."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides four typed moves covering distinct functions, phase prompts, loop-backs, and internalization."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The printed four-phase headings and closing reuse question provide the two root-role anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly rejects a rigid sequence while preserving the cost of omitting a phase."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the practical discipline of delaying computation and continuing through looking back."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how all six major branches elaborate phases or the larger educational and mathematical rationale."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P01",
+      "name": "Understanding Comes Before Operations",
+      "path": "threads/Understanding Comes Before Operations.md",
+      "note_sha256": "1d355c73ad870826f4d9a8d019b2af4b20dd8e77a37f5cc2a642121caf0e4da9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Scopes understanding to statement, target, givens, and relation before calculation or construction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders principal-part identification, condition testing, and representation as three distinct preparatory moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The checklist's complete understanding block concretely supplies every move and the anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows understanding to deepen during solving without abandoning the required initial orientation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how the phase prevents work on a misread, impossible, or underdetermined task."},
+        {"dimension": "connections", "score": 2, "rationale": "Each child is given a distinct role: parts, feasibility, representation, or task-type scope."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P02",
+      "name": "A Plan Is a Discovered Connection",
+      "path": "threads/A Plan Is a Discovered Connection.md",
+      "note_sha256": "a17b1b9ab6e10cadcac7a3a42a608bf2772a05ac58c552b1b595c77f69a68af4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies planning's contestable core as a discovered connection between the unknown and givens."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from connection-seeking through recall/transformation to rechecking the full condition."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The parallelepiped route from related problem to auxiliary right triangle gives the required major-thread anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves planning's uncertainty and the need to develop and test a partial idea."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs effort toward inventive relation-building rather than premature computation."},
+        {"dimension": "connections", "score": 2, "rationale": "All nine child transformations and discipline checks receive differentiated explanatory roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P03",
+      "name": "Execution Requires Patient Local Verification",
+      "path": "threads/Execution Requires Patient Local Verification.md",
+      "note_sha256": "bc198267785b023b266dcbbeb74d230f48bcd86e0d5c621ba8e2f9ecb30d1246",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States execution as detailed operations plus justification of each important step."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders main-connection readiness, formal/intuitive checking, and great-before-small step control."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Part II dialogue supplies all three moves and the 'correct beyond doubt' anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Calibrates rigor and permits discoveries in detail without weakening step-level checking."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the concrete risk of hiding slips or assumptions between a bright idea and final answer."},
+        {"dimension": "connections", "score": 2, "rationale": "Its two child links separately elaborate level-ordering and the intuition/formal-proof standard."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P04",
+      "name": "Looking Back Creates Reusable Knowledge",
+      "path": "threads/Looking Back Creates Reusable Knowledge.md",
+      "note_sha256": "968fce876f908454e4873539703293b02dec70e3468458481e5d8493cfe108b5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why a completed solution should be checked, simplified, compared, and reused."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Progresses from inexhaustibility through reflective operations to a reusable store of methods."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The seven checks on the parallelepiped formula provide a detailed major-thread case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the demand for alternate solutions while retaining checking and reuse for important results."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains that stopping at the answer forfeits method consolidation for future problems."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns distinct roles to checking, alternative derivation, reuse, and presentation children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P05",
+      "name": "Heuristics Teach Mental Operations Rather Than Answers",
+      "path": "threads/Heuristics Teach Mental Operations Rather Than Answers.md",
+      "note_sha256": "b90a8b8a4929cdde07ece896ff39a3cb962880e4107200e5bd76c8a486544e98",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that general prompts teach reusable operations by leaving substantive work to the learner."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains cueing, unobtrusive generality, and repeated internalization as an ordered educational mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The swimming analogy and Classroom discussion of recurring self-questions anchor the major branch."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects rigid pedantry and calibrates prompt specificity to learner and moment."},
+        {"dimension": "consequence", "score": 2, "rationale": "Defines success as the student's later ability to pose productive questions independently."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains task choice, help calibration, habit formation, hint timing, and worked solutions as distinct children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P06",
+      "name": "Identify the Unknown, Data, and Condition",
+      "path": "threads/Identify the Unknown, Data, and Condition.md",
+      "note_sha256": "589c475abeca1e693b2c25c1853a3b37637dc7df80ea5aa37ab853c17d60e464",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the three-part decomposition and why it makes a find-problem workable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from naming the parts to separating and writing the condition's components."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The exact understanding-phase question block supplies a source-specific decomposition anchor."},
+        {"dimension": "qualification", "score": 1, "rationale": "Revision of the parts is asserted without tying that boundary to a cited Polya restatement or variation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects the decomposition specifically to later planning recall and verification checks."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the operationalization of the parent's first phase."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P07",
+      "name": "Test Whether the Condition Can Determine the Unknown",
+      "path": "threads/Test Whether the Condition Can Determine the Unknown.md",
+      "note_sha256": "67290f5c05857f67084d42833c00ef29db2bd0741bf958b5110961e73d9c37e8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the possible, sufficient, insufficient, redundant, and contradictory tests with precise scope."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects the checklist battery to early diagnosis of impossible or underdetermined work."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The five consecutive Part II condition questions are quoted and their placement is explained."},
+        {"dimension": "qualification", "score": 1, "rationale": "The provisional-answer caveat is plausible but absent from the cited five-question source block."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the concrete value of detecting problem defects before calculation hardens a false path."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as testing the adequacy of the principal parts identified under P01."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P08",
+      "name": "Representations Make Structure Inspectable",
+      "path": "threads/Representations Make Structure Inspectable.md",
+      "note_sha256": "d6a3f1db962dc264710c9a16cf1d1a4d50cba2d0a44313269067f7765ad4d5c5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how figures, notation, and decomposition turn opaque wording into manipulable relations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from drawing/naming to representation as an active generator of relations and auxiliaries."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The classroom-as-parallelepiped figure and x, a, b, c notation concretely demonstrate the mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Uses Polya's warning against unduly specialized figures as a material representational failure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows drawing and naming preparing both planning recall and later data-use checks."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains representation as the means by which P01's principal parts become inspectable."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P09",
+      "name": "Finding and Proving Require Different Orientations",
+      "path": "threads/Finding and Proving Require Different Orientations.md",
+      "note_sha256": "b2557302437cc1d718cf7ced9991b2cede95deb49a8eb287676f17f3f10e137b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Contrasts unknown/data/condition with hypothesis/conclusion and scopes the revised heuristic questions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Derives different prompts from the two kinds' different principal parts."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The different-planes angle proof shows 'look at the conclusion' and whole-hypothesis checks in use."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows mixed discovery-and-proof work and explicitly rejects a hierarchy of value."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes task classification the safeguard against mechanically applying find-questions to proof."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as setting the task-type scope for P01's understanding phase."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P10",
+      "name": "A Good Problem Is Sized for Curiosity and Progress",
+      "path": "threads/A Good Problem Is Sized for Curiosity and Progress.md",
+      "note_sha256": "b589feab1135523cc50378953b8cf05c5ec378f7e3f97d46fbdadb1f90906e59",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines a productive problem as understandable, interesting, and difficult enough to require invention without blocking progress."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects problem selection to the learner knowledge and curiosity that prompts must activate."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Using the classroom itself as the parallelepiped supplies a concrete task-sizing and presentation case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes difficulty relative to learner, preparation, context, and available support."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows problem selection itself becoming a teaching act required for independent discovery."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as the task-design condition for P05's heuristic prompts."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P11",
+      "name": "Recall a Related Problem Through the Unknown",
+      "path": "threads/Recall a Related Problem Through the Unknown.md",
+      "note_sha256": "f3641f13a919b3d58943bdfbac873338b81a774f2d892bc7cdd08456ff98baad",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely states the unknown as the first discriminating retrieval cue for related solved problems."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains the progression from same unknown to similar unknown as usable planning material."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The move from parallelepiped diagonal to right-triangle side concretely shows recall initiating a plan."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that a similar unknown neither guarantees method transfer nor always exists."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how unknown-indexed memory turns stored answers into an active repertoire."},
+        {"dimension": "connections", "score": 0, "rationale": "One rendered alias assigns 'unknown' to Analogy rather than The Unknown, corrupting the concept relation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P12",
+      "name": "Transfer Methods, Not Just Prior Results",
+      "path": "threads/Transfer Methods, Not Just Prior Results.md",
+      "note_sha256": "4aa2f5c0903bfce6ea162c5f00a6840686777761dabc2e3b91a96ef0cefd2ae3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly distinguishes recalling a solved problem from adapting its result or method to the present task."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The adaptation step remains abstract and does not reconstruct a source case of method transfer."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The sole anchor repeats checklist questions rather than showing a transferred method becoming operative."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires preservation of the structural relation and warns that superficial similarity can fail."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies the expert work of identifying, adapting, and enabling a prior method."},
+        {"dimension": "connections", "score": 0, "rationale": "Rendered aliases equate generic method with Auxiliary Problem and generic adaptation with Analogy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P13",
+      "name": "Restatement Can Expose a New Route",
+      "path": "threads/Restatement Can Expose a New Route.md",
+      "note_sha256": "ec0750e7324cefada1a1884aff78c4f1cbe83be5fb8e55fc0acbf824c69d8c98",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states restatement as a change of wording, notation, or relation that can expose a hidden connection."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The two moves repeat the restatement prompt without showing a formulation-to-operation causal chain."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The checklist wording is exact but insufficient as the only concrete anchor for the claimed mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires preservation of essential requirements and equivalence to the original task."},
+        {"dimension": "consequence", "score": 2, "rationale": "Gives the specific diagnostic that a stuck solver should first challenge the representation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains restatement as a planning transformation available when direct recall fails."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P14",
+      "name": "Specialization Tests a Simpler Instance",
+      "path": "threads/Specialization Tests a Simpler Instance.md",
+      "note_sha256": "9173f832bdcc7a25ab21de967a29142b4cbb0d63772fa284e46492151bbc5786",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a precise planning claim about restricting a task to expose a relation useful in the original."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The planning mechanism is generic and is not demonstrated by the note's verification-only frustum case."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Prism and pyramid limits support checking an existing formula, not solving the original via a simpler case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Correctly limits a special-case pattern to conjectural status until connected back by proof."},
+        {"dimension": "consequence", "score": 2, "rationale": "Clearly identifies both planning and checking uses, though only the latter is concretely anchored."},
+        {"dimension": "connections", "score": 1, "rationale": "The stated planning-parent role is not reconciled with the note's primarily verification-oriented evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P15",
+      "name": "Generalization Can Reveal the Governing Relation",
+      "path": "threads/Generalization Can Reveal the Governing Relation.md",
+      "note_sha256": "373a5f1d3ea2e3ff41cdb1f5d746d32547b26fe8ebc557d5b932a124394bd8e7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how a broader parameterized family can reveal structure hidden in one instance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the containing-set definition to recurrence, symmetry, invariant, and Inventor's Paradox."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Generalizing numbers to letters concretely exposes symmetry, dimension, and data-variation tests."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits generalization to families that expose rather than obscure the original constraint."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns the Inventor's Paradox into a practical planning move toward a governing relation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains generalization as the expanding transformation within P02's planning branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P16",
+      "name": "Analogy Reduces the Unfamiliar to a Known Structure",
+      "path": "threads/Analogy Reduces the Unfamiliar to a Known Structure.md",
+      "note_sha256": "3ce39ea93f0d041a9ffa98ebf8f0faabe44e811d7ef65915a45e0cf200f33f1f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Scopes analogy to verified role-mapping between a simpler model and unfamiliar problem."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts analogy-based contact with unknown-based contact and explains transfer by structural roles."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The rectangle diagonal as a model for the parallelepiped diagonal concretely anchors the mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires verifying conditions and conclusions against vivid but potentially false analogy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains analogy as a bridge when direct recall or restatement does not yield a plan."},
+        {"dimension": "connections", "score": 0, "rationale": "The unknown-based route incorrectly links the visible word 'unknown' to Analogy rather than The Unknown."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P17",
+      "name": "Auxiliary Problems Turn an Impasse into a Chain",
+      "path": "threads/Auxiliary Problems Turn an Impasse into a Chain.md",
+      "note_sha256": "14d2106c77c9ddf96ed154e35642bba2c53e26d5bd33ccbf6f1ab01fa59acad0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how an introduced task supplies a relation between disconnected data and target."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the auxiliary-element prompt to selecting a productive intermediary."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The right triangle introduced into the parallelepiped figure shows the chain-forming mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires every auxiliary task to reconnect to the original condition and unknown."},
+        {"dimension": "consequence", "score": 2, "rationale": "Converts blockage into the tactic of constructing a tractable intermediate task."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains both the concrete P18 child and this branch's intermediate-route role under P02."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P18",
+      "name": "An Auxiliary Quantity Can Simplify a Spatial Relation",
+      "path": "threads/An Auxiliary Quantity Can Simplify a Spatial Relation.md",
+      "note_sha256": "841e0f66e4876c1b9b1cb8069e83beed91154733cdeeea500cb5b336cc2a33b3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely states decomposition of a spatial diagonal through the face diagonal y."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Shows two Pythagorean relations followed by elimination of y to recover x."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The two right triangles and exact formulas provide a complete leaf-role derivation and anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits auxiliary quantities to cases where they genuinely enable a known theorem."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a concrete tactic: introduce, decompose, then eliminate the intermediary."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the note as the spatial mechanism illustrating its auxiliary-problem parent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P19",
+      "name": "Keep the Whole Condition in View During Exploration",
+      "path": "threads/Keep the Whole Condition in View During Exploration.md",
+      "note_sha256": "eeb40c3f8f2d4d712cbcb2925f77086d9d64eb81781de968f44e4fe50befdbdc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the need to return from transformations to all data and the full condition."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains how the checklist's tethering questions detect a silently changed problem."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The three questions at the end of devising are exact, source-specific, and placement-aware."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows deliberate temporary dropping of a condition when the loss is tracked and repaired."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies the tether that distinguishes productive variation from solving an easier substitute."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this note as the discipline constraint on P02's exploratory planning."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P20",
+      "name": "Incomplete Ideas Deserve Structured Follow-Up",
+      "path": "threads/Incomplete Ideas Deserve Structured Follow-Up.md",
+      "note_sha256": "79b121d7eac7d1f1ca50bd189685d38efa70400f7479f8fb1cadca688c592149",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a bounded procedure for developing and testing partial or hazy ideas."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from considering a promising idea to a changed situation and further provisional connections."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The dialogue's explicit gratitude for lesser, hazy, and corrective ideas grounds the iterative mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits persistence to an idea's promise and allows abandoning paths that stop improving understanding."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how treating partial insight as material reproduces the source's discovery dynamic."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the note as the iterative-development branch of P02's planning phase."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P21",
+      "name": "Separate Main Structure from Detailed Work",
+      "path": "threads/Separate Main Structure from Detailed Work.md",
+      "note_sha256": "71d4e61d13404344645e672b1c3ccf6db8e589f6fbe028d1c359db8045acdaa8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why a solver secures the major connection before detailed operations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders great-before-small checking and readiness of the main connection before execution."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The dialogue's exact great/small-step and secure-grasp instructions anchor both moves."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows local calculation to generate insight while preserving the outline discipline."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies wasted detail on a plan that never reaches the unknown as the avoided failure."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as organizing the execution and verification required by P03."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P22",
+      "name": "Intuition and Formal Proof Can Complement Each Other",
+      "path": "threads/Intuition and Formal Proof Can Complement Each Other.md",
+      "note_sha256": "77f12d9739e4d46c05377162b949d3e292fb9558d47d3e304ddc03bca1df4dd9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States two modes of checking and makes their balance depend on what must be clear and secure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Distinguishes intuitive seeing from formal derivation and explains their complementary contributions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The right triangle seen but not formally proved demonstrates Polya's contextual calibration."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes both mistaken intuition and poorly communicated proof without treating either label as sufficient."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the use of both modes and calibration of formal demand in execution."},
+        {"dimension": "connections", "score": 0, "rationale": "The rendered proof alias points to Problem to Prove, a task type rather than the proof act discussed."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P23",
+      "name": "Check a Result Through Independent Structural Tests",
+      "path": "threads/Check a Result Through Independent Structural Tests.md",
+      "note_sha256": "f2663e8cef82b8c2aef9f7a3bbcdcf0dff89fd7050b71706270a729a10d5e301",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why varied independent tests add credibility beyond the original derivation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from a battery of tests to independent stress of different formula implications."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The seven checks on a, b, c, limits, analogy, scale, and dimension are a detailed source case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly denies that passing structural tests substitutes for a valid derivation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why a diverse test battery is cheap, general corroboration during looking back."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as operationalizing the verification component of P04."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P24",
+      "name": "Alternative Derivations Expose the Point of a Method",
+      "path": "threads/Alternative Derivations Expose the Point of a Method.md",
+      "note_sha256": "3e5b0597c34aaa4f97bdf3e79212d086e7923d94cdbadc98d060ee8fd83656c9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "The claim coherently extends Polya's clearer-second-route prompt, though 'transferable core' is broader than the cited evidence."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Abstract essence-versus-detour assertions replace an ordered reconstruction of an actual second derivation."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Reasoning is assigned to the unrelated Pedantry section and the Inventor's Paradox is misused as the concrete derivation anchor."},
+        {"dimension": "qualification", "score": 1, "rationale": "The value of indirect exploratory routes is generic here and lacks a valid declared source anchor."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifically connects a second route to checking, structural understanding, and reusable method."},
+        {"dimension": "connections", "score": 1, "rationale": "The parent role is clear, but 'transferable core' is weakly and ambiguously assigned to Heuristic."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P25",
+      "name": "Reuse Methods and Results in New Problems",
+      "path": "threads/Reuse Methods and Results in New Problems.md",
+      "note_sha256": "47df04755c28e79471e04fa1308ac7df5f50ce5cc0fd0237db2447a1a07b9a01",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the distinct post-solution act of applying, varying, or generalizing result and method."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from imagining reuse cases to concrete reinterpretations in new configurations."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The flagpole cable case demonstrates reuse both by transferred right triangles and by the diagonal formula."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires checking preserved assumptions rather than imposing a remembered method by surface analogy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how a repeated reuse question builds an organized, retrievable repertoire."},
+        {"dimension": "connections", "score": 1, "rationale": "The altered-parameter application is labeled Generalization without showing a containing-family relation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P26",
+      "name": "Help Should Preserve the Learner's Share of Discovery",
+      "path": "threads/Help Should Preserve the Learner's Share of Discovery.md",
+      "note_sha256": "8d224d8a76a8af23b50252929dd450f0cfb1ecda17326039123158c5e947aa82",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a precise calibration principle based on present progress and future independence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the too-much/too-little dilemma to natural questions the learner could have produced."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The condemned Pythagoras question concretely identifies assistance that gives away the secret."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows more explicit instruction for beginners or high-stakes contexts without equating ownership with isolation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how calibration converts help into future capacity rather than answer delivery."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as the help-calibration rule for P05's heuristic teaching."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P27",
+      "name": "Imitation and Practice Turn Prompts into Habits",
+      "path": "threads/Imitation and Practice Turn Prompts into Habits.md",
+      "note_sha256": "633fb356595aa0855b808dc153a342bddb9d775c102f50334e0b9bbfbc3c1f1a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the progression from observing prompts to repeated use and self-prompted discovery."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects practical-skill learning by doing to repeated success and assimilation of a question."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Swimming and the teacher dramatizing his own questions concretely ground imitation and internalization."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes flexible judgment-building practice from mechanical checklist ritual."},
+        {"dimension": "consequence", "score": 2, "rationale": "Defines the endpoint as independently posing productive questions rather than reciting the list."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as the habit-formation mechanism within P05."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P28",
+      "name": "Hints Work Best After Honest Attempt",
+      "path": "threads/Hints Work Best After Honest Attempt.md",
+      "note_sha256": "25682b3140194bfcb93c5e14347fc593055e9d2b6b433d0e91733105ae1777f2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the attempt-hint-solution sequence and why struggle gives a hint semantic value."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from earnest attempt to missing-idea hint and later comparison with the solution."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Part IV's physical spacing of problem, hint, and solution embodies the stated sequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows an earlier scaffold when preparation is insufficient for a genuine unaided attempt."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows timing turning the same hint from a substitute into completion of the learner's work."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the note as the practice-sequence branch of P05's heuristic assistance."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P29",
+      "name": "Worked Solutions Should Reveal Procedure, Not Only Answers",
+      "path": "threads/Worked Solutions Should Reveal Procedure, Not Only Answers.md",
+      "note_sha256": "d18af3557aebe255de01f4ed63a8fac580374d8cd33da1e11c1d3fa16ac5eb9f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that a useful solution exposes route and decisive idea while leaving reconstructive work."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from procedure-bearing solutions to isolating the key idea and reproducing the route independently."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Part IV explicitly instructs the reader to isolate the key idea, close the book, and reconstruct."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the benefit when a solution is viewed before effort or consumed without reproduction."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains worked solutions as retrospective heuristic teaching rather than answer display."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this note's artifact-design role under P05's mental-operation teaching."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P30",
+      "name": "Discovery and Presentation Serve Different Purposes",
+      "path": "threads/Discovery and Presentation Serve Different Purposes.md",
+      "note_sha256": "76e50845afcf6baeacbab26cbfa06dd2b00f58c70adc083d67663d237c724f7d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a coherent distinction between an inventive route and a direct explanatory reconstruction."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Pappus supplies one strong move, but the pedagogical-preservation move is generic and misanchored."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The reversed algebraic analysis/synthesis is valid; the second point's Pedantry locator is not."},
+        {"dimension": "qualification", "score": 1, "rationale": "The value of preserving exploratory routes is not tied to a valid source-specific passage."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives looking back's double task of clarifying the final argument and retaining useful discovery operations."},
+        {"dimension": "connections", "score": 2, "rationale": "Clearly explains how the distinction supports P04's improvement of completed solutions."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "P31",
+      "name": "Mathematics Has an Inventive as Well as Deductive Face",
+      "path": "threads/Mathematics Has an Inventive as Well as Deductive Face.md",
+      "note_sha256": "715e62f3a3aa714dcca017dd4767c547fc07a055831c74c5a4d0e9d0fbcd607e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the preface's contrast between finished deduction and experimental, inductive mathematics in the making."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the two faces through heuristic study to the educational cost of teaching only finished deductions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface's grain of discovery in any honestly solved problem concretely grounds the major branch."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly preserves rigorous proof as the standard for conclusions reached through experimental discovery."},
+        {"dimension": "consequence", "score": 2, "rationale": "Positions the heuristic cycle as a reflection of mathematical creation, not merely a classroom trick."},
+        {"dimension": "connections", "score": 1, "rationale": "The P05 edge's 'prerequisite' label reverses the dependency described in its own explanation."}
+      ]
+    }
+  ]
+}

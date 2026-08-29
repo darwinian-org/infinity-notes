@@ -1,0 +1,2420 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "on-war",
+  "generated_at": "2026-08-20T20:15:38.576Z",
+  "section_records_sha256": "bd5f15a8b1d89cabc9d9f7ddba08e4ad88d7f3d6d4d274942e96fff845fb296a",
+  "score_summary": {
+    "concepts": {
+      "total": 18,
+      "score2": 18,
+      "below2": 0
+    },
+    "threads": {
+      "total": 41,
+      "score2": 37,
+      "below2": 4
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "military-objective",
+      "path": "concepts/Military Objective.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The unit-027 example infers a military-objective lesson from a passage about reciprocal force and passion; that passage does not itself discuss selecting or scaling a military objective. The many direct objective anchors keep the dimension at 2.",
+      "suggested_repair": "Remove the unit-027 example or replace its explanation with evidence from unit-035 or unit-247 that explicitly connects the political object to selection and scale of the military objective."
+    },
+    {
+      "kind": "concept",
+      "id": "chance",
+      "path": "concepts/Chance.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The unit-027 “war by algebra” passage rejects passionless calculation but does not itself identify chance as the reason; units 052, 054, and 244 directly ground chance, so the overall dimension remains sufficient.",
+      "suggested_repair": "Recast the unit-027 item as background on the limits of algebra, or replace it with a source passage that explicitly connects chance to probability and uncertain outcomes."
+    },
+    {
+      "kind": "concept",
+      "id": "command-judgment",
+      "path": "concepts/Command Judgment.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The unit-047 adaptation of political aims and the unit-252 cabinet arrangement are applications of judgment, not direct evidence for the faculty defined here. Units 054 and 058 directly establish coup d’oeil, determination, and experienced tact, keeping the dimension at 2.",
+      "suggested_repair": "Label units 047 and 252 explicitly as applications, or replace them with additional unit-054 evidence that explains how coup d’oeil and determination operate under uncertainty."
+    },
+    {
+      "kind": "concept",
+      "id": "culminating-point",
+      "path": "concepts/Culminating Point.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The unit-244 example says the absolute form is a general theoretical reference but does not mention a culminating point; units 223 and 241 directly establish the attack’s and victory’s culminating points, so grounding remains sufficient overall.",
+      "suggested_repair": "Remove the unit-244 item or add an explicit explanation, supported by a correctly mapped passage, of how the absolute reference helps measure the limit of a real offensive."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/War Is Force Governed by Political Purpose.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "For a root decoder, the four moves are too narrow and repetitive: three restate unit 048’s means-purpose relation, while the claim also promises escalation, friction, and chance and the graph branches into strategy, defense, moral forces, center of gravity, and limited aims.",
+      "suggested_repair": "Rebuild the root chain with at least one distinct, source-anchored move for force’s reciprocal escalation, one for real-war counterpressure through friction and chance, and one for how political purpose organizes strategy and limited aims; retain unit 048 as the governing premise."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/War Is Force Governed by Political Purpose.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "All four reasoning moves and both concrete anchors come from unit 048, and the two anchors repeat the same means-purpose proposition. That evidence cannot by itself ground the root claim’s friction, chance, escalation, and whole-book synthesis.",
+      "suggested_repair": "Add distinct concrete anchors from units 027 (reciprocal force), 052 or 054 (chance and the trinity), 058 (friction), and 247 (political scale), explaining what each establishes in the root argument."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/A War Plan Reconciles Particular Aims.md",
+      "dimension": "consequence",
+      "score": 2,
+      "concern": "The source supports reconciliation under one ultimate objective, but “the surest way to fail” and “a committee’s quilt of theaters” sharpen that principle into an uncited universal and rhetorical institutional claim.",
+      "suggested_repair": "Keep the consequence tied to loss of unity under competing aims, or add a mapped source example showing how dispersed independent theater objectives caused failure."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Reciprocal Action Pushes Toward Extremes.md",
+      "dimension": "qualification",
+      "score": 2,
+      "concern": "Unit 027 names inherent counterpoises and social conditions, but the qualification additionally enumerates friction, incomplete knowledge, and human timidity without mapping those mechanisms in this note.",
+      "suggested_repair": "Cite and explain unit 244 for friction, inconsistency, imprecision, and timidity, or narrow the qualification to the social and political counterpoises actually developed in unit 027."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Chance Interrupts Calculation.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The question asks why war cannot be reduced even to a probabilistic calculation, while the source and the note’s own consequence treat probability as indispensable. The answer only rules out exact mechanical certainty, leaving the question and claim misaligned.",
+      "suggested_repair": "Change the question to ask why war cannot be reduced to exact or mechanical calculation, or explicitly explain why probabilistic judgment is necessary but cannot yield deterministic control."
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "path": "threads/Public Passion Shapes War's Character.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "Unit 052 establishes public passion as one tendency in the trinity, but the consequence’s causal claim that popular involvement drives war toward the absolute form is asserted without the French Revolutionary mass-mobilization evidence that supports it.",
+      "suggested_repair": "Add and explain the unit-247 evidence that popular participation expanded resources and effort beyond conventional limits and brought war closer to absolute violence, or narrow the consequence to the three-way balance established in unit 052."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Termination Is a Political-Military Judgment.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two unit-244 moves establish the gap between absolute and real war and the role of probability, but neither reconstructs how those premises yield a political-military stopping decision. The inference to termination is asserted rather than shown.",
+      "suggested_repair": "Add an ordered chain joining political purpose, the attainable military objective, the culminating point of victory, and the policy standpoint, using units 241, 244, and 252 to show why and when stopping becomes rational."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Termination Is a Political-Military Judgment.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note lists only unit 244. That unit discusses suspension, incomplete real war, and the absolute as a reference, but the note’s “purely military point of view” and supreme policy standpoint come from unit 252, while the limit of victory is directly developed in unit 241.",
+      "suggested_repair": "Add mapped anchors and source references from unit 252 for policy’s supreme standpoint and unit 241 for the culminating point of victory, then explain how those passages jointly ground termination."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Termination Is a Political-Military Judgment.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification is specific, but its assertion that a purely military point of view is hardly conceivable is drawn from unit 252, which is absent from the note’s source chapters and evidence.",
+      "suggested_repair": "Bind the qualification to unit 252 and explain Clausewitz’s claim that policy is the guiding intelligence and the military viewpoint remains subordinate at the highest level."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Termination Is a Political-Military Judgment.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The statement that a war without a clear political end cannot find a stable military stopping point is plausible, but the note provides no concrete case or source passage that demonstrates this causal consequence.",
+      "suggested_repair": "Add a source-grounded case connecting an unclear or limited political end to the attainable stopping point, or narrow the consequence to the supported claim that policy must judge military position against political purpose."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "political-purpose",
+      "name": "Political Purpose",
+      "path": "concepts/Political Purpose.md",
+      "note_sha256": "436c0e47789167d93f36cd662f99cfcc7224c50fc7a86ada5c0184b423211b96",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Political Purpose in Clausewitz’s model as Political purpose is the original motive for a war — the end in the service of which organized force is used. It is not a self-standing military aim but the governing intention that selects the military objective, shapes the effort worth expending, and reasserts itself once the abstract tendency toward extremes begins to lose force. Because war is the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Political purpose operates as the prime consideration that permeates all military operations: the political object is the goal, war is the means of reaching it, and means can never be considered in isolation from their purpose. It works by setting the scale of the military objective in proportion to the stakes, by moderating the natural tendency of force…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 11 mapped source examples across units 027, 035, 047, 048, 049, 052, 054, 095, 244, 247, 252, including “Force compelling imitation” in unit 027 and “The object reasserting itself and setting the scale” in unit 035; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Military Objective (Political purpose is the ultimate end for which the war is fought. A military objective is the operational result selected to serve the purpose; when the political object does not supply a…); War Plan (Political purpose is the input that the war plan is built to reconcile. A war plan is the design that joins particular operations to one ultimate objective; the political purpose is the…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Political purpose is the root concept of War Is Force Governed by Political Purpose and the input that Political Purpose Sets the Scale of Military Action translates into military effort."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "military-objective",
+      "name": "Military Objective",
+      "path": "concepts/Military Objective.md",
+      "note_sha256": "53f0f6282d2fc454ca78be6dd577e4e182d30a6a944c2708f2d2892e202a3642",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Military Objective in Clausewitz’s model as A military objective is the operational result selected to serve the political purpose — such as reducing an opponent's capacity, conquering a province, or seizing a position of value. It is what strategy aims to attain through the use of engagements. The political object determines both the military objective to be reached and the amount of effort it…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: A military objective translates a political end into an attainable military task. It scales with the political object — a reduced political object yields a reduced military objective in proportion — and so opens the full continuum of wars from a war of extermination down to simple armed observation. It is the focal target against which the available means,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Direct anchors in units 035, 095, 151, 244, 247, 248, 252, and 253 explain how political objects select and scale military objectives, how engagements serve them, and how limited occupation can embody them. The unit-027 item overextends a force-and-passion passage, but the remaining evidence is sufficient for the central role."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Political Purpose (A military objective is the operational result sought through combat. Political purpose is the ultimate end; the military objective is the chosen means to that end, and is interchangeable…); Engagement (A military objective is the intended result of operations. An engagement is a discrete combat encounter; an engagement may serve a military objective, but the objective is the purpose for…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Military objective is the focal target of A Political End Needs a Military Objective, the subject of A Center of Gravity Organizes Strategic Effort, and the outcome Victory Gains Meaning From Its Purpose evaluates."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "war-plan",
+      "name": "War Plan",
+      "path": "concepts/War Plan.md",
+      "note_sha256": "31613ea3494cdf4545fddd5e1d9e5644b543d90a6a0e49412ae1d7fc593f2694",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines War Plan in Clausewitz’s model as A war plan is the design that joins particular operations and particular aims to one ultimate objective for the war as a whole. It is the governing principle that sets the war's course, prescribes the scale of means and effort required, and makes its influence felt down to the smallest operational detail. Its two constituent inputs are the political…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: A war plan operates by reconciling particular aims within a single design: the political purpose and the operational objective are set before the war begins, and every operation is subordinated to the one ultimate objective. It must keep the absolute form of war as a general point of reference while leaving room for natural inertia, friction,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 3 mapped source examples across units 035, 048, 244, including “The object and the aim set before the war begins” in unit 035 and “Means never isolated from purpose” in unit 048; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Military Objective (A war plan reconciles multiple objectives and operations within one overall design. A military objective is one result sought; the war plan is the whole that joins many such objectives to…); Political Purpose (A war plan is the instrument that operationalizes the purpose. Political purpose is the end; the war plan is the constructed means-end design, so conflating them lets a stated aim pass for…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: War plan is the concept of A War Plan Reconciles Particular Aims and the design whose consonance with policy Political and Military Design Must Remain Consonant requires."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reciprocal-escalation",
+      "name": "Reciprocal Escalation",
+      "path": "concepts/Reciprocal Escalation.md",
+      "note_sha256": "7f4e173a060a75bf1feb296175cb4688985e6db5d4d4fc779c2940f68f075786",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Reciprocal Escalation in Clausewitz’s model as Reciprocal escalation is the first case of interaction in war: because war is an act of force and there is no logical limit to the application of that force, each side compels its opponent to follow suit, starting a reciprocal action that must lead, in theory, to extremes. It is the abstract logic that makes force capable of moving toward its absolute…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Reciprocal escalation operates as an internal pressure within force itself. If one side uses force without compunction while the other refrains, the first gains the upper hand and forces the second to follow suit; each drives its opponent toward extremes, with the only limiting factors being the counterpoises inherent in war. The pressure cools only when…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 4 mapped source examples across units 027, 049, 244, 247, including “Reciprocal action toward extremes” in unit 027 and “Motives driving war toward its abstract concept” in unit 049; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Political Purpose (Reciprocal escalation is the internal mechanical tendency of force itself. Political purpose is an external, moderating counterpressure; it does not abolish the tendency but limits how far…); Friction (Reciprocal escalation is the logic pushing toward greater effort. Friction is the resistance that makes even simple effort difficult; it is one of the counterpoises that moderates the…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Reciprocal escalation is the mechanism of Force Contains a Tendency Toward Escalation and the abstract logic that Reciprocal Action Pushes Toward Extremes names and Political Aims Moderate Escalation limits."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "friction",
+      "name": "Friction",
+      "path": "concepts/Friction.md",
+      "note_sha256": "3a06a95ff6bfd871aa4e6bfd31482a625824df23fe5dcd36cf16eddbf723757e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Friction in Clausewitz’s model as Friction is the only concept that more or less corresponds to the factors that distinguish real war from war on paper. It is the force that makes the apparently easy so difficult: countless minor incidents that one can never really foresee combine to lower the general level of performance, so that one always falls far short of the intended goal. It arises…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Friction operates as a pervasive drag on action. The simplest thing becomes difficult, and the difficulties accumulate into a kind of friction inconceivable unless one has experienced war. Iron will-power can overcome it, but it pulverizes obstacles by wearing down the machine as well. Because friction cannot be reduced to a few points as in mechanics,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 2 mapped source examples across units 054, 058, including “The commander's will sustaining the machine” in unit 054 and “Everything simple becoming difficult” in unit 058; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Chance (Friction is the aggregate of obstacles that resist action. Chance is the play of contingent events; friction is everywhere in contact with chance, but friction is the resistance, chance…); Uncertainty (Friction is an impediment to execution. Uncertainty is a limit on knowledge; the two compose the climate of war, but friction concerns doing while uncertainty concerns knowing.)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Friction is the central concept of Friction Converts Simple Plans Into Difficult Action and one of the four elements of the climate of war that Command Judgment Must Act Before Certainty must answer to."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "uncertainty",
+      "name": "Uncertainty",
+      "path": "concepts/Uncertainty.md",
+      "note_sha256": "33526d50ed39ed09493280ba52cb2a0d9c2bd8009fe69ca33fce234eb8d7290d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Uncertainty in Clausewitz’s model as Uncertainty is the epistemic element of the climate of war: three quarters of the factors on which action in war is based are wrapped in a fog of greater or lesser uncertainty. Information and assumptions are open to doubt; the latest reports arrive not all at once but trickle in, continually impinging on decisions; and the new information that does arrive…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Uncertainty operates by denying the commander the conditions for deductive action. During an operation decisions usually have to be made at once, with no time to review the situation; if the doubt is powerful enough to change the plan, the necessary information for a new plan may not yet be available. To act in this fog the commander needs an intellect…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 2 mapped source examples across units 054, 058, including “Three quarters wrapped in a fog” in unit 054 and “Action as movement in a resistant element” in unit 058; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Chance (Uncertainty concerns the limits of what an actor can know. Chance concerns contingent occurrence; the two combine to make everything more uncertain, but uncertainty is the fog of knowledge…); Friction (Uncertainty is a limit on knowledge at the moment of decision. Friction is a resistance to execution; uncertainty makes the plan doubtful, friction makes its execution falter, and together…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Uncertainty is the concept of Uncertainty Limits Information and one of the conditions under which Command Judgment Must Act Before Certainty must operate."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "chance",
+      "name": "Chance",
+      "path": "concepts/Chance.md",
+      "note_sha256": "53daf7e71993fc9827314e5d1ee5e7ff0fd1a88296189f29d718b9511889c1f8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Chance in Clausewitz’s model as Chance is the play of contingent events and variable circumstances throughout the course of war. No other human activity gives it greater scope, and no other has such incessant and varied dealings with it as an intruder: chance makes everything more uncertain and interferes with the whole course of events. It is the element through which the creative…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Chance operates by combining with danger, exertion, and uncertainty to form the climate of war, and by everywhere meeting friction to produce effects that cannot be measured. Because chance is pervasive, war is not governed by strict logical necessity but by the interplay of possibilities and probabilities, of good and bad luck; the commander must…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Units 052, 054, and 244 directly place chance in the trinity, the climate of war, and the interplay of probability and luck. Unit 027 supports the broader rejection of “war by algebra” through passion rather than chance itself, a reservation that does not outweigh the three direct anchors."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Friction (Chance is the variability of events themselves. Friction is the resistance to action; chance is in contact with friction everywhere and brings about unmeasurable effects, but the two are…); Uncertainty (Chance concerns the contingency of what occurs. Uncertainty concerns what can be known; chance produces the surprises that uncertainty prevents one from ruling out.)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Chance is the concept of Chance Interrupts Calculation, a member of the paradoxical trinity underlying War Is Force Governed by Political Purpose, and a reason war resists the algebra Command Judgment Must Act Before Certainty replaces with judgment."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "command-judgment",
+      "name": "Command Judgment",
+      "path": "concepts/Command Judgment.md",
+      "note_sha256": "bf9b970b52a10a1980b77c2a536651bde2ad9e57a8977247c1e829a32552f943",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Command Judgment in Clausewitz’s model as Command judgment is the human faculty that makes purposeful action possible amid danger, uncertainty, and friction. It combines coup d'oeil — the quick recognition of a truth that the mind would ordinarily miss or perceive only after long study — with determination, which is not physical courage but the courage to accept responsibility, the temperament…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Command judgment operates by acting before certainty and by holding to convictions under the torrent of events. When the mind is set on a course, many reasons that would otherwise deflect it will not, because time and a sustained impact are needed; in case of doubt the principle is to stick to one's first opinion and refuse to change unless forced by a…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Units 054 and 058 directly ground coup d’oeil, determination, strength of character, and experienced tact under uncertainty and friction. Units 047 and 252 are better read as policy-level applications than evidence for the faculty itself, but the direct anchors remain sufficient for a central concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Friction (Command judgment is the faculty that copes with friction. Friction is the resistance; judgment decides how far to will against it and what standard of achievement is possible, so judgment…); Moral Forces (Command judgment is the commander's cognitive and temperamental faculty. Moral forces are the psychological and social strengths of the army; judgment uses them but is not identical with…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Command judgment is the concept of Command Judgment Must Act Before Certainty and the faculty by which Command Resolve Sustains Collective Action holds the army together under friction."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "strategy",
+      "name": "Strategy",
+      "path": "concepts/Strategy.md",
+      "note_sha256": "ff65e47810b104640b2fbb0cdd189036e66e9d57e09cf38177d712a6d3493bf5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Strategy in Clausewitz’s model as Strategy is the use of engagements and other military action in pursuit of the purpose of the war. Its original means is victory — that is, tactical success; its ends, in the final analysis, are those objects that will lead directly to peace. By conferring a special significance on the outcome of an engagement and assigning a particular aim to it, strategy…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Strategy operates by deciding the time when, the place where, and the forces with which an engagement is to be fought, and by using the resulting tactical success to serve the object of the war. Successful engagements or victories in all stages of importance are therefore strategic means; any greater unity formed by a combination of engagements directed…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 10 mapped source examples across units 048, 095, 134, 151, 186, 194, 215, 241, 248, 255, including “Means inseparable from their purpose” in unit 048 and “Strategy as the use of engagements” in unit 095; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Tactics (Strategy concerns the use and consequence of engagements. Tactics concerns the conduct and arrangement of forces in the engagement itself; strategy decides why an engagement should occur…); Political Purpose (Strategy is the use of military means for the war's purpose. Political purpose is the end that strategy serves; on the highest level strategy and policy coalesce, but strategy is the…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Strategy is the concept of Strategy Uses Engagements for the War's Purpose, the framework of Victory Gains Meaning From Its Purpose, and the discipline that organizes A Center of Gravity Organizes Strategic Effort."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "tactics",
+      "name": "Tactics",
+      "path": "concepts/Tactics.md",
+      "note_sha256": "b793be01d107ec771a402d43c33c12cf05f98deb211f8fdfce6a292245e827f3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Tactics in Clausewitz’s model as Tactics is the conduct and arrangement of forces in the engagement itself. In tactics the means are the fighting forces trained for combat; the end is victory, signified by the enemy's withdrawal from the battlefield. It is the level at which immediate combat performance and local victory are organized, and it must take account of constant factors that…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Tactics operates within the engagement: it teaches the use of armed forces in a specific encounter, and the differing purposes of an engagement (destruction of the enemy, conquest of a locality, the misleading of the enemy) shape the preparations and conduct of the tactical action. Tactical victory then becomes the means that strategy uses; tactical…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 2 mapped source examples across units 095, 194, including “Tactics: means and end defined” in unit 095 and “The defensive battle as a tactical form” in unit 194; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Strategy (Tactics conducts the engagement. Strategy uses the engagement; tactics does not by itself determine why an engagement should occur or what its success means for the war.); Engagement (Tactics is the art that organizes the engagement. An engagement is the discrete event; tactics is the discipline of conducting it, not the event itself.)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Tactics is the concept of Tactics Conducts the Engagement and the level distinguished from strategy in Strategy Uses Engagements for the War's Purpose."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "engagement",
+      "name": "Engagement",
+      "path": "concepts/Engagement.md",
+      "note_sha256": "3df5c0abc95063b4786100c5361f5db8b6252d949b5cbc383099ca17e3bc9dbd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Engagement in Clausewitz’s model as An engagement is the combat encounter that constitutes the central event of war, the aspect that has always attracted the greatest attention. It is the basic event through which tactics and strategy connect: tactics conducts it, and strategy confers a special significance on its outcome by assigning it a particular aim. The destruction of the enemy's…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: An engagement operates as the medium through which force is applied and victory is won. Its differing purposes (destruction, conquest, defense, or deception) shape its preparations and conduct, and its outcome — victory or defeat — is the means that strategy uses to serve the object of the war. The relative importance of these aims diminishes in a definite…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 2 mapped source examples across units 095, 151, including “The engagement as the central aspect” in unit 095 and “The significance of the engagement” in unit 151; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from War Plan (An engagement is a discrete combat action. A war plan is the whole design that joins many engagements to one ultimate end, so an engagement is one element within the plan, not the plan…); Military Objective (An engagement is the event through which force is applied. A military objective is the intended result; an engagement may serve an objective, but the objective is the purpose assigned to…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Engagement is the concept of An Engagement Can Serve More Than Destruction and the event that Tactics Conducts the Engagement organizes and Strategy Uses Engagements for the War's Purpose employs."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "concentration",
+      "name": "Concentration",
+      "path": "concepts/Concentration.md",
+      "note_sha256": "cfbfb361ba27cb07f7e0b17f526e0e869355672d7add7e45eb3fe99d90775899",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Concentration in Clausewitz’s model as Concentration is the subordination and assembly of available strength at the point or objective where it can produce the greatest decisive effect. As many troops as possible should be brought into the engagement at the decisive point; this is the first principle of strategy. Concentration is not mere numerical superiority but the skillful placement and…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Concentration operates by translating overall strength into relative superiority at the point that matters. Where absolute superiority is unattainable, the available forces must be employed with such skill that relative superiority is attained at the decisive point, by correct appraisal of that point, suitable planning from the start, and the courage to…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 4 mapped source examples across units 134, 215, 248, 255, including “The first principle of strategy” in unit 134 and “The collision of centers of gravity” in unit 215; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Center of Gravity (Concentration is the principle governing how force is assembled and applied. A center of gravity is the target against which the assembled force is directed; concentration determines the…); Culminating Point (Concentration is the positive principle of assembling strength. A culminating point is the limit beyond which further advance becomes self-defeating; concentration pushed too far in space…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Concentration is the principle of Concentration Creates Decisive Superiority and Concentration Must Be Directed at the Critical Point, and the first of the two basic principles in A War Plan Reconciles Particular Aims."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "defense",
+      "name": "Defense",
+      "path": "concepts/Defense.md",
+      "note_sha256": "44e31189065f26ff7de2733e40d44028f9bc5f945804b255bfe105a0a8f9f71c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Defense in Clausewitz’s model as Defense is the form of war whose immediate object is preservation — to hold ground rather than take it. It is intrinsically stronger than attack because time allowed to pass unused accumulates to the credit of the defender, who reaps where he did not sow, and because the defender enjoys the advantage of position. Defense is a negative purpose, but its…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Defense operates through the combined advantages of waiting, position, and (at the strategic level) the organized theater of operations, the support of the population, and being the side that awaits. Tactically, the defender who leaves the initiative to his opponent can then employ all offensive means without losing the advantages of the defensive. But…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 6 mapped source examples across units 186, 188, 194, 223, 241, 253, including “Defense as the stronger form” in unit 186 and “Moral forces strengthening either form” in unit 188; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Offense (Defense aims at preservation and draws strength from waiting and position. Offense aims at acquisition and draws strength from initiative; defense is the stronger form, offense the weaker…); Passive Inaction (Defense can include active and even tactically offensive action. Passive inaction is not defense; the defender who never counterattacks would be as absurd as a battle dictated by absolute…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Defense is the concept of Defense Is the Stronger Form of War, the source of the advantages in Defense Gains From Time and Position, and the form whose active phase Defense Must Prepare a Counterstroke and Tactical Offense Can Serve a Defensive Purpose develop."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "offense",
+      "name": "Offense",
+      "path": "concepts/Offense.md",
+      "note_sha256": "7aeff8783a2580248e924b2a1005ed29cdb078e0515bc03d3394086255fa94b6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Offense in Clausewitz’s model as Offense is the form of war that pursues a positive object — acquisition or imposition — through action directed against the opponent or sought terrain. It is the weaker form of war in the precise sense that anyone who believes himself strong enough to employ the weaker form, attack, can have the higher aim in mind, while the lower aim can only be chosen by…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Offense operates by exploiting initiative, surprise, and the convergent form of attack to impose on the defender, but its strength diminishes as it advances: it pays for advantages in occupied territory with the loss of fighting forces, leaves its own theater behind, and exposes lengthening lines of communication. The offensive therefore tends toward a…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 6 mapped source examples across units 186, 188, 194, 223, 241, 253, including “Offense as the weaker form” in unit 186 and “Every attack ending in defense” in unit 188; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Defense (Offense aims at acquisition and uses initiative to impose. Defense aims at preservation and uses waiting; offense is the weaker but more positive form, defense the stronger but more…); Culminating Point (Offense is the active form of advance. A culminating point is the limit inherent in the offense's own weakening; the offense does not exhaust because it stops, but because every step of…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Offense is the form analyzed in Offense Can Reach a Culminating Point, the contrast of Defense Is the Stronger Form of War, and the active element that Tactical Offense Can Serve a Defensive Purpose places inside defense."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "moral-forces",
+      "name": "Moral Forces",
+      "path": "concepts/Moral Forces.md",
+      "note_sha256": "699568b83fc286f53f855d83295edded560a749cefa48fc46e35494211a1cbe2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Moral Forces in Clausewitz’s model as Moral forces are the psychological and social strengths that shape courage, endurance, confidence, cohesion, initiative, and willingness to continue. They are what material counts alone cannot capture: the spirit of the troops, the talent or incompetence of the commander, and the moral effect of victory and defeat. They operate through perception,…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: Moral forces operate by determining how the mass of an army responds to danger, exertion, and the ebbing of strength. When a unit fights cheerfully with spirit and elan, great strength of will is rarely needed; but once conditions become difficult the machine itself begins to resist, and the commander's will must rekindle the flame of purpose in all…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 5 mapped source examples across units 052, 054, 134, 188, 241, including “Primordial violence in the paradoxical trinity” in unit 052 and “The commander sustaining the machine” in unit 054; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Command Judgment (Moral forces are the army's psychological and social strengths. Command judgment is the commander's individual faculty; the commander sustains moral forces but is not reducible to them,…); Friction (Moral forces are a source of strength that can be drawn upon. Friction is a resistance that must be overcome; the ebbing of moral and physical strength is part of the machine's resistance…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Moral forces are the concept of Moral Forces Are Part of Combat Power, the substance Command Resolve Sustains Collective Action musters, and a factor in Public Passion Shapes War's Character and Victory Alters Material and Moral Balance."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "center-of-gravity",
+      "name": "Center of Gravity",
+      "path": "concepts/Center of Gravity.md",
+      "note_sha256": "25c54bfbba50bbb53ebbdb31bb81f0492821ae7dcf5517448dca7960a506e46c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Center of Gravity in Clausewitz’s model as A center of gravity is the hub of all power and movement on which everything depends. Out of the dominant characteristics of both belligerents a certain center of gravity develops, and it is the point against which all energies should be directed. It is not necessarily a place: for some it is the army, for countries subject to domestic strife it is the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: A center of gravity operates as the focal point against which effort must converge. If the enemy is thrown off balance he must not be given time to recover; blow after blow must be aimed in the same direction, and the victor must strike with all his strength and not against a fraction of the enemy. Where two or more states combine against another, the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 3 mapped source examples across units 215, 248, 255, including “The collision of centers of gravity” in unit 215 and “The center of gravity defined” in unit 248; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Concentration (A center of gravity is the target that organizes effort. Concentration is the manner of assembling force; the center of gravity determines where the concentrated blow should fall, not how…); Military Objective (A center of gravity is defined by strategic dependence and can be a force, relation, or source of resolve. A military objective is any operational result selected to serve the purpose; the…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Center of gravity is the concept of A Center of Gravity Organizes Strategic Effort, the target that The Critical Source Is Not Necessarily a Place clarifies and Concentration Must Be Directed at the Critical Point strikes."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "culminating-point",
+      "name": "Culminating Point",
+      "path": "concepts/Culminating Point.md",
+      "note_sha256": "d16e5304de5e8857995568855fb34d46817f4ccf65e5b715fa33c3eb68e62d1c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Culminating Point in Clausewitz’s model as A culminating point is the point at which an attacker's superiority is exhausted and further advance begins to expose him to reaction. The force of an attack gradually diminishes as the attacker pays for advantages with his fighting forces; most strategic attacks only lead up to the point where remaining strength is just enough to maintain a defense and…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: A culminating point operates as an internal limit on the offense and on victory. The attacker's strength is depleted by sieges, by garrisoning the hostile theater, by lengthening lines of communication, and by the defender's increased effort; meanwhile the defender's sources of strength — terrain, the organized theater, popular support, the advantage of…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Units 223 and 241 directly explain the culminating points of attack and victory, while units 186 and 253 supply the defensive premise and territorial burden. Unit 244 does not itself name a culminating point, but the other mapped cases sufficiently ground the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Offense (A culminating point is the limit inherent in advance. Offense is the active form of war; the culminating point is what the offense tends toward by its own nature, not the offense itself.); Concentration (A culminating point sets a limit on momentum and success. Concentration is a positive principle of assembling strength; pushing concentration too far in space and time can run the offense…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Culminating point is the concept of Offense Can Reach a Culminating Point and Victory Itself Can Reach a Limit, and the limit that qualifies Territorial Gain Can Become a Burden."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "limited-aim",
+      "name": "Limited Aim",
+      "path": "concepts/Limited Aim.md",
+      "note_sha256": "9bb542e29c2e82c5319457f8afeac2da8c4d9afcab63ed6b18bad5c02d0c240b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Limited Aim in Clausewitz’s model as A limited aim is an objective deliberately bounded to what is sufficient for a political purpose rather than identified with the complete overthrow of the enemy. It is the principle of using no greater force, and setting no greater military aim, than would be sufficient for the achievement of the political purpose, and it is what allows real wars to range…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the concept’s operative mechanism rather than merely naming it: A limited aim operates by aligning military effort with a constrained political end. The belligerent renounces the need for absolute success in each case and dismisses remoter possibilities, then uses judgment to detect the most important and decisive elements in the vast array of facts. A positive limited aim remains available even when total defeat is…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses 5 mapped source examples across units 027, 035, 049, 244, 247, including “The fallacy of moderation without force” in unit 027 and “Wars of all degrees of intensity” in unit 035; the explanations state how those passages illuminate the definition or operation."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Draws positive and negative distinctions from Political Purpose (A limited aim is a purposeful choice to align effort with a constrained end. Political purpose is the end; a limited aim is the bounded objective chosen to match a constrained purpose, not…); Reciprocal Escalation (A limited aim is the discipline that keeps force proportionate. Reciprocal escalation is the tendency pushing toward greater force; the limited aim is one of the moderating conditions that…)."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book’s argument with named dependencies: Limited aim is the concept of Limited Aims Match Force to Purpose, the proportionality behind Political Stakes Determine War's Importance, and the form that makes Termination Is a Political-Military Judgment a real option."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "War Is Force Governed by Political Purpose",
+      "path": "threads/War Is Force Governed by Political Purpose.md",
+      "note_sha256": "d9d6bc6fa1dffb72e1c295fd7ed54f8027aa3be400f22d71e739809062b41e7d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is war, such that it is at once an act of force tending toward extremes and an instrument that remains subordinate to a political purpose?” with the contestable, source-specific proposition that War employs organized force to compel an opponent, and its direction, scale, and significance are governed by the political purpose for which that force is used; the tendency of force toward extremes is real but always moderated by the political object, the friction of real action, and the play of chance."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "Although the note supplies four typed moves, three repeat unit 048’s means-purpose formula. It does not reconstruct the escalation, friction, chance, strategic, defensive, moral, focal, or limited-aim mechanisms needed for a root decoder that claims to organize the whole book."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "All four moves and both anchors come from unit 048, and the anchors repeat the same proposition that force is a means governed by political purpose. That narrow evidence does not ground the root claim’s added references to reciprocal escalation, friction, chance, or the eight major branches."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The political aim is not a tyrant: it must adapt itself to its chosen means, a process that can radically change it, and military means and events can substantially modify what political purpose can achieve — so direction does not imply mechanical control."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because force is governed by political purpose, neither a pure theory of absolute violence nor a pure theory of moderated conduct suffices: a theory of war must keep the absolute form as a general point of reference while leaving room for inertia, friction, inconsistency, and the variability of political conditions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 8 typed graph relations, including Political Purpose Sets the Scale of Military Action as elaboration because This branch develops how the political object determines the military objective and the effort worth expending.; Force Contains a Tendency Toward Escalation as elaboration because This branch develops the internal pressure of force toward extremes that the political purpose must moderate.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Political Purpose Sets the Scale of Military Action",
+      "path": "threads/Political Purpose Sets the Scale of Military Action.md",
+      "note_sha256": "da9d12b8488fad616fb683388f7580c55091d90597576f2f220526a96d0ae784",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What sets the scale of a war — how hard it is fought and how much it seeks — if force is not allowed to run to its absolute extreme?” with the contestable, source-specific proposition that The political purpose of a war determines both the military objective to be pursued and the amount of effort worth expending to reach it; the smaller the political aim, the less importance attached to it and the less effort expended, so wars can have all degrees of importance and intensity without inconsistency."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The political object reasserts itself” → mechanism “The object read through the forces it moves” → implication “Wars of all degrees of intensity” chain. The moves progress from Once the law of extremes begins to lose its force, the political aim reasserts itself; the political object — the original motive for the war — will thus determine both the military objective to be reached… to A military objective that matches the political object in scale will, if the latter is reduced, be reduced in proportion; thus without any inconsistency wars can have all degrees of importance and intensity,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 035. “The substitute objective that serves and symbolizes” (unit 035) explains Sometimes the political object is the same as the military objective, as in the conquest of a province; but in other cases the political object will not provide a suitable military objective, and a substitute must be adopted that will serve the political purpose and symbolize it in the peace negotiations.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The same political object can elicit differing reactions from different peoples and even from the same people at different times, so the object sets the scale only through the variable characteristics of the forces it is meant to move."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because the political object sets the scale, a theory of war must accommodate every degree of intensity rather than reduce all wars to the absolute form, and a commander must match the military objective and effort to the political stakes rather than to the abstract maximum."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including A Political End Needs a Military Objective as elaboration because This branch specifies how the purpose is translated into an attainable military task.; Military Means Can Modify Political Purpose as qualification because This branch qualifies the direction by showing how the means can react back upon the aim.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "A Political End Needs a Military Objective",
+      "path": "threads/A Political End Needs a Military Objective.md",
+      "note_sha256": "f1b937f4df1058c1432d10e22cf3fcc59d98e24a2f46d2067727c23e6ab88ff7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How does a political end become something military action can actually pursue?” with the contestable, source-specific proposition that A political end needs a military objective: the political object determines the military objective to be reached, but when the political object does not itself provide a suitable target, a substitute military objective must be adopted that will serve and symbolize the political purpose."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The object determines the objective” → implication “The substitute objective serves and symbolizes” chain. The moves progress from The political object — the original motive for the war — will determine both the military objective to be reached and the amount of effort it requires. This turn depends on Political Purpose and Military… to Sometimes the political and military objective is the same, but in other cases the political object will not provide a suitable military objective; in that event, another military objective must be adopted…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 035. “The conquest of a province as identical object” (unit 035) explains Sometimes the political and military objective is the same — for example, the conquest of a province — which makes concrete how a political end can be self-executing through a military result when the two coincide."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The same political object will be served by very different military objectives in different states and circumstances, so the translation is a judgment under the character of each belligerent, not a mechanical derivation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because a political end needs a translatable military objective, strategy begins where policy leaves off, and the failure of a war can often be traced to a political aim for which no suitable military objective was selected."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Political Purpose Sets the Scale of Military Action as prerequisite because The translation presupposes the parent's claim that the political object sets the scale.; Strategy Uses Engagements for the War's Purpose as elaboration because Strategy is the discipline that uses the selected military objective through engagements.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Military Means Can Modify Political Purpose",
+      "path": "threads/Military Means Can Modify Political Purpose.md",
+      "note_sha256": "777fabeff9c8fba199300a3462cd9bfb998a82c0964d504db0f1a4b1ad91fda2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does the political aim govern war one-directionally, or can the violent means react back upon it?” with the contestable, source-specific proposition that Military means can modify political purpose: the political aim must adapt itself to its chosen means, a process that can radically change it, even though the political aim remains the first consideration and policy permeates all military operations."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The aim must adapt to its means” → implication “The pulsation that lasts long enough to be steered” chain. The moves progress from The political aim is not a tyrant; it must adapt itself to its chosen means, a process which can radically change it; yet the political aim remains the first consideration, and policy permeates all military… to War's violence is not a single discharge but a pulsation, variable in strength, that always lasts long enough for influence to be exerted on the goal and for its own course to be changed — long enough to…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 047. “The aim as first but not tyrannical consideration” (unit 047) explains If we keep in mind that war springs from some political purpose, it is natural that the prime cause of its existence will remain the supreme consideration in conducting it — that, however, does not imply that the political aim is a tyrant, for it must adapt itself to its chosen means. The case fixes the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Modification is not abolition: the means may radically change the aim, but they will never do more than modify it, so the political aim retains its supremacy as first consideration."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because means can modify purpose, a sound war plan keeps the commander-in-chief inside the cabinet so that political and military adjustments remain consonant throughout, rather than fixing the aim once at the outset."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Political Purpose Sets the Scale of Military Action as qualification because This branch qualifies the parent's one-directional reading by showing the means reacting on the aim.; Political and Military Design Must Remain Consonant as application because This branch prescribes the institutional remedy that keeps modification consonant.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "War Remains a Political Instrument",
+      "path": "threads/War Remains a Political Instrument.md",
+      "note_sha256": "0ddefa69a4edc25e7206b9617f3e7859c6af78bba6f03ef93e2968de95c438e8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does the outbreak of war suspend the political relationship between the belligerents, or continue it?” with the contestable, source-specific proposition that War remains a political instrument: war is not merely an act of policy but a true political instrument, a continuation of political intercourse carried on with other means, and what remains peculiar to war is simply the peculiar nature of its means."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “War as a true political instrument” → implication “Means can never be isolated from their purpose” chain. The moves progress from We see therefore that war is not merely an act of policy but a true political instrument, a continuation of political intercourse, carried on with other means; what remains peculiar to war is simply the… to The political object is the goal, war is the means of reaching it, and means can never be considered in isolation from their purpose — the principle that makes war an instrument rather than a self-governing…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 048. “The entitlement to require consonant policy” (unit 048) explains War in general, and the commander in any specific instance, is entitled to require that the trend and designs of policy shall not be inconsistent with these means; that is no small demand, but however much it may affect political aims in a given case, it will never do more than modify them. The case shows…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The entitlement of the means is a demand on policy, but it will never do more than modify the political aims; it does not abolish their supremacy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because war remains a political instrument, the main lines along which military events progress are political lines that continue throughout the war into the subsequent peace, and war cannot be divorced from political life without becoming pointless."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Political Purpose Sets the Scale of Military Action as elaboration because This branch states the governing principle behind the parent's purpose-to-action relation.; Political and Military Design Must Remain Consonant as application because This branch prescribes the institutional design that keeps the political instrument in tune.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "A War Plan Reconciles Particular Aims",
+      "path": "threads/A War Plan Reconciles Particular Aims.md",
+      "note_sha256": "74039baa9ccf738e708bb6d8058245e6fcf0a845c5c20465c34543cee901a259",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How are the many particular operations and aims of a war held together under a single purpose?” with the contestable, source-specific proposition that A war plan reconciles particular aims: it weaves every aspect of a war into a single operation that must have a single, ultimate objective in which all particular aims are reconciled, with the political purpose set as the end and the operational objective as the means of conducting it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The single ultimate objective” → implication “The absolute as a general point of reference” chain. The moves progress from War plans cover every aspect of a war and weave them all into a single operation that must have a single, ultimate objective in which all particular aims are reconciled; no one in his senses starts a war… to Theory has the duty to give priority to the absolute form of war and to make that form a general point of reference, so that he who wants to learn from theory becomes accustomed to keeping that point in view…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 244. “The governing principle running to the smallest detail” (unit 244) explains No one in his senses starts a war without first being clear what he intends to achieve and how he intends to conduct it; the former is the political purpose, the latter the operational objective, and this is the governing principle which sets the course, prescribes the scale of means and effort, and makes…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The plan must keep the absolute form of war as a general point of reference while leaving room for inertia, friction, inconsistency, and timidity, approximating the absolute when one can or must rather than demanding the logically extreme."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Unit 244 supports subordinating particular aims to one ultimate objective, so the consequence usefully warns against independent objectives. Its claims that dispersion is “the surest way to fail” and that committee planning produces a “quilt of theaters” are stronger and more rhetorical than the cited evidence."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Political Purpose Sets the Scale of Military Action as elaboration because This branch operationalizes the parent's purpose-to-action relation in a single design.; Concentration Must Be Directed at the Critical Point as elaboration because The plan's first principle is realized by concentrating against the critical point.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Force Contains a Tendency Toward Escalation",
+      "path": "threads/Force Contains a Tendency Toward Escalation.md",
+      "note_sha256": "83aa06079a46d0e95a234ad20612bffa60978745e750201c5e06d64ecaec2ebc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “If war is governed by political purpose, why does it nonetheless tend toward maximum violence?” with the contestable, source-specific proposition that Force contains a tendency toward escalation: war is an act of force, and there is no logical limit to the application of that force, so each side compels its opponent to follow suit in a reciprocal action that must lead, in theory, to extremes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The maximum use of force” → mechanism “Reciprocal action toward extremes” → implication “The fallacy of war by algebra” chain. The moves progress from War is such a dangerous business that the mistakes which come from kindness are the very worst; if one side uses force without compunction while the other refrains, the first will gain the upper hand and… to It would be an obvious fallacy to imagine war between civilized peoples as resulting merely from a rational act and to conceive of war as gradually ridding itself of passion — a kind of war by algebra — since…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 027. “The fallacy of disarming without bloodshed” (unit 027) explains Kind-hearted people might imagine there is an ingenious way to disarm or defeat an enemy without too much bloodshed, and that this is the true goal of the art of war; Clausewitz calls this a fallacy that must be exposed, since war is such a dangerous business that the mistakes which come from kindness are…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The tendency is philosophical and logical, not a prediction of real conduct: the same forces that give rise to war also circumscribe and moderate it, and the abstract tendency must be distinguished from the variable conduct of real war."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because force tends toward extremes in theory, the theorist must use the absolute form as a general point of reference while explaining why real wars fall short of it through political limits, friction, and the play of chance."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including Reciprocal Action Pushes Toward Extremes as elaboration because This branch develops the interaction behind the tendency.; Political Aims Moderate Escalation as qualification because This branch identifies the limiting condition on the tendency.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Reciprocal Action Pushes Toward Extremes",
+      "path": "threads/Reciprocal Action Pushes Toward Extremes.md",
+      "note_sha256": "fe5d13d4382e64d4d834ebd1af634bad4ae1c7e7ed0c6011f7e0fa6f77a14282",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the mechanism by which the tendency toward extremes propagates between the belligerents?” with the contestable, source-specific proposition that Reciprocal action pushes toward extremes: because war is an act of force and there is no logical limit to its application, each side compels its opponent to follow suit, and the resulting reciprocal action must lead, in theory, to extremes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “No logical limit to the application of force” → implication “Compulsion to imitation” chain. The moves progress from The thesis must be repeated: war is an act of force, and there is no logical limit to the application of that force — the proposition that grounds the whole tendency. This turn depends on Reciprocal Escalation. to Each side compels its opponent to follow suit; this reciprocal action is the first case of interaction in war and the first extreme, and only the counterpoises inherent in war limit it. This turn depends on…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 027. “One side forcing the other to follow suit” (unit 027) explains If one side uses force without compunction, undeterred by the bloodshed it involves, while the other side refrains, the first will gain the upper hand; that side will force the other to follow suit, and each will drive its opponent toward extremes. The case shows the interaction propagating mechanically…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Unit 027 directly says reciprocal action is limited by inherent counterpoises and that social conditions circumscribe war, which sufficiently limits the claim. The added list of friction, incomplete knowledge, and human timidity draws on later material that this note does not map."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because the reciprocal push runs toward an undefinable maximum, real wars do not in fact escalate without limit, and the theorist must add the moderating counterpoises to explain the actual conduct observed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Force Contains a Tendency Toward Escalation as prerequisite because The interaction is the mechanism behind the parent's tendency.; Political Aims Moderate Escalation as qualification because This branch names the principal counterpoise that limits the interaction.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Political Aims Moderate Escalation",
+      "path": "threads/Political Aims Moderate Escalation.md",
+      "note_sha256": "67eadd891f2c7233896c5d756455b8296bfe708219de37cccf526303aad86437",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What counterpressure keeps the tendency toward extremes from running away in real wars?” with the contestable, source-specific proposition that Political aims moderate escalation: driven back from maximum exertion by the domestic problems it would raise, the belligerent adopts a middle course, using no greater force and setting no greater military aim than would be sufficient for the achievement of his political purpose."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “An interaction toward a maximum that cannot be defined” → implication “The middle course of sufficient force” chain. The moves progress from Since in war too small an effort can result not just in failure but in positive harm, each side is driven to outdo the other, which sets up an interaction; such an interaction could lead to a maximum effort… to In most cases a policy of maximum exertion would fail because of the domestic problems it would raise; the belligerent is again driven to adopt a middle course, using no greater force and setting no greater…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 247. “The limited cabinet wars of the eighteenth century” (unit 247) explains In the eighteenth century, war became solely the concern of governments parted from their peoples; the enemy's cash, treasury, and fighting forces were approximately known, no great expansion was feasible, and so war was deprived of its tendency toward the extreme, becoming a somewhat stronger form of…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Political aims do not abolish the tendency; they limit how far it runs, and if policy is directed only toward minor objectives the emotions of the masses must be stimulated rather than held back — moderation is not a fixed quantity."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because political aims moderate escalation, the intensity of a war is not given by the nature of force alone but by the magnitude of the political stakes, and a belligerent who misreads the stakes will misjudge the effort required."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Force Contains a Tendency Toward Escalation as qualification because This branch identifies the limiting condition on the parent's tendency.; Limited Aims Match Force to Purpose as elaboration because This branch states the proportional discipline that moderates the tendency in real wars.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Real War Is Incomplete and Variable",
+      "path": "threads/Real War Is Incomplete and Variable.md",
+      "note_sha256": "5c93368bcfca03d59066c3c695709772eba30b12817c76e637da78e9c55f9408",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does actual war so often fall short of the absolute form its concept implies?” with the contestable, source-specific proposition that Real war is incomplete and variable: a vast array of factors, forces, and conditions in national affairs prevents the pure concept from being fulfilled in practice, so that most wars become incoherent and incomplete rather than the relentless drive toward the absolute that theory alone would demand."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “A barrier prevents the full discharge” → implication “War as a matter of degree” chain. The moves progress from The nonconducting medium that prevents a full discharge between the pure concept and the concrete form of war is the vast array of factors, forces, and conditions in national affairs, through which no logical… to It follows that war is dependent on the interplay of possibilities and probabilities, of good and bad luck, conditions in which strictly logical reasoning often plays no part at all — and so war can be a…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 244. “Most wars as a flaring-up of mutual rage” (unit 244) explains Most wars, Clausewitz argues, are like a flaring-up of mutual rage, in which each party takes up arms to defend itself, overawe its opponent, and occasionally deal him an actual blow — not a case of two mutually destructive elements colliding, but a tension that discharges energy in discontinuous, minor…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Theory must concede the gap between absolute and real war, but it has the duty to give priority to the absolute form and to make that form a general point of reference, so that one becomes accustomed to keeping it constantly in view."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because real war is incomplete and variable, the theorist must build a concept of war as it ought to be fought while leaving room for every sort of extraneous matter, rather than deducing everything from the pure definition and condemning all real wars as misconstrued."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Force Contains a Tendency Toward Escalation as counterpoint because This branch contrasts real conduct with the abstract tendency the parent identifies.; War Has Degrees of Intensity as elaboration because This branch draws the practical consequence of the gap between absolute and real.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "War Has Degrees of Intensity",
+      "path": "threads/War Has Degrees of Intensity.md",
+      "note_sha256": "cf116eab5ac0b8584fa41d22d1f3035185907bad52c37a80b926d0b9d8b10ba2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “If war is a matter of degree, what determines where a given war falls on the scale?” with the contestable, source-specific proposition that War has degrees of intensity: the more powerful and inspiring the motives for war, the closer it approaches its abstract concept and the more military aims and political objects coincide; the less intense the motives, the more political directives dominate and the conflict appears increasingly political in character."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Motives drive war toward or away from the abstract” → implication “The natural tendency in its philosophical sense” chain. The moves progress from The more powerful and inspiring the motives for war, the more they affect the belligerent nations and the fiercer the tensions that precede, the closer war will approach its abstract concept and the more… to The phrase the natural tendency of war is used in its philosophical, strictly logical sense alone, and does not refer to the tendencies of the forces actually engaged in fighting — the morale and emotions of…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 049. “Stimulating rather than holding back when motives are minor” (unit 049) explains If policy is directed only toward minor objectives, the emotions of the masses will be little stirred and they will have to be stimulated rather than held back — whereas powerful motivations imply a policy of proportionate magnitude. The case shows the scale of intensity is matched by the scale of passion…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Every age has its own kind of war, its own limiting conditions, and its own peculiar preconceptions, so the place of a war on the scale is shaped by the spirit of the age and the immediate situation, not by force alone."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because wars vary in intensity, a single theory cannot prescribe one scale of effort for all wars, and the planner must gauge where a given war falls before deciding how absolute or how limited its conduct should be."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Force Contains a Tendency Toward Escalation as elaboration because This branch draws the practical consequence of the tendency and its moderation.; Limited Aims Match Force to Purpose as elaboration because The degrees of intensity are what make limited aims coherent.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Friction Converts Simple Plans Into Difficult Action",
+      "path": "threads/Friction Converts Simple Plans Into Difficult Action.md",
+      "note_sha256": "0bdb6aeeafafe49216a405f0303b4bffd91b010ee4741e2e869b61dba385cd42",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why do plans that look simple on paper become so hard to execute in war?” with the contestable, source-specific proposition that Friction converts simple plans into difficult action: countless minor incidents combine to lower the general level of performance so that one always falls far short of the intended goal, distinguishing real war from war on paper."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Everything simple, the simplest difficult” → mechanism “The machine is made of individuals” → implication “Action is movement in a resistant element” chain. The moves progress from Everything in war is very simple, but the simplest thing is difficult; the difficulties accumulate and end by producing a kind of friction that is inconceivable unless one has experienced war. This turn… to Action in war is like movement in a resistant element, like walking in water; an understanding of friction is a large part of that much-admired sense of warfare which a good general possesses, and which calls…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 058. “The traveler who falls short of his goal” (unit 058) explains A traveler who late in the day decides to cover two more stages finds no fresh horses, poor roads, and nightfall, and ends far short of his goal — countless minor incidents combine to lower the general level of performance in the same way in war. The analogy makes friction palpable without requiring combat…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Iron will-power can overcome friction, but it pulverizes every obstacle by wearing down the machine as well, so the remedy is not limitless; and friction cannot be reduced to a few points as in mechanics, nor quite defined by theory."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because friction converts simple plans into difficult action, theory must leave room for it, plans must be built to survive it, and the experienced officer's instinct — not abstract doctrine — is what tells what is possible at every pulsebeat of war."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including Danger Demands Courage and Endurance as elaboration because This branch identifies a principal human source of friction.; Uncertainty Limits Information as elaboration because This branch identifies an epistemic component of friction.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Danger Demands Courage and Endurance",
+      "path": "threads/Danger Demands Courage and Endurance.md",
+      "note_sha256": "7ec8dcbfc7c6f3c0ecb5ec1c09ea6b5105acd8b6edc9e382ffbffd801154a934",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What does the danger and exertion of war demand of those who fight it?” with the contestable, source-specific proposition that Danger demands courage and endurance: war is the realm of danger and of physical exertion and suffering, and these will destroy us unless courage — of two kinds — and a certain strength of body and soul make us indifferent to them."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “War is the realm of danger” → implication “Physical exertion demands strength of body and soul” chain. The moves progress from War is the realm of danger; therefore courage is the soldier's first requirement, and courage in face of personal danger is of two kinds — indifference to danger as a permanent condition, and courage from… to War is the realm of physical exertion and suffering, which will destroy us unless we can make ourselves indifferent to them, for which birth or training must provide a certain strength of body and soul; the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 054. “Staunchness versus endurance” (unit 054) explains Staunchness indicates the will's resistance to a single blow, whereas endurance refers to prolonged resistance; the difference is significant because staunchness may result from strong emotion, whereas intelligence helps sustain endurance. The distinction shows that danger and exertion make different…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The direct impact of enemy activity on the commander is only a small part of the burden; the heaviest burden is the ebbing of moral and physical strength in the men under his command, which reacts on him through them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because danger and exertion demand courage and endurance, the commander's own courage and strength of will must rekindle the flame of purpose in others as each man's strength gives out, or the mass will drag him down."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Friction Converts Simple Plans Into Difficult Action as prerequisite because Danger and exertion are principal human sources of the friction the parent describes.; Command Resolve Sustains Collective Action as elaboration because The commander's resolve is what meets the demands danger makes on the whole.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Uncertainty Limits Information",
+      "path": "threads/Uncertainty Limits Information.md",
+      "note_sha256": "d393e8ca627c06ccd14fa46fab91be3d839d17f45cb6c30ec188aad3cbe4f423",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why can command not wait for complete information before acting?” with the contestable, source-specific proposition that Uncertainty limits information: war is the realm of uncertainty, where three quarters of the factors on which action is based are wrapped in a fog, and the latest reports trickle in continually rather than arriving at once, so command must act before certainty."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The fog of uncertainty” → implication “Reports trickle in and deepen doubt” chain. The moves progress from War is the realm of uncertainty; three quarters of the factors on which action in war is based are wrapped in a fog of greater or lesser uncertainty, calling for a sensitive intelligence to scent out the… to The latest reports do not arrive all at once but trickle in, continually impinging on decisions; new information and reevaluation are usually not enough to make us give up our intentions but only call them in…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 054. “Decisions made at once during an operation” (unit 054) explains During an operation decisions have usually to be made at once, with no time to review the situation or think it through; if doubt is powerful enough to change the plan, the necessary information for a new one may not be immediately available. The case fixes why uncertainty is not merely a nuisance but a…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Uncertainty is not solved by waiting for more information, because the latest information often makes one more rather than less uncertain by calling existing intentions into question."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because uncertainty limits information, command requires an intellect that retains some glimmerings of the inner light that leads to truth, and the courage to follow that faint light wherever it may lead, rather than a deductive procedure that waits on certainty."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Friction Converts Simple Plans Into Difficult Action as prerequisite because Uncertainty is an epistemic component of the friction the parent describes.; Command Judgment Must Act Before Certainty as elaboration because Acting before certainty is the practical response to uncertainty.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Chance Interrupts Calculation",
+      "path": "threads/Chance Interrupts Calculation.md",
+      "note_sha256": "0989a37457e4b59464a04a960a7c022f3c71868a1c0840939294524fdc0acbb6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The answer correctly rejects exact mechanical treatment by showing chance intruding throughout war, but the question asks why even probabilistic calculation fails while the source and the note’s consequence preserve probability as essential. The question and answer therefore do not define the same scope."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “War is the realm of chance” → implication “The four elements of the climate of war” chain. The moves progress from War is the realm of chance; no other human activity gives it greater scope, and no other has such incessant and varied dealings with this intruder, so chance makes everything more uncertain and interferes… to Four elements make up the climate of war: danger, exertion, uncertainty, and chance; if we consider them together it becomes evident how much fortitude of mind and character is needed to make progress with…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 054. “The commander continually finding things otherwise” (unit 054) explains Since all information and assumptions are open to doubt, and with chance at work everywhere, the commander continually finds that things are not as he expected; if the influence is powerful enough to change his plans, he must usually work out new ones for which the necessary information may not be…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Chance combines with danger, exertion, and uncertainty to form the climate of war; it is not a separate nuisance but one of four elements that together make war a domain of the unexpected."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because chance interrupts calculation, the commander must act on a sensing of the truth and the courage to accept responsibility, and theory must teach probability and judgment rather than mechanical certainty."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Friction Converts Simple Plans Into Difficult Action as prerequisite because Chance adds contingency to the practical difficulties the parent describes.; Command Judgment Must Act Before Certainty as elaboration because Judgment under probability is the response to chance's interference.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Command Judgment Must Act Before Certainty",
+      "path": "threads/Command Judgment Must Act Before Certainty.md",
+      "note_sha256": "964a7b0459c2634736a97b66fdc318841457e142ab6887f529818542724496bb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can a commander act purposefully when danger, uncertainty, and chance deny the conditions for deduction?” with the contestable, source-specific proposition that Command judgment must act before certainty: the commander needs an intellect that retains some glimmerings of the inner light that leads to truth, the courage to follow that faint light wherever it may lead, and the strength of character to stick to a first opinion in doubt and revise only when forced by clear conviction."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Coup d'oeil and determination” → implication “Strength of character holds conviction under the torrent” chain. The moves progress from If the mind is to emerge unscathed from this relentless struggle with the unforeseen, two qualities are indispensable: an intellect that, even in the darkest hour, retains some glimmerings of the inner light… to In all doubtful cases the imperative principle is to stick to one's first opinion and to refuse to change unless forced to do so by a clear conviction, so that actions acquire the steadiness and consistency…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 054. “Determination as a special cast of mind” (unit 054) explains Determination proceeds from a special type of mind, from a strong rather than a brilliant one; many men show great determination as junior officers but lose it as they rise in rank, because they recognize the risks of a wrong decision and their mind loses its former incisiveness. The case shows that…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Strength of character can degenerate into obstinacy, which is not an intellectual defect but a fault of temperament — the reluctance to admit one is wrong — so the line between steadiness and obstinacy must be drawn in each case."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because command must act before certainty, the selection of commanders is itself a strategic act: the inquiring, comprehensive, and calm mind, joined to the temperament that holds conviction under stress, is the human faculty on which purposeful action in war depends."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Friction Converts Simple Plans Into Difficult Action as elaboration because This branch states the practical response to friction and its elements.; Command Resolve Sustains Collective Action as elaboration because Judgment at the top must be joined to the resolve that sustains the army below.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Strategy Uses Engagements for the War's Purpose",
+      "path": "threads/Strategy Uses Engagements for the War's Purpose.md",
+      "note_sha256": "9c257c991ff4f683be7bec442774f017b9ae8f2f68785e9a0d2fff69c9c7e03a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How are the many local engagements of a war connected to its ultimate political purpose?” with the contestable, source-specific proposition that Strategy uses engagements for the war's purpose: strategy is the use of engagements and other military action in pursuit of the purpose of the war, with victory as its original means and the objects that lead directly to peace as its final ends."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Strategy defined by its means and ends” → mechanism “Strategy confers significance on the engagement” → implication “Victories are strategic means, not ends in themselves” chain. The moves progress from The original means of strategy is victory — that is, tactical success; its ends, in the final analysis, are those objects which will lead directly to peace, and strategy connects the local engagement to those… to Successful engagements or victories in all stages of importance may be considered as strategic means; any greater unity formed in a combination of engagements directed toward a common aim can also be…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 095. “Strategy conferring significance on the engagement” (unit 095) explains A victory aimed at weakening the enemy's fighting forces is different from one that is only meant to seize a certain position, so the significance of an engagement may have a noticeable influence on its planning and conduct. The case shows that strategy does not merely use engagements after the fact but…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Strategy derives its means and ends exclusively from experience and military history, and must carry its analysis only so far as the separate attributes have significance in practice; it does not inquire how guns are made or how a country is organized."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because strategy uses engagements for the war's purpose, the significance of every battle is assigned by its relation to the ultimate objective, and a tactically brilliant engagement fought for no strategic purpose is a waste of the means of war."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including Tactics Conducts the Engagement as elaboration because This branch distinguishes the immediate level within strategy.; Victory Gains Meaning From Its Purpose as elaboration because This branch explains how strategy evaluates tactical victory.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Tactics Conducts the Engagement",
+      "path": "threads/Tactics Conducts the Engagement.md",
+      "note_sha256": "7f2006fe7a07c8cb91732cb1d7884731d017027b4cc3e1125720ad86e0be8ab1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the immediate level of military action that strategy uses, and how does it differ from strategy?” with the contestable, source-specific proposition that Tactics conducts the engagement: in tactics the means are the fighting forces trained for combat and the end is victory, signified by the enemy's withdrawal from the battlefield, so tactics is the level at which immediate combat performance is organized and local victory won."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The tactical means and end” → implication “Significance shaping tactical planning” chain. The moves progress from In tactics the means are the fighting forces trained for combat; the end is victory, signified by the enemy's withdrawal from the battlefield, and this tactical victory is the end that constitutes the… to The significance of an engagement admittedly will exert a certain influence on the kind of victory achieved, so the differing purposes strategy assigns affect tactical planning and conduct even though tactics…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 095. “Victory as the enemy's withdrawal” (unit 095) explains The enemy's withdrawal from the battlefield is the sign of victory, and strategy thereby gains the end it had ascribed to the engagement — the end that constitutes its real significance. The case shows tactics producing the local result (withdrawal) that strategy then uses for the war's purpose."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Tactics does not by itself determine why an engagement should occur or what its success means for the war; that is the province of strategy, so tactics is a distinct level but not a self-sufficient one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because tactics conducts the engagement, the boundary between tactics and strategy must be kept clear: confusing the two either overloads tactics with purposes it cannot judge, or reduces strategy to the management of combat it does not control."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Strategy Uses Engagements for the War's Purpose as prerequisite because Tactics is the immediate level that the parent's strategy uses.; An Engagement Can Serve More Than Destruction as elaboration because The varied tactical purposes show how the engagement can serve more than one end.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Victory Gains Meaning From Its Purpose",
+      "path": "threads/Victory Gains Meaning From Its Purpose.md",
+      "note_sha256": "aa985147e20d2c3bd51f71b8cfbec69870dbbb455f72286a92f43bb786390caf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What makes one victory more significant than another, if both end in the enemy's withdrawal?” with the contestable, source-specific proposition that Victory gains meaning from its purpose: the significance of an engagement exerts a noticeable influence on the kind of victory achieved, so a victory aimed at weakening the enemy's fighting forces is different from one meant only to seize a position, and strategy thereby evaluates tactical success."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The significance shapes the victory” → implication “Tactical victory as the means strategy uses” chain. The moves progress from The significance of an engagement admittedly will exert a certain influence on the kind of victory achieved; a victory aimed at weakening the enemy's fighting forces is different from one that is only meant… to Strategy thereby gains the end it had ascribed to the engagement, the end that constitutes its real significance; this significance admittedly will exert a certain influence on the kind of victory achieved,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 095. “Two victories differing by their aim” (unit 095) explains A victory aimed at weakening the enemy's fighting forces is different from one that is only meant to seize a certain position; the same tactical result (the enemy's withdrawal) constitutes two strategically different victories depending on the aim assigned. The case shows meaning is conferred by purpose,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Tactical victory — the enemy's withdrawal — is only the sign of victory; the real significance lies in the strategic end it serves, which the same tactical result can advance to very different degrees."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because victory gains meaning from its purpose, a commander cannot evaluate battles by their tactical outcome alone, and a string of tactical victories won for insufficient purpose can leave the war's ultimate object unachieved."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Strategy Uses Engagements for the War's Purpose as elaboration because This branch explains how strategy evaluates tactical victory.; A Political End Needs a Military Objective as prerequisite because The purpose that gives victory its meaning is the military objective the parent branch identifies.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "An Engagement Can Serve More Than Destruction",
+      "path": "threads/An Engagement Can Serve More Than Destruction.md",
+      "note_sha256": "2769fc0e912eb3bba2d71fffd81b7991c1e2101e03e588b865425c468271ec13",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the destruction of the enemy's forces the only purpose an engagement can serve?” with the contestable, source-specific proposition that An engagement can serve more than destruction: although the destruction of the enemy's forces is admittedly the purpose of all engagements, other purposes — the conquest of a locality, the defense of a position, or the misleading of the enemy — may be linked to it and may even predominate."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Destruction is the purpose of all engagements” → implication “A fourth category: misleading the enemy” chain. The moves progress from The destruction of the enemy's forces is admittedly the purpose of all engagements, but other purposes may well be linked to this and may even predominate; a distinction must therefore be made between a case… to Reconnaissances, feints, and demonstrations aim at objectives achieved only indirectly and on the pretext of one of the other aims; this fourth category — misleading the enemy, putting up a sham fight — is…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 151. “Defense of a locality absolute or relative” (unit 151) explains The defense of a locality may be absolute, if it is not to be given up at all, or relative, if it must be held only for a certain time — the latter constantly recurring in engagements fought by advance posts and rear guards. The case shows how the same tactical form serves different purposes, which strategy…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The differing purposes do not all have equal weight: the relative importance of aims diminishes in a definite order, and destruction of the enemy should always predominate in a major battle."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because an engagement can serve more than destruction, strategy can use combat for purposes short of annihilation, but a commander who lets secondary aims predominate where destruction is required will lose the major battle."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Strategy Uses Engagements for the War's Purpose as elaboration because This branch broadens the objectives available to strategy.; Victory Gains Meaning From Its Purpose as elaboration because The variety of aims is what lets purpose differentiate victories.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Concentration Creates Decisive Superiority",
+      "path": "threads/Concentration Creates Decisive Superiority.md",
+      "note_sha256": "a4f32cdae08b1ccc2d2b00a5998b9484de82a882756d6c7fee229bf474f22291",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the strategist's first rule for assembling and applying force?” with the contestable, source-specific proposition that Concentration creates decisive superiority: the first principle of all strategic planning is that the ultimate substance of enemy strength must be traced back to the fewest possible sources and ideally one alone, and the attack must be compressed into the fewest possible actions, ideally one — act with the utmost concentration."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The first basic principle” → implication “The second principle: utmost speed” chain. The moves progress from The first principle is that the ultimate substance of enemy strength must be traced back to the fewest possible sources, and ideally to one alone; the attack on these sources must be compressed into the… to The second principle is to act with the utmost speed: no halt or detour must be permitted without good cause, since the main force must go on concentrating and advancing rapidly to keep up the pressure. This…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 255. “The attack as a well-hammered wedge” (unit 255) explains The main concern of the commanders-in-chief, Clausewitz argues, must be to seek the necessary major battle and fight it with such superiority of numbers and under such conditions as will promise decisive victory; the attack should be like a well-hammered wedge, not a bubble that expands till it bursts. The…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The principle of aiming everything at the enemy's center of gravity admits of only one exception — when secondary operations look exceptionally rewarding — and only decisive superiority can justify diverting strength without risking too much in the principal theater."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because concentration creates decisive superiority, the first rule for any war is to trace enemy strength to its fewest sources and compress the attack into its fewest actions, and the dispersion of force for secondary objectives forfeits the decision at the decisive point."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 3 typed graph relations, including Strategy Uses Engagements for the War's Purpose as elaboration because This branch states a strategic principle for using engagements.; Concentration Must Be Directed at the Critical Point as elaboration because Concentration must be aimed at the critical point to be decisive.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Defense Is the Stronger Form of War",
+      "path": "threads/Defense Is the Stronger Form of War.md",
+      "note_sha256": "efedc270896fdb0f59aeed91e1cb882582b2a7c0733a6d386c3dcf2149afa2cf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Which form of war — attack or defense — is intrinsically stronger, and what follows from that for how wars are conducted?” with the contestable, source-specific proposition that Defense is the stronger form of war: the object of defense is preservation, which is easier than taking, so the defensive form of warfare is intrinsically stronger than the offensive; the natural course of war is therefore to begin defensively and end by attacking once defensive measures have created a more favorable balance."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Preservation is easier than conquest” → mechanism “Waiting and position accrue to the defender” → implication “The weaker army defends, the stronger attacks” chain. The moves progress from The object of defense is preservation, and it is easier to hold ground than to take it; it follows that defense is easier than attack, assuming both sides have equal means, so the defensive form is… to Experience shows that, given two theaters, it is practically unknown for the weaker army to attack and the stronger to stay on the defensive; the opposite has always happened, proving that commanders accept…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 186. “Frederick the Great's defense as a means to counterattack” (unit 186) explains In the Seven Years War, Frederick the Great had no thought of taking the offensive, at least in the final three years; he always regarded offensives solely as a better means of defense. Yet the peace that was concluded shows the idea of a possible counteroffensive was at the root of his defense, and only…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Defense has a negative purpose — preservation — which does not increase one's capacity to wage war, so defense should be used only so long as weakness compels and abandoned as soon as one is strong enough to pursue a positive object."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because defense is the stronger form, weakness can use waiting and preparation to alter the balance of a conflict, and the natural course of war is to begin defensively and end by attacking, not to defend as a final purpose."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including Defense Gains From Time and Position as elaboration because This branch explains the mechanism behind defense's strength.; Defense Must Prepare a Counterstroke as elaboration because This branch states the natural limit of defense.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Defense Gains From Time and Position",
+      "path": "threads/Defense Gains From Time and Position.md",
+      "note_sha256": "c6993bd56551636aa5f16e5e88dd7a01cb7eaa20120bf97419fb944a6018dd7e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What, concretely, makes defense the stronger form of war?” with the contestable, source-specific proposition that Defense gains from time and position: time allowed to pass unused accrues to the defender, who reaps where he did not sow, and the defender also enjoys the advantage of position, which tends to favor the defense — both benefits rooted in the concept and object of defense itself."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Time accrues to the defender” → implication “Position favoring the defense” chain. The moves progress from Any omission of attack — whether from bad judgment, fear, or indolence — accrues to the defenders' benefit; this saved Prussia from disaster more than once during the Seven Years War, and the benefit is… to Another benefit, one that arises solely from the nature of war, derives from the advantage of position, which tends to favor the defense — a benefit the defender enjoys in addition to the time that…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 186. “The Latin proverb of the possessors” (unit 186) explains In daily life, and especially in litigation (which so closely resembles war), the advantages of the defender are summed up by the Latin proverb beati sunt possidentes — blessed are those who possess. The analogy fixes defense's strength as the structural advantage of the party already in possession, not as…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: These advantages are rooted in the concept and object of defense and apply to all defensive action; but they are benefits of the defense in its basic case, and can be transformed into liabilities if the defense is moved to enemy soil."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because defense gains from time and position, a defender who correctly reads his advantages can wear down a stronger attacker and create the conditions for counterattack, without needing to match the attacker's initial strength."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Defense Is the Stronger Form of War as elaboration because This branch explains the mechanism behind the parent's strength claim.; Offense Can Reach a Culminating Point as elaboration because The same advantages that strengthen defense drive the offense toward its culminating point.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Defense Must Prepare a Counterstroke",
+      "path": "threads/Defense Must Prepare a Counterstroke.md",
+      "note_sha256": "75dab07a318fcad6fe2d3e6cbfcdf7f3d689772b50e99fb283777ab67f2a2e01",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “If defense is the stronger form, why must the defender eventually attack?” with the contestable, source-specific proposition that Defense must prepare a counterstroke: a war in which victories were used only defensively without the intention of counterattacking would be as absurd as a battle in which the principle of absolute defense dictated every action, so defense must always intend the transition to attack."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Defense is not a final purpose” → implication “Absolute defense is absurd” chain. The moves progress from When one has used defensive measures successfully, a more favorable balance of strength is usually created; thus the natural course in war is to begin defensively and end by attacking, and it would contradict… to It would contradict the very idea of war to regard the passive nature of defense not only as inherent in the whole but also in all its parts; a war in which victories were used only defensively without the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 186. “Frederick's offensives as a better means of defense” (unit 186) explains In the Seven Years War, Frederick the Great always regarded offensives solely as a better means of defense; the peace that was concluded proves that the idea of a possible counteroffensive was at the root of his defense, and only the time for such a move had not yet come. The case shows defense conceived…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Defense without an active purpose is self-contradictory both in strategy and in tactics, so the counterstroke is built into the concept of defense, not added to it; yet examples of purely defensive ultimate purposes exist where the possibility of a counteroffensive had not yet arisen."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because defense must prepare a counterstroke, the defender's planning is incomplete until it specifies when and how the accumulated advantage will be spent on the attack, and defense prolonged past its purpose becomes a form of self-defeat."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Defense Is the Stronger Form of War as elaboration because This branch states the natural limit of the parent's stronger form.; Tactical Offense Can Serve a Defensive Purpose as elaboration because The tactical offensive within defense is the local form of the counterstroke.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Tactical Offense Can Serve a Defensive Purpose",
+      "path": "threads/Tactical Offense Can Serve a Defensive Purpose.md",
+      "note_sha256": "fa26180c17e689dc1523d3c9b65b0dbcf0032cd64a7f1e9ac8313f1e3f298c5f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Can the strategic defender fight on the offensive at the tactical level, and does that weaken him?” with the contestable, source-specific proposition that Tactical offense can serve a defensive purpose: the defender can fight a tactically offensive battle by seeking out the attacker or striking back from his position, and all the consequences of a decisive victory can and do result from this offensive phase, just as in a purely offensive battle."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The defender may take the tactical offensive” → implication “Defensive victory can attain the same proportions” chain. The moves progress from In the course of his defense the defender can fight a tactically offensive battle by seeking out and attacking the enemy, or wait and then strike back; various degrees run from positive counterattack to local… to The form of warfare called defense not only offers greater probability of victory than attack, but its victories can attain the same proportions and results, provided there is no lack of strength and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 194. “The divergent form of the defensive victory” (unit 194) explains In an offensive battle the attacker converges on the center, while in a defensive battle the movement is more likely to fan out from the center toward the periphery; the defender has in this divergent form a means of making his victory more effective, and one form is worth at least as much as the other. The…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: In the history of war, major victories are less often the consequence of defensive battles than of offensive ones, but that is because the defender is usually the weaker belligerent in numbers and situation — it is not proof that defensive battles are inherently less likely to be victorious."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because tactical offense can serve a defensive purpose, the defender is not condemned to passive acceptance of battle, and a defensive posture joined to an energetic tactical counterstroke can produce victories equal in scale to those of the attack."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Defense Is the Stronger Form of War as elaboration because This branch shows the active form available within the stronger form.; Defense Must Prepare a Counterstroke as elaboration because The tactical offensive within defense is the local realization of the counterstroke.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Offense Can Reach a Culminating Point",
+      "path": "threads/Offense Can Reach a Culminating Point.md",
+      "note_sha256": "c5e8303ec91b47f6dbafe676a94e27374714ce7dc8489304b89505de5b1a5ab7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What limits the offensive, if it is the form that imposes on the enemy?” with the contestable, source-specific proposition that Offense can reach a culminating point: the force of an attack gradually diminishes because the attacker pays for advantages with his fighting forces, and beyond the culminating point the scale turns and the reaction follows with a force usually much stronger than the original attack."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The attack's superiority diminishes” → implication “Most attacks only reach the point of maintaining defense” chain. The moves progress from Success in attack results from superior strength, including physical and moral, but the force of an attack gradually diminishes; the attacker is purchasing advantages that may become valuable at the peace… to Most strategic attacks only lead up to the point where remaining strength is just enough to maintain a defense and wait for peace; beyond that point the scale turns and the reaction follows with a force…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 223. “Detecting the culminating point with discriminative judgment” (unit 223) explains What matters is to detect the culminating point with discriminative judgment, for if defense is more effective than attack one would think the latter could never lead too far; the apparent contradiction is resolved by recognizing that the offense's superiority is spent as it advances, until the defense that…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The object of the attack is the possession of the enemy's territory, so the advance will continue until the attacker's superiority is exhausted; the difficulty is that this point can easily be overshot, since the drive toward the goal pushes the offense further than its strength supports."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because the offense can reach a culminating point, the attacker must calculate the point correctly when planning the campaign, and the defender must recognize and exploit the enemy's error when the attacker overshoots."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Defense Is the Stronger Form of War as counterpoint because The culminating point is the mirror in which the strength of defense becomes visible.; Defense Gains From Time and Position as evidence because The same advantages that strengthen defense deplete the offense as it advances.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Moral Forces Are Part of Combat Power",
+      "path": "threads/Moral Forces Are Part of Combat Power.md",
+      "note_sha256": "84edbc4a31c5f04ac5b0e2e7965da22bf6f9768209fc21cabf6b0f152a040a29",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Are material resources and numerical counts a sufficient measure of military power?” with the contestable, source-specific proposition that Moral forces are part of combat power: once conditions become difficult the machine itself begins to resist, and the impact of the ebbing of moral and physical strength is what the commander has to withstand — making material counts alone an insufficient measure of military power."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The machine resists through the ebbing of strength” → mechanism “The inertia of the whole falls on the commander” → implication “Energy varies with the strength of its motive” chain. The moves progress from Once conditions become difficult, the machine itself begins to resist; the impact of the ebbing of moral and physical strength, of the heart-rending spectacle of the dead and wounded, is what the commander… to Energy in action varies in proportion to the strength of its motive, whether the motive be the result of intellectual conviction or of emotion; great strength is not easily produced where there is no emotion,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 054. “Ambition as the breath of life in the army” (unit 054) explains Of all the passions that inspire men in battle, none is so powerful and so constant as the longing for honor and renown; it is the essential breath of life that animates the inert mass, giving the commander a personal, almost proprietary interest in every aspect of fighting. The case shows moral forces…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: A commander's courage can no longer revive the courage of his men once that hold is lost, and the mass will drag him down to the brutish world where danger is shirked and shame is unknown, so moral forces are real but not inexhaustible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because moral forces are part of combat power, the commander must sustain them as a primary task, the theorist must include them in any account of war, and neither side can predict victory from material superiority alone."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including Command Resolve Sustains Collective Action as elaboration because This branch explains the leadership mechanism within moral forces.; Public Passion Shapes War's Character as elaboration because This branch situates morale among the variable forces of war.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "Command Resolve Sustains Collective Action",
+      "path": "threads/Command Resolve Sustains Collective Action.md",
+      "note_sha256": "631800e2772af3fac74a6af7dee91f1ef57130238ada10b9ad5a49d9f0c77675",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How is an army kept in action once conditions become difficult and strength begins to ebb?” with the contestable, source-specific proposition that Command resolve sustains collective action: once conditions become difficult the machine itself resists, and the commander needs tremendous willpower to withstand the ebbing of moral and physical strength, rekindling the flame of purpose in all others and reviving their hope."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The inertia falls on the commander's will” → implication “The burden grows with the number of men” chain. The moves progress from As each man's strength gives out, as it no longer responds to his will, the inertia of the whole gradually comes to rest on the commander's will alone; the ardor of his spirit must rekindle the flame of… to Such are the burdens in battle that the commander's courage and strength of will must overcome them if he hopes to achieve outstanding success; the burdens increase with the number of men in his command, and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 054. “Once the hold is lost the mass drags the commander down” (unit 054) explains Only to the extent that the commander can rekindle the flame of purpose in others will he retain his hold on his men and keep control; once that hold is lost, once his own courage can no longer revive the courage of his men, the mass will drag him down to the brutish world where danger is shirked and shame…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Once the commander's hold on his men is lost, the mass will drag him down to the brutish world where danger is shirked and shame is unknown, so command resolve is a load-bearing faculty that can fail, not a fixed resource."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because command resolve sustains collective action, the burdens of command grow with the number of men under it, and the higher the position the greater the strength of character needed to bear the mounting load."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Moral Forces Are Part of Combat Power as elaboration because This branch explains a leadership mechanism within moral forces.; Command Judgment Must Act Before Certainty as prerequisite because The resolve that sustains the army presupposes the judgment that decides under uncertainty.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Public Passion Shapes War's Character",
+      "path": "threads/Public Passion Shapes War's Character.md",
+      "note_sha256": "d5db0b726abfdea167558a536ee0b78ebf4b3672669585c0af23a845b271701d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Where do the moral forces that shape war come from, and what varies with their strength?” with the contestable, source-specific proposition that Public passion shapes war's character: war as a total phenomenon is a paradoxical trinity whose first aspect — primordial violence, hatred, and enmity as a blind natural force — mainly concerns the people, and the passions kindled in war must already be inherent in them."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The passions inhere in the people” → implication “A balance among three tendencies” chain. The moves progress from The first aspect of the paradoxical trinity — primordial violence, hatred, and enmity as a blind natural force — mainly concerns the people; the passions that are to be kindled in war must already be inherent… to These three tendencies are like three different codes of law, deep-rooted in their subject and yet variable in their relationship to one another; a theory that ignores any of them or seeks to fix an arbitrary…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 052. “The trinity's first aspect as blind natural force” (unit 052) explains War's dominant tendencies make it a paradoxical trinity composed of primordial violence, hatred, and enmity (regarded as a blind natural force, mainly concerning the people); of the play of chance and probability (the commander and army); and of subordination as an instrument of policy (the government). The…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The political aims are the business of government alone, and the scope for courage and talent depends on the character of the commander and army; the people's passion is only one of three tendencies that must be held in balance, not the whole of war."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "Unit 052 establishes public passion as one tendency in the trinity, but it does not establish the note’s causal conclusion that popular involvement moves war toward the absolute form. That conclusion requires the mass-mobilization history in unit 247, which is neither cited nor explained here."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Moral Forces Are Part of Combat Power as elaboration because This branch situates morale among the variable forces of war.; Force Contains a Tendency Toward Escalation as evidence because Public passion is one of the forces that drives the tendency toward extremes.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Moral Forces Can Strengthen Either Form",
+      "path": "threads/Moral Forces Can Strengthen Either Form.md",
+      "note_sha256": "685bfa58d1600c54111ea0cda3ff6660b42048a6327288e11162c1cdd6fd1c88",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Do moral forces favor one form of war over the other?” with the contestable, source-specific proposition that Moral forces can strengthen either form: the important moral forces that sometimes permeate war like a leaven may be found on the side of defense as well as that of attack, so the distribution of morale does not by itself decide which form is stronger."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Moral forces on both sides” → implication “The attacker's sense of superiority is soon overlaid” chain. The moves progress from The important moral forces that sometimes permeate war like a leaven may occasionally be used by a commander to invigorate his troops; these forces may be found on the side of defense as well as that of… to The army's sense of superiority that springs from taking the initiative is a real affinity, but it is soon overlaid by the stronger and more general spirit an army derives from its victories or defeats, and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 188. “Panic and confusion after the decisive blow” (unit 188) explains The moral forces which especially favor attack, such as panic and confusion in the enemy's ranks, do not normally emerge until after the decisive blow has been struck, and so seldom have much bearing on its course. The case shows that even the moral factors thought to favor attack arrive too late to explain…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Moral forces are real but their direction is not fixed: a victory can shift them decisively, and a commander's talent can outweigh the initial moral advantage of either form, so morale cannot be read off from the form of war alone."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because moral forces can strengthen either form, the relative strength of attack and defense cannot be settled by appeal to morale alone, and a commander must build moral advantage through victories and talent rather than assume it from his form of war."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Moral Forces Are Part of Combat Power as qualification because This branch qualifies the distribution of morale across the forms.; Defense Is the Stronger Form of War as qualification because The moral argument does not by itself decide which form is stronger.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Victory Alters Material and Moral Balance",
+      "path": "threads/Victory Alters Material and Moral Balance.md",
+      "note_sha256": "9ecda22b404f1dfc45da689ea41184637d2745cf10fd8d86bf790d91e4aa634e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does victory reliably increase the victor's superiority throughout a war?” with the contestable, source-specific proposition that Victory alters material and moral balance: victory normally results from a superiority that it augments, but the effects exert a similar influence only up to a point, after which the causes of loss in strength for the victor and the increased resistance of the defeated can swallow the superiority up."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Victory augments superiority up to a point” → implication “The slackening of the victor's effort” chain. The moves progress from Victory normally results from a greater aggregate of physical and psychological strength; this superiority is augmented by the victory, but its effects exert a similar influence only up to a point — at times… to One should be conscious of the slackening of effort that not infrequently occurs on the part of the victor after the danger has been overcome, and when, on the contrary, fresh efforts are called for to follow…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 241. “The conquering army like the light of a lamp” (unit 241) explains The distance from the sources that must send continual replacements for a steadily weakening army increases proportionately with the advance: a conquering army is like the light of a lamp, as the oil that feeds it sinks and draws away from the focus, the light diminishes until at last it goes out…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: Superiority is only the means and not the end; it must be risked for the sake of the end, but one must know the point to which it can be carried in order not to overshoot the target — otherwise instead of gaining new advantages one will disgrace oneself."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because victory alters the material and moral balance toward its own limit, the natural goal of campaign plans is the turning point at which attack becomes defense, and the pursuit of victory beyond that point produces a reaction with disproportionate effects."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 3 typed graph relations, including Moral Forces Are Part of Combat Power as elaboration because This branch connects morale to the limits of victory.; Offense Can Reach a Culminating Point as evidence because The culminating point of victory is the same limit the offense reaches.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "A Center of Gravity Organizes Strategic Effort",
+      "path": "threads/A Center of Gravity Organizes Strategic Effort.md",
+      "note_sha256": "48bf1b0e51a75097d453423d87b39511bd3158a3336f75938fe2e020c50ace24",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Against what should a war's effort be directed, if not scattered across every available target?” with the contestable, source-specific proposition that A center of gravity organizes strategic effort: one must keep the dominant characteristics of both belligerents in mind, out of which a center of gravity develops — the hub of all power and movement on which everything depends — and that is the point against which all our energies should be directed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The center of gravity as the hub” → mechanism “Small things depend on great ones” → implication “Vanquishing all enemies by defeating one” chain. The moves progress from One must keep the dominant characteristics of both belligerents in mind; out of these characteristics a certain center of gravity develops, the hub of all power and movement, on which everything depends —… to If two or more states combine against another, the principle is that if you can vanquish all your enemies by defeating one of them, that defeat must be the main objective of the war — in this one enemy we…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 248. “The most important acts for the defeat of the enemy” (unit 248) explains Basing comments on general experience, Clausewitz lists the acts most important for the defeat of the enemy: destruction of his army if it is at all significant; seizure of his capital if it is the center of administration and of social, professional, and political activity; and delivery of an effective…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: There are very few cases where the conception is not applicable, but where several independent opponents cannot be reduced to a single center of gravity, there is no alternative but to act as if there were two or more wars, each with its own object — and to defeat the enemy is then out of the question."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because a center of gravity organizes strategic effort, the planner's first act is to identify it and trace it to one wherever possible, and the dispersion of effort across several independent objectives forfeits the decisive effect that concentration on the center of gravity would produce."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including The Critical Source Is Not Necessarily a Place as elaboration because This branch clarifies the target the center of gravity identifies.; Concentration Must Be Directed at the Critical Point as elaboration because This branch connects concentration to the focal target.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "The Critical Source Is Not Necessarily a Place",
+      "path": "threads/The Critical Source Is Not Necessarily a Place.md",
+      "note_sha256": "4950e1b4b4ec8ad99eb4c2fb90f9edd040a0c2ba414439865d7471a9ee08d932",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the center of gravity always the enemy's capital or a geographically central place?” with the contestable, source-specific proposition that The critical source is not necessarily a place: the center of gravity is defined by strategic dependence — for some it is the army, for countries subject to domestic strife it is the capital, among alliances it lies in the community of interest, and in popular uprisings it is the personalities of the leaders and public opinion."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The center of gravity varies with the belligerent” → implication “Among alliances and uprisings, the source is relational” chain. The moves progress from For Alexander, Gustavus Adolphus, Charles XII, and Frederick the Great, the center of gravity was their army; in countries subject to domestic strife it is generally the capital; in small countries that rely… to Among alliances the center of gravity lies in the community of interest, and in popular uprisings it is the personalities of the leaders and public opinion — sources of cohesion that are not geographical…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 248. “The army as center for the great commanders” (unit 248) explains For Alexander, Gustavus Adolphus, Charles XII, and Frederick the Great, the center of gravity was their army: if the army had been destroyed, they would all have gone down in history as failures. The case shows that for commanders whose states rest on their army, the army is the critical source, not the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The defeat and destruction of the enemy's fighting force remains the best way to begin, and in every case will be a very significant feature of the campaign, so even when the center of gravity is not the army, the army usually matters to reaching it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because the critical source is not necessarily a place, the planner who assumes a geographic target may strike past the real source of cohesion, and identifying the center of gravity requires reading the opponent's dependencies rather than his map."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including A Center of Gravity Organizes Strategic Effort as elaboration because This branch clarifies the target the parent identifies.; Concentration Must Be Directed at the Critical Point as prerequisite because Knowing the critical source is what makes concentration decisive.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "name": "Concentration Must Be Directed at the Critical Point",
+      "path": "threads/Concentration Must Be Directed at the Critical Point.md",
+      "note_sha256": "416ff5300471bec971636e3707d8fe7c10fd263ca4c52e5f2b29bcedc7089153",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Where should concentrated force be applied, and what uses of force are condemned?” with the contestable, source-specific proposition that Concentration must be directed at the critical point: a major battle is a collision between two centers of gravity, and the utmost concentration of strength is required, so any partial use of force not directed toward the decision should be condemned."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The collision of centers of gravity” → implication “Forces deployed to fight under favorable circumstances” chain. The moves progress from A major battle in a theater of operations is a collision between two centers of gravity; the more forces we can concentrate in our center of gravity, the more certain and massive the effect will be, and… to The basic condition does not consist merely in the greatest possible concentration of forces; they must also be deployed in a way that enables them to fight under sufficiently favorable circumstances. This…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 215. “Falling on the attacker's flank” (unit 215) explains If the defender, located with his full force in a well-placed position, is by-passed, he still has an excellent means of producing a decision by falling on the enemy's flank — for the attacker, trying to advance and simultaneously prepare to strike back, is involved in two incompatible things and will be…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The principle of aiming everything at the center of gravity admits of only one exception — when secondary operations look exceptionally rewarding — and only decisive superiority can justify diverting strength without risking too much in the principal theater."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because concentration must be directed at the critical point, the test of a sound plan is whether every detachment serves the decision, and the dispersion of force for geometric or administrative convenience is the mark of a plan cooked up by an unrealistic staff."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including A Center of Gravity Organizes Strategic Effort as elaboration because This branch connects concentration to the focal target.; Concentration Creates Decisive Superiority as prerequisite because Concentration at the critical point presupposes the principle of concentration itself.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "name": "Numbers Are a Common Element of Victory",
+      "path": "threads/Numbers Are a Common Element of Victory.md",
+      "note_sha256": "e71424f1e066cf8149011f922f1dc382ac29c0bbc4b3795edd715be9efe7fc0f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the material basis on which concentration at the critical point depends?” with the contestable, source-specific proposition that Numbers are a common element of victory: stripped of all variables, the bare concept of the engagement leaves the number of troops as the distinguishing factor, so superiority of numbers is the most common element in victory and the first rule is to put the largest possible army into the field."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Numbers as the bare distinguishing factor” → implication “The first rule: the largest possible army” chain. The moves progress from If we strip the engagement of all the variables arising from its purpose and circumstances, we are left with the bare concept in which the only distinguishing factor is the number of troops; these numbers… to The first rule should be to put the largest possible army into the field; this may sound a platitude, but in reality it is not, as military histories long failed to emphasize the size of armies or to give…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 134. “Two-to-one as the practical ceiling in Europe” (unit 134) explains In modern Europe even the most talented general will find it very difficult to defeat an opponent twice his strength: at Leuthen and Rossbach Frederick defeated forces two and nearly three times his size, but such cases are rare, and a significant superiority in numbers usually suffices to assure victory.…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: It would seriously misunderstand the argument to consider numerical superiority indispensable to victory; the principle is served if we use the largest possible force, while the avoidance of battle for lack of strength depends on all other circumstances."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because numbers are a common element of victory, the size of the army is itself a strategic decision — the start of military activity — and a government that fails to put the largest possible force into the field has already conceded an advantage before the first battle."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including A Center of Gravity Organizes Strategic Effort as evidence because This branch provides the material basis for striking the center of gravity.; Concentration Creates Decisive Superiority as evidence because Numerical superiority is the raw material concentration organizes.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "name": "Territorial Gain Can Become a Burden",
+      "path": "threads/Territorial Gain Can Become a Burden.md",
+      "note_sha256": "f9ec3e21b8cbad3a70c996a81f5d906d61274049fcceb19ed3a930dd6a6afc92",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the occupation of enemy territory always a gain?” with the contestable, source-specific proposition that Territorial gain can become a burden: capturing enemy territory will reduce the strength of our forces in varying degrees determined by the location of the occupied territory, and if the territory taken is flanked by enemy ground and awkwardly configured, its occupation becomes so plain a burden as to make an enemy victory not just easier but perhaps superfluous."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Occupation weakens in varying degrees” → implication “An awkward conquest becomes a burden” chain. The moves progress from Capturing enemy territory will reduce the strength of our forces in varying degrees determined by the location of the occupied territory; if it adjoins our own and lies directly on the line of our main… to If the territory taken is a strip flanked by enemy ground on either side, its occupation will become so plain a burden as to make an enemy victory not just easier but perhaps superfluous — as when the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 253. “Frederick's Saxony making forces stronger” (unit 253) explains Saxony in the Seven Years War was a natural extension of the Prussian theater, and its occupation by Frederick the Great made his forces stronger instead of weaker; for Saxony is nearer Silesia than it is to the Mark, and covers both of them. The case shows that when territorial gain adjoins and covers…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The question whether one should aim at such a conquest turns on whether one can be sure of holding it, or whether a temporary occupation will really be worth the cost — especially whether there is any risk of being strongly counterattacked and thrown off balance."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because territorial gain can become a burden, the value of a conquered province is not given by its extent but by its position, and a limited objective that burdens the conqueror may forfeit the very advantage it was meant to secure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including A Center of Gravity Organizes Strategic Effort as qualification because This branch qualifies the value of objectives chosen through the center of gravity.; Limited Aims Match Force to Purpose as elaboration because The limited objective of occupation is what makes this burden a live risk.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "name": "Limited Aims Match Force to Purpose",
+      "path": "threads/Limited Aims Match Force to Purpose.md",
+      "note_sha256": "f3cc16eb33d9a38c40bf6c5264047e55f881e7ee839364fb089a9b55df80dbcf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Given the tendency of force toward extremes, how do real wars remain proportionate to their stakes?” with the contestable, source-specific proposition that Limited aims match force to purpose: the belligerent uses no greater force, and sets himself no greater military aim, than would be sufficient for the achievement of his political purpose, renouncing absolute success in each case and dismissing remoter possibilities."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Driven back to a middle course” → mechanism “No greater force than sufficient for the purpose” → implication “An art of judgment rather than of logic” chain. The moves progress from An interaction toward greater effort could lead to a maximum only if a maximum could be defined; in most cases a policy of maximum exertion would fail because of the domestic problems it would raise, so the… to At this point intellectual activity leaves the field of the exact sciences and becomes an art in the broadest meaning of the term — the faculty of using judgment to detect the most important and decisive…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 247. “The limited cabinet wars of the eighteenth century” (unit 247) explains In the eighteenth century the enemy's cash, treasury, credit, and fighting forces were approximately known; no great expansion was feasible at the outbreak of war, and being aware of their own limitations men were compelled to restrict their aims — war was deprived of its tendency toward the extreme and…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: A limited aim is a purposeful choice, not indecision: it requires judging, in the context of the whole, the most important and decisive elements in a vast array of facts and situations, an intuitive comparison that no strictly logical deduction can replace."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because limited aims match force to purpose, a belligerent who misreads the stakes will misjudge the effort, and the soundness of a war plan is tested by whether the force and aim are commensurate with the political purpose rather than with the abstract maximum."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 4 typed graph relations, including Political Stakes Determine War's Importance as elaboration because This branch explains the range that limited aims create.; Political and Military Design Must Remain Consonant as elaboration because This branch states the alignment condition for limited aims.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "name": "Political Stakes Determine War's Importance",
+      "path": "threads/Political Stakes Determine War's Importance.md",
+      "note_sha256": "1634efc8b4e1b4abe9b24071d44003dff206b0641c9acc54b583cba923babec2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What determines how much force a war is worth, and therefore how important it is?” with the contestable, source-specific proposition that Political stakes determine war's importance: the smaller the political aim, the less effort expended and the more political directives dominate over the military element's natural tendency to violence, so the conflict appears increasingly political in character."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “The object sets the effort” → implication “Situations where the object is almost the sole determinant” chain. The moves progress from The political object — the original motive for the war — will determine both the military objective to be reached and the amount of effort it requires; moreover, the more modest one's own political aim, the… to The less involved the population and the less serious the strains within states and between them, the more political requirements in themselves will dominate and tend to be decisive; situations can thus exist…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 035. “Wars from extermination down to armed observation” (unit 035) explains Without any inconsistency wars can have all degrees of importance and intensity, ranging from a war of extermination down to simple armed observation, because a military objective that matches the political object in scale will be reduced in proportion as the political object is reduced. The case shows the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The political object cannot in itself provide the standard of measurement; it can do so only in the context of the two states at war, the same object eliciting differing reactions from different peoples and at different times."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because political stakes determine war's importance, there is no universal scale of effort appropriate to war as such, and the planner who applies a fixed template of intensity to wars of different stakes will misallocate effort and risk."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Limited Aims Match Force to Purpose as elaboration because This branch explains the range that limited aims create.; Force Contains a Tendency Toward Escalation as counterpoint because The stakes are what determine how far the tendency toward extremes actually runs.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "name": "Political and Military Design Must Remain Consonant",
+      "path": "threads/Political and Military Design Must Remain Consonant.md",
+      "note_sha256": "8f2511aea6077e414a56f0ae683fdf99c9a5b4c03c9954f6276aedad104ceeb7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can the political aim and the military means be kept aligned throughout a war?” with the contestable, source-specific proposition that Political and military design must remain consonant: if war is to be fully consonant with political objectives and policy suited to the means available, the only sound expedient — unless statesman and soldier are one person — is to make the commander-in-chief a member of the cabinet."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Policy is the guiding intelligence” → implication “The commander-in-chief in the cabinet” chain. The moves progress from Subordinating the political point of view to the military would be absurd, for it is policy that has created war; policy is the guiding intelligence and war only the instrument, not vice versa, so the… to If war is to be fully consonant with political objectives, and policy suited to the means available, then unless statesman and soldier are combined in one person, the only sound expedient is to make the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 252. “The allied sovereigns with the army in 1813-1815” (unit 252) explains The Austrian Emperor in 1809 and the allied sovereigns in 1813-1815 placed the commander-in-chief inside the cabinet near the theater of operations, and the practice justified itself perfectly — demonstrating that consonance is an institutional arrangement, not merely a doctrine. The case shows the remedy…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: It is highly dangerous to let any soldier but the commander-in-chief exert an influence in cabinet, for it very seldom leads to sound vigorous action; the consonance required is between policy and the supreme command, not between policy and a staff."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because political and military design must remain consonant, the organization of supreme command is itself a strategic question, and a war run by a distant cabinet or a soldier unchecked by policy will suffer from the gap between the aim and the means."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Limited Aims Match Force to Purpose as elaboration because This branch states the alignment condition for limited aims.; Military Means Can Modify Political Purpose as application because The cabinet arrangement is the remedy for the means reacting back on the aim.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T39",
+      "name": "Victory Itself Can Reach a Limit",
+      "path": "threads/Victory Itself Can Reach a Limit.md",
+      "note_sha256": "a885c958fea31fd77ff263cc59306c7849548893ae8ae898b19307aa0762ddf6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the complete overthrow of the enemy always a realistic objective, and if not, what is?” with the contestable, source-specific proposition that Victory itself can reach a limit: it is not possible in every war for the victor to overthrow his enemy completely, and often even victory has a culminating point; the natural goal of campaign plans is therefore the turning point at which attack becomes defense."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Reconstructs a premise “Victory has a culminating point” → implication “The turning point as the natural goal” chain. The moves progress from It is not possible in every war for the victor to overthrow his enemy completely; often even victory has a culminating point, which has been amply demonstrated by experience and forms the keystone for most… to This culminating point in victory is bound to recur in every future war in which the destruction of the enemy cannot be the military aim, and this will presumably be true of most wars; the natural goal of all…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Maps its reasoning and concrete anchor to unit 241. “Most campaigns ending in a state of balance” (unit 241) explains Only with the rise of Bonaparte have there been campaigns between civilized states where superiority has consistently led to the enemy's collapse; before his time, every campaign had ended with the winning side attempting to reach a state of balance in which it could maintain itself. The case shows that…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material limit rather than a generic caveat: The superiority gained is only the means and not the end; it must be risked for the sake of the end, and the enemy may capitulate before superiority falls to zero, so the limit is a judgment rather than a mechanical line."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives a specific interpretive or planning consequence: Because victory itself can reach a limit, a war plan that identifies the turning point and stops there can convert superiority into peace, while a plan that pursues total overthrow where it is impossible invites the reaction that follows overshooting."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 2 typed graph relations, including Limited Aims Match Force to Purpose as elaboration because This branch sets a limit on the pursuit of even a limited victory.; Victory Alters Material and Moral Balance as prerequisite because The shifting balance of victory is what produces the culminating point.."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "name": "Termination Is a Political-Military Judgment",
+      "path": "threads/Termination Is a Political-Military Judgment.md",
+      "note_sha256": "02209a46c9a141fe9256fde4a822a216c20cdca8ada7d804b2c9f8a35135362b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “When is a war over, and who is entitled to judge?” with the contestable, source-specific proposition that Termination is a political-military judgment: because superiority is only the means to an end set by political purpose, and war cannot be divorced from political life, the decision to terminate joins the political and the military points of view and can only be taken at the standpoint of policy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves from unit 244 establish the gap between absolute and real war and the role of probability, but neither explains how those premises yield a political-military stopping decision. The chain omits the attainable political end, the limit of victory, and policy’s judgment of the military position."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note lists only unit 244, which discusses incomplete real war, possible suspension, probability, and the absolute as a reference. Its language about the purely military viewpoint and policy’s supreme standpoint comes from unit 252, while the culminating point of victory is directly developed in unit 241; neither is mapped."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The limitation that a purely military viewpoint is hardly conceivable is precise and material, but it is drawn from unit 252 rather than the sole cited unit 244. Without that source binding, the qualification is present but weakly anchored."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The conclusion that a war without a clear political end cannot find a stable military stopping point is plausible and specific, but unit 244 supplies neither a concrete termination case nor the policy-judgment mechanism needed to derive it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains 3 typed graph relations, including Limited Aims Match Force to Purpose as elaboration because This branch draws the termination implication of limited aims.; Victory Itself Can Reach a Limit as prerequisite because The limit of victory is what makes termination a live question.."
+        }
+      ]
+    }
+  ]
+}
+

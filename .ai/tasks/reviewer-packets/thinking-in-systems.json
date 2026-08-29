@@ -1,0 +1,963 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "thinking-in-systems",
+  "generated_at": "2026-08-20T21:15:58Z",
+  "section_records_sha256": "31879b0a88492f59f436876c559b37042e8aa899635740224dcfcc7fd3ef0095",
+  "score_summary": {
+    "concepts": {
+      "total": 14,
+      "score2": 6,
+      "below2": 8
+    },
+    "threads": {
+      "total": 31,
+      "score2": 24,
+      "below2": 7
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "balancing-loop",
+      "path": "concepts/Balancing Loop.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The thermostat example is bound to unit 14, which is Chapter 2, but the rendered note identifies it as Chapter 1; the example is concrete but its reader-facing source anchor is wrong.",
+      "suggested_repair": "Change that example's chapter reference to Chapter 2 while retaining unit-014-v1-index-split-012.md, then regenerate the note."
+    },
+    {
+      "kind": "concept",
+      "id": "bounded-rationality",
+      "path": "concepts/Bounded Rationality.md",
+      "dimension": "definition",
+      "score": 1,
+      "concern": "The definition first correctly calls actors satisficers rather than optimizers, then says each actor 'optimizes locally'; the source says actors further nearby interests with incomplete information, not that they optimize.",
+      "suggested_repair": "Replace 'optimizes locally' with source-faithful language such as 'acts rationally to further nearby interests within the information, incentives, and constraints visible from that position.'"
+    },
+    {
+      "kind": "concept",
+      "id": "bounded-rationality",
+      "path": "concepts/Bounded Rationality.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Dutch electric-meter example is assigned to unit 21/Chapter 7, but the one-third-less result and bounded-rationality discussion occur in unit 17/Chapter 4; unit 21 contains no meter case.",
+      "suggested_repair": "Rebind the example to unit-017-v1-index-split-015.md, section 'Bounded Rationality'/'Electric Meters in Dutch Houses', and render it as a Chapter 4 reference."
+    },
+    {
+      "kind": "concept",
+      "id": "bounded-rationality",
+      "path": "concepts/Bounded Rationality.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The Mental Model boundary reduces bounded rationality to an external information constraint, while the source defines an actor's bound through information, incentives, disincentives, goals, stresses, and constraints; this makes the distinction too narrow.",
+      "suggested_repair": "Distinguish a mental model as an internal representation from bounded rationality as the whole position-dependent decision environment, explicitly naming more than information alone."
+    },
+    {
+      "kind": "concept",
+      "id": "delay",
+      "path": "concepts/Delay.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The inventory example is correctly associated with unit 14 but is rendered as Chapter 1 even though unit 14 is Chapter 2; another anchor also combines Chapter 5 traps and Chapter 6 leverage under a Chapter 5 reference.",
+      "suggested_repair": "Render the inventory case as Chapter 2 and split the trap/leverage material into separately bound Chapter 5 and Chapter 6 anchors before regeneration."
+    },
+    {
+      "kind": "concept",
+      "id": "feedback-loop",
+      "path": "concepts/Feedback Loop.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The introduction's Slinky demonstrates behavior latent in structure but does not identify a self-correcting or self-amplifying feedback loop, and the unit-14 systems-zoo example is mislabeled as Chapter 1 rather than Chapter 2.",
+      "suggested_repair": "Remove or explicitly limit the Slinky entry to structural self-behavior, replace it with a genuine closed-loop case if needed, and correct the unit-14 chapter reference to Chapter 2."
+    },
+    {
+      "kind": "concept",
+      "id": "leverage-point",
+      "path": "concepts/Leverage Point.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The Paradigm boundary calls paradigm the 'specific deepest leverage point (#2)' even though the same note ranks transcending paradigms above it at #1, leaving the positive distinction internally inconsistent.",
+      "suggested_repair": "Describe paradigm as the deepest system-generating layer and second-highest ranked intervention, while stating that transcending attachment to paradigms is the separate #1 stance."
+    },
+    {
+      "kind": "concept",
+      "id": "nonlinearity",
+      "path": "concepts/Nonlinearity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The operation relies on the fishing-economy model, but unit 14/Chapter 2 is absent from source_chapter and Source References; the claimed Chapter 6 example that leverage points 'interact non-linearly' is not stated in unit 20.",
+      "suggested_repair": "Add a unit-14/Chapter 2 binding for the fishery mechanism and either replace the Chapter 6 anchor with text actually present there or mark the cross-layer cascade as editorial inference tied to a precise passage."
+    },
+    {
+      "kind": "concept",
+      "id": "nonlinearity",
+      "path": "concepts/Nonlinearity.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "Calling nonlinearity a 'static input-output shape' is misleading because the source emphasizes that nonlinear relations change relative feedback-loop strengths and flip dynamic regimes.",
+      "suggested_repair": "Define the distinction as non-proportional causal response versus temporal separation: nonlinearity may operate dynamically, while delay specifically separates signal or action in time."
+    },
+    {
+      "kind": "concept",
+      "id": "paradigm",
+      "path": "concepts/Paradigm.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the Chapter 7 example is a source-specific discussion of mental models and humility, but the source passage does not itself name paradigms; the mapping is an editorial synthesis rather than a direct paradigm example.",
+      "suggested_repair": "Optionally label the Chapter 7 connection as an editorial extension from shared paradigms to personal models, or replace it with a passage that explicitly discusses paradigms."
+    },
+    {
+      "kind": "concept",
+      "id": "reinforcing-loop",
+      "path": "concepts/Reinforcing Loop.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The population-and-economy example is bound to unit 14, the Chapter 2 systems zoo, but the rendered note cites it as Chapter 1.",
+      "suggested_repair": "Change the example and Source References entry to Chapter 2 while preserving the unit-14 binding, then regenerate."
+    },
+    {
+      "kind": "concept",
+      "id": "stock",
+      "path": "concepts/Stock.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Slinky passage says behavior is latent in the spring's structure; it does not describe a stock of stored energy or prior stretching. That interpretation is assigned to the wrong decoder, leaving this central concept with only one securely source-backed example.",
+      "suggested_repair": "Remove the Slinky-as-energy-stock example and add a second explicit stock case from the source, such as capital equipment or forest wood, with its actual unit and explanatory mapping."
+    },
+    {
+      "kind": "thread",
+      "id": "S03",
+      "path": "threads/Delays and Nonlinearity Make Intuition Unreliable.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim joins delays and nonlinearity, but the decoder's substance is the delayed car-dealer system; it never states the source's non-proportional-response or shifting-loop-dominance account of nonlinearity.",
+      "suggested_repair": "Either narrow the claim and title to delay-driven counterintuitive response or add a source-bound nonlinear mechanism and case that support the compound claim."
+    },
+    {
+      "kind": "thread",
+      "id": "S03",
+      "path": "threads/Delays and Nonlinearity Make Intuition Unreliable.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Two moves explain delayed feedback, while the third merely labels the dealer's wrong-direction response 'nonlinearity'; it does not reason from unequal input/output response or nonlinear loop-strength changes.",
+      "suggested_repair": "Add an ordered move showing how a nonlinear response changes the result or loop dominance, supported by the Chapter 4 nonlinearities discussion or the Chapter 2 fishery model."
+    },
+    {
+      "kind": "thread",
+      "id": "S03",
+      "path": "threads/Delays and Nonlinearity Make Intuition Unreliable.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Every recorded source anchor points to unit 13, but the feedback-can-only-affect-the-future rule, flow-response rule, and car-dealer case all occur in unit 14/Chapter 2; no bound source supports the nonlinearity half.",
+      "suggested_repair": "Rebind the delay material to unit-014-v1-index-split-012.md/Chapter 2 and add a correct unit for the nonlinear half, then regenerate all source references."
+    },
+    {
+      "kind": "thread",
+      "id": "S03",
+      "path": "threads/Delays and Nonlinearity Make Intuition Unreliable.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification only says delay effects vary by delay type and relative length; it gives no counterpressure or scope limit for the thread's nonlinearity claim.",
+      "suggested_repair": "Add a source-specific nonlinear qualification, such as the fact that regime outcome also depends on the critical regeneration threshold and the speed and strength of balancing feedback."
+    },
+    {
+      "kind": "thread",
+      "id": "S04",
+      "path": "threads/Systems Persist Through Resilience and Organization.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the storm-community passage is immediately followed by the three properties, but the source does not explicitly map that one episode to resilience, self-organization, and hierarchy as the note does.",
+      "suggested_repair": "Optionally mark the three-way mapping as editorial interpretation or add separate source cases that explicitly realize each property."
+    },
+    {
+      "kind": "thread",
+      "id": "S13",
+      "path": "threads/Behavior Shifts When Loop Dominance Changes.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The population dominance model is correctly bound to unit 14 but its rendered Source Reference calls it Chapter 1; unit 14 is Chapter 2, 'A Brief Visit to the Systems Zoo.'",
+      "suggested_repair": "Render the population-loop source as Chapter 2 while retaining the unit-14 section binding."
+    },
+    {
+      "kind": "thread",
+      "id": "S14",
+      "path": "threads/Delays Can Turn Regulation into Oscillation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The business-inventory and business-cycle evidence is in unit 14/Chapter 2, but the rendered Source Reference identifies it as Chapter 1.",
+      "suggested_repair": "Correct the canonical chapter reference to Chapter 2 and regenerate the note."
+    },
+    {
+      "kind": "thread",
+      "id": "S14",
+      "path": "threads/Delays Can Turn Regulation into Oscillation.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The consequence says economies, inventories, and showers are inherently oscillatory; the source calls economies inherently oscillatory but presents inventories and showers as oscillating under sufficiently delayed balancing feedback, not inherently in every configuration.",
+      "suggested_repair": "Limit the consequence to economies as inherently delay-rich and say inventories and showers can oscillate when their response delays are long relative to correction."
+    },
+    {
+      "kind": "thread",
+      "id": "S15",
+      "path": "threads/Nonlinear Limits Change the Meaning of More.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The second reasoning move, fishery anchor, and qualification are all recorded against unit 13/Chapter 1, but the fishing-economy model and its three nonlinear relationships occur in unit 14/Chapter 2; only the exponential-growth premise belongs to unit 13.",
+      "suggested_repair": "Keep the exponential premise on unit 13, rebind the fishery move, case, and qualification to unit-014-v1-index-split-012.md/Chapter 2, and render both source references."
+    },
+    {
+      "kind": "thread",
+      "id": "S16",
+      "path": "threads/System Boundaries Can Hide the Cause of a Fix's Failure.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The canonical parent is 'Delays and Nonlinearity Make Intuition Unreliable,' which neither supplies nor depends on the boundary argument, while the note's sole explicit connection points to 'Partial Views Create Whole-System Surprise' as the branch it actually elaborates.",
+      "suggested_repair": "Move the thread's canonical parent to 'Partial Views Create Whole-System Surprise', update reciprocal link roles, and regenerate the hierarchy."
+    },
+    {
+      "kind": "thread",
+      "id": "S21",
+      "path": "threads/Mental Models Need Externalization and Testing.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The core language about exposing models, making them rigorous, testing evidence, and scuttling unsupported models occurs in unit 21/Chapter 7, but the section record declares only unit 17/Chapter 4; the unit-17 thermostat case supports structural modeling, not the declared externalization prescription by itself.",
+      "suggested_repair": "Add unit-021-v1-index-split-019.md, section 'Expose Your Mental Models to the Light of Day', for the claim and reasoning; retain unit 17 only for the thermostat case and qualification, then render both chapters."
+    },
+    {
+      "kind": "thread",
+      "id": "S22",
+      "path": "threads/Complex Systems Limit Prediction and Control.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The connection marks 'Living with Systems Requires Humility and Learning' as a prerequisite even though its own explanation says humility follows from this thread's prediction-and-control limits; the dependency direction is reversed.",
+      "suggested_repair": "Record the humility thread as a consequence or application of S22, or keep the reciprocal edge only on the humility note where S22 is correctly the prerequisite."
+    },
+    {
+      "kind": "thread",
+      "id": "S25",
+      "path": "threads/Competition Can Deplete Shared Capacity.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "Reservation: the information-flow connection is substantively apt, but its explanation says the linked note is 'the parent'; the actual parent is 'System Traps Reproduce Problems.'",
+      "suggested_repair": "Optionally replace 'the parent describes' with the linked note's name or 'the leverage thread describes' so the topology and semantic role agree."
+    },
+    {
+      "kind": "thread",
+      "id": "S27",
+      "path": "threads/Information and Feedback Can Change Behavior Deeply.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the declared unit 20 retelling gives the front-hall meter result as 30 percent lower, while the note says one-third less; one-third appears in the original unit-17 telling, which is not declared for this thread.",
+      "suggested_repair": "Optionally render '30 percent lower' for the unit-20 binding or add unit 17 and explain that the source gives the result in both rounded forms."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "balancing-loop",
+      "name": "Balancing Loop",
+      "path": "concepts/Balancing Loop.md",
+      "note_sha256": "40cefd3a92459bd88566701fc4e5aa83d236631a3a798aa29c69a6ddc9a0e39d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Meadows's stabilizing, goal-seeking loop through the actual-versus-desired stock discrepancy and slowing correction as the gap closes."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains both homing and resistance to change, including weakness, delay, and misinformation as reasons a balancing loop may fail."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Coffee, policy resistance, and leverage examples are specific, but the unit-14 thermostat case is publicly mislabeled as Chapter 1 instead of Chapter 2."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates goal-seeking opposition from reinforcing amplification and a single regulating loop from system-wide resilience."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept directly to the goal-regulation and policy-resistance arguments that require it."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bounded-rationality",
+      "name": "Bounded Rationality",
+      "path": "concepts/Bounded Rationality.md",
+      "note_sha256": "623ade220ef975abf9aadb8f6d394a05c525f8af15d3b92f01bfd7f1c80fc281",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 1, "rationale": "Captures reasonable action under limited information and satisficing, but then contradicts that source-specific distinction by saying each actor optimizes locally."},
+        {"dimension": "operation", "score": 2, "rationale": "Uses tourists, farmers, and fishermen to show how position-bound decisions aggregate into failure and why redesigning information, goals, and incentives changes behavior."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 4 and 5 cases are grounded, but the Dutch meter is falsely assigned to unit 21/Chapter 7 rather than unit 17/Chapter 4."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The trap distinction works, but the mental-model distinction incorrectly reduces bounded rationality to external information rather than the source's larger bundle of goals, incentives, stresses, and constraints."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows why the local-rationality diagnosis and the information-flow leverage argument depend on this concept."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "delay",
+      "name": "Delay",
+      "path": "concepts/Delay.md",
+      "note_sha256": "e1665f76dcf0b528bbcc9fece101657d0250cde6fbb8cf164507ea12dc8640b0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines delay as the forward-only lag in feedback and names the source's perception, response, and delivery forms."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains overshoot and oscillation and the counterintuitive result that lengthening a response delay can damp an overreacting inventory system."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The cases are recognizable, but the unit-14 inventory case is called Chapter 1 rather than Chapter 2 and one anchor conflates Chapter 5 and Chapter 6 material."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes temporal lag from the stock that creates inertia and from the whole causal feedback chain."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates delay in the book's intuition, oscillation, and leverage arguments rather than treating it as a free-standing glossary term."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "feedback-loop",
+      "name": "Feedback Loop",
+      "path": "concepts/Feedback Loop.md",
+      "note_sha256": "237e3dcdbda61463fab3ea485350adeb39a726814cb3a226fcc7618dff9720aa",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the closed chain from stock through stock-dependent decision or rule back through a flow, matching the source's mechanism."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains reinforcing and balancing forms, shifting dominance, persistent behavior, and the fact that open chains need not contain feedback."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Multiple loop cases are strong, but the Slinky is extrapolated into feedback without a closed loop in the passage and unit 14 is rendered as Chapter 1 rather than Chapter 2."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Cleanly separates the general loop genus from reinforcing feedback and distinguishes a closed causal loop from mere information transmission."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the dynamic-pattern, resilience, and information-leverage arguments for which feedback is the shared mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "flow",
+      "name": "Flow",
+      "path": "concepts/Flow.md",
+      "note_sha256": "394b34081f8ad78685f56a44c1686a884a7e8e21b6264483e71f3a3ae9034d53",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a flow as the rate into or out of a stock and lists the book's filling, births, sales, growth, and withdrawal examples."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains that stocks change only through flows, while flows may change abruptly even though accumulated stocks respond gradually."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The energy-efficiency/new-oil-field symmetry and the Chapter 1 stock-flow definitions are specific and traceable to unit 13."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes a changing rate from the accumulated stock and from the larger closed feedback chain in which a flow participates."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows flow as the mechanism in the net-flow rule and as feedback's channel of action."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "leverage-point",
+      "name": "Leverage Point",
+      "path": "concepts/Leverage Point.md",
+      "note_sha256": "5eca37835043e43a0d5f75b4052284f0e69c8cccb03e72c9a9c7b161999c3e81",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a place where small change can shift behavior and reproduces the book's twelve-level ranking from parameters through transcending paradigms."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains why generative layers cascade downward and why users often pull a correctly found leverage point in the wrong direction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Forrester's World and urban models provide a concrete Chapter 6 demonstration of counterintuitive leverage."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The system-trap distinction is clear, but calling paradigm the deepest point while numbering it #2 conflicts with transcending paradigms at #1."},
+        {"dimension": "book_role", "score": 2, "rationale": "Uses the concept to organize the parameter, information, rule/goal, and paradigm branches of the intervention argument."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "nonlinearity",
+      "name": "Nonlinearity",
+      "path": "concepts/Nonlinearity.md",
+      "note_sha256": "b060018a3f703c506b0692ba7df160ca146d3cbb9ddd0de2c12a1f51319275f8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines non-proportional response and ties it to unequal increments, thresholds, and regime changes rather than merely saying systems are complex."},
+        {"dimension": "operation", "score": 2, "rationale": "The fishery mechanism explains how non-monotonic regeneration and yield changes turn more fishing efficiency into oscillation or collapse."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 4 and 7 support the concept, but the operation's fishery evidence lacks its unit-14/Chapter 2 binding and the Chapter 6 nonlinearity anchor overstates unit 20."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The reinforcing-loop distinction is useful, but describing nonlinearity as static contradicts the source's dynamic shifting-dominance account."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects nonlinearity to intuition failure, renewable-resource collapse, and limits on exact prediction and control."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "paradigm",
+      "name": "Paradigm",
+      "path": "concepts/Paradigm.md",
+      "note_sha256": "858ef6daa6d04fc9169f67b0ac64f583732503ed49cce1ae933ca31f4c431a02",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines paradigms as shared unstated assumptions and identifies them as sources of goals, rules, information flows, stocks, and flows."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains whole-system transformation, social resistance, rapid individual shifts, and the distinct practice of transcending attachment to paradigms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6 directly grounds paradigm leverage; the Chapter 7 mental-model case is a coherent but inferential extension, recorded as a reservation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a shared generative assumption-set from the overall leverage list and from an individual's mental model."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows why paradigm is needed by both the deepest-leverage argument and the book's closing stance of epistemic humility."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reinforcing-loop",
+      "name": "Reinforcing Loop",
+      "path": "concepts/Reinforcing Loop.md",
+      "note_sha256": "7299773797f0f6b17ceddd737374a68e63c757e88ddecad403aeca7f348112fc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the source's more-begets-more and less-begets-less feedback species and its exponential growth or collapse pattern."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains compounding, the seventy-divided-by-growth-rate shortcut, and the value-neutrality of amplification across money, pests, and arms."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Interest compounding and addiction are grounded, but the unit-14 population/economy example is mislabeled as Chapter 1 rather than Chapter 2."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes amplification from goal-seeking balancing and from feedback as the broader genus."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places reinforcing feedback in both the compounding-change thread and the shifting-the-burden trap."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "resilience",
+      "name": "Resilience",
+      "path": "concepts/Resilience.md",
+      "note_sha256": "4d43a538fa0e850b1b5a25132c38b7b2ea507ed463eed830626ac1ba4508b6b4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines resilience as persistence and recovery in a variable environment, arising from redundant feedback and meta-resilience."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the shrinking stability plateau and why optimizing visible productivity can invisibly erode recovery capacity until a crash."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The body's many restorative loops and self-organization as the strongest resilience are specific to Chapters 3 and 7."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates restoring a workable state from creating novel structure and from mere constancy over time."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies resilience as a persistence mechanism and as a management value that competes with narrow productivity."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "self-organization",
+      "name": "Self-Organization",
+      "path": "concepts/Self-Organization.md",
+      "note_sha256": "0b720f7795f5241d8a352d40b574f471f56307095eaba9d7b52ec23da4e59d55",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the capacity to create more complex structure through learning, diversification, and evolution from simple organizing rules."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains novelty as a stronger adaptive capacity than restoration and why short-term control or stability tends to suppress it."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Koch geometry, embryonic development, ecological diversification, and Chapter 7's strongest-resilience claim provide source-specific cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes novelty from resilience's restoration and from hierarchy as the multi-scale form self-organization may produce."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates self-organization among the three properties explaining long-run system persistence and in its dedicated mechanism thread."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "stock",
+      "name": "Stock",
+      "path": "concepts/Stock.md",
+      "note_sha256": "58e53f04c0d623ce494efcf861e11b8afe54bc0fd25f78841e854aeadfb6af3e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines measurable material or informational accumulation as the present memory of changing flows, including nonphysical stocks such as goodwill and hope."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains persistence, decoupling, buffers, ballast, momentum, and the stock-controlled pace of system response."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 1 stock examples are sound, but the introduction never casts the Slinky as stored-energy stock, leaving the second central-role example unsupported."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates accumulation from its rates of change and from temporal lag while explaining how a stock can create delay."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects stock to system memory, the net-flow equation, and stock-flow inertia."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "system-trap",
+      "name": "System Trap",
+      "path": "concepts/System Trap.md",
+      "note_sha256": "51a59ea3592ee19d3f06011b8b5df7c2cab43855fd9c5df79aa104cfd88f78b7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an archetypal problem-reproducing structure and names the source's eight traps rather than treating any bad outcome as a trap."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains why actor-blaming and harder parameter pushing fail and how changing goals or feedback turns a trap into an opportunity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 5 catalogue and its structural escape logic directly support the concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a specific feedback structure from bounded rationality as an actor condition and from a leverage point as an intervention site."},
+        {"dimension": "book_role", "score": 2, "rationale": "Unifies the policy-resistance, shifting-burden, and commons branches under the book's structural diagnosis."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "system",
+      "name": "System",
+      "path": "concepts/System.md",
+      "note_sha256": "3e36ac98f6c2a954ab6c0c6bfbfaa3e8df4f26b3dab524637665d7ba2f8e203a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an organized set of elements, interconnections, and purpose that generates a characteristic behavior pattern over time."},
+        {"dimension": "operation", "score": 2, "rationale": "Uses different responses to the same external event to explain why structure releases or shapes behavior and why durable fixes require restructuring."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Slinky, the three persistence properties, model-based surprise, and leverage hierarchy ground the concept across its material recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the organized whole from an internal stock and from an internal closed feedback chain, including systems without feedback."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies System as the root concept needed by the structure thesis, intervention hierarchy, and closing practice."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S09",
+      "name": "A Stock Changes by Its Net Flow",
+      "path": "threads/A Stock Changes by Its Net Flow.md",
+      "note_sha256": "450970b5396f6500424d5a3ab59cdfb22d3ead429a1cf69ac812b81e4de72400",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the rise, fall, and dynamic-equilibrium rule and the policy blind spot of neglecting outflow reduction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the three net-flow cases to the practical symmetry between raising inflow and lowering outflow."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 1 energy-efficiency/new-oil-field comparison makes the abstract flow rule concrete and is correctly bound to unit 13."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits mathematical equivalence by noting different costs, beneficiaries, and political-economic consequences."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives concrete conservation and attrition policy alternatives from the net-flow symmetry."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains that the net-flow rule operates on the memory-bearing stock developed by its parent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S12",
+      "name": "Balancing Loops Regulate Around a Goal",
+      "path": "threads/Balancing Loops Regulate Around a Goal.md",
+      "note_sha256": "23748c0eb944e9c44a9d3e1dd9a3f0b257623176531ec2b49f46b71bb640fd6f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely claims discrepancy-driven homing and the dual role of balancing feedback as stability and resistance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses two distinct moves from goal discrepancy to slowing correction and reform resistance."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The coffee drinker's stored-energy loop concretely shows two-way correction around a desired level in unit 13."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies weak action, late or unclear information, and insufficient strength as real breakdowns of regulation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the same loop that keeps a system in range can fight an intended reform."},
+        {"dimension": "connections", "score": 2, "rationale": "Names this thread as the goal-seeking species elaborated from the parent feedback argument."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S13",
+      "name": "Behavior Shifts When Loop Dominance Changes",
+      "path": "threads/Behavior Shifts When Loop Dominance Changes.md",
+      "note_sha256": "92f69814468ee690d41a29164edf3044512a1dc43335d86127398c6c173fe0b3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that relative loop strength determines observed behavior and that a dominance handoff changes the pattern."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from dominant-loop control to successive dominance as relative strengths change."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The falling-fertility/equal-mortality model is exact, but the note calls its unit-14 Chapter 2 source 'Chapter 1.'"},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that outweighed loops remain present and dominance can reverse rather than creating a permanent regime."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the source's warning that a long-stable history can give way to behavior never previously observed."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how competing loop types introduced by the parent combine into changing patterns."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S25",
+      "name": "Competition Can Deplete Shared Capacity",
+      "path": "threads/Competition Can Deplete Shared Capacity.md",
+      "note_sha256": "b7144ac950ca74ea527c0068d04d68d9572cca7dccf14f3ff5076bc2310f6ff4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines the commons trap through direct private gain, shared damage, and missing feedback until harvest exceeds regeneration."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the gain/cost asymmetry to delayed resource feedback and collective ruin."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Hardin's pasture arithmetic and the source's three escape routes make the structure specific and reproducible."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names exhortation, privatization, and regulation and notes why atmosphere and ocean fish resist privatization."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives restoration of resource-to-user feedback as the intervention implied by the trap."},
+        {"dimension": "connections", "score": 2, "rationale": "The link to information-flow leverage explains the repair mechanism, with a minor topological wording reservation recorded in flags."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S22",
+      "name": "Complex Systems Limit Prediction and Control",
+      "path": "threads/Complex Systems Limit Prediction and Control.md",
+      "note_sha256": "99ed8c266828a059b008357b70b20ed4a5964511cec49777dfe8701319fb01c5",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's precise contrast: exact prediction and control are unrealizable, while envisioning and redesign remain possible."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from self-organizing nonlinear feedback and irreducible uncertainty to a different mode of action."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The quantum-theory-to-chaos passage and the envision/design contrast are directly traceable to Chapter 7."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly rejects passivity and preserves purposeful redesign despite the limit on mastery."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the book's shift from an omniscient-conqueror stance to dancing with systems."},
+        {"dimension": "connections", "score": 1, "rationale": "The humility relationship is specific, but the link role reverses causality by naming the humility thread as prerequisite when humility follows from these limits."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S14",
+      "name": "Delays Can Turn Regulation into Oscillation",
+      "path": "threads/Delays Can Turn Regulation into Oscillation.md",
+      "note_sha256": "8a8a48b83f32a7dc6d02fd505d857a1a812e5aae5e1966f13c8f57854d900e14",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how late correction in a balancing loop creates overshoot and oscillation around a goal."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates delayed correction from actor stupidity and identifies information and physical delay as the structural cause."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The business-cycle case is specific to unit 14, but its reader-facing reference incorrectly names Chapter 1 rather than Chapter 2."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that oscillation depends on delay type and relative length and that added response delay can sometimes damp overreaction."},
+        {"dimension": "consequence", "score": 1, "rationale": "It correctly applies delay analysis to management but overstates inventories and showers as inherently oscillatory rather than conditionally oscillatory."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies delayed oscillation as the specific consequence elaborated from the parent intuition thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S03",
+      "name": "Delays and Nonlinearity Make Intuition Unreliable",
+      "path": "threads/Delays and Nonlinearity Make Intuition Unreliable.md",
+      "note_sha256": "b45b5179f92547e26880e40766df39272819249c928ff2e458cce7af96d8e5e7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The compound title and claim promise delay and nonlinearity, but the decoder only realizes the delay-driven wrong-direction case."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The feedback and flow moves explain delay; labeling dealer overreaction 'counterintuitive' does not supply the source's nonlinear causal mechanism."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "All anchors point to unit 13 even though the rules and dealer case are in unit 14, and no correctly bound passage grounds nonlinearity."},
+        {"dimension": "qualification", "score": 1, "rationale": "Delay type and relative length are qualified, but the claimed nonlinear half has no stated boundary or counterpressure."},
+        {"dimension": "consequence", "score": 2, "rationale": "The prescription to externalize and test structural models follows specifically from the dealer's failed intuitive intervention."},
+        {"dimension": "connections", "score": 2, "rationale": "Its child links separately identify delayed oscillation, nonlinear limits, and boundary-drawing failure and state their intended roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S02",
+      "name": "Feedback Loops Drive Dynamic Patterns",
+      "path": "threads/Feedback Loops Drive Dynamic Patterns.md",
+      "note_sha256": "6ef133f351b512d9579d7886cd29b1dfd5b88b145c2fe70bd053bd2c60f2b29b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the closed-chain mechanism and the reinforcing, balancing, and oscillating patterns it produces."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from closed causation through opposing loop species to the diagnostic limit that not every system contains feedback."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The interest-bearing account concretely shows a balance-governed interest inflow producing exponential growth in unit 13."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names late, misplaced, unclear, incomplete, or weak feedback as ways a present loop can fail."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns persistent growth, regulation, oscillation, or collapse into evidence for an underlying loop and an intervention target."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains reinforcing, balancing, and dominance-shift children as distinct elaborations of the parent claim."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S19",
+      "name": "Hierarchy Coordinates at Multiple Scales",
+      "path": "threads/Hierarchy Coordinates at Multiple Scales.md",
+      "note_sha256": "95dbe4c0a444b1a4652db66e9a3b1a8641e795e40bcab71ec2b6e629136d9814",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims nested coordination reduces information load when subsystems self-manage and higher levels enhance rather than dominate them."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Links local autonomy and coordination to bottom-up evolution through stable intermediate forms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Hora and Tempus watchmaker fable directly demonstrates why stable subassemblies make complex hierarchy evolvable."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names both suboptimization and overcentralization as opposite hierarchy failures."},
+        {"dimension": "consequence", "score": 2, "rationale": "Applies hierarchy malfunction to cancer, grade-seeking students, and bribing corporations rather than blaming isolated parts."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies hierarchy as the third persistence property developed from the parent synthesis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S27",
+      "name": "Information and Feedback Can Change Behavior Deeply",
+      "path": "threads/Information and Feedback Can Change Behavior Deeply.md",
+      "note_sha256": "fc4dfa35aa8ddd12731195a73fd7ba4e27b7624bb96dc0512f09354d4718c245",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims missing information is a common malfunction and restoring signal to the right place creates a new, often cheap feedback loop."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from missing signals to placement, compelling form, accountability, and resistance from power."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Dutch meter case directly demonstrates visible feedback changing electricity use, with a rounding reservation between unit 20's 30 percent and the note's one-third."},
+        {"dimension": "qualification", "score": 2, "rationale": "The aquifer race-to-the-bottom case shows how information sent to the wrong incentive structure can backfire."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives both high leverage and the political significance of withholding information from the mechanism."},
+        {"dimension": "connections", "score": 2, "rationale": "Positions information flow as a specifically named layer of the parent leverage hierarchy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S07",
+      "name": "Leverage Lies in Deep Structure",
+      "path": "threads/Leverage Lies in Deep Structure.md",
+      "note_sha256": "d64449e91a80b65fd0e65c06fd6468867d67d0e0a011675ff04a1b99b59ac37a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the ranked intervention thesis from weak parameters to generative paradigms and explains what 'deep' means."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from points of power through downward generation to the source's counterintuitive wrong-direction warning."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Forrester's World growth and urban housing findings supply two specific contested cases of deep leverage."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves Meadows's warning that the ordering is slithery, exceptional, and an invitation rather than a recipe."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a concrete shift from parameter tinkering toward feedback, information, rules, goals, and paradigms."},
+        {"dimension": "connections", "score": 2, "rationale": "Maps four children to the bottom, middle, upper-middle, and top layers of the leverage hierarchy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S08",
+      "name": "Living with Systems Requires Humility and Learning",
+      "path": "threads/Living with Systems Requires Humility and Learning.md",
+      "note_sha256": "89603fbabfb745d86aee0608cfe40ee402dc0a1f09305d68a539edab09b15eac",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers the action question with full-humanity learning and dancing with systems instead of control."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from limits of calculation through the field's own hubris to attentive participation and feedback."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The coffee, jogging, and marriage failures of systems thinkers make the humility claim concrete and source-specific."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly distinguishes humility from passivity through trial, error, courage, and continued learning."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives small steps, monitoring, and willingness to change course as the operational stance."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly treats prediction/control limits as prerequisite and the participatory-practice thread as application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S20",
+      "name": "Local Rationality Can Produce Global Failure",
+      "path": "threads/Local Rationality Can Produce Global Failure.md",
+      "note_sha256": "beb9a9fa86cd355770f5cc4829c420156d8230b049d60290523704f74df45bd9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how reasonable decisions from limited local information aggregate into outcomes nobody wants."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from position-bounded welfare to why replacing individuals leaves the same information structure intact."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Waikiki/Zermatt tourism, farm surpluses, and overfishing demonstrate the mechanism across three Chapter 4 domains."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects bounded rationality as excuse and notes that well-structured systems can function despite it."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives redesign of complete, timely information as the structural rather than personnel remedy."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains information-flow leverage as the application that answers the local-rationality diagnosis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S21",
+      "name": "Mental Models Need Externalization and Testing",
+      "path": "threads/Mental Models Need Externalization and Testing.md",
+      "note_sha256": "9066773430819291ae788ba75c25d75ac970e45d6ee164e303392f4513d76f07",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Accurately states the source's prescription to expose, formalize, test, and discard unsupported mental models."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from slippery hidden assumptions to visible diagrams/equations and the scientific method applied to one's own models."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The core claim and moves come from unit 21 but the record declares only unit 17; its thermostat anchor does not repair the absent Chapter 7 binding."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances incompleteness with the source's point that human models often strongly correspond to the world."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains externalization as the bridge from surprise to testable learning rather than an abstract modeling preference."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the prescription to the participatory-practice thread where exposing models becomes a concrete systems habit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S15",
+      "name": "Nonlinear Limits Change the Meaning of More",
+      "path": "threads/Nonlinear Limits Change the Meaning of More.md",
+      "note_sha256": "1ecfa1d6723e21ffba9c83e9f56a090e2f9ed84d4a6e1d3db8bd684d6cfb381b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely states unequal response and the regime change by which additional efficiency can make a renewable resource practically nonrenewable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from exponential growth toward limits to a small efficiency change weakening the fishery's controlling balance."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The exponential premise fits unit 13, but the fishery move, anchor, and qualification are incorrectly bound there instead of unit 14/Chapter 2."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names both the regeneration threshold and balancing-loop speed and strength as conditions determining equilibrium, oscillation, or collapse."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the policy danger of scaling capital or efficiency under a non-monotonic renewable-resource limit."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies this decoder as the nonlinearity half of the parent thread's intuition thesis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S29",
+      "name": "Paradigms Generate Rules, Goals, and Problems",
+      "path": "threads/Paradigms Generate Rules, Goals, and Problems.md",
+      "note_sha256": "b7356d78ebded008a4f15dec2eac1cfb7a9cdb3ad8158da10555852e2bd3aa90",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States paradigms as sources of goals, rules, information, feedback, stocks, and flows and distinguishes transcending paradigms above changing one."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from shared reality assumptions to total downstream transformation and then to flexible nonattachment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Money, growth, nature-as-resource, and land ownership are the source's concrete industrial-culture assumptions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Contrasts severe social resistance with the possibility of an instantaneous individual paradigm shift."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives both deepest structural transformation and the humility of recognizing every paradigm as limited."},
+        {"dimension": "connections", "score": 2, "rationale": "Clearly identifies the thread as the top layer elaboration of the parent leverage hierarchy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S26",
+      "name": "Parameters Are Often Low-Leverage Controls",
+      "path": "threads/Parameters Are Often Low-Leverage Controls.md",
+      "note_sha256": "862f2bc12ac93f5124c3c0fa366ca64e9c1789bdb42a68cf6d5b50ba9872063b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Meadows's bottom-ranked parameter thesis and the mismatch between low leverage and overwhelming policy attention."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from deck-chair parameter changes to the exception in which a critical number activates a higher-level loop."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Campaign finance, Fed rates, Los Angeles air, and policing form a source-specific cross-domain litany of parameter limits."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves short-term and directly affected individual importance rather than claiming parameters never matter."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how parameter fixation displaces attention from higher structural intervention sites."},
+        {"dimension": "connections", "score": 2, "rationale": "Correctly locates the thread at the bottom of the parent's ranked leverage argument."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S05",
+      "name": "Partial Views Create Whole-System Surprise",
+      "path": "threads/Partial Views Create Whole-System Surprise.md",
+      "note_sha256": "0aa5d942613550076fd1b8a5ba8264a54faefdf8d44d7c35a9ff8ba0bf3eece8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that all knowledge is model-based, models are incomplete, and incomplete views produce recurring system surprise."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from model limits through the weakness of event-level explanation to irreducible residual surprise."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The thermostat equation failing after a window or insulation change concretely distinguishes fitted behavior from omitted structure."},
+        {"dimension": "qualification", "score": 2, "rationale": "Retains the source's strong-congruence point, so incompleteness motivates testing rather than abandoning models."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the move from events to structure, explicit testing, and humility about remaining surprise."},
+        {"dimension": "connections", "score": 2, "rationale": "Differentiates bounded local views, model testing, and irreducible prediction limits as distinct branches."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S23",
+      "name": "Policy Resistance Arises from Counteracting Feedback",
+      "path": "threads/Policy Resistance Arises from Counteracting Feedback.md",
+      "note_sha256": "a80ce360b2796bb38cf756f9805b5e4a852445e145cbae2ff3c477339e9fe86c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States divergent subsystem goals and doubled countermoves as the feedback structure maintaining an unwanted standoff."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from inconsistent goals to the paradox of large effort preserving a state nobody wants."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Romania's 1967 abortion ban, temporary birth-rate rise, maternal mortality, and abandonment show resistance and human cost."},
+        {"dimension": "qualification", "score": 2, "rationale": "Contrasts dangerous overpowering with aligning subsystem goals under an overarching goal."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives goal alignment, rather than stronger coercion, as the structural escape."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains why the escape operates through the rules-and-goals leverage point."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S11",
+      "name": "Reinforcing Loops Compound Change",
+      "path": "threads/Reinforcing Loops Compound Change.md",
+      "note_sha256": "92dac6b4c5c87aa1c98aed69927e2d711cf7c2e8dce879e564fc8e372b395115",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims self-enhancing feedback produces exponential growth or runaway decline rather than constant linear change."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from stock-dependent reproduction to compounding and the source's doubling-time rule."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Capital stock producing output that funds more capital gives a specific economic realization of the loop."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes amplification value-neutral across money, disease, pests, and weapons instead of equating reinforcing with good."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why compounding outpaces intuition and why unchecked loops drive both booms and collapses."},
+        {"dimension": "connections", "score": 2, "rationale": "Names this as the amplifying species of the parent feedback-loop argument."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S17",
+      "name": "Resilience Depends on the Capacity to Recover",
+      "path": "threads/Resilience Depends on the Capacity to Recover.md",
+      "note_sha256": "5cdd132f998c9bcbd06e6b2b1522761e1b6e7828fc4275ffe6f58d90a13067e3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States recovery through rich, redundant feedback and explains why invisible resilience loss surprises."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from perturbation recovery to the productivity trade-off and delayed visibility of failure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The bovine-growth-hormone case concretely trades higher milk production for health, longevity, and autonomy."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes dynamic recovery capacity from static constancy and acknowledges limits to resilience."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives management for hard-to-see resilience alongside visible productivity and stability."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies resilience as one property specifically elaborated from the parent persistence synthesis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S28",
+      "name": "Rules and Goals Shape the Entire Game",
+      "path": "threads/Rules and Goals Shape the Entire Game.md",
+      "note_sha256": "8445ab4e7c9c8b49e367a2e144a7da15e48e6157db3240956bb304f34e84b6e0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims rules define scope and freedom while system goals bend lower-level structures toward themselves."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from rule-making power to goal dominance over stocks, feedback, information, and self-organization."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Glasnost and perestroika make rule change concrete, while the market-competition case grounds the need for a higher system goal."},
+        {"dimension": "qualification", "score": 2, "rationale": "Shows that subsystem goals need higher-level feedback so a corporation's competitive aim does not destroy competition itself."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives why changing players while retaining rules and goals leaves deep system behavior intact."},
+        {"dimension": "connections", "score": 2, "rationale": "Places rules and goals together in the upper-middle region of the parent's hierarchy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S18",
+      "name": "Self-Organization Produces Novel Structure",
+      "path": "threads/Self-Organization Produces Novel Structure.md",
+      "note_sha256": "bb479f7654242e7573798f34e57623ed7c89f96a0e08d7d0f878d215016113dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that systems generate complexity, learning, and novelty from a few simple organizing rules and that power may suppress the capacity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from self-complexification to diversity from simple principles and the political tension created by that autonomy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The fertilized ovum, geometric rules, and diversification from organic chemicals concretely realize novelty from simplicity."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves the source's uncertainty about whether simple rules explain all complexity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives why suppressing self-organization for control sacrifices the strongest form of adaptation and resilience."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies novelty-production as the self-organization property named in the parent synthesis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S10",
+      "name": "Stock-Flow Delays Create Inertia",
+      "path": "threads/Stock-Flow Delays Create Inertia.md",
+      "note_sha256": "d06cd855b5ad7d0a7796eb5a8e0a00044aec1f6fa69910cd37ce6b6d2d714ca5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that slow stock change creates delays, buffers, ballast, and momentum even after flows change abruptly."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from gradual accumulation to inertia as both obstacle and room for experimentation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Oil-burning furnaces and engines concretely show capital stock resisting a rapid fuel-price signal."},
+        {"dimension": "qualification", "score": 2, "rationale": "Frames realistic timing expectations and persistence as the limit on both impatience and premature abandonment."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives working with stock momentum, like the source's judo analogy, rather than demanding instant change."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains inertia as a specific consequence of the parent's memory-bearing stocks."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S01",
+      "name": "Stocks and Flows Create System Memory",
+      "path": "threads/Stocks and Flows Create System Memory.md",
+      "note_sha256": "0dcff3946800abb9cae559adf34c05272ea469e765e31d0067b8df2e1841cf7c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims a stock is accumulated flow history and therefore creates persistence, momentum, buffers, and inertia."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses three moves from accumulated history through slow flow-driven change to the pace of system dynamics."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Forest wood, tree growth, death, harvest, and lumber inventory map the stock-flow mechanism onto a concrete source case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that inertia causes lag but also stabilizes and creates time to maneuver and revise."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives patience and realistic expectations from the stock's memory and decoupling of cause from immediate effect."},
+        {"dimension": "connections", "score": 2, "rationale": "Separates the net-change rule and the inertia consequence into two clearly related children."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S00",
+      "name": "Structure Generates Behavior",
+      "path": "threads/Structure Generates Behavior.md",
+      "note_sha256": "b7e42e12ac27de2f35ff7e46202d8ba21661fcadb0fb67adeaf63d3295782938",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's central answer that outside forces trigger a system-specific response latent in internal structure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides four ordered moves from Slinky contrast through trigger mechanism and insufficiency of elements to structural action."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Slinky/box demonstration plus recessions, market share, flu, and addiction supply the required two root-level concrete anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly preserves external forces as triggers while rejecting them as sufficient determinants of the response."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives goal, feedback, and paradigm change rather than blame or event reaction as the route to durable change."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains all eight major branches as structure, persistence, surprise, traps, intervention, or practice rather than listing bare links."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S24",
+      "name": "Symptom Fixes Can Shift the Burden",
+      "path": "threads/Symptom Fixes Can Shift the Burden.md",
+      "note_sha256": "5a7cb39351de779df1d1413c5f774b349f481d286c8f161d26f4d9786df95ab5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the addiction structure: symptom relief leaves the root untouched, weakens native correction, and requires more intervention."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from hidden root cause to painful withdrawal and the destructive reinforcing dependence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Medicine, immunity, vaccines/drugs, highways, rail, and streetcars show the same structural mechanism across domains."},
+        {"dimension": "qualification", "score": 2, "rationale": "Uses smallpox vaccination to show intervention is not inherently a trap; erosion of original capacity is the decisive condition."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives investigation and restoration of natural correction mechanisms instead of heroic symptom takeover."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies shifting the burden as one specific system-trap branch of the parent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S16",
+      "name": "System Boundaries Can Hide the Cause of a Fix's Failure",
+      "path": "threads/System Boundaries Can Hide the Cause of a Fix's Failure.md",
+      "note_sha256": "fcf05b6ef3e2c0c5d133af883f401d28a5388a419ca4b4727b5fbdd66308b395",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that system boundaries are purpose-dependent analytical choices and narrow boundaries omit causes that defeat fixes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from a continuous world and question-relative boundaries to hidden external stocks and surprise."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Highways attracting settlement and renewed traffic concretely demonstrate a fix failing outside its drawn boundary."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that boundaries remain necessary and that overly wide boundaries can obscure answers through complexity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives boundary choice as a substantive part of intervention and a source of apparent public disagreement."},
+        {"dimension": "connections", "score": 0, "rationale": "Its declared parent is the unrelated delay/nonlinearity thread, while its explicit link identifies partial-view surprise as the argument it actually elaborates."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S06",
+      "name": "System Traps Reproduce Problems",
+      "path": "threads/System Traps Reproduce Problems.md",
+      "note_sha256": "e4ca9887b688077aad440da135edb1428ff70012f7f9bf8ec26d042748bc1ec1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States archetypes as structures that reproduce problematic behavior and defeat nonstructural responses."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three moves from structural rather than actor causation through failed standard responses to escape by structural change."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The eight named archetypes and one-week newspaper observation establish recurrence rather than an abstract claim about bad systems."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects fatalism by preserving the source's trap/opportunity pairing while requiring genuine structural alteration."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives changes to goals, feedback, rules, or paradigms and leads directly into the leverage chapter."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains three distinct trap children and leverage as the application for escaping them."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S04",
+      "name": "Systems Persist Through Resilience and Organization",
+      "path": "threads/Systems Persist Through Resilience and Organization.md",
+      "note_sha256": "9967e33d6dc42e84d1b0ca5573cf25b88a8853e013ab4ee3ebb5c5a46d852418",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims resilience, self-organization, and hierarchy as the three properties explaining recovery, novelty, and coordination."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides three moves from the properties through their limits to sustainability-oriented management."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3 directly introduces all three after the storm-community episode, though the note's mapping of that one episode to all three is an editorial inference."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that each capacity operates within limits and may be invisibly sacrificed for short-term productivity or stability."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives sustainability as management for recovery, novelty, and coordination rather than output or stillness alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Maps each of the three named properties to a distinct child decoder."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "S30",
+      "name": "Systems Practice Is Participatory and Adaptive",
+      "path": "threads/Systems Practice Is Participatory and Adaptive.md",
+      "note_sha256": "33cf51e96c4ff7679c736cdeb07ed7b2bee85e82f7b0510b54a2cd7da58bb049",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a concrete practice of observation, explicit models, feedback, policy learning, and expanded care under interconnection."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from observing and testing before intervention to meta-feedback that changes policy as the system changes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Montreal Protocol's scheduled reconvening and accelerated phase-out provide a specific global meta-feedback case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the interpersonal condition for interdisciplinary work: commitment to the problem and willingness to learn across disciplines."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives observe-model-feedback-learn practice from the source's view of systems as transient rather than neatly equilibrated."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the concrete application of the parent's humility-and-learning stance."}
+      ]
+    }
+  ]
+}

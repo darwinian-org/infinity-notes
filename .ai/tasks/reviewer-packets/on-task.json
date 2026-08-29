@@ -1,0 +1,1015 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "on-task",
+  "generated_at": "2026-08-20T20:10:41Z",
+  "section_records_sha256": "250aa0614152509c630b5f46c1dc7ee209f3cf519a4e1bdd5a812e4a013278ff",
+  "score_summary": {
+    "concepts": {"total": 75, "score2": 73, "below2": 2},
+    "threads": {"total": 186, "score2": 167, "below2": 19}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "cognitive-control",
+      "path": "concepts/Cognitive Control.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Four concrete cases support the concept, but the unit-18 example is generic placeholder prose and does not say how Chapter 10's collective-action material bears on cognitive control.",
+      "suggested_repair": "Replace the unit-18 placeholder with the COVID-19 rapid-change or climate knowledge-action case and explain how it demonstrates control at collective scale."
+    },
+    {
+      "kind": "concept",
+      "id": "control-cost",
+      "path": "concepts/Control Cost.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The MTurk, ego-depletion, switching/inhibition, and calculator cases are sufficient, but four listed recurrences—units 10, 14, 16, and 18—are represented only by identical placeholder text.",
+      "suggested_repair": "Replace each placeholder with the actual recurrence it claims to cover, such as generality cost in Chapter 2, stopping cost in Chapter 6, retrieval-search cost in Chapter 8, and behavior-change cost in Chapter 10, or remove a non-material source binding."
+    },
+    {
+      "kind": "concept",
+      "id": "expected-value-of-control",
+      "path": "concepts/Expected Value of Control.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Chapter 7 and Chapter 10 are concretely decoded, but the claimed unit-16 recurrence is generic placeholder prose.",
+      "suggested_repair": "Replace the unit-16 placeholder with Chapter 8's memory-foraging or retrieval-stopping trade-off and explain how it instantiates expected-value allocation."
+    },
+    {
+      "kind": "concept",
+      "id": "flexibility",
+      "path": "concepts/Flexibility.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The burning-server and climate-action cases are sufficient for a supporting concept, but the unit-12 and unit-17 entries are generic and do not decode those recurrences.",
+      "suggested_repair": "Use a Chapter 4 lower-level plan update and Chapter 9's A-not-B or learned-gating-policy evidence to replace the two placeholders."
+    },
+    {
+      "kind": "concept",
+      "id": "gating",
+      "path": "concepts/Gating.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Three Chapter 3 cases establish gating well, but the unit-13 and unit-14 source entries are non-explanatory placeholders.",
+      "suggested_repair": "Bind unit 13 to a task-set switching or overlap case and unit 14 to the NoGo-versus-global-stop distinction, explaining what each adds to gating."
+    },
+    {
+      "kind": "concept",
+      "id": "goal",
+      "path": "concepts/Goal.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Four source-specific cases span Chapters 1, 4, 7, and 10, but the unit-16 recurrence is only asserted.",
+      "suggested_repair": "Replace the unit-16 placeholder with Chapter 8's account of a current goal supplying retrieval cues and standards for evaluating memories."
+    },
+    {
+      "kind": "concept",
+      "id": "habit",
+      "path": "concepts/Habit.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The foraging simulation and Chapter 10 scaffolding case meet the supporting-role floor, but the unit-14 recurrence is generic.",
+      "suggested_repair": "Replace the unit-14 placeholder with Chapter 6's concrete account of stopping a habitual or impulsive response, distinguishing habit strength from stopping capacity."
+    },
+    {
+      "kind": "concept",
+      "id": "hierarchical-control",
+      "path": "concepts/Hierarchical Control.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "This central concept claims material recurrence in Chapters 2 and 4, but every explanatory example comes from Chapter 4; the Chapter 2 entry is generic placeholder prose, so recurrence coverage is incomplete for the central role.",
+      "suggested_repair": "Replace the unit-10 placeholder with the Boxgrove evidence that later Acheulean axes required deeper, more branching goal hierarchies, and explain how that case supports the concept's evolutionary role."
+    },
+    {
+      "kind": "concept",
+      "id": "stability",
+      "path": "concepts/Stability.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The red-mail-badge and perseveration cases are sufficient, but the unit-12 source entry does not identify any Chapter 4 evidence.",
+      "suggested_repair": "Replace the unit-12 placeholder with the hotel-coffee or nested-context case and explain how a higher-level context remains stable while lower-level steps update."
+    },
+    {
+      "kind": "concept",
+      "id": "task-set",
+      "path": "concepts/Task Set.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Four concrete cases span Chapters 3 through 6, but the claimed Chapter 1 and Chapter 8 recurrences are generic placeholders.",
+      "suggested_repair": "Replace unit 9 with the CDM task-demand context and unit 16 with the retrieval task set that generates cues and evaluates candidates, or drop non-material bindings."
+    },
+    {
+      "kind": "concept",
+      "id": "task-switching",
+      "path": "concepts/Task Switching.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Chapter 5 has three strong cases, but the unit-15 recurrence is generic and leaves the Chapter 7 value-allocation connection unshown.",
+      "suggested_repair": "Replace the unit-15 placeholder with Chapter 7's multitasking-as-foraging account and explain how falling task value triggers a switch."
+    },
+    {
+      "kind": "concept",
+      "id": "working-memory",
+      "path": "concepts/Working Memory.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "This central concept lists five source units, yet its three explanatory examples all come from Chapter 3; units 9, 12, 13, and 16 are placeholders, so the note does not cover working memory across its material recurrence.",
+      "suggested_repair": "Add source-specific mappings for Chapter 1's task-demand maintenance, Chapter 4's nested contexts, Chapter 5's competing task sets, and Chapter 8's postretrieval gate, replacing all four placeholders."
+    },
+    {
+      "kind": "thread",
+      "id": "O00",
+      "path": "threads/Cognitive Control Bridges Knowledge and Action.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The root's four moves explain only Chapter 1's knowledge-action bridge; they do not reconstruct the book-wide mechanisms of generality, gating, hierarchy, switching, stopping, value allocation, retrieval, development, and collective action required of a root decoder.",
+      "suggested_repair": "Replace the chapter-local chain with a book-level sequence that shows how task maintenance, gating, hierarchy, inhibition, expected value, and retrieval jointly turn goals into action, while retaining the clinical premise."
+    },
+    {
+      "kind": "thread",
+      "id": "O00",
+      "path": "threads/Cognitive Control Bridges Knowledge and Action.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Both anchors and all source references come from Chapter 1, so a root claiming to reconstruct the whole book is not grounded across the source's major regions.",
+      "suggested_repair": "Add explained anchors from later units—for example Boxgrove compositionality, working-memory gates, expected-value allocation, controlled retrieval, lifespan change, and the Chapter 10 collective case."
+    },
+    {
+      "kind": "thread",
+      "id": "O01",
+      "path": "threads/Goals Must Be Kept Active to Guide Action.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Two of the three required major-thread moves merely say the designated source supplies a mechanism and consequence; they add no premise, mechanism, evidence, or inference beyond the claim.",
+      "suggested_repair": "Replace the placeholders with Chapter 1's CDM chain: a task demand persists after the cue disappears, working memory maintains it, and its top-down signal biases the weaker goal-appropriate pathway."
+    },
+    {
+      "kind": "thread",
+      "id": "O01",
+      "path": "threads/Goals Must Be Kept Active to Guide Action.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The only concrete-anchor slot is generic placeholder prose, so this major thread has no explained source case despite requiring at least one.",
+      "suggested_repair": "Use the source's coffee/task-demand or Stroop-CDM example, identify unit 009 and the relevant section, and explain how active context changes the winning response pathway."
+    },
+    {
+      "kind": "thread",
+      "id": "O10",
+      "path": "threads/Knowledge Alone Does Not Solve Collective Problems.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification offers generic political and ethical caveats but omits the source's specific warning that the carbon-tax proposal is the author's personal opinion and outside his public-policy expertise.",
+      "suggested_repair": "State the source's explicit epistemic limit on the carbon-tax example, then distinguish the supported control-mechanism inference from the unsettled policy prescription."
+    },
+    {
+      "kind": "thread",
+      "id": "O11",
+      "path": "threads/Working Memory Makes Task Context Available.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both typed moves are identical placeholder claims, so the supporting decoder never explains how maintained task context persists beyond sensory input or biases later action.",
+      "suggested_repair": "Write a premise about absent environmental cues and a mechanism showing working-memory task demand supplying top-down support to the weaker response pathway in CDM."
+    },
+    {
+      "kind": "thread",
+      "id": "O11",
+      "path": "threads/Working Memory Makes Task Context Available.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its sole anchor and one source reference are generic placeholders, leaving no concrete Chapter 1 case for the supporting role.",
+      "suggested_repair": "Anchor the note to the source's instruction-to-name-ink-color example or mental-addition example and explain what remains active after the external cue is gone."
+    },
+    {
+      "kind": "thread",
+      "id": "O14",
+      "path": "threads/Stability Protects a Goal from Noise.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The evidence section is generic placeholder prose, so the decoder does not realize its required concrete anchor even though Chapter 3 supplies one.",
+      "suggested_repair": "Replace the placeholder with the author's incrementing red Mac Mail badge and explain how hiding the Dock or closing the input gate protects the writing task."
+    },
+    {
+      "kind": "thread",
+      "id": "O15",
+      "path": "threads/Flexibility Lets a System Learn from Change.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The only anchor is a generic assertion of grounding; no event demonstrates when opening a gate and changing task set is adaptive.",
+      "suggested_repair": "Use Chapter 3's graduate student reporting a server fire and explain why updating away from the writing task is controlled flexibility rather than distractibility."
+    },
+    {
+      "kind": "thread",
+      "id": "O17",
+      "path": "threads/Hierarchy Supports Multiple Timescales of Action.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The mechanism is source-responsive, but the required concrete anchor is placeholder prose and never shows a durable abstract context with changing subgoals.",
+      "suggested_repair": "Use the hotel Coffee Problem: keep 'have coffee' stable while queueing, ordering, paying, and other subgoals enter and exit, then bind it to unit 012."
+    },
+    {
+      "kind": "thread",
+      "id": "O20",
+      "path": "threads/Selective Stopping Prevents a Specific Error.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole 'safeguard' case is an editorial generalization rather than a concrete Chapter 6 episode, experiment, or derivation; it cannot serve as the supporting thread's required anchor.",
+      "suggested_repair": "Turn the source's specific striatal NoGo account into an evidentiary anchor—NoGo firing deepens inhibition of one thalamocortical drive—and clearly contrast it with the measured global stop."
+    },
+    {
+      "kind": "thread",
+      "id": "O20",
+      "path": "threads/Selective Stopping Prevents a Specific Error.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The generic recommendation to design safeguards for clinical, engineering, and software systems is not developed from the source's selective-stopping evidence.",
+      "suggested_repair": "State the source-specific diagnostic consequence: superficially impulsive behavior can arise from selective NoGo/value learning rather than the global stopping pathway, so the mechanisms imply different interventions."
+    },
+    {
+      "kind": "thread",
+      "id": "O22",
+      "path": "threads/Effort Depends on Expected Benefit and Efficacy.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The evidence slot restates a practical lesson instead of giving a concrete case, while the note attributes efficacy language to Chapter 7 without showing the Chapter 10 source where individual efficacy is explicit.",
+      "suggested_repair": "Use the $1-versus-5-cent Stroop design and its congruent/incongruent result as the Chapter 7 anchor; if retaining perceived efficacy, add and explain the Chapter 10 climate-action source binding."
+    },
+    {
+      "kind": "thread",
+      "id": "O22",
+      "path": "threads/Effort Depends on Expected Benefit and Efficacy.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The advice to make value and credibility visible is generic and blends the source-demonstrated reward effect with an uncited efficacy extension.",
+      "suggested_repair": "Separate the demonstrated consequence—larger incentives selectively increase control—from the Chapter 10 claim that costly collective actions require credible efficacy, citing each source unit."
+    },
+    {
+      "kind": "thread",
+      "id": "O28",
+      "path": "threads/Collective Control Needs Efficacious Shared Rules.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Equity, coercion, and legitimacy are worthwhile but generic additions; the note omits the source's direct qualification that the carbon-tax recommendation is a personal opinion from a non-policy expert.",
+      "suggested_repair": "Add the author's explicit policy-expertise disclaimer and scope the claim to how a carbon tax changes the control trade-off, not whether it is the uniquely correct policy."
+    },
+    {
+      "kind": "thread",
+      "id": "O30",
+      "path": "threads/Effective Action Links Values to Control Policies.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second of only two moves lists working memory, gating, hierarchy, stopping, value, and retrieval but does not explain how those mechanisms form a policy or advance an inference from values to action.",
+      "suggested_repair": "Expand the chain: maintain the valued goal, decompose it hierarchically, gate the current task set, allocate effort by expected value, use feedback to revise, and stop or retrieve when the policy requires."
+    },
+    {
+      "kind": "thread",
+      "id": "O30",
+      "path": "threads/Effective Action Links Values to Control Policies.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its only anchor—'translating values into task structures'—restates the synthesis and names no Chapter 10 event, policy, observation, or result.",
+      "suggested_repair": "Anchor the synthesis in the source's concrete climate sequence: high belief but low action, discounted individual efficacy, embedded habits, and a carbon tax shifting immediate costs."
+    },
+    {
+      "kind": "thread",
+      "id": "O30",
+      "path": "threads/Effective Action Links Values to Control Policies.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The generic statement that no policy guarantees success does not decode the source's distinctive constraint: agency operates through physical bodies, learned histories, institutions, and difficult-to-realize goals.",
+      "suggested_repair": "Use Chapter 10's explicit biological and experiential constraints and distinguish the capacity to invent rules from the cost and uncertainty of realizing them."
+    },
+    {
+      "kind": "thread",
+      "id": "O30",
+      "path": "threads/Effective Action Links Values to Control Policies.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The final recommendation repeats 'design task structures, feedback, and shared rules' without specifying what changes in prediction, action, or institutional design.",
+      "suggested_repair": "Give a source-specific consequence: shift immediate rewards and costs, expose the efficacy of individual actions, and build enforceable shared rules so a distant collective value can control present behavior."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "cognitive-control",
+      "name": "Cognitive Control",
+      "path": "concepts/Cognitive Control.md",
+      "note_sha256": "d16485a2e590af307968585e6fe1eab3165f07b2195a55fadcbfa5e620c5a76c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Separates control from knowledge and action while naming maintenance, selection, sequencing, inhibition, and updating as constitutive functions."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains task-demand maintenance and top-down bias, then locates gating, hierarchy, stopping, value allocation, and retrieval in the model."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Penfield, EVR, Boxgrove, and lifespan cases explain distinct functions across units 9, 10, and 17; the generic unit-18 entry is a recorded reservation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "EVR and the book's allocation account distinguish control specifically from knowledge, intelligence, and a unitary willpower resource."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies control as the root mechanism decomposed by the generality, expected-value, lifespan, and collective-action threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "control-cost",
+      "name": "Control Cost",
+      "path": "concepts/Control Cost.md",
+      "note_sha256": "01b69c01b25021e08bb390e69e0504261835bd5df948658de732e0391d657dc9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines effort, time, opportunity cost, and interference as the aversive price of control rather than a depletable substance."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains simultaneity loss, anterior-cingulate monitoring, net-value discounting, and selection of lower-control routes such as a calculator."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "MTurk choices, ego-depletion replication, switch and stop costs, and calculator use provide sufficient evidence, with four placeholder recurrences flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the cost term from the complete expected-value policy and separates fatigue's feeling from impaired efficacy."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions cost as the counterweight to benefit in allocation and as the burden facing future goals against habits."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "expected-value-of-control",
+      "name": "Expected Value of Control",
+      "path": "concepts/Expected Value of Control.md",
+      "note_sha256": "520bb1d8e90c9e83c19d5e3fa4a2565c7dafa98b6f91a8293acb333c82e1fd37",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an implicit net allocation calculation that discounts expected benefit by effort, uncertainty, and opportunity cost."},
+        {"dimension": "operation", "score": 2, "rationale": "Connects dopamine prediction errors and anterior-cingulate monitoring to striatal flexibility and cortical stabilization."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Stroop incentives, macaque prediction error, multitasking-foraging, and carbon-tax cases explain the framework; unit 16 remains a flagged placeholder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates net expected value from its cost term and from the broader everyday label of motivation."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the allocation thread to its benefit and cost branches and to the collective-action application."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "flexibility",
+      "name": "Flexibility",
+      "path": "concepts/Flexibility.md",
+      "note_sha256": "f38c753795cd8e2e4f8488ce84c2aac5bc4bb69bff0d58d9ffbe383f7af728ed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines selective updating when cues, errors, or rewards make the existing task policy obsolete."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains input and output gates opening to admit higher-value contexts and reconfigure working-memory contents."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The burning-server and climate-habit cases sufficiently illuminate adaptive updating, while unit-12 and unit-17 placeholders are reserved."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts selective revision with stability and with uncontrolled distractibility, including the cost of excessive updating."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes flexibility the updating pole used in the trade-off, lifespan account, and applied collective-action model."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "gating",
+      "name": "Gating",
+      "path": "concepts/Gating.md",
+      "note_sha256": "8bb3a9538c89145a878e0970565c468b108de4bd61c05e0de547b9a1acf66a45",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines input and output control over working-memory and action contents and identifies the corticostriatal implementation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains closed-gate stability, open-gate updating, nested hierarchical gates, and dopamine-trained policies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Madrid-airport, lamprey motor-loop, and Bhandari negative-transfer cases establish mechanism and learning; two later-unit placeholders are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes selective working-memory gating from global motor stopping and from sensory attention."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies gating as the implementation connecting stability-flexibility, hierarchy, and value to action."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "goal",
+      "name": "Goal",
+      "path": "concepts/Goal.md",
+      "note_sha256": "45e1a096ad9ab911510054d3b0c0d9e555a1f2e2edd78cace5ba05afb574e3ad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a represented desired state across abstract and immediate scales and allows conflict, revision, and multiple levels."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains maintenance, top-down pathway bias, hierarchical constraint, and value-based replacement of goals."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Morning coffee, hotel coffee, Stroop incentive, and distant climate goal span four source regions; unit 16 is a flagged placeholder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates goal content from its working-memory substrate and from efficient cue-triggered habits that may oppose it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects goals to active maintenance, hierarchy, expected benefit, and the final values-to-action synthesis."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "habit",
+      "name": "Habit",
+      "path": "concepts/Habit.md",
+      "note_sha256": "9428ba09286d6c8a499fc08e3adb5d41630db24341e2614789586b7b28d5dfc3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a repetition-strengthened, cue-triggered response pathway that operates efficiently with limited deliberation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains habits as efficient building blocks and as stronger pathways that require top-down control to override."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The foraging simulation and Chapter 10 behavior-scaffolding case meet the supporting floor; unit 14 is a flagged placeholder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts cue-triggered pathways with deliberative control and with currently configured task-set content."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates habit in the speed-generality trade-off, capture errors, and competition between present routines and future goals."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "hierarchical-control",
+      "name": "Hierarchical Control",
+      "path": "concepts/Hierarchical Control.md",
+      "note_sha256": "75fb97520d066e52cce93137d4d20574a62942321da6fc25dfa765560aa16e4d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines nested abstraction from broad purposes through subgoals to concrete responses and identifies functional constraint between levels."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains nested output-gating loops, descending contextual bias, compositional subtree reuse, and multiple timescales."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Decision-tree, nested-gate, and rostrocaudal cases all decode Chapter 4, while the claimed Chapter 2 recurrence is only placeholder prose."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes within-task hierarchy from between-task switching and from the working-memory substrate carrying each context."},
+        {"dimension": "book_role", "score": 2, "rationale": "Maps the architecture to purpose-to-movement, descending constraint, timescale separation, and generality."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "inhibition",
+      "name": "Inhibition",
+      "path": "concepts/Inhibition.md",
+      "note_sha256": "80f21cab3f41f8c176ebd7de96fb0c8823045e3e391d80bb09795e7e4aba4923",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines goal-directed suppression and carefully separates inhibition as an outcome from a genuine suppressive process."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains selective striatal NoGo restraint and fast global fronto-subthalamic stopping, including threshold adjustment under uncertainty."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Fred Brown, the stop-signal horse race, and causal subthalamic evidence concretely establish the Chapter 6 account."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes global stopping from selective gating and behavioral inhibition from inhibitory neuronal signaling."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the general stopping claim to selective and global branches and to suppression in retrieval control."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "knowledge-action-gap",
+      "name": "Knowledge-Action Gap",
+      "path": "concepts/Knowledge-Action Gap.md",
+      "note_sha256": "54974a806be77aff0ad5269a2d7cd79bea00380ad169c3cc3fc6c358ea365af2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the structural distance between possessing or endorsing information and organizing behavior accordingly."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows the gap in rule-following and habit capture, then names maintenance, sequencing, gating, and inhibition as bridge processes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Milner's card-sorters, the water-fountain patient, and climate inaction explain both individual and collective recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the problem from cognitive control as its solution and from apathy as a specifically motivational failure."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the book's motivating problem, its collective scale-up, and the final applied-control response."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "retrieval-control",
+      "name": "Retrieval Control",
+      "path": "concepts/Retrieval Control.md",
+      "note_sha256": "fad39d784c859b4b52d2ad16fbde8d78d1092113d064873b4cc57e0573bab080",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines controlled retrieval and postretrieval monitoring as governance of memory search in service of current goals."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains cue generation, candidate evaluation, gating into working memory, accuracy-information trade-offs, and stopping."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Spine estimation, method of loci, and Patient A's output grain concretely decode both retrieval-control stages."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates retrieval governance from active working-memory maintenance and from episodic storage that must already exist."},
+        {"dimension": "book_role", "score": 2, "rationale": "Maps the concept to the memory parent and its goal-directed search and stopping-policy branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "stability",
+      "name": "Stability",
+      "path": "concepts/Stability.md",
+      "note_sha256": "4f061d7bb0ad23644986493498b8d241e46f2d77dad418fbea406b405d444cf2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines active maintenance of a task set against distraction, emotion, noise, and minor environmental changes."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains closed input gates and cortical dopamine stabilizing task representations, with perseveration as excess."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The red mail badge and A-not-B/Milner perseveration cases establish protection and failure; unit 12 is a flagged placeholder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts maintained protection with flexibility and distinguishes the stability outcome from gating as its mechanism."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions stability in the central trade-off, its dedicated branch, and the lifespan shift toward over-recruitment."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "task-set",
+      "name": "Task Set",
+      "path": "concepts/Task Set.md",
+      "note_sha256": "61285122a1e26f1af4b2d47935a400f3d5058b9a43c84d0b5fb9d20e78ded694",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the active configuration of rules, contexts, and mappings that prepares a specific task."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains contextual bias in CDM, protection, switching reconfiguration, and hierarchical remapping."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Stroop, indoor voice, switch interference, and selective stopping span four chapters; unit 9 and 16 placeholders are reserved."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates configured content from working memory as substrate and from habits as cue-triggered competing pathways."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the unit acted on by switching, cue reconfiguration, stability, and flexibility threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "task-switching",
+      "name": "Task Switching",
+      "path": "concepts/Task Switching.md",
+      "note_sha256": "51a396bf834e0c1e7b49d463fcbead2815d7549889dae2c72628a56473f288b4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines transition between active task sets and measurable time-and-error costs in apparent multitasking."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains new-set configuration, old-set residual interference, overlap-dependent cost, and contextual separation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Alphabet alternation, Jersild's distinct sets, and O'Neill's desks concretely decode switching; unit 15 is a flagged placeholder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the transition mechanism from multitasking as a circumstance and flexibility as a broader capacity."},
+        {"dimension": "book_role", "score": 2, "rationale": "Maps switching to the major multitasking claim, its reconfiguration-cost branch, and scheduling branch."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "working-memory",
+      "name": "Working Memory",
+      "path": "concepts/Working Memory.md",
+      "note_sha256": "4f7a8bae968c74078cdbac109fb0a664ae34b3ac3dd378c089eb3d827e7946b2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a limited active, accessible, manipulable workspace and contrasts it with quiescent long-term storage."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains task-demand bias in CDM, input/output gates, and why three-to-four-item capacity makes policy decisive."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Mental addition, capacity, and the multiple-demand network all come from Chapter 3; four other claimed material recurrences are placeholders."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes active working memory from long-term storage and from a task set as the configuration it may carry."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the substrate to active goals, multitasking capacity limits, and retrieval outputs."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O00",
+      "name": "Cognitive Control Bridges Knowledge and Action",
+      "path": "threads/Cognitive Control Bridges Knowledge and Action.md",
+      "note_sha256": "8a613143b2202de0037242a7ce540801767df0892469a9c75802b1a9b22683a1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly answers the root question by defining control as the distinct function translating represented goals into coordinated action."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The four valid Chapter 1 moves establish the bridge but do not reconstruct the book-wide mechanism required of the root role."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "EVR and Penfield are well explained, but all evidence is confined to unit 009 despite the whole-book root role."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects a unitary syndrome and central-CPU model, naming distributed mechanisms and emotion, environment, learning, and bodily state."},
+        {"dimension": "consequence", "score": 2, "rationale": "Reframes clinical, everyday, and collective failures as bridge failures rather than simple ignorance or weak will."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the distinct elaboration or application role of all nine major branches."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O01",
+      "name": "Goals Must Be Kept Active to Guide Action",
+      "path": "threads/Goals Must Be Kept Active to Guide Action.md",
+      "note_sha256": "a342242b5c17ff1c354ec1a33c2653043fe20ce5004c3c753780d7f976735592",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the representational requirement precisely: task information must remain active for a goal to govern a sequence."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Only the first move is substantive; two generic placeholder implications leave this major thread below its three-move floor."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The source slot asserts grounding without a Chapter 1 case or explanatory mapping."},
+        {"dimension": "qualification", "score": 2, "rationale": "Uses the three-to-four-item capacity, distraction, and interference to state a material limit on active maintenance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives external reminders and context design as levers when represented goals cannot remain reliably active."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains working memory as substrate and task-set reconfiguration as the downstream use of maintained context."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O02",
+      "name": "Control Makes Action Generalizable",
+      "path": "threads/Control Makes Action Generalizable.md",
+      "note_sha256": "2e94e3536ae4a8064517b244c6729b1a7b16ff19b99dc350cbf31903bd247cb7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies compositional recombination and episodic future thought as the basis of novel human action."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from spider-human asymmetry through compositional mechanism to Breakout-to-Pong transfer evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Boxgrove knapper anchors deeper goal hierarchy, multiple goals, and reuse of learned components in unit 010."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits transfer by prior learning, representation availability, similarity, and interference costs."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects the same general representations to both flexible adaptation and multitasking interference, including narrow AI limits."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains speed cost as an elaboration and hierarchy as the enabling compositional architecture."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O03",
+      "name": "Control Balances Stability and Flexibility",
+      "path": "threads/Control Balances Stability and Flexibility.md",
+      "note_sha256": "4f673751706d81734040e12f94d2f716b7a8d9faf50239dbe345239c37e6e3f8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely states the maintenance-update trade-off and the brain's separation of maintenance from gating."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Builds from the trade-off through prefrontal/striatal division of labor to circumstance-dependent optimization."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The red mail badge and burning server concretely show why the same controller must resist distraction yet update for priority."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names perseveration as excess stability and noise amplification as excess flexibility."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives cue, environment, and review-point design from volatility and switching costs rather than maximizing either pole."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns the stability, flexibility, and lifespan branches distinct explanatory roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O04",
+      "name": "Hierarchies Connect Purpose to Movement",
+      "path": "threads/Hierarchies Connect Purpose to Movement.md",
+      "note_sha256": "5b6b00d6449817b84b020fd3cff398cac1a3ff0e40622e1c905ad98f275c4145",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how nested levels and corticostriatal loops connect abstract purposes to concrete responses."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from hierarchical task structure through nested gating to converging rostrocaudal imaging and lesion evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Kayser-D'Esposito-Badre experiment shows participants discovering a hidden rule that flat learners could not master."},
+        {"dimension": "qualification", "score": 2, "rationale": "Scopes hierarchy as a distributed functional model rather than a strict serial neuron-by-neuron gradient."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the double edge of deeper trees: compact transfer alongside added gating, delay, and error demands."},
+        {"dimension": "connections", "score": 2, "rationale": "Separates descending constraint from timescale separation as two consequences of the parent architecture."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O05",
+      "name": "Multitasking Is Managed Switching Under Constraint",
+      "path": "threads/Multitasking Is Managed Switching Under Constraint.md",
+      "note_sha256": "00f13a1651a52352e96ce93baf6b4ee490e28fe35fd275b9708157b22abe39a4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers why multitasking fails by locating serial switching and shared-representation competition."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from measured performance loss through frontoparietal bottlenecks to the overlap-reduction inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Watson and Strayer's simulator results quantify the 97.5 percent cost and rare 2.5 percent supertaskers."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows low-interference automatic pairings and task-specific practice gains without inventing a general multitasking ability."},
+        {"dimension": "consequence", "score": 2, "rationale": "Uses O'Neill's two desks to motivate structural separation, batching, and interruption protection."},
+        {"dimension": "connections", "score": 2, "rationale": "Distinguishes reconfiguration cost from scheduling allocation as complementary child explanations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O06",
+      "name": "Stopping Is a Form of Control",
+      "path": "threads/Stopping Is a Form of Control.md",
+      "note_sha256": "0633bb0fd7315f07f22e13f1ed7f3c3147a1336c145d397ac1fad2ad142346ee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies a genuine fast global fronto-subthalamic stopping process distinct from selective gating."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the need to stop through circuit mechanism to optogenetic and Parkinson stimulation evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Fred Brown's errant pass makes the need to cancel an initiated action concrete and is explicitly mapped to the mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects inferring inhibition from all slowing and calibrates the costs of over- and under-active stopping."},
+        {"dimension": "consequence", "score": 2, "rationale": "Distinguishes stopping failures from value or gating problems that look behaviorally similar but imply different remedies."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains selective precision and global emergency stopping as distinct elaborations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O07",
+      "name": "Control Is Allocated by Expected Value",
+      "path": "threads/Control Is Allocated by Expected Value.md",
+      "note_sha256": "6c6ea2a4593d5e72e7bc6ae544f8073c79b6e2fc3c0be4ee3db8e666bf87297c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a graded benefit-cost allocation policy and names dopamine and anterior cingulate as implementation components."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses incentive sensitivity to reject all-or-none control, explains value-gating circuitry, and infers motivational failure modes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Elsie Nicks's akinetic mutism anchors motivation as distinct from action-selection competence in Chapter 7."},
+        {"dimension": "qualification", "score": 2, "rationale": "Scopes value estimates as biased, socially shaped, partly unobservable, and not equivalent to conscious arithmetic."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives two source-specific levers: clarify effort-outcome value and reduce control cost, as calculator use illustrates."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns the expected-benefit and opportunity-cost branches to opposite sides of the allocation ledger."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O08",
+      "name": "Memory Retrieval Is Guided by Current Goals",
+      "path": "threads/Memory Retrieval Is Guided by Current Goals.md",
+      "note_sha256": "a863876b17cb85b74e57ea3750afb72fed2aef5d0f09571834304ec90d3c2797",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Divides memory control into cue-generating controlled retrieval and monitoring/gating postretrieval control."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the information-retrieval problem through two neural systems to failures of organization, monitoring, and output grain."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The male-spine estimate explains a retrieval plan that combines known facts rather than passively recalling an answer."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows automatic memories, cue-driven confirmation bias, and the hard limit of information never encoded or unavailable."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives active retrieval practice, cue design, and self-testing rather than passive rereading."},
+        {"dimension": "connections", "score": 2, "rationale": "Separates goal-directed cue generation from the decision about when retrieval should stop."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O09",
+      "name": "Control Develops and Changes Across a Lifetime",
+      "path": "threads/Control Develops and Changes Across a Lifetime.md",
+      "note_sha256": "76835c4100a0f8465754347042c83a6a7bc723812d82b1475a5487af9a601fd2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States development, peak, age-related decline, and compensation without treating control as a fixed faculty."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects protracted frontal change and learned gating policies to a mixed aging account of loss and compensation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Middle-childhood hierarchical-control evidence concretely shows age-related differences in choosing the right gating policy."},
+        {"dimension": "qualification", "score": 2, "rationale": "Restricts population averages and heritability estimates from diagnosing or determining an individual's trajectory."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives varied autonomous practice for children and meaningful compensatory support for older adults."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies refinement through experience as the qualification and mechanism elaborating the lifespan claim."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O10",
+      "name": "Knowledge Alone Does Not Solve Collective Problems",
+      "path": "threads/Knowledge Alone Does Not Solve Collective Problems.md",
+      "note_sha256": "1c7d6888341ea0d61828fb627d45dc21ab4277c0ab96959b17e30f38eede397a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains collective inaction through delayed benefit, effort, weak feedback, habits, and low individual efficacy rather than disbelief alone."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Scales the gap to society, applies expected-value and habit mechanisms, then infers a role for institutions and shared rules."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The source's near-75-percent belief statistic and lagging action make the collective knowledge-action dissociation concrete."},
+        {"dimension": "qualification", "score": 1, "rationale": "The generic multi-lens caveat omits the author's explicit non-expert, personal-opinion status for the carbon-tax proposal."},
+        {"dimension": "consequence", "score": 2, "rationale": "Contrasts reward-structure and credible-cooperation interventions with awareness campaigns aimed only at belief."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns habit competition, shared-rule efficacy, constrained agency, and applied synthesis distinct child roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O11",
+      "name": "Working Memory Makes Task Context Available",
+      "path": "threads/Working Memory Makes Task Context Available.md",
+      "note_sha256": "7e68a95bee54ed5b05825ea28ad29054a57adb40e5b6e10bfae71a069fc60251",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely states that active maintenance preserves goals, rules, and intermediate results after environmental cues disappear."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Both nominal moves are placeholders and do not explain persistence or downstream biasing of action."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The sole case is generic placeholder prose rather than the source's CDM or mental-addition evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names capacity, distraction, interference, and complexity as specific limits requiring external support."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives reminders, chunking, and written next actions from the small active-maintenance capacity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains working memory as prerequisite to active goals and as carrier of reconfigurable task-set content."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O12",
+      "name": "Task Sets Reconfigure the Meaning of a Cue",
+      "path": "threads/Task Sets Reconfigure the Meaning of a Cue.md",
+      "note_sha256": "9eec37b6f1a84108b60bb1f00e116db5bea90095de797223c391ecf11740368f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that active rules, not stimulus identity alone, determine which feature and response pathway are relevant."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Defines a task set as maintained configuration and explains how it reassigns the same cue within hierarchical contexts."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The indoor-voice rule shows how an active indoor context changes the behavioral meaning of an urge to shout."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows partial, conflicting, habitual, or emotional override of task-set interpretation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives clarification of the current decision rule when identical signals produce inconsistent responses."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies active maintenance as prerequisite and hierarchical constraint as the deeper elaboration."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O13",
+      "name": "Generality Trades Speed for Adaptability",
+      "path": "threads/Generality Trades Speed for Adaptability.md",
+      "note_sha256": "bdfa94f0816134e202ccf0eb84e751288e9114fe403726d827dda1c5acd9953c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why selecting among abstract possibilities makes general control slower and more effortful than specialized routines."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects coordination cost to the controlled-versus-automatic foraging trade-off."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Rand, Tomlin, and Cohen's agents show controlled planning winning under scarcity and automatic speed winning under competition."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats automaticity as a practice-shaped continuum rather than a rigid dual-system dichotomy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Matches habits and specialized tools to stable tasks while reserving flexible control for novelty and change."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the parent generality as prerequisite and opportunity cost as the broader cost framework."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O14",
+      "name": "Stability Protects a Goal from Noise",
+      "path": "threads/Stability Protects a Goal from Noise.md",
+      "note_sha256": "ce0ee22ec115c6b215e0a143b339b959d6f0690ca9e29b27911076d41c80d09e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines stable task representation as protection until evidence or priority warrants updating."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains stability as non-default and identifies closure of the working-memory input gate as its mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The source contains the red-badge writing case, but the note's required anchor slot is generic placeholder prose."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names perseveration when strong maintenance protects an obsolete goal or ignores new danger."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives environmental protection and precommitment for valuable tasks vulnerable to interruption."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the parent trade-off and flexibility as the necessary counterpoint to stability."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O15",
+      "name": "Flexibility Lets a System Learn from Change",
+      "path": "threads/Flexibility Lets a System Learn from Change.md",
+      "note_sha256": "8e3ca4197be239b4c09375f53607c5f9b7683ef67b445096a8dd08cc4b30d51f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines adaptive updating when new information, error, or reward makes the prior policy inappropriate."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects task-set revision to the opening of gates that admit and deploy a new context."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The required anchor is generic and omits the source's concrete server-fire interruption that the premise only alludes to."},
+        {"dimension": "qualification", "score": 2, "rationale": "Restricts flexibility to evidence-triggered updating and identifies noise and waste from indiscriminate change."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives explicit review points and error signals so needed updates arrive before rigidity is costly."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the parent trade-off and stability as the necessary counterpoint to flexibility."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O16",
+      "name": "Abstract Goals Constrain Concrete Steps",
+      "path": "threads/Abstract Goals Constrain Concrete Steps.md",
+      "note_sha256": "34181d25fd8f03f29e5257efe7d3dee0733baab9b23980a8a1383b319a759708",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States descending constraint from broad purpose through subgoals to motor action and names the nested-gating implementation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Shows broad goals narrowing plans and higher output gates biasing lower Go/NoGo decisions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The hotel Coffee Problem maps a maintained abstract aim to queueing, ordering, paying, and other locally invented subgoals."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows bottom-up cues, habits, and surprises to revise higher plans rather than treating hierarchy as one-way command."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives reconnecting an overloaded next action to its intermediate and final purposes."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains hierarchy as prerequisite and timescale separation as the sibling consequence of nesting."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O17",
+      "name": "Hierarchy Supports Multiple Timescales of Action",
+      "path": "threads/Hierarchy Supports Multiple Timescales of Action.md",
+      "note_sha256": "67f593aa58b9b9766f31f3d97f39498680c189811155e075e4f5aa2817d5b8d6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that abstract contexts persist while concrete subgoals update on shorter timescales."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects different update rates to the source's rostrocaudal organization of hierarchical control networks."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The evidence slot is placeholder prose and supplies no case in which a stable long-horizon context governs changing steps."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that vague or insulated higher goals can become brittle and must remain responsive to feedback from below."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives separation of durable strategy from frequently changing operational steps."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies nested hierarchy as prerequisite and descending constraint as the sibling function."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O18",
+      "name": "Task Switching Has Reconfiguration Costs",
+      "path": "threads/Task Switching Has Reconfiguration Costs.md",
+      "note_sha256": "2001abdde69b5ca05d3b921a09d61ceea52a3a7d5d41f653e8337509ae42eb1e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Attributes measurable delay and error to both new-set preparation and residual old-set interference."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the measured switch cost to reconfiguration and overlap-dependent carryover mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Yeung and Cohen's fusiform carryover directly ties residual face-task activation to larger word-task switch costs."},
+        {"dimension": "qualification", "score": 2, "rationale": "Calibrates cost by practice, cue clarity, overlap, and complexity while noting preparation does not remove residual cost."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives batching and interruption reduction from the reconfiguration and carryover account."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the major multitasking claim as prerequisite and scheduling as the decision to incur a switch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O19",
+      "name": "Multitasking Is a Scheduling Problem",
+      "path": "threads/Multitasking Is a Scheduling Problem.md",
+      "note_sha256": "874278be3b6b9b36b8ef5676967cbefcab17b8b83fa3e37381bcd7160ce62c3d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines allocation among current, pending, and dropped goals under working-memory and action-selection limits."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Derives the need for allocation from capacity and identifies input/output gating as the scheduling mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "O'Neill's two desks concretely externalize task allocation and minimize contextual overlap and switching cost."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows parallelism when a task is automatic or uses noncompeting resources without denying the general constraint."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives external priorities, stopping points, and contexts instead of relying on memory to preserve interruptions."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains multitasking as prerequisite and expected-value allocation as a determinant of scheduling priority."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O20",
+      "name": "Selective Stopping Prevents a Specific Error",
+      "path": "threads/Selective Stopping Prevents a Specific Error.md",
+      "note_sha256": "327b503f3ce3f796cf39e2e6e8fdf10ff42fe45f8ae88a9b9df41828247c23ff",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States selective restraint of one action representation through the striatal NoGo pathway while other activity continues."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from targeted stopping to NoGo deepening inhibition of a specific thalamocortical drive."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The generic safeguard application is not a Chapter 6 case, experiment, or sufficiently concrete mechanistic derivation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names target identification, ambiguity, and time pressure as limits on selective precision."},
+        {"dimension": "consequence", "score": 1, "rationale": "The clinical-to-software safeguard recommendation is generic and does not decode the source's diagnostic distinction among inhibitory mechanisms."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies stopping as prerequisite and global stopping as the speed-for-specificity counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O21",
+      "name": "Global Stopping Buys Time for Reassessment",
+      "path": "threads/Global Stopping Buys Time for Reassessment.md",
+      "note_sha256": "0353fdc41bcaf1981bf60008f4cbbe09d4529504e313a1926fb64f1a78bc7d62",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a fast broad fronto-subthalamic halt that precedes fine-grained identification of the offending response."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects surprise-driven need for an all-stop to the subthalamic bypass and its speed-specificity cost."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Aron and Wessel's door, dog, and other surprise studies recruit the same network and oscillatory signature as explicit stopping."},
+        {"dimension": "qualification", "score": 2, "rationale": "Restricts broad stopping to genuine emergencies because repeated global halts are costly and can paralyze action."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives emergency stop rules and a deliberate restart process for high-cost irreversible errors."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies stopping as prerequisite and selective restraint as the complementary precision mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O22",
+      "name": "Effort Depends on Expected Benefit and Efficacy",
+      "path": "threads/Effort Depends on Expected Benefit and Efficacy.md",
+      "note_sha256": "799f09a5136aea15b0e5c648d72ffc0420aed6a330c386be5188fbaf426bd851",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that estimated reward and probability of success jointly determine whether effort is worth its cost."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects benefit and efficacy to expected value and uses selective Stroop improvement to locate incentive effects in control."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The anchor is a generic design lesson; it omits the concrete Stroop manipulation and does not bind the efficacy extension to Chapter 10."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows social, moral, and identity persistence that is not reducible to immediate expected reward."},
+        {"dimension": "consequence", "score": 1, "rationale": "The visibility advice blurs Chapter 7's demonstrated incentive effect with Chapter 10's uncited perceived-efficacy argument."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the expected-value parent and opportunity cost as the opposing term in the same allocation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O23",
+      "name": "Control Has Opportunity and Fatigue Costs",
+      "path": "threads/Control Has Opportunity and Fatigue Costs.md",
+      "note_sha256": "4119251d6f060b17a6e5b8d1651bd10dcc4a45a05e9adb7eeb3fdd236436ddb3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines effort as an opportunity-cost signal rather than exhaustion of a general physical resource."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from competing goals through failed depletion evidence to Kurzban's simultaneity and foregone-value reply."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "MTurk wages and worker choices show demanding mental labor discounting task value in a natural marketplace."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly treats opportunity cost as a leading hypothesis and mental-fatigue measurement as unsettled."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives complexity and competing-demand reduction before interpreting low persistence as weak commitment."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns cost to the expected-value ledger and benefit/efficacy to its countervailing branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O24",
+      "name": "Goals Direct Memory Search",
+      "path": "threads/Goals Direct Memory Search.md",
+      "note_sha256": "218698e08f3007249a7f41bccf983e9c55bf8dc626b9871a35a9661eb8b51915",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that current goals provide retrieval cues and standards for evaluating candidate memories."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects task-demand activation and evaluation to retrieval plans using schemas, spatial structure, and category knowledge."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The method of loci supplies a historical and trainable example of spatial knowledge structuring retrieval."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies goal-directed cueing's risk of confirming expected information while hiding surprising relevant evidence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives precise query framing before memory or information-system search."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the retrieval parent as prerequisite and stopping as the separate decision ending a directed search."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O25",
+      "name": "Retrieval Needs a Stopping Policy",
+      "path": "threads/Retrieval Needs a Stopping Policy.md",
+      "note_sha256": "34a9ab14cd622f7657ce8e38cb6a7ffd9bae79134a8ba1f37ea4131281b75687",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a value-of-information threshold balancing additional retrieval against time, effort, and delayed action."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from diminishing returns to category foraging and frontal-patient failures to leave depleted memory patches."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Red Riding Hood energy-drink judgment concretely shows substitution of plausibility when direct retrieval is too costly."},
+        {"dimension": "qualification", "score": 2, "rationale": "Raises the stopping threshold for unfamiliar or high-stakes choices where premature closure is costly."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives decision deadlines and evidence thresholds to prevent retrieval from becoming indefinite avoidance."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the retrieval parent as prerequisite and goal-directed search as the process governed by stopping."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O26",
+      "name": "Development Is Refinement Rather Than Simple Construction",
+      "path": "threads/Development Is Refinement Rather Than Simple Construction.md",
+      "note_sha256": "bf45080fceb32c8dfd2f8d0ec02a1c680cd456bc86e462f3ad0e42c0ab25453e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States prolonged development as experience-driven optimization of abstract gating policies rather than delayed on-switch construction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Rejects the Death Star model, proposes diverse-experience refinement, and uses age differences in gating-policy choice."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The soccer coach's delayed feedback shows why autonomous decisions and safe failures build transferable control policies."},
+        {"dimension": "qualification", "score": 2, "rationale": "Restricts group averages and heritability from stereotyping individuals or denying environmental support and change."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives varied practice, stable support, autonomy, and safe failure rather than removal of every obstacle."},
+        {"dimension": "connections", "score": 2, "rationale": "Identifies refinement as the causal qualification of the broader lifespan-development thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O27",
+      "name": "A Future Goal Must Compete with Immediate Habits",
+      "path": "threads/A Future Goal Must Compete with Immediate Habits.md",
+      "note_sha256": "a183d0a4cc5f0416a62d8646bc1bfbb3860730f522e0cca78e6bea70937a9172",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how delay, uncertainty, salient routines, and infrastructure let present habits defeat a valued future."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Combines discounted expected value with the control cost of overriding embedded fossil-fuel habits."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Electric vehicles, less air travel, and less meat concretely show effective actions lagging far behind belief."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows long-term value-driven action and habits redesigned as scaffolding rather than treating competition as fate."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives nearer cues, feedback, and feasible choices that let a distant climate goal shape routine action."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the collective parent and shared-rule coordination as the mechanism shifting individual competition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O28",
+      "name": "Collective Control Needs Efficacious Shared Rules",
+      "path": "threads/Collective Control Needs Efficacious Shared Rules.md",
+      "note_sha256": "d600c72eb84f18b191f99e512c1f56d974a1b23bbb50866f7c75bc0e7c013970",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains why distributed costs and low individual efficacy require shared rules, credible cooperation, and visible progress."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from distributed efficacy to rules that alter immediate costs and expected value at collective scale."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The tragedy of the commons and carbon-tax reward shift concretely explain why individual restraint alone is unstable."},
+        {"dimension": "qualification", "score": 1, "rationale": "Generic legitimacy concerns replace the source's direct disclaimer that the tax recommendation is personal opinion outside policy expertise."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives credible cooperation, transparent progress, and shared costs rather than conscience-only appeals."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the collective gap as prerequisite and individual habit-goal competition as the counterpoint rules must shift."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O29",
+      "name": "Agency Is Designed Within Constraints",
+      "path": "threads/Agency Is Designed Within Constraints.md",
+      "note_sha256": "8ae03069206849b8653d8d34766e2000e3e602a3f8172cc6c92dc93144217f40",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Rejects both unlimited will and fatalism by locating agency within biological, learned, social, and material constraints."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the two rejected extremes to redesign of environments and institutions as the operating mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The rapid COVID-19 social changes demonstrate invented norms becoming real when conditions make coordinated change necessary."},
+        {"dimension": "qualification", "score": 2, "rationale": "Prevents constraint language from denying responsibility, creativity, or transformation and frames it as lever selection."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives redesign of environments, feedback, and institutions instead of appeals to willpower or resignation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the collective gap as prerequisite and the applied values-to-policy synthesis as elaboration."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "O30",
+      "name": "Effective Action Links Values to Control Policies",
+      "path": "threads/Effective Action Links Values to Control Policies.md",
+      "note_sha256": "ece24a8d31147329011dc1308b33892982ee3f930e1a5e761511e29e27219140",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the closing synthesis that values need maintained goals, feasible actions, feedback, and revision rather than awareness alone."},
+        {"dimension": "reasoning", "score": 1, "rationale": "One move states the knowledge-action premise; the other only lists mechanisms without explaining their ordered coordination."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The sole anchor restates the synthesis and supplies no concrete Chapter 10 climate, policy, or rapid-change case."},
+        {"dimension": "qualification", "score": 1, "rationale": "A generic no-guarantee caveat does not decode the source's distinctive biological, experiential, and institutional constraints."},
+        {"dimension": "consequence", "score": 1, "rationale": "The recommendation repeats task structures and feedback without specifying a changed prediction, action, or institutional policy."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the collective gap as prerequisite, constrained agency as elaboration, and the root bridge as the applied thesis."}
+      ]
+    }
+  ]
+}

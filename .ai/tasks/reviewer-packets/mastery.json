@@ -1,0 +1,972 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "mastery",
+  "generated_at": "2026-08-20T20:06:17Z",
+  "section_records_sha256": "ff2720ddf8429f485b05a5307c7a761b851b2f76f61d62a136533683b4d07384",
+  "score_summary": {
+    "concepts": {"total": 16, "score2": 14, "below2": 2},
+    "threads": {"total": 33, "score2": 28, "below2": 5}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "lifes-task",
+      "path": "concepts/Life's Task.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Four explanatory cases satisfy the central-concept floor, but the entries for source units 31, 33, and 47 merely say the concept is grounded there, and the Darwin case is bound to unit 008 although its described collecting-to-vocation episode is in unit 009.",
+      "suggested_repair": "Remove the three placeholder examples or replace each with a concrete recurrence and explanatory mapping, and rebind Darwin's collecting episode to unit-009-v1-mastery-split-007.md."
+    },
+    {
+      "kind": "concept",
+      "id": "long-horizon",
+      "path": "concepts/Long Horizon.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The ten-year threshold, Fuller, and 20,000-hour outline provide sufficient book-specific grounding, but the source-unit 12, 18, and 27 entries are generic assertions with no evidence-to-concept mapping.",
+      "suggested_repair": "Delete the three placeholder entries or replace them with the particular event or proposition in each unit and explain how it demonstrates the Long Horizon mechanism."
+    },
+    {
+      "kind": "concept",
+      "id": "apprenticeship",
+      "path": "concepts/Apprenticeship.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Darwin, the three modes, and the three-phase comparison satisfy the role floor, but source units 25 and 30 are rendered as generic placeholders, and the self-transformation example is bound to unit 020 although the quoted proposition occurs in unit 018.",
+      "suggested_repair": "Replace or remove the unit 25 and 30 placeholders and bind the self-transformation example to unit-018-v1-mastery-split-016.md."
+    },
+    {
+      "kind": "concept",
+      "id": "practical-knowledge",
+      "path": "concepts/Practical Knowledge.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "This central concept provides only one explanatory case, Everett's field-acquired fluency; the other nine examples merely assert grounding in units 12, 16, 18, 19, 27, 31, 41, 57, and 63 and do not meet the two-example central-role floor.",
+      "suggested_repair": "Add at least one second exact, source-bound case—such as Darwin learning shipboard rules and power relations in unit 020—and replace or remove every generic source-unit placeholder."
+    },
+    {
+      "kind": "concept",
+      "id": "resistance-practice",
+      "path": "concepts/Resistance Practice.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Bradley, Keats, the stated practice principle, and Darwin provide ample specific grounding, but the source-unit 31 entry is a generic placeholder and unit 031 is the mentor-dynamic overview rather than a resistance-practice case.",
+      "suggested_repair": "Remove the unit 31 placeholder and retain the four actual cases, or replace it with a correctly bound recurrence that explains what resistance is being practiced."
+    },
+    {
+      "kind": "concept",
+      "id": "automaticity",
+      "path": "concepts/Automaticity.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The keyboard and ancestral-hunter cases satisfy the central role, but the unit 27 and 30 entries contain only the generic statement that the concept is grounded in the designated unit.",
+      "suggested_repair": "Remove those two placeholders or replace each with the exact practice detail from the unit and an explanation of how conscious effort is reduced."
+    },
+    {
+      "kind": "concept",
+      "id": "mentor-dynamic",
+      "path": "concepts/Mentor Dynamic.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Wright, the mentor-protégé principle, and Jung explain the relationship sufficiently, but the source-unit 50 entry is an unexplained placeholder rather than an example of mentor transmission or separation.",
+      "suggested_repair": "Remove the unit 50 placeholder or replace it with the specific dependency-to-internal-standards transition in unit 050 and state what it demonstrates about the Mentor Dynamic."
+    },
+    {
+      "kind": "concept",
+      "id": "internalized-standards",
+      "path": "concepts/Internalized Standards.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Leonardo's stubborn rigor and the dependency passage provide sufficient grounding, but the unit 31 and 33 examples are generic, and the high-standards-before-breakthrough example is bound to unit 045 even though the detailed high-standards discussion occurs in unit 049.",
+      "suggested_repair": "Bind the breakthrough example to unit-049-v1-mastery-split-047.md and replace or remove the generic unit 31 and 33 entries."
+    },
+    {
+      "kind": "concept",
+      "id": "social-intelligence",
+      "path": "concepts/Social Intelligence.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Franklin, the two forms of knowledge, Harvey, and the creativity spillover satisfy the central role, but the unit 20, 25, and 63 entries provide no source-specific explanation.",
+      "suggested_repair": "Remove the three placeholder entries or replace them with exact social-perception episodes from those units and explain their distinct evidentiary roles."
+    },
+    {
+      "kind": "concept",
+      "id": "power-map",
+      "path": "concepts/Power Map.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Only the unit 020 observation of real control and communication channels is correctly grounded; the Franklin-Keimer episode is bound to unit 041 but occurs in unit 038, while the unit 19 and 38 placeholders explain nothing, leaving this central concept below its two-example floor.",
+      "suggested_repair": "Rebind and verify the Keimer episode against unit-038-v1-mastery-split-036.md, explain how his concealed revenge reveals informal power, and remove or replace both generic placeholders."
+    },
+    {
+      "kind": "concept",
+      "id": "creative-active-phase",
+      "path": "concepts/Creative-Active Phase.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Dimensional Mind transition, the second transformation, and the six pitfalls satisfy the central role, but the unit 31, 47, 57, and 63 entries are generic assertions without explanatory mappings.",
+      "suggested_repair": "Remove those four placeholders or replace each with a distinct, verified recurrence showing experimentation, risk, synthesis, or contextual integration within the phase."
+    },
+    {
+      "kind": "concept",
+      "id": "creative-synthesis",
+      "path": "concepts/Creative Synthesis.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Viaweb, evolutionary hijacking, and Y Combinator provide three strong unit 057 cases, but the entries for units 40, 45, and 63 are generic and do not show what material is recombined there.",
+      "suggested_repair": "Delete the three placeholders or replace them with exact source facts and explicit mappings to reframing, combination, or contingent branching."
+    },
+    {
+      "kind": "concept",
+      "id": "contextual-intelligence",
+      "path": "concepts/Contextual Intelligence.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The return to the whole, Universal Man, field-theory lineage, and three-phase comparison satisfy the role, but the unit 38 and 40 entries merely assert grounding without identifying a relationship that contextual intelligence makes visible.",
+      "suggested_repair": "Remove those placeholders or replace them with exact social-to-intellectual transfer evidence from units 038 and 040 and explain the relevant relationship."
+    },
+    {
+      "kind": "concept",
+      "id": "mastery",
+      "path": "concepts/Mastery.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The keyboard, genius-demystification, Homo magister, and contextual-intelligence passages sufficiently ground the endpoint, but the unit 8 and 16 entries are generic placeholders rather than examples of integrated intuitive command.",
+      "suggested_repair": "Remove the unit 8 and 16 placeholders or replace them with exact source material and explain how each demonstrates mastery rather than an earlier developmental condition."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/A Fitting Task Gives Development Direction.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The record declares only source unit 008, which is outline material: the inclination-and-resilience reasoning appears in unit 009, while Einstein's compass episode appears in unit 012. The rendered decoder's substantive claims therefore are not supported by its declared source anchor.",
+      "suggested_repair": "Set exact point bindings to unit-009-v1-mastery-split-007.md, bind the compass case to unit-012-v1-mastery-split-010.md, include both in source_chapters, then regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Practical Knowledge Grounds Ambition.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Both typed moves are tautological placeholders—each says only that the claim is grounded in its designated source unit and links back to the same thread—so no premise, mechanism, or inference explains how observation becomes practical knowledge or grounds ambition.",
+      "suggested_repair": "Replace the placeholders with an ordered chain: observation of stated and unstated rules produces a usable lay of the land; that knowledge prevents costly mistakes; therefore positions should be chosen for learning value over immediate pay."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Practical Knowledge Grounds Ambition.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The only declared source is unit 019, which merely enumerates the three apprenticeship modes; the evidence case is a generic placeholder and supplies no source fact. The ultimate-commodity claim is stated in unit 018, with concrete observation material in units 020 and 025.",
+      "suggested_repair": "Bind the commodity premise to unit-018-v1-mastery-split-016.md and add a concrete case from unit 020 or Everett's participatory learning in unit 025, explaining exactly what the case proves."
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "path": "threads/A Mentor Can Compress the Learning Loop.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Unit 031 supports the abstract efficiency, feedback, and transmission claims, but it does not contain the rendered Faraday episode; the note merely calls Faraday the icon of alchemy without narrating evidence. The actual Davy-Faraday case is in unit 032, so this major thread lacks its required verified concrete anchor.",
+      "suggested_repair": "Add unit-032-v1-mastery-split-030.md to source_chapters and replace the outline-style anchor with a specific Davy-Faraday episode showing how observation of Davy's experimental reasoning compressed Faraday's learning."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Mentorship Must End in Independence.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first move states the source's independence injunction, but the second required move is a generic self-link saying only that the claim is grounded; the decoder never explains the transition from internalization to productive separation.",
+      "suggested_repair": "Replace move 2 with the Faraday-Davy mechanism from unit 032 or Jung's break with Freud from unit 033, showing how conflict over control or dogma sharpens independent judgment."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Mentorship Must End in Independence.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Unit 031 directly supports moving on after internalization, but the rendered evidence is only a generic source-chapter assertion; no episode terminates in evidence as the supporting-thread role requires.",
+      "suggested_repair": "Retain unit 031 for the principle and add a verified separation case from unit 032 or 033, including the event, outcome, and what it demonstrates about surpassing a mentor."
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "path": "threads/Mentorship Requires Active Use of Feedback.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Unit 031 supports immediate feedback and adapting a mentor's thought, but it does not contain the named transfiguration strategy or Freddie Roach's back-and-forth case. Those materials occur in units 035 and 036, so the rendered supporting anchor is weak and misbound.",
+      "suggested_repair": "Bind transfiguration to unit-035-v1-mastery-split-033.md and the Roach-Pacquiao dialogue to unit-036-v1-mastery-split-034.md, then explain the feedback exchange rather than merely naming Roach."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "apprenticeship",
+      "name": "Apprenticeship",
+      "path": "concepts/Apprenticeship.md",
+      "note_sha256": "b9f5d27a6b674f84a9c41d8ac66764f0bed6c5a851febca5b410e5aae4b23693",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the five-to-ten-year, self-directed first transformation and names its observation, skill-acquisition, and experimentation modes."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how submission to field reality converts an emotionally distorted outsider into a disciplined practitioner capable of complexity and independence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Darwin's changed character, the three-mode framework, and the introduction's three-phase comparison are sufficient source-specific anchors, despite the flagged placeholder and binding reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the absorptive apprenticeship phase from the later Creative-Active phase and from mentorship as only one accelerator within it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates Apprenticeship as the first transformation and the setting in which practical knowledge and embedded skill are acquired."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "automaticity",
+      "name": "Automaticity",
+      "path": "concepts/Automaticity.md",
+      "note_sha256": "245e75748cec58f6db04f8ad9650cba1681a758e5325ba6f954a41a69597edee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines automaticity as reduced conscious effort after extended attentive repetition has hard-wired a basic skill."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows the skill changing from an object of attention into an instrument that frees attention for anticipation, variation, and creative combination."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The internalized keyboard and ancestral hunter concretely demonstrate freed attention, satisfying the central role despite two flagged generic entries."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes automaticity as an outcome from Resistance Practice as its method and from Mastery as the fuller field-level capacity."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies automaticity as the cognitive payoff explained by the practice threads and a precondition for higher creative attention."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "contextual-intelligence",
+      "name": "Contextual Intelligence",
+      "path": "concepts/Contextual Intelligence.md",
+      "note_sha256": "4a876392890f7e739e7e6340f2b0a4e89ca01a41d30519a1b509d4433b558e9d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a mature sensitivity to relationships among parts, systems, people, and conditions rather than isolated distinctions."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how immersion and experimentation reconnect what specialization separates and make associations available to judgment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The three-phase return to the whole, Universal Man, and Faraday-Maxwell-Einstein field lineage provide multiple explanatory anchors, with only the flagged placeholders reserved."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates relational perception from Mastery as a whole and from Social Intelligence's person-specific scope."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes contextual perception the mature perspective of the closing mastery argument and the perceptual core of the endpoint."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "creative-synthesis",
+      "name": "Creative Synthesis",
+      "path": "concepts/Creative Synthesis.md",
+      "note_sha256": "936976364b335a0e4a102b2ec19435ae068768128a711193002f01179b9510d7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a non-linear process of reframing, combining, adapting, and testing learned materials and accidental encounters."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how prepared materials plus a fluid, non-ego-defended mind turn contingency into branching creative possibilities."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Viaweb, evolutionary reuse of feathers and hands, and Y Combinator show accident, adaptation, and selected branching in detail, despite three flagged generic recurrences."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates synthesis from the motivating Productive Obsession and from the broader Creative-Active developmental phase."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names synthesis as the working engine of original contribution within the Creative-Active phase and its contingency thread."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "creative-active-phase",
+      "name": "Creative-Active Phase",
+      "path": "concepts/Creative-Active Phase.md",
+      "note_sha256": "79e0ca20bb1bf86d6205ed34fc03e5d52c4a18979087389750fe59ad3691a545",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the second transformation as experimentation with, expansion beyond, and eventual reshaping of internalized field rules."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows absorbed competence becoming original contribution through bold experiment, fluid association, and resistance to conservative complacency."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Dimensional Mind opening, three-phase introduction, and six named emotional pitfalls give sufficient source-responsive depth, with generic recurrences flagged separately."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Places the phase after absorptive Apprenticeship and before the integrated intuitive command of Mastery."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the book's second transformation and the shared setting for synthesis, productive obsession, and internal standards."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "internalized-standards",
+      "name": "Internalized Standards",
+      "path": "concepts/Internalized Standards.md",
+      "note_sha256": "b62c3d7fcb95d71dc358a69c05aae988487b78f807b59859fb576e0e9d8f6ee9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the self-directed capacity to evaluate and revise work using criteria absorbed through practice, feedback, and mentorship."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how an internal gauge filters public reaction while resisting both dependency and praise-driven grandiosity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Leonardo's ostinato rigore and the dependency passage's internalized Master voice provide two strong anchors, while the breakthrough binding and placeholders remain flagged reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes evaluative standards from the mentor relationship that transmits them and the resistance practice that acts on their diagnoses."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows why independent judgment stabilizes public creative work and cures the dependency pitfall of the Creative-Active phase."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "lifes-task",
+      "name": "Life's Task",
+      "path": "concepts/Life's Task.md",
+      "note_sha256": "46b130f6b8172202b5aba775bc7d39e00fe73e54d73b8a996ab501a9e52b8efa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a long-term direction joining distinctive inclinations, strengths, and concerns to useful work rather than title or status."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how deep fit supplies resilience through drudgery and how mechanical interest diagnoses directional misalignment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Einstein's compass, Fuller's lake crisis, and Grandin's constraint-led direction exceed the central floor, though placeholder recurrences and Darwin's binding are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates directional content from the Long Horizon's time frame and from Productive Obsession's narrower problem focus."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the direction and motivational energy required by the book's root developmental transformation."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "long-horizon",
+      "name": "Long Horizon",
+      "path": "concepts/Long Horizon.md",
+      "note_sha256": "10e860a658b9eec89ee161cfacf894ab54996d761078f0331bd1e92c8792da96",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the years-long temporal frame in which practical capability accumulates instead of treating immediate achievement as development."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a distant horizon changes position choice, makes tedium intelligible, and protects compounding capability from status shortcuts."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The ten-year practice threshold, Fuller's frugal patience, and the 20,000-hour mastery outline provide sufficient distinct grounding, with placeholder reservations flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the temporal posture from the Life's Task's content and from Apprenticeship as one bounded phase within it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes time the condition that protects direction from status pressure and permits the root transformation to unfold."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mastery",
+      "name": "Mastery",
+      "path": "concepts/Mastery.md",
+      "note_sha256": "f115b6153c4f5f9fdacde5f6a3bea56393c96326d9b92f6586b4127e03d62927",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an earned, field-specific capacity for flexible, intuitive, context-sensitive action after immersion, practice, and synthesis."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains intuition as compressed experience and the Master's altered, interconnected brain as the basis of rapid, reality-sensitive judgment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Keyboard internalization, genius demystification, Homo magister, and the contextual brain ground the endpoint across introduction and closing chapter; two generic entries are flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates full integrated mastery from contextual perception as one aspect and automaticity as an earlier precondition."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the endpoint reconstructed by the root thread and elaborated by the contextual-judgment branch."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mentor-dynamic",
+      "name": "Mentor Dynamic",
+      "path": "concepts/Mentor Dynamic.md",
+      "note_sha256": "15417b95ec87d70588e3bee3e8401b0c14d62ce7af83b300f8776bd580868dd7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a focused relationship transmitting direction, feedback, standards, and a way of thinking from an experienced guide."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains compression of trial and error through personal interaction and completes the mechanism in internalization and separation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Wright and Sullivan, the unit 031 mentor principle, and Jung's break with Freud provide sufficient transmission and independence cases; unit 50 remains a flagged placeholder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates mentorship as one apprenticeship accelerator from the phase itself and from the standards retained after the relationship ends."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions the dynamic as the relational accelerator whose efficient learning must terminate in independent judgment."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "naive-perspective",
+      "name": "Naive Perspective",
+      "path": "concepts/Naive Perspective.md",
+      "note_sha256": "64e6a988800609874f5e3e3b1e765421e6f83668927f053a89763ca056cd9f63",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the adulthood carryover of childhood dependency that projects emotional needs through idealization and demonization."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows inward attention misreading intentions, generating drama, and disabling empathy until attention turns outward."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin's three misreadings and the source's childhood idealization-to-disappointment account provide two explained unit 038 anchors."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the distortion from Social Intelligence as its corrective and from a Power Map as a concrete corrective product."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the obstacle diagnosed by the Naive Perspective thread and the condition social intelligence must overcome."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "power-map",
+      "name": "Power Map",
+      "path": "concepts/Power Map.md",
+      "note_sha256": "5f6f9a5e2fe6703bc8682ab63608c24ede5b258f986c6699086652045776a7b5",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an observational picture of actual influence, communication channels, status movement, incentives, and unwritten rules."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how informal knowledge prevents costly conflict and protects attention for apprenticeship work rather than enabling domination."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Unit 020 explains observation of real control, but the only other concrete case, Franklin reading Keimer, is bound to unit 041 instead of its actual unit 038 source; generic placeholders cannot satisfy the second central example."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the political-institutional map from broader Practical Knowledge and from Social Intelligence as the capacity that produces it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the map to the power-awareness thread and to practical knowledge's institutional layer."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "practical-knowledge",
+      "name": "Practical Knowledge",
+      "path": "concepts/Practical Knowledge.md",
+      "note_sha256": "f213ac47d2aef9b73481b6f05a13836a27f6ee9da1bee10bee07b6d21d8acb8c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines embodied know-how of stated and unstated procedures, constraints, power, and routines acquired through participation rather than books."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how absorbing workplace reality replaces subjective ambition with an objective lay of the land that prevents costly mistakes."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Everett's participatory acquisition of Pirahã is explanatory, but nine generic unit assertions leave this recurrent central concept with only one real case."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the know-how commodity from the whole Apprenticeship phase and from Power Map as its political subset."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the commodity sought by deep observation and required by the practical-knowledge and apprenticeship threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "productive-obsession",
+      "name": "Productive Obsession",
+      "path": "concepts/Productive Obsession.md",
+      "note_sha256": "83db2c1e6dfc060063a8d2668ca922fd6f3ac21353b5c46c67d1d762367a8611",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a durable attachment to a specific workable problem that persists through repetitive labor, uncertainty, and setbacks."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how personal force supplies creative energy and translates emotional commitment into the details of work."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Edison's electric-light riddle and the Ahab metaphor plus Primary Law give two explained source anchors, exceeding the supporting-concept floor."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the focused problem from the broader Life's Task and its motivational force from Internalized Standards' evaluative role."},
+        {"dimension": "book_role", "score": 2, "rationale": "Supplies the motivational condition for creative risk and the energy translated within the Creative-Active phase."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "resistance-practice",
+      "name": "Resistance Practice",
+      "path": "concepts/Resistance Practice.md",
+      "note_sha256": "9e7217173c138e213f0c9c9b2b72a5aea161eebc8e6e3538c0fc43f9c639eff5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines personally designed, high-intensity practice aimed deliberately at diagnosed weaknesses and natural avoidance."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how reversed tendencies, concentrated attention, and self-criticism balance skill and develop higher standards."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bradley's drills, Keats's deadline, the explicit source principle, and Darwin's barnacle work supply abundant source-responsive examples; the unit 31 placeholder is reserved."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the practice method from Automaticity as its result and Internalized Standards as its evaluative capacity."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the method prescribed by the weakness thread and the engine that turns repetition into automaticity."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "social-intelligence",
+      "name": "Social Intelligence",
+      "path": "concepts/Social Intelligence.md",
+      "note_sha256": "6a1f7f74564943f7a1732f9b114cf8df51fec7a1b920305e724e6c790a408d70",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines realistic outward attention combining individual perspective-taking with general patterns of human behavior."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how stepping outside insecurity reduces social drain, preserves learning attention, and transfers into creative perception."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin, the two-knowledge framework, Harvey, and the social-to-creative spillover provide four explanatory anchors, with three generic recurrences flagged."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Opposes the Naive Perspective and separates the broad reading capacity from a Power Map as one institutional product."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links attention protection to the major social-intelligence thread and outward perception to the creativity branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "A Compelling Problem Sustains Creative Risk",
+      "path": "threads/A Compelling Problem Sustains Creative Risk.md",
+      "note_sha256": "cd030e8ea764fc011344f73f533618fbc8baf53bbcca04fd39b16042d7daa2e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims precisely that a personally forceful, specific, slightly overreaching problem sustains the uncertainty of original work."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from obsessive attachment to the Primary Law that emotional commitment appears in the work."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Edison's electric-light riddle connects a world-changing technical problem to the years of labor its personal force sustained."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits intensity by realism, existing skill, feedback, ethical judgment, and contact with reality."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs the learner to choose a problem calibrated to summon sustained energy rather than trust brilliance alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the claim as motivation for the parent creative activity and as discipline for the sibling contingency process."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "A Fitting Task Gives Development Direction",
+      "path": "threads/A Fitting Task Gives Development Direction.md",
+      "note_sha256": "3a5b6c43c6ed277b8ab1b77ce98c23fcc36536c8d56fd6c677ebb341df158b23",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a scoped answer: a deep inclination supplies decades-long direction and resilience that talent or status goals cannot."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders inclination as premise, resilience as mechanism, and emotional persistence over sheer intellect as implication."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Its only declared unit is outline-only unit 008; the reasoning is in unit 009 and Einstein's compass episode is in unit 012, so the rendered substance lacks its claimed source binding."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows direction to emerge through deficiencies and acknowledges historical barriers to pursuing a calling."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes recovery and testing of primal inclinations the first practical move rather than pursuit of status."},
+        {"dimension": "connections", "score": 2, "rationale": "Differentiates the three child branches as childhood clues, constraint-led direction, and temporal commitment."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "A Mentor Can Compress the Learning Loop",
+      "path": "threads/A Mentor Can Compress the Learning Loop.md",
+      "note_sha256": "117e99375093b7df42b7f4a15ce163a241cc0aa88c7e5a9c2bba6eccfd0fcfb9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly answers why mentorship matters: focused attention, immediate feedback, and transmitted thought save years of trial and error."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from scarce learning time through feedback and challenge to absorption of an adaptable way of thinking."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Unit 031 supports the general mechanism, but the required Faraday anchor is only named and is absent from that unit; the actual episode is in unit 032."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that deep, partly unconscious transmission makes poor mentor fit a net negative."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns the efficiency claim into the concrete questions of selection, active use, and timely departure."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns the three children distinct roles: selection condition, independence endpoint, and feedback-use condition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Apprenticeship Transforms Mind and Character",
+      "path": "threads/Apprenticeship Transforms Mind and Character.md",
+      "note_sha256": "ca45cce33944322fb6b4796d1ade65078038444b89e11aa9e648150c2c7661d9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines apprenticeship's purpose as a five-to-ten-year change in mind and character rather than acquisition of title or pay."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from self-transformation through discipline and complexity to choosing positions for learning value."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Darwin's visibly changed seriousness after the Beagle gives the major thread a concrete person-level transformation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects a rigid universal sequence and emphasizes that the overlapping modes must be individually conducted."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes learning value the criterion for choosing challenges and introduces the three apprenticeship modes."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains humility, practical knowledge, and no-shortcut constraints as distinct children of the transformation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Constraints Can Reveal a Productive Strength",
+      "path": "threads/Constraints Can Reveal a Productive Strength.md",
+      "note_sha256": "65b5e01dd1cfe416769f47f6f93c586a883fe0f19fb32a599684610441993fbb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that apparent deficiencies can direct effort toward small reliable strengths that expand into a Life's Task."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from limitation-dominated self-perception to stepwise construction of confidence around actual capability."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Temple Grandin's autism, animal empathy, hand-building, and cattle-chute work concretely show direction emerging through deficiency."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires resistance to imitation and treats small strengths as beginnings, not instant vocational proof."},
+        {"dimension": "consequence", "score": 2, "rationale": "Offers a practical route for learners without clear childhood inclinations: build outward from immediate strengths."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how the branch qualifies the parent's source of fitting direction when inclinations are absent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Contextual Intelligence Reconnects the Parts",
+      "path": "threads/Contextual Intelligence Reconnects the Parts.md",
+      "note_sha256": "a06aef579c3c83e1612da387c3610429c054592a8b74b01f11b1da10461a44b0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that deep immersion reverses narrow specialization by making relationships within a whole perceptible."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts the mind's isolating tendency with knowledge pursued far enough for associations to become active."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Universal Man, Faraday-Maxwell-Einstein fields, complexity theory, ecosystems, and integrative medicine anchor reconnection across eras and domains."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects shallow breadth and makes depth, evidence, and domain limits prerequisites for contextual thinking."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects the return to a whole with more precise and responsive field action."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the branch to the parent's contextual judgment and social perception as one evidenced path to relational thought."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Creative Activity Recombines Deeply Learned Material",
+      "path": "threads/Creative Activity Recombines Deeply Learned Material.md",
+      "note_sha256": "b2ac2008697fbed44679bbfea78ff58fa422abf09dd8cdf51310545eff5c750e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines the Creative-Active transition as independent recombination and reshaping of material first learned in apprenticeship."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from internalized rules through cross-field expansion and experiment to informed revision of those rules."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The unit 045 Dimensional Mind transition provides a source-specific developmental derivation of expansion, experimentation, and reforming rules."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the phase's public uncertainty and six emotional pitfalls rather than treating prior skill as effortless innovation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Sets up working-process, motivation, and evaluation as the next distinct questions of creative activity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains synthesis, compelling problem, and standards as children and apprenticeship as the material-supplying prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Creative Synthesis Uses Contingency",
+      "path": "threads/Creative Synthesis Uses Contingency.md",
+      "note_sha256": "f3314d20a1372ac964dc5dc5997d03cd4caf6111b1bda88907210a758f84c68d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that creative work branches through accident, alternative use, prototype, and selection rather than executing one pristine idea."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses evolutionary hijacking as premise and prepared recognition of promising branches as the creative implication."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Graham and Morris's attempt to bypass Windows becomes Viaweb, with rapid release and direct feedback explaining why the contingency mattered."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires selection and follow-through, denying that every novelty deserves development."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs the learner to prepare deeply and remain fluid enough to turn accidents into material."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains contingency as the parent's recombination mechanism and the compelling problem as its selection discipline."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Early Confrontation Can Cost Learning Capacity",
+      "path": "threads/Early Confrontation Can Cost Learning Capacity.md",
+      "note_sha256": "3e2bcb522cb60f6ad55d24247ef3b76a97e5d2c6e71bfe6fbf39aff00da8e9ef",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Scopes the cost of premature confrontation specifically to a dependent apprenticeship where access and feedback remain vulnerable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from deceptive early attention and resistance to the developmental timing of later rule revision from competence and power."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Darwin's shipboard observation and avoidance of needless battles show preserved access to scientific work and wider exploration."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly excludes abuse, discrimination, unethical conduct, and necessary integrity-protecting confrontation from the restraint claim."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs learners to separate private individuality from the timing of public challenge while building standing."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the parent risk and the sibling's constructive alternative of communicating cooperation through work."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Early Inclinations Can Be Tested as Clues",
+      "path": "threads/Early Inclinations Can Be Tested as Clues.md",
+      "note_sha256": "cd85ca217edc6178905afb944041200d707291b9354c1cf1bcae67d8ce9256a5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that preverbal childhood attractions are comparatively uninfected clues that can be recovered and tested as direction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the evidentiary value of early sensations to the adult practice of digging for and testing their traces."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bergman's toy trade, closet cinematograph, and lifelong pursuit of animated images map one childhood object to a durable direction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats the recovered attraction as a clue to test rather than a completed vocation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes excavation of early visceral reactions a practical way to recover rather than invent direction."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the clue method to the sibling constraint strategy as an alternative source of direction."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Earned Intuition Is Compressed Experience",
+      "path": "threads/Earned Intuition Is Compressed Experience.md",
+      "note_sha256": "adaaf90cd556174288fd14b80182ee6c7e90b61fb894c17205ef43aca7fdd335",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines mastery-level intuition as immediate, often preverbal access to reality earned through immersion rather than mystical insight."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the nature of intuitive seizure to the experience threshold that makes it repeatable and available at will."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The ancestral hunter's automatic action and freed capacity to model prey connect hard-wired skill to later master-level feel."},
+        {"dimension": "qualification", "score": 2, "rationale": "Keeps intuition field-bound, fallible, and answerable to evidence and outcomes."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why accepting the long process produces dependable intuitive power instead of isolated impressions."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates intuition to the parent's contextual judgment and to automaticity as its attention-freeing prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Feedback and Constraints Make Practice Specific",
+      "path": "threads/Feedback and Constraints Make Practice Specific.md",
+      "note_sha256": "547d8cccae180ea2c09bf4f84704013c1573ab00dd3da8fa8cd737195b40dbec",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that self-designed exercises, deadlines, and feedback turn generic repetition into weakness-specific practice."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from creative routine design to development of personally owned standards higher than conventional exercises impose."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Keats's 4,000-line, seven-month Endymion ordeal shows a concrete constraint producing compact style and rapid revision through failure."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires diagnosed weakness and honest feedback so self-design does not become indulgent or punitive."},
+        {"dimension": "consequence", "score": 2, "rationale": "Carries the standards produced by specific practice into later public creative work."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as the design method for the parent practice mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Internal Standards Stabilize Creative Work",
+      "path": "threads/Internal Standards Stabilize Creative Work.md",
+      "note_sha256": "7c078a9553c1a847efd017c1f096be23b3a9586b735275db3d7bbed9bc2c6f44",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that an internal gauge makes public response informative without allowing opinion to rule creative judgment."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from carried-over approval dependence to selective use of feedback through independently developed standards."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The six unit 050 emotional pitfalls and the dependency passage concretely locate why public praise, blame, and security destabilize work."},
+        {"dimension": "qualification", "score": 2, "rationale": "Prevents internal standards from becoming rigid self-protection by retaining evidence, trusted critique, and consequences."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how creators can continue revising through swings of public reaction."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates standards to the parent's independent creative activity and to mentorship's intended endpoint in internalization."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Long Horizons Protect Development From Status Pressure",
+      "path": "threads/Long Horizons Protect Development From Status Pressure.md",
+      "note_sha256": "872e0900c54ad4220ccc031e172a80366a810facb2e7109ac41e407f5404ce0a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that a five-to-ten-year horizon resists immediate money and status pressures that divert development."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from money-led deviation and lagging interest to future-focused sacrifice in service of a Life's Task."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Fuller's post-crisis willingness to live frugally while pursuing peculiar ideas maps delayed reward to restored direction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that the horizon requires present work and adjustment rather than passive waiting."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes learning value, not immediate compensation, the criterion for developmental choices."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the branch as the temporal qualification required by the fitting-task parent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Mastery Enables Contextual Judgment",
+      "path": "threads/Mastery Enables Contextual Judgment.md",
+      "note_sha256": "7c0e6b6f92b0ea8a670e3eefa5341d5398f6732c94e1912de439dc6f5a3cde25",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that deep immersion culminates in seeing connections, embracing complexity, and judging within a whole."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders the three phases, defines contextual intelligence, and links years of practice to an interconnected brain resembling reality."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Return to Reality's parts-to-whole developmental comparison is a source-specific derivation anchoring the major endpoint."},
+        {"dimension": "qualification", "score": 2, "rationale": "Keeps contextual judgment field-bound, fallible, and subject to evidence and revision."},
+        {"dimension": "consequence", "score": 2, "rationale": "Introduces integration, intuition, and reconnection as three distinct facets of the mature capacity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains each child as sequence, rapid action form, or mature perspective within contextual judgment."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "Mastery Integrates Rules Before Rewriting Them",
+      "path": "threads/Mastery Integrates Rules Before Rewriting Them.md",
+      "note_sha256": "393fffb80e23412116bb493faeca8313d6ea109d3ce86557b081089863b2f73a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that consequential originality learns rules, experiments with them, and only then reshapes them from comprehension."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from learning parts through melting distinctions to revision informed by the whole."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The unit 063 three-phase arc explicitly compares apprenticeship rules, Creative-Active alteration, and mastery's return to a whole."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows early innovation and principled challenge, presenting the sequence as developmental logic rather than prohibition."},
+        {"dimension": "consequence", "score": 2, "rationale": "Distinguishes informed, durable revision from rebellion based on ignorance of what is altered."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the sequence to the parent contextual judgment and embedded skill as its prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Mastery Is a Long-Term Transformation",
+      "path": "threads/Mastery Is a Long-Term Transformation.md",
+      "note_sha256": "607f19bc0c420aa15ad3dea061085afe83cb120a975aaf900a0c8e7d5f579023",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers the book's central question with a staged transformation from outsider perception to independent contextual judgment, not innate talent."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides four typed moves covering stages, inclination plus time, shortcut failure, and changed perception as the developmental criterion."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Darwin versus Galton and the internalized keyboard give two concrete, explained anchors for process over IQ and staged cognitive change."},
+        {"dimension": "qualification", "score": 2, "rationale": "Marks the phases as an idealized model and admits variation in path, timing, opportunity, and historical access."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the book's sequenced program from Life's Task through apprenticeship, social learning, creative activity, and mastery."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns seven major branches specific directional, cognitive, relational, social, creative, and endpoint roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Mentor Choice Must Fit the Learner's Direction",
+      "path": "threads/Mentor Choice Must Fit the Learner's Direction.md",
+      "note_sha256": "53f089352993df0ca7aa6bcf7991c9631ee468003726ff167b5d714d9652265e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that mentor choice must align with the learner's direction and style because influence goes deeper than conscious instruction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the risk of absorbing ill-fitting conventions to strategic selection by Life's Task and envisioned future."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Matsuoka's outsider temperament, Brooks's unconventional support, and her creation of neurobotics demonstrate consequential fit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows learning through rejection of a domineering mentor while recommending greater emotional distance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Directs the learner to seek missing support and space without repeating harmful parental dynamics."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains mentor fit as the selection condition under which the parent compression mechanism helps."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Mentorship Must End in Independence",
+      "path": "threads/Mentorship Must End in Independence.md",
+      "note_sha256": "1101397ef6276162ec16816e589a760206c43f7965cc3fc952acc314edf7a099",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly claims that internalization must end in leaving the mentor's shadow and developing an independent school or style."},
+        {"dimension": "reasoning", "score": 1, "rationale": "One move gives the independence injunction, but the second is a generic self-referential placeholder, so the supporting role lacks a complete two-move explanation."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Unit 031 states the principle, but the evidence section supplies no event or outcome demonstrating productive separation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Correctly places departure after genuine internalization, avoiding both premature exit and lifelong imitation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects independence to carrying an internal voice into the Creative-Active phase."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains independence as the developmental endpoint required by the parent mentor relationship."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Mentorship Requires Active Use of Feedback",
+      "path": "threads/Mentorship Requires Active Use of Feedback.md",
+      "note_sha256": "9442c666d7fac61f55137ab3cd2df5157fcf25d763fb9664b38e3870b4f1fe83",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that mentoring becomes learning only when the protégé adapts ideas and shapes feedback into dialogue rather than passive reception."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from transfiguring borrowed ideas to turning immediate feedback into personally owned standards."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Unit 031 partially supports feedback and adaptation, but transfiguration and the named Roach case are sourced to units 035 and 036, not the declared unit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes honest reciprocity from contrarian rebellion and passive dependence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why active use leaves transfigured ideas and standards suitable for independent contribution."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates active feedback use to the sibling independence requirement as what makes departure an internalized transition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "No Shortcut Replaces Embedded Skill",
+      "path": "threads/No Shortcut Replaces Embedded Skill.md",
+      "note_sha256": "70a0f63e25d4c162928f8dccdf64e62baecee3c4c4612888e31db9862e2cabcc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that lengthy exposure is a brain-level requirement even for apparent geniuses and cannot be bypassed by talent or technology."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Mozart and Einstein's decade of practice to hard-wiring as the mechanism that frees creative attention."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Hakuin's immense tree felled by unbroken axe strokes gives a concrete source emblem of accumulated effort without shortcut."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that early start and unusual intensity alter timing without removing apprenticeship."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires acceptance of lengthy focus and rejects effortless-path expectations."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the claim as the developmental limit imposed by the parent apprenticeship transformation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Political Drama Can Displace Developmental Work",
+      "path": "threads/Political Drama Can Displace Developmental Work.md",
+      "note_sha256": "fe8042576e0b2d50f54627df30ea2d0da55cb1ef8471a7d3e51ab2fd43b1af3b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that misreading and reactive battles consume learning attention and become career-threatening in public creative work."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Naive-Perspective entanglement to the higher stakes of carrying social ineptitude into the Creative-Active phase."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin's conflicts with his brother, Governor Keith, and London printers demonstrate a repeated attention-cost pattern before his outward turn."},
+        {"dimension": "qualification", "score": 2, "rationale": "Excludes considered conflict for integrity or harmful-condition change and targets only needless reactive drama."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes emotional distance and observation part of preserving time for skill and creative production."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the attention cost to the parent power strategy and Naive Perspective as its causal prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Power Awareness Preserves a Learner's Capacity to Work",
+      "path": "threads/Power Awareness Preserves a Learner's Capacity to Work.md",
+      "note_sha256": "767a8c769dad9685373a526adcb76c78a82c571b9048515cd6297423b46c08ee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that reading actual control and communication paths protects dependent learning from merely formal or avoidably combative action."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from two observable realities through an anthropological posture to a usable institutional lay of the land."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Darwin's reading of Beagle rules, sailors, and FitzRoy explains how social fit preserved science time and extended exploration."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates tactical understanding from approval and admits challenge, exit, or collective change in harmful institutions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives restrained timing and reliable work as responses to the power map."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns early confrontation, drama, work, and practical knowledge distinct risk, response, and prerequisite roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Practical Knowledge Grounds Ambition",
+      "path": "threads/Practical Knowledge Grounds Ambition.md",
+      "note_sha256": "81aab90ee894f28bc60ef19b579da3daaea492f23172bb382af22976615c3afa",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly claims that embodied knowledge of actual procedures and power replaces subjective ambition with reality-based direction."},
+        {"dimension": "reasoning", "score": 0, "rationale": "Both typed moves are generic self-linked assertions of grounding; no premise or mechanism advances the claim."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The declared unit 019 only enumerates apprenticeship modes, and the evidence section contains no source fact or case for practical knowledge."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes understanding dysfunctional rules from endorsing them and scopes accommodation to the learning phase."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects practical knowledge to avoiding needless battles and protecting attention for subsequent skill acquisition."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the note as the specific knowledge output of the parent apprenticeship transformation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Practice Turns Skill Into Available Attention",
+      "path": "threads/Practice Turns Skill Into Available Attention.md",
+      "note_sha256": "4b81e3d8280dc683d1ecaf46499b94785aa29c3e85cd4b095b052e0023510fe9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that attentive repetition hard-wires mechanics and makes the released attention available for judgment and creativity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from nervous-system internalization through hard-wiring to higher-order anticipation and variation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The ancestral hunter's freed ability to model prey and feel tools as part of the hand concretely demonstrates the cognitive mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires accurate attentive repetition and continued adaptability, excluding rigidly automated error."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes design, focus, feedback, and resistance—not duration alone—the next questions for practice."},
+        {"dimension": "connections", "score": 2, "rationale": "Differentiates weakness targeting, exercise design, and sustained focus as three children specifying the mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Resistance Practice Targets Weakness",
+      "path": "threads/Resistance Practice Targets Weakness.md",
+      "note_sha256": "1a0250a05a945d23fd2ba5da9efae8a3b8297b2ac72419bee9a10705a0f75aeb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that mastery-producing practice reverses ease-seeking by diagnosing and intensively training exact weaknesses."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts amateur repetition of strengths with self-critical, double-intensity, weakness-specific exercises."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bradley's blocked-vision glasses, chair opponents, and night drills map physical limitations to designed corrective practice."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires accurate diagnosis and purposeful engagement with pain rather than indiscriminate exhaustion."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the resulting balanced skill set, stronger standards, and multiplied value per hour."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as directing the parent practice mechanism toward weakness."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Social Intelligence Protects Attention for Development",
+      "path": "threads/Social Intelligence Protects Attention for Development.md",
+      "note_sha256": "d655dd0e5ded75c90d316b23cafe15cf23c83234683ff4d843b585089e58b492",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that realistic outward social attention preserves the time and focus the long mastery process requires."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from raised workplace stakes through replacement of inward distortion to tranquil relations and freed developmental attention."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin's brother, Keith, and printer failures followed by deliberate perspective-taking link the outward turn to science, writing, and invention."},
+        {"dimension": "qualification", "score": 2, "rationale": "Does not promise agreement or erase structural conflict and allows challenge, exit, or collective response."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a sequence of diagnosing naïveté, combining social knowledge, and extending perception into creative thought."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the obstacle, two-level observation, creative extension, and institutional power branch distinctly."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Social Perception Can Deepen Creative Thought",
+      "path": "threads/Social Perception Can Deepen Creative Thought.md",
+      "note_sha256": "3fe39ebca484a0d8a4cd362d0ad7b99c72ce657bb724ef29f9d431b87296d467",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that social mirror-neuron capacities and outward empathy can transfer into fluid investigation of objects and phenomena."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from reused social circuitry to the intellectual cost of rigid inwardness and the creative value of integrated perception."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin's detail sensitivity, cross-cultural patience, science, and character writing concretely show social and intellectual powers growing together."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats spillover as a developmental tendency requiring integration, not proof that social ease automatically yields technical excellence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Carries outward perception into the Creative-Active phase as a direct way of thinking inside phenomena and characters."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the branch to attention protection as parent and creative recombination as its application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Specific and General Knowledge Must Be Combined",
+      "path": "threads/Specific and General Knowledge Must Be Combined.md",
+      "note_sha256": "aa3abca48e5e9a949b78f06dabd183d263d221ca593f29abcb0640f6cfc6996c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that realistic social diagnosis requires both individual particularity and recurring human patterns."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains specific knowledge as anti-stereotyping and general knowledge as recognition of patterns that transcend individuals."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin's reading of Keimer combines his prickly individual perspective with a recurring pattern of concealed resentment."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes general patterns revisable hypotheses checked against actual conduct and context."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns social intelligence from attitude into a two-level observational method."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the two forms of knowledge as the observational scope required by the parent social capacity."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Sustained Focus Changes the Value of Practice",
+      "path": "threads/Sustained Focus Changes the Value of Practice.md",
+      "note_sha256": "afcdc8848aa9031cba73d51d406fb9865ed0405593ffa9ee5a490ac85ef614e8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that double-intensity focus, rather than logged time alone, changes the productive value of practice hours."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from unobserved practice's default dispersed attention to concentrated training that multiplies useful work."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bradley's daily dribbling through 900-foot ship corridors in restricted-vision glasses makes sustained focus concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires diagnosed targets and recovery so intensity does not collapse into indiscriminate overwork."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes focus a practice-design variable that accelerates and deepens automaticity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this branch as qualifying the attention quality required by the parent practice thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Temporary Humility Opens the Field",
+      "path": "threads/Temporary Humility Opens the Field.md",
+      "note_sha256": "3317f1517209026674eb28ce36fe0d17407b740b057c05207eb321a5fe4ba286",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that deliberately recovering childlike inferiority drops adult preconceptions and restores the hunger needed for deep absorption."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Contrasts superiority's closure with dependency's learning hunger and explains why the posture opens a new environment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Everett's failure at detached language study and success after entering Pirahã daily life concretely map humility to field understanding."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes dependence temporary and directed toward eventual independence rather than permanent subordination."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how humility permits acquisition of tacit realities unavailable to detached study."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the posture to practical knowledge as the sibling commodity it enables the learner to absorb."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "The Naive Perspective Distorts People",
+      "path": "threads/The Naive Perspective Distorts People.md",
+      "note_sha256": "c8da2fb72e18b0bd66eb72a7fbc797da1dbe331f26f80122d9130f0151211a10",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that childhood dependency leaves a needs-driven lens that makes adult colleagues and mentors falsely noble, villainous, or predictable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from childhood idealization and disappointment to adult projection that disables empathy until attention turns outward."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Franklin's Dogood reveal, trust in Keith, and beer-fund conflict provide three distinct self-absorbed misreadings."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects cynical certainty as an overcorrection and keeps social interpretations revisable."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes review of past battles the diagnostic first step toward realistic observation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the distortion as prerequisite to the parent correction and to acquiring the sibling's two kinds of social knowledge."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Work Can Communicate Cooperation",
+      "path": "threads/Work Can Communicate Cooperation.md",
+      "note_sha256": "a8abd10d301a90efa3ea649331ad8b686ac5e782ee2a00668148da0e65c15e81",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that reliable, clear, feedback-responsive work signals care for group and audience while building political protection."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from work as a social signal to solid results as a defense against maneuvering and noise."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Harvey's colleague involvement, courtly positioning, careful publication, and refusal of petty battle explain his theory's acceptance."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that good work cannot fully overcome unfair politics and assumes a minimally functioning organization."},
+        {"dimension": "consequence", "score": 2, "rationale": "Offers carefully made work as a constructive route between confrontation and retreat."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates work to the parent power reading and to restraint as its positive counterpoint."}
+      ]
+    }
+  ]
+}

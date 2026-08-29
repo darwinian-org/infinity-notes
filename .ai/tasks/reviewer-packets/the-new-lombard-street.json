@@ -1,0 +1,889 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-new-lombard-street",
+  "generated_at": "2026-08-20T21:01:48Z",
+  "section_records_sha256": "f93894b8c13f25370323e6bc8e4a06b5ea93ce67a90ec3360170704669025f29",
+  "score_summary": {
+    "concepts": {
+      "total": 14,
+      "score2": 13,
+      "below2": 1
+    },
+    "threads": {
+      "total": 32,
+      "score2": 20,
+      "below2": 12
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "federal-funds",
+      "path": "concepts/Federal Funds.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The rendered note's free-reserves example is anchored in canonical source unit 009 (Chapter 3), but the note and canonical source_chapters arrays omit 009 while declaring 008 and 010.",
+      "suggested_repair": "Add source unit 009 to the canonical source_chapters coverage, verify whether units 008 and 010 support rendered content, then regenerate the note and its hash."
+    },
+    {
+      "kind": "thread",
+      "id": "N19",
+      "path": "threads/Arbitrage Norms Organize the Swap Markets.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The mechanism sentence links the failure of UIP/EH to Funding Liquidity and the speculator's reward to Market Liquidity; neither linked concept is what those aliased words denote.",
+      "suggested_repair": "Remove the aliases on 'failure' and 'reward', then link Funding Liquidity and Market Liquidity only in clauses that explain how dealer funding supports the market liquidity produced by risk-bearing speculators."
+    },
+    {
+      "kind": "thread",
+      "id": "N02",
+      "path": "threads/Credit Is Inherently Unstable.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The price-credit feedback aliases 'asset prices' to Market Liquidity, conflating an asset's price with the distinct property of being tradable near fundamental value.",
+      "suggested_repair": "Leave 'asset prices' unlinked and add a separate sentence explaining when dealer-provided Market Liquidity amplifies or constrains the price-credit feedback."
+    },
+    {
+      "kind": "thread",
+      "id": "N06",
+      "path": "threads/Dealers Translate Funding Liquidity into Market Liquidity.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The implication move aliases 'asset prices' to Federal Funds, although federal funds are overnight reserve loans and their rate, not asset prices themselves.",
+      "suggested_repair": "Link Federal Funds at the funding-rate mechanism and leave asset prices unlinked, or explicitly connect a funds-rate change to dealers' quoted asset prices."
+    },
+    {
+      "kind": "thread",
+      "id": "N17",
+      "path": "threads/Minsky Dissented with a Money View for Modern America.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The first reasoning move aliases 'money view' to Inherent Instability of Credit, assigning the book's analytical lens to a narrower instability concept.",
+      "suggested_repair": "Link 'money view' to Money View and link Inherent Instability of Credit separately where the move describes Minsky's instability mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "N21",
+      "path": "threads/Monetary Policy Works Through Dealers Not Banks.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The dealer-transmission move aliases 'asset prices' to Federal Funds, sending the reader from the transmission outcome to a note about overnight reserve funding.",
+      "suggested_repair": "Attach the Federal Funds link to the policy-rate input and state separately that the changed funding condition moves dealer quotes and asset prices."
+    },
+    {
+      "kind": "thread",
+      "id": "N07",
+      "path": "threads/The Crisis Showed the Fed Must Be Dealer of Last Resort.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The premise aliases 'dealer system' to Shadow Banking, collapsing the market-making mechanism into the broader institutional system that depended on it.",
+      "suggested_repair": "Link Shadow Banking only to the market-based credit system and describe the dealer system separately as the price-and-funding mechanism on which shadow banks relied."
+    },
+    {
+      "kind": "thread",
+      "id": "N24",
+      "path": "threads/The Dealer System Failed Before the Banks Did.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The core mechanism reverses the book's central distinction by linking 'liquidity' to Funding Liquidity and 'markets' to Market Liquidity in the phrase about dealer market-making in wholesale funding markets.",
+      "suggested_repair": "Swap the semantic assignments: link dealer-provided liquidity to Market Liquidity and link the wholesale funding markets to Funding Liquidity, preserving the claimed translation failure."
+    },
+    {
+      "kind": "thread",
+      "id": "N12",
+      "path": "threads/The Dollar Standard Removed the External Reserve Constraint.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The mechanism aliases 'central bank' to Federal Funds, treating an institution as though it were the overnight interbank reserve market.",
+      "suggested_repair": "Remove that alias and link Federal Funds only if the prose explicitly explains how the dollar standard changes the Fed's control of the federal funds market or rate."
+    },
+    {
+      "kind": "thread",
+      "id": "N05",
+      "path": "threads/The Money View Was Eclipsed by Modern Economics and Finance.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The implication calls the Walrasian ideal 'perfect liquidity' but links it to Funding Liquidity even though the preceding mechanism is universal asset saleability, the domain of Market Liquidity.",
+      "suggested_repair": "Link the idealized saleability claim to Market Liquidity, then explain separately how that abstraction encouraged the Fed to supply funding liquidity cheaply."
+    },
+    {
+      "kind": "thread",
+      "id": "N03",
+      "path": "threads/The Survival Constraint Is the Handle of Control.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "The alias 'delaying a payment' points to Discipline and Elasticity; the surrounding sentence explains the relation, but the linked words do not name the concept.",
+      "suggested_repair": "Move the link to an explicit phrase such as 'the discipline-elasticity balance' and leave 'delaying a payment' as the operational effect of the short-term rate."
+    },
+    {
+      "kind": "thread",
+      "id": "N31",
+      "path": "threads/The Survival Constraint Remains the Deepest Duty.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification says only that the modern world is not Bagehot's and then repeats the claim that the survival constraint preserves coherence; it does not explain which institutional differences limit the analogy.",
+      "suggested_repair": "Name the dollar standard, repo-funded dealer system, and capital-market backstop as differences, then state that continuity applies to the abstract duty rather than Bagehot's operating instruments."
+    },
+    {
+      "kind": "thread",
+      "id": "N23",
+      "path": "threads/Shadow Banking Collapsed onto Traditional Banking.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "The alias 'government backstops' points only to Funding Liquidity, although the note also says shadow banking ultimately required solvency support; the formal connection prose remains sufficient.",
+      "suggested_repair": "Narrow the linked phrase to 'public funding backstops' and discuss solvency support separately so the Funding Liquidity link does not absorb both functions."
+    },
+    {
+      "kind": "thread",
+      "id": "N22",
+      "path": "threads/The Taylor Rule Ignores Asset Prices.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The instability move aliases 'houses or land' to Market Liquidity, assigning concrete asset classes to a concept about the ease of transacting near fundamental value.",
+      "suggested_repair": "Leave the asset examples unlinked and connect Market Liquidity in a separate clause explaining why assets without two-way dealers are especially vulnerable to mispricing."
+    },
+    {
+      "kind": "thread",
+      "id": "N15",
+      "path": "threads/War and Depression Made Treasury Debt the Shiftable Asset.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The implication aliases 'Treasuries' to Repo, conflating the government securities with the secured funding instrument that can use them as collateral.",
+      "suggested_repair": "Leave Treasuries as the asset and link Repo only in prose that explains the post-Accord secured-financing mechanism for dealer-held Treasuries."
+    },
+    {
+      "kind": "thread",
+      "id": "N15",
+      "path": "threads/War and Depression Made Treasury Debt the Shiftable Asset.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The limits section restates the 1935 triumph of shiftability and notes that it went unnoticed, but does not qualify the claim that war and depression made Treasury debt dominant.",
+      "suggested_repair": "Explain that the 1935 authority covered any sound asset, so Treasury dominance was contingent on wartime debt supply and Fed price support rather than required by shiftability doctrine itself."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "dealer-of-last-resort",
+      "name": "Dealer of Last Resort",
+      "path": "concepts/Dealer of Last Resort.md",
+      "note_sha256": "2b7fa83e791859a5e8425e591fa29705f742a8f9faa78c1bc98dbf0612b2b038",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the Fed's two-way securities market and price-floor role and distinguishes it from cash lending."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how a deep-discount bid preserves shiftability and collateral values while confining use to last resort."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the introduction, Chapter 5 crisis balance sheet, Chapter 6 TALF/MBS actions, and conclusion's eighty-cent floor."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates dealer from lender of last resort and separates the public backstop from market liquidity itself."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the crisis diagnosis to the tail-liquidity facility and the new Bagehot insurance principle."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "discipline-and-elasticity",
+      "name": "Discipline and Elasticity",
+      "path": "concepts/Discipline and Elasticity.md",
+      "note_sha256": "5816506944285d49a59431e1bb22e108b3114cf6feb4fc07b3631dc824b4a723",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines discipline as tightening and elasticity as relaxing the survival constraint in the central-bank balance."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains balance-sheet intervention against private excess or excessive tightness and why the task remains an art."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Anchors Bagehot's bank rate, Hawtrey's art of central banking, and the conclusion's restored classic balance."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the two policy directions from both lender-of-last-resort action and the neutral survival-constraint handle."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the pair the normative standard of N00, justified by instability and preserved in the closing duty."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "federal-funds",
+      "name": "Federal Funds",
+      "path": "concepts/Federal Funds.md",
+      "note_sha256": "f0098e2c07f75d4b0497c41ffacc9de820e324d1496328f90bdd8ade3186deb8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines overnight interbank reserve lending, its price, and its modern bank-rate and policy-target functions."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains Fed reserve monopoly and slippage through general-collateral repo and offshore Eurodollar substitutes."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Chapter 3 free-reserves example resolves to unit 009, but 009 is absent from the note's declared source_chapter coverage."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates unsecured federal funds from collateralized repo and from the underlying daily survival requirement."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the funds rate in the old-to-new comparison, dealer transmission, and two-instrument proposal."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "funding-liquidity",
+      "name": "Funding Liquidity",
+      "path": "concepts/Funding Liquidity.md",
+      "note_sha256": "9f79ee0402d60acc28be9f1239896faa837a6582d343e82a101179997c56e106",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines wholesale cash-borrowing capacity through federal funds, Eurodollars, and repo as dealer input."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how funding cost and availability govern dealer inventories, two-way prices, and public backstops."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 5 rate spreads and dealer finance, Chapter 6's ABCP-repo-unsecured collapse, and Chapter 4 swap hedging."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates borrowing capacity from asset tradability and from repo as one particular secured instrument."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the input to dealer translation, the crisis failure, and one target of the proposed policy architecture."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "inherent-instability-of-credit",
+      "name": "Inherent Instability of Credit",
+      "path": "concepts/Inherent Instability of Credit.md",
+      "note_sha256": "397992a471347ce484d85ef5c702e1ba6d9b49af5ca9a071658eee27e8f6855e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Hawtrey's endogenous price-credit feedback and its asymmetric reversal rather than generic financial volatility."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces spending, capital gains, creditworthiness, forced sale, and technical insolvency through the cycle."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Grounds the mechanism in Chapter 1's feedback and 15-percent example, Minsky's Chapter 3 update, and Chapter 5 crisis anatomy."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes instability as the dynamic from shiftability as a fair-weather institutional response."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the disease behind N02, its solvency asymmetry, and the need for Bagehot's remedy."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "lender-of-last-resort",
+      "name": "Lender of Last Resort",
+      "path": "concepts/Lender of Last Resort.md",
+      "note_sha256": "f3e4ac380afdb9e0d7e443852e7e4c75ca375215376b2ecae63a2d7c78162a16",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Bagehot's freely, against good collateral, at a high rate prescription and its payment purpose."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how cash interrupts nonpayment while the penalty rate confines use and induces repayment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Bagehot's two rules, the Fed's first crisis phase, facility spreads, and private-to-public lender succession."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates funding support from dealer price support and distinguishes the intervention from the permanent survival constraint."},
+        {"dimension": "book_role", "score": 2, "rationale": "Establishes the classical baseline that the Fed outgrows and the insurance principle generalizes."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-liquidity",
+      "name": "Market Liquidity",
+      "path": "concepts/Market Liquidity.md",
+      "note_sha256": "85e15d5be7388732181fe6fd2bb4560920e75b5484e3be843cd20d607a73dc21",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines asset-specific tradability near fundamental value through dealer-posted bid and ask prices."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains dealer order-flow absorption, collateral-dependent risk, and funding-cost transmission into quoted prices."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 5's dealer and Treasury/exotic contrast, Chapter 6 CDS pricing, and the conclusion's bounded-liquidity argument."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates asset tradability from dealer funding and from shiftability as the historical doctrine."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes market liquidity the output of dealer translation, the CDS system's product, and the public floor's object."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "money-view",
+      "name": "Money View",
+      "path": "concepts/Money View.md",
+      "note_sha256": "e59a7dcc224886698ba2a6c9286a6b46d39a04d92f952bc80237c013185e76fd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the lens at the daily meeting of cash flows and commitments and the Fed's vulnerable leading edge."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the lens reveals tightening and relaxation of the survival constraint amid private substitution."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the introduction's web of promises and Chapter 5's plumbers who retained the survival-constraint worldview."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the analytical lens from the policy poles and from the particular operational handle it reveals."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the lens across N01, the root balance, and the book's reconstruction rather than nostalgia."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "repo",
+      "name": "Repo",
+      "path": "concepts/Repo.md",
+      "note_sha256": "f70dd2f48c76142b180eca6c2c21cac8c539979880371e953b88b1ee32780b71",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines sale-plus-repurchase secured lending, interest, collateral, and risk-sensitive haircut."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the Fed-primary-dealer interface and repo's balance-sheet link between money and capital markets."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's new instrument and Fed operations, Chapter 5's dealer balance sheet, and Chapter 6's haircut collapse."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates secured repo from unsecured federal funds and from funding liquidity as the broader capacity."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the old-to-new instrument shift, dealer translation, and overnight survival constraint."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "shadow-banking",
+      "name": "Shadow Banking",
+      "path": "concepts/Shadow Banking.md",
+      "note_sha256": "c946cb7b45cfe32982d28c80dfcf5ea86cd040b9fc571bad3c9bda25d7a346ec",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines securitized-loan institutions funded by ABCP and repo and their symbiosis with traditional banking."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains dependence on dealer-set collateral prices and wholesale money without bank liquidity or solvency backstops."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses swap regulatory treatment, Chapter 6's balance-sheet comparison, 2006 debt shares, and the staged funding collapse."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the institutional system from swap technology and from funding liquidity as a required market property."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the crisis's institutional reality to the conclusion's demand for a backstop of the system that exists."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "shiftability",
+      "name": "Shiftability",
+      "path": "concepts/Shiftability.md",
+      "note_sha256": "3e889b4374ba5950a62386370e09380a6ee2b20422b56a31f2c45fb4b877b961",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Moulton's saleability conception against self-liquidating commercial credit rather than generic liquidity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how securities become secondary reserves and why liquidity then depends on dealers and buyers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Moulton's 1918 argument, the 1935 Banking Act, and Tobin's later apotheosis of saleability."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the doctrine from market liquidity as a current property and from instability that defeats it in crisis."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the historical reconception to Treasury realization and Walrasian abstraction."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "survival-constraint",
+      "name": "Survival Constraint",
+      "path": "concepts/Survival Constraint.md",
+      "note_sha256": "520e41154787b90344c92e9545fcc7681f4f586fd02f9eaca979c2ebf56b6272",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Minsky's daily cash-flow requirement and its bank-specific reserve-settlement form."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains Treasury purchases and sales, settlement necessity, and the short rate as the cost of delay."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1 reserve settlement, Chapter 5's dealer repo roll, and the conclusion's deepest-duty restatement."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the neutral handle from policy direction and from the endogenous instability it contains."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions the constraint as the control mechanism, the boundary on private elasticity, and the closing synthesis."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "swap",
+      "name": "Swap",
+      "path": "concepts/Swap.md",
+      "note_sha256": "a7b59e47df965313104f8943ab7eee79c67723ac35e510f21c3a3d38b38cc754",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines implicit-IOU payment-stream exchange and the parallel-loan unity of currency, rate, and default swaps."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains net rather than gross booking, regulatory escape, and movement of banking risks outside public backstops."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 4's currency parallel loan and three-way bond carving plus Chapter 6's CDS dealer collapse."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the instrument from shadow banking as a system and from cash-borrowing funding liquidity."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects swap-system construction, arbitrage pricing norms, and the hidden CDS liquidity mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "taylor-rule",
+      "name": "Taylor Rule",
+      "path": "concepts/Taylor Rule.md",
+      "note_sha256": "e7cf3a56279312675ae2b9111b20c752e67981872375ce57385af40756dc3cc1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the inflation-and-output policy-rate rule, its neo-Wicksellian basis, and its exclusion of asset prices."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how CPI-only monitoring misses collateral-price feedback even while consumer prices remain stable."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the introduction's rule and Taylor diagnosis, Chapter 4's ease bias, and Chapter 5's asset-price blind spot."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a single formal rule from the wider discipline-elasticity frame and from the instability it overlooks."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the target of N22's critique and the one-instrument architecture N30 replaces."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N19",
+      "name": "Arbitrage Norms Organize the Swap Markets",
+      "path": "threads/Arbitrage Norms Organize the Swap Markets.md",
+      "note_sha256": "7b70e7e805e107542e7fd583a943fcd296df661f47ce4ae025a220d77f123834",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims specifically that EH, UIP, and default-probability norms organize swaps and fail to reward hedge-bearing speculators."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from market norms to dealer mismatch, Bank C's profit requirement, and persistent deviations that attract risk bearers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 4 supplies Bank C's no-profit forward calculation and extends the UIP/EH logic to CDS pricing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Contrasts modern finance's inefficiency reading with the money view's liquidity-risk compensation reading."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows that liquidity depends on profitable norm failure rather than frictionless conformity to the norm."},
+        {"dimension": "connections", "score": 0, "rationale": "Aliases assign norm failure to Funding Liquidity and speculator reward to Market Liquidity, which are the wrong concepts for those words."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N08",
+      "name": "Bagehot's Lender of Last Resort Rests on the Survival Constraint",
+      "path": "threads/Bagehot's Lender of Last Resort Rests on the Survival Constraint.md",
+      "note_sha256": "679f326ad9a65061e2382cf38b1569e0d351f16646c5ef0e808475ece9534635",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how free high-rate lending stops nonpayment while confining aid to necessity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects failed bill payment to reserve borrowing, elastic lending, and the penalty rate's self-liquidating incentive."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's quoted Bagehot rules supply a direct historical anchor for both moves."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the classic mechanism by identifying the gold-reserve constraint absent under the dollar standard."},
+        {"dimension": "consequence", "score": 2, "rationale": "Locates the principle in the Fed's first crisis phase before its later dealer-role expansion."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the prerequisite instability, historical update, and later insurance generalization."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N02",
+      "name": "Credit Is Inherently Unstable",
+      "path": "threads/Credit Is Inherently Unstable.md",
+      "note_sha256": "9a2227860239a045174ec6c8ca247fc5d39c77381eb4201fc2da5532e3962df1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the endogenous spending-price-credit loop and its reversal into solvency stress."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders systemic cash-flow interdependence, Hawtrey's revaluation mechanism, and Schumpeter's productive-growth objection."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's 15-percent house-price case concretely shows why rate control loses traction in a developed bubble."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the practical inability to distinguish speculative bubbles from productive expansion or prevent private substitution."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need for central-bank discipline on the upswing and elasticity on the downswing."},
+        {"dimension": "connections", "score": 0, "rationale": "The reasoning assigns the phrase 'asset prices' to Market Liquidity, conflating prices with tradability near value."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N29",
+      "name": "Dealer of Last Resort Is a Tail Liquidity Floor",
+      "path": "threads/Dealer of Last Resort Is a Tail Liquidity Floor.md",
+      "note_sha256": "d2d4131aa3c2457c39ab67930a8042fb63fa98abea5a1d69d0d3de7058fd832b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies normal-time tail insurance through a deeply discounted private-security bid."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains the discount as confinement and the facility as a bound rather than elimination of dealer risk."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The conclusion's eighty-cent AAA example and Treasury credit-risk role directly anchor the design."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates tail liquidity risk appropriate to the Fed from tail credit risk potentially borne by Treasury."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how a floor can preserve private price signals without socializing ordinary losses."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the facility to reconstruction, the high-premium principle, and the two-instrument architecture."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N06",
+      "name": "Dealers Translate Funding Liquidity into Market Liquidity",
+      "path": "threads/Dealers Translate Funding Liquidity into Market Liquidity.md",
+      "note_sha256": "e1897d0842f691282b24fa1494d9ce915ed759ba67d9639cd13a6ef9d1955523",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies dealer two-way pricing as the bridge from wholesale funding to capital-market liquidity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders funding, quote-driven order absorption, risk-return portfolio choice, and the Fed's repo/bank backstops."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 5's long-bond/short-bill dealer balance sheet shows both repo financing legs and the target portfolio."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that elastic funding cannot guarantee liquidity for assets lacking Fed shiftability or a two-way dealer."},
+        {"dimension": "consequence", "score": 2, "rationale": "Relocates central banking from one funding price to management of dealer transmission across capital markets."},
+        {"dimension": "connections", "score": 0, "rationale": "The implication aliases asset prices to Federal Funds instead of linking the funds-rate input and price outcome separately."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N04",
+      "name": "From Old Lombard Street to New",
+      "path": "threads/From Old Lombard Street to New.md",
+      "note_sha256": "4452ac39edf80126824f19490bd4f9f488e2d301ae9ad209fb6dff1f573e87f8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies the pound/Fed, gold/dollar, and bill/repo institutional substitutions that separate old and new."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Bagehot's bill-and-gold setting through repo/federal funds to the need for a reconstructed dealer role."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's reading of the Fed crisis response as modern Bagehot anchors the institutional comparison."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves Bagehot's practical principle while limiting direct transfer of his institutional implementation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes reconstruction, rather than literal reprisal, the task of the book's later chapters."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the root relation and assigns gold, repo, and dollar-standard children to distinct evidence roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N27",
+      "name": "Insure Freely but at a High Premium",
+      "path": "threads/Insure Freely but at a High Premium.md",
+      "note_sha256": "2017d30ba12a55752c28b9e5d77b8f21b39fc443924e784c60af470645cecb55",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the new Bagehot rule as high-premium insurance of market value rather than promised payments."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains premium confinement, private undercutting, shiftability protection, and the dealer/credit-insurer distinction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6's price-floor structure supplies the concrete modern analogue to Bagehot's penalty rate."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly limits the role to shiftability rather than indemnification of wealth losses."},
+        {"dimension": "consequence", "score": 2, "rationale": "Converts improvised crisis operations into a doctrine suitable for normal-time institutionalization."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the crisis evidence to the classic lender principle and its tail-floor application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N17",
+      "name": "Minsky Dissented with a Money View for Modern America",
+      "path": "threads/Minsky Dissented with a Money View for Modern America.md",
+      "note_sha256": "14b8f108936547477bcdc644e21d23491b524bdd213c7337ea07e1a835cdbb5a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies Minsky's hedge, speculative, and Ponzi cash-flow structures as a modern American money-view dissent."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects Schumpeterian capital development to progressively fragile refinancing structures and system evolution."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's collateral-policy proposal gives a concrete central-banking application ignored by dominant camps."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains Minsky's marginal position between optimistic Keynesian management and monetarist stability."},
+        {"dimension": "consequence", "score": 2, "rationale": "Establishes the modern money view as a road available for the book's reconstruction, not an inevitable loss."},
+        {"dimension": "connections", "score": 0, "rationale": "The first move aliases 'money view' to Inherent Instability of Credit rather than to the broader Money View lens."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N21",
+      "name": "Monetary Policy Works Through Dealers Not Banks",
+      "path": "threads/Monetary Policy Works Through Dealers Not Banks.md",
+      "note_sha256": "335edda9c65e9d0cf45336284662ac91c4b92f320ea3636155fe16c5be0bd97b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims first-instance transmission through dealer behavior and asset prices rather than lagged customer lending."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Traces added Fed repo funding into larger dealer target portfolios, higher quotes, and arbitrage across asset prices."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 5 explicitly contrasts the direct immediate dealer-price effect with the indirect lagged bank-lending channel."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows the lending channel to operate later while preserving the money view's daily timescale priority."},
+        {"dimension": "consequence", "score": 2, "rationale": "Reframes the policy rate as an input into dealer risk-return calculations and current asset prices."},
+        {"dimension": "connections", "score": 0, "rationale": "The mechanism aliases asset prices to Federal Funds, sending the outcome to the note for the funding-rate input."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N16",
+      "name": "Monetary Walrasianism Treated Liquidity as a Free Good",
+      "path": "threads/Monetary Walrasianism Treated Liquidity as a Free Good.md",
+      "note_sha256": "6c08de61d307e527da0f8660b1ac71a4136453831ea433d113198c14cf4b3336",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that universal asset saleability removed liquidity as a category and recast it as a free public supply."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Marschak's asset-choice framework through Tobin's salability assumption to the loss of money's liquidity distinction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's Tobin warning anchors the free-liquidity ideal and its dependence on assumed rigidities."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains why the abstraction was less damaging while postwar government assets remained publicly backstopped."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the policy bias toward supplying liquidity freely once the idealized norm guided practice."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the eclipse mechanism to Minsky's counterpoint and the dealer constraint that keeps liquidity priced."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N10",
+      "name": "Private Elasticity Is Always a Substitute for Public Discipline",
+      "path": "threads/Private Elasticity Is Always a Substitute for Public Discipline.md",
+      "note_sha256": "ec7e7f7074936a9fb4c6a7417fdb1a05f60924d4ac7d747c6fac17ade50cb00b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States why public tightening or easing offers alternatives rather than absolute control over private credit."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects offshore and repo substitution to the Fed's considerable but incomplete reserve leverage."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's offshore Eurodollar market supplies the concrete channel beyond Fed reach."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits private substitution by identifying severe crisis as the point when only central-bank shiftability remains."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes central banking a pragmatic balance under substitution rather than a deterministic rule."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains how the claim qualifies survival-constraint leverage and parallels dealer-side limits."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N13",
+      "name": "Repo Replaced the Bill of Exchange",
+      "path": "threads/Repo Replaced the Bill of Exchange.md",
+      "note_sha256": "362805985dad60545bff22d349f27a9d615ac015081916570f1b98495e8f23e9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that secured financing of asset holdings replaced self-liquidating goods finance as the defining instrument."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains sale-repurchase construction, haircuts, and the resulting dealer balance-sheet link between markets."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's Treasury repo interface concretely identifies Fed lending to primary dealers and daily adjustment."},
+        {"dimension": "qualification", "score": 2, "rationale": "Shows that close-substitute money rates separate sharply under stress rather than remaining one textbook rate."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why modern money crises propagate directly into capital markets."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns the instrument to the historical contrast, dealer mechanism, and overnight dealer constraint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N28",
+      "name": "Restoration Means Reconstruction Not Nostalgia",
+      "path": "threads/Restoration Means Reconstruction Not Nostalgia.md",
+      "note_sha256": "09252004eae9aaa2e5c71c7b74240c01f6841ab65b1ff95e3e9749827b116661",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that the existing market-based system requires reconstruction and an integrated backstop, not Bagehot/Jimmy Stewart nostalgia."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the crisis's intellectual opening through theory following practice to integrated money-capital support."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6's central lesson and the conclusion's warning that shiftability does not make liquidity free provide two anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Constrains reform to organic development from actual institutions and tinkering rather than wholesale redesign."},
+        {"dimension": "consequence", "score": 2, "rationale": "Yields a normal-time dealer floor and a two-instrument framework as the forward program."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains its application to the root and the facility, architecture, and timeless-duty branches."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N23",
+      "name": "Shadow Banking Collapsed onto Traditional Banking",
+      "path": "threads/Shadow Banking Collapsed onto Traditional Banking.md",
+      "note_sha256": "13d4084cd0b8c78e1ca8da7014bda6f6592acf13b1a6c8d162b69356ae72a617",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies shadow banking as integrated with traditional banks and dependent on them when wholesale funding failed."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from 2006 household-debt scale to private bank backstop and eventual state support."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6's 44.3-percent debt share and explicit symbiotic-collapse account ground both moves."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects Jimmy Stewart nostalgia by noting the persistent intertwining of American money and securities markets."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need for an integrated central-bank backstop of the system that actually exists."},
+        {"dimension": "connections", "score": 2, "rationale": "Formal links clearly place the institutional stage under the crisis, dealer failure, and reconstruction, despite one broad inline alias."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N14",
+      "name": "Shiftability Triumphed Over Self-Liquidating Credit",
+      "path": "threads/Shiftability Triumphed Over Self-Liquidating Credit.md",
+      "note_sha256": "f16fdbe9a54c959de22b450be6104a865194488740696669783141d2053c37a0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies Moulton's saleability doctrine as the first step in the money view's eclipse."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from American fixed-capital practice through the 1918 reconception to dependence on functioning dealers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Banking Act of 1935's any-sound-asset authority anchors shiftability's institutional triumph."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges the doctrine's useful correction of excessive discipline rather than treating it as simple error."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why saleability fails when everyone sells and therefore creates demand for a public backstop."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the reconception to Treasury realization and later Walrasian apotheosis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N18",
+      "name": "Swap Technology Built the Capital-Market Credit System",
+      "path": "threads/Swap Technology Built the Capital-Market Credit System.md",
+      "note_sha256": "b6c236b57cab74a77fa8c46c3e236a00ecbd59313659ebde78445aeabe777a2a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that currency, rate, and default swaps dismantled rigidities by splitting bond risks among holders."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from capital-control evasion to net-exposure booking and the separate pricing of money, rate, and default risks."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 4's Fischer Black three-person bond vision is a concrete precursor realized by IRS and CDS."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies the trade-off that net booking bypassed bank capital and reserve rules and created unbackstopped risks."},
+        {"dimension": "consequence", "score": 2, "rationale": "Balances cheaper, more efficient risk pricing against migration of banking risk into unsupported counterparties."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the technology's role in dealer markets, pricing norms, and the later CDS liquidity failure."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N25",
+      "name": "The CDS Dealer Was the Hidden Source of Market Liquidity",
+      "path": "threads/The CDS Dealer Was the Hidden Source of Market Liquidity.md",
+      "note_sha256": "c1990bc28a5a923eade404863922750cd1218445694e926204dc309c86ffdda7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies investment-bank CDS market-making and insurer AAA protection as the price source for shadow collateral."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains held-to-maturity tranche valuation, matched dealer books, synthetic CDOs, and AIG's net-protection role."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6's account of AIG ceasing AAA contracts anchors the reversal of the liquidity cycle."},
+        {"dimension": "qualification", "score": 2, "rationale": "States why matched-book and low-default models missed the liquidity risk borne by dealers and insurers."},
+        {"dimension": "consequence", "score": 2, "rationale": "Extends dealer-of-last-resort scope from Treasuries and money markets into private capital markets."},
+        {"dimension": "connections", "score": 2, "rationale": "Positions the hidden dealer beneath the crisis and dealer-system failure and before the insurance principle."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N00",
+      "name": "The Central Bank Must Balance Discipline and Elasticity",
+      "path": "threads/The Central Bank Must Balance Discipline and Elasticity.md",
+      "note_sha256": "8f71b1d6139c6ae05b98a34e267e72b91a61ed3bc3350365edfa459936077778",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's central answer: balance credit discipline and elasticity through a modern dealer role."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides four typed moves from promises and settlement through crisis evidence to reconstruction, satisfying the root role."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Anchors the root in the introduction's doubled Fed balance sheet and the conclusion's survival-constraint duty."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects gold-standard restoration and notes the central bank's small scale relative to the system."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires management of the dealer system as a whole in normal times and crisis."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the money-view prerequisite, crisis evidence branch, and reconstruction application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N07",
+      "name": "The Crisis Showed the Fed Must Be Dealer of Last Resort",
+      "path": "threads/The Crisis Showed the Fed Must Be Dealer of Last Resort.md",
+      "note_sha256": "f374f0459bc4d3c33eb45b1c2c38e622932b7f801ea61417979bd40de097b446",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Frames 2007-2009 as a dealer-system stress test forcing Fed support of money and capital markets."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from system-wide crisis through ABCP/repo/unsecured collapse to failure of lending-only elasticity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6's TALF and direct GSE MBS purchases anchor the move from loans to posted private-security bids."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains how the Jimmy Stewart lender framing obscured the different dealer transformation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns the crisis improvisation into a role to be designed for normal times."},
+        {"dimension": "connections", "score": 0, "rationale": "The premise aliases 'dealer system' to Shadow Banking and therefore collapses a mechanism into the institution it served."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N24",
+      "name": "The Dealer System Failed Before the Banks Did",
+      "path": "threads/The Dealer System Failed Before the Banks Did.md",
+      "note_sha256": "8568b8e72f917089e8a55125acc90ae1b67ab4d1843c015d409ac06be297fbd1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Distinguishes failure of dealer market-making from a simpler story of shadow-bank borrowing distress."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Separates dealer provision of collateral prices from money availability and reads the staged collapse through both dependencies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6 explicitly states that funding does not automatically become market liquidity without dealers."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains why collateral-quality symptoms initially hid the disappearance of the pricing mechanism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a dealer-of-last-resort response rather than a traditional bank-lending response."},
+        {"dimension": "connections", "score": 0, "rationale": "The core sentence reverses Funding Liquidity and Market Liquidity precisely where their failed translation must remain distinct."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N20",
+      "name": "The Dealer's Survival Constraint Sustains the Liquidity Premium",
+      "path": "threads/The Dealer's Survival Constraint Sustains the Liquidity Premium.md",
+      "note_sha256": "1b5f6bfc06d717a94e136937d30666986a0152e8e605152b52d792eb8d3ce02b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that collateral-dependent overnight repo limits leverage and preserves expected liquidity-risk profit."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from falling collateral and forced sale to the leverage boundary where competition stops."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 5's comparison with an unconstrained Fed shows why only wartime public dealing reaches the ideal fully."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies that Fed funding support weakens but does not eliminate the dealer's survival constraint."},
+        {"dimension": "consequence", "score": 2, "rationale": "Refutes free-liquidity idealization by explaining why peacetime liquidity retains a positive price."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the constraint as a qualification of dealer translation and counterpart to Walrasianism and public control."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N12",
+      "name": "The Dollar Standard Removed the External Reserve Constraint",
+      "path": "threads/The Dollar Standard Removed the External Reserve Constraint.md",
+      "note_sha256": "7c606682a232361e779cb97f9ffef4d03fb391dc897be768c438020d35314eb0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that a reserve asset denominated in the Fed's own liability removed Britain's external gold discipline."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains world demand for Fed dollar deposits, domestic/international dollar creation, and the choice not to self-impose restraint."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The introduction's near-zero crisis rate and Volcker exception concretize the absence of an external reserve limit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that release from excessive gold discipline was beneficial and should not simply be reversed."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes modern discipline a deliberate intellectual and policy choice rather than an automatic gold requirement."},
+        {"dimension": "connections", "score": 0, "rationale": "The mechanism aliases 'central bank' to Federal Funds, assigning an institution to an interbank reserve market."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N26",
+      "name": "The Fed Moved From Lender to Dealer of Last Resort",
+      "path": "threads/The Fed Moved From Lender to Dealer of Last Resort.md",
+      "note_sha256": "5ec14d69c86feb38627f96b7a432059d8f0d93da027ec17c5e54af9a0e6328ba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Dates the money-market balance-sheet takeover and the later TALF/MBS extension into capital markets."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses two-sided Fed expansion and the TSLF-AIG-TALF-MBS sequence to distinguish dealing from lending."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 6's more-than-one-trillion-dollar GSE MBS bid above market is a concrete dealer action."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains why solvency debate, troubled-asset plans, and Jimmy Stewart framing obscured the conceptual leap."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes the observed crisis role available for deliberate normal-time institutionalization."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the policy response to crisis evidence, the insurance rule, and the normal-time floor."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N11",
+      "name": "The Gold Standard Bound the Old Money View",
+      "path": "threads/The Gold Standard Bound the Old Money View.md",
+      "note_sha256": "913c70cc280341a8233be71d476e721470b6d55c6a0c6db831ec4204d734bf1a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies gold as an external constraint because the Bank could create deposits but not gold for foreigners."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Peel's Act and reserve backing to the asymmetric handling of internal and external drains."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's high-rate defense of national gold reserves anchors the policy mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes crisis suspension and the finite buffer before convertibility itself would have to be suspended."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how loss of automatic gold discipline enabled the modern bias toward ease."},
+        {"dimension": "connections", "score": 2, "rationale": "Places gold within the old-new contrast, its dollar-standard removal, and the modern chosen balance."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N09",
+      "name": "The Instability Turns Liquidity Crises into Solvency Crises",
+      "path": "threads/The Instability Turns Liquidity Crises into Solvency Crises.md",
+      "note_sha256": "750059e01565f493340021aa2da560c60474b61671519b17a14bd11adccb353f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the downside asymmetry by which falling collateral values make funding stress and insolvency reinforce each other."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Traces higher outflows through cash depletion, credit-line use, forced liquidation, price decline, and renewed constraint."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's three ordered escape routes for a vulnerable debtor concretely anchor the downward mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances lender intervention's crisis benefit against its capacity to prolong unhealthy bubble conditions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the downside is the natural intervention site and why Bagehot's rule is crisis-specific."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the asymmetry to instability, Bagehot's remedy, and the modern CDS-dealer form."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N01",
+      "name": "The Money View Makes the Credit System Visible",
+      "path": "threads/The Money View Makes the Credit System Visible.md",
+      "note_sha256": "da584ff5e7ab526e1c1be9f0a4d08176b7a2208d51185264e74318407585e908",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that daily money-market settlement reveals crisis mechanisms abstracted away by economics and finance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the web of promises through rival abstractions to restored visibility of the Fed's constraint-management mission."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The introduction's monetary-plumbing metaphor and cash-flow/commitment edge directly anchor the argument."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that the once-common view must be reconstructed for modern institutions rather than merely revived."},
+        {"dimension": "consequence", "score": 2, "rationale": "Replaces natural-rate tracking with management of discipline and elasticity in the daily money market."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the lens's relation to the root, the survival handle, and its twentieth-century eclipse."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N05",
+      "name": "The Money View Was Eclipsed by Modern Economics and Finance",
+      "path": "threads/The Money View Was Eclipsed by Modern Economics and Finance.md",
+      "note_sha256": "1c84ab53e416f2aa04b44e27415b2921e938d6246e2fea55c28833d4de052a8b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Attributes the eclipse to shiftability, Treasury dominance, and Walrasian abstraction rather than a generic loss of ideas."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders Moulton's reform, Tobin's universal salability, and the resulting policy bias toward excess ease."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The introduction and Chapter 3 explicitly connect model-world liquidity assumptions to practical monetary-policy bias."},
+        {"dimension": "qualification", "score": 2, "rationale": "Attributes the eclipse to depression, war, and well-meant reform as well as intellectual abstraction."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects the lost lens to a palette biased toward ease and the precrisis asset-price bubble."},
+        {"dimension": "connections", "score": 0, "rationale": "The Walrasian ideal of universal asset saleability is linked to Funding Liquidity instead of Market Liquidity."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N03",
+      "name": "The Survival Constraint Is the Handle of Control",
+      "path": "threads/The Survival Constraint Is the Handle of Control.md",
+      "note_sha256": "e95a5c67dd686cffc6b471b1926dee06483391cb5b5d4bcda316a2fbe519e7c5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Locates central-bank leverage in daily reserve settlement and the requirement that banks pay or borrow."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from balance-sheet debits and credits through Treasury operations to rate effects and Hawtrey's practical art."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's reserve-account settlement supplies the concrete institutional form of the survival constraint."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits Fed leverage through private credit alternatives outside the central bank's direct reach."},
+        {"dimension": "consequence", "score": 2, "rationale": "Reframes policy as constraint management rather than abstract natural-rate tracking."},
+        {"dimension": "connections", "score": 2, "rationale": "Formal links explain the root mechanism, private-substitution limit, and instability prerequisite; one alias remains awkward but intelligible."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N31",
+      "name": "The Survival Constraint Remains the Deepest Duty",
+      "path": "threads/The Survival Constraint Remains the Deepest Duty.md",
+      "note_sha256": "7377285a0b17a5032fa2d8f03d520bcdeec570beedec7b9c915525e40edb160f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the closing continuity: money-market measurement of promises makes constraint management the central bank's deepest duty."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects the abstract discipline-elasticity balance to daily promised and realized cash-flow comparison."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The conclusion explicitly names the survival constraint as coherence-producing discipline and the central bank's most important duty."},
+        {"dimension": "qualification", "score": 1, "rationale": "The Bagehot-modern contrast is asserted but not decoded into the institutional differences that limit continuity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Frames dealer of last resort as the modern institutional expression of an older responsibility."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the conclusion to reconstruction, the earlier handle mechanism, and the root balance."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N22",
+      "name": "The Taylor Rule Ignores Asset Prices",
+      "path": "threads/The Taylor Rule Ignores Asset Prices.md",
+      "note_sha256": "b06e5933c6b54e2eba3a0a39b9c7d24b34a70161ca7282480a251f9f235747fc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that CPI/output-gap rate setting misses the collateral-price channel of credit instability."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the rule's inputs to house/land price feedback that can accelerate while consumer prices remain stable."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 5's Chuck Prince episode and explicit asset-price blind-spot discussion ground the pre-2007 mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Accepts Taylor's excessive-ease diagnosis while rejecting exclusive attribution to Fed rule deviation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires a framework that observes the full asset-price structure rather than CPI alone."},
+        {"dimension": "connections", "score": 0, "rationale": "The move aliases concrete assets 'houses or land' to Market Liquidity, which is a property rather than an asset class."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N30",
+      "name": "Two Instruments for Two Targets",
+      "path": "threads/Two Instruments for Two Targets.md",
+      "note_sha256": "aaf9abc63d51440fa0dfb9baa7b5ac765a5fa0d132fa2e87d1714546c19b79a6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies a dealer price floor and money rate jointly serving liquidity and stabilization targets."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains why rate changes alter arbitrage profit and asset prices, making both instruments affect both targets."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The conclusion explicitly states two instruments/two targets and the funding-to-market-liquidity connection."},
+        {"dimension": "qualification", "score": 2, "rationale": "Marks the operational coordination details as future work rather than pretending the proposal is complete."},
+        {"dimension": "consequence", "score": 2, "rationale": "Replaces the single-instrument Taylor framework and incorporates the missing asset-price channel."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the architecture to reconstruction, the Taylor counterpoint, and the tail-floor instrument."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N15",
+      "name": "War and Depression Made Treasury Debt the Shiftable Asset",
+      "path": "threads/War and Depression Made Treasury Debt the Shiftable Asset.md",
+      "note_sha256": "576594ba0a23f48ed0c07bb3775f5e74e11ad19681020dc0210cf402cc778c45",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that wartime and depression debt expansion contingently made Treasuries the system's shiftable asset."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from exploding government debt through Fed price support to the post-Accord private dealer arrangement."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 2 explicitly calls Treasury dominance a cosmic accident against both 1913 framers and shiftability opponents."},
+        {"dimension": "qualification", "score": 1, "rationale": "The 1935-act paragraph does not explain a boundary or counterpressure on the claim of Treasury dominance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why Fed operations supported government-security shiftability instead of the private markets founders envisioned."},
+        {"dimension": "connections", "score": 0, "rationale": "The implication aliases Treasuries to Repo, conflating the shiftable asset with its secured financing instrument."}
+      ]
+    }
+  ]
+}

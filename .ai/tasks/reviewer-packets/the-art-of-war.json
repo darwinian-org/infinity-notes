@@ -1,0 +1,750 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-art-of-war",
+  "generated_at": "2026-08-20T20:43:16Z",
+  "section_records_sha256": "74c84bb954ccbc83e5487d6c762c2d299b10d27aae32f24287d06daec36a7cc1",
+  "score_summary": {
+    "concepts": {"total": 16, "score2": 15, "below2": 1},
+    "threads": {"total": 31, "score2": 22, "below2": 9}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "momentum",
+      "path": "concepts/Momentum.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The central-role note has one direct momentum case in Chapter 5, but its second recurrence case assigns Chapter 9's health-and-resources passage to momentum even though that passage explicitly calls the healthy army invincible. The note therefore does not realize the central-concept floor of two source-backed examples across material recurrence.",
+      "suggested_repair": "Replace the Chapter 9 case with a genuinely momentum-bearing recurrence, such as Chapter 5's timid-becoming-brave passage or Chapter 7's treatment of an army's changing energy, and bind the replacement to the correct source unit; otherwise reconsider the central decoder role."
+    },
+    {
+      "kind": "concept",
+      "id": "restraint",
+      "path": "concepts/Restraint.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Score 2 with reservation: the Chapter 1 'Way and the careful government' example primarily evidences political alignment and equal treatment, not restraint, although the Chapter 2, 3, and 12 anchors independently ground the concept well enough for its role.",
+      "suggested_repair": "Remove or rewrite the Chapter 1 example so it establishes a restraint mechanism, or replace it with a directly relevant passage while retaining the strong disadvantage-weighing, disastrous-siege, and anger/irreversibility anchors."
+    },
+    {
+      "kind": "thread",
+      "id": "A00",
+      "path": "threads/Strategy Shapes Conditions Before It Commits Force.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The root supplies four typed moves, but three reconstruct Chapter 3's preservation/disruption argument and the fourth merely asserts that assessment, secure disposition, adaptation, information, leadership, and maneuver integrate. It does not explain how those major regions jointly produce the whole-book answer required of a root decoder.",
+      "suggested_repair": "Add source-responsive synthesis moves that connect Chapter 1 assessment, Chapter 4 secure disposition, Chapters 5-11 formation/adaptation/terrain, Chapter 12 restraint, and Chapter 13 foreknowledge to the Chapter 3 preservation standard, including the causal handoffs among them."
+    },
+    {
+      "kind": "thread",
+      "id": "A00",
+      "path": "threads/Strategy Shapes Conditions Before It Commits Force.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Every declared source anchor is Chapter 3, while the root claims to integrate the treatise's assessment, position, timing, leadership, adaptation, and intelligence system. Those whole-book components are asserted without bindings to their own source units.",
+      "suggested_repair": "Expand source_chapters and concrete anchors beyond unit 011 to the units that actually establish assessment, formation/momentum, maneuver/terrain, restraint, and espionage, then explain what each added anchor contributes to the root inference."
+    },
+    {
+      "kind": "thread",
+      "id": "A00",
+      "path": "threads/Strategy Shapes Conditions Before It Commits Force.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The root links only six of its many major child branches and omits entire load-bearing regions named in its own claim, including secure disposition/opportunity, formation/momentum, adaptation/terrain, command, integrated knowledge, communications, and the intelligence network.",
+      "suggested_repair": "Curate explicit connection roles for every major argumentative region, at minimum linking representative children for defense/offense, organization/momentum, adaptation/terrain, command/knowledge, and intelligence, and state how each region advances or qualifies the root."
+    },
+    {
+      "kind": "thread",
+      "id": "A07",
+      "path": "threads/Logistics Is a Political Cost, Not a Rear-Area Detail.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The claim names transport, repeated mobilization, and local price pressure, but the reasoning gives only general expense and budget statements. It omits Chapter 2's actual mechanism: distant transport wears out the people, army-adjacent prices rise, levies consume sustenance, and the country is drained.",
+      "suggested_repair": "Rebuild the two moves around the Chapter 2 transport-to-price-to-impoverishment chain and explain separately how repeated mobilization and supply runs transfer burdens to the supporting population."
+    },
+    {
+      "kind": "thread",
+      "id": "A07",
+      "path": "threads/Logistics Is a Political Cost, Not a Rear-Area Detail.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Unit 010 contains unusually specific evidence about high prices, extraordinary levies, lost sustenance, and exhausted common people, but none of it appears in the note's evidence case. The selected 'do not raise twice/provide food three times' anchor is weaker than the source evidence for the note's central political-cost claim.",
+      "suggested_repair": "Add the unit 010 passages on high market prices, long-distance transport, levies, and the populace losing sustenance as concrete anchors, with an explanation of which step of the political-cost mechanism each establishes."
+    },
+    {
+      "kind": "thread",
+      "id": "A09",
+      "path": "threads/Preserving a Useful Order Is Better Than Destroying It.md",
+      "dimension": "claim",
+      "score": 2,
+      "concern": "Score 2 with reservation: the source-specific preservation claim is clear, but its opening rationale adds avoiding rebuilding and limiting resentment without grounding those benefits in the cited Chapter 3 passages.",
+      "suggested_repair": "Replace the generic rebuilding/resentment rationale with Chapter 3's explicit benefits: preserving one's own nation, avoiding wounds and exhaustion, conserving resources, and leaving the opposing organization intact but unable to resist."
+    },
+    {
+      "kind": "thread",
+      "id": "A11",
+      "path": "threads/Alliances Change the Effective Balance of Power.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The note is anchored to the ranking of alliances and the deterrent effect of strong partners, but it expands the mechanism to routes, information, legitimacy, and support without showing those functions in the assigned Chapter 3 source. Much of the explanation could apply to any alliance discussion.",
+      "suggested_repair": "Center the reasoning on the source's two specific mechanisms—strong-country alliances deter enemy plotting, and breaking an opponent's alliances removes that deterrent—then remove or separately anchor claims about routes, information, and legitimacy."
+    },
+    {
+      "kind": "thread",
+      "id": "A12",
+      "path": "threads/Siege Is an Admission of Strategic Failure.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The body supports the source's ranking of siege as the lowest, costly last resort, but the display claim 'admission of strategic failure' is categorical. The same note concedes that some defended positions cannot be bypassed, so the title overstates what the source and its own qualification establish.",
+      "suggested_repair": "Retitle and restate the claim as 'Siege Is the Lowest-Ranked Last Resort' or explicitly limit 'failure' to cases where avoidable loss of restraint or neglected higher options forced the siege."
+    },
+    {
+      "kind": "thread",
+      "id": "A12",
+      "path": "threads/Siege Is an Admission of Strategic Failure.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The conclusion says any general forced to siege has 'by that fact' failed to arrange alternatives, contradicting the preceding qualification that bypass or transformation may be impossible. Chapter 3 establishes inferiority and cost, not universal culpability.",
+      "suggested_repair": "Make the consequence diagnostic but conditional: siege indicates that higher-ranked options are exhausted or were missed, and becomes evidence of failure only when the costly assault was avoidable or driven by anger."
+    },
+    {
+      "kind": "thread",
+      "id": "A16",
+      "path": "threads/Regular Organization Enables Unusual Action.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Several inline dependency labels misassign the conceptual work: governing masses through groups and calls is marked as depending on Momentum rather than Discipline, while the orthodox/unorthodox cycle is not clearly related to Adaptation and formation in the dependency sentence.",
+      "suggested_repair": "Correct each point-level role so division/forms/calls depend on Discipline, orthodox/unorthodox variation depends on Adaptation from a regular formation, and Momentum is reserved for the concentrated effect that this base enables."
+    },
+    {
+      "kind": "thread",
+      "id": "A22",
+      "path": "threads/Care and Order Must Be Held Together.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "Score 2 with reservation: the logical links to leadership and discipline are useful, but their explanations repeatedly call those sibling threads 'the parent'; the actual parent in the section record and frontmatter is the root A00.",
+      "suggested_repair": "Replace the inaccurate parent references with 'sibling branch' or directly name the linked thread, while retaining the care/sternness elaboration and the discipline qualification."
+    },
+    {
+      "kind": "thread",
+      "id": "A24",
+      "path": "threads/Communications and Morale Shape Maneuver.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim promises an explanation of internal signals, shared understanding, morale, and coherent group movement, but the rendered body mostly discusses reading an opponent's words, birds, animals, dust, campsite, and health. The promised decoder is present as a thesis but not sufficiently realized.",
+      "suggested_repair": "Re-anchor the claim to Chapter 7's cymbals, drums, banners, and flags that unify ears and eyes, plus its account of taking an army's energy and a general's heart; narrow or relocate the Chapter 9 observation material."
+    },
+    {
+      "kind": "thread",
+      "id": "A24",
+      "path": "threads/Communications and Morale Shape Maneuver.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "The evidence is assigned to the wrong explanatory job. Enemy signs and environmental observations show how to infer another force's movement, not how communications unify one's own large force; camping on high, resource-rich ground likewise does not supply the claimed communications mechanism.",
+      "suggested_repair": "Replace the reasoning sequence with Chapter 7's explicit chain: words/visibility fail at scale, drums and flags focus ears and eyes, unified perception prevents brave or timid individuals from breaking formation, and morale varies by time and can be taken from an opponent."
+    },
+    {
+      "kind": "thread",
+      "id": "A24",
+      "path": "threads/Communications and Morale Shape Maneuver.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The sole declared source is unit 017/Chapter 9, while the normalized corpus's direct communications-and-morale material is in unit 015/Chapter 7 (cymbals, drums, banners, flags, unified ears/eyes, and changing energy). The current anchors are source-exact but assigned to a different claim about reading opponent signs.",
+      "suggested_repair": "Bind A24 to unit 015/Chapter 7 and add its internal-signal and morale passages as anchors; either create a distinct opponent-sign-reading decoder for the unit 017 material or remove those anchors from A24."
+    },
+    {
+      "kind": "thread",
+      "id": "A24",
+      "path": "threads/Communications and Morale Shape Maneuver.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Interception, delay, misunderstanding, and redundancy are generic communications cautions not developed by the assigned source, and they do not bound the specific mechanism by which the treatise uses signals and morale.",
+      "suggested_repair": "Use a source-responsive limit, such as the need for different day/night media because visibility changes, the possibility that observable signs deceive, or the fact that collective energy rises and falls with timing."
+    },
+    {
+      "kind": "thread",
+      "id": "A24",
+      "path": "threads/Communications and Morale Shape Maneuver.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The conclusion repeats that communication is a strategic variable 'on par with position and force' without deriving that comparison from the current Chapter 9 anchors or specifying the action that follows from unified signals and managed morale.",
+      "suggested_repair": "State the source-specific operational consequence: use drums/flags to keep a large force from fragmenting into individual advances or retreats, and time engagement after the opponent's keen energy has declined."
+    },
+    {
+      "kind": "thread",
+      "id": "A24",
+      "path": "threads/Communications and Morale Shape Maneuver.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The links to Regular Organization and Discipline are logically promising but unsupported by the note's current enemy-sign anchors, and the point-level claims depend on Momentum for observations that are not momentum mechanisms.",
+      "suggested_repair": "After restoring the Chapter 7 signal mechanism, explain Discipline as the organization signals coordinate, Regular Organization as the scalable base, and Momentum or morale as the changing collective energy that affects when to engage."
+    },
+    {
+      "kind": "thread",
+      "id": "A27",
+      "path": "threads/Intelligence Gains Value Through a Network of Roles.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Chapter 13 clearly supports five coordinated roles and the reverse spy as their hub, but the claim adds that channels 'test' and 'cross-check' one another and therefore become more reliable. The cited text shows orchestration and redirection, not an explicit corroboration procedure.",
+      "suggested_repair": "Narrow the claim to coordinated access, conversion, misinformation, and returning reports unless the source contains an additional passage that explicitly demonstrates independent checking or validation."
+    },
+    {
+      "kind": "thread",
+      "id": "A27",
+      "path": "threads/Intelligence Gains Value Through a Network of Roles.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reverse-spy mechanism does explain how one role enables the other four, but the note repeatedly converts that orchestration into 'self-refining' cross-checking. Its leakage case concerns secrecy and punishment, not the collapse of corroboration as claimed.",
+      "suggested_repair": "Explain the actual dependency graph among reverse, local, inside, dead, and living spies; move leakage to A28's secrecy argument and avoid inferring a validation mechanism unless separately anchored."
+    },
+    {
+      "kind": "thread",
+      "id": "A27",
+      "path": "threads/Intelligence Gains Value Through a Network of Roles.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The conclusion claims the network makes foreknowledge 'more reliable than any one source' through cross-checking, a comparative reliability result not established by the cited Chapter 13 passages.",
+      "suggested_repair": "Conclude with the source-supported result that a reverse-spy-centered network expands access and coordinates deception and returning intelligence, or add direct evidence for corroborated reliability."
+    },
+    {
+      "kind": "thread",
+      "id": "A29",
+      "path": "threads/Victory Without Battle Is a Standard of Strategic Quality.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The conclusion says the standard 'reduces battle to a failure of the higher arts,' but the qualification correctly says direct force cannot always be avoided. Chapter 3 ranks bloodless victory higher; it does not make every battle proof of failure.",
+      "suggested_repair": "State that battle is a lower-ranked instrument and may indicate missed upstream options when avoidable, while preserving the note's explicit allowance for contests in which direct force remains necessary."
+    },
+    {
+      "kind": "thread",
+      "id": "A30",
+      "path": "threads/Strategy Is a Political Art of Controlled Conflict.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The first two moves support Chapter 1's political assessment, but the third jumps to legitimacy, social burden, post-conflict order, future cooperation, information, and restraint without reconstructing those claims from the chapters where they actually occur.",
+      "suggested_repair": "Either narrow the decoder to Chapter 1's claim that military action concerns national survival and political alignment, or add moves from Chapter 2 costs, Chapter 3 preservation, Chapter 12 restraint, and Chapter 13 intelligence to support the whole-book political synthesis."
+    },
+    {
+      "kind": "thread",
+      "id": "A30",
+      "path": "threads/Strategy Is a Political Art of Controlled Conflict.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "All anchors are bound to unit 009/Chapter 1, yet the claim explicitly integrates social burden, post-conflict order, information, and restraint. The linked sibling notes point toward evidence but do not substitute for source anchors in this decoder.",
+      "suggested_repair": "Add source_chapters and concrete anchors for the common people's logistical burden, preservation of intact nations and armies, anger/irreversibility, and human intelligence, explaining how each supports the political-art inference."
+    },
+    {
+      "kind": "thread",
+      "id": "A30",
+      "path": "threads/Strategy Is a Political Art of Controlled Conflict.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The conclusion makes every branch subordinate to 'what kind of order the use of force leaves behind,' but the rendered reasoning has not established that organizing principle across formation, terrain, opportunity, adaptation, and intelligence.",
+      "suggested_repair": "Derive the synthesis from representative cross-chapter cases and state a bounded consequence, or limit the conclusion to the supported proposition that national survival and political alignment make strategy inseparable from governance."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept", "id": "strategic-assessment", "name": "Strategic Assessment", "path": "concepts/Strategic Assessment.md", "note_sha256": "cfcec22ecd94cdb692426540c649f5d69731fe6bf9bd20b0ca0fcd2722a5b6ef", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the headquarters comparison of the Way, weather, terrain, leadership, discipline, strength, training, rewards, and punishments before commitment."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how early comparison exposes correctable mismatches and recurs in later fight, flight, terrain, and mobilization decisions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses six specific cases from Chapters 1, 2, 3, 8, 10, and 12, including the seven comparisons and benefit-harm test."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates pre-action assessment from in-action adaptation and from foreknowledge as one opponent-side input."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the method specifically to A00's root, A01's procedure, and A23's integrated knowledge test."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "the-way", "name": "The Way", "path": "concepts/The Way.md", "note_sha256": "dede3faa0c5f27c45a0d28f5c7c028b984251c9e8a0518de65fbf3b35fa19f01", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the Way as shared aim between people and leadership that sustains voluntary commitment under death-level risk."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how humane, just, gain-and-trouble-sharing leadership gives orders moral weight beyond coercion."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Grounds the concept in Chapter 1's definition, Chapter 3's same-desire victory test, and Chapter 10's people-protecting commander."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes political alignment from Discipline's organizational machinery and Command Balance's individual virtues."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the Way as the political element decoded by A02 and carried into A30's political synthesis."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "terrain", "name": "Terrain", "path": "concepts/Terrain.md", "note_sha256": "1d6e164df280b29a9b33ab25a73bd51684a051644779997e6e7823ba4dcd9d8c", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines terrain through distance, ease of travel, dimension, safety, and later physical kinds of tactical environment."},
+        {"dimension": "operation", "score": 2, "rationale": "Maps terrain variables to routes, troop type, usable force size, fight/disperse decisions, and opponent observation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapters 1, 8, 10, and 11 for four measures, adaptive use, six tactical grounds, and nine operational grounds."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates physical terrain from strategic Ground and from Adaptation as the response to environmental input."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links terrain to A03's feasibility test, A20's prescribed responses, and the root's conditions."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "discipline", "name": "Discipline", "path": "concepts/Discipline.md", "note_sha256": "f279db58179b6905688e8c2ece89037e33dbdc3728c1b4a5ed260621c73db2d8", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Discipline as regulated grouping, chain of command, logistics, and clear, evenly applied rules."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how roles, supply, communications, and sanctions turn numbers into reliable coordinated action under pressure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses six recurring cases, including Chapter 1's triad, Chapter 5's division/forms/calls, and Chapter 10's spoiled children."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes institutional coordination from the Way's political commitment and Command Balance's leader character."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows Discipline as the condition decoded by A05, assumed by A16, and negated in A21's defeat diagnoses."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "economy-of-force", "name": "Economy of Force", "path": "concepts/Economy of Force.md", "note_sha256": "3c6301a724fbb67807f16dcc351feb793d19655f49600c709daaac723ffc20f7", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines strategic value net of duration, depletion, supply, and political capacity rather than visible combat intensity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how cost accounting widens from the battlefield to population, rivals, and the governable order left afterward."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Anchors the principle in Chapter 2's swift-operation rule, Chapter 3's bloodless victory, and Chapter 12's no-advantage restraint."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates economy within justified action from Restraint's whether-to-act test and Strategic Disruption as one economical means."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the cost standard to A06, A09, and the root's least-necessary-destruction criterion."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "strategic-disruption", "name": "Strategic Disruption", "path": "concepts/Strategic Disruption.md", "note_sha256": "481927aff92820b4c1a7fea6af015f5687a018fa751e38a889394731c0665d1b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the Chapter 3 ranking of schemes, alliances, armies, and cities as upstream targets of action."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how broken plans, coalitions, and confidence narrow an opponent's safe options before forces clash."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 3's ranked targets and Chapter 6's gain/harm inducement as two distinct source-backed examples."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes disruption as an indirect means from Economy's standard and concealment's shaping of one's visible disposition."},
+        {"dimension": "book_role", "score": 2, "rationale": "Ties the concept to A10, A11, A12, and A29's bloodless-victory standard."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "invincibility", "name": "Invincibility", "path": "concepts/Invincibility.md", "note_sha256": "e3df749f7204507553222a5e3abc06dc6af6fbb0644781588e91f1501c6afe4f", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Chapter 4's self-controlled condition in which an opponent has no profitable opening."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains preparation and concealed formation as controlling non-defeat while opponent vulnerability cannot be manufactured."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 4's first-make-yourself-invincible and victory-discerned-not-manufactured passages as explanatory cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates Invincibility from Opportunity as the winning-side opening and Formation as the means producing security."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept as A13's defensive condition and A14's counterpart."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "formation", "name": "Formation", "path": "concepts/Formation.md", "note_sha256": "ca7ce3b9fb0663d026f0de74740b9efac2706d0302e0d7404509f92cbf95691d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Formation as internal troop arrangement and the visible or concealed shape presented to an opponent."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains internal coordination and external legibility as the mechanisms producing security and usable strength."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 4's inscrutable/obvious contrast and Chapter 5's strength-and-weakness formation relation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates Formation as arrangement from Invincibility as outcome and Momentum as released effect."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Formation directly to A13's secure disposition and A17's concentrated release."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "opportunity", "name": "Opportunity", "path": "concepts/Opportunity.md", "note_sha256": "ff5abeb54bec282fe5c0f28ff4eeb4cd7758b6578a2cab2a2dfcb034bc8d7e0d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Opportunity as opponent vulnerability or a favorable relation among position, morale, terrain, timing, and capacity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains waiting for openings and engineering exposure through gain, threat, dispersal, and attention shaping."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses six source cases from Chapters 2-6 and 10, including rivals exploiting debility and fullness striking emptiness."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the opening from Invincibility's non-defeat condition and Momentum as the force released into it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Opportunity specifically to A14, A18, and the root's offense-defense pair."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "momentum", "name": "Momentum", "path": "concepts/Momentum.md", "note_sha256": "252f20e5d352e999d5e3f2b718582b9252faa9a4c3fcb8b36a9882b33e375003", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Momentum through Chapter 5's rushing water and drawn-catapult images as accumulated force released at an opening."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains concentration of capacity at the least absorbable point and its effect on collective courage."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 5 directly grounds momentum, but the second claimed recurrence assigns Chapter 9's health-and-resources invincibility passage to the wrong concept."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates Momentum as released effect from Opportunity as opening and Formation as the standing base."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places Momentum as A17's mechanism and the effect enabled by A16's regular organization."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "adaptation", "name": "Adaptation", "path": "concepts/Adaptation.md", "note_sha256": "a51d43f09180326d4011912fb784537393273d7e3088e083915c340cfddbeff6", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines responsive changes in method and deployment as terrain, timing, opponent state, and advantage shift while purpose remains stable."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains observation, selective refusal, and joint benefit-harm consideration as criteria preventing random improvisation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses six cases across Chapters 5, 6, 8, 9, 11, and 13, including the five refusals and orthodox/unorthodox cycle."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates in-action adjustment from pre-action Strategic Assessment and shows Discipline as its execution base."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Adaptation to A19's rule, A20's terrain application, and the root's resistance to fixed patterns."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "foreknowledge", "name": "Foreknowledge", "path": "concepts/Foreknowledge.md", "note_sha256": "cd66963260f15bb41fe2e323452bdcb0fbada798d480ece72b26a8e2cc98ddcb", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Foreknowledge as action-relevant knowledge of specific opponent conditions, intentions, capacities, and relationships."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how human access replaces reaction with choices about where, when, and whether to act while requiring validation and secrecy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapters 3, 4, 6, 10, and 13 for preparedness, vulnerability, inducement, relational knowledge, and explicit foreknowledge."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the knowledge product from the Intelligence Network apparatus and from broader Strategic Assessment."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Foreknowledge to A26, the Intelligence Network, and A23's self-opponent-conditions synthesis."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "intelligence-network", "name": "Intelligence Network", "path": "concepts/Intelligence Network.md", "note_sha256": "f707a15f318fd7b473421cb97339b240ee22d47c3ac4d2fe8249c162d8d62767", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the five Chapter 13 roles—local, inside, reverse, dead, and living—as an organized espionage system."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the reverse spy as the hub used to find sources, convey misinformation, and direct returning spies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses two distinct Chapter 13 cases: the typed five-role system and the reverse-spy dependency chain."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the apparatus from Foreknowledge as product and Strategic Disruption as action on opponent cohesion."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the apparatus to A27's organization and A28's governance constraints."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "command-balance", "name": "Command Balance", "path": "concepts/Command Balance.md", "note_sha256": "3ebc6ae84accfc889f120e75886f871c7d6caccf4973015db6af877d3477f9c6", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the integration of intelligence, trustworthiness, humaneness, courage, and sternness so each virtue regulates the others."},
+        {"dimension": "operation", "score": 2, "rationale": "Assigns each virtue a command function and explains how one-sided virtue becomes rebellion, weakness, folly, violence, or cruelty."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's five virtues, Chapter 10's care/order pairing, and Chapter 13's intelligence-governance character requirements."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates leader character from institutional Discipline and from the Way as leader-people alignment."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the positive model to A04 and its absence to A21's predictable command failures."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "ground", "name": "Ground", "path": "concepts/Ground.md", "note_sha256": "c908d5736148970a95b416a3630a380baf326b009247220f1766091b7a282b82", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Ground as a strategic situation classified by routes, depth, commitments, and exit options rather than mere location."},
+        {"dimension": "operation", "score": 2, "rationale": "Maps the nine grounds to distinct priorities such as movement, communication, planning, plunder, or immediate battle."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's ground-and-danger comparison and Chapter 11's complete nine-ground response table."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates strategic situation from physical Terrain and from Adaptation as the response chosen within the frame."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Ground directly to A20 and explains it as Terrain specialized into a decision frame."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "restraint", "name": "Restraint", "path": "concepts/Restraint.md", "note_sha256": "551a6ba3c8df09e410f5a756e4f0c5785d37460348627d9d3f031059fec8f283", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines refusal to mobilize or attack from anger, vanity, or trivial advantage when destruction is irreversible."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains irreversibility as the reason emotional mobilization fails both strategic judgment and preservation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 2, 3, and 12 strongly ground disadvantage-weighing, the anger-driven siege, and the dead-cannot-return rule, despite one weak Chapter 1 example."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates whether-to-act Restraint from Economy within action and relates anger control to Command Balance."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects Restraint to A25, the root's force constraint, and A30's political implications."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A00", "name": "Strategy Shapes Conditions Before It Commits Force", "path": "threads/Strategy Shapes Conditions Before It Commits Force.md", "note_sha256": "6fc26eb782c0e58328a58fd4434ab6cbe740846b05579d6ba637c973278f8ede", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Chapter 3's highest standard as arranging conditions to neutralize opposition with least necessary destruction."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The Chapter 3 ranking and preservation inference are coherent, but the asserted integration of the rest of the treatise is not reconstructed."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Two strong Chapter 3 anchors support bloodless complete victory, but no other source unit grounds the root's whole-book synthesis."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits bloodless victory by acknowledging unavoidable direct force and the ethical insufficiency of mere battle avoidance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifically reorganizes strategic priority toward assessment, disruption, secure disposition, information, and restraint."},
+        {"dimension": "connections", "score": 1, "rationale": "Explains six linked branches but omits several major regions required to decode the whole-book root role."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A01", "name": "Compare Conditions Before Moving", "path": "threads/Compare Conditions Before Moving.md", "note_sha256": "e330aa1f6d3518277e2432bdd1e4073c9b7afa754b9dfb63374abb5806d410d4", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the pre-commitment comparison of the Way, weather, terrain, leadership, discipline, strength, distance, and danger."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from five headquarters factors through seven comparative questions to the decision whether action is justified."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Anchors all moves in Chapter 1, including winning first and then going to war."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that assessment must be revised and cannot eliminate uncertainty, separating it from adaptation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes comparison a recurring test for engagement, ratio, preparation, terrain, and relational knowledge."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A02-A05 as factor elaborations and A01 as a prerequisite to the root."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A02", "name": "Shared Purpose Makes Collective Risk Bearable", "path": "threads/Shared Purpose Makes Collective Risk Bearable.md", "note_sha256": "02accbd961b35f5aac41715dd021c97aeb13300a7ecbf2d4ea2437fe218f892e", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that people bear collective danger when leaders share aims, gains, and troubles with them."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects humane and just leadership to identification, voluntary commitment, and the Way's priority over material factors."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's shared-life/death definition, commentarial shared gains, and harmony-first ranking."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that shared purpose can be manipulated and cannot be sustained by symbols or coercion alone."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes political cohesion the first assessed factor and a predictor of reliable collective action."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the branch as A01's political factor and a prerequisite for A30's political synthesis."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A03", "name": "Environment Changes the Feasibility of Plans", "path": "threads/Environment Changes the Feasibility of Plans.md", "note_sha256": "6933e38bea48a602765ab84888ba7b867c660c8df28399e489c54e3cd3d47e53", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how seasons, distance, travel, dimension, and safety determine whether a plan can work."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Maps terrain measures to route, troop type, force size, and fight/disperse choices, then adds seasonal burden."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's four terrain measures and winter/summer campaign examples with their operational mappings."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits environmental knowledge by requiring opponent, morale, and organizational knowledge as well."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes environmental comparison a standing guard against evaluating plans on intent rather than feasibility."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the branch within A01 and its later application in A20's ground-specific responses."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A04", "name": "Leadership Requires a Balance of Virtues", "path": "threads/Leadership Requires a Balance of Virtues.md", "note_sha256": "74919d2c5cb9db9aa652c031345a91f6108baf45a8bc76da58c2912931813be5", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that intelligence, trustworthiness, humaneness, courage, and sternness must regulate one another."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Assigns each virtue a function and shows how each becomes a named fault when isolated."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Anchors the five virtues, Jia Lin's balance principle, and the seven-comparison leadership test in Chapter 1."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that the list cannot settle every trade-off and separates character from formal discipline."},
+        {"dimension": "consequence", "score": 2, "rationale": "Uses the balanced model to interpret the later five dangerous general traits as one-sided virtues."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A04 as A01's leadership factor and A21 as the application diagnosing imbalance."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A05", "name": "Discipline Turns Numbers into Coordinated Capacity", "path": "threads/Discipline Turns Numbers into Coordinated Capacity.md", "note_sha256": "cffffb54ce3abd41d6fb32e61c3ccfa1759bf28a05ed6403e5724cbaa65428e9", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that organization, command, logistics, and credible sanctions convert nominal resources into usable capacity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the organization-command-logistics triad to even application of rewards and punishment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 1's discipline definition, commentarial sanction rules, and comparative discipline test."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that strict systems become brittle without conditions, competence, and participant commitment."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes discipline independently assessable and connects its breakdown to later rout, riot, and hesitation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A05 as A01's organizational factor and as the base for A16's unusual action."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A06", "name": "Long Campaigns Consume the Strength They Seek to Use", "path": "threads/Long Campaigns Consume the Strength They Seek to Use.md", "note_sha256": "5eee1100b5c732f14d2cc1df911ede3d6529e94f97574944dfb8609acdc96f4b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that duration can make even a winning campaign strategically damaging through cumulative depletion and exposure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects dulled forces and exhausted supply to the swift-over-long rule and symmetric disadvantage accounting."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 2's long-campaign warnings, clumsy-but-swift comparison, and rivals exploiting debility."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes purposeless duration from unavoidable long action and warns that short operations can be reckless."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes speed and supply discipline conditions of preserving both initiative and domestic capacity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A07's domestic mechanism, A08's rival-opportunity mechanism, and A06's role under the root."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A07", "name": "Logistics Is a Political Cost, Not a Rear-Area Detail", "path": "threads/Logistics Is a Political Cost, Not a Rear-Area Detail.md", "note_sha256": "4bc12e9a3058aa47cd1a9d931c625ae182a45c6e95f2afc006643f677915a497", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly claims that distant supply transfers campaign costs to producers, communities, and political capacity."},
+        {"dimension": "reasoning", "score": 1, "rationale": "General expense and budget statements do not explain the claimed transport, price, levy, and impoverishment mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The note omits unit 010's most specific evidence about high prices, lost sustenance, transport burdens, and exhausted people."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects unlimited extraction and distinguishes domestic support costs from opponents exploiting delay."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes population burden a constraint on campaign sustainability and strategic advantage."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A07 as A06's domestic mechanism and as evidence for A30's governance synthesis."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A08", "name": "Delay Creates Opportunity for Opponents", "path": "threads/Delay Creates Opportunity for Opponents.md", "note_sha256": "3ec429c6d7847c86236b86f0fb164c9d13bbeca07441f04d226e1eaab574d8f7", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that visible depletion from delay changes rivals' calculations and invites intervention."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from stalled campaigns giving rivals ideas to exhausted forces creating exploitable opportunity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 2's rivals-get-ideas warning, debility passage, and war-as-self-consuming-fire gloss."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows strategic patience when it improves position or information and targets only purposeless duration."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes time a relational variable and swiftness a way to preserve initiative, not merely efficiency."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the branch as A06's competitive consequence and an application of A18's choice shaping."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A09", "name": "Preserving a Useful Order Is Better Than Destroying It", "path": "threads/Preserving a Useful Order Is Better Than Destroying It.md", "note_sha256": "5239b2b0b4e2ad8c05bf04cd64ac4a5d8243f49c441d5a8287f49594e15791bf", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states Chapter 3's preference for intact nations, armies, and units, with a minor unanchored rebuilding/resentment gloss."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from intact preservation through Tao-versus-force to victory as the political condition left afterward."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 3's intact-order rule, Tao/force distinction, complete victory, and reciprocal intact-nation benefit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges preservation may be impossible or unjust and does not settle all ethical questions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Recasts victory around the governable condition left behind and explains the preference for bloodless success."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A29 as the standard, A10 as the route, and preservation as the root's desired end state."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A10", "name": "Frustrate Plans Before Attacking Forces", "path": "threads/Frustrate Plans Before Attacking Forces.md", "note_sha256": "a98a998acd4f69e73d80b60f92e852a11563c8e87a6bdb89a022bc3908975f52", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Chapter 3's claim that schemes and alliances should be disrupted before armies or cities are attacked."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders ranked targets, supplies commentator mechanisms, and infers why foiling strategy outranks pitched battle."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the ranked-target passage, plan/relationship disruption gloss, and victory-before-form case from Chapter 3."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that disruption can deepen hostility or misread cohesion rather than guaranteeing success."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes intelligence, deception, and alliance management load-bearing upstream strategic work."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A11 and A12 as elaborations and A09's preservation objective as the route's prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A11", "name": "Alliances Change the Effective Balance of Power", "path": "threads/Alliances Change the Effective Balance of Power.md", "note_sha256": "68bf64b03bdbd00f198506ed8748f28d4efed6ef210d9100b2054de49ad26b15", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the source-specific reason alliances rank ahead of armies: relationships alter available capacity and deterrence."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The deterrence mechanism is grounded, but routes, information, legitimacy, and support are added without Chapter 3 explanation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Directly anchors alliance ranking, strong-country deterrence, and breaking opponent coalitions in Chapter 3."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes alliances may be unreliable, costly, corrosive, or formally present without practical support."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes alliance management a way to change effective capacity without confronting the main force."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A11 as an A10 elaboration and as coalition-structure application within A01's comparison."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A12", "name": "Siege Is an Admission of Strategic Failure", "path": "threads/Siege Is an Admission of Strategic Failure.md", "note_sha256": "d5627044fbfa8c3386854ca968c7cbcbd09c9ffaf0361b61a023e1a7393d54e2", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The last-resort claim is grounded, but the categorical display title overstates Chapter 3 and conflicts with the note's necessity exception."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects the lowest-rank siege, anger-driven casualties, and condition-changing alternatives in a coherent sequence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 3's siege ranking, one-third casualty warning, and draw-the-defender-out alternative."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly allows defended positions that cannot be bypassed and rejects the claim that all force is useless."},
+        {"dimension": "consequence", "score": 1, "rationale": "The conclusion calls every forced siege proof of failure despite the source-grounded qualification that siege may be necessary."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains siege as A10's lower bound and A25's cost-and-restraint application."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A13", "name": "Secure Disposition Prevents Defeat", "path": "threads/Secure Disposition Prevents Defeat.md", "note_sha256": "72ba055866ec1b856c93538b621d2802f771f562c64fd8790fff4cee620732cb", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Chapter 4's controllable aim: occupy a prepared disposition with no profitable opening for the opponent."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from prior invincibility through hidden form and preparation to the limit that opponent vulnerability cannot be manufactured."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 4's invincibility principle, concealed form, discerned victory, and defense/attack distinction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns secure posture can become passivity unless paired with recognition of real opportunity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes controllable non-defeat the foundation from which a force can wait for an opening."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A14 as offensive counterpoint, A15 as concealment elaboration, and A13 as a root prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A14", "name": "Offense Depends on an Opening the Opponent Provides", "path": "threads/Offense Depends on an Opening the Opponent Provides.md", "note_sha256": "f155bb58f3610eb5d2da03ab303b59a294a0e9dd4a4b9e3ce1414e52e806004b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that effective offense requires opponent vulnerability or a favorable configuration, not mere attacking desire."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from opponent-side vulnerability through surplus/insufficiency to guarding energy and waiting."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 4's vulnerability, defense/attack, and wait-until-conquest-is-possible passages."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that waiting can lose an opening and that apparent openings may be traps."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes observation, patience, and preserved readiness positive strategic virtues paired with defense."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A13 as counterpoint, A15 as opening creation/revelation, and A14's role under the root."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A15", "name": "Concealment Preserves Choice and Induces Commitment", "path": "threads/Concealment Preserves Choice and Induces Commitment.md", "note_sha256": "bd574cbec91a1c8643b37d93c2ea523460ebafeafa9a91eec5eb350d59059620", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how concealed disposition and induced opponent commitment control where and when interaction occurs."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from causing opponents to come through gain/harm inducement to appearing at unexpected points."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses four Chapter 6 anchors, including first-to-field ease and attack-where-there-is-no-defense."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits concealment by substantive capacity, accurate signals, and the opponent's intelligence."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains information asymmetry as a way to create openings without a direct strength contest."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A13, A14, and A18 as secure-disposition, opportunity, and active-inducement relations."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A16", "name": "Regular Organization Enables Unusual Action", "path": "threads/Regular Organization Enables Unusual Action.md", "note_sha256": "3f13bc6198062cb37bf5ba34af45a4fe05bc06f5db0fb09475515078af3c8049", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Chapter 5's source-specific complementarity between regular coordination and reliable unusual action."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from groups/forms/calls through orthodox-unorthodox generation to feigned disorder arising from real order."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses four Chapter 5 passages on scalable groups, endless variation, feigned disorder, and organization/form/momentum."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects unusual action as empty theater when it lacks purpose, preparation, or opponent vulnerability."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes disciplined regularity the execution base for unpredictable maneuver and later momentum."},
+        {"dimension": "connections", "score": 1, "rationale": "The high-level links are useful, but inline dependencies misassign Discipline's grouping mechanism to Momentum."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A17", "name": "Momentum Concentrates Force at the Decisive Relation", "path": "threads/Momentum Concentrates Force at the Decisive Relation.md", "note_sha256": "12b150e98cdbb908d36e3505c5374fcecf0a593c3c4a94abe493feb44b56247b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that timing, formation, and energy concentrate capacity where the opponent cannot absorb it."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from rushing-water/catapult force through fullness striking emptiness to momentum altering courage."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 5's water, catapult, stones-on-eggs, and timid/brave momentum passages."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits momentum to conditions sustained by supplies, morale, terrain, and information and distinguishes opportunity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes where and when capacity is concentrated a primary strategic decision."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A16 as the base, A18 as induced concentration, and momentum as a root effect mechanism."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A18", "name": "Make Opponents Move on Unfavorable Terms", "path": "threads/Make Opponents Move on Unfavorable Terms.md", "note_sha256": "a4be971062876a201527c1a80519cf30cf17697740b44d096c1008eba0b5e4d1", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how gain, harm, and apparent openings induce exposure, dispersal, and disadvantageous movement."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from gain/harm inducement through tiring and starving to changing the costs of safe actions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 6's gain/harm, trouble and supply, unexpected appearance, and east/west flank cases."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes inducements may be recognized or reverse effect and therefore require accurate motive knowledge."},
+        {"dimension": "consequence", "score": 2, "rationale": "Extends concealment into active opponent shaping and links the induced exposure to momentum."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A15 as method, A17 as strike application, and A18 as the root's maneuver mechanism."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A19", "name": "No Method Stays Superior When Conditions Change", "path": "threads/No Method Stays Superior When Conditions Change.md", "note_sha256": "021898578208cad4d082a54480f9590577c0e901ab15d1d9231c6d8b9c225624", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that methods change with terrain, timing, opponent state, and advantage while purpose remains stable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from five selective refusals through benefit-harm weighing to preparation for attack rather than hoped-for inaction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 8's five adaptations, dual weighing, secure preparation, and terrain-use warning."},
+        {"dimension": "qualification", "score": 2, "rationale": "Requires criteria and discipline so adaptation does not collapse into reactive drift."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes adaptive variation a standing competence that preserves purpose while changing deployments and means."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A20 as terrain application, A01 as prior assessment, and A19 as anti-rigidity within the root."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A20", "name": "Terrain Prescribes Different Strategic Responses", "path": "threads/Terrain Prescribes Different Strategic Responses.md", "note_sha256": "963c0946f8bcc14a7ff7975453ff8bb3ccacf481e4f95aa0cc780b144bdf8092", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that routes, depth, commitments, and exits create different priorities for the same force."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from nine ground-response pairs through advantage-timed action to shaping an opponent's situational incentives."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 11's nine grounds, stop/go rule, take-what-they-like tactic, and deep-operation speed case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that situation types simplify continuous reality and require local interpretation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns terrain from backdrop into a generative decision frame preventing method invariance."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A19 as adaptation rule, A03 as prior environmental comparison, and A20 as a root reading method."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A21", "name": "Predictable Defeats Often Begin as Command Failures", "path": "threads/Predictable Defeats Often Begin as Command Failures.md", "note_sha256": "eb936cc00bbda48ffba0cf5db15566570ee8a32c517b54aaf2b69502e9556ce4", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that named rout, disorder, and defeat modes arise from command, assignment, and assessment mismatch."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from six general-caused defeats through weak authority/mismatched force to pre-battle diagnosis."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 10's six failures, riot/beaten mechanisms, general responsibility, and civil-command derangement."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows loss from superior conditions or surprise and treats the list as avoidable vulnerabilities, not certainty."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns defeat from fate into a readable organizational consequence the general must examine."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates A21 as counterpoint to A04 and A05 and as negation of the root's organizational conditions."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A22", "name": "Care and Order Must Be Held Together", "path": "threads/Care and Order Must Be Held Together.md", "note_sha256": "cf069143ff5fb2e16cdc67807a495669f07cd907a7ffc7a12fec781f848b7152", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that beloved-child care sustains commitment while spoiled-child permissiveness destroys coordinated usefulness."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from willing risk through care-without-command failure to people-protecting leadership without personal glory."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 10's infant/beloved-child, spoiled-child, and glory/blame passages."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names the paternal framing's ethical limit and refuses to justify instrumental treatment of participants."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes leader-participant relations a load-bearing capability rather than moral decoration."},
+        {"dimension": "connections", "score": 2, "rationale": "Usefully links leadership balance, discipline, and the root, despite calling sibling branches 'parent' in two explanations."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A23", "name": "Know Self, Opponent, and Conditions Together", "path": "threads/Know Self, Opponent, and Conditions Together.md", "note_sha256": "acd7303d3854d1809a3cb0ea7b60e856bec2fc0e71b89e06c11f8c54888a1ac2", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the integrated test of own capacity, opponent vulnerability, and terrain/timing suitability."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from self/other knowledge through three half-chance failures to sky-and-earth integration."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 10's hundred-battles formula, three knowledges, and sky/earth conclusion."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats comprehensive knowledge as incomplete and contingency-producing rather than certain prediction."},
+        {"dimension": "consequence", "score": 2, "rationale": "Unifies assessment, foreknowledge, and terrain judgment into one test whenever action is contemplated."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A01 as comparative basis, A26 as opponent-knowledge source, and A23 as root synthesis."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A24", "name": "Communications and Morale Shape Maneuver", "path": "threads/Communications and Morale Shape Maneuver.md", "note_sha256": "8343ce71c3df863bf697238ded1476eaf3f88383c72c7024e5cdb74179344ded", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "The communications-and-morale thesis is clear, but its promised internal coordination mechanism is not realized by the body."},
+        {"dimension": "reasoning", "score": 0, "rationale": "Chapter 9 enemy signs, campsite health, and animal/dust observations are assigned to the wrong claim about unified internal communications."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The note omits unit 015/Chapter 7's direct drums, flags, unified ears/eyes, and changing-energy evidence and binds only unit 017."},
+        {"dimension": "qualification", "score": 1, "rationale": "Interception, delay, and redundancy are generic cautions rather than a source-responsive boundary on Sun's signal system."},
+        {"dimension": "consequence", "score": 1, "rationale": "The conclusion repeats strategic importance without deriving the concrete actions of unified movement or morale-timed engagement."},
+        {"dimension": "connections", "score": 1, "rationale": "Links to Discipline, Regular Organization, and Momentum are plausible but not explained by the current opponent-sign evidence."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A25", "name": "Use Force Only for an Advantage Worth Its Cost", "path": "threads/Use Force Only for an Advantage Worth Its Cost.md", "note_sha256": "5a695785756661afda832ab0d0eb2d28689aaebd9047f7465c4a4e1f47f8290b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that real benefit or danger, not anger, pride, or display, must justify force."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from no anger-driven mobilization through irreversible death/destruction to the advantage/gain/danger test."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 12's anger/wrath prohibition, irreversibility, no-advantage rule, and whole-nation conclusion."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that advantage and necessity are politically contested and cannot be resolved by slogan."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes restraint a structural part of strategic judgment serving national and force preservation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains preservation as end state, leadership balance as qualification, and restraint as a root condition."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A26", "name": "Foreknowledge Comes from Human Access to Conditions", "path": "threads/Foreknowledge Comes from Human Access to Conditions.md", "note_sha256": "1dbb2b753f063c08bf568f6caf1b7df448a61b391e560557bce6ef89ca54fd51", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that opponent plans and relationships require people with concrete institutional access, not analogy."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from foreknowledge's strategic value through specific people-to-know to rewards, secrecy, and validation commitment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 13's foreknowledge declaration, named defending circle, spy status, and years-versus-one-day cost case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Warns that human intelligence can be false, interested, coerced, or ethically unacceptable."},
+        {"dimension": "consequence", "score": 2, "rationale": "Elevates human-source information beside force, position, and alliance because it can avert years of drain."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A27 as acquisition architecture, A28 as governance, and foreknowledge as a root prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A27", "name": "Intelligence Gains Value Through a Network of Roles", "path": "threads/Intelligence Gains Value Through a Network of Roles.md", "note_sha256": "98126eb6ae586bb82cab7411b8e70e411668f2555c8ee37ff67bc8a8d594a740", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Five coordinated roles are source-specific, but the claim adds unproven cross-checking and comparative reliability."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The reverse-spy dependency is explanatory, but it is repeatedly mislabeled as self-refining corroboration."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Directly anchors all five roles, reverse-spy orchestration, decision use, and secrecy in Chapter 13."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names grave ethical, legal, and political hazards unresolved by the tactical source."},
+        {"dimension": "consequence", "score": 1, "rationale": "Claims greater reliability than any single source even though the anchors show expanded coordination, not corroboration."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A26 as the need, A28 as governance prerequisite, and the network as the root's evidence apparatus."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A28", "name": "Intelligence Requires Judgment, Care, and Secrecy", "path": "threads/Intelligence Requires Judgment, Care, and Secrecy.md", "note_sha256": "8027f97521b7740a08dd04430504e58867fcbdff69c36cbdec4b0300c7c2d7dd", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that sagacity, humane source treatment, subtlety, and secrecy maintain intelligence capacity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from character requirements through leakage consequences to careful treatment of reverse spies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 13's sagacity/humanity/subtlety, premature disclosure, reverse-spy treatment, and delicate-matter passages."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes secrecy can conceal abuse and error and therefore needs accountability beyond tactical utility."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes ethical and organizational governance internal to preserving information advantage."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the branch as governance of A26's foreknowledge and qualification of A27's network."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A29", "name": "Victory Without Battle Is a Standard of Strategic Quality", "path": "threads/Victory Without Battle Is a Standard of Strategic Quality.md", "note_sha256": "917deb0022fa4083412e065311bc20047cce0c2e43ff6c031e3e8bdd08bc8450", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Chapter 3's evaluative standard: neutralize resistance before destructive confrontation when possible."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from battle wins as lesser skill through battleless overcoming to complete victory by strategy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Chapter 3's no-fighting standard, no-siege sequence, complete victory, and Tao-versus-force contrast."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects romanticizing coercion and explicitly denies that every contest can avoid direct force."},
+        {"dimension": "consequence", "score": 1, "rationale": "It overreaches from ranking battle lower to calling battle categorically a failure of higher arts."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains A09's preservation standard, A10's indirect route, and A29's summary role under the root."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "A30", "name": "Strategy Is a Political Art of Controlled Conflict", "path": "threads/Strategy Is a Political Art of Controlled Conflict.md", "note_sha256": "df6372f555afa53be9924147d19d49e8251b34585270c9006b228cdbac099fbb", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states a political synthesis joining national survival, purpose, organization, burden, order, and restraint."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Chapter 1 supports political assessment, but later claims about burden, order, information, and restraint are asserted rather than reconstructed."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Only unit 009 is anchored although the whole-book synthesis depends on Chapters 2, 3, 12, and 13."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the treatise as organized-conflict governance rather than a complete ethics or theory of peace."},
+        {"dimension": "consequence", "score": 1, "rationale": "The claim that every branch serves post-conflict order is broader than the rendered cross-chapter evidence."},
+        {"dimension": "connections", "score": 2, "rationale": "Usefully links shared purpose, logistics, restraint, and the root as ingredients of the political synthesis."}
+      ]
+    }
+  ]
+}

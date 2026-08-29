@@ -1,0 +1,2245 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-price-of-time",
+  "generated_at": "2026-08-20T21:09:19.794Z",
+  "section_records_sha256": "2b7e1c0938765f90e422efa4ae85677ffa797703ace4df0d570de483cddbbbf2",
+  "score_summary": {
+    "concepts": {
+      "total": 18,
+      "score2": 18,
+      "below2": 0
+    },
+    "threads": {
+      "total": 38,
+      "score2": 32,
+      "below2": 6
+    }
+  },
+  "flags": [
+    {
+      "kind": "thread",
+      "id": "N02",
+      "path": "threads/Usury Prohibitions Have Repeatedly Failed to Suppress Interest.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The Limits and Counterpressure section repeats the attack on the Aristotelian-Scholastic case and gives no boundary to the universal claim that prohibitions fail.",
+      "suggested_repair": "Use Chapter 2's distinction between exploitative usury and productive capitalist interest: acknowledge that traditional usury can harm needy borrowers while explaining why that does not make total abolition workable."
+    },
+    {
+      "kind": "thread",
+      "id": "N19",
+      "path": "threads/Inflation Targeting Is Goodhart's Law in Action.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The Limits and Counterpressure section contains only further criticism from Volcker and Leijonhufvud, so the required qualification is semantically missing.",
+      "suggested_repair": "Acknowledge that inflation and debt-deflation remain legitimate policy concerns, then scope the Goodhart claim to relying on a fixed consumer-price target as sufficient evidence of financial stability."
+    },
+    {
+      "kind": "thread",
+      "id": "N09",
+      "path": "threads/Interest Originated with Productive Loans in the Ancient Near East.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The second reasoning move links five millennia of interest's persistence to Compound Interest and the Debt Burden, but that concept explains geometric debt growth, not persistence or failed abolition.",
+      "suggested_repair": "Replace that inline connection with Usury Prohibitions and Their Evasion, or rewrite the move so Compound Interest specifically explains Mesopotamian compounding rather than the durability of interest."
+    },
+    {
+      "kind": "thread",
+      "id": "N11",
+      "path": "threads/Capitalism Was Born from the Secular Acceptance That Time Has Value.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The Wilson dating nuance does not qualify the causal claim that secular acceptance of priced time birthed capitalism.",
+      "suggested_repair": "State that accepting priced time was necessary but not sufficient, and identify the book's co-mechanisms—profit-sharing commercial loans, credit networks, and capitalization of future income."
+    },
+    {
+      "kind": "thread",
+      "id": "N23",
+      "path": "threads/Discounting at Near-Zero Inflates the Everything Bubble.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole concrete anchor is the Truman Show metaphor; it does not substantiate the claimed simultaneous bubbles across stocks, bonds, property, crypto, art, and unicorns.",
+      "suggested_repair": "Replace or supplement the metaphor with Chapter 12's cross-asset evidence: unprecedented equity valuations, accelerated house prices and household wealth, record-low junk yields, and the long-duration valuation mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "N32",
+      "path": "threads/Covid Confirmed the Easy-Money Diagnosis under Extreme Conditions.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Uncertainty about subsequent inflation and the digital-gold remedy does not limit the core claim that Covid confirmed the easy-money diagnosis.",
+      "suggested_repair": "Scope the confirmation to pre-existing financial fragility and the post-intervention asset melt-up, while distinguishing the exogenous public-health shock and the case for emergency market liquidity."
+    },
+    {
+      "kind": "thread",
+      "id": "N21",
+      "path": "threads/Cheap Money Produces Zombies and Suppresses Productivity.md",
+      "dimension": "reasoning",
+      "score": 2,
+      "concern": "The second move's rendered label, “The productivity puzzle and the missed清理,” contains an unexplained mixed-language corruption even though the reasoning body remains sufficient.",
+      "suggested_repair": "Change the canonical point label to “The productivity puzzle and the missed liquidation” (or another source-faithful English phrase), then regenerate the note."
+    },
+    {
+      "kind": "thread",
+      "id": "N35",
+      "path": "threads/Piketty's rg Should Be Inverted to rg.md",
+      "dimension": "claim",
+      "score": 2,
+      "concern": "The rendered title and canonical display name collapse both r > g and r < g to “rg”, so the title reads as an inversion of an expression into itself; the body remains semantically correct.",
+      "suggested_repair": "Use a comparison-safe canonical display name that spells out or safely escapes both inequalities, then regenerate the filename, heading, and all incoming links."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "asset-bubbles-and-the-discount-rate",
+      "name": "Asset Bubbles and the Discount Rate",
+      "path": "concepts/Asset Bubbles and the Discount Rate.md",
+      "note_sha256": "db7444232ded26d701be395a33aabed0f92899b975fa0d0429fdb61f91355c32",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Asset Bubbles and the Discount Rate with the book's own minimum properties: An asset bubble is a sustained rise in an asset's price beyond what its future cash flows can justify at a normal discount rate. The discount rate is the rate at which those future flows are translated to present value; because present value moves inversely with the rate, a small fall in…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: A future cash flow $C$ received in year $t$ is worth $C/(1+r)^{t}$ today, so the lower the discount rate $r$ the higher the present value, and the longer-dated the flow the more sensitive its price to $r$. This is why the Mississippi Bubble, the 1920s stock market, Japan's Bubble Economy, and the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including The Fed's deliberate asset-price boost after 2008 (Introduction, on introduction: proudhon's dream is realized); Locke on asset inflation from a forced reduction (Chapter 3, on locke's nine harms); Mississippi shares valued at the 2 per cent discount rate (Chapter 4, on the source of the mississippi); John Bull and the manias…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Time Value of Money and Price Stability as a Policy Guide; specifically, The time value is the universal principle; a bubble is a specific market outcome when the discount rate is detached from fundamentals, not the principle itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Asset Bubbles and the Discount Rate is the mechanism behind Discounting at Near-Zero Inflates the Everything Bubble, the valuation harm named in Ultra-Low Rates Reshape the Real Economy for the Worse, and the bond-market climax diagnosed by The Bond Market Became the Biggest Bubble of All."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "compound-interest-and-the-debt-burden",
+      "name": "Compound Interest and the Debt Burden",
+      "path": "concepts/Compound Interest and the Debt Burden.md",
+      "note_sha256": "266305f506a8505699f25683b8b12af51bcfb5f0377586417877289d862b6cab",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Compound Interest and the Debt Burden with the book's own minimum properties: Compound interest is the mechanism by which unpaid interest is added to principal, so the debt grows at a geometric rather than arithmetic rate. The Sumerians called it mash mash, livestock reproducing itself, and the growth relation $FV = PV \\cdot (1+r)^{t}$ makes any sufficiently long…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: Under compounding a sum $PV$ grows after $t$ years at rate $r$ to $FV = PV \\cdot (1+r)^{t}$; Richard Price calculated that a penny at five per cent from the birth of Christ would by 1773 exceed 150 million solid-gold globes the size of Earth. This geometric growth is what makes debt unpayable and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including The Enmetena cone and the unpayable debt (Chapter 1, on the eighth wonder of the world); Locke on the redistributions of a forced reduction (Chapter 3, on locke's nine harms); The BIS debt-supercycle and the debt-service ratio (Chapter 9, on the debt trap)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Savings Function and the Wage of Abstinence and The Financial Cycle and the Debt Trap; specifically, The wage of abstinence is the moral justification for paying that growth to the saver; compounding is the mechanism, abstinence the reason the saver deserves it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Compound Interest and the Debt Burden is the mechanism behind Low Rates Beget a Debt Trap That Makes Normalization Impossible and the deep reason The Financial Cycle and the Debt Trap gives for why exiting ultra-low rates becomes impossible once the debt stock has compounded."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "creative-destruction-and-the-interest-hurdle",
+      "name": "Creative Destruction and the Interest Hurdle",
+      "path": "concepts/Creative Destruction and the Interest Hurdle.md",
+      "note_sha256": "e7be2d609312fbbf216296e9602842566905ea59a85f32e3337ab18ca810fb5f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Creative Destruction and the Interest Hurdle with the book's own minimum properties: Creative destruction is Schumpeter's name for the capitalist mechanism by which innovative new firms displace obsolete ones, requiring that inefficient producers be allowed to fail so their resources can flow to better uses. The interest hurdle is the rate of return a project must clear…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: At a normal positive interest rate only projects whose returns clear the hurdle attract capital, and the dying firms whose returns fall below it are starved of credit and liquidated; when central banks push the hurdle near zero, zombie firms that should fail can keep rolling over their debts,…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Hazlitt's plea to let dying industries die (Chapter 10, on the productivity puzzle)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Productivity of Capital and Malinvestment and the Austrian Business Cycle; specifically, The productivity of capital is the surplus capital throws off; creative destruction is the selection pressure that reallocates capital toward more productive uses, not the surplus itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Creative Destruction and the Interest Hurdle is the selection mechanism Cheap Money Produces Zombies and Suppresses Productivity argues is suspended by ultra-low rates, and it grounds the supply-side harm catalogued in Ultra-Low Rates Reshape the Real Economy for the Worse."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financial-repression",
+      "name": "Financial Repression",
+      "path": "concepts/Financial Repression.md",
+      "note_sha256": "ad2754a9056ac1f64afdf49a25d9f5b4cdcae076074c0b1146a92f3e26e36c22",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Financial Repression with the book's own minimum properties: Financial repression, coined by Ronald McKinnon, is the policy of holding interest rates below the rate of inflation so that captive domestic savers subsidize favoured borrowers, typically the state and state-favoured enterprises. It requires trapping savings at home through capital…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: By capping deposit rates below inflation, the state transfers wealth from savers to debtors each year, eroding the real value of public debt without an explicit tax; regulations forcing banks to hold government bonds ensure the captive demand, and capital controls prevent escape. Between 1945 and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Negative real returns on deposits as repression (Chapter 13, on the wealth illusion); China's repression and its costs (Chapter 18, on how financial repression works); The return of repression to the West (Conclusion, on the return of financial repression)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from Interest and the Distribution of Wealth and Negative Interest Rates and the Zero Lower Bound; specifically, The distribution of wealth is the broader outcome of who gains and loses from any interest regime; financial repression is one deliberate institutional arrangement producing a particular distribution."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Financial Repression is the institutional regime behind Financial Repression Returned to the West after 2008 and Financial Repression Imposes Large Costs, as China Shows, and the policy the conclusion identifies as the mechanism of Suppressing Interest Opens a New Road to Serfdom."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financialization-and-the-promoters-profit",
+      "name": "Financialization and the Promoter's Profit",
+      "path": "concepts/Financialization and the Promoter's Profit.md",
+      "note_sha256": "783330ee90c07b7d39cb6c1dae9e14a672e94de4b3a1e106f3158ca86ac1e58f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Financialization and the Promoter's Profit with the book's own minimum properties: Financialization is the shift by which financial motives, markets, actors, and institutions come to dominate the operation of the real economy. The promoter's profit is the specific gain captured by private-equity barons and corporate managers who borrow cheaply to buy back shares or…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: When debt is cheap, financial engineering becomes more profitable than productive investment: companies issue low-coupon debt to buy back stock, lifting the share price and triggering executive bonuses; private-equity sponsors load acquired companies with debt and extract special dividends. The…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Private equity, buybacks, and the financialized firm (Chapter 11, on the financialized firm); Financialization feeding the Everything Bubble (Chapter 12, on financialization); Financialization and inequality (Chapter 14, on financialization and inequality)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from Interest and the Distribution of Wealth and Asset Bubbles and the Discount Rate; specifically, The distribution of wealth is the broader economy-wide consequence; financialization is one of its engines, not the whole pattern of inequality."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Financialization and the Promoter's Profit is the capital-allocation harm analyzed in Low Rates Drive Financialization and the Promoter's Profit and a feeder of Discounting at Near-Zero Inflates the Everything Bubble, with the profit motive behind it bound to Interest as the Price of Risk."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "interest-and-the-distribution-of-wealth",
+      "name": "Interest and the Distribution of Wealth",
+      "path": "concepts/Interest and the Distribution of Wealth.md",
+      "note_sha256": "ad7b532aa39721613e7cf2d68d841d3d5367f369a41e1e07392d2effbffff29f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Interest and the Distribution of Wealth with the book's own minimum properties: Interest and the distribution of wealth is the analysis of how the level and structure of interest rates allocate income and wealth between creditors and debtors, savers and borrowers, capital and labour. Far from being always regressive, interest's distributional effect depends on who…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: When rates are pushed below their natural level, deposit-dependent savers (disproportionately the less well-off) lose income while those who can borrow cheaply (financiers, the rich, large corporations) capture the spread; asset inflation from the falling discount rate further concentrates wealth…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Bastiat's working poor and free credit (Introduction, on introduction: the anarchist and the capitalist); Locke's widows and orphans (Chapter 3, on locke's nine harms); The promoter's profit and the wage squeeze (Chapter 11, on the finance curse); The 1 per cent and the post-2008 wealth concentration (Chapter 14, on the 1 per…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Savings Function and the Wage of Abstinence and Financialization and the Promoter's Profit; specifically, The wage of abstinence is the justification for paying interest; distribution is the separate question of how a chosen rate allocates those payments across classes."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Interest and the Distribution of Wealth is the distributional harm analyzed in Suppressing Rates Widens Inequality, formalized in Piketty's rg Should Be Inverted to rg, and named in the conclusion as a driver of the populism that Suppressing Interest Opens a New Road to Serfdom diagnoses."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "interest-as-the-price-of-risk",
+      "name": "Interest as the Price of Risk",
+      "path": "concepts/Interest as the Price of Risk.md",
+      "note_sha256": "8d86d10deb694958f2668f4edb4ce06549b76e12a1fb2b2f6b005403892597bd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Interest as the Price of Risk with the book's own minimum properties: Interest as the price of risk is the analysis of how the rate of interest compensates the lender for the chance of non-payment and, by extension, prices every other financial risk: the credit risk of the borrower, the duration risk of long-dated assets, the liquidity risk of hard-to-sell…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: When interest freely prices risk, lenders demand higher rates from weaker credits, constraining speculative borrowing; when central banks suppress the rate, credit spreads narrow, underwriting standards fall, investors reach for yield along every risk dimension, and the financial system…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Interest prices risk and disciplines behaviour (Introduction, on introduction: the complexity of interest); Cantillon on the risk in Law's banking operations (Chapter 4, on cantillon's analysis); The BIS on the price of leverage and risk-taking (Chapter 9, on the price of leverage); Firefighters and arsonists (Chapter 10, on…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Bagehot Lender-of-Last-Resort Rule and Asset Bubbles and the Discount Rate; specifically, The Bagehot penal rate is the special crisis charge for emergency lending; it is a particular application of risk pricing at the panic phase, not the everyday function."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Interest as the Price of Risk is the risk-pricing harm analyzed in Below-Natural Rates Misprice Financial Risk, one of the seven consequences catalogued in Ultra-Low Rates Reshape the Real Economy for the Worse, and the discipline whose loss the conclusion blames for the fragility of the post-2008 system."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "malinvestment-and-the-austrian-business-cycle",
+      "name": "Malinvestment and the Austrian Business Cycle",
+      "path": "concepts/Malinvestment and the Austrian Business Cycle.md",
+      "note_sha256": "d2983350c3000c70754cb76a326ff6331ae3399639336d654d3901fb06a5f861",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Malinvestment and the Austrian Business Cycle with the book's own minimum properties: Malinvestment is the Austrian term for capital misdirected by an artificially low interest rate into overly roundabout projects, from sea-tunnels to pie-in-the-sky technology schemes, whose payoffs lie too far in the future to clear the society's true time preference. The Austrian…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: Hayek argued that when rates decline businesses invest in projects with more distant payoffs, lengthening the structure of production; if rates are kept below their natural level, too much time is used in production and the returns fail to justify the outlay. The same mechanism distorts…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Hayek's lengthened structure of production (Chapter 2, on the time value of money and malinvestment); Hayek's prediction of the 1929 bust (Chapter 6, on the austrian critique); Zombies and the productivity puzzle (Chapter 10, on the productivity puzzle); China's malinvestment and Evergrande's endgame (Chapter 18, on…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Natural Rate of Interest and Creative Destruction and the Interest Hurdle; specifically, The natural rate is the equilibrium benchmark; malinvestment is the distortion that divergence creates, not the benchmark itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Malinvestment and the Austrian Business Cycle is the mechanism behind Cheap Money Drives Speculative Manias and Cheap Money Produces Zombies and Suppresses Productivity, and the analytical lens The Wicksellian Natural-Rate Gap Is the Book's Analytical Core uses to explain why stable prices do not guarantee sound…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "negative-interest-rates-and-the-zero-lower-bound",
+      "name": "Negative Interest Rates and the Zero Lower Bound",
+      "path": "concepts/Negative Interest Rates and the Zero Lower Bound.md",
+      "note_sha256": "5ce92b4c115f680362ea1b51bc47c848f1068f9912a7647e941bfbfcdcfbb031",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Negative Interest Rates and the Zero Lower Bound with the book's own minimum properties: Negative interest rates are nominal rates below zero, where the lender pays the borrower for the use of money. The zero lower bound was the long-held theoretical assumption that rates could not fall below zero because cash itself earns a zero return and would be hoarded; the post-2008…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: Once rates go negative, depositors face a tax on balances that drives them into riskier assets or cash; banks' net interest margins are squeezed, impairing their ability to lend; and the policy can only be sustained if cash hoarding is prevented, which motivates proposals for abolishing…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Bernanke's helicopter money and the deflation phobia (Chapter 7, on bernanke and deflation); The BIS on NIRP and the déjà vu (Chapter 9, on the highly abnormal); Negative returns and the euthanasia of the saver (Chapter 13, on a dearth of savings); Selling volatility at the zero bound (Chapter 15, on the price of volatility);…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from Financial Repression and Interest as the Price of Risk; specifically, Financial repression achieves a negative real rate through inflation and captive savings; negative rates name the posted rate going below zero, a distinct and historically unprecedented measure."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Negative Interest Rates and the Zero Lower Bound is the extreme measure analyzed in Negative Rates Break with Five Millennia of Theory and Practice, the most radical move within Suppressing Interest Opens a New Road to Serfdom, and the policy whose impossibility motivates A Digital Gold Standard Could Restore a True…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "price-stability-as-a-policy-guide",
+      "name": "Price Stability as a Policy Guide",
+      "path": "concepts/Price Stability as a Policy Guide.md",
+      "note_sha256": "7969e01a59bbcc080cdb5f3befdb717413f10efe8da7cf6fd7f03e6ae216321b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Price Stability as a Policy Guide with the book's own minimum properties: Price stability as a policy guide is the doctrine that the central bank's overriding aim should be to keep the consumer price index from rising or falling, so that a stable price level signals interest rates are at their natural level. Wicksell proposed it, Fisher campaigned for it, and…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: The doctrine treats a flat consumer price index as the observable signature that the money rate equals the natural rate. But when productivity is rising, holding prices stable requires pushing rates below the natural rate, feeding credit booms and asset bubbles that the price index does not see;…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including The 1920s as the founding price-stabilization experiment (Chapter 6, on price stability); Inflation targeting as the modern doctrine (Chapter 7, on price stability)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Natural Rate of Interest and Asset Bubbles and the Discount Rate; specifically, The natural rate is the true equilibrium; price stability is only a fallible diagnostic for it, and the book argues the diagnostic systematically misleads during productivity booms."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Price Stability as a Policy Guide is the rival criterion removed by Price Stability Is an Unreliable Guide for Monetary Policy, the doctrine discredited by The 1920s Boom Was Produced by Below-Natural Rates under Price Stability and Japan's Bubble Showed That Stable Prices Do Not Guarantee Stability, and…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bagehot-lender-of-last-resort",
+      "name": "The Bagehot Lender-of-Last-Resort Rule",
+      "path": "concepts/The Bagehot Lender-of-Last-Resort Rule.md",
+      "note_sha256": "fb9319a534ba50ce9126072543962c21cc65ca0cf56ed07aa5c8b2647ed8bb1e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Bagehot Lender-of-Last-Resort Rule with the book's own minimum properties: The Bagehot lender-of-last-resort rule, set out in Lombard Street (1873), holds that during a banking panic the Bank of England as holder of the nation's gold reserve has a duty to lend copiously to arrest the collapse of trust. Bagehot added three stringent conditions: lend only for a…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: By committing to lend freely against good security at a high rate, the central bank ends the panic by removing the survival constraint that was forcing fire-sales, while the penal rate ensures that only the genuinely illiquid (not the insolvent) borrow and that the public purse is paid for the…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Lombard Street's free lending at a high rate (Chapter 5, on the bagehot rule); Bernanke's Bagehot after 1929 and 2008 (Chapter 6, on bernanke and bagehot)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Credit Cycle and Interest as the Price of Risk; specifically, The credit cycle is the full recurring pattern; the rule is the specific remedy for its crisis stage, not a description of the cycle as a whole."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Bagehot Lender-of-Last-Resort Rule is the remedy analyzed in The Bagehot Lender-of-Last-Resort Rule Requires a Penal Rate, and its modern neglect is the institutional failure Below-Natural Rates Misprice Financial Risk exposes when emergency lending becomes permanent."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "credit-cycle",
+      "name": "The Credit Cycle",
+      "path": "concepts/The Credit Cycle.md",
+      "note_sha256": "af07bd18ddc23874ca219d82f9de6f16e28bbc2f8b1a909be86a80c8fd2ed48a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Credit Cycle with the book's own minimum properties: The credit cycle is the self-reinforcing fluctuation between easy and tight credit first formalized by Lord Overstone, whose 1837 sequence ran from quiescence through improvement, growing confidence, prosperity, excitement, overtrading, convulsion, pressure, stagnation, and distress, and…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: When loanable capital is abundant and trust high, bankers accommodate daring merchants and rates fall; the resulting speculative excesses culminate in a panic during which trust evaporates, rates soar, and the Bank of England must lend freely; after the panic, idle capital and accumulated savings…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Overstone's revolving cycle and Bagehot's cause (Chapter 5, on the trade cycle)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Financial Cycle and the Debt Trap and The Bagehot Lender-of-Last-Resort Rule; specifically, The financial cycle is the longer, debt-driven boom-bust the BIS identifies across decades; the credit cycle is the higher-frequency pattern within which the longer cycle plays out."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Credit Cycle is the historical pattern that Cheap Money Drives Speculative Manias generalizes and that The Bagehot Lender-of-Last-Resort Rule Requires a Penal Rate addresses at its crisis phase, with Bagehot's observation that the cycle's low-rate phase drives folly being the book's recurrent warning."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financial-cycle-and-the-debt-trap",
+      "name": "The Financial Cycle and the Debt Trap",
+      "path": "concepts/The Financial Cycle and the Debt Trap.md",
+      "note_sha256": "5681fbacd2a1fbf5d384a7fd3db2fac32fde18fdce8c18e1972760baac325fcf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Financial Cycle and the Debt Trap with the book's own minimum properties: The financial cycle, as developed by the BIS's Claudio Borio, is the long, debt-driven boom-bust traced by credit growth and real-estate prices rather than consumer inflation. The debt trap is its policy consequence: because the debt-service ratio stays roughly constant, a rising debt…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: When rates are held below the natural level, credit and property prices swell across a multi-year cycle; after the bust, the residue of bad and unproductive debt drags down potential growth and banks' net interest margins, so central banks cut rates further, which the BIS summarizes as too-low…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Summers' second thoughts on the monetary disease (Chapter 8, on the monetary disease); Borio's debt-trap diagnosis (Chapter 9, on the financial cycle and debt trap); Zombies and evergreening after 2008 (Chapter 10, on the living dead); Reach for yield along every risk dimension (Chapter 15, on risk mispricing); The reversal…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Credit Cycle and Compound Interest and the Debt Burden; specifically, The credit cycle is the shorter, recurrent pattern observed since the eighteenth century; the financial cycle is the lower-frequency, debt-accumulating super-cycle built from successive credit cycles."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Financial Cycle and the Debt Trap is the BIS lens behind Low Rates Beget a Debt Trap That Makes Normalization Impossible and the mechanism Secular Stagnation Is Better Understood as a Monetary Disease invokes to argue that the stagnation is self-inflicted by the easy money meant to cure it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "natural-rate-of-interest",
+      "name": "The Natural Rate of Interest",
+      "path": "concepts/The Natural Rate of Interest.md",
+      "note_sha256": "c0ba7b34d7298ffef6cfccae752e08dca23132500068484f918fcf5e51b1996a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Natural Rate of Interest with the book's own minimum properties: The natural rate of interest is the theoretical rate at which the supply of savings and the demand for capital clear, so that the economy hums along at its potential with neither inflation nor deflation. It cannot be observed directly; Wicksell described it as the rate that would hold in…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: If the money rate is pushed below the natural rate, credit expands faster than real saving supports, malinvestment and asset bubbles form, and the gap opens a cumulative divergence; the trend growth rate serves as a rough proxy, so a rate held persistently below nominal GDP growth signals that…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including The natural rate and the trend growth proxy (Introduction, on introduction: the complexity of interest); Locke's and Wicksell's natural rate (Chapter 3, on the natural rate); Law's dispute with the natural rate (Chapter 4, on law and the money rate); The 1920s gap between money rate and growth (Chapter 6, on the natural rate…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Time Value of Money and Price Stability as a Policy Guide; specifically, The time value is the universal principle that present goods beat future goods; the natural rate is the specific equilibrium price, not the reason interest exists."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Natural Rate of Interest is the analytical core of The Wicksellian Natural-Rate Gap Is the Book's Analytical Core and the benchmark that Forcing Interest Below Its Natural Level Is Harmful warns against suppressing, with Discounting at Near-Zero Inflates the Everything Bubble tracing the asset consequences when…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "productivity-of-capital",
+      "name": "The Productivity of Capital",
+      "path": "concepts/The Productivity of Capital.md",
+      "note_sha256": "908946b447654bb743ee68d0b49f09ea1e6ef2d7209ce59b89c4e51f48334763",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Productivity of Capital with the book's own minimum properties: The productivity of capital is the surplus that employed capital generates, whether the harvest from sown seed, the output of a factory, or the economy-wide return on installed plant. It is one of the two great sources of interest (alongside time preference), since no one would lend for…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: Where capital is productive, the return on its employment sets a floor under what lenders can demand; Turgot noted that money and a piece of land producing the same revenue are equivalents, and Böhm-Bawerk argued that the level of interest governs how much capital is tied up in production and thus…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Interest directs the allocation of capital (Introduction, on introduction: the complexity of interest); Babylonian barley loans and the seedcorn surplus (Chapter 1, on the necessity of interest); Turgot's land-and-capital equivalence (Chapter 2, on interest governing the world); Financialization diverting capital from…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Time Value of Money and Creative Destruction and the Interest Hurdle; specifically, The time value is the broader impatience-based differential that applies even to unproductive consumption loans; productivity is one component of the time value, not its whole."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Productivity of Capital grounds Interest Originated with Productive Loans in the Ancient Near East and underwrites the claim of Interest Performs Several Indispensable Functions in a Capitalist Economy that rationing capital toward its most productive use is one of interest's indispensable functions."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "savings-function-and-the-wage-of-abstinence",
+      "name": "The Savings Function and the Wage of Abstinence",
+      "path": "concepts/The Savings Function and the Wage of Abstinence.md",
+      "note_sha256": "62062afabe2729fc7cd78fccd2780725fce551ba1450f2f611aa369c20ae932a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Savings Function and the Wage of Abstinence with the book's own minimum properties: The savings function is the role interest plays in inducing people to forgo present consumption, what Nassau Senior called the wage of abstinence and Mill refined as the marginal pain of deferring satisfaction. Interest is the toll on the intertemporal bridge: the fee paid to savers for…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: When the market rate exceeds an individual's time preference, saving is rewarded and resources move to the future; when the rate is suppressed below society's crystallized impatience, saving loses its reward, households borrow to consume, and the accumulated nest egg needed for retirement no…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Turgot's ajournement and the reward for waiting (Chapter 2, on interest governing the world); The pensions crisis from suppressed saving returns (Chapter 13, on pension woes)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Time Value of Money and Compound Interest and the Debt Burden; specifically, The time value is the universal differential between present and future; the wage of abstinence is the moral and behavioral justification for paying interest to savers, a particular facet of the broader principle."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Savings Function and the Wage of Abstinence grounds Ultra-Low Rates Trigger a Savings and Pensions Crisis, one of the intertemporal harms catalogued in Ultra-Low Rates Reshape the Real Economy for the Worse."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "time-value-of-money",
+      "name": "The Time Value of Money",
+      "path": "concepts/The Time Value of Money.md",
+      "note_sha256": "1c5871f18d51c29dc0143ff7f0d9eafcd78a5ad03d97d381da33cdb02d6ed7ba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines The Time Value of Money with the book's own minimum properties: The time value of money is the principle that a sum available now is worth more than the same nominal sum available in the future, because resources in hand can be productively employed and because humans are naturally impatient. The rate of interest is the market price that equates the…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: Interest discounts future cash flows back to the present: a future value $FV$ received after $t$ periods is worth $PV = FV / (1+r)^{t}$ today, and under continuous compounding the relation becomes $PV = FV \\\\cdot e^{-rt}$. By varying $r$, the discount rate sets the present price of every…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Bastiat against Proudhon on the value of time (Introduction, on introduction: the anarchist and the capitalist); Interest as the soul of credit in Babylon (Chapter 1, on the necessity of interest); Turgot's bird in the hand and Wilson's price of time (Chapter 2, on the time value of money); Locke and the natural value of money…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Natural Rate of Interest and The Productivity of Capital; specifically, The natural rate is the specific economy-wide return on capital that a free market rate should track; the time value is the broader principle that a present dollar beats a future dollar, not the level the rate should settle at."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: The Time Value of Money is the organizing concept of the whole book and of Interest Is the Price of Time and the Indispensable Anchor of Capitalism; it grounds Interest Performs Several Indispensable Functions in a Capitalist Economy and is the lens through which Discounting at Near-Zero Inflates the Everything…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "usury-prohibitions-and-their-evasion",
+      "name": "Usury Prohibitions and Their Evasion",
+      "path": "concepts/Usury Prohibitions and Their Evasion.md",
+      "note_sha256": "e3d2300b91ee56ea88feb13c2523e52a242f242f94d697e62be36a3783d416a9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Usury Prohibitions and Their Evasion with the book's own minimum properties: Usury prohibitions are the legal, religious, and philosophical bans on charging for the use of money, rooted in Aristotle's claim that money is barren and the Scholastic doctrine that selling time, which belongs to God, is theft. Their history is the record of how such bans are…"
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the mechanism used in Chancellor's model: Whenever a cap or ban is imposed, lenders disguise interest in the structure of the loan: Babylonian lenders concealed the true rate in unspecified terms; medieval bankers hid it in foreign-exchange transactions called dry exchange; the rentes of the Hôtel de Ville bore interest in name only; and…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in source-specific cases including Proudhon's ancient invective revived (Introduction, on introduction: the anarchist and the capitalist); Hammurabi's regulation of interest (Chapter 1, on hammurabi's code); The Scholastic attack and the secularization of time (Chapter 2, on the scholastic attack on usury); Bagehot on the imperfection of the idea of interest…."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates it from The Time Value of Money and Interest as the Price of Risk; specifically, The time value is the underlying economic fact the prohibitions try and fail to abolish; the prohibitions are the (futile) institutional response, not the principle itself."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the book's argument: Usury Prohibitions and Their Evasion is the historical foundation of Usury Prohibitions Have Repeatedly Failed to Suppress Interest and the deep background to Capitalism Was Born from the Secular Acceptance That Time Has Value, showing why the modern suppression of interest is only the latest chapter in an ancient,…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N37",
+      "name": "A Digital Gold Standard Could Restore a True Rate",
+      "path": "threads/A Digital Gold Standard Could Restore a True Rate.md",
+      "note_sha256": "d740da415c9fabaf21bc3e7de529d3b9e300979525d1f2e594d12c7441e0315f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: A central-bank digital currency backed by government bonds and issued at a rate limited to the economy's trend growth could function as a digital Gold Standard, denying central bankers the active monetary policy that detaches the money rate from the natural rate and letting the rate of interest find its natural level under the…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Hayek's denationalization of money; implication — Growth-limited issuance restores the natural rate."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The digital gold standard proposal (Postscript, on the world turned upside down)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The proposal is offered as one possible remedy rather than a certainty; the same CBDC technology could also extend central-bank surveillance if mis-designed, which is why the asset-backing and the growth-limited issuance are the load-bearing constraints."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The remedy the book proposes is to remove the discretion that produced the disease, restoring the price mechanism rather than refining the planning, which closes the book's argument that the cure for suppressed interest is the return of interest."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: application → Suppressing Interest Opens a New Road to Serfdom: The parent draws the danger this child proposes the corresponding remedy for."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N15",
+      "name": "Bagehot Showed That Investors Cannot Stand Two Per Cent",
+      "path": "threads/Bagehot Showed That Investors Cannot Stand Two Per Cent.md",
+      "note_sha256": "937615363f3c53ca4611ad3e599a282a9264f0adc1b33a33b4cb7c8303693286",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Bagehot's rule that 'John Bull can stand many things but he cannot stand two per cent' captures the general mechanism: when the return on safe investments collapses, savers reach for yield in speculative ventures, and every great mania from the tulips to the railways formed under exactly that condition."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Habituated returns drive the search for yield; evidence — Every mania formed at a low-rate nadir."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Overend Gurney and the 1862 two-per-cent mania (Chapter 5, on Overend Gurney)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Modern research places the threshold near three per cent rather than Bagehot's two, but the mechanism is the same; the exact figure is less important than the nonlinearity of risk-taking at very low yields."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Bagehot's insight makes the central bank the author of the manias it later has to rescue, since holding the rate at or below the threshold for any extended period mechanically produces the speculative excess the cleanup must then address."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Cheap Money Drives Speculative Manias: The parent identifies the recurring mechanism this child generalizes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N26",
+      "name": "Below-Natural Rates Misprice Financial Risk",
+      "path": "threads/Below-Natural Rates Misprice Financial Risk.md",
+      "note_sha256": "2ab08f43618f73c2ba278c7c1f93ec6263dc85f71a66799192a0907a9db67d45",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Because interest is Galiani's 'price of anxiety', an insurance premium for bearing risk, ultra-low rates are underpriced insurance that drives carry trades, shadow banking, collapsed underwriting standards, illiquidity, and the explicit selling of volatility that makes the financial system fragile."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Carry trades and the narrowed spread; implication — Beer goggles and the volatility sellers."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Junk bonds, leveraged loans, and the vol crash (Chapter 15, on junk bonds and leveraged loans)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Some post-crisis regulation was warranted; the claim is that regulation cannot substitute for correct interest-rate signals and is systematically undone when the price of leverage is artificially low."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Mispriced risk is the mechanism that converts a long period of calm into the pre-condition for a violent crisis, which is why the book treats the price of anxiety as one of the load-bearing functions of interest that suppression removes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the harms this child names the risk-pricing version of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N11",
+      "name": "Capitalism Was Born from the Secular Acceptance That Time Has Value",
+      "path": "threads/Capitalism Was Born from the Secular Acceptance That Time Has Value.md",
+      "note_sha256": "fdd264b2e53d63ce0f14a2d134f616d1c54b7177c59c1437217c21cb3825e700",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The shift from the medieval view that time belongs to God and cannot be sold to the Renaissance and Enlightenment recognition that time is an individual possession whose use commands a price was the cultural shift that birthed capitalism, since without interest there can be no capital and without capital no capitalism."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Interest as the stake in the borrower's success; mechanism — Capital is future income discounted to present value."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Le Goff's merchants of the future (Chapter 2, on interest governing the world)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Dating Wilson's definition as old-fashioned is a historical nuance, but it does not limit the stronger causal claim that secular acceptance of priced time birthed capitalism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If capitalism was born from the acceptance that time has value, then the renewed suppression of interest is also a retreat from the cultural foundation of capitalism, not merely a technical adjustment to the rate."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Usury Prohibitions Have Repeatedly Failed to Suppress Interest: This child describes the resolution of the prohibition the parent analyzes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N04",
+      "name": "Cheap Money Drives Speculative Manias",
+      "path": "threads/Cheap Money Drives Speculative Manias.md",
+      "note_sha256": "68c49930e39ad18e4b2829c245cbc8d54537ddb4e6e4ef7c32ae8c8536fe784c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Periods of abnormally low interest rates reliably drive investors to reach for yield in speculative ventures, from the Dutch tulip mania and Law's Mississippi System through the 1825, 1873 and 1929 crises to the post-2008 Everything Bubble."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — Law's Mississippi as the first easy-money experiment; mechanism — Bagehot's two per cent and the reach for yield; implication — The form of mania varies but the trigger is constant."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The 1825 crisis and the Latin American bonds (Chapter 5, on the 1825 crisis)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The particular form of mania differs by era (tulips, canals, railways, stocks, cryptos), but the trigger of reaching for yield when safe returns collapse is constant; modern research places the threshold near three per cent rather than Bagehot's two, but the mechanism is the same."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If manias track the discount rate, then the central bank that holds rates near zero for years is the proximate cause of the resulting bubbles, not an innocent bystander, and the cleanup cannot be separated from the original stimulus."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: evidence → John Law Ran the First Great Easy-Money Experiment: This child provides the foundational historical case.; evidence → Bagehot Showed That Investors Cannot Stand Two Per Cent: This child generalizes the mechanism.; elaboration → The Bagehot Lender-of-Last-Resort Rule Requires a Penal Rate: This child states the classical crisis remedy the manias…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N21",
+      "name": "Cheap Money Produces Zombies and Suppresses Productivity",
+      "path": "threads/Cheap Money Produces Zombies and Suppresses Productivity.md",
+      "note_sha256": "498804579ad1915906cbc2c406aa1d7f31969b88b3368c8fbf59cf46e9af7889",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: By removing the interest hurdle that drives Schumpeterian creative destruction, ultra-low rates keep loss-making zombie firms alive, crowd out efficient competitors, suppress business formation and job mobility, and thereby drag down the economy-wide rate of productivity growth."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The body supplies the required two-move zombie-to-misallocation chain, but the second move's visible label contains the malformed mixed-language phrase “missed清理”."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The European zombie plague and the productivity shortfall (Chapter 10, on a new plague of zombies)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The Great Depression itself was a productivity boom (Field's claim that the 1930s were the most technologically progressive decade), so downturns can be curative; Mellon's liquidationism is the historical reference, not a recommended crisis policy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If cheap money produces zombies and suppresses productivity, then the productivity slowdown is a policy artifact rather than a technological destiny, and no quantity of easy money can cure what easy money caused."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the harms this child names the supply-side version of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N32",
+      "name": "Covid Confirmed the Easy-Money Diagnosis under Extreme Conditions",
+      "path": "threads/Covid Confirmed the Easy-Money Diagnosis under Extreme Conditions.md",
+      "note_sha256": "9501b3d82feda07649751565605ec8e4b837022f91bf6122cbd015dd38010634",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The Covid crash exposed the pre-existing conditions of the yield-chase, the central-bank response doubled balance sheets and financed the Great Lockdown, and the resulting Everything Bubble of meme stocks, NFTs, and crypto confirmed the easy-money diagnosis under the most extreme conditions imaginable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The pre-existing conditions exposed by the crash; implication — The doubled balance sheet and the meme-stock bubble."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Robinhood, WallStreetBets, and the mooner (Postscript, on the everything bubble revisited)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Uncertainty about later inflation and a digital-gold remedy does not bound the note's core claim that Covid confirmed the easy-money diagnosis."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Covid confirmed rather than refuted the diagnosis, because the same pre-existing conditions and the same policy response produced the same bubble outcome at the extreme, which is why the book treats the pandemic as a stress test the easy-money regime failed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: evidence → Suppressing Interest Opens a New Road to Serfdom: The parent draws the danger this child tests under extreme conditions."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N23",
+      "name": "Discounting at Near-Zero Inflates the Everything Bubble",
+      "path": "threads/Discounting at Near-Zero Inflates the Everything Bubble.md",
+      "note_sha256": "07f823ffec0bada433671401ca554ffe74b260fe71990f9ac77bd78a5aa14bea",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Because the present value of any future cash flow rises as the discount rate falls, near-zero and negative rates inflated simultaneous bubbles in stocks, bonds, real estate, cryptos, art, and unicorns, the wealth illusion of the post-2008 era whose unwinding threatens the entire financial system."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The present-value relation across every asset; implication — The wealth illusion and the paper-wealth surge."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The only rendered concrete anchor is the Truman Show allegory. It illustrates staged unreality but does not evidence the claimed simultaneous stock, bond, property, crypto, art, and unicorn bubbles."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Some of the wealth bubble reflects genuine asset accumulation; the claim is that the marginal surge above historic norms is discount-rate-driven and fragile, not that all financial wealth is illusory."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The Everything Bubble is the valuation consequence of suppressing the natural rate, and its unwinding is the mechanism by which the policy's hidden damage becomes visible, which is why the book treats the bubble as the diagnostic center of the post-2008 era."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the harms this child names the valuation version of.; elaboration → The Bond Market Became the Biggest Bubble of All: This grandchild specifies the asset class within the Everything Bubble."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N36",
+      "name": "Evergrande and the Chinese Property Bubble Show the Endgame",
+      "path": "threads/Evergrande and the Chinese Property Bubble Show the Endgame.md",
+      "note_sha256": "93342f4ef2e291e7d22fe9b4df833361c56f09af6e98314329536e2d093a296b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The Evergrande-era collapse of the Chinese property bubble, after Xi's 'three red lines' attempted to curb leverage on a housing stock worth four times GDP, shows the endgame of financial repression: the imbalances built up over decades of suppressed interest can no longer be sustained and the bill falls due."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the leaf role through 2 ordered moves: premise — The three red lines and the leverage curb; implication — The endgame of repression."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Evergrande's default and the four-times-GDP housing stock (Postscript, on the world turned upside down)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The full consequences of the Chinese property collapse were still unfolding as the book went to press; the claim is that it confirms the financial-repression diagnosis rather than that its full course is known."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Evergrande confirms that repression's costs become due eventually, which is why the book treats the Chinese endgame as a preview of the West's own trajectory under its post-2008 financial repression."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Financial Repression Imposes Large Costs, as China Shows: The parent analyzes the repression this grandchild marks the climax of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N28",
+      "name": "Financial Repression Imposes Large Costs, as China Shows",
+      "path": "threads/Financial Repression Imposes Large Costs, as China Shows.md",
+      "note_sha256": "fe43f664712602315372e3ddb33effb4b9665a240707d59b543bdcaba4ece7de",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: China's combination of capital controls, deposit rates set below growth and inflation, state allocation of cheap credit, and a dollar peg that imports Fed easing transferred several percentage points of GDP annually from households to state enterprises and fueled the greatest property bubble in history."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The mechanics of Chinese repression; implication — Repression produced the late-stage imbalances."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: McKinnon's late verdict on China (Chapter 18, on the reform era)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: China's financial repression coincided with the fastest sustained growth in history; the claim is that the repression produced the late-stage imbalances and the bubble endgame, not that it failed at every stage of catch-up development."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: China's case shows both the mechanics and the costs of financial repression at scale, and it previews the endgame the book argues the West's own post-2008 repression is approaching, which is why it anchors the chapter on repression's largest contemporary instance."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → The Dollar Standard Exports America's Easy Money to the World: The parent extends the diagnosis this child presents the largest instance of.; elaboration → Evergrande and the Chinese Property Bubble Show the Endgame: This grandchild marks the climax of the repression this child analyzes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N29",
+      "name": "Financial Repression Returned to the West after 2008",
+      "path": "threads/Financial Repression Returned to the West after 2008.md",
+      "note_sha256": "fa82e2329d6bdfd00d6e5418efea7bbff8503ee70ba92fa425b6ba76fe5ce8bd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Just as after 1945, the post-2008 regime of negative real rates, forced holdings of government bonds, creeping central-bank direction of credit, and the prospect of cashless-society proposals constitutes a return of financial repression to the West."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Negative real rates erode public debt; implication — Creeping credit direction and the trapped saver."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The post-war template and the modern repeat (Conclusion, on the new road to serfdom)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The post-1945 repression did not produce serfdom but Les Trente Glorieuses; the difference, Chancellor argues, is that the modern version lacks that era's high savings, light debt, and absence of financial engineering."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Recognizing the return of repression reframes the post-2008 regime not as emergency stimulus but as a planned transfer from savers to the state, which is why the book ties it to the broader road-to-serfdom diagnosis."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Suppressing Interest Opens a New Road to Serfdom: The parent draws the political-economy conclusion this child identifies the institutional regime of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N03",
+      "name": "Forcing Interest Below Its Natural Level Is Harmful",
+      "path": "threads/Forcing Interest Below Its Natural Level Is Harmful.md",
+      "note_sha256": "5d1b2e6f1194037f8f8fe3a881df32e1d026bde2238a6147cb8ef850c154c395",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: When the authorities push the money rate of interest below the natural rate set by the supply of savings and the return on capital, the predictable harms include redistribution to financiers, hoarding, deflation, asset inflation, excess borrowing, capital flight, and the failure to revive a moribund economy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — Locke's nine harms of suppressing the rate; mechanism — Child's vicious cycle and Locke's vindication; evidence — Thornton and the below-natural rate before 1810."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Locke's 1691 Considerations against Child (Chapter 3, on Locke's Considerations)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The natural rate is unobservable, a pure abstraction; the book treats trend nominal GDP growth as a reasonable proxy while insisting its absence can be diagnosed even when its exact level cannot."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Recognizing that suppression is harmful reframes the whole post-2008 regime: each unconventional policy must be weighed against Locke's nine harms, not judged by whether it met an inflation target or lifted asset prices."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: evidence → Locke First Mapped the Harms of Suppressing the Natural Rate: This child supplies the earliest systematic statement of the harm.; elaboration → The Wicksellian Natural-Rate Gap Is the Book's Analytical Core: This child formalizes the mechanism behind the harm."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N31",
+      "name": "Iceland Shows an Alternative to Suppressing Rates",
+      "path": "threads/Iceland Shows an Alternative to Suppressing Rates.md",
+      "note_sha256": "19ea5c7570e8c6be2eb79bf22c854b0cb04a4625ae0bb6448672130d8cb18fab",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Iceland's recovery from 2008, in which the banks were allowed to fail, foreign creditors took haircuts, debts were restructured, rates were raised, and austerity imposed, produced a stronger recovery, lower inequality, and a restored financial system than the West's suppression regime, proving the policy of no alternative wrong."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Banks failed and debts were written down; implication — A stronger recovery and lower inequality."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Iceland's savings geyser and the failed banks (Conclusion, on the Icelandic counterfactual)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Iceland is small and benefited from a massive devaluation unavailable to larger economies; the claim is that the episode refutes the 'no alternative' assertion, not that every detail transfers."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Iceland proves the policy of no alternative was a choice rather than a necessity, and that the Hayekian liquidation the West rejected produces better outcomes than the suppression it chose, which is why the book closes with the counterfactual rather than with another policy proposal."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: counterpoint → Suppressing Interest Opens a New Road to Serfdom: The parent draws the danger this child provides the counterfactual that proves."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N19",
+      "name": "Inflation Targeting Is Goodhart's Law in Action",
+      "path": "threads/Inflation Targeting Is Goodhart's Law in Action.md",
+      "note_sha256": "a4c6cff81781de41d5d8c862134aae5633619e0881122440255d8776569afefa",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The universal adoption of a 2 per cent inflation target after the 2000s is Goodhart's Law in institutional form: the target gets gamed, the unmeasured (credit growth, asset prices, underwriting) is neglected, and the index ceases to measure what it was chosen for."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Goodhart's Law and the gamed target; implication — The 2 per cent target lacks theoretical justification."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Greenspan's Great Moderation and the ignored imbalances (Chapter 7, on the battle against inflation)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "The section only adds Volcker's and Leijonhufvud's objections to the 2 percent target; it reinforces the thesis instead of stating a real boundary or counterpressure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Inflation targeting institutionalizes the very blindness the 1920s and Japan had already exposed, which is why replacing the target with a financial-cycle framework that watches credit and asset prices is the book's implicit prescription."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Price Stability Is an Unreliable Guide for Monetary Policy: The parent removes the rival criterion this child identifies the contemporary institutional form of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N00",
+      "name": "Interest Is the Price of Time and the Indispensable Anchor of Capitalism",
+      "path": "threads/Interest Is the Price of Time and the Indispensable Anchor of Capitalism.md",
+      "note_sha256": "17ec4c7390becad058fafbb05abc99be1bff5b403ffb1e28d7a30043b5d7c0e2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Interest is the universal price of time, required to ration scarce capital, value long-lived assets, reward saving, price risk, regulate international capital flows, and discipline financial behavior, so that capitalism cannot function properly when the rate of interest is suppressed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the root role through 4 ordered moves: premise — Every loan shifts command over scarce resources across time; mechanism — Interest performs several distinct necessary functions; evidence — Five millennia confirm interest cannot be abolished; implication — Suppressing the universal price is central planning."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Bastiat against Proudhon (Introduction, on the anarchist and the capitalist); Babylon's necessity and the conclusion's warning (Chapter 1, on the necessity of interest)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Chancellor takes a catholic position: real factors influence rates, but under fiat money the central bank has a huge influence on market rates, and most theories of interest contain a kernel of truth; it is acceptable to speak of 'the rate of interest' as shorthand for the entire spectrum of rates just as one speaks of the…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If interest is indispensable and its suppression is a form of central planning, then the post-2008 regime of zero and negative rates must be judged not merely as a technical stimulus but as a cumulative deformation of the price mechanism whose productivity, bubble, savings, inequality, and fragility consequences the rest of…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: elaboration → Interest Performs Several Indispensable Functions in a Capitalist Economy: This major thread enumerates the functions whose joint necessity grounds the root claim.; application → Forcing Interest Below Its Natural Level Is Harmful: This major thread states the central analytical warning that organizes the diagnosis.; application → Suppressing…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N09",
+      "name": "Interest Originated with Productive Loans in the Ancient Near East",
+      "path": "threads/Interest Originated with Productive Loans in the Ancient Near East.md",
+      "note_sha256": "5512f57172f64441bf28a9a29ee5a585709d8d7374062579263b4761f803c296",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Interest first appeared in Mesopotamia as a charge for loans of seed and livestock whose natural fecundity generated a surplus, and it has persisted for five millennia because resources are scarce, lending is risky, production takes time, and humans are impatient."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The linguistic fingerprint of productive loans; implication — Five millennia confirm interest's indispensability."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Babylonian loan tablets and the priestesses of Sippar (Chapter 1, on Babylonian mash)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Ancient rates were influenced partly by custom and the monetary regime, not solely by supply and demand; the historical record provides no strong support for any single modern theory of how the rate is formed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If interest originated with productive loans and has persisted for five millennia, then the modern attempt to suppress it is the anomaly, not interest itself, and its abolition would remove the mechanism by which scarce capital has always been rationed."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent prerequisite is explained, but the reasoning assigns Compound Interest and the Debt Burden to the five-millennia persistence of interest, which that concept does not decode."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N01",
+      "name": "Interest Performs Several Indispensable Functions in a Capitalist Economy",
+      "path": "threads/Interest Performs Several Indispensable Functions in a Capitalist Economy.md",
+      "note_sha256": "b61a56c9265431cdb77961f2af2bfa171e2fbd54f2bc58050440cd5f736c46bc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Interest is not merely a lever for controlling consumer prices but performs several distinct and necessary functions in a capitalist economy, and suppressing it removes each of them in turn."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — Inflation control is only one and possibly the least function; mechanism — The functions are distinct and individually necessary; implication — Suppression removes each function in turn."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Bastiat's list of capital's services (Introduction, on the anarchist and the capitalist)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The book does not deny the inflation-control function but insists it is overprivileged; influencing the level of inflation is just one of several functions of interest, and possibly the least important."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Policymakers who judge interest solely by whether consumer prices are stable miss the erosion of every other function, which is why the post-2008 regime produced stagnation, bubbles, and fragility even while meeting its inflation targets."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: evidence → Interest Originated with Productive Loans in the Ancient Near East: This child gives the historical foundation for the allocation function.; evidence → Time Itself Has Economic Value: This child names the most fundamental function the major thread enumerates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N18",
+      "name": "Japan's Bubble Showed That Stable Prices Do Not Guarantee Stability",
+      "path": "threads/Japan's Bubble Showed That Stable Prices Do Not Guarantee Stability.md",
+      "note_sha256": "7050b2653eeba7d554a0e66231bf35118f2e0754ae59e871df4229450392c338",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Japan's Bubble Economy of the late 1980s formed while consumer prices were quiescent and the Bank of Japan held its discount rate at 2.5 per cent well below nominal GDP growth, proving the Bank's own subsequent admission that stable prices distracted it from the credit growth that amplified the bubble."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The Louvre Accord and the 2.5 per cent rate; implication — The Bank of Japan's own mea culpa."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The imperial palace worth California (Chapter 7, on monetary stability in Japan)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Japan's post-1990 deflation was mild and the money supply kept growing, so monetarists prefer to emphasize the US 1930s deflation rather than Japan when arguing that stable prices produce stable financial conditions."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Japan's experience should have permanently discredited the price-stability dogma; instead it was explained away, which is why the same error was repeated under Greenspan and Bernanke in the 2000s with the same result."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Price Stability Is an Unreliable Guide for Monetary Policy: The parent removes the rival criterion this child provides the modern confirmation of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N14",
+      "name": "John Law Ran the First Great Easy-Money Experiment",
+      "path": "threads/John Law Ran the First Great Easy-Money Experiment.md",
+      "note_sha256": "90bcd05c40d6ad13569a3a8e579fb1f79adba039f4b58f3cad14661854d1ad1e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Law's Mississippi System, in which a central bank printed money to push French rates to 2 per cent and inflated the share price to fifty times earnings, was the first great experiment in easy money and the prototype for the policies of modern central bankers, ending in the inevitable collapse Cantillon predicted."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Law's monetary theory and the managed currency; evidence — The 2 per cent rate and the fifty-times-earnings bubble."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Cantillon's warning of no painless exit (Chapter 4, on apogee and collapse)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Some modern economists deny a bubble and read Law's System as rational debt-equity conversion, but the lacklustre half-percent annual growth of Mississippi trade profits afterward discredits the rational-bubble defense."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Law's experiment set the template that the book traces through every subsequent mania: print money, suppress the rate, inflate the asset, and discover too late that there is no exit, which is why Murphy called Bernanke, Yellen, and Draghi Law's banking successors."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Cheap Money Drives Speculative Manias: The parent identifies the recurring mechanism this child provides the foundational case for."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N12",
+      "name": "Locke First Mapped the Harms of Suppressing the Natural Rate",
+      "path": "threads/Locke First Mapped the Harms of Suppressing the Natural Rate.md",
+      "note_sha256": "f21702815cba2082445d2dab019dcd4b6069da1826824c5ec7edd30d31716e5f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: In his 1691 reply to Child, Locke gave the first systematic account of the harms of forcing interest below its natural level, listing redistribution from widows and orphans to financiers, hoarding, deflation, asset inflation, excess borrowing, capital flight, and the failure to revive a moribund economy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The natural value of money cannot be lowered by law; implication — The nine harms vindicated by the post-2008 record."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Child's self-interest versus Locke's analysis (Chapter 3, on Child's play)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Locke was wrong that money's value derives only from precious metals, but his list of low-rate harms is empirically sound and was vindicated by the post-2008 record."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Locke's analysis gives the book its analytical template: every modern critique of ultra-low rates can be read as a restatement of one of his nine harms, which is why the book returns to him as the first and still the clearest diagnostician of suppressed interest."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Forcing Interest Below Its Natural Level Is Harmful: The parent states the central warning this child supplies the earliest systematic statement of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N33",
+      "name": "Low Rates Beget a Debt Trap That Makes Normalization Impossible",
+      "path": "threads/Low Rates Beget a Debt Trap That Makes Normalization Impossible.md",
+      "note_sha256": "8d25e601e502949268fb02c4c94aa89c4d1ec9244af0a6a4e48cff32e76b6b32",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Borio's debt-trap mechanism, in which the debt-service ratio stays roughly constant so a rising debt stock requires ever-lower rates to service, makes monetary policy path-dependent: once rates have been held too low for too long, the accumulated debt, zombie reliance, and bank profitability make normalization impossible…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The constant debt-service ratio; implication — The reversal rate and the impossibility of exit."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Borio's path-dependence and no exit from here (Chapter 9, on the financial cycle)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The debt trap is not inevitable at every level of debt; it binds once the stock of debt (much of it poorly invested) is large enough that its service cannot be sustained at a normalized rate."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The debt trap explains why every attempt to normalize after 2008 was abandoned at the first market squall, and why the book treats the policy as a one-way ratchet that can only be escaped by the kind of debt restructuring Iceland undertook rather than by another rate cut."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: qualification → Price Stability Is an Unreliable Guide for Monetary Policy: This child explains why the unreliable criterion cannot be escaped once it has been followed."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N22",
+      "name": "Low Rates Drive Financialization and the Promoter's Profit",
+      "path": "threads/Low Rates Drive Financialization and the Promoter's Profit.md",
+      "note_sha256": "63c8f427d0fee109580e325aaa5393cd704462e7278619e2ab8fc64c5d71896c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: When the cost of borrowing falls below the return on capital, financiers extract Hilferding's promoter's profit through leveraged mergers, private-equity harvests, and debt-funded share buybacks, so the cheap money meant to stimulate productive investment instead enriches promoters at the expense of the real economy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Buybacks and the leveraged buyout; implication — The finance curse and the financialized firm."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The lights go out at General Electric (Chapter 11, on the lights go out at General Electric)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Shareholder value had a reasonable case against 1980s conglomerates, but after thirty years it had become cover for financial engineering; not all mergers are value-destroying, but the post-2008 wave was disproportionately financial rather than operational."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If low rates drive financialization, then the cheap money that was meant to boost productive investment instead starved it, leaving the economy with thinner productive capacity and heavier debts than a normal rate would have produced."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the harms this child names the capital-allocation version of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N30",
+      "name": "Negative Rates Break with Five Millennia of Theory and Practice",
+      "path": "threads/Negative Rates Break with Five Millennia of Theory and Practice.md",
+      "note_sha256": "5193c3a93f4423124b801f3ff5560a9a60805af5c59dc3c9c8a16a35ab06f51f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Negative interest rates, Gesell's 'rusting money' implemented by the Riksbank, ECB, and Bank of Japan, were deemed contrary to human nature or practically impossible by Böhm-Bawerk, Cassel, Fisher, and Samuelson, and break with five millennia of theory and practice; they are a tax on capital sustained only by a deflation…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The consensus that negative rates are impossible; implication — Sustained only by abolishing cash."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Riksbank, ECB, and Bank of Japan cross the lower bound (Chapter 16, on the curse of negative rates)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Some modest negative rates may be technically feasible for banks that cannot easily store cash; the book's claim is that the policy failed its own stated purposes and produced documented harm, not that the bound is logically impassable."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If negative rates break with five millennia of theory and require the abolition of cash to sustain, then they are the extreme frontier of the road to serfdom, and their adoption marks the point at which the suppression of interest becomes openly coercive."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Suppressing Interest Opens a New Road to Serfdom: The parent draws the political-economy conclusion this child names the most extreme measure within."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N35",
+      "name": "Piketty's rg Should Be Inverted to rg",
+      "path": "threads/Piketty's rg Should Be Inverted to rg.md",
+      "note_sha256": "fbe33c414aa33c32a372c54afd70a9a15ca97da1c4dfba2ca871f6a7593d0a9a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The question and body correctly distinguish Piketty's r > g from Chancellor's r < g, but the rendered display title collapses both expressions to “rg”, making the advertised inversion illegible."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the leaf role through 2 ordered moves: premise — rg as the policy-induced gap; implication — Wealth conflated with productive capital."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The US wealth-to-income ratio under the low rate (Chapter 14, on the 1 per cent)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Piketty's data are largely accepted; the critique is of the framework and the implicit identification of wealth with productive capital, and the r<g alternative is offered as the better fit to both the 1920s and the post-1980 US experience."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Inverting the formula locates the cause of rising inequality in the policy choice to suppress the rate rather than in an autonomous structural tendency, which makes the inequality reversible by restoring the rate rather than inevitable under capitalism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Suppressing Rates Widens Inequality: The parent names the distributional harm this grandchild formalizes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N05",
+      "name": "Price Stability Is an Unreliable Guide for Monetary Policy",
+      "path": "threads/Price Stability Is an Unreliable Guide for Monetary Policy.md",
+      "note_sha256": "e5f162f2848a947d77eda6c39ed1efe82e36823834c6fe03dc28dd328dadaa78",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: A stable consumer price level is neither necessary nor sufficient for financial stability, because the great credit booms of the 1920s, 1980s-Japan and 2000s all formed while inflation was quiescent, so pursuing inflation targets blinds central bankers to the credit growth and asset bubbles that actually presage crises."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — The 1920s boom under stable prices; mechanism — Stable prices conceal below-natural rates when productivity is rising; evidence — The BIS finds credit growth and property beat the price index."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Japan's Bubble Economy under stable prices (Chapter 7, on monetary stability in Japan)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The claim is not that inflation is harmless but that its absence does not certify sound policy; Hayek and the BIS distinguish 'good' productivity deflation from 'bad' debt-deflation, and only the latter warrants concern."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If price stability is unreliable, central banks need a financial-cycle framework that watches credit growth and asset prices, not just an inflation target; without it they will continue to incubate the very crises they pride themselves on preventing."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: evidence → The 1920s Boom Was Produced by Below-Natural Rates under Price Stability: This child gives the founding episode.; evidence → Japan's Bubble Showed That Stable Prices Do Not Guarantee Stability: This child provides the modern confirmation.; evidence → Inflation Targeting Is Goodhart's Law in Action: This child identifies the contemporary…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N20",
+      "name": "Secular Stagnation Is Better Understood as a Monetary Disease",
+      "path": "threads/Secular Stagnation Is Better Understood as a Monetary Disease.md",
+      "note_sha256": "3cfc2f27b0aa2d5029067e865b7d103e398dbb51a38ab8ab281fb28f4b2f5e2b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The secular-stagnation revival (demographics, the savings glut, weak innovation) fails every empirical test, while the BIS alternative, that ultra-low rates themselves depress growth through debt, zombies, and misallocation, fits the data, so stagnation is a monetary disease rather than a real destiny."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Hansen's original forecast and its failure; mechanism — Demographics and savings glut fail the empirical tests."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Summers' 2019 reversal (Chapter 8, on the monetary disease); Borio's debt as the missing link (Chapter 9, on the financial cycle and debt trap)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Demographic and innovation factors may play some role; the book's claim is that they cannot bear the explanatory weight placed on them, not that they are irrelevant, and that the monetary channel operates alongside and amplifies them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If stagnation is a monetary disease, then the cure is not more of the easy money that caused it but the writing-down of bad debt and the restoration of a rate that clears the market, which reframes the entire policy debate."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the malaise this child reframes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N08",
+      "name": "Suppressing Interest Opens a New Road to Serfdom",
+      "path": "threads/Suppressing Interest Opens a New Road to Serfdom.md",
+      "note_sha256": "670273fcebf5d5720a7bb22c199f7cdf2b7e70612dfd21621848ec9140096412",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The suppression of the economy's universal price realizes, by incremental expediency rather than grand design, the central planning that Hayek warned produced serfdom, transferring credit allocation to unelected technocrats, inflating away the public debt at savers' expense, and pointing toward cashless-society and…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — Interest is the steering mechanism Hayek defended; implication — Each expedient step deepens the dependence; evidence — The return of the state and the politicization of credit."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The ECB's credit direction and the digital panopticon (Conclusion, on the new road to serfdom)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Hayek got his timing wrong: the post-1945 financial repression did not produce serfdom but Les Trente Glorieuses, because that era had high savings, light debt, and no financial engineering. The danger is that the conditions absent then are present now."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If suppressing interest is a form of central planning, then the remedies must restore the price mechanism rather than refine the planning, which is why the book closes by considering a digital Gold Standard and by vindicating Iceland's let-them-fail counterfactual."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: evidence → Financial Repression Returned to the West after 2008: This child identifies the institutional regime.; evidence → Negative Rates Break with Five Millennia of Theory and Practice: This child names the most extreme measure.; counterpoint → Iceland Shows an Alternative to Suppressing Rates: This child provides the counterfactual.; evidence → Covid…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N25",
+      "name": "Suppressing Rates Widens Inequality",
+      "path": "threads/Suppressing Rates Widens Inequality.md",
+      "note_sha256": "74b49409ccd61766d93b4487e7fb54ae2d563dde8417017dbbd2d468148e77d1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Because the wealthy own the assets that low rates inflate while the poor hold the deposits whose income low rates erase, and because below-natural rates subsidize leveraged financiers at the expense of savers, suppressing interest widens inequality by the very mechanism its proponents claim will narrow it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The 1 per cent own the assets that rise; implication — Leveraged financiers subsidized at savers' expense."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Bezos at the zero-rate peak and the Forgotten Man (Chapter 14, on the pitchforks are coming)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Inequality has many causes (technology, globalization, assortative mating); the book's claim is that the ultra-low-rate channel is systematically overlooked and operates alongside, not instead of, the others, and that the relationship runs in both directions (low rates beget inequality begets lower rates)."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If suppressing rates widens inequality, then the cheap money sold as a cure for the crisis actually worsened the distributional condition that drives the political backlash, which is why the book ties the inequality thread to the rise of populism and the road to serfdom."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the harms this child names the distributional version of.; elaboration → Piketty's rg Should Be Inverted to rg: This grandchild formalizes the mechanism of the widening."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N17",
+      "name": "The 1920s Boom Was Produced by Below-Natural Rates under Price Stability",
+      "path": "threads/The 1920s Boom Was Produced by Below-Natural Rates under Price Stability.md",
+      "note_sha256": "fd2e13d8e63cb9e1ffb1e336955b95bc8cee4fd41a68aa255c61e56ad7e4579b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The Fed's pursuit of price stability in the 1920s kept the discount rate well below the economy's high productivity-driven natural rate, and after the 1927 'coup de whisky' the resulting credit poured into stocks, real estate, and foreign lending, producing the boom whose collapse Hayek had predicted from the…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Stable prices with a soaring natural rate; mechanism — The credit poured into stocks, property, and foreign bonds."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The Long Island coup de whisky (Chapter 6, on un petit coup de whisky)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Real interest rates in the 1920s were not obviously low by historic standards; the disequilibrium was that they were low relative to the productivity-driven natural rate, which is why the standard price-level criterion missed it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The 1920s became the founding experiment that disproves the price-stability dogma, which is why the book treats every subsequent below-natural boom under stable prices (Japan, the 2000s) as a replay of Strong's error."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Price Stability Is an Unreliable Guide for Monetary Policy: The parent removes the rival criterion this child's founding episode discredits."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N16",
+      "name": "The Bagehot Lender-of-Last-Resort Rule Requires a Penal Rate",
+      "path": "threads/The Bagehot Lender-of-Last-Resort Rule Requires a Penal Rate.md",
+      "note_sha256": "f8606380c9d260190d1281f33f7bd9d9a9f14e2fe1f2ed95464bf467d7bb03cb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Bagehot's prescription that the central bank lend freely during a panic only against good collateral, for a short period, and at a high (penal) rate was designed to stop the cascade of nonpayment without encouraging moral hazard, but modern lenders of last resort lend at the lowest rates for years on end against the outer…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — Lend freely, against good collateral, at a high rate; implication — Modern central banks invert every condition."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Bernanke's invocation of Bagehot after 2008 (Chapter 6, on Bernanke and Bagehot)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Bagehot did not invent the lender-of-last-resort function (Baring, Thornton and Fullarton preceded him); he formalized an already established practice and added the moral-hazard safeguards modern central banks have discarded."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: By dropping Bagehot's conditions, modern central banking turns a crisis remedy into a permanent subsidy for risk-taking, which compounds the very manias the previous chapters describe and makes each subsequent bailout larger than the last."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: qualification → Cheap Money Drives Speculative Manias: This child states the classical crisis remedy the manias of the parent require."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N34",
+      "name": "The Bond Market Became the Biggest Bubble of All",
+      "path": "threads/The Bond Market Became the Biggest Bubble of All.md",
+      "note_sha256": "324d39e3bae989d639f6b27b4ab6f40e180d2a26f59ffe60dc6d3f26917b5623",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The combination of central-bank purchases, duration-chasing, and negative yields produced the largest bubble in fixed-income history, in which trillions of bonds yielded less than zero, a half-point rate rise exposed $1.6 trillion of loss, and the safe asset became the most dangerous asset."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the leaf role through 2 ordered moves: premise — Negative yields and the duration chase; implication — The safe asset becomes the most dangerous."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The $18 trillion of negative-yielding debt (Chapter 12, on the Everything Bubble)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Duration can deliver capital gains while rates keep falling, so the holders were not irrational ex ante; the claim is that the resulting configuration (negative yields, extreme duration, $1.6 trillion of loss exposure) had no historic precedent and no safe exit."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The bond bubble is the climax of the Everything Bubble because it sits beneath every other asset price, and its unwinding determines the fate of the whole post-2008 financial architecture, which is why the book treats it as the danger at the system's core."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Discounting at Near-Zero Inflates the Everything Bubble: The parent names the valuation harm this grandchild specifies the bond-market climax of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N27",
+      "name": "The Dollar Carry Trade Produces Global Booms and Busts",
+      "path": "threads/The Dollar Carry Trade Produces Global Booms and Busts.md",
+      "note_sha256": "987d8b2d250132c28798f2845bd6bd5a4f11e676f0265b1fcaa0230c90e22414",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Because the dollar funds the international carry trade, the Fed's low rates produce commodity bubbles (the Arab Spring as food riot), emerging-market credit booms (the BRICs, the Fragile Five), and knee-jerk crises whenever the Fed signals tightening, the boom-bust cycle of the developing world."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The mother of all carry trades; implication — The taper tantrum and the synchronized reversal."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The Arab Spring as food riot (Chapter 17, on the Arab Spring)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Domestic mismanagement (Turkey, Brazil's Car Wash) interacts with the global dollar cycle; the claim is that the dollar regime is the unifying amplifier without which the crises would be smaller and less synchronized."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The dollar carry trade makes the Fed the de facto central bank of the world, exporting its easy money as booms and its tightening as crises, which is why no single emerging market can normalize policy without provoking a reversal."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → The Dollar Standard Exports America's Easy Money to the World: The parent extends the diagnosis to the international system this child identifies the transmission mechanism within."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N07",
+      "name": "The Dollar Standard Exports America's Easy Money to the World",
+      "path": "threads/The Dollar Standard Exports America's Easy Money to the World.md",
+      "note_sha256": "5d96343cce9fe32bdc662d8e62ce574e737d4672fc14f29c666e318c43cf4245",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: Because the dollar is the global reserve currency and is issued without limit, the Federal Reserve's low rates are exported as a 'global monetary plague' via dollar carry trades, emerging-market credit booms, and commodity bubbles whose reversal inflicts the currency and debt crises of the developing world."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — The Dollar Standard's extreme elasticity; mechanism — China's repression imported the Fed's easing; implication — The dollar regime locks the world into the easy-money trap."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Rueff's game of marbles and the dollar's exorbitant privilege (Chapter 17, on the dollar standard)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Not every emerging-market crisis originates in US policy; domestic mismanagement interacts with the global dollar cycle. The claim is that the dollar regime is the unifying amplifier without which the crises would be smaller and less synchronized."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Because the Fed's rate is exported globally, no single country can normalize policy without provoking capital-flow reversals, which is why the dollar regime locks the whole world into the easy-money trap."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: elaboration → The Dollar Carry Trade Produces Global Booms and Busts: This child identifies the transmission mechanism.; elaboration → Financial Repression Imposes Large Costs, as China Shows: This child presents the largest contemporary instance of repression exported through the dollar regime."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N13",
+      "name": "The Wicksellian Natural-Rate Gap Is the Book's Analytical Core",
+      "path": "threads/The Wicksellian Natural-Rate Gap Is the Book's Analytical Core.md",
+      "note_sha256": "baf2d80b0067166e9a7963e80c439e44dd593e00746728bba998a0fcee066c69",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The unobservable natural rate of interest, proxied by the economy's trend nominal growth, is the benchmark against which the money rate must be judged, and a persistent gap below it signals disequilibrium that shows up not in stable prices but in credit growth, asset bubbles, and malinvestment."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 3 ordered moves: premise — Wicksell's gap and its price-level signature; mechanism — The gap's true signature is credit and asset prices; evidence — Greenspan and the below-natural gap of the 2000s."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Borio's r-star and the looking-glass world (Chapter 9, on r-star and the financial cycle)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: The natural rate cannot be observed directly; in Wicksell's description it is the rate at which capital would be lent in a world of barter. Chancellor treats trend nominal GDP growth as a reasonable proxy and the gap's effects (credit, asset prices) as its observable signature."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Once the gap is understood as the analytical core, every chapter's diagnosis follows: the harms of ultra-low rates are the symptoms of a money rate held persistently below the natural rate, and no policy that leaves the gap in place can fix them."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Forcing Interest Below Its Natural Level Is Harmful: The parent states the harm this child formalizes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N10",
+      "name": "Time Itself Has Economic Value",
+      "path": "threads/Time Itself Has Economic Value.md",
+      "note_sha256": "ecbb78da5269ec879011a7714566f3085479c9eeeecccdaabd28162f0689d677",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: From the Greek orator Antiphon and Seneca through Alberti, Turgot, and Fisher, the recognition that time is man's most precious possession and that interest is the price paid for the use of it underlies the entire theory of interest and the book's title."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The secularization of time from God to the merchant; implication — Wilson's price of time and the book's title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Franklin's time is money and the birth of capitalism (Chapter 2, on interest governing the world)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Time preference is infinitely varied (by age, exigency, national character), so the universal claim is that humans prefer present goods on average, not that every individual always does so."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: If time itself has value, then the rate of interest is the market's translation of that value into a price, and detaching the money rate from it suppresses information about society's actual time preference that no policy model can replace."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Interest Performs Several Indispensable Functions in a Capitalist Economy: This child names the most fundamental function the parent enumerates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N06",
+      "name": "Ultra-Low Rates Reshape the Real Economy for the Worse",
+      "path": "threads/Ultra-Low Rates Reshape the Real Economy for the Worse.md",
+      "note_sha256": "dda2f29ea5b65db58e32178dd5ce61a1854c1db3cbba1101add68686f95be62c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: The post-2008 regime of zero and negative rates degraded the supply side (zombification, falling productivity, financialization, bubbles), the intertemporal side (savings and pensions crises, inequality), and the risk side (mispriced credit, duration, liquidity, and volatility) of the economy simultaneously."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 6 ordered moves: premise — Secular stagnation is better read as a monetary disease; mechanism — Zombies suppress productivity by suspending creative destruction; evidence — Discounting at near zero inflates the Everything Bubble; implication — The risk side is mispriced across every dimension; evidence — The intertemporal side savings and pensions;…."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Borio's catalogue of transmission mechanisms (Chapter 9, on the financial cycle); Financialization and the promoter's profit (Chapter 11, on the financialized firm)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Each consequence has its own proposed non-monetary cause (regulation, demographics, technology); the book's claim is that the ultra-low-rate channel operates alongside and amplifies these, not that it is the sole driver of each."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The seven child threads each trace one of the consequences whose combined weight justifies treating the post-2008 regime as a deformation of the real economy rather than a benign stimulus that failed to find traction."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: elaboration → Secular Stagnation Is Better Understood as a Monetary Disease: This child reframes the headline symptom of the malaise.; elaboration → Cheap Money Produces Zombies and Suppresses Productivity: This child names the supply-side harm.; elaboration → Low Rates Drive Financialization and the Promoter's Profit: This child names the…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N24",
+      "name": "Ultra-Low Rates Trigger a Savings and Pensions Crisis",
+      "path": "threads/Ultra-Low Rates Trigger a Savings and Pensions Crisis.md",
+      "note_sha256": "419e4e3dc16ae0bce7b1b8cac219f60ec75283542b1afc3a5a64b9e4a8d4cb8f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: By collapsing the wage of abstinence, ultra-low rates discourage saving, erode deposit income, and simultaneously raise the present value of retirement liabilities, producing unaffordable pension deficits and inadequate retirement provisioning across the developed world."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the supporting role through 2 ordered moves: premise — The wage of abstinence and the intertemporal bridge; implication — Lower returns and higher liabilities simultaneously."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: Cassel's doubling times and the unattainable nest egg (Chapter 13, on a dearth of savings)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material book-specific limit: Some households may rationally save less when asset values rise; the claim is that aggregate saving has fallen below the level consistent with future income, not that every individual response is irrational, and that the wealth illusion conceals the offsetting rise in liabilities."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: The savings and pensions crisis is the intertemporal-consumption harm of ultra-low rates, and it cannot be solved by more financial repression or more asset inflation, only by a rate that rewards saving adequately."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: prerequisite → Ultra-Low Rates Reshape the Real Economy for the Worse: The parent catalogs the harms this child names the intertemporal version of."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "N02",
+      "name": "Usury Prohibitions Have Repeatedly Failed to Suppress Interest",
+      "path": "threads/Usury Prohibitions Have Repeatedly Failed to Suppress Interest.md",
+      "note_sha256": "41a80aba0a4500047a29cef17f9246712326129a382c4638cda54641293bff74",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the note's question with a source-specific claim: From Aristotle and the Scholastics through the medieval Church and modern socialists, every attempt to prohibit interest has failed, producing only evasion and the displacement of lending rather than its abolition."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Meets the major role through 3 ordered moves: premise — The Aristotelian-Scholastic critique rests on a flaw; mechanism — Evasion is as old as the ban itself; implication — The Church itself tired of enforcing the ban."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses source-bound evidence and cases: The merchant Datini and the futility of the ban (Chapter 2, on evading interest regulations)."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "The section repeats the Aristotelian critique's flaw and the claim that prohibition failed; it supplies no boundary, exception, objection, or rival mechanism for the universal historical claim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what follows for the book's diagnosis or remedy: Because prohibitions fail, the modern suppression of interest through central-bank policy cannot abolish the price of time but only distort it, redistributing credit to those with access while shutting out the poor, exactly as Bastiat predicted."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit graph roles and explanations: elaboration → Capitalism Was Born from the Secular Acceptance That Time Has Value: This child describes the resolution by which the prohibition was overcome."
+        }
+      ]
+    }
+  ]
+}

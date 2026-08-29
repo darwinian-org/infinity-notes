@@ -1,0 +1,2600 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "theory-and-reality",
+  "generated_at": "2026-08-20T21:19:28.418Z",
+  "section_records_sha256": "f0c353a3abe2e1171f84e2a358227e6d77f2c777a1c20858c9d80fdac7af6e29",
+  "score_summary": {
+    "concepts": {
+      "total": 18,
+      "score2": 15,
+      "below2": 3
+    },
+    "threads": {
+      "total": 41,
+      "score2": 29,
+      "below2": 12
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "confirmation",
+      "path": "concepts/Confirmation.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The central concept repeats its historical trajectory instead of explaining the evidential operation that makes an observation raise support without entailing a hypothesis.",
+      "suggested_repair": "Add a compact operational account using the white-swan, Alvarez, and Bayesian cases: identify what changes evidential support in each and why none amounts to deductive proof."
+    },
+    {
+      "kind": "concept",
+      "id": "constructive-empiricism",
+      "path": "concepts/Constructive Empiricism.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note has a source citation but no concrete case that illuminates why empirical adequacy is attractive or why its observability boundary is contested.",
+      "suggested_repair": "Add the telescope, microscope, MRI, and electron-microscope continuum plus the detectable molecular-structure example, explaining how they pressure a sharp observable/unobservable stopping point."
+    },
+    {
+      "kind": "concept",
+      "id": "theory-ladenness-of-observation",
+      "path": "concepts/Theory-Ladenness of Observation.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "Without the language/judgment/perceptual-module distinctions, the concept cannot diagnose which theory-loading threatens evidential neutrality and which is benign.",
+      "suggested_repair": "Explain separately the loading of observation language, post-perceptual belief, and perceptual processing, then state why modular perception limits the influence of high-level theory."
+    },
+    {
+      "kind": "concept",
+      "id": "theory-ladenness-of-observation",
+      "path": "concepts/Theory-Ladenness of Observation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "A supporting concept needs at least one source-backed example, but the rendered example is an attribution rather than an explained case.",
+      "suggested_repair": "Add the Müller-Lyer illusion: knowledge that the lines are equal does not remove the appearance, showing that some low-level assumptions affect perception while high-level knowledge does not."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Science Is a Strategy for Connecting Thought to the World.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The root does not reconstruct the causal social-cumulative mechanism or the major failures and counterpressures that motivate the final synthesis.",
+      "suggested_repair": "Replace the narrative-tour move with a chain from limits of individual confirmation through Kuhnian coordination, reward-driven division of labor, cumulative transmission, and community-level correction."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Science Is a Strategy for Connecting Thought to the World.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The root has two labeled anchors but lacks two concrete anchors that actually show how the proposed scientific strategy connects thought to the world.",
+      "suggested_repair": "Ground the root in chapter 11’s reward/division-of-labor mechanism and chapter 15’s cross-generational accumulation or Royal Society-versus-alchemy contrast, explaining what each proves."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Science Is a Strategy for Connecting Thought to the World.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The root role requires major counterpressure; the current qualification names mixed ingredients without stating the strongest challenge to the synthesis.",
+      "suggested_repair": "State the last challenge that traditional empiricist slogans may be too simple for frameworks, rewards, trust, and values, then give the book’s two-part strategy-and-organization reply."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Science Is a Strategy for Connecting Thought to the World.md",
+      "dimension": "consequence",
+      "score": 0,
+      "concern": "Editorial navigation guidance has been assigned to the consequence slot of the book’s root claim.",
+      "suggested_repair": "Replace it with a source-derived consequence: science must be evaluated and protected as an empirical strategy plus a fragile social organization, not by a single logical method."
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "path": "threads/Logical Empiricism Tried to Rebuild Empiricism with Logical Tools.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification could apply to almost any intellectual movement and does not bound this decoder’s logical-reconstruction claim.",
+      "suggested_repair": "Name the unstable verifiability principle, failed confirmation program, and discovery/justification wall, then explain which doctrines the moderated American successor retained or dropped."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Normal Science Is Puzzle-Solving Within a Paradigm.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The supporting thread lacks a case mapping shared principles, tools, and soluble puzzles to the claimed cumulative effectiveness of normal science.",
+      "suggested_repair": "Add either Skinner’s boxes and reinforcement program or molecular genetics’ central dogma and sequencing techniques, explaining how the paradigm coordinates detailed puzzle-solving."
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "path": "threads/Normal Science Is Puzzle-Solving Within a Paradigm.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification does not tell the reviewer where Kuhn’s normal-science account may fail.",
+      "suggested_repair": "Add the source’s objections that fields can contain competing frameworks and scientists can coordinate pragmatically without deep faith, while preserving Kuhn’s consensus insight."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Framework Theories Struggle to Rationalize Choice Between Rival Programs.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "A thread naming Lakatos, Laudan, and Feyerabend reasons almost entirely from Lakatos’s missing abandonment rule.",
+      "suggested_repair": "Add Laudan’s acceptance/pursuit distinction and progress-rate rules, identify their residual limits, and explain how Feyerabend’s historical argument challenges fixed rules more broadly."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Framework Theories Struggle to Rationalize Choice Between Rival Programs.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The strongest counterexample to the thread’s generalization is not acknowledged.",
+      "suggested_repair": "Qualify the claim by crediting Laudan’s sharp acceptance-versus-pursuit rules and specify that the remaining gap concerns exhaustive prospective guidance and community-level worker distribution."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Theory-Ladenness Is Real but Epistemically Manageable.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The key mechanism separating low-level perceptual assumptions from high-level scientific theories is missing, so the conclusion is asserted rather than decoded.",
+      "suggested_repair": "Insert the illusion-and-modularity reasoning, then distinguish reliable shared perceptual output from theory-influenced interpretation and Duhem-Quine holism."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Theory-Ladenness Is Real but Epistemically Manageable.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The supporting thread has no concrete anchor despite a rich source case that directly establishes the claim.",
+      "suggested_repair": "Render the Müller-Lyer/Fodor case and explain precisely what it shows about which theories can and cannot alter perceptual experience."
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "path": "threads/Theory-Ladenness Is Real but Epistemically Manageable.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The boundary between benign and dangerous theory-ladenness is too vague to guide interpretation.",
+      "suggested_repair": "Name high-level handling of observations and holistic test interpretation as continuing threats, contrasting them with modular low-level perceptual assumptions."
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "path": "threads/Constructive Empiricism Is the Strongest Moderate Antirealism.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The decoder asserts a comparative ranking without reasoning through the view’s advantages over instrumentalism or constructivism and its observable/unobservable liability.",
+      "suggested_repair": "Explain how acceptance and empirical adequacy accommodate scientists living inside theories, contrast that moderation with metaphysical constructivism, and then test it against the observability continuum."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The decoder gives the reviewer incompatible accounts of the old-evidence problem and therefore lacks a coherent assessment of Bayesianism.",
+      "suggested_repair": "State consistently that Bayesian conditionalization requires special handling for already-known evidence, explain what that handling achieves, and keep priors/likelihood agreement or novel evidence as the unresolved limitation."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "A material limit is present but internally incoherent with the note’s own reasoning.",
+      "suggested_repair": "Rewrite the limit to distinguish successful probabilistic reframing from unresolved prior, likelihood, and old-evidence complications, using one consistent characterization."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "This major thread meets the anchor count but lacks a concrete source case carrying its central social-strategy mechanism.",
+      "suggested_repair": "Add chapter 15’s open Royal Society versus secretive alchemy contrast, or its competition/cooperation and cross-generation accumulation mechanisms, and explain how the case reforms lone-individual empiricism."
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "path": "threads/Feyerabend's Anarchism Exposes the Limits of Methodological Rules.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning is too narrow to establish the general claim about the limits of any fixed methodology.",
+      "suggested_repair": "Add Feyerabend’s Galileo/tower argument and his creativity-and-freedom rationale, then distinguish that general case from his opportunistic criticism of Lakatos."
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "path": "threads/Feyerabend's Anarchism Exposes the Limits of Methodological Rules.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The leaf terminates in publication history rather than a concrete implication or historical case showing methodological rule-breaking.",
+      "suggested_repair": "Replace or supplement the letter anchor with Galileo’s defense of a moving Earth against ordinary experience, explaining why Feyerabend treats the episode as rule-breaking scientific progress."
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "path": "threads/Lakatos's Research Programs Need but Lack an Abandonment Rule.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Kitcher’s allocation question concerns how a community distributes workers across programs, not a direct solution to Lakatos’s individual abandonment rule.",
+      "suggested_repair": "Retain the chapter 7 evidence and reframe chapter 11 as a community-level alternative that manages portfolio allocation without pretending to close Lakatos’s prospective abandonment gap."
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "path": "threads/Causation and Unification Are the Live Successors to the Covering-Law Model.md",
+      "dimension": "claim",
+      "score": 0,
+      "concern": "The note assigns the wrong conclusion to the source by omitting the chapter’s explicit pluralist/contextualist result.",
+      "suggested_repair": "Restate the claim: causal and unification accounts capture important explanatory patterns, but no single relation replaces covering law because standards of explanation vary by field and period."
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "path": "threads/Causation and Unification Are the Live Successors to the Covering-Law Model.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning decodes candidate successors but not Godfrey-Smith’s actual evaluation of them.",
+      "suggested_repair": "Add the move from causal/unification insights to contextualism, using Newtonian gravity and field-relative standards to explain why a universal replacement fails."
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "path": "threads/Causation and Unification Are the Live Successors to the Covering-Law Model.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The anchor contradicts the declared source section’s conclusion.",
+      "suggested_repair": "Replace it with the source’s Newtonian-gravity case and contextualist conclusion, while retaining causation and unification as locally useful patterns rather than a complete combined theory."
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "path": "threads/Causation and Unification Are the Live Successors to the Covering-Law Model.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification does not constrain the successor claim in the way chapter 13 does.",
+      "suggested_repair": "State both the Humean concern about causation and the contextualist objection to any field-invariant test of explanation."
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "path": "threads/Causation and Unification Are the Live Successors to the Covering-Law Model.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The stated consequence carries forward the note’s incorrect universal-successor framing.",
+      "suggested_repair": "Make the consequence pluralist: explanation should be assessed within scientific contexts, where causal, unifying, law-based, or mechanistic patterns can each be appropriate."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Procedural Naturalism Links Evidence, Method, and Community.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Community structure is foregrounded while the source’s reliability-and-procedure criterion is missing, leaving the named view underdefined.",
+      "suggested_repair": "Lead with the reliability criterion and the dependence of evidential force on sampling/testing procedure, then present community organization as one scale at which procedures operate."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Procedural Naturalism Links Evidence, Method, and Community.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The leaf has enough labeled moves but does not decode how procedural naturalism actually works.",
+      "suggested_repair": "Show why a white shoe is evidence in a random sample of nonblack things but not in a sample of nonravens, then connect procedure reliability to naturalistic evaluation."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Procedural Naturalism Links Evidence, Method, and Community.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The source offers direct worked evidence, but the rendered note substitutes cross-chapter synthesis for the required concrete anchor.",
+      "suggested_repair": "Add the random-raven/nonblack/nonraven sampling comparison and, if space permits, the grue data-collection case, explaining what each proves about evidential procedures."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Procedural Naturalism Links Evidence, Method, and Community.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The consequence is generic and insufficient to decode the practical or interpretive payoff of the view.",
+      "suggested_repair": "State that the same observation can be evidential or inert depending on the procedure, so epistemology must empirically evaluate procedure reliability rather than only sentence relations."
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "path": "threads/Procedural Naturalism Links Evidence, Method, and Community.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The decoder’s advertised integration is not represented by explicit relationship roles.",
+      "suggested_repair": "Add role-explained links to Naturalism, the ravens/confirmation thread, and the social reward/division-of-labor material, distinguishing prerequisite, evidence, and application."
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "path": "threads/The Ravens Paradox and Goodman's New Riddle Defeat Formal Confirmation Theory.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Score-2 reservation: the black-swan sentence claims an “asymmetry formal confirmation cannot capture,” which can blur ordinary refutation/induction with Hempel’s logical-equivalence paradox.",
+      "suggested_repair": "Keep the ravens and grue explanations; either remove the swan sentence or explicitly label it as the chapter’s introductory induction example rather than evidence for the same formal asymmetry."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "empiricism",
+      "name": "Empiricism",
+      "path": "concepts/Empiricism.md",
+      "note_sha256": "e584cff3f9100a74919f34e9a73d8e97c58576b20fd6f0ac04dac7a69b5afcad",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Empiricism with source-responsive identifying properties: The family of views holding that experience (sensory contact with the world) is the only source of real knowledge about the world; in the philosophy of science, the view that scientific thinking differs from everyday thinking only in being organized, systematic, and especially responsive to experience."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Empiricism works in the book’s model: Empiricism tells philosophers to look to experience, not reason or authority, as the test of claims about the world; in science, it makes observational evidence the arbiter between theories."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Snow and the Broad Street pump; The Pettenkofer cautionary tale; The empiricist slogan; The book's organizing question; The empiricist tradition before logical empiricism; Naturalism as empiricism continued; Empiricism reformed, not abandoned—bound to Chapter 1, on the attractiveness of simple empiricist testing; Chapter 1, on the limits of naive empiricism; Chapter 1, on the empiricist view of science; Preface, on empiricism as the book's organizing commitment; Chapter 2, on the empiricist tradition logical positivism inherits; Chapter 10, on naturalism as empiricism made self-applying; Chapter 15, on empiricism reformed rather than abandoned. The first case is explained as: Chapter 1 uses John Snow's 1854 cholera investigation as a showcase of the power of simple empirical testing: Snow mapped the outbreak to a single water pump, and removing its handle ended it."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Empiricism from its nearest neighbors (Naturalism, Logical Empiricism, Reformed Empiricism); for Naturalism, it states both that Empiricism is a thesis about the source of knowledge (experience); naturalism is a thesis about how to do philosophy (start from science). and that Empiricism does not by itself tell philosophers to draw on scientific psychology or sociology, as naturalism does."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Empiricism is one of the three founding answers in [[Science Is a Strategy for Connecting Thought to the World]] and the spine the book reforms in its conclusion, [[The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "logical-empiricism",
+      "name": "Logical Empiricism",
+      "path": "concepts/Logical Empiricism.md",
+      "note_sha256": "0a493f9364c509801131a0737ead7fcb273e11ab7c8fe4952e9736d4efd51955",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Logical Empiricism with source-responsive identifying properties: The twentieth-century school (Vienna Circle logical positivism and its moderated logical-empiricist successor) that analyzed science as a logical structure of sentences, separated observational from theoretical language, and tried to ground meaning and confirmation in the verifiability/testability principle."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Logical Empiricism works in the book’s model: Logical empiricism analyzes science as an abstract logical structure, separating observational from theoretical language and trying to reconstruct confirmation and explanation as logical relations between sentences."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—The Vienna Circle; Observational versus theoretical language; Migration to America and moderation; The confirmation theory it bequeathed; The naturalist dissolution of logical empiricism—bound to Chapter 2, on the circle's Enlightenment, anti-metaphysical program; Chapter 2, on the observational/theoretical split; Chapter 2, on the moderation into logical empiricism; Chapter 3, on the confirmation apparatus logical empiricism left behind; Chapter 10, on naturalism dissolving the logical-empiricist framework. The first case is explained as: Chapter 2 narrates the Vienna Circle (Schlick, Neurath, Carnap) and its import into English by Ayer, presenting logical positivism as a revolutionary, uncompromising empiricism organized around a theory of language."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Logical Empiricism from its nearest neighbors (Empiricism, Verifiability Theory of Meaning, Naturalism); for Empiricism, it states both that Logical empiricism is the technical twentieth-century form; empiricism is the broader tradition. and that Logical empiricism adds mathematical logic and the observational/theoretical split that classical empiricism lacks."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Logical empiricism is the baseline twentieth-century theory whose collapse structures [[Pure Logical Confirmation of Theories Cannot Be Made to Work]] and motivates [[Naturalism Refounds the Philosophy of Science on Science Itself]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "verifiability-theory-of-meaning",
+      "name": "Verifiability Theory of Meaning",
+      "path": "concepts/Verifiability Theory of Meaning.md",
+      "note_sha256": "52b04b2f557e3503ab9243f10e5f2eb3fd65aa57a2e869d6bd15f881cb9ca1a3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Verifiability Theory of Meaning with source-responsive identifying properties: The logical-positivist thesis that the factual meaning of a non-analytic sentence consists in its method of observational verification (better: testability); a sentence with no possible observational test has no factual meaning."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Verifiability Theory of Meaning works in the book’s model: The principle functions as a demarcation criterion within language: meaningful factual claims admit observational tests, while metaphysics, theology, and much of traditional philosophy are dismissed as meaningless rather than false."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—The 'and the Absolute Spirit is perfect' problem—bound to Chapter 2, on the instabilities of the verifiability principle. The first case is explained as: Chapter 2 notes the near-comic difficulty that if 'metals expand when heated' is testable then so is 'metals expand when heated and the Absolute Spirit is perfect', since falsifying the first falsifies the conjunction."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Verifiability Theory of Meaning from its nearest neighbors (Falsificationism, Analytic/Synthetic Distinction); for Falsificationism, it states both that Verifiability is a criterion of meaning; Popper's falsifiability is a criterion of scientific status. and that Popper explicitly rejected the verifiability theory of meaning even while accepting testability's importance."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The verifiability principle is the central doctrine whose instability drives [[Logical Empiricism Tried to Rebuild Empiricism with Logical Tools]] toward collapse."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "confirmation",
+      "name": "Confirmation",
+      "path": "concepts/Confirmation.md",
+      "note_sha256": "a45dd4545c6f8cee2145e62bc1bea7021a69326fcf08ac8ae15a27fb1307a4fd",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Confirmation with source-responsive identifying properties: The evidential relation by which observations support (but do not deductively prove) a scientific hypothesis or generalization; the logical empiricists tried to analyze it as an abstract logical relation between sentences."
+        },
+        {
+          "dimension": "operation",
+          "score": 1,
+          "rationale": "The operation paragraph tracks confirmation from logical empiricism to Bayesianism, but it does not explain how evidence supplies non-deductive support or how enumerative, explanatory, and probabilistic confirmation operate differently."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Induction to 'all swans are white'; The Alvarez meteor hypothesis; Confirmation in the logical-empiricist program; Popper's attack on confirmation; Bayesian confirmation as the mathematical heir—bound to Chapter 3, on enumerative induction as the paradigm; Chapter 3, on explanatory inference as a distinct species; Chapter 2, on confirmation as a logical-empiricist commitment; Chapter 4, on Popper's attempt to replace confirmation; Chapter 14, on Bayesianism as the mathematical model of confirmation. The first case is explained as: Chapter 3 uses the white-swan example to introduce enumerative induction: observing many white swans and no others supports the generalization that all swans are white, even though one black swan would refute it."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Confirmation from its nearest neighbors (Problem of Induction, Falsificationism); for Problem of Induction, it states both that Confirmation is the general evidential relation; the problem of induction is the specific Humean challenge to its rationality. and that One can investigate the formal structure of confirmation without yet solving Hume's problem, as the logical empiricists did."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Confirmation is the central problem examined in [[Pure Logical Confirmation of Theories Cannot Be Made to Work]] and revisited in [[Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "problem-of-induction",
+      "name": "Problem of Induction",
+      "path": "concepts/Problem of Induction.md",
+      "note_sha256": "d5315789279f09bf323b3f3ee30d04035312e7964a86f2a82253c0a4b5da4daf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Problem of Induction with source-responsive identifying properties: Hume's challenge that there is no non-circular rational justification for expecting the future to resemble the past, or for projecting observed patterns onto unobserved cases; the standing skeleton in the closet of empiricist confirmation."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Problem of Induction works in the book’s model: The problem operates as a standing skeptical pressure on any empiricist account of evidence: it cannot be solved by arguing that induction has worked in the past, because that is itself an inductive argument."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Hume's argument; Inherited as a live problem; Popper's reply and its limits—bound to Chapter 3, on Hume's inductive skepticism; Chapter 2, on the problem of induction as an inherited difficulty; Chapter 4, on Popper's response to induction and its limits. The first case is explained as: Chapter 3 reconstructs Hume's case that there is no contradiction in supposing the future unlike the past, and that appealing to induction's past success begs the question."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Problem of Induction from its nearest neighbors (Confirmation, Falsificationism); for Confirmation, it states both that The problem of induction is a challenge to induction's rationality; the ravens/New-Riddle paradoxes are technical problems within formal confirmation theory. and that Hume's problem would remain even if a clean formal confirmation function were found."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The problem of induction is the deeper ancestor driving [[Hume's Problem of Induction Undermines Any Simple Empiricist Account of Evidence]] and Popper's inductive skepticism in [[Popper Replaced Confirmation with Falsification as the Mark of Science]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "falsificationism",
+      "name": "Falsificationism",
+      "path": "concepts/Falsificationism.md",
+      "note_sha256": "8675e51b71aae5870aa37f0f88bacf7f8414ade29830f5326f6a4694b892ed5d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Falsificationism with source-responsive identifying properties: Popper's view that a hypothesis is scientific only if it risks refutation by possible observations (demarcation), that all testing is attempted refutation, and that theories can never be confirmed or made probable - only survive or fail repeated attempts at falsification."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Falsificationism works in the book’s model: Falsificationism first demarcates science from pseudo-science by risk of refutation, then describes all testing as attempted falsification, and finally withholds any positive support - theories are only ever unrefuted, never confirmed."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Einstein versus Freud and Marx; The Holy Grail analogy; Conjecture and refutation; Lakatos's refinement of falsification—bound to Chapter 4, on demarcation by risk of refutation; Chapter 4, on the search for truth without confirmation; Chapter 4, on the conjecture-refutation cycle; Chapter 7, on Lakatos's modification of falsificationism. The first case is explained as: Chapter 4 presents Popper's inspiring contrast: Einstein's relativity was genuine science because it took risks, while Freudian and Marxist theory could fit any outcome and so were pseudo-scientific."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Falsificationism from its nearest neighbors (Confirmation, Paradigm); for Confirmation, it states both that Falsificationism denies the reality of confirmation; confirmation theory treats support as genuine. and that Falsification is asymmetric and deductive; confirmation is non-deductive and gradual."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Falsificationism is the great alternative examined in [[Popper Replaced Confirmation with Falsification as the Mark of Science]] and qualified in [[Falsification Fails as a Complete Theory of Scientific Testing]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "paradigm",
+      "name": "Paradigm",
+      "path": "concepts/Paradigm.md",
+      "note_sha256": "70ee8d29f66e107128db7a7ebd2c2d33dee7331fbc3271df8558c9e9b504dcdc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Paradigm with source-responsive identifying properties: In Kuhn's broad sense, a whole package of claims about the world, methods for gathering and analyzing data, and shared habits of thought and practice that organizes normal science in a field; in the narrow sense, a concrete exemplar achievement (e.g. Newton's laws, Mendel's peas) that inspires further work."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Paradigm works in the book’s model: A paradigm organizes a scientific field by supplying the accepted claims, the methods for working on them, and the exemplar achievements that model further work; it is the unit replaced during revolutions."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Broad and narrow senses; Normal science as puzzle-solving; The Tom Wolfe passage; Paradigm change in revolutions; Competitors and the paradigm legacy—bound to Chapter 5, on the broad and narrow senses of paradigm; Chapter 5, on normal science as puzzle-solving; Chapter 5, on the popular diffusion of 'paradigm'; Chapter 6, on paradigm replacement in revolutions; Chapter 7, on the paradigm concept and its framework successors. The first case is explained as: Chapter 5 distinguishes the broad sense (a whole way of doing science) from the narrow sense (a concrete exemplar like Newton's laws or Mendel's pea experiments) that inspires further work."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Paradigm from its nearest neighbors (Research Program, Incommensurability); for Research Program, it states both that A Kuhnian paradigm is usually singular per field; a Lakatosian research program is one of several competing per field. and that Lakatos splits the program into a hard core and protective belt; Kuhn's paradigm is a less formal package."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The paradigm concept underwrites [[Normal Science Is Puzzle-Solving Within a Paradigm]] and [[Scientific Revolutions Are Non-Cumulative Conversions Between Incommensurable Paradigms]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "incommensurability",
+      "name": "Incommensurability",
+      "path": "concepts/Incommensurability.md",
+      "note_sha256": "fd7f5fc3b221cbc46735cf0c1d4b99161832763fd04854bfbd6a5b64afd23cfc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Incommensurability with source-responsive identifying properties: Kuhn's thesis that competing paradigms cannot be compared by a single neutral standard, because they involve (1) partially different meanings for shared terms and (2) different standards of evidence and good argument - so partisans 'talk past each other'."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Incommensurability works in the book’s model: Incommensurability blocks a simple neutral comparison between paradigms: partisans use terms differently and apply different standards, so arguments across the divide can look like talking past each other."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Two aspects—bound to Chapter 6, on the two aspects of incommensurability. The first case is explained as: Chapter 6 distinguishes incommensurability of meaning (terms like 'mass' or 'species' differ across paradigms) from the more important incommensurability of standards (what counts as a good theory differs)."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Incommensurability from its nearest neighbors (Relativism, Paradigm); for Relativism, it states both that Incommensurability is a thesis about comparability; relativism is the stronger thesis that no standard is better than another. and that Godfrey-Smith argues incommensurability is real but does not entail relativism."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Incommensurability is the contested element defended in [[Incommensurability Does Not Entail Relativism]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "research-program",
+      "name": "Research Program",
+      "path": "concepts/Research Program.md",
+      "note_sha256": "c2d0c64eb53b46e54d82c3dfcce8aede907fcfef7f700071f421691a46694d92",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Research Program with source-responsive identifying properties: Lakatos's unit of scientific change: a historical sequence of related theories with a protected 'hard core' of basic ideas and a 'protective belt' of auxiliary assumptions; programs are judged progressive (extending novel predictive success) or degenerating (merely patching anomalies)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Research Program works in the book’s model: A research program evolves through modifications to its protective belt (never the hard core); it is progressive when changes yield novel predictive success and degenerating when they merely patch anomalies."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Newtonian and Darwinian programs—bound to Chapter 7, on hard core and protective belt in real programs. The first case is explained as: Chapter 7 gives the Newtonian program (three laws of motion and gravitation as hard core) and the nineteenth-century Darwinian program (descent with modification as hard core) as concrete instances of hard core plus shifting protective belt."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Research Program from its nearest neighbors (Paradigm, Reward System of Science); for Paradigm, it states both that Research programs compete in parallel several per field; Kuhnian paradigms are usually singular. and that Lakatos's hard-core/protective-belt split is more formal than Kuhn's paradigm package."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The research program is the unit examined in [[Framework Theories Struggle to Rationalize Choice Between Rival Programs]] and [[Lakatos's Research Programs Need but Lack an Abandonment Rule]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reward-system-of-science",
+      "name": "Reward System of Science",
+      "path": "concepts/Reward System of Science.md",
+      "note_sha256": "2965f6c1392bcda91adcdbc54cf0cfb67183a81bbd74e987f227b4df50e3b0bf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Reward System of Science with source-responsive identifying properties: The institutional structure (Merton, Hull) by which scientists are rewarded with recognition - especially recognition for being first or for having their work used and cited - which motivates the individual behaviors whose aggregate produces distinctive scientific outcomes."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Reward System of Science works in the book’s model: The reward system motivates individual scientists to produce work that others will use and cite; the resulting patterns of citation, competition, and checking generate the community-level features distinctive of science."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Merton's recognition and priority disputes; Hull on use and citation; Kitcher's divided pie—bound to Chapter 8, on recognition and priority disputes as evidence; Chapter 11, on use and citation as the operative reward; Chapter 11, on the divided-pie reward scheme. The first case is explained as: Chapter 8 presents Merton's account of recognition as the basic reward, evidenced by the acrimonious priority disputes running from Galileo and Newton through the Gallo-Montagnier HIV dispute."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Reward System of Science from its nearest neighbors (Symmetry Principle, Naturalism); for Symmetry Principle, it states both that The reward system is a mechanism Merton and Hull describe; the symmetry principle is the strong program's methodological tenet about explaining belief. and that One can accept the reward-system analysis while rejecting the symmetry principle's ban on the world as a factor."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The reward system is the mechanism foregrounded in [[Merton's Norms and Reward System Describe How Scientific Communities Hold Together]] and [[Hull and Kitcher Show How Selfish Rewards Yield Community-Optimal Science]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "symmetry-principle",
+      "name": "Symmetry Principle",
+      "path": "concepts/Symmetry Principle.md",
+      "note_sha256": "62edaa7da32d05d3f3d9c433c302c4cbc4875cdfb227a509389e68c0849236b3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Symmetry Principle with source-responsive identifying properties: The Edinburgh strong-program tenet that true and false beliefs must be explained by the same kinds of causes, and that the investigator's own assessment of a belief's truth must not affect its sociological explanation."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Symmetry Principle works in the book’s model: The symmetry principle directs the sociologist to explain scientific belief without reference to whether the belief is true, treating the real world as just one factor among others and refusing it any privileged role."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Tribal belief and scientific belief; Naturalism's contrast with the strong program—bound to Chapter 8, on symmetrical explanation of true and false belief; Chapter 10, on naturalism contrasted with the symmetry principle. The first case is explained as: Chapter 8 presents the strong program's claim that the same kinds of factors explain why scientists believe genes are made of DNA and why a tribal community attributes drought to a deity's ill will."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Symmetry Principle from its nearest neighbors (Scientific Realism, Reward System of Science); for Scientific Realism, it states both that The symmetry principle is a methodological tenet; scientific realism is a metaphysical thesis about a mind-independent world. and that The realist holds that the world's role in causing successful belief is legitimate and non-mysterious; the strong program refuses it any special role."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The symmetry principle is the radical core criticized in [[The Strong Program's Symmetry Principle Overreaches]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "naturalism",
+      "name": "Naturalism",
+      "path": "concepts/Naturalism.md",
+      "note_sha256": "7409eaa13c02e0d7023d36b3dcd34fe66100802b599d85fc2841cee0127679f4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Naturalism with source-responsive identifying properties: The view that philosophy should be continuous with science and should begin its investigations from our best current scientific picture of human beings and their place in the universe, rather than seeking an extra-scientific foundation for knowledge."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Naturalism works in the book’s model: Naturalism directs philosophers to begin from the scientific picture of human beings and their place in the universe rather than seeking an extra-scientific foundation, while retaining philosophy's role in asking and answering traditional questions."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Dewey's normative naturalism; Quine's continuity; The book's own naturalism; Science studied as a process; Naturalism in the reformed conclusion—bound to Chapter 10, on Dewey's normative naturalism; Chapter 10, on Quine and the continuity of philosophy with science; Chapter 10, on the author's naturalist position; Chapter 11, on science studied naturalistically as a process; Chapter 15, on naturalism as a reform of empiricism. The first case is explained as: Chapter 10 presents Dewey's analogy that judgments of good and bad reasoning are like judgments of good and bad farming - factual claims about means to acknowledged ends - as a model for a naturalism that retains normativity."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Naturalism from its nearest neighbors (Empiricism, Scientism); for Empiricism, it states both that Naturalism tells philosophers how to work (from science); empiricism tells them what justifies knowledge (experience). and that A naturalist need not endorse the empiricist slogan, and an empiricist need not draw on scientific psychology."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Naturalism is the methodological pivot defended in [[Naturalism Refounds the Philosophy of Science on Science Itself]] and applied in [[Theory-Ladenness Is Real but Epistemically Manageable]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "theory-ladenness-of-observation",
+      "name": "Theory-Ladenness of Observation",
+      "path": "concepts/Theory-Ladenness of Observation.md",
+      "note_sha256": "9a723ca4d69154cf9b254fd95c38d9e97f6c15046a8ff8ff23fbcd92644a8323",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Theory-Ladenness of Observation with source-responsive identifying properties: The thesis (Hanson, Kuhn, Feyerabend) that observational judgments are affected by the theoretical beliefs of the observer, threatening the empiricist idea of observation as an unbiased, theory-neutral arbiter between theories."
+        },
+        {
+          "dimension": "operation",
+          "score": 1,
+          "rationale": "The note says theory affects observation but does not explain the chapter’s three loci of loading or Fodor’s mechanism separating low-level perceptual assumptions from high-level scientific commitments."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The only example names Hanson, Kuhn, and Feyerabend and repeats the taxonomy; it omits the Müller-Lyer illusion and Fodor’s modularity argument that do the source-specific explanatory work."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Theory-Ladenness of Observation from its nearest neighbors (Naturalism, Incommensurability); for Naturalism, it states both that Theory-ladenness is a thesis about observation; naturalism is the methodology used to assess it. and that Godfrey-Smith argues the naturalistic examination of theory-ladenness shows most forms of it are epistemically benign."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Theory-ladenness is the argument assessed in [[Theory-Ladenness Is Real but Epistemically Manageable]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "scientific-realism",
+      "name": "Scientific Realism",
+      "path": "concepts/Scientific Realism.md",
+      "note_sha256": "b8942c9008b8ad0e8f40e6df44d6eda705f5add8db8566d4131a1f9cbdeeafd9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Scientific Realism with source-responsive identifying properties: The view (Godfrey-Smith's two-clause formulation) that we inhabit a common mind-independent reality, and that one actual and reasonable aim of science is to give accurate representations of observable and unobservable aspects of that reality."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Scientific Realism works in the book’s model: Scientific realism (Godfrey-Smith's two-clause formulation) commits to a mind-independent world and to the reasonableness of science's aim to represent its observable and unobservable aspects, while leaving open how often current theories succeed."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—The two-clause formulation; Pessimistic meta-induction; Domain variation; Realism and probabilistic evidence; Realism in the book's resolution—bound to Chapter 12, on the two-clause scientific realism; Chapter 12, on the pessimistic meta-induction as an internal challenge; Chapter 12, on domain-varying confidence in theories; Chapter 14, on realism and the assessment of evidence; Chapter 15, on realism within the book's reformed empiricism. The first case is explained as: Chapter 12 states the realist position as (1) commonsense realism naturalized and (2) the claim that one actual and reasonable aim of science is to represent reality, including its unobservable aspects."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Scientific Realism from its nearest neighbors (Constructive Empiricism, Metaphysical Constructivism); for Constructive Empiricism, it states both that Scientific realism accepts a realist aim for the unobservable; constructive empiricism restricts the aim to empirical adequacy. and that Both accept observable realism; they differ over commitment to unobservable reality."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Scientific realism is the position defended in [[Scientific Realism Is Defensible Without Optimism About Current Theories]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "constructive-empiricism",
+      "name": "Constructive Empiricism",
+      "path": "concepts/Constructive Empiricism.md",
+      "note_sha256": "02e1ad8bbb5ff1a1d81182086979d6b80a534aabe5de7f812721dcc863434fe7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Constructive Empiricism with source-responsive identifying properties: Van Fraassen's antirealist view that the aim of science is empirical adequacy (truth only about the observable) rather than truth about unobservable reality; accepting a theory means believing it is empirically adequate, not believing it is true."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Constructive Empiricism works in the book’s model: Van Fraassen's view holds that accepting a theory means believing it is empirically adequate (true about the observable) while withholding belief about unobservable reality, directly denying the second clause of scientific realism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The sole example restates van Fraassen’s definition; it omits chapter 12’s telescope-to-electron-microscope continuum and the detectable sugar/DNA cases that test the observable/unobservable boundary."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Constructive Empiricism from its nearest neighbors (Scientific Realism, Metaphysical Constructivism); for Scientific Realism, it states both that Constructive empiricism restricts the aim of science to the observable; realism extends it to the unobservable. and that Both are moderate positions that concede observable realism; they differ only over the unobservable."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Constructive empiricism is the strongest alternative examined in [[Constructive Empiricism Is the Strongest Moderate Antirealism]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "covering-law-model-of-explanation",
+      "name": "Covering Law Model of Explanation",
+      "path": "concepts/Covering Law Model of Explanation.md",
+      "note_sha256": "b81cb8d035ddea527bcc7e71fc11f96c0ffcf473a2b9d5c2f1a18ed2a681cce7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Covering Law Model of Explanation with source-responsive identifying properties: The Hempel-Oppenheim view that to explain a phenomenon is to subsume it under a law of nature: a deductive-nomological argument whose premises include a law and initial conditions and whose conclusion is the event to be explained."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Covering Law Model of Explanation works in the book’s model: The Hempel-Oppenheim model analyzes explanation as a deductive-nomological (or inductive-statistical) argument whose premises include a law of nature and initial conditions and whose conclusion is the event to be explained."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—The flagpole and the shadow—bound to Chapter 13, on the asymmetry counterexample. The first case is explained as: Chapter 13 raises the asymmetry counterexample: given the sun's angle and a flagpole's height, both the shadow's length and (run backwards) the flagpole's height follow deductively from the same laws, yet only the former explains."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Covering Law Model of Explanation from its nearest neighbors (Confirmation, Scientific Realism); for Confirmation, it states both that The covering-law model concerns explanation; confirmation concerns support. and that A theory can be well-confirmed without explaining, and the same formal structure (subsumption under a law) can predict without explaining."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: The covering-law model is the logical-empiricist inheritance examined in [[Explanation Cannot Be Reduced to Subsumption Under a Law]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bayesianism",
+      "name": "Bayesianism",
+      "path": "concepts/Bayesianism.md",
+      "note_sha256": "0d0b992d05c163104cd8caa83a3b5602ffbf109d92d528cfd9be103ce4ec7689",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Bayesianism with source-responsive identifying properties: The view that scientific reasoning can be modeled by the probability axioms and Bayes's theorem: rational agents have subjective prior degrees of belief, update them by conditionalization on evidence, and confirmation is increase in probability."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Bayesianism works in the book’s model: Bayesianism models rational agents as holding subjective prior degrees of belief that conform to the probability axioms and update by conditionalization on evidence, so that confirmation is an increase in probability and evidence that lowers a hypothesis's probability disconfirms it."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—Bayes's theorem and conditionalization; The Dutch book argument; Old evidence and objectivity—bound to Chapter 14, on Bayes's theorem as the model of learning; Chapter 14, on the Dutch book defense of the probability axioms; Chapter 14, on the limits of Bayesianism. The first case is explained as: Chapter 14 presents Bayes's theorem as the rule for updating the probability of a hypothesis in light of evidence, with confirmation explicated as increase in probability."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Bayesianism from its nearest neighbors (Confirmation, Frequentism); for Confirmation, it states both that Bayesianism is a specific probabilistic theory of confirmation; the logical-empiricist confirmation theory sought objective logical relations. and that Bayesian confirmation is subjective (priors can differ); logical confirmation aimed at objectivity."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Bayesianism is the strongest contemporary model assessed in [[Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reformed-empiricism",
+      "name": "Reformed Empiricism",
+      "path": "concepts/Reformed Empiricism.md",
+      "note_sha256": "7479a2c93865c7fd126976d52b4cd7ab30b9780e3760c6455d985ef9a9e1a2d6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Reformed Empiricism with source-responsive identifying properties: The book's positive closing view: science is a social strategy that exploits human contact with the world via experience, organized by reward systems and institutions that make communities, not just individuals, responsive to evidence - an empiricism rebuilt on naturalistic and social-structure foundations."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how Reformed Empiricism works in the book’s model: Reformed empiricism synthesizes the empiricist tradition with naturalism and social-structure analysis: science is a social strategy that exploits human contact with the world via experience, made effective by reward systems and institutions that let communities be responsive to evidence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the concept in the book’s own cases—A social strategy for inquiry; A muddy paste; Institutions matter; Naturalism as the first reform; Social structure as the second reform—bound to Chapter 15, on science as a social empiricist strategy; Chapter 15, on the mixed character of the conclusion; Chapter 15, on the institutional fragility of science; Chapter 10, on naturalism as the first reform of empiricism; Chapter 11, on social structure as the second reform of empiricism. The first case is explained as: Chapter 15 concludes that science is a strategy for answering questions and working out what to believe, one that exploits contact with the world via experience but only becomes distinctively powerful when organized socially."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Reformed Empiricism from its nearest neighbors (Empiricism, Naturalism); for Empiricism, it states both that Reformed empiricism is the book's synthesis; empiricism is its starting slogan. and that Unreformed empiricism neglects the social organization of science that the reformed view treats as essential."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places the concept in the argument rather than leaving it as a dictionary entry: Reformed empiricism is the book's positive thesis stated in [[The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure]]."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Science Is a Strategy for Connecting Thought to the World",
+      "path": "threads/Science Is a Strategy for Connecting Thought to the World.md",
+      "note_sha256": "5911c36d393f62fcb85bc38796dc0abca3cedcc63aa7ab17a0d04bb2313b5b9a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is science, and what kind of theory should the philosophy of science try to develop?” with the scoped proposition: Science is best understood as a social-cumulative strategy by which human communities exploit contact with the world via experience - an empiricism reformed by naturalism and by attention to the social organization of scientific communities."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The four moves meet the numerical root floor, but “grand tour then normative turn” describes book organization rather than the mechanism by which reward, trust, cumulative transmission, and criticism make communities responsive to experience."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Science Wars backdrop and Dewey’s farming analogy are source-specific, but neither substantiates the root claim’s central social-cumulative mechanism; the chapter 11 and 15 institutional cases remain absent."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Calling the view a “muddy paste” marks hybridity but does not reconstruct chapter 15’s serious objection that social complexity may bury rather than reform empiricism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 0,
+          "rationale": "The “reader should leave able to…” sentence is a pedagogical acceptance test, not a consequence of accepting the thread’s thesis; the argumentative consequence is missing."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Empiricism Is the Founding Answer to What Makes Science Distinctive [prerequisite]; Pure Logical Confirmation of Theories Cannot Be Made to Work [evidence]; Kuhn Recast Science as a Two-Process Social Enterprise [evidence]; The Social Structure of Science Is Part of the Answer to Its Distinctiveness [prerequisite]; Naturalism Refounds the Philosophy of Science on Science Itself [prerequisite]; The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure [elaboration]. For the first link: Establishes the empiricist tradition the root thesis reforms."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Empiricism Is the Founding Answer to What Makes Science Distinctive",
+      "path": "threads/Empiricism Is the Founding Answer to What Makes Science Distinctive.md",
+      "note_sha256": "7615cc148c5aa7c702479bbc1d50f1eedf664b23c1323d67f31aa1634a21b773",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the most basic answer the tradition gives to what makes science distinctive?” with the scoped proposition: Empiricism - the view that experience is the only source of real knowledge about the world and that science differs from everyday thinking mainly by being organized and systematically responsive to experience - is the founding and recurring answer to what makes science distinctive."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “The empiricist slogan”, mechanism “Empiricism pro-science and worldly”, inference “The book reforms rather than rejects it” sequence. It begins with Chapter 1 states the empiricist slogan that the only source of real knowledge about the world is experience, and derives from it the view that scientific thinking has the same basic pattern as everyday thinking but is organized, systematic, and especially responsive to experience. This is a claim about [[Empiricism]]. It closes the chain with The conclusion returns to empiricism and reforms it by adding social structure and naturalism, so [[Reformed Empiricism]] is the destination rather than the starting point."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Snow and the Broad Street pump (Chapter 1, on the attractiveness of empiricist testing). The first anchor explains: Chapter 1's showcase of simple empiricist testing is John Snow's 1854 cholera investigation, which traced an outbreak to a single water pump and stopped it by removing the handle."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Empiricism has historically lapsed into phenomenalism and external-world skepticism, and its naive forms are psychologically unrealistic, so the tradition must be handled with care."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Empiricism becomes the spine the book reforms, organizing the chronological tour and the normative conclusion."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Logical Empiricism Tried to Rebuild Empiricism with Logical Tools [elaboration]; Mathematical Structure Is One Piece but Not the Whole of What Makes Science Special [qualification]; The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure [elaboration]. For the first link: Develops the twentieth-century logical reconstruction of the empiricist tradition."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Logical Empiricism Tried to Rebuild Empiricism with Logical Tools",
+      "path": "threads/Logical Empiricism Tried to Rebuild Empiricism with Logical Tools.md",
+      "note_sha256": "a7c38211d7171511b4cbad862ff7f3600b0f02f256ef95674fe7312c49eb31df",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How did twentieth-century philosophers try to make empiricism rigorous, and what picture of science resulted?” with the scoped proposition: Logical empiricism (the Vienna Circle and its American successors) tried to rebuild empiricism using the tools of mathematical logic, analyzing science as an abstract structure of sentences with an observational/theoretical split and a logical theory of confirmation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “A theory of language as foundation”, mechanism “Science as a logical structure”, evidence “The observational/theoretical split” sequence. It begins with Logical positivist views about science were based on a general theory of language featuring the analytic/synthetic distinction and the [[Verifiability Theory of Meaning]], which made experience the source not just of knowledge but of factual meaning. It closes the chain with Carnap and Neurath developed the distinction between observational and theoretical language, with Carnap eventually allowing many convenient ways of drawing the line - the start of his tolerance-based view. This is a claim about [[Logical Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: The Vienna Circle and its migration (Chapter 2, on the circle and its American afterlife); Induction as the stress test for logical empiricism (Chapter 3, on induction as the stress test for logical empiricism). The first anchor explains: Chapter 2 narrates the Vienna Circle under Schlick and Neurath with Carnap as central figure, its persecution by the Nazis, and the postwar migration that made American philosophy of science."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "“Internal problems” and moderation under criticism are present but generic; the sentence does not identify which commitments failed or how later logical empiricism differed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Logical empiricism becomes the baseline whose collapse structures every later chapter."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Empiricism Is the Founding Answer to What Makes Science Distinctive [prerequisite]; The Verifiability Principle Was Both the Weapon and the Weakness of Logical Positivism [qualification]; The Context of Discovery and Context of Justification Were Wrongly Severed [qualification]. For the first link: Establishes the tradition logical empiricism reconstructs."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "The Verifiability Principle Was Both the Weapon and the Weakness of Logical Positivism",
+      "path": "threads/The Verifiability Principle Was Both the Weapon and the Weakness of Logical Positivism.md",
+      "note_sha256": "c2b4858dc55f4aee24096c2c22df5e4db79289a1bd88ed074bd87fee1d5065b9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What single doctrine most powered logical positivism, and what destabilized it?” with the scoped proposition: The verifiability theory of meaning was logical positivism's most powerful weapon against metaphysics but also its most intractable internal problem, because no formulation could both exclude all pseudo-science and include all of genuine science."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Meaning as testability”, evidence “The conjunction patching problem”, objection “The analytic/synthetic distinction challenged” sequence. It begins with The principle holds that the factual meaning of a non-analytic sentence consists in its method of observational verification, so a sentence with no possible test has no factual meaning. This is a claim about [[Verifiability Theory of Meaning]]. It closes the chain with Quine later argued that there is no analytic/synthetic distinction at all, undermining the foundation on which the verifiability principle was built. This is a claim about [[Logical Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: The translation program abandoned (Chapter 2, on the abandonment of the translation program). The first anchor explains: Chapter 2 notes that the early program of translating all factual sentences into sentences about sensations was fairly quickly abandoned as too extreme."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The principle's problems were recognized internally and drove the moderation into logical empiricism; it was not simply refuted from outside."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The verifiability principle's instability is a primary engine of logical empiricism's collapse."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Logical Empiricism Tried to Rebuild Empiricism with Logical Tools [prerequisite]; The Context of Discovery and Context of Justification Were Wrongly Severed [elaboration]. For the first link: Establishes the school whose central doctrine this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Pure Logical Confirmation of Theories Cannot Be Made to Work",
+      "path": "threads/Pure Logical Confirmation of Theories Cannot Be Made to Work.md",
+      "note_sha256": "f3c2d343913ebdff5d6ff60edf96681e4db78f9983d9c94a382867a970314a26",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Can a purely logical theory tell us when observations confirm a theory?” with the scoped proposition: The logical-empiricist project of analyzing confirmation as a purely logical relation between sentences failed: no formal theory of confirmation could be made to capture how observations support theories."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “A logical theory of evidence”, evidence “Hempel's and Goodman's paradoxes”, inference “A different kind of theory is needed” sequence. It begins with The logical empiricists aimed to develop a logical theory of evidence treating [[Confirmation]] as an abstract relation between sentences, as chapter 3 reports. It closes the chain with The chapter concludes that the way to analyze testing and evidence is to develop a different kind of theory, anticipating the [[Bayesianism]] revival of chapter 14."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: A tale of woe (Chapter 3, on confirmation theory as a tale of woe); Bayesianism as the modern confirmation theory that inherits the problem (Chapter 14, on Bayesianism inheriting the confirmation problem). The first anchor explains: Chapter 3 calls the history of mid-twentieth-century confirmation theory a 'tale of woe', a candid framing of the project's failure."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The failure of the logical theory of confirmation does not abolish the problem of confirmation itself, which arises for nearly everyone in some form."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The collapse of logical confirmation theory opens the central evidence question that Popper, Kuhn, and the Bayesians each try to answer differently."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Hume's Problem of Induction Undermines Any Simple Empiricist Account of Evidence [evidence]; The Ravens Paradox and Goodman's New Riddle Defeat Formal Confirmation Theory [evidence]; Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One [application]. For the first link: Develops the deeper ancestor of the confirmation problem."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Hume's Problem of Induction Undermines Any Simple Empiricist Account of Evidence",
+      "path": "threads/Hume's Problem of Induction Undermines Any Simple Empiricist Account of Evidence.md",
+      "note_sha256": "ce250ff563a19d91979c5c4aad730770101b03f0c4840686e9be20831240c32e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What reason do we have for expecting the future to resemble the past?” with the scoped proposition: Hume's problem of induction shows that there is no non-circular rational justification for expecting the future to resemble the past, leaving a standing skeptical challenge at the foundation of any empiricist account of evidence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “No contradiction in change”, objection “The circularity reply” sequence. It begins with Chapter 3 reconstructs Hume's premise that there is no contradiction in supposing the future could be totally unlike the past, so past experience cannot logically guarantee the future. This turn draws on [[Problem of Induction]]. It closes the chain with Appealing to induction's past success begs the question, Hume replies: that 'induction has worked' is itself an inductive argument, the very thing in need of justification. This turn draws on [[Problem of Induction]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Hume as inductive skeptic (Chapter 3, on Hume's inductive skepticism); Popper's failed way out of induction (Chapter 4, on Popper's attempted escape from induction). The first anchor explains: Chapter 3 presents Hume as accepting that we all use induction while denying it any rational basis - an inductive skepticism that has haunted empiricism ever since."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Hume established the lack of a non-circular justification, not that using induction is irrational; he did not urge that we stop."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The problem of induction is the deeper engine behind the confirmation failures and the hinge on which Popper's inductive skepticism turns."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Pure Logical Confirmation of Theories Cannot Be Made to Work [prerequisite]; Popper Replaced Confirmation with Falsification as the Mark of Science [application]. For the first link: Establishes the confirmation project this claim underwrites."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "The Ravens Paradox and Goodman's New Riddle Defeat Formal Confirmation Theory",
+      "path": "threads/The Ravens Paradox and Goodman's New Riddle Defeat Formal Confirmation Theory.md",
+      "note_sha256": "12ea3eb32df93b54e12196205804ada99ecbb9ac5432ad5c59c12bc804becbed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What technical paradoxes defeated the logical theory of confirmation?” with the scoped proposition: Hempel's ravens paradox and Goodman's new riddle of induction defeated the attempt to formalize confirmation as a clean logical relation, showing that perfectly valid formal principles generate absurd confirmations."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered evidence “The ravens paradox”, evidence “Goodman's new riddle” sequence. It begins with Chapter 3 presents Hempel's ravens paradox: innocent principles of confirmation appear to imply that observing a white shoe confirms that all ravens are black, an absurd result. This turn draws on [[Confirmation]]. It closes the chain with Chapter 3 then presents Goodman's new riddle of induction, which shows that any formal rule licensing our ordinary inductions also licenses bizarre 'grue'-based ones, defeating purely formal constraints. This turn draws on [[Confirmation]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The white-shoe ravens case and Goodman’s grue predicate are concrete and sufficient anchors for the formal-confirmation failure, but the added white-swan sentence risks conflating enumerative induction with the ravens paradox."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: These paradoxes are problems internal to formal confirmation theory, not a refutation of induction's rationality as such."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The paradoxes close off the logical-empiricist route and motivate both Popper's rejection of confirmation and the later Bayesian reframing."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Pure Logical Confirmation of Theories Cannot Be Made to Work [prerequisite]; Hume's Problem of Induction Undermines Any Simple Empiricist Account of Evidence [elaboration]. For the first link: Establishes the project these paradoxes defeat."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Popper Replaced Confirmation with Falsification as the Mark of Science",
+      "path": "threads/Popper Replaced Confirmation with Falsification as the Mark of Science.md",
+      "note_sha256": "dfe3524fe4d2afe58fcc1f5b475d4c484e0633d9ee32da9fc5e5e087eb1d8ff8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What was Popper's alternative to the failed confirmation project?” with the scoped proposition: Popper replaced confirmation with falsification as the mark of science: a hypothesis is scientific only if it risks refutation, and all testing is attempted refutation; theories can never be confirmed or made probable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Demarcation by risk”, mechanism “Testing as attempted refutation”, inference “Conjecture and refutation” sequence. It begins with Chapter 4 introduces Popper's demarcation criterion: a hypothesis is scientific only if it has the potential to be refuted by some possible observation - it must 'stick its neck out' and take a risk. This turn draws on [[Falsificationism]]. It closes the chain with Scientific change proceeds by a two-step cycle of bold conjecture and rigorous attempted refutation, with ad-hoc patching that avoids risk forbidden. This turn draws on [[Falsificationism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Einstein versus Freud and Marx (Chapter 4, on Einstein as genuine science, Freud and Marx as pseudo-science); The Holy Grail parable (Chapter 4, on the search for truth without confirmation). The first anchor explains: Chapter 4 frames Popper's view through his inspiring contrast: Einstein's risk-taking relativity was genuine science, while Freudian and Marxist theories could absorb any outcome and so were pseudo-scientific."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Popper's inductive skepticism - that theories can never be confirmed even slightly - is far more controversial than his demarcation criterion and is rejected by most philosophers."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Popper's appeal to working scientists is explained, even as his denial of confirmation sets up the objections that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Falsification Fails as a Complete Theory of Scientific Testing [qualification]; Kuhn Recast Science as a Two-Process Social Enterprise [counterpoint]. For the first link: Develops the central objections to Popper."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Falsification Fails as a Complete Theory of Scientific Testing",
+      "path": "threads/Falsification Fails as a Complete Theory of Scientific Testing.md",
+      "note_sha256": "2c46130d794faebbd002121e42a56322d9c7897fa1c63df019ca34e2f9f77c74",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why do philosophers mostly reject Popper's denial of confirmation?” with the scoped proposition: Falsification fails as a complete theory of testing: auxiliary hypotheses (Duhem-Quine holism) immunize any single hypothesis from decisive refutation, and science manifestly does treat well-tested theories as supported rather than merely unrefuted."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered objection “The Duhem-Quine problem”, objection “Confirmation is real” sequence. It begins with When a prediction fails, auxiliary hypotheses as well as the main hypothesis are implicated, so single hypotheses cannot be falsified in isolation - any refutation can be deflected onto an auxiliary. This turn draws on [[Falsificationism]]. It closes the chain with Science does treat theories that survive severe tests as supported, not merely unrefuted; Popper's denial of [[Confirmation]] does not match scientific practice and strips science of its rational authority."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Newton's fall (Chapter 4, on fallibilism from Newton's fall); Lakatos's modification of falsification (Chapter 7, on Lakatos's modification of falsification). The first anchor explains: Chapter 4 cites the early-twentieth-century fall of Newtonian physics - long the best-supported theory ever - to motivate Popper's fallibilism, while noting that almost all philosophers already accept fallibilism."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The objections concede Popper's demarcation insight and his emphasis on bold, testable theories; they target his denial of confirmation and his single-hypothesis falsification."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The failure of pure falsificationism motivates both Kuhn's social alternative and the social division of the imaginative and critical voices."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Popper Replaced Confirmation with Falsification as the Mark of Science [prerequisite]; Good Science Mixes Imaginative and Critical Voices Across People [elaboration]. For the first link: Establishes the view this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Kuhn Recast Science as a Two-Process Social Enterprise",
+      "path": "threads/Kuhn Recast Science as a Two-Process Social Enterprise.md",
+      "note_sha256": "e2ac18cdfb88bdb599494d2f4de192a9ea874790c726ae5523e266a7ed4deda4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How did Kuhn change the philosophy of science?” with the scoped proposition: Kuhn recast science as a two-process social enterprise: extended periods of consensus-based 'normal science' within a paradigm are punctuated by non-cumulative 'revolutions' in which one paradigm replaces another."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Paradigms organize fields”, mechanism “Two kinds of change”, inference “History mixed back into philosophy” sequence. It begins with Chapter 5 introduces [[Paradigm]] as a package of claims, methods, and exemplars that organizes a field's normal science, replacing the older picture of science as permanent critical openness. It closes the chain with Kuhn deliberately mixed historical and philosophical questions, breaking the logical empiricists' wall between the context of discovery and the context of justification. This turn draws on [[Paradigm]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: A Trojan horse for logical empiricism (Chapter 5, on Structure as a Trojan horse for logical empiricism); Revolutions as the second process (Chapter 6, on revolutions as the second process in Kuhn's picture). The first anchor explains: Chapter 5 notes that Structure was published in the logical empiricists' own encyclopedia series, a 'Trojan horse' that came to be seen as having destroyed the movement from within."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Kuhn spent much of his later career distancing himself from the radical relativist readings built on his work; the connection to logical empiricism is more complicated than the popular story allows."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Kuhn's recasting makes social consensus and historical discontinuity central to the philosophy of science and motivates the sociology of science and the framework theories that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Normal Science Is Puzzle-Solving Within a Paradigm [elaboration]; Scientific Revolutions Are Non-Cumulative Conversions Between Incommensurable Paradigms [elaboration]; Framework Theories Struggle to Rationalize Choice Between Rival Programs [elaboration]. For the first link: Develops the first of Kuhn's two processes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Normal Science Is Puzzle-Solving Within a Paradigm",
+      "path": "threads/Normal Science Is Puzzle-Solving Within a Paradigm.md",
+      "note_sha256": "863307e66fb0fd2baf79a50901632837e9d9b75f6ade06dec3ca067f059159f0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What does science look like when it is not undergoing a revolution?” with the scoped proposition: Normal science, in Kuhn's sense, is organized puzzle-solving within a paradigm: practitioners agree on which problems matter, how to attack them, and what counts as a solution, producing cumulative empirical progress."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered mechanism “Agreement on fundamentals”, evidence “Cumulative progress” sequence. It begins with In normal science, practitioners agree on which problems are important, how to approach them, and how to assess solutions, because the [[Paradigm]] supplies all three. It closes the chain with Within a period of normal science there is clear progress, as the field's puzzle-solving work cumulates detailed results - the feature that makes normal science so effective. This turn draws on [[Paradigm]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "“Anomaly and crisis” describes what ends normal science, not a concrete instance of puzzle-solving within a paradigm; chapter 5’s Skinnerian behaviorism and molecular-genetics cases are omitted."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The descriptive/normative ambiguity is noted but not developed into the chapter’s concrete counterpressure: one-paradigm-per-field and faith-like commitment may exaggerate actual science."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Normal science sets up the revolutions chapter by showing what it is that revolutions disrupt."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Kuhn Recast Science as a Two-Process Social Enterprise [prerequisite]; Dogmatic Closure of Debate Is Functionally Necessary for Science [qualification]. For the first link: Establishes the two-process picture this elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Dogmatic Closure of Debate Is Functionally Necessary for Science",
+      "path": "threads/Dogmatic Closure of Debate Is Functionally Necessary for Science.md",
+      "note_sha256": "cf4c75f83c698bc813885242042e48dfcf0ffe219d0a5ac5b304acf76d288086",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can features that look like flaws actually help science?” with the scoped proposition: Kuhn's normatively striking claim is that the dogmatic closing of debate about fundamentals is not a flaw but a functional prerequisite of science's effectiveness - without it the cooperative accumulation of detailed results could not occur."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “The two strands in tension”, inference “An invisible-hand structure” sequence. It begins with Chapter 5 identifies the most fascinating feature of Structure as the relationship between Kuhn's emphasis on arbitrary, rigid indoctrination and his suggestion that these features are the key to science's success. This turn draws on [[Paradigm]]. It closes the chain with Arbitrariness and rigidity at the individual level combine to produce effectiveness at the level of the whole - an 'invisible hand' structure analogous to Adam Smith's defense of markets. This turn draws on [[Paradigm]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: A supremely efficient instrument (Chapter 6, on science as a supremely efficient instrument). The first anchor explains: Chapter 6 reports Kuhn's claim that the combination of normal science and revolutions makes science a 'supremely efficient instrument' for exploring the world."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: This functional claim is interpretive; some readers regard it as colorful rather than essential to Kuhn's message."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The functional claim explains why Kuhn's picture is not merely a description of dogma but a theory of how science's distinctive effectiveness arises."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Normal Science Is Puzzle-Solving Within a Paradigm [prerequisite]; Scientific Revolutions Are Non-Cumulative Conversions Between Incommensurable Paradigms [elaboration]. For the first link: Establishes the normal science whose closure this explains."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Scientific Revolutions Are Non-Cumulative Conversions Between Incommensurable Paradigms",
+      "path": "threads/Scientific Revolutions Are Non-Cumulative Conversions Between Incommensurable Paradigms.md",
+      "note_sha256": "e25e3b29d8b7480c9694e793e8e711e39a85dbe96f0e6b3186f97015b68a6c05",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What happens during a scientific revolution?” with the scoped proposition: Scientific revolutions are non-cumulative, gestalt-like conversions between paradigms: a crisis plus the appearance of a problem-solving alternative triggers a replacement in which some past achievements are lost rather than preserved."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered mechanism “Crisis plus a new candidate”, evidence “Conversion, not proof”, inference “Non-cumulative gain and loss” sequence. It begins with Chapter 6 argues that large-scale change usually requires both a crisis and the appearance of a new candidate paradigm, since we do not find pure falsifications of one paradigm without simultaneous acceptance of another. This turn draws on [[Paradigm]]. It closes the chain with Revolutions have a 'non-cumulative' nature: in a revolution you always gain some things and lose some things, and there is no unbiased way to weigh the balance. This turn draws on [[Incommensurability]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: The Copernican precedent (Chapter 6, on the Copernican revolution as precedent). The first anchor explains: Chapter 6 draws on the Copernican revolution (treated historically in chapter 1) as the paradigmatic example of a paradigm replacement involving both crisis and a problem-solving alternative."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Kuhn's claims about the role of crisis are qualified and contested; some important revolutions (genetics around 1900, molecular biology) look less crisis-induced than his mechanism demands."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The non-cumulative character of revolutions sets up the incommensurability thesis and the contested links to relativism and progress."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Kuhn Recast Science as a Two-Process Social Enterprise [prerequisite]; Incommensurability Does Not Entail Relativism [qualification]. For the first link: Establishes the two-process picture this elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "Incommensurability Does Not Entail Relativism",
+      "path": "threads/Incommensurability Does Not Entail Relativism.md",
+      "note_sha256": "9d97bce7187151fbaf09a1ba811a40d540e9a9c24cf43c854cefb2b9fa971da0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does Kuhn's incommensurability slide into relativism?” with the scoped proposition: Kuhn's incommensurability of meaning and standards between paradigms is a real and important phenomenon, but it does not entail relativism: paradigm-switchers retain enough shared values and partial communication to make reasoned (if non-algorithmic) comparison possible."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Two aspects”, reply “Shared values remain” sequence. It begins with Chapter 6 distinguishes incommensurability of meaning (terms differ across paradigms) from the more important incommensurability of standards (what counts as a good theory differs). This turn draws on [[Incommensurability]]. It closes the chain with Kuhn's later work holds that theories should be accurate, consistent, broad in scope, simple, and fruitful - shared values that provide a basis for theory choice even when they trade off. This turn draws on [[Incommensurability]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Scientific bilingualism (Chapter 6, on scientific bilingualism against total incommensurability). The first anchor explains: Godfrey-Smith notes that historians have not found many cases of total communication failure across paradigms; scientists are often adept 'bilinguals' who improvise pidgin bridges between frameworks."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Kuhn's own later essays may change rather than merely clarify the views in Structure, so the moderate reading is itself contested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The moderate reading blocks the radical relativist conclusions sometimes drawn from Kuhn and preserves a role for reasoned theory choice."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Scientific Revolutions Are Non-Cumulative Conversions Between Incommensurable Paradigms [prerequisite]. For the first link: Establishes the revolution account this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Framework Theories Struggle to Rationalize Choice Between Rival Programs",
+      "path": "threads/Framework Theories Struggle to Rationalize Choice Between Rival Programs.md",
+      "note_sha256": "a5cca578b2c6d64c42bde52546bf71f1a1c20c51f096b254972aba814b75c9ec",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What did Lakatos, Laudan, and Feyerabend make of Kuhn's picture?” with the scoped proposition: Post-Kuhn framework theories (Lakatos, Laudan, Feyerabend) generalized the paradigm idea to competing research programs or traditions, but struggled to provide a non-empty rule for when rational scientists should switch between frameworks."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The three moves analyze Lakatos, while Laudan appears only as an anchor and Feyerabend only as a limit; the body therefore does not support the claim about post-Kuhn framework theories as a class."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Laudan's research traditions (Chapter 7, on Laudan's research traditions). The first anchor explains: Chapter 7 presents Larry Laudan's research traditions as a superior version that drops the hard-core/protective-belt split and emphasizes changing aims as well as methods."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Recasting Feyerabend as a reductio does not qualify the broad claim that framework theories struggle; it omits the source’s judgment that Laudan produced an impressive normative theory."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The framework theories expose a genuine gap - the absence of a rule for switching - that Kitcher's division-of-labor models later address from a different angle."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Kuhn Recast Science as a Two-Process Social Enterprise [prerequisite]; Lakatos's Research Programs Need but Lack an Abandonment Rule [qualification]; Feyerabend's Anarchism Exposes the Limits of Methodological Rules [qualification]. For the first link: Establishes the Kuhnian picture these theories generalize."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "The Social Structure of Science Is Part of the Answer to Its Distinctiveness",
+      "path": "threads/The Social Structure of Science Is Part of the Answer to Its Distinctiveness.md",
+      "note_sha256": "ecd619a82f2b6a8bb9c77807e47d0e7d5c18f5827d6776360e0a28b74628be8f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is what makes science special its social organization rather than its method?” with the scoped proposition: What makes science distinctive and especially successful is, in significant part, its unique social structure: the reward systems, norms, and institutions that organize scientific communities and make them collectively responsive to experience."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “The third founding answer”, evidence “Trust and cooperation are essential”, inference “Empiricism socialized” sequence. It begins with Chapter 1 introduces the social structure of scientific communities as the third of the three founding answers to what makes science distinctive, alongside empiricism and mathematics. This turn draws on [[Reward System of Science]]. It closes the chain with The empiricist can argue that scientific social organization is what makes communities uniquely responsive to experience - the synthesis Godfrey-Smith develops in the book's conclusion. This turn draws on [[Reformed Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: The Royal Society and the allocation of credit (Chapter 1, on the Royal Society and credit allocation); Merton's sociology of scientific norms and rewards (Chapter 8, on Merton's social structure of science); Social structure folded back into empiricism (Chapter 11, on social structure folded into empiricism). The first anchor explains: Chapter 1 notes that the great scientific societies like the Royal Society arose early to handle the allocation of credit and create communities of trusted co-workers, an institutional invention central to science's effectiveness."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The social-structure answer can be developed in a radical form (the strong program) that Godfrey-Smith rejects; the moderate form is what the book endorses."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The social-structure answer motivates the sociology chapter, the feminist critiques, and the naturalistic social epistemology of Hull and Kitcher."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Merton's Norms and Reward System Describe How Scientific Communities Hold Together [elaboration]; The Strong Program's Symmetry Principle Overreaches [counterpoint]; Hull and Kitcher Show How Selfish Rewards Yield Community-Optimal Science [application]. For the first link: Develops the classical sociological account."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "Merton's Norms and Reward System Describe How Scientific Communities Hold Together",
+      "path": "threads/Merton's Norms and Reward System Describe How Scientific Communities Hold Together.md",
+      "note_sha256": "c00be7202a56d3cddc38e3cf05ad519bf1912dc80eefb62026eef643fec94863",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What did the 'old' sociology of science find?” with the scoped proposition: Merton's sociology describes science through a set of institutional norms (universalism, communism, disinterestedness, organized skepticism) and a reward system based on recognition for originality, which together explain both productive cooperation and characteristic deviances like fraud and priority disputes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered mechanism “The four norms”, mechanism “Recognition as the currency”, evidence “Deviance as a byproduct” sequence. It begins with Chapter 8 lays out Merton's norms of universalism, communism, disinterestedness, and organized skepticism as the basic values governing scientific communities. This turn draws on [[Reward System of Science]]. It closes the chain with The reward system mostly encourages originality but can misfire into fraud (rare), plagiarism (less rare), and accusation-of-plagiarism (very common), each predicted by the structure of the reward. This turn draws on [[Reward System of Science]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Galileo, Newton, Gallo-Montagnier (Chapter 8, on priority disputes as evidence for recognition). The first anchor explains: Chapter 8 traces the pattern of priority disputes from Galileo and Newton's fights with Hooke and Leibniz to the modern Gallo-Montagnier dispute over HIV, with the Darwin-Wallace gentlemanly non-dispute as the famous exception."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Godfrey-Smith notes that the norm of disinterestedness is hard to preserve once one accepts Merton's own analysis of the reward system, and that 'organized skepticism' must be balanced against Kuhnian trust."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Merton's account supplies the descriptive basis that Hull and Kitcher later operationalize with explicit mechanisms."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: The Social Structure of Science Is Part of the Answer to Its Distinctiveness [prerequisite]; Hull and Kitcher Show How Selfish Rewards Yield Community-Optimal Science [application]. For the first link: Establishes the broader answer Merton elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "The Strong Program's Symmetry Principle Overreaches",
+      "path": "threads/The Strong Program's Symmetry Principle Overreaches.md",
+      "note_sha256": "3dcab2585daf487fd5a4f08b4d90a2ecf9720827d2ba99508da38d598ae65e63",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Where does the 'new' sociology of scientific knowledge go wrong?” with the scoped proposition: The Edinburgh strong program's symmetry principle - that true and false beliefs require the same kinds of causal explanation - overreaches when it refuses the real world any role in explaining the success of scientific belief."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Symmetry as methodology”, objection “The world locked out” sequence. It begins with Chapter 8 presents the strong program's [[Symmetry Principle]] as the tenet that all beliefs, true and false, should be approached with the same kinds of explanations, without letting our assessment of truth shape the explanation. It closes the chain with The strong implication that the real world should have no special role in explaining why successful scientific beliefs succeed is an overreach: responsiveness to the world is a legitimate causal factor without being 'unmediated compulsory force'. This turn draws on [[Symmetry Principle]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Latour and the enrollment of allies (Chapter 8, on Latour on enrolling allies and stabilizing facts); Naturalism's divergence from the strong program (Chapter 10, on naturalism diverging from the symmetry principle); The realism debate as a test of the symmetry principle (Chapter 12, on the realism debate exposing the symmetry principle's limits). The first anchor explains: Chapter 8 introduces Latour's actor-network treatment of science as a process of enrolling allies and stabilizing facts, an influential further development of the new sociology."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Symmetrical investigation of belief is good methodology; the objection is specifically to banning the world as an explanatory factor."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The overreach of the strong program sets up the realism chapter's defense of the world's role and the cautionary tale of the Science Wars."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: The Social Structure of Science Is Part of the Answer to Its Distinctiveness [prerequisite]; Scientific Realism Is Defensible Without Optimism About Current Theories [application]. For the first link: Establishes the social-structure answer whose radical form this criticizes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Who Does Science Can Affect What Science Finds",
+      "path": "threads/Who Does Science Can Affect What Science Finds.md",
+      "note_sha256": "64a3832720d472b5093249e1d81a9274febdb34d1e4f058de2ce4754d0512372",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does the identity of researchers affect the content of science?” with the scoped proposition: Feminist critiques of science show, with cases such as primatology, that the gender and social position of researchers can materially affect the content of scientific theories, so 'who does science' is an epistemological and not merely a political question."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “From politics to philosophy”, evidence “The primatology case”, inference “Epistemic consequence” sequence. It begins with Chapter 9 distinguishes the bare political point that women were excluded from science (which raises no philosophical issue) from feminist work that engages the content and methods of science. This turn draws on [[Reward System of Science]]. It closes the chain with If who does science affects its content, and diversity of perspective is epistemically valuable, then exclusion is not only unjust but epistemically costly. This turn draws on [[Naturalism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Lloyd's Man of Reason (Chapter 9, on Lloyd's history of reason and gender). The first anchor explains: Chapter 9 introduces Genevieve Lloyd's historical argument that the concept of reason evolved in association with maleness and in opposition to a feminized nature, exemplified by Bacon's marital imagery for the mind's relation to nature."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The inferential chain from 'gender affects content' to 'diversity is epistemically valuable' involves many 'ifs' that Godfrey-Smith flags rather than asserts outright."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The feminist critique informs the social-structure-and-empiricism discussion of chapter 11 and the institutional concerns of the conclusion."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: The Social Structure of Science Is Part of the Answer to Its Distinctiveness [prerequisite]; Scientific Institutions Are Fragile and Worth Defending [application]. For the first link: Establishes the broader answer this supports."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Naturalism Refounds the Philosophy of Science on Science Itself",
+      "path": "threads/Naturalism Refounds the Philosophy of Science on Science Itself.md",
+      "note_sha256": "129c312149cf71a9773cc282c97b83fceadb70d0a0507d42b9fe7b292e49222d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What should replace logical empiricism as a methodology for philosophy of science?” with the scoped proposition: Naturalism - the view that philosophy should be continuous with science and begin from our best scientific picture of ourselves - is the proper successor to logical empiricism as a methodology for the philosophy of science."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Continuity with science”, mechanism “Normativity retained”, inference “Science as a resource” sequence. It begins with Chapter 10 summarizes [[Naturalism]] by saying philosophy should be continuous with science, beginning from our best current scientific picture of human beings and their place in the universe. It closes the chain with On the author's naturalism, science is a resource for settling traditional philosophical questions about belief, justification, and knowledge rather than a replacement for philosophy or the source of its agenda. This turn draws on [[Naturalism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Quine and Dewey (Chapter 10, on Quine and Dewey as naturalists); Naturalism applied to science as a process (Chapter 11, on naturalism applied to science as a process). The first anchor explains: Chapter 10 locates the naturalist tradition in Quine's argument that epistemology should be continuous with empirical psychology and in Dewey's earlier exemplification of a working naturalism."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Naturalism is a broad church; not everything called naturalistic is defensible, and the slogan 'continuity with science' must be spelled out to do work."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Naturalism becomes the methodological standpoint from which the book diagnoses the theory-ladenness debate and rebuilds empiricism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Theory-Ladenness Is Real but Epistemically Manageable [application]; Hull and Kitcher Show How Selfish Rewards Yield Community-Optimal Science [application]; The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure [elaboration]. For the first link: Develops the central worked example of naturalism in action."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Theory-Ladenness Is Real but Epistemically Manageable",
+      "path": "threads/Theory-Ladenness Is Real but Epistemically Manageable.md",
+      "note_sha256": "d439f5dc877724348b570d38d9ba4eb14abffeea2366ed3cf6f251938ad3939b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does the theory-ladenness of observation defeat empiricism?” with the scoped proposition: The theory-ladenness of observation, the central argument of radical critics against empiricism, is real but epistemically manageable: once examined naturalistically, many forms of theory-loading turn out to be benign and do not defeat observation's role as evidence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The thread moves from a taxonomy of theory-loading directly to a benign naturalistic resolution without explaining Fodor’s Müller-Lyer/module argument or how it supports that inference."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "“A naturalistic case study” merely labels the chapter’s role; it omits the actual Müller-Lyer illusion, the persistence of the illusion under corrective knowledge, and Fodor’s modular explanation."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note says some forms are threatening but never identifies them, while the source distinguishes perceptual loading from theory-shaped interpretation and the remaining holism problem."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The naturalistic resolution removes the main radical weapon against empiricism and opens the way to a reformed empiricism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Naturalism Refounds the Philosophy of Science on Science Itself [prerequisite]; The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure [application]. For the first link: Establishes the methodology used to resolve the debate."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Hull and Kitcher Show How Selfish Rewards Yield Community-Optimal Science",
+      "path": "threads/Hull and Kitcher Show How Selfish Rewards Yield Community-Optimal Science.md",
+      "note_sha256": "725c8d25e79205ba855090a22e9af4d024489e2bef2ebf76d6a42d7827967c4e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Can individual self-interest produce good science at the community level?” with the scoped proposition: Hull's and Kitcher's naturalistic models show how a reward system based on individual use and citation can, via divided labor and 'invisible hand' mechanisms, produce community-level distributions of effort that make science responsive to the world."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered mechanism “Hull on use and citation”, evidence “Kitcher's divided pie”, inference “An invisible hand” sequence. It begins with Chapter 11 develops Hull's claim that the main professional motivation is to have one's work used and cited, which explains citation networks, selective checking, and the severity of fraud relative to theft. This turn draws on [[Reward System of Science]]. It closes the chain with The overall picture has an invisible-hand structure: selfish individual behaviors combine to produce good outcomes for the community, possibly ones individuals are unaware of. This turn draws on [[Reward System of Science]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Strevens's correction (Chapter 11, on Strevens's contribution-proportional correction). The first anchor explains: Chapter 11 reports Michael Strevens's follow-up showing Kitcher's equal-pie scheme encourages free-riding, and proposing a contribution-proportional scheme that is both better for the community and closer to actual science."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Godfrey-Smith notes several ways the harmony might be overstated: the Skinner-Tolman case suggests pushiness can beat better science, and commercialization may be changing the reward structure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: These models give positive mechanisms for world-responsiveness rather than assuming it, supporting the reformed-empiricism conclusion."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Naturalism Refounds the Philosophy of Science on Science Itself [prerequisite]; Merton's Norms and Reward System Describe How Scientific Communities Hold Together [prerequisite]. For the first link: Establishes the methodology these models exemplify."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Scientific Realism Is Defensible Without Optimism About Current Theories",
+      "path": "threads/Scientific Realism Is Defensible Without Optimism About Current Theories.md",
+      "note_sha256": "0c6c855326c97b0e6dfcaf8d2b9796c1f512383b19024f9bb45392db693ba0f2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Can we be realists about science without betting on the truth of our current theories?” with the scoped proposition: Scientific realism - that we inhabit a mind-independent reality and that one actual, reasonable aim of science is to represent both observable and unobservable aspects of it - is defensible, and its defense need not commit us to optimism about the truth of our current theories."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Commonsense realism naturalized”, mechanism “The two-clause realism”, inference “Commitment without optimism” sequence. It begins with Chapter 12 formulates a naturalized commonsense realism: we inhabit a common reality whose structure exists independently of what people think, except insofar as it is comprised of or dependent on thoughts in ways science might uncover. This turn draws on [[Scientific Realism]]. It closes the chain with By separating the realist commitment from any level of current-theory confidence, the formulation is compatible with a range of pessimism short of the extreme. This turn draws on [[Scientific Realism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Electrons then and now (Chapter 12, on the electrons-then-and-now framing); Bayesian tools for weighing realist confidence (Chapter 14, on Bayesian calibration of realist confidence). The first anchor explains: Chapter 12 frames the debate with the question of whether the world of 1000 A.D. was a world of electrons, contrasting the realist's 'yes' with the constructivist's denial."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Extreme pessimism - holding it nearly impossible for us to get to the right theories - is not compatible with this realism, since representing reality would then not be a reasonable aim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The two-clause realism absorbs the pessimistic meta-induction and sets up the engagement with constructivism and constructive empiricism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Metaphysical Constructivism Trades One Error for Another [counterpoint]; Constructive Empiricism Is the Strongest Moderate Antirealism [counterpoint]; The Pessimistic Meta-Induction Constrains but Does Not Defeat Realism [qualification]. For the first link: Develops the radical antirealist rival."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Metaphysical Constructivism Trades One Error for Another",
+      "path": "threads/Metaphysical Constructivism Trades One Error for Another.md",
+      "note_sha256": "746ff971ede85c2315beef6f542835ff622f837ca8ff959bba52c40986b4b812",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the world really made by theorizing?” with the scoped proposition: Metaphysical constructivism (Kuhn-at-his-worst, Latour, Goodman) - the view that the world is in some sense made by theorizing - trades the error of a reality stamping itself on a passive mind for the equal and opposite error of a mind constructing reality."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “The constructivist claim”, objection “One error for another” sequence. It begins with Chapter 12 presents metaphysical constructivism as the view that we must regard the world as created or constructed by theorizing, held in various forms by Kuhn, Latour, and Goodman. This turn draws on [[Scientific Realism]]. It closes the chain with The view is diagnosed as an overreaction: the field-level desire to oppose the 'Bad View' of a reality stamping itself on a passive mind pushes writers to assert its simple reversal, exchanging one error for another. This turn draws on [[Scientific Realism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: The Kantian template (Chapter 12, on the Kantian template for constructivism). The first anchor explains: Chapter 12 traces the constructivist structure to Kant's noumenal/phenomenal distinction, with the relativist twist that different communities impose different conceptual schemes to make different 'phenomenal worlds'."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Harmless social constructivism about theories and classifications is fully compatible with realism; the objection targets the constructivism of reality itself."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The diagnosis clears the ground for the realist position by removing its most striking rival."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Scientific Realism Is Defensible Without Optimism About Current Theories [prerequisite]. For the first link: Establishes the realism this rival attacks."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Constructive Empiricism Is the Strongest Moderate Antirealism",
+      "path": "threads/Constructive Empiricism Is the Strongest Moderate Antirealism.md",
+      "note_sha256": "dc00e22e2e542ee2839566458762348c6898761c9faf0c04e199d62ce12acb77",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the most careful alternative to scientific realism?” with the scoped proposition: Van Fraassen's constructive empiricism - that the aim of science is empirical adequacy, not truth about the unobservable - is the strongest and most careful moderate antirealism, conceding observable realism while withholding commitment to unobservables."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves define constructive empiricism and place it against realism, but they do not establish the evaluative claim that it is the strongest and most careful moderate antirealism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: A scientist's instrumentalism (Chapter 12, on the instrumentalist tradition among scientists). The first anchor explains: Chapter 12 notes that quite a few working scientists, especially in physics, have expressed instrumentalist views of just this kind, treating theories as devices for dealing with experience."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Constructive empiricism must defend a sharp observable/unobservable line that is itself contested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Constructive empiricism sets the terms of the most serious engagement in the realism debate and frames the book's own position."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Scientific Realism Is Defensible Without Optimism About Current Theories [prerequisite]. For the first link: Establishes the realism this view denies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Explanation Cannot Be Reduced to Subsumption Under a Law",
+      "path": "threads/Explanation Cannot Be Reduced to Subsumption Under a Law.md",
+      "note_sha256": "511f9cc8125a27acdb4ebd8ec916bc0fda580d3cdf09f75b39eb7035b64e5096",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What does it take to explain, rather than merely predict, a phenomenon?” with the scoped proposition: Hempel's covering-law model of explanation - to explain is to deduce the event from a law and initial conditions - fails: symmetry and irrelevance counterexamples show that subsumption under a law is neither necessary nor sufficient for genuine explanation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “The covering-law model”, evidence “The asymmetry counterexample”, objection “Irrelevance” sequence. It begins with Chapter 13 presents the [[Covering Law Model of Explanation]] in its deductive-nomonical and inductive-statistical forms: to explain is to subsume the event under a law. It closes the chain with A law plus an irrelevant condition still satisfies the model's form, so subsumption is also insufficient: one can 'explain' with a premise that contributes nothing. This turn draws on [[Covering Law Model of Explanation]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Causation and unification as successors (Chapter 13, on the causal and unificationist successors). The first anchor explains: Chapter 13 surveys the causal and unificationist successors - Salmon on causal processes and Friedman/Kitcher on unification - that address the asymmetry and irrelevance problems."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The covering-law model captures something real about some scientific explanations, so the point is that subsumption is not the whole story, not that it is useless."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The failure of the covering-law model motivates the move to causal and unificationist accounts of explanation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Causation and Unification Are the Live Successors to the Covering-Law Model [elaboration]. For the first link: Develops the successor theories."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One",
+      "path": "threads/Bayesianism Is the Best Mathematical Model of Evidence but Not a Complete One.md",
+      "note_sha256": "1f59e100044871febfe1b6039903b36338fd7cde00333fb4ee20f649569f171b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does Bayesian probability solve the confirmation problem?” with the scoped proposition: Bayesianism - modeling rational belief by subjective probabilities updated by conditionalization via Bayes's theorem - is the strongest contemporary mathematical model of confirmation, but its dependence on subjective priors and its struggles with novel evidence mean it is not a complete theory of evidence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The objection move lists old evidence as a weakness, while the Limits section says Bayesianism handles old evidence far better; the two assessments are not reconciled."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: The Dutch book (Chapter 14, on the Dutch book defense of the axioms). The first anchor explains: Chapter 14 gives the Dutch book argument that agents whose degrees of belief violate the probability axioms are vulnerable to sure-loss betting contracts, as a rationality foundation."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The qualification calls old evidence a comparative strength without explaining the “special moves” required by chapter 14 and directly conflicts with the preceding objection."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Bayesianism reframes the confirmation problem inherited from chapter 3 and connects to the procedural naturalism of the book's conclusion."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Pure Logical Confirmation of Theories Cannot Be Made to Work [prerequisite]; Procedural Naturalism Links Evidence, Method, and Community [application]. For the first link: Establishes the problem Bayesianism inherits."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure",
+      "path": "threads/The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure.md",
+      "note_sha256": "5cf7abe648d512ce6532fdc34e802fe34b3f2d5b6248790c88782e8af5506e28",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What positive view does the book end with?” with the scoped proposition: The book's positive conclusion is an empiricism reformed: science is a social strategy that exploits contact with the world via experience, made effective by the reward systems and institutions that let communities, not just individuals, be responsive to evidence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “A muddy paste”, mechanism “A social strategy”, inference “Reconciling the apparent tensions” sequence. It begins with Chapter 15 opens by accepting that the result is a 'muddy paste' of [[Reformed Empiricism]], social structure, and realism rather than a clean single-principle theory. It closes the chain with Chapter 15 argues that the apparent tensions among empiricism, social structure, and realism dissolve once [[Naturalism]] reframes each: observation is theory-laden but evidential, communities matter, and realism is modest."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The “last challenge” anchor does not state the challenge, while the other anchors summarize chapter roles rather than give a concrete case for how social organization reforms empiricism."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The reformed empiricism is avowedly hybrid; it does not claim to reduce science to a single principle."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The conclusion integrates the book's three founding answers and motivates the normative concern for scientific institutions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Science Is a Strategy for Connecting Thought to the World [prerequisite]; Naturalism Refounds the Philosophy of Science on Science Itself [prerequisite]; Scientific Institutions Are Fragile and Worth Defending [application]. For the first link: Establishes the whole-book thesis this synthesizes."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "The Scope of Science Is Genuinely Contested",
+      "path": "threads/The Scope of Science Is Genuinely Contested.md",
+      "note_sha256": "50907161c0897a656f8487730ff4a3259f8bf1353fc81b081c069bf7c9ae23f3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Can we settle in advance what counts as science?” with the scoped proposition: The scope of 'science' is genuinely contested, both rhetorically and substantively: there is no agreed list of what counts as science, and the dispute tracks real disagreements about method, history, and institutional identity."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “A loaded word”, evidence “A gray border”, inference “Two kinds of question” sequence. It begins with Chapter 1 notes that 'science' is a loaded and rhetorically powerful word, so people argue constantly about which kinds of intellectual work count, using 'scientific' to suggest rigor or 'scientistic' to suggest dehumanization. This turn draws on [[Empiricism]]. It closes the chain with Despite the contested scope, we can still aim at both a general understanding of how humans gain knowledge and an understanding of what makes post-Revolution science distinctive, moving back and forth between them. This turn draws on [[Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Stanford's anthropology split (Chapter 1, on the Stanford anthropology split). The first anchor explains: Chapter 1 illustrates the live stakes with Stanford's split of its anthropology department over whether the field is a science linked to biology or an interpretive discipline linked to the humanities."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The contest over scope does not stop us outlining the kind of understanding we want; it just means we cannot settle the extension here."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The contested scope motivates both the demarcation problem (Popper) and the care with which the book frames its claims."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Science Is a Strategy for Connecting Thought to the World [prerequisite]. For the first link: Establishes the root claim this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Mathematical Structure Is One Piece but Not the Whole of What Makes Science Special",
+      "path": "threads/Mathematical Structure Is One Piece but Not the Whole of What Makes Science Special.md",
+      "note_sha256": "f1d47f1d9962a25c8e490cdb0e786d6078349c6e5a3578e5752fd445396020d6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is mathematics what makes science distinctive?” with the scoped proposition: The Galilean idea that mathematics is what makes science special is an important partial truth but not the whole story, since some of the greatest science (notably Darwin's) proceeds without much mathematics."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Galileo's book of nature”, objection “Darwin without mathematics” sequence. It begins with Chapter 1 introduces the Galilean idea that the book of nature is written in mathematics, as the second of the three founding answers about what makes science distinctive. This turn draws on [[Empiricism]]. It closes the chain with Darwin's Origin of Species - one of the greatest achievements in all of science - makes no real use of mathematics, so mathematical tools cannot be essential to all great science. This turn draws on [[Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Combining with empiricism (Chapter 1, on mathematics combined with empiricism). The first anchor explains: Chapter 1 suggests the sensible view is that mathematics used as a tool within an empiricist outlook is what makes much science special, avoiding a false opposition between mathematics and experience."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Mathematics is of huge importance in physics; the point is that it is not necessary for all science, not that it is negligible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Mathematics is demoted from a defining feature of science to an important tool within it, clearing space for the empiricist and social-structure answers."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Empiricism Is the Founding Answer to What Makes Science Distinctive [prerequisite]. For the first link: Establishes the broader branch this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "The Scientific Revolution Established the Image of Science the Book Interrogates",
+      "path": "threads/The Scientific Revolution Established the Image of Science the Book Interrogates.md",
+      "note_sha256": "43452065f65abc96ef4fe944fc8658d50c390e9556b107c82886049d4468275c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What historical event frames the whole debate?” with the scoped proposition: The Scientific Revolution established the canonical image of science - a combination of Copernican astronomy, mechanism, experiment, and mathematical analysis - that all subsequent philosophy of science interrogates."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered evidence “From Copernicus to Newton”, inference “The image established” sequence. It begins with Chapter 1 sketches the Scientific Revolution from Copernicus's 1543 heliocentric theory through Galileo's telescopic observations, Kepler's ellipses, and the mechanical philosophy to Newton's 1687 Principia. This turn draws on [[Empiricism]]. It closes the chain with By 1700 the Scholastic worldview had given way to a combination of Copernicanism and mechanism, with experiment and mathematical analysis triumphant - the image of science that defines the subject. This turn draws on [[Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Mechanism and the clockwork universe (Chapter 1, on mechanism and the clockwork universe). The first anchor explains: Chapter 1 presents the mid-seventeenth-century rise of mechanism - the world as corpuscles interacting by contact, like a clock - as a central intellectual change within the Revolution, embedded in Boyle's program of experiment."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Some historians doubt whether 'the Scientific Revolution' is a coherent single episode; the book uses the phrase in the traditional way while noting the controversy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The Revolution supplies the historical cases (Copernicus, Galileo, Newton) reused across the paradigms and realism debates."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Empiricism Is the Founding Answer to What Makes Science Distinctive [prerequisite]. For the first link: Establishes the branch whose history this elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "The Context of Discovery and Context of Justification Were Wrongly Severed",
+      "path": "threads/The Context of Discovery and Context of Justification Were Wrongly Severed.md",
+      "note_sha256": "d14015beb29cf34d6f692049346a6b48b97acaf597c6c9778d0d70ab332d1ef5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Where did logical empiricism's self-isolation come from?” with the scoped proposition: The logical empiricist separation of the context of discovery from the context of justification - walling the history and psychology of science off from its philosophical-logical analysis - was a mistake that Kuhn and the naturalists rightly overthrew."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Reichenbach's distinction”, objection “Kuhn's mix” sequence. It begins with Chapter 2 reports Reichenbach's distinction between the context of discovery (historical and psychological) and the context of justification (logical and philosophical), which logical empiricism used to wall history off. This turn draws on [[Logical Empiricism]]. It closes the chain with Kuhn deliberately mixed historical and philosophical questions, and the naturalists followed him in tearing down the wall, showing that history bears on justification. This turn draws on [[Logical Empiricism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: A 'big mistake' (Chapter 2, on the dismissal as a big mistake); Naturalism blurring the discovery-justification border (Chapter 10, on naturalism dissolving the discovery-justification split). The first anchor explains: Chapter 2 notes that logical positivism's tendency to dismiss the relevance of history and psychology to philosophy of science 'came to be regarded as a big mistake' in time."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The distinction is not best read as a temporal 'before-and-after' but as a methodological separation; the mistake was using it to exclude history entirely."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The overthrow of the wall enables the historical and naturalistic work of the book's second half."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Logical Empiricism Tried to Rebuild Empiricism with Logical Tools [prerequisite]. For the first link: Establishes the school whose mistake this diagnoses."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Good Science Mixes Imaginative and Critical Voices Across People",
+      "path": "threads/Good Science Mixes Imaginative and Critical Voices Across People.md",
+      "note_sha256": "af927997d953caf17740fb283aa5c03254eab2ee327edddebc74340cea276f18",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Where does the dialogue between speculation and criticism actually occur?” with the scoped proposition: Good science combines an imaginative, speculative voice with a hard-headed critical voice, distributed across different people in the community rather than localized in each individual scientist."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Popper's two-voice ideal”, mechanism “Distributed across people” sequence. It begins with Chapter 11 recalls that many philosophers, Popper included, have been attracted to a picture of science as a dialogue between an imaginative voice and a critical voice. This turn draws on [[Falsificationism]]. It closes the chain with Hull's account of the [[Reward System of Science|reward system]] explains why the dialogue actually occurs: there is no need for individuals to be skeptical of their own work, because others - whose own work is affected - will do the checking."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Popper's cowboy with a violin (Chapter 4, on Popper's cowboy-with-violin image). The first anchor explains: Chapter 4 had offered Popper's image of the good scientist as a hard-headed cowboy with a Stradivarius in his saddlebags - combining tough-mindedness with creativity - which the social account of chapter 11 revises."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The social version does not deny that some individuals combine both voices; it explains why they need not."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The social account supplies the mechanism Popper's ideal lacked and connects the Popper critique to the social-structure answer."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Falsification Fails as a Complete Theory of Scientific Testing [prerequisite]. For the first link: Establishes the Popper critique this elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T33",
+      "name": "Feyerabend's Anarchism Exposes the Limits of Methodological Rules",
+      "path": "threads/Feyerabend's Anarchism Exposes the Limits of Methodological Rules.md",
+      "note_sha256": "ddc496517f77b60eaeee76113d0dbe7ededa6777be831b50dc681ceaa195ba04",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What does Feyerabend's 'anything goes' amount to?” with the scoped proposition: Feyerabend's epistemological anarchism ('anything goes') functions less as a positive theory than as a reductio exposing the limits of any fixed methodology for science."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The thread reduces Feyerabend’s challenge to Lakatos’s missing abandonment rule and omits the source’s central historical argument that successful scientists such as Galileo violate fixed methodological rules."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The letter-to-Lakatos anchor is biographical framing, not evidence for epistemological anarchism; chapter 7’s detailed Galileo case is absent."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Feyerabend is hard to assess and his rhetoric often outruns his arguments; reading him as a reductio is more charitable than reading him as a positive theory."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The anarchistic reductio reinforces the diagnosis that framework theories lack an abandonment rule."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Framework Theories Struggle to Rationalize Choice Between Rival Programs [prerequisite]. For the first link: Establishes the framework debate this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T34",
+      "name": "Lakatos's Research Programs Need but Lack an Abandonment Rule",
+      "path": "threads/Lakatos's Research Programs Need but Lack an Abandonment Rule.md",
+      "note_sha256": "d419945bd1633acf14b7c95f163d154e8383b4e5eabe89f55ed4bc713fc788fb",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What is the specific gap in Lakatos's methodology?” with the scoped proposition: Lakatos's methodology of scientific research programs gives an appealing vocabulary (hard core, protective belt, progressive vs degenerating) but no rule for when to abandon a degenerating program, leaving its rationality claims largely retrospective."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Hard core and protective belt”, objection “No abandonment rule” sequence. It begins with Chapter 7 lays out Lakatos's structure: a [[Research Program|research program]] has a protected hard core of basic ideas and a protective belt of auxiliary assumptions that may be modified to deal with anomalies. It closes the chain with Lakatos held it acceptable to protect a degenerating program because it might recover, but gave no rule for how long to wait - so Feyerabend could argue the rationality of the account is empty. This turn draws on [[Research Program]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The chapter 7 retrospective-rationality anchor is apt, but the chapter 11 anchor overstates division-of-labor models as supplying a rule for when an individual program should be abandoned."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Lakatos did say staying with a degenerating program is high-risk, and noted that attitudes to risk reasonably differ; the gap is the failure to follow this up."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The Lakatosian gap motivates both Feyerabend's anarchism and Kitcher's later division-of-labor approach."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Framework Theories Struggle to Rationalize Choice Between Rival Programs [prerequisite]. For the first link: Establishes the framework debate this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T35",
+      "name": "The Pessimistic Meta-Induction Constrains but Does Not Defeat Realism",
+      "path": "threads/The Pessimistic Meta-Induction Constrains but Does Not Defeat Realism.md",
+      "note_sha256": "75fd480c33fc26a1b46382edaf02a9002277f8380b2b7ad377afb80a08a6632b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does the history of failed theories refute scientific realism?” with the scoped proposition: The pessimistic meta-induction from the history of science (phlogiston, caloric) constrains the realist's confidence in current theories but does not defeat realism itself, which was formulated to be compatible with a range of pessimism short of the extreme."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “The pessimistic induction”, reply “Absorbed by the two-clause realism” sequence. It begins with Chapter 12 presents the pessimistic meta-induction as the argument from past posited entities like phlogiston and caloric - once accepted, now rejected - to the conclusion that we should expect our current theories to be wrong too. This turn draws on [[Scientific Realism]]. It closes the chain with Because Godfrey-Smith's [[Scientific Realism]] separates the realist commitment from any level of current-theory confidence, the pessimistic induction constrains our optimism without defeating realism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Optimists reply with atoms and germs (Chapter 12, on the optimists' counter-list). The first anchor explains: Chapter 12 reports the optimists' reply: long lists of once-questionable entities (atoms, germs, genes) that we now think definitely exist, balancing the pessimists' list of discarded ones."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Extreme pessimism is not compatible with realism, since representing reality would then not be a reasonable aim; the induction constrains but does not reach that extreme."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The pessimistic induction becomes a challenge internal to realism about the right level of optimism, not a rival position."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Scientific Realism Is Defensible Without Optimism About Current Theories [prerequisite]. For the first link: Establishes the realism this constrains."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T36",
+      "name": "Causation and Unification Are the Live Successors to the Covering-Law Model",
+      "path": "threads/Causation and Unification Are the Live Successors to the Covering-Law Model.md",
+      "note_sha256": "e6c674b0eda73d674221dd70d995d01a11f73f98b414c57af836adfa8d52e939",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 0,
+          "rationale": "Chapter 13 does discuss causal and unification accounts, but its defended conclusion rejects a single universal successor and adopts contextualism; the rendered claim instead suggests those two families jointly replace covering law."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves accurately sketch causal and unification proposals but stop before the source’s inference that neither supplies a universal analysis and that scientific contexts set different explanatory standards."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The “two complementary insights” anchor says a complete theory may combine causation and unification, whereas chapter 13 explicitly says even a causal-or-unification pluralism misses context-dependent standards."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Saying the debate is unsettled is generic and misses the specific source boundaries: causation is metaphysically contested and explanatory standards vary across fields and historical paradigms."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The consequence still generalizes explanation as either world-structure or unifying power, overlooking the source’s conclusion that different fields legitimately use different explanatory standards."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Explanation Cannot Be Reduced to Subsumption Under a Law [prerequisite]. For the first link: Establishes the failure this elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T37",
+      "name": "The Right Confidence in Science Varies by Domain",
+      "path": "threads/The Right Confidence in Science Varies by Domain.md",
+      "note_sha256": "fc1ee8945ddf57c73cb24c0c8f166115b915f98a994cae5daca88e30be076d65",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Should we trust all of science equally?” with the scoped proposition: The right level of confidence in our scientific theories varies by domain: molecular biology warrants different confidence than fundamental physics, given differences in accessibility, formal interpretability, and historical track record."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered evidence “McMullin on physics as a special case”, evidence “Molecular biology contrasted” sequence. It begins with Chapter 12 endorses McMullin's warning against treating basic physics - with its inaccessible entities and hard-to-interpret formalisms - as the model for all of science. This turn draws on [[Scientific Realism]]. It closes the chain with Molecular biology deals with entities we have many kinds of access to, lacks hard-to-interpret formalisms, and has a track record of steady accumulation, so it warrants a different confidence than fundamental physics. This turn draws on [[Scientific Realism]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: Structural confidence in physics (Chapter 12, on structural confidence in physics). The first anchor explains: Chapter 12 reports McMullin's and Worrall's suggestion that in basic physics our confidence may be that low-level structural features have been captured reliably, a special kind of confidence."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The point is not that some science is unreliable, but that the kind and degree of confidence appropriately differ across domains."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: Domain variation disciplines the realist's optimism and resists a single global attitude to science."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: Scientific Realism Is Defensible Without Optimism About Current Theories [prerequisite]. For the first link: Establishes the realism this qualifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T38",
+      "name": "Scientific Institutions Are Fragile and Worth Defending",
+      "path": "threads/Scientific Institutions Are Fragile and Worth Defending.md",
+      "note_sha256": "d5938a79f3e0932a24095c02fd3443b97a85ff11f76262b2de79c412a164e7bf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What follows for how we should treat science?” with the scoped proposition: Because science's distinctive effectiveness depends on delicate and historically rare social arrangements, scientific institutions are fragile and their preservation is a serious normative concern."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered premise “Effectiveness depends on structure”, objection “Commercialization as a threat” sequence. It begins with Chapters 11 and 15 stress that the distinctive effectiveness of science depends on a delicate balance of competition and cooperation organized by a specific [[Reward System of Science|reward system]] and institutions. It closes the chain with Several commentators note that big financial rewards have begun to replace recognition in fields like biotechnology, and Kuhn warned that insulation from external political and economic pressure is a key source of science's strength. This turn draws on [[Reward System of Science]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: We do not know how fragile (Chapter 15, on the fragility warning). The first anchor explains: Chapter 11 closes by warning that we do not know how fragile the social structure of science might be, so the reformed empiricism carries a normative charge to defend its institutions."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The normative claim is modest: it identifies a concern, not a policy prescription."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The reformed empiricism is not just descriptive but carries institutional and political implications."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: The Book's Conclusion Is an Empiricism Reformed by Naturalism and Social Structure [prerequisite]. For the first link: Establishes the synthesis this develops."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T39",
+      "name": "The Science Wars Were a Cautionary Tale for Both Sides",
+      "path": "threads/The Science Wars Were a Cautionary Tale for Both Sides.md",
+      "note_sha256": "90647cdc9a88f77c01bbfdbb2813cdab6591890b5670c29e995ddc6dc7b4baf9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What should we learn from the Science Wars and the Sokal hoax?” with the scoped proposition: The Science Wars, culminating in the Sokal hoax, are a cautionary tale: both the science critics who overreached into constructivism and the scientists who dismissed all sociology of science got something badly wrong."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses an ordered evidence “The Sokal hoax”, inference “Both sides overreached” sequence. It begins with Chapter 9 treats the Sokal hoax - in which physicist Alan Sokal published a parody of science-studies jargon in a cultural-studies journal - as a signature episode of the Science Wars. This turn draws on [[Symmetry Principle]]. It closes the chain with The episode is a caution: science critics overreached when they slid into metaphysical constructivism, while scientists overreached when they dismissed legitimate sociology of science altogether. This turn draws on [[Symmetry Principle]]."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Binds the thread to concrete source material: A public battleground (Chapter 9, on the Science Wars as public battleground). The first anchor explains: Chapter 9 frames the Science Wars as a public, often polemical aftermath to the academic debates, illustrating the real stakes of getting the realism-versus-sociology balance right."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: The hoax does not refute the sociology of science; it exposes specific excesses."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "States what changes in the book’s argument if the claim is accepted: The Science Wars caution against both radical constructivism and blanket anti-sociology, supporting the book's moderate synthesis."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns explicit argumentative roles to connected notes: The Strong Program's Symmetry Principle Overreaches [prerequisite]. For the first link: Establishes the radical sociology this elaborates."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T40",
+      "name": "Procedural Naturalism Links Evidence, Method, and Community",
+      "path": "threads/Procedural Naturalism Links Evidence, Method, and Community.md",
+      "note_sha256": "370947c6ad784270ae179cfdfadf7126e6c6de61f333492757a2ec0a37d5fafa",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The claim links evidence, method, and community but omits procedural naturalism’s defining thesis: an observation supports a theory only through a procedure capable of reliably answering the question posed."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves assert integration across chapters but never reconstruct the chapter 14 procedure-based solution to the ravens problem or its treatment of grue."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The anchors invoke generic normativity and division of labor while omitting chapter 14’s concrete random-sampling raven and emerald cases."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States a material boundary or counterpressure specific to the claim: Procedural naturalism is a programmatic stance rather than a finished theory; it indicates how the strands connect without yet delivering a complete account."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "Calling procedural naturalism the book’s “methodological backbone” is a broad importance claim; it does not state what changes for evidence assessment once procedures are primary."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The Connections section names only the Bayesian parent even though the claim explicitly depends on Naturalism, Reformed Empiricism, confirmation paradoxes, and community organization."
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,2239 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "from-mathematics-to-generic-programming",
+  "generated_at": "2026-08-20T19:57:41.107Z",
+  "section_records_sha256": "80e47542f7d4c57edc82f9563cd31a1d26b17d034f6a25e894e2eb5e27ed6bdb",
+  "score_summary": {
+    "concepts": {
+      "total": 18,
+      "score2": 14,
+      "below2": 4
+    },
+    "threads": {
+      "total": 32,
+      "score2": 18,
+      "below2": 14
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "greatest-common-divisor",
+      "path": "concepts/Greatest Common Divisor.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The decoder is well anchored in Chapters 3, 4, and 12, but its declared source units omit Chapter 8 even though the note defines GCD across Euclidean domains and its book role depends on the cross-number-system generalization.",
+      "suggested_repair": "Add source unit 16 to the canonical coverage and include the Chapter 8 polynomial or Gaussian-integer GCD case, or narrow the cross-domain wording."
+    },
+    {
+      "kind": "concept",
+      "id": "abstraction",
+      "path": "concepts/Abstraction.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The rendered note includes the Chapter 2 multiply0-to-multiply4 rewriting example, but source unit 10 is absent from both the canonical source_chapters array and rendered frontmatter.",
+      "suggested_repair": "Add unit 10 to the canonical source coverage for abstraction and retain the rewriting anchor, or remove that example from this decoder."
+    },
+    {
+      "kind": "concept",
+      "id": "fermat-euler-theorems",
+      "path": "concepts/Fermat and Euler Theorems.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "This central concept derives RSA decoding in its operation and assigns itself an RSA-facing book role, yet its only declared source unit is Chapter 5; the Chapter 6 group proof and Chapter 13 RSA recurrence are unbound.",
+      "suggested_repair": "Add exact anchors from units 14 and 21 for the Lagrange and RSA uses, or confine the decoder to the Chapter 5 theorems and move later applications to linked threads."
+    },
+    {
+      "kind": "concept",
+      "id": "power-algorithm",
+      "path": "concepts/The Power Algorithm.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The operation says modular powers drive Miller-Rabin and RSA, but the declared sources stop at Chapters 2 and 7 and provide no Chapter 13 binding for those material applications.",
+      "suggested_repair": "Bind unit 21 and add a Chapter 13 modular-power example, or remove the cryptographic application claims from this concept decoder."
+    },
+    {
+      "kind": "concept",
+      "id": "regular-types",
+      "path": "concepts/Regular Types.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The NaN failure-mode assertion is not supported by either declared source unit 15 or 18, and it labels NaN's failure of reflexivity as a substitutability failure.",
+      "suggested_repair": "Replace the NaN sentence with a failure mode grounded in Chapters 7 or 10, or add a precise authorized source and state that NaN breaks reflexive equality."
+    },
+    {
+      "kind": "concept",
+      "id": "mathematical-proofs",
+      "path": "concepts/Mathematical Proofs.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Chapter 9 and Appendix B anchors sufficiently define this supporting decoder, but its operation additionally lists six theorem applications whose source units are not individually declared.",
+      "suggested_repair": "Add exact source-unit bindings for the listed Fermat, irrationality, infinity-of-primes, Lagrange, Bezout, and RSA proofs, or shorten the list to the bound examples."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Generic Programming Rests on Mathematical Abstraction.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "For a root decoder, the third move merely lists GCD, algebra, number theory, concepts, iterators, and RSA; it does not explain how those branches jointly establish the programming-abstraction-mathematics dependency chain.",
+      "suggested_repair": "Replace the list with an ordered synthesis showing how algebra names requirements, concepts transfer them to types, generic algorithms preserve efficiency, and RSA demonstrates the assembled payoff."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Generic Programming Rests on Mathematical Abstraction.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The roadmap and conclusion are direct source-specific anchors for the root claim, but both are meta-level restatements rather than diagnostic cases showing the chain in operation.",
+      "suggested_repair": "Keep the two thesis anchors and add one compact worked case, such as multiply becoming power or GCD becoming extended GCD for RSA."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Generic Programming Rests on Mathematical Abstraction.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The root's Connections section names only three of its seven major child threads and omits the generalization, Fermat-Euler, programming-concepts, and iterator branches.",
+      "suggested_repair": "Add explicit role explanations for T02, T04, T05, and T06 so every major branch can be decoded from the root."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/The Euclidean Algorithm Is the Book's Recurring Engine.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note claims later recurrences in Chapters 8, 11, and 12, but its canonical and rendered source coverage contains only units 11 and 12, and its Source References do not bind those later claims.",
+      "suggested_repair": "Add units 16, 19, and 20 with exact anchors for polynomial/Gaussian GCD, rotate, Stein, and extended GCD, or remove the later-recurrence move."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/The Euclidean Algorithm Is the Book's Recurring Engine.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The note says multivariate polynomial rings lack unique factorization. The source says multivariate polynomials over integers are not principal ideal domains; polynomial rings over a unique-factorization domain can themselves retain unique factorization.",
+      "suggested_repair": "State the actual boundary: multivariate polynomial rings generally lack the Euclidean norm or principal-ideal property required by this Euclidean-algorithm formulation; do not attribute the failure to lack of unique factorization."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/The Euclidean Algorithm Is the Book's Recurring Engine.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The claim that one abstraction can carry an entire field is rhetorical and not established by the note's source anchors; it does not tell the reader what the recurrence changes for interpreting or designing algorithms.",
+      "suggested_repair": "Tie the consequence to a specific practice: seek the invariant and decreasing measure so the same loop can be lifted to a new domain and reused by later applications."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/The Euclidean Algorithm Is the Book's Recurring Engine.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The major thread lists three of its four supporting children but omits T01.3, the Stein branch, even though Stein is named in the reasoning.",
+      "suggested_repair": "Add Stein's Binary Algorithm Renews an Ancient Problem as an elaboration and explain that it tests how hardware constraints and a changed reduction operation renew the recurring engine."
+    },
+    {
+      "kind": "thread",
+      "id": "T01.1",
+      "path": "threads/Euclid's Algorithm Provably Computes the Greatest Common Measure.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The termination move jumps from a decreasing sequence of positive integers to Euclid's line-segment algorithm without explaining how commensurability and the Archimedean argument make the segment case discrete.",
+      "suggested_repair": "Separate the segment proof from the integer remainder proof and explain how commensurability supplies a common unit, while incommensurable magnitudes make the original process nonterminating."
+    },
+    {
+      "kind": "thread",
+      "id": "T01.3",
+      "path": "threads/Stein's Binary Algorithm Renews an Ancient Problem.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The claim calls Stein's algorithm more general, but the reasoning only shows familiar polynomial and Gaussian-integer cases that are already Euclidean domains; it omits the source's non-Euclidean ring result.",
+      "suggested_repair": "Add the 2004 Agarwal-Frandsen result that Stein works on at least one non-Euclidean ring and explain why this makes its true domain an open question."
+    },
+    {
+      "kind": "thread",
+      "id": "T01.3",
+      "path": "threads/Stein's Binary Algorithm Renews an Ancient Problem.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The WEIZAC timing anchor supports the performance motivation but no rendered anchor supports the claim of greater structural generality, despite unit 20 containing the decisive non-Euclidean-ring example.",
+      "suggested_repair": "Add a concrete anchor to the Agarwal-Frandsen result in unit 20 and explain exactly what it proves beyond the polynomial and Gaussian examples."
+    },
+    {
+      "kind": "thread",
+      "id": "T01.3",
+      "path": "threads/Stein's Binary Algorithm Renews an Ancient Problem.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification only says shifts may be less advantageous on other hardware; it omits the source's material limit that the algebraic domain of Stein's algorithm was unresolved.",
+      "suggested_repair": "State both limits: the speedup is hardware-dependent, and the most general structure supporting Stein is unknown because it can work outside Euclidean domains."
+    },
+    {
+      "kind": "thread",
+      "id": "T02.1",
+      "path": "threads/Egyptian Multiplication Is the First Algorithm and the Seed of Generalization.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The final move says the same halving-and-doubling structure returns in binary GCD and rotate, but rotate is presented through subtractive GCD and cycles, not as Egyptian halving-and-doubling.",
+      "suggested_repair": "Limit the direct structural continuation to fast exponentiation, then describe binary GCD and rotate as later relatives that reuse reduction or GCD ideas through different mechanisms."
+    },
+    {
+      "kind": "thread",
+      "id": "T02.1",
+      "path": "threads/Egyptian Multiplication Is the First Algorithm and the Seed of Generalization.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Only Chapter 2 is declared, while the final move makes claims about the Chapter 11 rotate and Chapter 12 binary-GCD algorithms without source bindings.",
+      "suggested_repair": "Add exact unit 19 and 20 anchors for the qualified comparisons, or remove those later claims from this note."
+    },
+    {
+      "kind": "thread",
+      "id": "T02.2",
+      "path": "threads/Replacing Addition with Multiplication Yields a Generic Power Algorithm.md",
+      "dimension": "qualification",
+      "score": 2,
+      "concern": "The operation-cost caveat is mathematically relevant and specific to the O(log n) claim, but it is editorially added rather than anchored in the declared Chapter 7 source.",
+      "suggested_repair": "Bind the caveat to a source passage if one exists, or label it as an editorial complexity clarification and state the cost model explicitly."
+    },
+    {
+      "kind": "thread",
+      "id": "T02.3",
+      "path": "threads/Rewriting Code Is an Essential Discipline of Good Programming.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The diminishing-returns warning is generic advice absent from the declared Chapter 2 source and gives no criterion for when another rewrite stops serving the book's abstraction method.",
+      "suggested_repair": "Replace it with a Chapter 2-specific boundary, such as stopping when a transformation no longer removes a required operation, test, or precondition without harming clarity or measured efficiency."
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "path": "threads/Abstract Algebra Supplies the Structures That Make Generic Programming Possible.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The note says the book omits modules, but Chapter 8 explicitly introduces modules and vector spaces after the Euclidean-domain section.",
+      "suggested_repair": "Remove modules from the omitted-structures list and replace the qualification with a true scope boundary grounded in Chapter 8, distinguishing the surveyed taxonomy from structures the source actually leaves untreated."
+    },
+    {
+      "kind": "thread",
+      "id": "T03.2",
+      "path": "threads/Groups and Monoids Power the Generic Algorithms.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The note says groups cannot express subtraction or division, but a group includes inverses and therefore supports the corresponding derived operation; the actual limitation is the absence of a second compatible operation and distributivity.",
+      "suggested_repair": "Rewrite the boundary to say one-operation structures cannot express ring-like interaction between addition and multiplication, while groups do support inverse-derived subtraction or division for their own operation."
+    },
+    {
+      "kind": "thread",
+      "id": "T03.3",
+      "path": "threads/Lagrange's Theorem Proves Fermat and Euler in One Line.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The concrete anchor is Cayley's theorem, which connects groups to permutations but does not evidence the note's Lagrange-to-Fermat/Euler inference.",
+      "suggested_repair": "Use the source's multiplicative group of nonzero residues modulo p, or the group of units modulo n, as the concrete anchor and show how group order yields the exponent."
+    },
+    {
+      "kind": "thread",
+      "id": "T04.1",
+      "path": "threads/The Pythagoreans and the Sieve of Eratosthenes Founded Number Theory.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The claim says the founders introduced infinite descent, but the moves never explain the descending-divisor argument or the smaller-square contradiction that makes the technique work.",
+      "suggested_repair": "Add an explicit infinite-descent move from Euclid VII.32 or the incommensurable-square proof, showing how assuming a counterexample produces a strictly smaller one."
+    },
+    {
+      "kind": "thread",
+      "id": "T04.2",
+      "path": "threads/Fermat's Little Theorem Follows from Permuting Remainders.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The proof decoder lists the permutation lemma, cancellation, self-cancellation, and Wilson's theorem but skips the central product equation and cancellation step that actually produce a^(p-1) congruent to 1.",
+      "suggested_repair": "Write the product of the permuted residues as both (p-1)! and a^(p-1)(p-1)!, then show why the factorial can be cancelled modulo prime p."
+    },
+    {
+      "kind": "thread",
+      "id": "T04.2",
+      "path": "threads/Fermat's Little Theorem Follows from Permuting Remainders.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "The statement that the analogous congruence fails for composite n is overbroad and conflicts with the book's Carmichael-number discussion: some composites satisfy the Fermat congruence for every coprime base.",
+      "suggested_repair": "Qualify the converse precisely: failure proves compositeness, but success does not prove primality because pseudoprimes and Carmichael numbers can pass."
+    },
+    {
+      "kind": "thread",
+      "id": "T05.1",
+      "path": "threads/The Axiomatic Method Organizes Mathematical Knowledge.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence and Cases anchor defines proof as a social process, but it does not demonstrate how axioms organize knowledge or why independence matters.",
+      "suggested_repair": "Replace it with the source's parallel-postulate independence case or one Peano axiom-removal model and explain what that case establishes about axiomatic organization."
+    },
+    {
+      "kind": "thread",
+      "id": "T05.1",
+      "path": "threads/The Axiomatic Method Organizes Mathematical Knowledge.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification labels axiomatization retrospective but supports that label only with the different claim that alternative axioms yield different theories.",
+      "suggested_repair": "Use the source's historical sequence explicitly: mathematical notions and theorems precede their axiomatization, so axioms organize and explain an existing body rather than generating it from notation alone."
+    },
+    {
+      "kind": "thread",
+      "id": "T05.3",
+      "path": "threads/Regular Types Are the Baseline of Generic Code.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The core definition is grounded in Chapters 7 and 10, but the only limit invokes NaN, which appears in neither declared unit and is technically described using the wrong equality property.",
+      "suggested_repair": "Ground the limitation in the source's explicit regularity axioms, or add an authorized NaN source and identify the failed axiom as reflexivity."
+    },
+    {
+      "kind": "thread",
+      "id": "T05.3",
+      "path": "threads/Regular Types Are the Baseline of Generic Code.md",
+      "dimension": "qualification",
+      "score": 0,
+      "concern": "NaN not equaling itself violates reflexivity, not substitutability as the note says, and the claim that floating-point types are regular under restricted conventions is left undefined and unanchored.",
+      "suggested_repair": "State the precise failed axiom and define any restricted domain or equality convention under which regularity is recovered, with a matching source anchor."
+    },
+    {
+      "kind": "thread",
+      "id": "T07.1",
+      "path": "threads/Miller-Rabin Tests Primality with Provable Error Bounds.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "Saying Miller-Rabin decides primality is too strong for the book's randomized test: a composite witness result is decisive, but a passing run yields probable primality with bounded one-sided error.",
+      "suggested_repair": "State that Miller-Rabin detects composites and reports probable primes in polynomial time, with false-positive probability below one quarter per independent random witness."
+    },
+    {
+      "kind": "thread",
+      "id": "T07.1",
+      "path": "threads/Miller-Rabin Tests Primality with Provable Error Bounds.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification explains why Miller-Rabin is stronger than Fermat but does not qualify Miller-Rabin itself as probabilistic or mention the source's odd-q condition for the stated error guarantee.",
+      "suggested_repair": "State the one-sided probabilistic result, the independent random-witness assumption, the requirement that q be odd, and the deterministic-but-slower AKS counterpoint."
+    },
+    {
+      "kind": "thread",
+      "id": "T07.2",
+      "path": "threads/RSA Correctness Rests on Euler's Theorem and Extended GCD.md",
+      "dimension": "qualification",
+      "score": 2,
+      "concern": "The coprimality limitation is material and source-grounded, but the rendered phrase 'padding schemes enforce it' is broader than the source's specific extra-byte-and-check construction.",
+      "suggested_repair": "Describe the source's exact extra-byte coprimality check, or add a source for the broader padding-scheme statement and distinguish textbook RSA from standardized padding."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "generic-programming",
+      "name": "Generic Programming",
+      "path": "concepts/Generic Programming.md",
+      "note_sha256": "38f5ee94f34c3d4eb86c16c01f47a02d403d5d1f3548c423dc338132295a4bb9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: Generic programming is an approach to programming that focuses on designing algorithms and data structures so that they work in the most general setting without loss of efficiency. It is an attitude toward programming - trying to..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: The generic programmer starts from a concrete, efficient algorithm, then repeatedly relaxes its type requirements until they name only the algebraic or computational structure the algorithm actually needs; the same code then..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples The founding definition; The motivating conviction; Stripping constraints, not adding mechanisms; The closing synthesis are bound to Chapter 1, on the definition of generic programming; Authors' Note, on reuniting mathematics and programming; Chapter 7, on deriving a generic algorithm; Conclusion, on the generic-programming attitude and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Abstraction: Abstraction is the method that achieves it; one can practice abstraction in pure...; Programming Concepts: Concepts are the specification mechanism; generic programming is the discipline that uses...; The Power Algorithm: The power algorithm is its single flagship example - one algorithm generalized across a..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Generic Programming is the thesis argued by Generic Programming Rests on Mathematical Abstraction and the practice that every major thread demonstrates: Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications shows its method, The..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "euclidean-algorithm",
+      "name": "The Euclidean Algorithm",
+      "path": "concepts/The Euclidean Algorithm.md",
+      "note_sha256": "eb293b1a3d18ece50ed16eb30b762dc7d7c55bd347cef664c22290fc090ac8d0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: The Euclidean algorithm computes the greatest common divisor of two values by repeatedly replacing the pair $(a, b)$ with $(b, a \\bmod b)$ until the second argument is zero, at which point the first argument is the GCD. Euclid's..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Because $0 \\le (a \\bmod b) < b$, the second argument strictly decreases, so the algorithm terminates; and because every common divisor of $(a, b)$ also divides $b$ and $a - bq$ (hence $a \\bmod b$), the pairs $(a, b)$ and $(b, a..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Euclid's Proposition X.3; The integer GCD and its proof; One loop, four number systems; Stein's binary variant are bound to Chapter 4, on Euclid's greatest common measure algorithm; Chapter 3, on the greatest common measure properties; Chapter 8, on generalizing GCD beyond integers; Chapter 12, on Stein's binary GCD algorithm and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Greatest Common Divisor: The GCD is the mathematical function being computed; the algorithm is one (the most...; Rings and Euclidean Domains: The Euclidean domain is the most general structure that licenses the algorithm; the...; The Power Algorithm: The power algorithm repeatedly applies a semigroup operation to build up an exponent;..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: The Euclidean algorithm is the engine of The Euclidean Algorithm Is the Book's Recurring Engine and the procedure that The GCD Algorithm Generalizes Across Number Systems lifts from type to type; Bezout Identity and Extended GCD Compute Multiplicative..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "greatest-common-divisor",
+      "name": "Greatest Common Divisor",
+      "path": "concepts/Greatest Common Divisor.md",
+      "note_sha256": "cddf21e51c4468202ad21997115c3d5c4cd4746c8119b144c9b120ecca9729e7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: The greatest common divisor (GCD) of two integers $a$ and $b$ is the largest integer that divides both. For line segments the analogous notion is the greatest common measure: the longest segment that measures (fits a whole number..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: The GCD is computed by the Euclidean algorithm and characterized by three properties the Pythagoreans already knew: $\\gcd(a, a) = a$, $\\gcd(a, b) = \\gcd(a - b, b)$, and $\\gcd(a, b) = \\gcd(b, a)$. Bezout's identity extends it to..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples The Pythagorean GCM properties; The integer GCD loop and its proof; Bezout's identity and inverses are bound to Chapter 3, on the greatest common measure properties; Chapter 4, on proving the integer GCD algorithm correct; Chapter 12, on Bezout's identity and extended GCD and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: The Euclidean Algorithm: The Euclidean algorithm is the procedure that computes it; the GCD exists mathematically...; Rings and Euclidean Domains: Not every ring has GCDs for all pairs; the notion depends on the surrounding algebraic...; Modular Arithmetic: Modular arithmetic is the setting; the GCD is the test of invertibility within it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Greatest Common Divisor is the function that The Euclidean Algorithm Is the Book's Recurring Engine computes, the object Bezout Identity and Extended GCD Compute Multiplicative Inverses extends, and the ingredient that lets RSA Correctness Rests on Euler's..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "abstraction",
+      "name": "Abstraction",
+      "path": "concepts/Abstraction.md",
+      "note_sha256": "595b6942e71de8f6048c1f8350f75585069937b1d76e4372bc2c45429bbcf828",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: Abstraction is the process of moving from a specific result to the most general setting in which it remains true - replacing integers with elements of any semigroup, primes with any modulus, or a concrete type with a concept. The..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Abstraction works by stripping constraints. Euler saw that the exponent $p - 1$ in Fermat's Little Theorem was just the special value of $\\varphi(n)$ for prime $n$, and replacing it generalized the theorem to composite moduli;..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The rendered note includes the Chapter 2 multiply0-to-multiply4 rewriting example, but source unit 10 is absent from both the canonical source_chapters array and rendered frontmatter."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Generic Programming: Generic programming is the goal that gives the method its point; abstraction can be...; Groups and Monoids: Groups and monoids are the products of that act - specific structures defined by specific...; Programming Concepts: Concepts are the specifications that result; abstraction is the activity that yields them."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Abstraction is the method that Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications exhibits and that Generic Programming Rests on Mathematical Abstraction names as the middle link of the thesis chain; Noether's Abstract Approach..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "groups-and-monoids",
+      "name": "Groups and Monoids",
+      "path": "concepts/Groups and Monoids.md",
+      "note_sha256": "1e7672e921364a8723a56740d4602cc96f25610e60aee53eb4dcae89e17483d8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A semigroup is a set with an associative binary operation $x \\cdot y$; a monoid is a semigroup with an identity element $e$ satisfying $x \\cdot e = e \\cdot x = x$; a group is a monoid in which every element has an inverse..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Because the operation is associative, one can define powers $x^n$ and prove $x^n x^m = x^{n+m}$ (commutativity of powers) even when the operation itself is not commutative - and this theorem is exactly what the O(log n) power..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples The hierarchy of definitions; Power and multiply as one algorithm are bound to Chapter 6, on semigroups, monoids, and groups; Chapter 7, on multiplying and powering on semigroups and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Rings and Euclidean Domains: Rings add a second operation (plus distributivity); the power algorithm needs only one...; The Power Algorithm: The power algorithm is the function defined on them; the structures exist mathematically...; Permutations and Cycles: Permutations are one important model of a group, not the definition of one."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Groups and Monoids are the structures that Groups and Monoids Power the Generic Algorithms names as the requirements on the power algorithm, and the foundation Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications builds on;..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "rings-and-euclidean-domains",
+      "name": "Rings and Euclidean Domains",
+      "path": "concepts/Rings and Euclidean Domains.md",
+      "note_sha256": "b5b9a084db56ef91b57e20f6f2fa793c9703de7e3fbfa28df39c1591408cc464",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A ring is a set with operations $+$, $-$, $\\times$ and constants $0, 1$ where addition forms an abelian group, multiplication is associative with identity, and multiplication distributes over addition. An integral domain is a..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: The norm-decreasing remainder of a Euclidean domain is exactly what lets the GCD algorithm terminate, because the norm strictly decreases each step. Semirings (rings without minus) suffice for matrix multiplication and enable..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples GCD generalizes to polynomials and Gaussian integers; Ideals and Bezout in Euclidean domains are bound to Chapter 8, on rings, domains, and the GCD generalization; Chapter 12, on ideals and Bezout's identity and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Groups and Monoids: Groups and monoids have one; every ring is an additive group but not conversely.; The Euclidean Algorithm: The algorithm is the procedure; the Euclidean domain is the structure that licenses it.; Modular Arithmetic: Modular arithmetic is one concrete model; rings and Euclidean domains are the abstract..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Rings and Euclidean Domains are the structures that The GCD Algorithm Generalizes Across Number Systems travels through and that The Euclidean Domain Is the Most General Setting for GCD identifies as the algorithm's home; Bezout Identity and Extended GCD..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "axioms-theories-models",
+      "name": "Axioms Theories and Models",
+      "path": "concepts/Axioms Theories and Models.md",
+      "note_sha256": "0c20abf70eb98c1bcf4097ed0200e2d2f395f7cc79aed41e7bbf94858e5590df",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A theory is a set of true propositions, finitely generated from a set of axioms by inference rules. A model is a set of elements on which the theory's operations are defined and all its propositions hold. A theory is categorical..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: By choosing axioms minimally, one maximizes the range of models that satisfy a theory - the same move, the book argues, that lets a single STL algorithm work on both linked lists and arrays. Groups, monoids, and semigroups are..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Theories, models, and categoricity; Euclid, Hilbert, and Peano are bound to Chapter 6, on theories and models; Chapter 9, on the axiomatic method and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Programming Concepts: Programming concepts are the programming side; the analogy is exact but concepts must...; Mathematical Proofs: Proofs are the arguments that establish propositions within a theory; the theory is the...; Groups and Monoids: They are specific theories; the theory/model distinction is the general framework that..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Axioms Theories and Models are the mathematical half of the bridge that Programming Concepts Mirror Mathematical Theories crosses, and the framework that The Axiomatic Method Organizes Mathematical Knowledge traces through history."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "programming-concepts",
+      "name": "Programming Concepts",
+      "path": "concepts/Programming Concepts.md",
+      "note_sha256": "811e6c91681a9b5b7aef2e9d922eb0d31bcf2b85582ad7c3fb87b64c6b0af7f2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A concept is a set of requirements on one or more types, comprising the operations the types must provide, the semantics those operations must satisfy (expressed as axioms), and their time and space complexity. A type satisfies a..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Concepts let an algorithm specify the family of types it works on without naming any one type. Choosing the minimal sufficient concept maximizes reuse, so Occam's razor applies: do not introduce new concepts without necessity...."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Concept as requirement triple; Type, concept, genus, species are bound to Chapter 10, on what a concept is; Conclusion, on types and concepts and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Axioms Theories and Models: Axioms/theories/models are the mathematical form; concepts add complexity requirements...; Iterators and Ranges: Iterators are a specific concept hierarchy; Programming Concepts is the general notion...; Regular Types: Regular is one specific, pervasive concept within it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Programming Concepts are the programming half of the bridge that Programming Concepts Mirror Mathematical Theories crosses, and the specification that Concepts Are Minimal Requirements on Types and Iterators and Category Dispatch Make Algorithms Efficiently..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "iterators-and-ranges",
+      "name": "Iterators and Ranges",
+      "path": "concepts/Iterators and Ranges.md",
+      "note_sha256": "1a98dc0ad8d53c21b3fd303c1020dad9db2300fc31e66b45764b51aa14a1f5f4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: An iterator is a regular type supporting a successor operation (moving to the next position) and a dereference operation (reading the value at the current position), where dereference is fast and defined wherever successor is..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Iterators let one algorithm traverse any data structure that can provide successor and dereference, from arrays to linked lists to input streams. Iterator categories (input, forward, bidirectional, random-access, output) classify..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Iterator as position, range as span; Rotate reuses iterators and GCD are bound to Chapter 10, on iterators and ranges; Chapter 11, on rotate across iterator categories and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Programming Concepts: Programming Concepts is the general notion; iterators are one (central) instance of it.; Regular Types: Regular Types is the baseline every iterator inherits; not every regular type is an...; Type Functions and Traits: Type functions and traits are the metadata mechanism (value_type, difference_type,..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Iterators and Ranges are the mechanism that Iterators Generalize the Notion of Position defines and that Iterators and Category Dispatch Make Algorithms Efficiently Generic and Rotate and Permutation Algorithms Reuse Group Theory and GCD exploit."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "modular-arithmetic",
+      "name": "Modular Arithmetic",
+      "path": "concepts/Modular Arithmetic.md",
+      "note_sha256": "2369e84e9ab5cf6dc4ed99c7db93275a69b093470c71b3d028792afbcc979c6d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: Modular arithmetic is arithmetic on the remainders modulo $n$: $a + b \\bmod n$ and $a \\times b \\bmod n$ are the remainder after ordinary addition or multiplication. For prime $n$, every nonzero remainder has a multiplicative..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Modular arithmetic is the computational setting for Fermat's and Euler's theorems and for RSA. The book encapsulates modular multiplication as a function object modulo_multiply so that the generic power algorithm computes $a^k..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples The multiplication table and inverses; Cancellation fails for composite moduli are bound to Chapter 5, on modular multiplication and inverses; Chapter 5, on invertibility modulo composite n and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Rings and Euclidean Domains: Rings and Euclidean domains are the abstract structures; modular arithmetic is one model...; Fermat and Euler Theorems: The theorems are results about modular arithmetic; the arithmetic is the structure, the...; Greatest Common Divisor: The GCD is the test of invertibility; modular arithmetic is the system being tested."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Modular Arithmetic is the setting that Modular Arithmetic Is the Computational Setting for Number Theory names and that Miller-Rabin Tests Primality with Provable Error Bounds and RSA Correctness Rests on Euler's Theorem and Extended GCD compute in."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fermat-euler-theorems",
+      "name": "Fermat and Euler Theorems",
+      "path": "concepts/Fermat and Euler Theorems.md",
+      "note_sha256": "c631d01720bb0aeb339e16f4ca99abe18d177b67b154d1c2f3e158728437825c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: Fermat's Little Theorem states that for prime $p$ and $0 < a < p$, $a^{p-1} \\equiv 1 \\pmod{p}$. Euler's theorem generalizes it: for $a$ coprime to $n$, $a^{\\varphi(n)} \\equiv 1 \\pmod{n}$, where $\\varphi(n) = |\\{0 < i < n :..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: The theorems turn primality into a computable test (if $a^{n-1} \\not\\equiv 1 \\pmod{n}$ then $n$ is composite) and underwrite RSA's correctness: because the private key $prv$ is the inverse of the public key $pub$ modulo..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because This central concept derives RSA decoding in its operation and assigns itself an RSA-facing book role, yet its only declared source unit is Chapter 5; the Chapter 6 group proof and Chapter 13 RSA recurrence are unbound."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Modular Arithmetic: Modular arithmetic is the structure; the theorems are specific truths about it.; Groups and Monoids: Group theory is the abstract explanation; Fermat and Euler are the number-theoretic...; Prime Numbers: Prime numbers are the objects; the theorems are relationships among them."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Fermat and Euler Theorems are the payload that Fermat's Little Theorem Follows from Permuting Remainders proves, that Euler Generalizes Fermat via the Totient Function extends, and that RSA Correctness Rests on Euler's Theorem and Extended GCD consumes."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "power-algorithm",
+      "name": "The Power Algorithm",
+      "path": "concepts/The Power Algorithm.md",
+      "note_sha256": "8335401c1b786454f5e6c3fc899c6039acae22bfcfc76935387f29c8d6c207c3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: The power algorithm computes $r \\cdot a^n$ in $O(\\log n)$ applications of an associative operation by halving $n$ and squaring $a$ at each step, accumulating $r$ when the current $n$ is odd. Its semigroup form requires $n > 0$;..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Replacing the operation + by an arbitrary associative operation op turns multiply_accumulate into power_accumulate, so the same code that multiplies by repeated doubling also computes matrix powers, modular exponentials, and..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The operation says modular powers drive Miller-Rabin and RSA, but the declared sources stop at Chapters 2 and 7 and provide no Chapter 13 binding for those material applications."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Groups and Monoids: Those structures are the requirements; the algorithm is the function one defines given...; Abstraction: Abstraction is the method that produced it; many other algorithms (reduction, rotate)...; Public-Key Cryptography: RSA is the application; the power algorithm is one of several ingredients it assembles."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: The Power Algorithm is the flagship result that Replacing Addition with Multiplication Yields a Generic Power Algorithm derives and that Miller-Rabin Tests Primality with Provable Error Bounds and The Book's Mathematics and Algorithms Assemble into RSA put to..."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "public-key-cryptography",
+      "name": "Public-Key Cryptography",
+      "path": "concepts/Public-Key Cryptography.md",
+      "note_sha256": "9a2439f6066e0a65be09fd23841c3d12b47720f7cc98b56aef5c3952399e51ea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A public-key cryptosystem uses a pair of keys - a public key for encryption and a private key for decryption - such that ciphertext = encryption(pub, plaintext) and plaintext = decryption(prv, ciphertext). Its security requires a..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: RSA key generation finds two large primes $p_1, p_2$ (via Miller-Rabin), publishes $n = p_1 p_2$ and a public key $pub$ coprime to $\\varphi(p_1 p_2)$, and computes the private key $prv$ as the modular inverse of $pub$ via the..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples RSA assembled from the book's pieces; Public-key before RSA are bound to Chapter 13, on the RSA algorithm; Chapter 13, on the invention of public-key cryptography and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Fermat and Euler Theorems: The theorem is one ingredient; the cryptosystem also needs the power algorithm, primality...; The Power Algorithm: The power algorithm is a general tool; public-key cryptography is one (important) use of...; Prime Numbers: Primes are the input; the cryptosystem is the construction built from them."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Public-Key Cryptography is the application that The Book's Mathematics and Algorithms Assemble into RSA assembles and that RSA Correctness Rests on Euler's Theorem and Extended GCD justifies, proving the practical payoff of the whole chain."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "regular-types",
+      "name": "Regular Types",
+      "path": "concepts/Regular Types.md",
+      "note_sha256": "b153d0c3617e8d36a102509d251dfe9af8ca77a29652cf5b29106a8656af5032",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A regular type is one where the relationships between construction, assignment, and equality are the same as for built-in types such as int: copy construction makes an equal copy, assignment makes the destination equal to the..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Regularity is the unstated baseline of generic code: copy, assignment, and equality are what every algorithm needs to move and compare values, and the equational-reasoning axioms are what let one even state associativity. All..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The NaN failure-mode assertion is not supported by either declared source unit 15 or 18, and it labels NaN's failure of reflexivity as a substitutability failure."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Programming Concepts: Programming Concepts is the general framework of which Regular is one instance.; Iterators and Ranges: Iterators add successor and dereference to regularity; not every regular type is an..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Regular Types are the baseline that Regular Types Are the Baseline of Generic Code argues for and that every algebraic-structure concept and iterator in Iterators and Category Dispatch Make Algorithms Efficiently Generic inherits."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "type-functions-traits",
+      "name": "Type Functions and Traits",
+      "path": "concepts/Type Functions and Traits.md",
+      "note_sha256": "be42f243f772325cecf811b7e502e414c6fa51d7110edc4345286a6348257943",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A type function is a function that, given a type, returns an affiliated type - for example value_type(Sequence) or the iterator's DifferenceType. A type attribute returns a value representing a property of a type, such as sizeof...."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Type functions let a generic algorithm name the types it needs without hardcoding them: the distance function returns a DifferenceType<I> large enough to encode the largest range, and category dispatch uses IteratorCategory<I> to..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples DifferenceType and IteratorCategory are bound to Chapter 10, on type functions and iterator traits and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Iterators and Ranges: Iterators are the data-access abstraction; traits are how algorithms inspect an...; Programming Concepts: Concepts are the specifications; traits are one way to make them observable."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Type Functions and Traits are the mechanism that Iterator Categories Enable Compile-Time Dispatch relies on and that Iterators Generalize the Notion of Position uses to name affiliated types."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "prime-numbers",
+      "name": "Prime Numbers",
+      "path": "concepts/Prime Numbers.md",
+      "note_sha256": "ca2fec576d2df3bedccc83c4c93d3aeb40b1c34984bca89d9c702a06fa876db1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A prime number is a whole number greater than 1 whose only positive divisors are 1 and itself. Euclid proved there are infinitely many primes by showing that for any finite list $p_1, \\ldots, p_n$ the number $q = p_1 p_2 \\cdots..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Primes are found classically by the Sieve of Eratosthenes (cross out multiples of each prime starting at its square) and tested at scale by the Miller-Rabin probabilistic test (raise a random witness to the power $q$ in $n - 1 =..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Euclid and the sieve; Mersenne and Fermat primes; Miller-Rabin at scale are bound to Chapter 3, on primes and the sieve; Chapter 5, on Mersenne and Fermat primes; Chapter 13, on primality testing for cryptography and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Fermat and Euler Theorems: The theorems are relationships among primes (and integers generally); primes are the...; Public-Key Cryptography: Cryptography is one use of primes; primality and infinity are properties of primes...; The Power Algorithm: The power algorithm is a general tool; primality testing is one application."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Prime Numbers are the objects that The Pythagoreans and the Sieve of Eratosthenes Founded Number Theory studies classically and that Miller-Rabin Tests Primality with Provable Error Bounds tests at the scale RSA needs."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "permutations-cycles",
+      "name": "Permutations and Cycles",
+      "path": "concepts/Permutations and Cycles.md",
+      "note_sha256": "a96ead0f19e6bda1765e809b7db6ac23302fe6f568d2d1321a355c2141f349b9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A permutation is a function from a sequence of $n$ objects onto itself; a transposition $(i, j)$ swaps the $i$th and $j$th elements. Every permutation decomposes into disjoint cycles, and the set of all permutations on $n$..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Because permutations form a group, swap (transposition) inherits group structure, and Cayley's theorem says every finite group is a subgroup of some $S_n$. The number of assignments to perform an in-place permutation is $n - u +..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Rotate reuses GCD via cycles are bound to Chapter 11, on rotation, cycles, and GCD and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Groups and Monoids: Groups and monoids are the abstract structure; permutations are a concrete instance...; Greatest Common Divisor: The GCD is a number-theoretic function; its appearance in rotation is a non-obvious..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Permutations and Cycles are what Rotate and Permutation Algorithms Reuse Group Theory and GCD exploits to beat the swap-based rotate, reconnecting the iterator chapter back to the GCD thread."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mathematical-proofs",
+      "name": "Mathematical Proofs",
+      "path": "concepts/Mathematical Proofs.md",
+      "note_sha256": "8b02d59600e84349aee34b967c98b0df447886be4714b2443af740d6aa3fe763",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The decoder gives a self-contained, source-specific definition: A proof of a proposition is an argument accepted by the mathematical community to establish the proposition as valid. It is fundamentally a social process that changes over time: some proofs accepted by Euler are frowned upon..."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the concept's operative role in the book: Proofs show connections between truths and are the technology by which axiomatic systems organize knowledge. The book proves Fermat's Little Theorem, the irrationality of $\\sqrt{2}$, Euclid's infinity-of-primes, Lagrange's..."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The examples Proof as a social process; The standard techniques are bound to Chapter 9, on the nature of proof; Appendix B, on common proof techniques and explain how each case realizes the concept."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The decoder distinguishes its nearest neighbors with positive and negative tests: Axioms Theories and Models: Axioms and theories are the framework; proofs are the arguments conducted inside it.; Generic Programming: Generic programming is the engineering discipline; proofs are the mathematical activity..."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The role is tied to named claims in this book: Mathematical Proofs are the method behind The Axiomatic Method Organizes Mathematical Knowledge and the tool that every theorem thread - Fermat's Little Theorem Follows from Permuting Remainders, Lagrange's Theorem Proves Fermat and Euler in One Line, RSA..."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Generic Programming Rests on Mathematical Abstraction",
+      "path": "threads/Generic Programming Rests on Mathematical Abstraction.md",
+      "note_sha256": "943a25402dbaa781d13d1021151c3f04164e833865826235976e59c4b27b94ba",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What is the single dependency chain that organizes the entire book?\" with the source-specific proposition: To be a good programmer you must understand generic programming, whose principles come from abstraction, which in turn rests on the mathematics of algebraic structures and number theory."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because For a root decoder, the third move merely lists GCD, algebra, number theory, concepts, iterators, and RSA; it does not explain how those branches jointly establish the programming-abstraction-mathematics dependency chain."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Authors' Note, on reuniting mathematics and programming; Chapter 1, on the roadmap chain; Conclusion, on the chain reassembled; Conclusion, on the generic-programming attitude; the concrete case \"The roadmap as the chain\" explains: Chapter 1 lists every chapter and how it serves one link of the chain, then closes with the explicit three-step statement that summarizes the book."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The chain is a pedagogical ordering rather than a logical implication; a programmer can apply generic techniques without mastering every structure first."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Programmers who accept the chain gain a map: each new topic is a link to one of [[Abstraction]], [[Generic Programming]], or the mathematics that supports them, rather than an isolated skill."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The root's Connections section names only three of its seven major child threads and omits the generalization, Fermat-Euler, programming-concepts, and iterator branches."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "The Euclidean Algorithm Is the Book's Recurring Engine",
+      "path": "threads/The Euclidean Algorithm Is the Book's Recurring Engine.md",
+      "note_sha256": "8c6e74b7b2694ce07a4f7cd29cc16eca1c69ffb18675b3ce10781178beed6f0b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Why does one algorithm recur in every part of the book?\" with the source-specific proposition: Euclid's algorithm for the greatest common divisor is the single recurring engine of the book, reappearing from ancient geometry through abstract algebra to modern cryptography."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The Pythagoreans invent the greatest common measure; mechanism - Euclid proves it terminates and computes the GCM; evidence - The algorithm returns in four later chapters."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The note claims later recurrences in Chapters 8, 11, and 12, but its canonical and rendered source coverage contains only units 11 and 12, and its Source References do not bind those later claims."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "This dimension is below the acceptance threshold because The note says multivariate polynomial rings lack unique factorization. The source says multivariate polynomials over integers are not principal ideal domains; polynomial rings over a unique-factorization domain can themselves retain unique factorization."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The claim that one abstraction can carry an entire field is rhetorical and not established by the note's source anchors; it does not tell the reader what the recurrence changes for interpreting or designing algorithms."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The major thread lists three of its four supporting children but omits T01.3, the Stein branch, even though Stein is named in the reasoning."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01.1",
+      "name": "Euclid's Algorithm Provably Computes the Greatest Common Measure",
+      "path": "threads/Euclid's Algorithm Provably Computes the Greatest Common Measure.md",
+      "note_sha256": "91fd4bfedc72518bad577a420d79d6c4d0e5885ce4cfc8f13df2ada494fffd05",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How do we know Euclid's algorithm always terminates and always computes the greatest common measure?\" with the source-specific proposition: Euclid's continual-subtraction procedure, restated with the remainder function, provably terminates and computes the greatest common measure of two commensurable magnitudes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The termination move jumps from a decreasing sequence of positive integers to Euclid's line-segment algorithm without explaining how commensurability and the Archimedean argument make the segment case discrete."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 4, on Euclid's Proposition X.3; Chapter 4, on the termination proof; Chapter 4, on the correctness proof; the concrete case \"The integer gcd loop\" explains: Chapter 4 writes the modern integer gcd(a,b) while-loop using the % operator and shows it is identical to the segment version with the type changed."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The original segment algorithm relies on the Axiom of Archimedes and could not represent a zero-length segment, so termination assumed commensurability."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The proof pattern - terminate by a strictly decreasing measure, prove correct by an invariant on common divisors - returns for polynomials and Gaussian integers later in the book."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: The GCD Algorithm Generalizes Across Number Systems (elaboration); Greatest Common Divisor (prerequisite); The Euclidean Algorithm Is the Book's Recurring Engine (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01.2",
+      "name": "The GCD Algorithm Generalizes Across Number Systems",
+      "path": "threads/The GCD Algorithm Generalizes Across Number Systems.md",
+      "note_sha256": "b575688b7e6fadb797e617b2a9a959a60e8b5c7c206cb825b9a963f37feeb86c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How far can one push Euclid's algorithm beyond the integers it is usually taught for?\" with the source-specific proposition: The GCD algorithm generalizes unchanged from line segments to integers, polynomials, Gaussian integers, and any Euclidean domain, because only the type of the arguments changes, not the algorithm."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Stevin runs it on polynomials; mechanism - Gauss runs it on Gaussian integers; inference - Only the type changes."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 8, on Stevin's polynomial GCD; Chapter 8, on Gauss's Gaussian-integer GCD; Chapter 8, on the generic-programming insight; the concrete case \"The generic gcd template\" explains: Chapter 8 writes gcd as a template parameterized by a EuclideanDomain concept E, identical to the integer version except for the type."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The lifting stops at Euclidean domains: Dirichlet observed the algorithm fails for some algebraic integers such as multiples of $\\sqrt{5}$, where unique factorization breaks down."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Recognizing that one algorithm lifts across number systems is what licenses the book's later generic gcd template and motivates the whole algebraic taxonomy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: The Euclidean Domain Is the Most General Setting for GCD (elaboration); Rings and Euclidean Domains (prerequisite); The Euclidean Algorithm Is the Book's Recurring Engine (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01.3",
+      "name": "Stein's Binary Algorithm Renews an Ancient Problem",
+      "path": "threads/Stein's Binary Algorithm Renews an Ancient Problem.md",
+      "note_sha256": "8468f547d7a89fc27f9adf8eb1167b5eaadbb6b14b2fa15745905ad834d37f95",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Can a classical algorithm still be improved after two millennia?\" with the source-specific proposition: Stein's binary GCD algorithm shows that even a problem solved for two thousand years can yield a faster, more general solution when hardware constraints force a fresh look."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The claim calls Stein's algorithm more general, but the reasoning only shows familiar polynomial and Gaussian-integer cases that are already Euclidean domains; it omits the source's non-Euclidean ring result."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The WEIZAC timing anchor supports the performance motivation but no rendered anchor supports the claim of greater structural generality, despite unit 20 containing the decisive non-Euclidean-ring example."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The qualification only says shifts may be less advantageous on other hardware; it omits the source's material limit that the algebraic domain of Stein's algorithm was unresolved."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Stein's discovery illustrates the book's principle that performance constraints are good for creativity, and that classical problems may still hide new solutions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Bezout Identity and Extended GCD Compute Multiplicative Inverses (elaboration); The Euclidean Algorithm (prerequisite); The Euclidean Algorithm Is the Book's Recurring Engine (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01.4",
+      "name": "Bezout Identity and Extended GCD Compute Multiplicative Inverses",
+      "path": "threads/Bezout Identity and Extended GCD Compute Multiplicative Inverses.md",
+      "note_sha256": "a745ab9ae7cd2979486c813083a6bf7e23b69a9003d2aa8b5b2faeba9209a83d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How does the GCD algorithm yield modular inverses, the tool RSA needs for its private key?\" with the source-specific proposition: Bezout's identity guarantees that the extended GCD algorithm constructively computes coefficients $x$ and $y$ with $xa + yb = \\gcd(a, b)$, and therefore computes multiplicative inverses."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Bezout's identity in Euclidean domains; mechanism - Unrolling the remainder recurrence; implication - From identity to modular inverse."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 12, on Bezout's identity; Chapter 12, on the extended GCD algorithm; Chapter 12, on inverses from Bezout; the concrete case \"The extended_gcd function\" explains: Chapter 12 writes the extended_gcd(a, b) function that returns the pair (x0, a) where x0 is the Bezout coefficient and a is the GCD."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Bezout's identity holds in Euclidean (principal ideal) domains but not in arbitrary rings, so the extended algorithm is not universal."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The extended GCD becomes the function RSA uses to compute its private key, connecting the book's oldest thread to its newest application."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: RSA Correctness Rests on Euler's Theorem and Extended GCD (application); Greatest Common Divisor (prerequisite); The Euclidean Algorithm Is the Book's Recurring Engine (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications",
+      "path": "threads/Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications.md",
+      "note_sha256": "8ba25edc5856b1801a612383ed1e63b58000996ffae6308e1be5b8833f545fcc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What is the method that turns one efficient algorithm into many?\" with the source-specific proposition: Generalizing an efficient algorithm to the most general algebraic structure that still supports it recovers a whole family of applications without sacrificing efficiency."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Untangle the requirements on each type; mechanism - Relax requirements, do not add mechanisms; implication - The same code computes a family of results."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 7, on untangling requirements; Chapter 7, on relaxing requirements; Chapter 7, on the family of applications; the concrete case \"Multiply becomes power\" explains: Chapter 7 shows that substituting * for + in multiply_accumulate_semigroup produces power_accumulate_semigroup with identical structure, so one generalization yields two algorithms."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Generalization without efficiency loss is a discipline, not a guarantee: an abstraction that ignores complexity can quietly degrade performance."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The reader who internalizes this method can generalize their own efficient algorithms, recovering reuse without paying an efficiency tax."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Egyptian Multiplication Is the First Algorithm and the Seed of Generalization (elaboration); Replacing Addition with Multiplication Yields a Generic Power Algorithm (elaboration); Rewriting Code Is an Essential Discipline of Good Programming (evidence); Abstraction (prerequisite); Generic..."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02.1",
+      "name": "Egyptian Multiplication Is the First Algorithm and the Seed of Generalization",
+      "path": "threads/Egyptian Multiplication Is the First Algorithm and the Seed of Generalization.md",
+      "note_sha256": "18d3e0a76fb5d687b7ae05165b76f56457bf35203583669f8ccdeeaad283e8d7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Where does the book's flagship generalization start, and why from such an old algorithm?\" with the source-specific proposition: The Egyptian multiplication algorithm from the Rhind papyrus, built on halving, doubling, and the associativity of addition, is the first recorded algorithm and the book's concrete seed for generalization."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The final move says the same halving-and-doubling structure returns in binary GCD and rotate, but rotate is presented through subtractive GCD and cycles, not as Egyptian halving-and-doubling."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because Only Chapter 2 is declared, while the final move makes claims about the Chapter 11 rotate and Chapter 12 binary-GCD algorithms without source bindings."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The algorithm assumes n is positive and the operation is associative; without associativity the halving argument collapses."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Because the seed is so simple and so old, its later generalization to power, rotation, and binary GCD reads as a single continuous idea rather than separate tricks."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Replacing Addition with Multiplication Yields a Generic Power Algorithm (elaboration); Rewriting Code Is an Essential Discipline of Good Programming (evidence); The Power Algorithm (prerequisite); Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02.2",
+      "name": "Replacing Addition with Multiplication Yields a Generic Power Algorithm",
+      "path": "threads/Replacing Addition with Multiplication Yields a Generic Power Algorithm.md",
+      "note_sha256": "57cf8d3374ba8b1bfeab567e6b33bcb4bd9dc496c3264e50795338a9907ac8ec",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What does the generalization method produce when applied to Egyptian multiplication?\" with the source-specific proposition: Replacing addition with multiplication in the generic multiply-accumulate function yields a generic $O(\\log n)$ power algorithm that works on any semigroup, monoid, or group."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The substitution is mechanical; mechanism - Layer monoid and group wrappers; evidence - Matrix power computes Fibonacci in O(log n)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 7, on multiply becoming power; Chapter 7, on monoid and group power; Chapter 7, on Fibonacci via matrix power; the concrete case \"The generalized operation\" explains: Chapter 7 generalizes further by passing the operation itself as a parameter Op, so power_accumulate works for any SemigroupOperation, with identity_element and inverse_operation retrieved..."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The $O(\\log n)$ bound counts group operations; if the operation itself is expensive (large matrices, big integers), the constant factor can dominate for small n."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: A single generalized algorithm serves exponentiation, Fibonacci, modular power for cryptography, and reductions - the flagship payoff of the book's method."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Miller-Rabin Tests Primality with Provable Error Bounds (application); RSA Correctness Rests on Euler's Theorem and Extended GCD (application); The Power Algorithm (prerequisite); Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02.3",
+      "name": "Rewriting Code Is an Essential Discipline of Good Programming",
+      "path": "threads/Rewriting Code Is an Essential Discipline of Good Programming.md",
+      "note_sha256": "338d7b2d2a80c93e89b65cf06c3379808bef6f31675d45b0b95aaa2c4e771ad9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"If the book generalizes algorithms, what programming practice makes that generalization possible?\" with the source-specific proposition: No one writes good code the first time; repeatedly rewriting code - transforming, simplifying, and generalizing it - is an essential discipline of good programming."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - multiply0 through multiply4; mechanism - Efficiency forces deeper understanding; implication - Single-pass thinking is a mistake."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 2, on rewriting the multiply algorithm; Chapter 2, on efficiency and understanding; Chapter 2, on the rewriting discipline; the concrete case \"From recursion to iteration\" explains: Chapter 2's transformation of mult_acc0 into the iterative mult_acc4 by making the tail recursion strict and then replacing it with a while loop is the paradigmatic rewrite."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The diminishing-returns warning is generic advice absent from the declared Chapter 2 source and gives no criterion for when another rewrite stops serving the book's abstraction method."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The rewriting habit prepares the ground for generalization: only code that has been transformed to its essential form is ready to have its type requirements relaxed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Replacing Addition with Multiplication Yields a Generic Power Algorithm (evidence); Generalizing an Algorithm to Its Widest Setting Recovers a Family of Applications (evidence); Abstraction (prerequisite); Correct Interfaces Matter as Much as Correct Code (elaboration)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Abstract Algebra Supplies the Structures That Make Generic Programming Possible",
+      "path": "threads/Abstract Algebra Supplies the Structures That Make Generic Programming Possible.md",
+      "note_sha256": "42582d35b24a91c8834fd74933a812e550893c1fd6cf249c3e107faa9a878404",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What mathematical structures make it possible to name what a type must provide?\" with the source-specific proposition: Abstract algebra, especially the hierarchy of semigroups, monoids, groups, rings, and Euclidean domains, supplies the mathematical structures that make generic programming possible."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The single-operation hierarchy; mechanism - The two-operation hierarchy extends it; implication - Concepts inherit this taxonomy."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 6, on semigroups, monoids, and groups; Chapter 8, on rings, domains, and fields; Chapter 8, on the taxonomy enabling generic programming; the concrete case \"The structure table\" explains: Chapter 8 ends with a table whose rows are semigroup, monoid, group, abelian group, ring, and field, each row adding exactly the axioms the previous one lacked."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "This dimension is below the acceptance threshold because The note says the book omits modules, but Chapter 8 explicitly introduces modules and vector spaces after the Euclidean-domain section."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Once the taxonomy is in place, the programmer can read a type requirement as a position in it, and the mathematician's abstraction habit transfers directly to code."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Noether's Abstract Approach Created Modern Algebra (elaboration); Groups and Monoids Power the Generic Algorithms (elaboration); The Euclidean Domain Is the Most General Setting for GCD (elaboration); Groups and Monoids (prerequisite); Programming Concepts Mirror Mathematical Theories (evidence);..."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03.1",
+      "name": "Noether's Abstract Approach Created Modern Algebra",
+      "path": "threads/Noether's Abstract Approach Created Modern Algebra.md",
+      "note_sha256": "a0c6145db31c2b994419abcfe64247e8df02157248fc1e56b784062e57cac75e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Who taught mathematicians to reason about structures without knowing their elements, and why does it matter to programmers?\" with the source-specific proposition: Noether's insight that algebraic structures can be studied abstractly, without reference to particular elements, created abstract algebra and is the direct mathematical ancestor of generic programming."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Results without knowing the entities; implication - She taught mathematicians to seek the most general setting."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 8, on Noether's abstract approach; Chapter 8, on seeking the most general setting; the concrete case \"Van der Waerden's Modern Algebra\" explains: Chapter 8 notes that van der Waerden audited Noether's course and wrote Modern Algebra from her lectures, the book that reorganized mathematics around abstract structures."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Noether did not work in isolation; she built on Dedekind's algebraic integers and was enabled by Hilbert and Klein at Goettingen."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: By naming the abstract approach, Noether gives the book its mathematical license to define algorithms against concepts rather than concrete types."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Groups and Monoids Power the Generic Algorithms (elaboration); Abstraction (prerequisite); Abstract Algebra Supplies the Structures That Make Generic Programming Possible (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03.2",
+      "name": "Groups and Monoids Power the Generic Algorithms",
+      "path": "threads/Groups and Monoids Power the Generic Algorithms.md",
+      "note_sha256": "9f9706da6fa86f1f52d56c5c065e8b94f150ed562d5b707ded825e99c3117a38",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Which of the algebraic structures does the book's flagship algorithm actually need?\" with the source-specific proposition: Semigroups, monoids, and groups, defined by successively stronger axioms about a single associative operation, are the algebraic structures on which the power algorithm and much of STL rest."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Each definition adds one axiom; mechanism - Commutativity of powers; implication - One structure unifies many objects."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 6, on the three definitions; Chapter 6, on commutativity of powers; Chapter 6, on examples of groups; the concrete case \"Subgroups of the remainders modulo 7\" explains: Chapter 6 exhibits the four multiplicative subgroups {1}, {1,6}, {1,2,4}, {1,2,3,4,5,6} of the nonzero remainders modulo 7 to make the structure concrete."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "This dimension is below the acceptance threshold because The note says groups cannot express subtraction or division, but a group includes inverses and therefore supports the corresponding derived operation; the actual limitation is the absence of a second compatible operation and distributivity."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Naming these structures as concepts (Semigroup, Monoid, Group) is what lets Chapter 7 state the requirement on a type parameter as an algebraic structure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Replacing Addition with Multiplication Yields a Generic Power Algorithm (application); The Power Algorithm (prerequisite); Abstract Algebra Supplies the Structures That Make Generic Programming Possible (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03.3",
+      "name": "Lagrange's Theorem Proves Fermat and Euler in One Line",
+      "path": "threads/Lagrange's Theorem Proves Fermat and Euler in One Line.md",
+      "note_sha256": "b9b3db62032457efd4824c7044b87a71ed40d6655f9d8bb89e3b57d1621570a1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What demonstrates the payoff of abstract algebra better than the number-theoretic theorems it explains?\" with the source-specific proposition: Lagrange's theorem, that the order of a subgroup divides the order of a finite group, yields one-line proofs of Fermat's Little Theorem and Euler's theorem."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Lagrange's theorem via cosets; implication - Fermat and Euler as corollaries."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The concrete anchor is Cayley's theorem, which connects groups to permutations but does not evidence the note's Lagrange-to-Fermat/Euler inference."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Lagrange gives the order of subgroups, but the converse is false: not every divisor of $|G|$ corresponds to a subgroup."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Proving two earlier number-theoretic theorems in one line each is the book's cleanest demonstration that abstraction earns its keep."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Fermat's Little Theorem Follows from Permuting Remainders (evidence); Euler Generalizes Fermat via the Totient Function (evidence); Fermat and Euler Theorems (prerequisite); Abstract Algebra Supplies the Structures That Make Generic Programming Possible (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03.4",
+      "name": "The Euclidean Domain Is the Most General Setting for GCD",
+      "path": "threads/The Euclidean Domain Is the Most General Setting for GCD.md",
+      "note_sha256": "1bc377d38575307498aa4a07cc1ff07c121c9931ccf225c7a96da5db7e587ba6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What is the most general mathematical setting in which Euclid's algorithm is guaranteed to work?\" with the source-specific proposition: The Euclidean domain - an integral domain with a norm-decreasing remainder - is the most general structure on which the GCD algorithm works, and therefore the meeting point of algebra and the book's recurring algorithm."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The definition gathers three requirements; evidence - Three canonical models."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 8, on the Euclidean domain definition; Chapter 8, on models of Euclidean domains; the concrete case \"The generic gcd template\" explains: Chapter 8 writes gcd as a template parameterized by a EuclideanDomain concept E, the convergence of the algebraic taxonomy with the GCD thread."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Not every ring is a Euclidean domain; multivariate polynomial rings and some algebraic integer rings lack the required norm, so the algorithm cannot be lifted there."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Naming the Euclidean domain closes the loop between the algebra taxonomy and the GCD thread: the algorithm's most general home is now a named structure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: The GCD Algorithm Generalizes Across Number Systems (evidence); Rings and Euclidean Domains (prerequisite); Abstract Algebra Supplies the Structures That Make Generic Programming Possible (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Fermat and Euler Number Theory Delivers the Tools for Cryptography",
+      "path": "threads/Fermat and Euler Number Theory Delivers the Tools for Cryptography.md",
+      "note_sha256": "08fe5f6eedc27bb322c0e02c0d61813e9f498c7cd1df7a74f068e9aea3477acb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Which number-theoretic results does the book need, and why does it spend a whole chapter on them?\" with the source-specific proposition: The number theory of Fermat and Euler - modular arithmetic, Fermat's Little Theorem, and Euler's theorem with the totient function - delivers the concrete theorems that make modern cryptography possible."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Assembling the lemmas; mechanism - Euler generalizes via the totient; implication - Useless curiosity becomes practical."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 5, on proving Fermat's Little Theorem; Chapter 5, on Euler's generalization; Chapter 5, on theory becoming practical; the concrete case \"The totient of a product of two primes\" explains: Chapter 5 derives $\\varphi(p_1 p_2) = (p_1 - 1)(p_2 - 1)$, the exact identity RSA's correctness proof will later need."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Fermat's Little Theorem is necessary but not sufficient for primality; Carmichael numbers satisfy it while composite."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: These theorems are the mathematical payload that the cryptography chapter assembles, justifying the chapter spent proving them."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Fermat's Little Theorem Follows from Permuting Remainders (elaboration); Euler Generalizes Fermat via the Totient Function (elaboration); Modular Arithmetic Is the Computational Setting for Number Theory (elaboration); Fermat and Euler Theorems (prerequisite); The Book's Mathematics and Algorithms..."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04.1",
+      "name": "The Pythagoreans and the Sieve of Eratosthenes Founded Number Theory",
+      "path": "threads/The Pythagoreans and the Sieve of Eratosthenes Founded Number Theory.md",
+      "note_sha256": "81ec3739aeffee883049a27a5b3371b66999f662bb1822a7eef55b83eda80985",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Where does number theory begin, and what did its founders get right?\" with the source-specific proposition: The Pythagorean study of figurate, prime, and perfect numbers, together with the Sieve of Eratosthenes, founded number theory and introduced the proof technique of infinite descent."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The claim says the founders introduced infinite descent, but the moves never explain the descending-divisor argument or the smaller-square contradiction that makes the technique work."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 3, on Euclid's prime theorems; Chapter 3, on the Sieve of Eratosthenes; Chapter 3, on perfect numbers and Mersenne primes; the concrete case \"Irrationality of sqrt(2)\" explains: Chapter 3 proves the side and diagonal of a square are incommensurable - the discovery of irrational numbers that destroyed the Pythagorean program of grounding geometry in integers."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The Pythagorean program of grounding geometry in numbers collapsed with the discovery of irrational numbers, so number theory's founding was also its first crisis."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The objects and techniques introduced here - primes, the sieve, infinite descent, figurate reasoning - recur in every later number-theoretic chapter."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Fermat's Little Theorem Follows from Permuting Remainders (elaboration); Prime Numbers (prerequisite); Fermat and Euler Number Theory Delivers the Tools for Cryptography (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04.2",
+      "name": "Fermat's Little Theorem Follows from Permuting Remainders",
+      "path": "threads/Fermat's Little Theorem Follows from Permuting Remainders.md",
+      "note_sha256": "3393e4b32c5f2fde9ae57b87ae3e83718fefcdcc63a61c9c07344ab06c619867",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How is Fermat's Little Theorem proved, and what lemma does the proof turn on?\" with the source-specific proposition: Fermat's Little Theorem, that $a^{p-1} = 1 \\bmod p$ for prime $p$, follows from the fact that multiplication by $a$ permutes the nonzero remainders modulo $p$."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The proof decoder lists the permutation lemma, cancellation, self-cancellation, and Wilson's theorem but skips the central product equation and cancellation step that actually produce a^(p-1) congruent to 1."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 5, on the permutation of remainders; Chapter 5, on assembling the proof; Chapter 5, on the converse; the concrete case \"Wilson's theorem\" explains: Chapter 5 proves Wilson's theorem $(p-1)! = (p-1) \\bmod p$ as a key step, using the fact that only 1 and $p-1$ are self-canceling."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "This dimension is below the acceptance threshold because The statement that the analogous congruence fails for composite n is overbroad and conflicts with the book's Carmichael-number discussion: some composites satisfy the Fermat congruence for every coprime base."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The theorem is the foundation of the primality test and, via its Euler generalization, of RSA's correctness proof."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Euler Generalizes Fermat via the Totient Function (elaboration); Lagrange's Theorem Proves Fermat and Euler in One Line (evidence); Fermat and Euler Theorems (prerequisite); Fermat and Euler Number Theory Delivers the Tools for Cryptography (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04.3",
+      "name": "Euler Generalizes Fermat via the Totient Function",
+      "path": "threads/Euler Generalizes Fermat via the Totient Function.md",
+      "note_sha256": "6173c5dd7d68ad55d379570d9ec4c27b592f82ce0c52b727f92d5846bc1c880d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How does Fermat's Little Theorem extend to the composite moduli that RSA actually uses?\" with the source-specific proposition: Euler's theorem generalizes Fermat's Little Theorem to composite moduli by replacing $p - 1$ with the totient $\\varphi(n)$, the count of integers less than $n$ that are coprime with $n$."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Counting coprimes; mechanism - Restrict to the group of units; implication - The composite modulus is exactly what RSA needs."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 5, on the totient function; Chapter 5, on Euler's theorem; Chapter 5, on the composite-modulus payoff; the concrete case \"Euler's abstraction of Fermat\" explains: Chapter 5 frames Euler's generalization as the same act of abstraction that generic programming performs on code: spotting that p-1 is the special value of phi(n) for prime n."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Euler's theorem requires $a$ to be coprime to $n$; for arbitrary messages this is probabilistically satisfied but not guaranteed without padding."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: This generalization is what lets RSA work over a composite modulus, making the cryptography chapter possible."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Fermat's Little Theorem Follows from Permuting Remainders (evidence); RSA Correctness Rests on Euler's Theorem and Extended GCD (application); Fermat and Euler Theorems (prerequisite); Fermat and Euler Number Theory Delivers the Tools for Cryptography (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04.4",
+      "name": "Modular Arithmetic Is the Computational Setting for Number Theory",
+      "path": "threads/Modular Arithmetic Is the Computational Setting for Number Theory.md",
+      "note_sha256": "96a11c3a5f75b370ee69459b9662a83c702390a88614980bb75f4cbf7b16f95e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What is the arithmetic structure inside which all the number-theoretic theorems and RSA operate?\" with the source-specific proposition: Modular arithmetic, where values wrap at a modulus and every invertible element has a multiplicative inverse, is the computational setting in which Fermat, Euler, and RSA all operate."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Add and multiply modulo n; mechanism - Invertibility and the group of units; implication - Encapsulated as a function object."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 5, on modular arithmetic; Chapter 5, on inverses modulo n; Chapter 5, on computing in modular arithmetic; the concrete case \"The multiplication table modulo 7\" explains: Chapter 5 exhibits the multiplication table modulo 7, symmetric with every row a permutation containing a 1, making the nonzero remainders a concrete multiplicative group."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Modular arithmetic loses ordering and cancellation can fail for non-coprime elements, so not every familiar algebraic step transfers."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Naming modular arithmetic as the setting makes the theorems and algorithms that use it composable: one function object feeds the generic power algorithm."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Fermat's Little Theorem Follows from Permuting Remainders (evidence); RSA Correctness Rests on Euler's Theorem and Extended GCD (application); Modular Arithmetic (prerequisite); Fermat and Euler Number Theory Delivers the Tools for Cryptography (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Programming Concepts Mirror Mathematical Theories",
+      "path": "threads/Programming Concepts Mirror Mathematical Theories.md",
+      "note_sha256": "346ea555339e33afd538fb5d3cfa418ecc3168e1d4d59af0619e84e832d02837",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What is the bridge that connects the mathematics of the early chapters to the programming of the later ones?\" with the source-specific proposition: Programming concepts are the analog of mathematical theories: both are sets of requirements (axioms) that many concrete models (types or structures) can satisfy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The math side theories and models; mechanism - The programming side concepts and types; implication - The axiomatic habit transfers."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 9, on theories and models; Chapter 10, on concepts as theories; Chapter 10, on choosing minimal concepts; the concrete case \"STL concepts as non-categorical theories\" explains: Chapter 10 frames STL's concepts as deliberately underspecified (non-categorical) so that linked lists and arrays can both model a single Iterator concept, illustrating the analogy in..."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The analogy is not exact: programming concepts must also specify time-space complexity, which mathematical theories do not."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Once the analogy is explicit, every lesson about axioms (independence, minimality, categoricity) becomes a lesson about concept design."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: The Axiomatic Method Organizes Mathematical Knowledge (elaboration); Concepts Are Minimal Requirements on Types (elaboration); Regular Types Are the Baseline of Generic Code (elaboration); Programming Concepts (prerequisite); Axioms Theories and Models (prerequisite); Generic Programming Rests on..."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05.1",
+      "name": "The Axiomatic Method Organizes Mathematical Knowledge",
+      "path": "threads/The Axiomatic Method Organizes Mathematical Knowledge.md",
+      "note_sha256": "c61d75d7dfc9b9bcb5e4f02e2d6733f6e06d0a34f17c19c2643600ca36304871",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How did mathematics learn to organize large bodies of knowledge, and what does that teach programmers?\" with the source-specific proposition: The axiomatic method, from Euclid through Hilbert and Peano, organizes knowledge by deriving many true propositions from a few independent axioms, and axioms explain rather than define."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Euclid's common notions and postulates; mechanism - Lobachevsky shows axioms are choices; implication - Peano axiomatizes arithmetic."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The Evidence and Cases anchor defines proof as a social process, but it does not demonstrate how axioms organize knowledge or why independence matters."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The qualification labels axiomatization retrospective but supports that label only with the different claim that alternative axioms yield different theories."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The programmer who sees concept design as axiom choice inherits a 2000-year toolkit for asking which requirements are essential and which are accidental."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Concepts Are Minimal Requirements on Types (evidence); Axioms Theories and Models (prerequisite); Mathematical Proofs (prerequisite); Programming Concepts Mirror Mathematical Theories (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05.2",
+      "name": "Concepts Are Minimal Requirements on Types",
+      "path": "threads/Concepts Are Minimal Requirements on Types.md",
+      "note_sha256": "88f5f7a948b374be4c77877659e466feda5a014f3c0b5060f03b743fe03f35b8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What is a programming concept, formally, and how should a programmer choose one?\" with the source-specific proposition: A concept is a set of syntactic, semantic, and complexity requirements on types, and choosing the concept with the fewest sufficient requirements is the programming analog of choosing minimal axioms."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Three kinds of requirement; mechanism - Complexity is part of the concept; implication - Occam's razor for concepts."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 10, on what a concept is; Chapter 10, on complexity as part of a concept; Chapter 10, on Aristotle and Occam's razor; the concrete case \"Regular as the universal concept\" explains: Chapter 10 defines Regular as the concept almost every algorithm assumes - copy, assignment, equality, destruction - and Semiregular as its relaxation when equality is impractical."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Few languages let programmers define or check concepts directly; in current C++ they serve as documentation, with category tags standing in."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: A discipline of minimal concepts maximizes reuse, since fewer requirements admit more types, and makes algorithms easier to reason about."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Regular Types Are the Baseline of Generic Code (elaboration); Iterators and Category Dispatch Make Algorithms Efficiently Generic (application); Programming Concepts (prerequisite); Programming Concepts Mirror Mathematical Theories (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05.3",
+      "name": "Regular Types Are the Baseline of Generic Code",
+      "path": "threads/Regular Types Are the Baseline of Generic Code.md",
+      "note_sha256": "d029cf90d1e3dd94186bea24e60e39ec8f3aff9d9bfea7c6e0bd612e1a0ac49c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Why does almost every generic algorithm assume its types are 'regular', and what does that mean?\" with the source-specific proposition: Regular types, which behave like built-in types with respect to construction, assignment, equality, and destruction, are the baseline requirement that makes generic algorithms trustworthy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The definition from Chapter 7; mechanism - Regularity underlies the algebraic axioms; implication - Iterators must be Regular."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The core definition is grounded in Chapters 7 and 10, but the only limit invokes NaN, which appears in neither declared unit and is technically described using the wrong equality property."
+        },
+        {
+          "dimension": "qualification",
+          "score": 0,
+          "rationale": "This dimension is below the acceptance threshold because NaN not equaling itself violates reflexivity, not substitutability as the note says, and the claim that floating-point types are regular under restricted conventions is left undefined and unanchored."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Naming Regular as a concept gives generic code a trustworthy baseline: any type that copies, assigns, compares, and destroys like int can be moved through a generic algorithm."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Iterators Generalize the Notion of Position (application); Regular Types (prerequisite); Concepts Are Minimal Requirements on Types (evidence); Programming Concepts Mirror Mathematical Theories (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Iterators and Category Dispatch Make Algorithms Efficiently Generic",
+      "path": "threads/Iterators and Category Dispatch Make Algorithms Efficiently Generic.md",
+      "note_sha256": "df82169f3eb2f4e7e0c1073afb34a0c7ea108601702076386dba7083c0f271b9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How does the book turn the concept of regularity into efficient, generic, real code?\" with the source-specific proposition: Iterators and iterator-category dispatch, built on the concept of a regular type with a successor operation, are the programming mechanism that lets one algorithm adapt itself to many data structures without losing efficiency."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Iterators are regular types with successor; mechanism - Category dispatch picks the fast path; evidence - Rotate reuses GCD inside STL."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 10, on the iterator concept; Chapter 10, on category dispatch; Chapter 11, on rotate reusing GCD; the concrete case \"distance in two versions\" explains: Chapter 10 writes distance twice - a loop for input iterators and a subtraction for random-access iterators - and a top-level function dispatches via the iterator-category tag."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Iterators are a deliberate under-specification: input iterators do not even guarantee that $i = j$ implies $++i = ++j$, so algorithms must respect each category's promises."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The iterator mechanism is what makes STL generic in practice: one algorithm, many data structures, no runtime dispatch cost."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Iterators Generalize the Notion of Position (elaboration); Iterator Categories Enable Compile-Time Dispatch (elaboration); Correct Interfaces Matter as Much as Correct Code (evidence); Rotate and Permutation Algorithms Reuse Group Theory and GCD (evidence); Iterators and Ranges (prerequisite);..."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06.1",
+      "name": "Iterators Generalize the Notion of Position",
+      "path": "threads/Iterators Generalize the Notion of Position.md",
+      "note_sha256": "a04d45ac18fa77102662543f0ba9c576fcbd30f12a40ce4bb5d3758772312593",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What exactly is an iterator, and where does the idea come from?\" with the source-specific proposition: An iterator is the concept of a position in a sequence, defined as a regular type supporting successor and dereference, and it descends directly from Peano's successor axiom."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Three operations; mechanism - Descended from Peano; implication - Ranges package iterator pairs."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 10, on the iterator definition; Chapter 10, on iterators and Peano; Chapter 10, on ranges; the concrete case \"Why iterators need equality\" explains: Chapter 10 explains iterators must be Regular (not just Semiregular) because algorithms need to test when one iterator reaches another, which requires equality."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Dereference is a partial function (the past-the-end iterator cannot be dereferenced), so the valid-range axiom is stated as a precondition, not enforced."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Defining the iterator minimally - regularity, successor, dereference - is what lets the same concept model array positions, list positions, and stream positions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Iterator Categories Enable Compile-Time Dispatch (elaboration); Iterators and Category Dispatch Make Algorithms Efficiently Generic (evidence); Iterators and Ranges (prerequisite)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06.2",
+      "name": "Iterator Categories Enable Compile-Time Dispatch",
+      "path": "threads/Iterator Categories Enable Compile-Time Dispatch.md",
+      "note_sha256": "1376960bdeab082a65846684099ef7644d5afbcf25b3f211444ae8f9524d65ca",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"How does one distance function use a loop for lists and a subtraction for arrays, with zero overhead?\" with the source-specific proposition: Iterator categories - input, forward, bidirectional, random-access, and output - let a single algorithm dispatch at compile time to the most efficient implementation its iterator allows."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Five categories by strength; mechanism - Tag-based compile-time dispatch; implication - Zero-cost generality."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 10, on the five iterator categories; Chapter 10, on tag dispatch; Chapter 10, on zero-cost dispatch; the concrete case \"advance uses the same dispatch\" explains: Chapter 10 writes advance in the same two-version, tag-dispatched form as distance, generalizing the technique beyond a single function."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Category dispatch is a workaround for the absence of concepts in the language; once concepts ship, the tag machinery becomes redundant."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The category mechanism is what lets STL be both general (one algorithm) and fast (the best implementation) at the same time."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Iterators Generalize the Notion of Position (evidence); Type Functions and Traits (prerequisite); Iterators and Category Dispatch Make Algorithms Efficiently Generic (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06.3",
+      "name": "Correct Interfaces Matter as Much as Correct Code",
+      "path": "threads/Correct Interfaces Matter as Much as Correct Code.md",
+      "note_sha256": "ddfe20331bc7abd46b2176213c9f30e36a8d3ea254e7c54aa0e04738255973de",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Why does the book spend so much care on function signatures, not just function bodies?\" with the source-specific proposition: A correct interface matters as much as correct code: returning all useful information (the law of useful return), separating types that may differ, and refining interfaces over use are generic-programming disciplines."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - partition_point_n returns the right thing; mechanism - Three named laws; implication - Interfaces are multi-pass designs."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 10, on partition_point_n as the right interface; Chapter 10, on the interface-design laws; Chapter 10, on interface refinement; the concrete case \"The bsearch critique\" explains: Chapter 10 critiques the POSIX bsearch interface for returning null on miss (losing the insertion point) and an unspecified match on ties, showing how a wrong interface cripples an..."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: Returning extra information can clutter an interface; the law returns only what some caller might need, not everything computed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: A discipline of correct interfaces multiplies the value of correct code, because the same function becomes reusable in situations its author did not foresee."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Rotate and Permutation Algorithms Reuse Group Theory and GCD (evidence); Iterators and Category Dispatch Make Algorithms Efficiently Generic (evidence); Rewriting Code Is an Essential Discipline of Good Programming (elaboration)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06.4",
+      "name": "Rotate and Permutation Algorithms Reuse Group Theory and GCD",
+      "path": "threads/Rotate and Permutation Algorithms Reuse Group Theory and GCD.md",
+      "note_sha256": "7d34ffbadb209818f68b630056d2ecbeeced257396d71135b81b36363c9c414b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Where does the book's number theory reappear inside STL itself?\" with the source-specific proposition: The rotate algorithm secretly performs the subtractive GCD, and its cycle-based random-access variant needs exactly $\\gcd(k, n)$ cycles, so permutation algorithms reuse both group theory and number theory."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Permutations form a group; mechanism - Gries-Mills is subtractive GCD; implication - Cycles give the faster rotate."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 11, on permutations and the symmetric group; Chapter 11, on Gries-Mills as subtractive GCD; Chapter 11, on the cycle-based rotate; the concrete case \"Cayley's theorem in action\" explains: Chapter 11 invokes Cayley's theorem (every finite group is a subgroup of a symmetric group) to explain why group structure appears naturally in permutation algorithms."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The faster cycle-based rotate requires random access; on linked lists the Gries-Mills forward-only algorithm remains necessary."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The surprise that rotate uses the GCD reconnects the iterator chapter back to the book's oldest mathematical thread, vindicating the whole chain."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: The Euclidean Algorithm Is the Book's Recurring Engine (evidence); Groups and Monoids Power the Generic Algorithms (evidence); Permutations and Cycles (prerequisite); Iterators and Category Dispatch Make Algorithms Efficiently Generic (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "The Book's Mathematics and Algorithms Assemble into RSA",
+      "path": "threads/The Book's Mathematics and Algorithms Assemble into RSA.md",
+      "note_sha256": "2a8841ea280ee7b8b0af21fc99b66220f1eeec539a2c4587d49b8ac8b84fc3dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"What do all the earlier chapters buy the reader in the end?\" with the source-specific proposition: The number theory and generic algorithms developed in the earlier chapters assemble into RSA, a public-key cryptosystem that secures much of modern digital communication."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Primality testing becomes feasible; mechanism - Extended GCD computes the private key; implication - One operation encodes and decodes."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 13, on primality testing; Chapter 13, on RSA key generation; Chapter 13, on encoding and decoding; the concrete case \"The protocols that use RSA\" explains: Chapter 13 lists SSL/TLS, SSH, PGP, and other protocols that use RSA, so the reader sees the cryptosystem under daily web traffic."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: RSA's security rests on the assumed hardness of factoring, which quantum computers, if realized, could break."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Assembling the chain into a working cryptosystem is the book's proof that the abstraction discipline pays off in something billions of people use."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Miller-Rabin Tests Primality with Provable Error Bounds (elaboration); RSA Correctness Rests on Euler's Theorem and Extended GCD (elaboration); Public-Key Cryptography (prerequisite); Generic Programming Rests on Mathematical Abstraction (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07.1",
+      "name": "Miller-Rabin Tests Primality with Provable Error Bounds",
+      "path": "threads/Miller-Rabin Tests Primality with Provable Error Bounds.md",
+      "note_sha256": "cf53e7863dc0ccfae583594671df223f6f6f307ff6fbb8254478953d3b25a3e9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because Saying Miller-Rabin decides primality is too strong for the book's randomized test: a composite witness result is decisive, but a passing run yields probable primality with bounded one-sided error."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - Factor n-1 as 2^k q; mechanism - Self-cancellation detects composites; implication - A provable error bound."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 13, on the Miller-Rabin structure; Chapter 13, on the self-cancellation check; Chapter 13, on the error bound; the concrete case \"The trace on n=2793\" explains: Chapter 13 traces the test on n=2793 with witness 150, showing the squaring sequence that proves 2793 composite."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "This dimension is below the acceptance threshold because The qualification explains why Miller-Rabin is stronger than Fermat but does not qualify Miller-Rabin itself as probabilistic or mention the source's odd-q condition for the stated error guarantee."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: Fast primality testing is what makes generating large RSA keys practical, so this test is the enabling ingredient of the cryptosystem."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: RSA Correctness Rests on Euler's Theorem and Extended GCD (evidence); Fermat's Little Theorem Follows from Permuting Remainders (evidence); The Power Algorithm (prerequisite); The Book's Mathematics and Algorithms Assemble into RSA (evidence)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07.2",
+      "name": "RSA Correctness Rests on Euler's Theorem and Extended GCD",
+      "path": "threads/RSA Correctness Rests on Euler's Theorem and Extended GCD.md",
+      "note_sha256": "906c426b1d9ebc043342e279b2ffc1113e5b93e59911e9de84871fb2f65a59ca",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers \"Why does RSA work - what guarantees that decoding recovers the original message?\" with the source-specific proposition: RSA's correctness - that $(m^{pub})^{prv} = m \\bmod n$ - follows from Euler's theorem and the construction of $prv$ as the inverse of $pub$ modulo $\\varphi(p_1 p_2)$."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves reconstruct the inference rather than repeat the title: premise - The private key is a modular inverse; mechanism - Euler's theorem does the work; implication - Security rests on hardness of factoring."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The moves are bound to Chapter 13, on RSA key generation; Chapter 13, on the RSA correctness proof; Chapter 13, on RSA's security; the concrete case \"The multiplicative_inverse function\" explains: Chapter 13 gives the multiplicative_inverse(a, n) function built on extended_gcd, returning the inverse if it exists or 0 if not."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limit is material and specific to this claim: The proof assumes $m$ is coprime to $n$; for random messages this fails with negligible probability, and padding schemes enforce it in practice."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note states a concrete book-level consequence: The correctness proof ties RSA back to Euler (Chapter 5) and extended GCD (Chapter 12), closing the book's chain of dependencies in one theorem."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The connection roles are explicit and explanatory: Bezout Identity and Extended GCD Compute Multiplicative Inverses (application); Euler Generalizes Fermat via the Totient Function (application); Miller-Rabin Tests Primality with Provable Error Bounds (evidence); The Book's Mathematics and Algorithms Assemble into RSA (evidence)"
+        }
+      ]
+    }
+  ]
+}

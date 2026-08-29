@@ -1,0 +1,2309 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "superforecasting",
+  "generated_at": "2026-08-20T20:43:11.611Z",
+  "section_records_sha256": "bcdb03992615db968ad50d422851ce319120421ccd645d5478b64fe106c9ef32",
+  "score_summary": {
+    "concepts": {
+      "total": 22,
+      "score2": 12,
+      "below2": 10
+    },
+    "threads": {
+      "total": 30,
+      "score2": 5,
+      "below2": 25
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "brier-score",
+      "path": "concepts/Brier Score.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [1,4,7,9] resolves through source-unit-map.json to 1 (Cover), 4 (Copyright), 7 (Chapter 1 — An Optimistic Skeptic), and 9 (Chapter 3 — Keeping Score), but the record's own anchors (\"Brier introduced as the scoring metric\", \"Doug Lorch's 0.14 score\", \"Tim Minto's 0.07 refugee score\", and \"The measurement gap that scoring must close\") use 7 (Chapter 1 — An Optimistic Skeptic), 9 (Chapter 3 — Keeping Score), 10 (Chapter 4 — Superforecasters), and 13 (Chapter 7 — Supernewsjunkies?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept brier-score.source_chapters to [7,9,10,13] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Brier Score.md."
+    },
+    {
+      "kind": "concept",
+      "id": "superforecaster",
+      "path": "concepts/Superforecaster.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [1,4,6,11,19] resolves through source-unit-map.json to 1 (Cover), 4 (Copyright), 6 (Contents), 11 (Chapter 5 — Supersmart?), and 19 (Epilogue), but the record's own anchors (\"Bill Flack introduced\", \"Doug Lorch's measured dominance\", \"Probabilistic-thinking profile\", \"Scope-insensitivity resistance\", and \"Bill Flack as perpetual beta\") use 7 (Chapter 1 — An Optimistic Skeptic), 10 (Chapter 4 — Superforecasters), 12 (Chapter 6 — Superquants?), 17 (Chapter 11 — Are They Really So Super?), and 19 (Epilogue). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept superforecaster.source_chapters to [7,10,12,17,19] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Superforecaster.md."
+    },
+    {
+      "kind": "concept",
+      "id": "regression-to-the-mean",
+      "path": "concepts/Regression to the Mean.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4] resolves through source-unit-map.json to 4 (Copyright), but the record's own anchors (\"Father-son heights and the homeopath\" and \"The 70 retention rate\") use 10 (Chapter 4 — Superforecasters). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept regression-to-the-mean.source_chapters to [10] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Regression to the Mean.md."
+    },
+    {
+      "kind": "concept",
+      "id": "tip-of-your-nose-perspective",
+      "path": "concepts/Tip-of-Your-Nose Perspective.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [8,11,13,14] resolves through source-unit-map.json to 8 (Chapter 2 — Illusions of Knowledge), 11 (Chapter 5 — Supersmart?), 13 (Chapter 7 — Supernewsjunkies?), and 14 (Chapter 8 — Perpetual Beta), but the record's own anchors (\"WYSIATI and the Oslo bombing\", \"Peggy Noonan's vibrations\", \"Bill Flack's bait-and-switch\", and \"Hindsight bias in Soviet experts\") use 8 (Chapter 2 — Illusions of Knowledge), 13 (Chapter 7 — Supernewsjunkies?), 14 (Chapter 8 — Perpetual Beta), and 17 (Chapter 11 — Are They Really So Super?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept tip-of-your-nose-perspective.source_chapters to [8,13,14,17] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Tip-of-Your-Nose Perspective.md."
+    },
+    {
+      "kind": "concept",
+      "id": "system-1-and-system-2",
+      "path": "concepts/System 1 and System 2.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The operation says Chapter 11 explores whether repeated System 2 corrections can become habitual, but the canonical record and rendered source_chapter contain only indices 8 and 12 (Chapters 2 and 6); unit 017 is absent from the concept's source anchors and Source References.",
+      "suggested_repair": "Add an exact unit-017 Chapter 11 anchor for the habit-formation claim, include source chapter index 17 in the canonical concept record, and regenerate the note."
+    },
+    {
+      "kind": "concept",
+      "id": "probabilistic-thinking",
+      "path": "concepts/Probabilistic Thinking.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4,6,11] resolves through source-unit-map.json to 4 (Copyright), 6 (Contents), and 11 (Chapter 5 — Supersmart?), but the record's own anchors (\"The three-setting mental dial\", \"Mellers's granularity finding\", and \"Fate versus probability\") use 10 (Chapter 4 — Superforecasters), 12 (Chapter 6 — Superquants?), and 17 (Chapter 11 — Are They Really So Super?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept probabilistic-thinking.source_chapters to [10,12,17] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Probabilistic Thinking.md."
+    },
+    {
+      "kind": "concept",
+      "id": "evidence-based-forecasting",
+      "path": "concepts/Evidence-Based Forecasting.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [1,2,18] resolves through source-unit-map.json to 1 (Cover), 2 (Praise for Superforecasting), and 18 (Chapter 12 — What's Next?), but the record's own anchors (\"Medicine as the model\", \"The analogy extended to Galen\", and \"Codman, Cochrane, and the kto-kogo status quo\") use 7 (Chapter 1 — An Optimistic Skeptic), 8 (Chapter 2 — Illusions of Knowledge), and 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept evidence-based-forecasting.source_chapters to [7,8,18] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Evidence-Based Forecasting.md."
+    },
+    {
+      "kind": "concept",
+      "id": "adversarial-collaboration",
+      "path": "concepts/Adversarial Collaboration.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [12] resolves through source-unit-map.json to 12 (Chapter 6 — Superquants?), but the record's own anchors (\"The Kahneman-Klein collaboration\" and \"The 2010 Bernanke letter as anti-example\") use 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept adversarial-collaboration.source_chapters to [18] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Adversarial Collaboration.md."
+    },
+    {
+      "kind": "concept",
+      "id": "bayesian-question-clustering",
+      "path": "concepts/Bayesian Question Clustering.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [12] resolves through source-unit-map.json to 12 (Chapter 6 — Superquants?), but the record's own anchors (\"Saffo’s big Korea question\" and \"The pointillism metaphor\") use 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept bayesian-question-clustering.source_chapters to [18] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Bayesian Question Clustering.md."
+    },
+    {
+      "kind": "concept",
+      "id": "intellectual-humility",
+      "path": "concepts/Intellectual Humility.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [10,19] resolves through source-unit-map.json to 10 (Chapter 4 — Superforecasters) and 19 (Epilogue), but the record's own anchors (\"Annie Duke’s two humilities\" and \"Bill Flack defers on Fanatistan\") use 16 (Chapter 10 — The Leader's Dilemma) and 19 (Epilogue). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set concept intellectual-humility.source_chapters to [16,19] in concepts.json, verify every retained source.file and section locator, then regenerate concepts/Intellectual Humility.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "path": "threads/Foresight Is a Real, Measurable, Learnable Skill.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [1,4,8,21] resolves through source-unit-map.json to 1 (Cover), 4 (Copyright), 8 (Chapter 2 — Illusions of Knowledge), and 21 (Appendix — Ten Commandments for Aspiring Superforecasters), but the record's own anchors (\"Tom Friedman versus Bill Flack\" and \"The ~10% tutorial effect\") use 7 (Chapter 1 — An Optimistic Skeptic), 10 (Chapter 4 — Superforecasters), 14 (Chapter 8 — Perpetual Beta), and 21 (Appendix — Ten Commandments for Aspiring Superforecasters). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T00.source_chapters to [7,10,14,21] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Foresight Is a Real, Measurable, Learnable Skill.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "path": "threads/Forecasting Cannot Improve Until It Is Measured.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [1,3,12] resolves through source-unit-map.json to 1 (Cover), 3 (Title page), and 12 (Chapter 6 — Superquants?), but the record's own anchors (\"Ballmer's iPhone forecast and the Bernanke letter\" and \"Sherman Kent and the Bay of Pigs 'fair chance'\") use 7 (Chapter 1 — An Optimistic Skeptic), 9 (Chapter 3 — Keeping Score), and 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T01.source_chapters to [7,9,18] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Forecasting Cannot Improve Until It Is Measured.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T01a",
+      "path": "threads/Skill Must Be Judged Against Benchmarks, Not Raw Scores.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [3,4] resolves through source-unit-map.json to 3 (Title page) and 4 (Copyright), but the record's own anchors (\"Phoenix versus Springfield weather\" and \"The Snellen eye-chart analogy\") use 9 (Chapter 3 — Keeping Score) and 10 (Chapter 4 — Superforecasters). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T01a.source_chapters to [9,10] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Skill Must Be Judged Against Benchmarks, Not Raw Scores.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T01b",
+      "path": "threads/Forecasting Today Is Pre-Scientific Medicine.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [2,12] resolves through source-unit-map.json to 2 (Praise for Superforecasting) and 12 (Chapter 6 — Superquants?), but the record's own anchors (\"Archie Cochrane's misdiagnosis\" and \"Codman's End Result System\") use 8 (Chapter 2 — Illusions of Knowledge) and 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T01b.source_chapters to [8,18] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Forecasting Today Is Pre-Scientific Medicine.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "path": "threads/Superforecasters Exist and Are Mostly Skill Not Luck.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4,9,11] resolves through source-unit-map.json to 4 (Copyright), 9 (Chapter 3 — Keeping Score), and 11 (Chapter 5 — Supersmart?), but the record's own anchors (\"Doug Lorch and the retiree threat\" and \"Frank and Nancy and the regression illustration\") use 10 (Chapter 4 — Superforecasters), 15 (Chapter 9 — Superteams), and 17 (Chapter 11 — Are They Really So Super?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T02.source_chapters to [10,15,17] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Superforecasters Exist and Are Mostly Skill Not Luck.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T02a",
+      "path": "threads/Reasonableness Is Judged Apart From Outcome.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4,6] resolves through source-unit-map.json to 4 (Copyright) and 6 (Contents), but the record's own anchors (\"The IC's 'slam dunk' on Iraqi WMD\" and \"Maya versus the bin Laden analysts\") use 10 (Chapter 4 — Superforecasters) and 12 (Chapter 6 — Superquants?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T02a.source_chapters to [10,12] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Reasonableness Is Judged Apart From Outcome.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T02b",
+      "path": "threads/Black Swans Limit but Do Not Erase the Program.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [11,12] resolves through source-unit-map.json to 11 (Chapter 5 — Supersmart?) and 12 (Chapter 6 — Superquants?), but the record's own anchors (\"9/11 was imagined beforehand\" and \"The 1914 fat-tailed war casualties\") use 17 (Chapter 11 — Are They Really So Super?) and 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T02b.source_chapters to [17,18] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Black Swans Limit but Do Not Erase the Program.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T02c",
+      "path": "threads/Individual Superforecasters Slump; Cohorts Do Not.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4,19] resolves through source-unit-map.json to 4 (Copyright) and 19 (Epilogue), but the record's own anchors (\"Doug Lorch and the cohort retention\" and \"Flack's Brier-score humility\") use 10 (Chapter 4 — Superforecasters) and 19 (Epilogue). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T02c.source_chapters to [10,19] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Individual Superforecasters Slump; Cohorts Do Not.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T11a",
+      "path": "threads/Superforecasters Resist Scope Insensitivity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [11] resolves through source-unit-map.json to 11 (Chapter 5 — Supersmart?), but the record's own anchors (\"The Assad regime-fall experiment\") use 17 (Chapter 11 — Are They Really So Super?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T11a.source_chapters to [17] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Superforecasters Resist Scope Insensitivity.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "path": "threads/How You Think Matters More Than Who You Are.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The third reasoning move combines Chapter 5's intelligence threshold with Chapter 8's finding that perpetual beta is roughly three times more predictive, but its source object points only to unit-011 and source_chapter [9,11] omits unit-014.",
+      "suggested_repair": "Split the mixed reasoning move or add a separate unit-014 Chapter 8 source binding for the perpetual-beta result, include index 14, and regenerate the thread."
+    },
+    {
+      "kind": "thread",
+      "id": "T03a",
+      "path": "threads/Tip-of-Your-Nose and System 1 Are the Default Error.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [8,11,14] resolves through source-unit-map.json to 8 (Chapter 2 — Illusions of Knowledge), 11 (Chapter 5 — Supersmart?), and 14 (Chapter 8 — Perpetual Beta), but the record's own anchors (\"Archie Cochrane folds under certainty\" and \"The Muller-Lyer\") use 8 (Chapter 2 — Illusions of Knowledge), 14 (Chapter 8 — Perpetual Beta), and 17 (Chapter 11 — Are They Really So Super?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T03a.source_chapters to [8,14,17] in threads-early.json, verify every retained source.file and section locator, then regenerate threads/Tip-of-Your-Nose and System 1 Are the Default Error.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "path": "threads/Superforecasters Share a Distinctive Method.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [1,5,6,21] resolves to 1 (Cover), 5 (Dedication), 6 (Contents), and 21 (Appendix — Ten Commandments for Aspiring Superforecasters), while the method record's exact anchors resolve to 11 (Chapter 5 — Supersmart?), 12 (Chapter 6 — Superquants?), and 21 (Appendix — Ten Commandments for Aspiring Superforecasters); moreover, the point that reports the roughly 10% tutorial effect is bound to the Appendix even though that result appears in unit-007 Chapter 1.",
+      "suggested_repair": "Rebind the tutorial-effect evidence to unit-007, retain unit-021 for the commandments themselves, set the canonical source_chapters union to [7,11,12,21], and regenerate the thread."
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "path": "threads/Granular Probabilities and Careful Updating Sustain Accuracy.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [6,7] resolves through source-unit-map.json to 6 (Contents) and 7 (Chapter 1 — An Optimistic Skeptic), but the record's own anchors (\"Brian Labatte's 70%/65% reading habits\" and \"Tim Minto's Syrian-refugee chart\") use 12 (Chapter 6 — Superquants?) and 13 (Chapter 7 — Supernewsjunkies?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T05.source_chapters to [12,13] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Granular Probabilities and Careful Updating Sustain Accuracy.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T05a",
+      "path": "threads/Probabilistic Thinkers Reject Certainty and Fate.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [6,11] resolves through source-unit-map.json to 6 (Contents) and 11 (Chapter 5 — Supersmart?), but the record's own anchors (\"Robert Rubin's probabilistic briefings\" and \"Anna Hitler and counterfactual humility\") use 12 (Chapter 6 — Superquants?) and 17 (Chapter 11 — Are They Really So Super?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T05a.source_chapters to [12,17] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Probabilistic Thinkers Reject Certainty and Fate.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T05b",
+      "path": "threads/Update Beliefs in Many Small Proportionate Steps.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [7] resolves through source-unit-map.json to 7 (Chapter 1 — An Optimistic Skeptic), but the record's own anchors (\"Bill Flack's Yasukuni underreaction\" and \"Doug Lorch's Arctic sea-ice overreaction\") use 13 (Chapter 7 — Supernewsjunkies?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T05b.source_chapters to [13] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Update Beliefs in Many Small Proportionate Steps.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "path": "threads/Perpetual Beta Is the Strongest Predictor of Skill.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [8,19] resolves through source-unit-map.json to 8 (Chapter 2 — Illusions of Knowledge) and 19 (Epilogue), but the record's own anchors (\"Keynes reinvents himself after 1920 and 1929\" and \"Anne Kilkenny e-mails the Central African Republic agency\") use 14 (Chapter 8 — Perpetual Beta) and 19 (Epilogue). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T06.source_chapters to [14,19] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Perpetual Beta Is the Strongest Predictor of Skill.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T06a",
+      "path": "threads/Forecasting Requires Tacit Knowledge From Deliberative Practice.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [8,21] resolves through source-unit-map.json to 8 (Chapter 2 — Illusions of Knowledge) and 21 (Appendix — Ten Commandments for Aspiring Superforecasters), but the record's own anchors (\"The baby learning to sit\" and \"The free-throw-in-the-dark metaphor\") use 14 (Chapter 8 — Perpetual Beta) and 21 (Appendix — Ten Commandments for Aspiring Superforecasters). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T06a.source_chapters to [14,21] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Forecasting Requires Tacit Knowledge From Deliberative Practice.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T06b",
+      "path": "threads/Clear Feedback Is the Precondition of Learning.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [8] resolves through source-unit-map.json to 8 (Chapter 2 — Illusions of Knowledge), but the record's own anchors (\"Tim Minto's 0.07 and 1.46\" and \"Fischhoff's hindsight experiments\") use 14 (Chapter 8 — Perpetual Beta). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T06b.source_chapters to [14] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Clear Feedback Is the Precondition of Learning.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Teams and Organizations Amplify or Destroy Skill.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [9,10,12] resolves through source-unit-map.json to 9 (Chapter 3 — Keeping Score), 10 (Chapter 4 — Superforecasters), and 12 (Chapter 6 — Superquants?), but the record's own anchors (\"Bay of Pigs versus Cuban missile crisis\" and \"The fired Banco Santander analyst\") use 15 (Chapter 9 — Superteams), 16 (Chapter 10 — The Leader's Dilemma), and 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T07.source_chapters to [15,16,18] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Teams and Organizations Amplify or Destroy Skill.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T07a",
+      "path": "threads/Superteams Win Through Constructive Confrontation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [9] resolves through source-unit-map.json to 9 (Chapter 3 — Keeping Score), but the record's own anchors (\"Marty Rosenthal's leading from behind\" and \"Elaine Rich's growing commitment\") use 15 (Chapter 9 — Superteams). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T07a.source_chapters to [15] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Superteams Win Through Constructive Confrontation.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T07b",
+      "path": "threads/Diversity and Extremizing Improve Aggregation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4,9] resolves through source-unit-map.json to 4 (Copyright) and 9 (Chapter 3 — Keeping Score), but the record's own anchors (\"Obama's bin Laden advisers averaged ~70%\" and \"GJP beat IARPA's rivals with extremizing\") use 10 (Chapter 4 — Superforecasters) and 15 (Chapter 9 — Superteams). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T07b.source_chapters to [10,15] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Diversity and Extremizing Improve Aggregation.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T07d",
+      "path": "threads/Scorekeeping Threatens Insiders and Adoption Is Fragile.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [4,12] resolves through source-unit-map.json to 4 (Copyright) and 12 (Chapter 6 — Superquants?), but the record's own anchors (\"IARPA's's gutsy' decision\" and \"The blame-game ping-pong\") use 10 (Chapter 4 — Superforecasters) and 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T07d.source_chapters to [10,18] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Scorekeeping Threatens Insiders and Adoption Is Fragile.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "path": "threads/Evidence-Based Forecasting Could Depolarize Policy.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [12] resolves through source-unit-map.json to 12 (Chapter 6 — Superquants?), but the record's own anchors (\"Drezner's Scottish-referendum resolution\" and \"The 2010 Bernanke letter four years on\") use 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T08.source_chapters to [18] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Evidence-Based Forecasting Could Depolarize Policy.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T08a",
+      "path": "threads/Cluster Scorable Questions to Approach Big Ones.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [12] resolves through source-unit-map.json to 12 (Chapter 6 — Superquants?), but the record's own anchors (\"The Korea question cluster\") use 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T08a.source_chapters to [18] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Cluster Scorable Questions to Approach Big Ones.md."
+    },
+    {
+      "kind": "thread",
+      "id": "T08b",
+      "path": "threads/Adversarial Collaboration Can Depolarize Debates.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "source_chapter [12] resolves through source-unit-map.json to 12 (Chapter 6 — Superquants?), but the record's own anchors (\"The 2010 Bernanke letter signatories four years on\") use 18 (Chapter 12 — What's Next?). The prose is specific, but the aggregate provenance binding is internally inconsistent.",
+      "suggested_repair": "Set thread T08b.source_chapters to [18] in threads-late.json, verify every retained source.file and section locator, then regenerate threads/Adversarial Collaboration Can Depolarize Debates.md."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "brier-score",
+      "name": "Brier Score",
+      "path": "concepts/Brier Score.md",
+      "note_sha256": "bae0e51c51221e04edbbda6fdf2d70c4d8a6edf28bd7a016bfe9ba0c24e75ffe",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Brier score is a proper scoring rule that measures the distance between a probabilistic forecast and the actual outcome, computed so that 0.0 is perfect prescience, 0.5 is the expected score of random guessing (or a hedged fifty-fifty call), and 2.0 is the worst possible result, obtained by assigning 100% probability to something that does not happen."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Brier scoring converts accuracy into a measurable, comparable quantity by punishing hubris: a forecaster who says there is a 90% chance of X does better than one who says 70% if X happens, but takes a much bigger hit if X does not, capturing the betting logic that offering 9-to-1 odds and losing should hurt."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"Brier introduced as the scoring metric\", \"Doug Lorch's 0.14 score\", \"Tim Minto's 0.07 refugee score\", and \"The measurement gap that scoring must close\"), but source_chapter [1,4,7,9] conflicts with their exact normalized anchor indices [7,9,10,13]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Calibration and Resolution and Regression to the Mean; in particular, The Brier score is the single numerical measure of overall accuracy. Calibration and resolution are the two distinct underlying skills that the Brier score combines into one number; a forecaster can be well-calibrated but cowardly and still score middling Brier scores."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The Brier score is the load-bearing instrument of [[Forecasting Cannot Improve Until It Is Measured]] and the empirical foundation of [[Superforecasters Exist and Are Mostly Skill Not Luck]], supplying the measure on which every later finding about method, dispositions, and teams depends."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "calibration-and-resolution",
+      "name": "Calibration and Resolution",
+      "path": "concepts/Calibration and Resolution.md",
+      "note_sha256": "4d546bf804ccfb1facb79637311fec16730d7229dc3888eb46d4b710ad454ae8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Calibration is the match between subjective confidence and observed frequency: a forecaster is well-calibrated when events judged 70% likely happen about 70% of the time, and events judged 30% likely about 30% of the time."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Decomposing accuracy into calibration and resolution lets the book distinguish a well-calibrated coward (who never strays from 40-60% and so is calibrated but useless) from a well-calibrated brave forecaster (who is calibrated and decisive)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Calibration curves introduced\" and \"Cowardly versus brave forecasters\", bound to normalized source indices [9,14]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Brier Score and Regression to the Mean; in particular, Calibration and resolution are the two underlying skills the score aggregates. The Brier score is the single number that combines them, hiding how much of the accuracy comes from calibration versus resolution."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Decomposing accuracy this way grounds [[How You Think Matters More Than Who You Are]] (foxes beat hedgehogs on both calibration and resolution) and the claim that superforecasters are not merely cautious hedgers."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "superforecaster",
+      "name": "Superforecaster",
+      "path": "concepts/Superforecaster.md",
+      "note_sha256": "e6405b72dec93169114d1b838b648057bbb52f1d6a7c49d33af945c8cdd781b8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A superforecaster is an amateur volunteer in the Good Judgment Project whose accuracy on IARPA's near-term geopolitical questions persistently ranks in the top 2% of all forecasters, a status earned solely by measured Brier-score performance rather than by credentials, fame, or access to classified information."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Superforecaster status functions as the book's existence proof that foresight is a real, measurable skill: the cohort is persistently identifiable across years (70% retention), beats regulars by over 60%, sees 300 days out as well as regulars see 100, and reportedly beats classified-access intelligence analysts by about 30%."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"Bill Flack introduced\", \"Doug Lorch's measured dominance\", \"Probabilistic-thinking profile\", \"Scope-insensitivity resistance\", and \"Bill Flack as perpetual beta\"), but source_chapter [1,4,6,11,19] conflicts with their exact normalized anchor indices [7,10,12,17,19]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Brier Score and Fox versus Hedgehog; in particular, Superforecaster is the measured status a person earns by sustained top-2% Brier performance. The Brier score is the instrument that defines the status; the concept here is the human category and its empirical properties."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Names the empirical discovery around which the whole book is organized and that the dart-throwing-chimp caricature had denied was possible; it is the subject of [[Superforecasters Exist and Are Mostly Skill Not Luck]] and the referent of every method and disposition thread."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "regression-to-the-mean",
+      "name": "Regression to the Mean",
+      "path": "concepts/Regression to the Mean.md",
+      "note_sha256": "f0f43caaa12fa6487a71c52d301e737912e7251caa3750e4817353f897fe5ef2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Regression to the mean is the statistical tendency for extreme observations to be followed by less extreme ones, because the original extremity partly reflected chance."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Regression to the mean provides the decisive test of whether superforecasting is skill or luck."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"Father-son heights and the homeopath\" and \"The 70 retention rate\"), but source_chapter [4] conflicts with their exact normalized anchor indices [10]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Brier Score and Superforecaster; in particular, Regression to the mean is a longitudinal diagnostic applied to a track record. The Brier score is the per-question performance measure; regression diagnoses the skill/luck mix in a sequence of Brier scores."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Regression to the mean is the inferential engine of [[Superforecasters Exist and Are Mostly Skill Not Luck]] and the caution behind [[Individual Superforecasters Slump; Cohorts Do Not]], preventing the skill finding from sliding into guru-worship."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fox-versus-hedgehog",
+      "name": "Fox versus Hedgehog",
+      "path": "concepts/Fox versus Hedgehog.md",
+      "note_sha256": "d02c5e79db2afce84a1caed7560697fa638db3bcdda9ef7b1e15042c82d26291",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "After Isaiah Berlin's reading of Archilochus, the fox/hedgehog spectrum distinguishes hedgehogs, who organize their thinking around one Big Idea (supply-side economics, environmental doom, socialist command) and pile up confirming reasons with 'furthermore' and 'moreover,' from foxes, who draw on many analytical tools, sprinkle their speech with 'however' and 'on the other hand,' and readily change their minds."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The fox/hedgehog distinction was the original EPJ finding that how experts think matters more than what they believe: foxes beat hedgehogs on both calibration and resolution, hedgehogs got worse the more they knew about their own specialty, and fame correlated inversely with accuracy because the media rewards hedgehog confidence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"EPJ foxes beat hedgehogs\", \"Larry Kudlow's green-tinted glasses\", and \"The dragonfly-eye generalization\", bound to normalized source indices [9,11]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Active Open-Mindedness and Dragonfly Eye; in particular, Fox/hedgehog is the broad cognitive-style spectrum. Active open-mindedness is the narrower, measurable disposition (Baron's test) that operationalizes foxiness; a fox would be expected to score high on AOM but the two are not identical."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The fox/hedgehog finding is the first evidence in [[How You Think Matters More Than Who You Are]] that cognitive style drives accuracy, motivating the dragonfly-eye method of [[Synthesize Perspectives with the Dragonfly Eye]] and the active-open-mindedness disposition."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "tip-of-your-nose-perspective",
+      "name": "Tip-of-Your-Nose Perspective",
+      "path": "concepts/Tip-of-Your-Nose Perspective.md",
+      "note_sha256": "182519af783ca4a5673f7e99a18ad321157efc3534473c34c4b07a4a0e0386a0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The tip-of-your-nose perspective is each person's automatic, effortless, subjective view of the world, the unique-from-the-tip-of-your-own-nose standpoint that System 1 constantly populates with confident answers."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Naming the tip-of-your-nose perspective identifies the default source of forecasting error that every method in the book is designed to override."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"WYSIATI and the Oslo bombing\", \"Peggy Noonan's vibrations\", \"Bill Flack's bait-and-switch\", and \"Hindsight bias in Soviet experts\"), but source_chapter [8,11,13,14] conflicts with their exact normalized anchor indices [8,13,14,17]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from System 1 and System 2 and Active Open-Mindedness; in particular, The tip-of-your-nose perspective is the subjective default standpoint from which System 1 operates. System 1/2 is the universal cognitive architecture; the tip-of-your-nose perspective is the conscious, egocentric vantage point whose outputs System 1 fills in and System 2 interrogates."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The tip-of-your-nose perspective is the antagonist of [[Tip-of-Your-Nose and System 1 Are the Default Error]] and the thing every method thread (Fermi-ize, outside view, dragonfly eye, updating) is built to override."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "system-1-and-system-2",
+      "name": "System 1 and System 2",
+      "path": "concepts/System 1 and System 2.md",
+      "note_sha256": "f5eb85bae26a781fef050e101b107b990d2a11ee6b3c2fe12a3cfad4adab26e0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The dual-system model partitions cognition into System 1, the fast, automatic, constantly running realm of perceptual and cognitive operations that delivers confident answers from whatever is in view, and System 2, the slow, effortful realm of conscious reflective thought that can interrogate System 1's answers."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The System 1/2 architecture frames the central corrective problem of the book: System 1 operations (WYSIATI, availability, anchoring, bait and switch) cannot be switched off, but System 2 can monitor and correct them when engaged."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The bat-and-ball and three-setting-dial examples are bound to indices [8,12], but the operation also relies on Chapter 11's habit-formation argument without an index-17 anchor."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Tip-of-Your-Nose Perspective and Fox versus Hedgehog; in particular, System 1/2 is the universal cognitive architecture. The tip-of-your-nose perspective is the egocentric conscious vantage whose contents System 1 fills with confident answers; System 1/2 is the machinery, the perspective is the viewpoint."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "System 1/2 is the cognitive machinery behind [[Tip-of-Your-Nose and System 1 Are the Default Error]] and frames the chapter-11 question of whether superforecasters can automatize System 2 corrections against the cognitive illusions System 1 produces."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fermi-ization",
+      "name": "Fermi-ization",
+      "path": "concepts/Fermi-ization.md",
+      "note_sha256": "d2688efce1d95e76a452c28b988ff963a780d90d1fde7a7fd0a334bd2a49840f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Fermi-ization is Enrico Fermi's practice of decomposing an apparently unanswerable question ('how many piano tuners are there in Chicago?') into knowable and unknowable components, exposing the assumptions hidden in a black-box guess, and assembling a defensible estimate from transparent sub-estimates."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Fermi-ization is the first step of the superforecaster method, converting opaque questions into structured sub-problems and avoiding both the bait-and-switch trap (where 'did Israel poison Arafat?' substitutes for 'will polonium be found?') and the storytelling lure of vivid but irrelevant detail."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Chicago piano tuners\", \"Bill Flack's Arafat decomposition\", and \"The Ten Commandments and the love equation\", bound to normalized source indices [11,21]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Outside and Inside View and Dragonfly Eye; in particular, Fermi-ization is decomposition that exposes assumptions and hosts any number of sub-analyses. The outside and inside views are two specific sub-analyses (a base rate, a case-specific read) that Fermi-ization can host but does not require."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Fermi-ization is the opening move of [[Superforecasters Share a Distinctive Method]] and the subject of [[Fermi-ize the Question to Expose Assumptions]], structuring the question so the outside view, inside view, and dragonfly eye can do their work."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "outside-and-inside-view",
+      "name": "Outside and Inside View",
+      "path": "concepts/Outside and Inside View.md",
+      "note_sha256": "98967ea724110625b09645ed24d38263aeaadd68fd18542ddd4ee217893e5f7f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The outside view (Daniel Kahneman's term) is the base rate: how often things of this sort happen in situations of this sort."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Leading with the outside view supplies a defensible anchor (the 62% pet-ownership rate, the 1.2 Islamist-attacks-per-year base rate) that the forecaster then nudges up or down with the specifics of the case."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"The Renzetti pet question\", \"David Rogg's terrorism base rate\", and \"Summers and the planning fallacy\", bound to normalized source indices [11,21]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Fermi-ization and Dragonfly Eye; in particular, The outside/inside distinction names the two complementary sub-analyses to perform. Fermi-ization is the prior decomposition that exposes what sub-analyses are needed; outside/inside are two such sub-analyses."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The outside/inside distinction is the second move of [[Superforecasters Share a Distinctive Method]] and the subject of [[Take the Outside View Before the Inside View]], countering the anchoring failure that would otherwise import a bad first number."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dragonfly-eye",
+      "name": "Dragonfly Eye",
+      "path": "concepts/Dragonfly Eye.md",
+      "note_sha256": "62a305485bd4fd8d70617983eecd52d6b0b575ea0546bcee589580115487e035",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The dragonfly eye is the metaphor for synthesizing many distinct perspectives, the outside and inside views plus other forecasters, prediction markets, counterfactual rewordings, and the crowd within, into a single granular probability judgment."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Dragonfly-eye synthesis works because useful information is often dispersed (one person has one scrap, another another) and independent errors tend to cancel."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Galton's ox and the FT contest\", \"The Saudi Arabia oil forecast\", \"Bill Flack as adversarial lawyer\", and \"Superteams amplify the dragonfly eye\", bound to normalized source indices [9,11,15,19]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Fox versus Hedgehog and Wisdom of Crowds; in particular, The dragonfly eye names the aggregation method itself. Fox/hedgehog names the cognitive style that tends to use the method; the dragonfly eye is the procedure, foxiness is the disposition to apply it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The dragonfly eye is the synthesis step of [[Superforecasters Share a Distinctive Method]] and the subject of [[Synthesize Perspectives with the Dragonfly Eye]], and it generalizes to the team-level aggregation of [[Diversity and Extremizing Improve Aggregation]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "active-open-mindedness",
+      "name": "Active Open-Mindedness",
+      "path": "concepts/Active Open-Mindedness.md",
+      "note_sha256": "fedb5475b2a756b9bd0a958a8cce77e13354dcd85e6acdefbcf84dabccce0471",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Active open-mindedness (AOM) is Jonathan Baron's measurable disposition to treat beliefs as hypotheses to be tested rather than treasures to be guarded, to seek out evidence that goes against one's current view, to value the views of those who disagree more than those who agree, and to regard changing one's mind as a sign of intellectual strength rather than weakness."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "AOM operationalizes the fox/hedgehog finding into a testable disposition and predicts both individual and team accuracy."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Baron's AOM test\", \"Team AOM as emergent property\", \"Mission command and intellectual humility\", and \"Scope insensitivity resisted\", bound to normalized source indices [11,15,16,17]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Fox versus Hedgehog and Intellectual Humility; in particular, AOM is the narrower, testable disposition. Fox/hedgehog is the broad cognitive-style spectrum; AOM is the specific disposition, measurable by Baron's test, that foxes tend to exhibit."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "AOM is the dispositional core that drives [[How You Think Matters More Than Who You Are]] and the team-level finding of [[Superteams Win Through Constructive Confrontation]], and it bridges to [[Mission Command Resolves the Leader's Dilemma]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "probabilistic-thinking",
+      "name": "Probabilistic Thinking",
+      "path": "concepts/Probabilistic Thinking.md",
+      "note_sha256": "252faed7d3b43fa8ed777318a4cad7281e73628b919db7c070292319f0338fdb",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Probabilistic thinking is the habit of rejecting certainty and subdividing 'maybe' into many finely graded probabilities, calibrated to the distinction between epistemic uncertainty (a fact you do not know but in principle could) and aleatory uncertainty (a fact that is unknowable in principle, like the weather a year out)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Probabilistic thinking distinguishes superforecasters from the two/three-setting mental dial ('gonna happen / not gonna happen / maybe') that even sophisticated policymakers default to."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"The three-setting mental dial\", \"Mellers's granularity finding\", and \"Fate versus probability\"), but source_chapter [4,6,11] conflicts with their exact normalized anchor indices [10,12,17]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Belief Updating and System 1 and System 2; in particular, Probabilistic thinking is the disposition to set fine-grained probabilities in the first place. Belief updating is the ongoing revision of those probabilities in light of evidence; the two are complementary skills, neither sufficient without the other."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Probabilistic thinking is one half of [[Granular Probabilities and Careful Updating Sustain Accuracy]] and the subject of [[Probabilistic Thinkers Reject Certainty and Fate]], supplying the initial-judgment skill that belief updating then refines."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "belief-updating",
+      "name": "Belief Updating",
+      "path": "concepts/Belief Updating.md",
+      "note_sha256": "861c78c6c65ac5cc01815d910145d1a2da499dec860e8ce415cd58240ae0691e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Belief updating is the practice of revising a forecast in light of new evidence, formalized by Bayes' theorem (posterior odds = likelihood ratio times prior odds) and operationally realized as many small incremental moves that thread between underreaction (belief perseverance, identity commitment) and overreaction (the dilution effect, noise-trading)."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Good updating moves the forecast in proportion to the diagnosticity of the new evidence: Tim Minto's Syrian-refugee forecast made 34 small updates averaging 3.5% for a 0.07 Brier score, while Bill Flack's Yasukuni underreaction (failing to update on an unofficial statement) and Doug Lorch's Arctic sea-ice overreaction (jumping to 95% on a single month-old report) show the two failure modes."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Tim Minto's many small updates\", \"Bayes and the Hagel forecast\", \"The Ten Commandments on updating\", and \"Drezner's scorekeeping resolution after Scotland\", bound to normalized source indices [13,18,21]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Probabilistic Thinking and Perpetual Beta; in particular, Belief updating is the ongoing revision of probabilities over time. Probabilistic thinking is the initial disposition to set fine-grained probabilities; updating is the dynamic skill that revises them, complementary but distinct."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Belief updating is one half of [[Granular Probabilities and Careful Updating Sustain Accuracy]] and the subject of [[Update Beliefs in Many Small Proportionate Steps]], and it is the within-question expression of the perpetual-beta disposition."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "perpetual-beta",
+      "name": "Perpetual Beta",
+      "path": "concepts/Perpetual Beta.md",
+      "note_sha256": "5f91833785a8ff7400cd9a497edd013af559c58afba39949df93f148f0f07401",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Perpetual beta, borrowed from software (a program never intended for final release but used, analyzed, and improved without end), is the sustained commitment to belief updating and self-improvement through try-fail-analyze-adjust cycles."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Perpetual beta names the motivational/character core that drives the method (Fermi-ize, outside/inside, dragonfly eye) and the dynamic skills (granularity, updating)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Dweck and growth mindset\", \"Perpetual beta as top predictor\", \"Bill Flack anticipates regression\", and \"The error-balancing bicycle\", bound to normalized source indices [14,19,21]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Belief Updating and Regression to the Mean; in particular, Perpetual beta is the cross-career disposition that drives updating and self-improvement. Belief updating is the within-question skill of revising a forecast; perpetual beta is the sustained gritty commitment that makes such updating routine over years."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Perpetual beta is the subject of [[Perpetual Beta Is the Strongest Predictor of Skill]] and the motivational engine behind [[Forecasting Requires Tacit Knowledge From Deliberative Practice]] and [[Clear Feedback Is the Precondition of Learning]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "superteam",
+      "name": "Superteam",
+      "path": "concepts/Superteam.md",
+      "note_sha256": "e61a49a22588d639de464c314439afe4bf4eb6f9b95afc19c0063ccce690e23a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A superteam is a team of twelve superforecasters, formed after each tournament year, whose shared purpose, psychological safety, precision questioning, and giver culture make it more accurate than its members alone."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Superteams demonstrate that the dragonfly eye scales from the individual skull to the team."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Superteams beat markets and crowds\" and \"Constructive confrontation and givers\", bound to normalized source indices [15]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Groupthink and Wisdom of Crowds; in particular, The superteam is the positive cultural-aggregation mechanism. Groupthink is the negative failure mode (suppression of dissent for harmony) that the superteam's constructive-confrontation culture is designed to prevent; they are opposing team dynamics."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The superteam finding is the subject of [[Teams and Organizations Amplify or Destroy Skill]] and [[Superteams Win Through Constructive Confrontation]], and the positive pole against which groupthink and kto-kogo politics are contrasted."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "groupthink",
+      "name": "Groupthink",
+      "path": "concepts/Groupthink.md",
+      "note_sha256": "0e0fb71a9e03a23aa2871c0774b30dec783d87b4074c5a9b23a8e652a71bec6f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Groupthink, in Irving Janis's precise sense, is the pattern by which members of a small cohesive group maintain esprit de corps by unconsciously developing shared illusions and norms that interfere with critical thinking and reality testing."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Groupthink names the failure mode that superteam culture (constructive confrontation, precision questioning, psychological safety) and mission command (devil's advocates, suspended hierarchy, the leader leaving the room) are designed to prevent."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Bay of Pigs versus Cuban missile crisis\" and \"Kennedy's reforms and mission command\", bound to normalized source indices [15,16]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Superteam and Active Open-Mindedness; in particular, Groupthink is the negative team dynamic to be prevented. The superteam is the positive cultural-aggregation mechanism; groupthink is the harmony-driven suppression of dissent that the superteam's constructive-confrontation norms suppress."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Groupthink is the failure mode that [[Superteams Win Through Constructive Confrontation]] and [[Mission Command Resolves the Leader's Dilemma]] are designed to prevent, and a driver of [[Scorekeeping Threatens Insiders and Adoption Is Fragile]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "mission-command",
+      "name": "Mission Command",
+      "path": "concepts/Mission Command.md",
+      "note_sha256": "fd7227af403f66f9fa93e0ae1b7397d4d606f903105ea50502616818ba73c6bb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Mission command (Auftragstaktik) is the Prussian/German military doctrine, adopted by modern militaries and corporations, in which commanders specify the goal but not the method and push decision-making power down the hierarchy so that those on the spot, who are the first to encounter surprises on the evolving battlefield, can improvise."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Mission command resolves the leader's dilemma by showing that forecasting humility and decisive leadership are compatible."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the central concept in \"Moltke and the Wehrmacht\" and \"Eben Emael and the thunder run\", bound to normalized source indices [16]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Groupthink and Active Open-Mindedness; in particular, Mission command is the organizational design that prevents groupthink. Groupthink is the failure mode; mission command is the hierarchical and cultural design (push decisions down, separate deliberation from implementation, welcome unwelcome words) that prevents it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Mission command is the subject of [[Mission Command Resolves the Leader's Dilemma]] and the bridge from the superteam finding to organizational leadership, showing that the superforecaster disposition scales up the hierarchy."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "evidence-based-forecasting",
+      "name": "Evidence-Based Forecasting",
+      "path": "concepts/Evidence-Based Forecasting.md",
+      "note_sha256": "805dede8a9f66aa63f2c23e8f07e295a01c24ea28a68f030faf217f18637af2c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Evidence-based forecasting is the proposed institutional regime, modeled on evidence-based medicine (Ernest Codman's End Result System, Archie Cochrane's randomized trials), in which forecasters keep score, are held accountable for measured accuracy rather than credentials or storytelling, prove their accuracy in rigorous tournaments before being heeded, and update together through adversarial collaboration rather than food-fight debates."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Evidence-based forecasting reframes the book's whole program as an institutional reform: consumers of forecasting would no more swallow an untested forecast than an untested pill, forecasters would welcome the scorekeeping that lets them improve, and rival policy camps would design scorable bets to test their disagreements."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"Medicine as the model\", \"The analogy extended to Galen\", and \"Codman, Cochrane, and the kto-kogo status quo\"), but source_chapter [1,2,18] conflicts with their exact normalized anchor indices [7,8,18]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Perpetual Beta and Brier Score; in particular, Evidence-based forecasting is the institutional regime that would make individual skills socially effective. Perpetual beta is the individual character that drives self-improvement; evidence-based forecasting is the external scorekeeping culture that rewards and amplifies it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Evidence-based forecasting is the subject of [[Evidence-Based Forecasting Could Depolarize Policy]] and [[Adversarial Collaboration Can Depolarize Debates]], and the institutional frame within which [[Scorekeeping Threatens Insiders and Adoption Is Fragile]] is understood."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "adversarial-collaboration",
+      "name": "Adversarial Collaboration",
+      "path": "concepts/Adversarial Collaboration.md",
+      "note_sha256": "f6f7634029e732493d3a0966bcf4f531b7e54a7f5250a9d7c41793b38f84d1e6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Adversarial collaboration is a structured collaboration between holders of opposing views, after the Kahneman-Klein model, in which the parties jointly specify the conditions under which each would be right and the scorable tests that would distinguish their predictions, then honor the results rather than rationalizing them away."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Adversarial collaboration operationalizes the evidence-based-forecasting regime at the level of a single debate: rival camps (Keynesians versus Austerians) work with a trusted moderator to translate vague claims into precise scorable bets, accept that a split decision would itself be informative, and let the reputational cost of dishonoring results do the depolarizing work."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"The Kahneman-Klein collaboration\" and \"The 2010 Bernanke letter as anti-example\"), but source_chapter [12] conflicts with their exact normalized anchor indices [18]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Evidence-Based Forecasting and Active Open-Mindedness; in particular, Adversarial collaboration is the between-camps procedure. Evidence-based forecasting is the broader institutional regime that would use the procedure; the collaboration is one mechanism within it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Adversarial collaboration is the mechanism named in [[Adversarial Collaboration Can Depolarize Debates]] by which [[Evidence-Based Forecasting Could Depolarize Policy]] would actually operate."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "bayesian-question-clustering",
+      "name": "Bayesian Question Clustering",
+      "path": "concepts/Bayesian Question Clustering.md",
+      "note_sha256": "1e9f29d70e830d46e0016a11224e5d71a0bc0999a798471dba89eaad32de7302",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Bayesian question clustering is a research strategy, in the spirit of Bayes’ theorem, of decomposing an unscorable big question (‘how does it all turn out?’) into a cluster of scorable small questions whose cumulative answers converge on the big one, like the dots of a pointillist painting accumulating into a picture."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Question clustering extends the Bayesian updating logic from single questions to whole families: each scorable sub-question (will North Korea test a rocket, conduct a nuclear test, fire artillery) contributes one dot, and enough dots converge on the answer to the big unscorable question (is this going to end badly)."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"Saffo’s big Korea question\" and \"The pointillism metaphor\"), but source_chapter [12] conflicts with their exact normalized anchor indices [18]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Belief Updating and Evidence-Based Forecasting; in particular, Question clustering extends updating logic across many related questions. Belief updating revises a single forecast over time; clustering decomposes one big question into many small scorable ones."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Bayesian question clustering is the methodology named in [[Cluster Scorable Questions to Approach Big Ones]] and the bridge by which the tournament method could address the big questions that matter."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "intellectual-humility",
+      "name": "Intellectual Humility",
+      "path": "concepts/Intellectual Humility.md",
+      "note_sha256": "46affd7009d59b76391647cdbd72781c8add589a8fe5a9058e9f348ea301c63a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Intellectual humility, in Annie Duke’s formulation, is humility before the complexity of the problem (the game of poker, the forecasting question) rather than humility before one’s competitors."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Intellectual humility resolves the leader’s dilemma by showing that the humility superforecasting requires is not self-doubt but a stance before complexity."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The examples are source-specific (\"Annie Duke’s two humilities\" and \"Bill Flack defers on Fanatistan\"), but source_chapter [10,19] conflicts with their exact normalized anchor indices [16,19]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Active Open-Mindedness and Perpetual Beta; in particular, Intellectual humility is the stance before complexity that motivates seeking disconfirmation. Active open-mindedness is the active practice of seeking disconfirmation; humility is the recognition that motivates it, but one can be humble without being actively open-minded."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Intellectual humility is the disposition that bridges [[Mission Command Resolves the Leader's Dilemma]] and [[Perpetual Beta Is the Strongest Predictor of Skill]], reconciling leader confidence with forecaster caution."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "wisdom-of-crowds",
+      "name": "Wisdom of Crowds",
+      "path": "concepts/Wisdom of Crowds.md",
+      "note_sha256": "f50ab0c017de40952d7c9add7128bac6626deebc4e75c021b90bb3df6dd6d7fc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The wisdom of crowds, popularized by Surowiecki and first demonstrated by Galton’s 1906 ox-weighing contest (the crowd averaged 1,197 against the true 1,198), is the result that aggregating many independent judgments beats the average individual, provided the inputs carry valid information and the errors are sufficiently independent to cancel."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The wisdom of crowds supplies the aggregation logic that the dragonfly eye borrows for within-skull synthesis (a fox aggregates many perspectives inside one mind), that superteams extend across interacting people (with the caveat that interaction risks correlating errors), and that the extremizing algorithm simulates by pushing aggregated forecasts toward 0 or 1 to approximate the confidence boost of pooled information."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounds the supporting concept in \"Galton’s ox\" and \"Superteams beat the crowd\", bound to normalized source indices [9,15]."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes the concept from Dragonfly Eye and Superteam; in particular, The wisdom of crowds is the across-person independent-aggregation result. The dragonfly eye is the within-person synthesis that borrows the crowds logic for a single mind; the two operate at different scales."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The wisdom of crowds is the aggregation result that grounds [[Synthesize Perspectives with the Dragonfly Eye]] and that [[Diversity and Extremizing Improve Aggregation]] extends and amplifies."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "Foresight Is a Real, Measurable, Learnable Skill",
+      "path": "threads/Foresight Is a Real, Measurable, Learnable Skill.md",
+      "note_sha256": "d02a38c0db2b3f04893990cb8bbd379c953b756c9353bb0fa806e638ef538e45",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Foresight is a real, measurable, learnable skill: ordinary people can, with the right habits of thought, forecast near-term geopolitical events more accurately than chance, than experts, and than the intelligence community, and the book organizes the evidence, method, dispositions, and social conditions that make this possible."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the root argument through premise \"An optimistic skeptic's stance\", evidence \"GJP beat the control group and classified analysts\", mechanism \"Perpetual beta is the strongest predictor\", and implication \"The Ten Commandments distill the method\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Tom Friedman versus Bill Flack\" and \"The ~10% tutorial effect\"), but source_chapter [1,4,8,21] conflicts with their exact normalized anchor indices [7,10,14,21]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The claim is bounded by the Goldilocks zone of difficulty and by irreducible aleatory uncertainty: it covers forecasts months to a few years out, not decades, and it does not extend to literal black swans, which the first-generation tournament has not tested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "A reader should locate any forecasting question either within the measurable, learnable near-term domain where the book's method applies, or beyond the forecasting horizon where the right response is planning for adaptability and resilience rather than confident prediction."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Forecasting Cannot Improve Until It Is Measured as prerequisite, Superforecasters Exist and Are Mostly Skill Not Luck as evidence, How You Think Matters More Than Who You Are as elaboration, Superforecasters Share a Distinctive Method as elaboration, Granular Probabilities and Careful Updating Sustain Accuracy as elaboration, Perpetual Beta Is the Strongest Predictor of Skill as elaboration, Teams and Organizations Amplify or Destroy Skill as elaboration, and Evidence-Based Forecasting Could Depolarize Policy as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Forecasting Cannot Improve Until It Is Measured",
+      "path": "threads/Forecasting Cannot Improve Until It Is Measured.md",
+      "note_sha256": "82bff23cf81c26c01377a1aa56e18f2f4093b51cdfb12c68f8a99f90d01e8905",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Forecasting cannot improve until it is measured with clearly defined terms, explicit time frames, and numerical probabilities, because vague language and missing scorekeeping make accuracy ungovernable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through premise \"Vague terms defeat judgment\", mechanism \"Numerization and Brier scoring\", evidence \"The wrong-side-of-maybe fallacy deters numbers\", implication \"The forecast-measure-revise loop\", and premise \"Measurement is the demand-side precondition for improvement\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Ballmer's iPhone forecast and the Bernanke letter\" and \"Sherman Kent and the Bay of Pigs 'fair chance'\"), but source_chapter [1,3,12] conflicts with their exact normalized anchor indices [7,9,18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Measurement is necessary but not sufficient: even good Brier scores can be gamed, some important questions resist unambiguous scoring, and the symmetric scoring of false alarms and misses must sometimes be reweighted for asymmetric contexts like terrorism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Consumers of forecasting should refuse to heed forecasts that lack defined terms, time frames, and numerical probabilities, and forecasters should welcome scorekeeping as the only route to improvement, just as modern medicine now demands evidence of efficacy before a treatment is prescribed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Skill Must Be Judged Against Benchmarks, Not Raw Scores as elaboration, Forecasting Today Is Pre-Scientific Medicine as elaboration, Scorekeeping Threatens Insiders and Adoption Is Fragile as qualification, and Superforecasters Exist and Are Mostly Skill Not Luck as application rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01a",
+      "name": "Skill Must Be Judged Against Benchmarks, Not Raw Scores",
+      "path": "threads/Skill Must Be Judged Against Benchmarks, Not Raw Scores.md",
+      "note_sha256": "1402e81f0743b26c9a2a43bfdd425b1dbdc3759a60e3e0afc571dc1929939898",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Forecasting should be judged against benchmarks (no-change baselines, consensus, and other forecasters), because a raw Brier score means little without a comparison that controls for the difficulty of the question."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Absolute scores are difficulty-dependent\", evidence \"Poll aggregators and the no-change baseline\", and mechanism \"Tournaments enforce a level playing field\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Phoenix versus Springfield weather\" and \"The Snellen eye-chart analogy\"), but source_chapter [3,4] conflicts with their exact normalized anchor indices [9,10]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Apples-to-apples comparison requires the same questions and time frames, so benchmarks drawn from mined old predictions are usually misleading."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "When a forecaster cites a Brier score, ask what baseline and comparison set it is measured against; without both, the number is mere theater."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Forecasting Cannot Improve Until It Is Measured as prerequisite and Superforecasters Exist and Are Mostly Skill Not Luck as application rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01b",
+      "name": "Forecasting Today Is Pre-Scientific Medicine",
+      "path": "threads/Forecasting Today Is Pre-Scientific Medicine.md",
+      "note_sha256": "cf9956bd255a93cad3609087b3b4cc2e86fa0d7f9fff1b708d2dac137c43ccae",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Forecasting today resembles pre-scientific medicine: confident practitioners, untested methods, and no demand for evidence of efficacy, and the cure is the same doubt-driven, evidence-based revolution that medicine underwent."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Medicine stagnated without doubt\", mechanism \"Cargo-cult science and the God complex\", and implication \"The same revolution for forecasting\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Archie Cochrane's misdiagnosis\" and \"Codman's End Result System\"), but source_chapter [2,12] conflicts with their exact normalized anchor indices [8,18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The analogy is with the cultural and institutional adoption of measurement, not with the specific method of the randomized controlled trial; forecasting's RCT is the tournament."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters and their consumers should demand evidence of efficacy before heeding predictions, just as patients now demand evidence before swallowing a pill."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Forecasting Cannot Improve Until It Is Measured as elaboration and Evidence-Based Forecasting Could Depolarize Policy as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Superforecasters Exist and Are Mostly Skill Not Luck",
+      "path": "threads/Superforecasters Exist and Are Mostly Skill Not Luck.md",
+      "note_sha256": "54ebec3e9b449de64b314514c79aef33ea616c43c1b61497dcbe1a51ee973357",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Superforecasters are real: a small, persistently identifiable group of amateurs forecasts near-term geopolitical questions far more accurately than regular forecasters, prediction markets, and intelligence analysts with classified access, and their performance is mostly skill, not luck."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through evidence \"The first cohort and its margins\", mechanism \"The regression-to-the-mean test\", evidence \"Superteams beat markets\", and objection \"The strongest challenges answered\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Doug Lorch and the retiree threat\" and \"Frank and Nancy and the regression illustration\"), but source_chapter [4,9,11] conflicts with their exact normalized anchor indices [10,15,17]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "About 30% of individual superforecasters fall from the top 2% each year, the claim does not extend to long-range or literal black-swan questions, and the superteam results may not replicate automatically in paid corporate teams."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Institutions should identify and cultivate superforecaster cohorts and rely on extremized cohort aggregation rather than on any single oracle, while remaining humble about the limits the black-swan critique exposes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Reasonableness Is Judged Apart From Outcome as qualification, Individual Superforecasters Slump; Cohorts Do Not as qualification, Black Swans Limit but Do Not Erase the Program as qualification, Superforecasters Resist Scope Insensitivity as evidence, and How You Think Matters More Than Who You Are as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02a",
+      "name": "Reasonableness Is Judged Apart From Outcome",
+      "path": "threads/Reasonableness Is Judged Apart From Outcome.md",
+      "note_sha256": "941020a7ef9f0b94537062ddd87b1cb117e09f7d96523461948ad9d3d6119473",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The fact that an outcome happened does not prove the preceding forecast was right, because a low-probability event can occur: judgment must assess whether the decision was reasonable given the information available at the time, not merely whether it had a good outcome."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"The beginner's poker mistake\", evidence \"Jervis on Iraqi WMD\", and evidence \"Maya's correct but unreasonable 100%\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"The IC's 'slam dunk' on Iraqi WMD\" and \"Maya versus the bin Laden analysts\"), but source_chapter [4,6] conflicts with their exact normalized anchor indices [10,12]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The reasonableness standard still requires that the probability estimate be defensible; it does not excuse a forecaster who simply hedges everything at 50%."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Organizations that judge analysts by outcomes alone will draw false lessons and degrade judgment over time; they should evaluate the reasoning and the calibration, not just whether the predicted event occurred."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Exist and Are Mostly Skill Not Luck as qualification and Probabilistic Thinkers Reject Certainty and Fate as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02b",
+      "name": "Black Swans Limit but Do Not Erase the Program",
+      "path": "threads/Black Swans Limit but Do Not Erase the Program.md",
+      "note_sha256": "1e927513eab6e74f2dd9106d122c3d12beb82b98914774ea4b8437df3fa96984",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The strongest external challenge to superforecasting, the black-swan and fat-tailed-distributions critique, limits but does not erase the program, because history crawls as well as jumps and the consequences that define a black swan can themselves be decomposed into scorable near-term questions."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through objection \"Taleb's challenge\", reply \"Many swans are gray\", and mechanism \"Consequences decompose into scorable questions\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"9/11 was imagined beforehand\" and \"The 1914 fat-tailed war casualties\"), but source_chapter [11,12] conflicts with their exact normalized anchor indices [17,18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The first-generation tournament has no evidence on whether superforecasters can foresee literal black swans; the claim covers gray swans and the scorable consequences of consequential events, not truly inconceivable ones."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Plan for adaptability and antifragility (Taleb's prescription) for the long-run and the truly surprising, but do not abandon scorable near-term forecasting, which captures the inch-worm crawl of much of history that matters."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Exist and Are Mostly Skill Not Luck as qualification, Cluster Scorable Questions to Approach Big Ones as elaboration, and Probabilistic Thinkers Reject Certainty and Fate as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02c",
+      "name": "Individual Superforecasters Slump; Cohorts Do Not",
+      "path": "threads/Individual Superforecasters Slump; Cohorts Do Not.md",
+      "note_sha256": "5e8940d5ca04eb7c99589bd757b0a30d3b2c4b4c4e8facdce5c2155de0647062",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Superforecaster status is durable at the group level but not infallible at the individual level: about 30% of individuals fall from the top 2% each year, so slumps are inevitable and the program should not treat any single year's superstar as an oracle."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"The 0.65 year-to-year correlation\", evidence \"The 30% annual churn\", and implication \"Bill Flack anticipates the slump\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Doug Lorch and the cohort retention\" and \"Flack's Brier-score humility\"), but source_chapter [4,19] conflicts with their exact normalized anchor indices [10,19]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The 70% retention rate is still far above chance; the claim is that individual regression occurs, not that group skill is illusory."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Institutions should rely on cohorts and extremized aggregation rather than on any single oracle, and individual superforecasters should expect slumps and use the Brier-score feedback to recalibrate rather than to rationalize."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Exist and Are Mostly Skill Not Luck as qualification, Perpetual Beta Is the Strongest Predictor of Skill as elaboration, and Regression to the Mean as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11a",
+      "name": "Superforecasters Resist Scope Insensitivity",
+      "path": "threads/Superforecasters Resist Scope Insensitivity.md",
+      "note_sha256": "9d4b03cdc464c69ddd63dd246c93e940521c4773b39dfd3fc43ea04e0d99a713",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Superforecasters resist the scope-insensitivity bias that Kahneman predicted would defeat them, calibrating their probabilities to the time frame of the question."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Kahneman's scope-insensitivity result\", evidence \"Regular forecasters were scope-insensitive\", and reply \"Superforecasters calibrated to scope\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"The Assad regime-fall experiment\"), but source_chapter [11] conflicts with their exact normalized anchor indices [17]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Their scope sensitivity is good but not perfect, the test only covers modest variations in time frame, and no one was asked both versions of the question."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Organizations have more to gain from recruiting and training people to resist biases than from assuming biases are inevitable, since superforecasters demonstrate that at least some biases can be substantially overcome."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Exist and Are Mostly Skill Not Luck as evidence, Probabilistic Thinkers Reject Certainty and Fate as prerequisite, and Active Open-Mindedness as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "How You Think Matters More Than Who You Are",
+      "path": "threads/How You Think Matters More Than Who You Are.md",
+      "note_sha256": "5e9c312f9f08f43676501e5ee6dec9c41ac7d98c4c1134d9f6cfe7f48bc84529",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "What distinguishes accurate from inaccurate forecasters is primarily how they think, not who they are or what they believe: fox-like, pragmatic, many-perspective thinking beats hedgehog-like, Big-Ideological thinking."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through evidence \"EPJ foxes beat hedgehogs\", mechanism \"Green-tinted glasses distort\", and evidence \"The threshold finding for intelligence\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The Chapter 3 fox/hedgehog and Chapter 5 threshold anchors are specific, but the reasoning also invokes Chapter 8's three-times-intelligence perpetual-beta result without an index-14 source binding."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Style is a spectrum, not a dichotomy; fox-hedgehog hybrids exist, people shift styles by context and effort, and the finding is statistical rather than a guarantee that any one fox beats any one hedgehog."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "When hiring or heeding forecasters, weight cognitive style (fox-like eclecticism, active open-mindedness) and effort (perpetual beta) over credentials, fame, or ideological alignment, since the latter do not predict and may inversely predict accuracy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Tip-of-Your-Nose and System 1 Are the Default Error as elaboration, Intelligence Helps Only Up to a Threshold as elaboration, and Superforecasters Share a Distinctive Method as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03a",
+      "name": "Tip-of-Your-Nose and System 1 Are the Default Error",
+      "path": "threads/Tip-of-Your-Nose and System 1 Are the Default Error.md",
+      "note_sha256": "00fab2bf54ef43c4f44499733e417218dbdabffd364b466a0e0c5ccfe5567e31",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The tip-of-your-nose perspective and its System 1 habits (WYSIATI, confirmation bias, attribute substitution, hindsight bias) are the default source of forecasting error that superforecasters must deliberately override with System 2 reflection."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"WYSIATI and the tip of your nose\", mechanism \"Bait and switch and confirmation bias\", evidence \"Hindsight bias corrupts self-feedback\", and objection \"Flynn and the Muller-Lyer\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Archie Cochrane folds under certainty\" and \"The Muller-Lyer\"), but source_chapter [8,11,14] conflicts with their exact normalized anchor indices [8,14,17]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Intuition is not always wrong; Kahneman and Klein agree it can be reliable where valid cues exist (fire commanders, nurses), so the cure is monitoring and correction, not the abolition of intuition."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters and decision-makers should build structural System 2 habits (Fermi-ize, outside view, postmortem, devil's advocates) rather than relying on willpower to overcome tip-of-your-nose errors that cannot be switched off."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains How You Think Matters More Than Who You Are as elaboration, Fermi-ize the Question to Expose Assumptions as application, and Clear Feedback Is the Precondition of Learning as application rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03b",
+      "name": "Intelligence Helps Only Up to a Threshold",
+      "path": "threads/Intelligence Helps Only Up to a Threshold.md",
+      "note_sha256": "a954fdf6265aa8ae6b6352b7de15c2d36c8688bf307126ec15eafd44477449e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Intelligence and knowledge help forecasting only up to a threshold; beyond it, what matters is how the forecaster uses their cognitive capacity, not the raw amount of it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through evidence \"Superforecasters beat ~80% of the population\", evidence \"McNamara and the best and the brightest\", and evidence \"Perpetual beta is ~3x intelligence\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Sandy Sillman's towering credentials\" and \"McNamara's mea culpa\" as concrete evidence, with reasoning and cases bound to normalized source indices [11,14]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Minimum intelligence, numeracy, and knowledge are still required; the threshold finding is about diminishing returns above that floor, not about intelligence being irrelevant."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Readers who have stayed mentally active probably have the requisite capacity for superforecasting; what they need is the right habits and dispositions, not a higher IQ, so effort and method are the lever, not cognitive enhancement."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains How You Think Matters More Than Who You Are as elaboration and Perpetual Beta Is the Strongest Predictor of Skill as evidence rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Superforecasters Share a Distinctive Method",
+      "path": "threads/Superforecasters Share a Distinctive Method.md",
+      "note_sha256": "95d0cf95604d22d62c8acfdbf843a53880e6a6019e9174590622c1e090bf199a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Superforecasters share a distinctive method: they triage into the Goldilocks zone, Fermi-ize the question, take the outside view before the inside view, synthesize clashing perspectives with dragonfly eye, and express judgments in granular probabilities."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through premise \"Fermi-ize to make unanswerable questions answerable\", mechanism \"Fermi-ize, outside view, inside view, synthesize\", mechanism \"Probabilistic thinking and granularity\", and implication \"The Ten Commandments distill the method\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The method cases are specific, but source_chapter [1,5,6,21] conflicts with normalized anchors and the 10% tutorial effect is attached to the Appendix point rather than its actual Chapter 1 source."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The method is a set of guidelines, not an algorithm; commandment 11 is to break the others rather than make a barbarous forecast, and the steps require judgment in their application."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters and analysts can adopt the method as a checklist (triage, decompose, base-rate, specifics, synthesize, granular probability), and trainers can teach it; the ~10% tutorial effect shows even brief exposure helps."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Fermi-ize the Question to Expose Assumptions as elaboration, Take the Outside View Before the Inside View as elaboration, Synthesize Perspectives with the Dragonfly Eye as elaboration, and Granular Probabilities and Careful Updating Sustain Accuracy as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04a",
+      "name": "Fermi-ize the Question to Expose Assumptions",
+      "path": "threads/Fermi-ize the Question to Expose Assumptions.md",
+      "note_sha256": "06ee8226b577b6c463d140e17f052120f892b4483a562426ec31e0880c3ba494",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Fermi-ization decomposes a hard question into knowable and unknowable parts, forcing hidden assumptions into the open and producing defensible estimates where the tip-of-your-nose perspective would deliver a black-box guess."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"The Chicago piano tuners\", evidence \"Bill Flack's Arafat decomposition\", and implication \"The second commandment\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Fermi's piano tuners\" and \"Peter Backus's love equation\" as concrete evidence, with reasoning and cases bound to normalized source indices [11,21]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Fermi estimates remain guesses; the gain is transparency and a better expected value, not certainty, and the sub-guesses still need outside-view anchoring."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "When facing an apparently unanswerable question, decompose it into its knowable and unknowable parts, expose each assumption, and assemble a transparent estimate rather than reaching for a black-box gut number."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Share a Distinctive Method as prerequisite and Take the Outside View Before the Inside View as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04b",
+      "name": "Take the Outside View Before the Inside View",
+      "path": "threads/Take the Outside View Before the Inside View.md",
+      "note_sha256": "8b287fa9bdf61f958ece3cde2905acbe77238231bb93c605a02a617e1deb0590",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The outside view (the base rate for the relevant reference class) must be sought before the inside view (the specifics of this case), because anchoring makes the first number considered disproportionately sticky."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"The Renzetti pet question\", evidence \"David Rogg's terrorism base rate\", and implication \"The third commandment and Summers's correction\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Bill Flack's recurrence models\" and \"Summers's planning-fallacy correction\" as concrete evidence, with reasoning and cases bound to normalized source indices [11,21]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Different reference classes give different outside views, and judgment is still needed to pick the most relevant one; leading with the wrong base rate can be as misleading as leading with the inside view."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters should make their first move a Google search for the relevant base rate, then adjust with the specifics, rather than reaching first for the vivid inside view that anchoring will overweight."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Share a Distinctive Method as prerequisite and Fermi-ize the Question to Expose Assumptions as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04c",
+      "name": "Synthesize Perspectives with the Dragonfly Eye",
+      "path": "threads/Synthesize Perspectives with the Dragonfly Eye.md",
+      "note_sha256": "b4e9a0e8583036791a4169859a60cee2bb41c46a0770b959caf842e7b481bdcd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Dragonfly-eye synthesis integrates the outside and inside views with as many other perspectives as possible (other forecasters, markets, counterfactual rewordings, the crowd within) into a single granular probability judgment."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Galton's ox and the wisdom of crowds\", mechanism \"The dragonfly's thirty thousand lenses\", and evidence \"The Saudi Arabia oil forecast\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"The FT guess-the-number contest\" and \"Annie Duke's poker exercise\" as concrete evidence, with reasoning and cases bound to normalized source indices [9,11]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Aggregation works only when the inputs carry valid information and the errors are sufficiently independent; correlated errors compound rather than cancel, which is why groupthink is a risk for teams using the same method."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters should actively seek opposing views (Doug Lorch's source-diversity program), reword questions to check for confirmation bias, and step back to judge their own judgments (the crowd within) before settling on a granular probability."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superforecasters Share a Distinctive Method as prerequisite, Diversity and Extremizing Improve Aggregation as elaboration, and Active Open-Mindedness as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Granular Probabilities and Careful Updating Sustain Accuracy",
+      "path": "threads/Granular Probabilities and Careful Updating Sustain Accuracy.md",
+      "note_sha256": "d30956f3e0f1e9c1785bea15dd9432be7b5ab2859cf95830cad682dce2707961",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Sustained accuracy requires two further skills beyond the initial judgment: probabilistic thinking with fine granularity, and continual belief updating that threads the needle between underreaction and overreaction."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through premise \"Granular probabilistic thinking\", mechanism \"Updating threads Scylla and Charybdis\", and mechanism \"Bayes formalizes the right movement\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Brian Labatte's 70%/65% reading habits\" and \"Tim Minto's Syrian-refugee chart\"), but source_chapter [6,7] conflicts with their exact normalized anchor indices [12,13]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Both skills are necessary but neither is sufficient without the static method (T04) and the dispositions (T06); sometimes a single large update is correct, as when Doug Lorch abandoned the failed sea-ice model."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters should train themselves to single-percentage-point granularity and to many-small-updates discipline, expecting that the right movement of belief is usually incremental and proportional to the diagnosticity of new evidence."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Probabilistic Thinkers Reject Certainty and Fate as elaboration, Update Beliefs in Many Small Proportionate Steps as elaboration, and Superforecasters Share a Distinctive Method as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05a",
+      "name": "Probabilistic Thinkers Reject Certainty and Fate",
+      "path": "threads/Probabilistic Thinkers Reject Certainty and Fate.md",
+      "note_sha256": "1e858ec65b93d96a28601610f6fef8dc3b0d19ffa5e7aa4165b0b765e0df999a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Probabilistic thinkers reject certainty: they subdivide 'maybe' into many finely graded probabilities, distinguish reducible from irreducible uncertainty, and resist the fate thinking that undermines probability."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"The three-setting mental dial\", evidence \"Granularity predicts accuracy\", and evidence \"Fate versus probability\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Robert Rubin's probabilistic briefings\" and \"Anna Hitler and counterfactual humility\"), but source_chapter [6,11] conflicts with their exact normalized anchor indices [12,17]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Even very sophisticated people collapse high probabilities into certainty under real-world pressure; the disposition requires deliberate practice to maintain and may lighten with habit formation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters should resist the two/three-setting dial by training themselves to single-percentage-point granularity, and organizations should demand numeric probabilities rather than verbal qualifiers from their analysts."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Granular Probabilities and Careful Updating Sustain Accuracy as prerequisite and Reasonableness Is Judged Apart From Outcome as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05b",
+      "name": "Update Beliefs in Many Small Proportionate Steps",
+      "path": "threads/Update Beliefs in Many Small Proportionate Steps.md",
+      "note_sha256": "eddeb38cfc38435436fec040d630da9c2866dc7847b528a7a215abc28478defc",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Good belief updating moves the forecast in proportion to the diagnosticity of new evidence, typically through many small increments, steering between the Scylla of underreaction (belief perseverance, identity commitment) and the Charybdis of overreaction (the dilution effect, noise-trading)."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Updating matters\", mechanism \"Underreaction and overreaction\", and mechanism \"Many small updates and Bayes\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Bill Flack's Yasukuni underreaction\" and \"Doug Lorch's Arctic sea-ice overreaction\"), but source_chapter [7] conflicts with their exact normalized anchor indices [13]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Sometimes one large jump is correct, as when Doug Lorch abandoned the failed sea-ice model; the many-small-updates heuristic is the default, not an absolute rule (the Orwellian sixth rule)."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters should update often but in small proportionate increments, weighing the diagnosticity of each new piece of evidence against the prior, and should be willing to make a single large jump when an underlying model is falsified."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Granular Probabilities and Careful Updating Sustain Accuracy as prerequisite, Probabilistic Thinkers Reject Certainty and Fate as prerequisite, and Cluster Scorable Questions to Approach Big Ones as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Perpetual Beta Is the Strongest Predictor of Skill",
+      "path": "threads/Perpetual Beta Is the Strongest Predictor of Skill.md",
+      "note_sha256": "006728c50eae77b486a0f7be9c220614ddc2c56c92ce6554febb88f0179c04b1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The strongest predictor of becoming a superforecaster is perpetual beta: a growth-mindset, gritty commitment to belief updating and self-improvement through try-fail-analyze-adjust cycles powered by clear feedback, roughly three times more powerful than intelligence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through premise \"Growth mindset\", evidence \"Perpetual beta as top predictor\", and implication \"Bill Flack as perpetual beta\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Keynes reinvents himself after 1920 and 1929\" and \"Anne Kilkenny e-mails the Central African Republic agency\"), but source_chapter [8,19] conflicts with their exact normalized anchor indices [14,19]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Perpetual beta requires high-quality feedback, which ambiguous language, long lags, and hindsight bias routinely deny forecasters; without clear feedback, practice produces confidence but not accuracy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Organizations and individuals should cultivate perpetual beta by setting clear accuracy goals, supplying prompt unambiguous feedback (Brier scores), and rewarding people who openly analyze and adjust after failure rather than rationalizing it."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Forecasting Requires Tacit Knowledge From Deliberative Practice as elaboration, Clear Feedback Is the Precondition of Learning as elaboration, and Belief Updating as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06a",
+      "name": "Forecasting Requires Tacit Knowledge From Deliberative Practice",
+      "path": "threads/Forecasting Requires Tacit Knowledge From Deliberative Practice.md",
+      "note_sha256": "7dbd367390f700a699f19223c7f4ba28d9e48a5eeb2c149c6dd5e69fbc756a5b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Forecasting skill, like bicycling or surgery, requires tacit knowledge built through deliberative practice; reading about method is no substitute for forecasting with clear feedback."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Polanyi's bicycle physics\", mechanism \"Informed practice and feedback\", and implication \"The tenth commandment\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"The baby learning to sit\" and \"The free-throw-in-the-dark metaphor\"), but source_chapter [8,21] conflicts with their exact normalized anchor indices [14,21]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Practice without feedback, or in the wrong domain, does not transfer; bridge-calibrated judgment does not make someone a better political forecaster, so the practice must be domain-specific."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Aspiring forecasters should forecast often, on scorable questions, with prompt clear feedback, and should keep a record of their reasoning (as Jean-Pierre Beugoms does) so that the postmortem can reconstruct what they were thinking."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Perpetual Beta Is the Strongest Predictor of Skill as elaboration and Clear Feedback Is the Precondition of Learning as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06b",
+      "name": "Clear Feedback Is the Precondition of Learning",
+      "path": "threads/Clear Feedback Is the Precondition of Learning.md",
+      "note_sha256": "c577792e6a09b4945363e6086c8888e583ae10b32aff350ec12c8082934a68c3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Clear, prompt, unambiguous feedback is the precondition of learning from practice; vague language, time lags, hindsight bias, and the Forer effect all degrade feedback and stall improvement."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Police officers gain confidence not skill\", mechanism \"Hindsight bias corrupts self-feedback\", and evidence \"Meteorologists and bridge players improve\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Tim Minto's 0.07 and 1.46\" and \"Fischhoff's hindsight experiments\"), but source_chapter [8] conflicts with their exact normalized anchor indices [14]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Even with clear feedback, learning is domain-specific and does not automatically generalize; bridge-calibrated judgment does not improve political forecasting."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Forecasters and organizations should require numeric probabilities and explicit time frames so that feedback is unambiguous, and should record forecasts contemporaneously to defeat hindsight bias in self-evaluation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Perpetual Beta Is the Strongest Predictor of Skill as elaboration and Forecasting Cannot Improve Until It Is Measured as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Teams and Organizations Amplify or Destroy Skill",
+      "path": "threads/Teams and Organizations Amplify or Destroy Skill.md",
+      "note_sha256": "1e3909fa60b8e55db427a6980dd002f74d52695081e801edc2c9c7628bf753c1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Teams and organizations can amplify or destroy forecasting skill: superteams that combine ability, diversity, psychological safety, and givers beat individuals and prediction markets, while groupthink and kto-kogo politics degrade accuracy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through evidence \"Superteams beat markets and crowds\", objection \"Groupthink destroys\", mechanism \"Mission command resolves the dilemma\", and objection \"Kto-kogo resists scorekeeping\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Bay of Pigs versus Cuban missile crisis\" and \"The fired Banco Santander analyst\"), but source_chapter [9,10,12] conflicts with their exact normalized anchor indices [15,16,18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Whether the volunteer-superteam results replicate in real organizations with paid employees is an open empirical question, and there were eccentric exceptions (an unsupportive team that did well, a top superforecaster who refused to comment)."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Organizations should build teams with shared purpose, psychological safety, and giver cultures, suppress groupthink with mission-command norms, and adopt scorekeeping despite the kto-kogo resistance, because the alternative is untested confident practice."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Superteams Win Through Constructive Confrontation as elaboration, Diversity and Extremizing Improve Aggregation as elaboration, Mission Command Resolves the Leader's Dilemma as elaboration, and Scorekeeping Threatens Insiders and Adoption Is Fragile as qualification rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07a",
+      "name": "Superteams Win Through Constructive Confrontation",
+      "path": "threads/Superteams Win Through Constructive Confrontation.md",
+      "note_sha256": "333b7e2e6c41d046c375cef7fc4f13fce9d1a4ad35a969f30b65e359373811c8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Superteams win by combining diversity and ability with a culture of constructive confrontation, precision questioning, and psychological safety that lets disagreement surface without paralysis."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through evidence \"Kennedy's post-Bay-of-Pigs reforms\", mechanism \"Precision questioning and psychological safety\", and mechanism \"Team AOM is emergent, not summed\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Marty Rosenthal's leading from behind\" and \"Elaine Rich's growing commitment\"), but source_chapter [9] conflicts with their exact normalized anchor indices [15]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "There were eccentric exceptions: one strong team was not mutually supportive, and one top superforecaster refused to leave comments to avoid groupthink, so the culture is a strong tendency rather than a universal recipe."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Leaders should foster psychological safety, train teams in precision questioning, and model giver behavior (thanks for pushback, leading from behind), recognizing that team-level active open-mindedness is a property of interaction to be cultivated, not a hiring filter."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams and Organizations Amplify or Destroy Skill as elaboration, Mission Command Resolves the Leader's Dilemma as elaboration, and Active Open-Mindedness as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07b",
+      "name": "Diversity and Extremizing Improve Aggregation",
+      "path": "threads/Diversity and Extremizing Improve Aggregation.md",
+      "note_sha256": "9157ec978bab58ae4daa52db2f2f8c61438b17ac3b3959f47e13223551691210",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Diversity of perspectives trumps raw ability for aggregation purposes, and the extremizing algorithm simulates the confidence boost each member would get if it held everyone else's information."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Diversity trumps ability\", mechanism \"The extremizing algorithm\", and evidence \"Extremizing helps regular teams more\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Obama's bin Laden advisers averaged ~70%\" and \"GJP beat IARPA's rivals with extremizing\"), but source_chapter [4,9] conflicts with their exact normalized anchor indices [10,15]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Extremizing a team with zero diversity (clones who share everything) should not be extremized at all, and the right amount of extremizing depends on how much hidden diversity the team contains."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Teams should be composed for diversity of perspective as well as ability, and aggregation should be paired with extremizing calibrated to the team's information-sharing rather than reported as a naive average."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams and Organizations Amplify or Destroy Skill as elaboration and Synthesize Perspectives with the Dragonfly Eye as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07c",
+      "name": "Mission Command Resolves the Leader's Dilemma",
+      "path": "threads/Mission Command Resolves the Leader's Dilemma.md",
+      "note_sha256": "3fe782191ed7788c3a5a764e001022fb70a41fa349fb1eb906a4b052be9bf54b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The leader's dilemma between decisive confidence and forecasting humility is resolved by mission command (Auftragstaktik): tell people the goal, not the method, push decisions to the edge, separate deliberation from implementation, and cultivate intellectual humility rather than self-doubt."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Moltke holds both poles\", mechanism \"Auftragstaktik pushes decisions down\", and mechanism \"Intellectual humility, not self-doubt\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses \"Eben Emael under Witzig and the sergeant\" and \"Petraeus in Mosul\" as concrete evidence, with reasoning and cases bound to normalized source indices [16]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The Wehrmacht illustration requires holding opposed ideas: the regime was evil and its military organization had transferable lessons, and forecasters who cannot tolerate that dissonance will underestimate opponents."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Leaders should separate deliberation (open, doubtful, forecast-laden) from implementation (resolute, confident), specify goals rather than methods, push decisions to the edge, and cultivate intellectual humility without abandoning decisive execution."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams and Organizations Amplify or Destroy Skill as elaboration and Superteams Win Through Constructive Confrontation as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07d",
+      "name": "Scorekeeping Threatens Insiders and Adoption Is Fragile",
+      "path": "threads/Scorekeeping Threatens Insiders and Adoption Is Fragile.md",
+      "note_sha256": "de8d42d4b6dca8159f234ceed8ee71070c6fdc3d774107690d001bd6aa4d4016",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Organizations adopt forecasting tournaments only by overcoming bureaucratic self-protection, because rigorous scorekeeping threatens the insiders whose judgments are tested; IARPA's own decision to fund the tournament is the proof that mission can triumph over self-interest."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Insiders resist testing\", evidence \"IARPA funded the tournament anyway\", and objection \"The wrong-side-of-maybe fallacy deters numbers\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"IARPA's's gutsy' decision\" and \"The blame-game ping-pong\"), but source_chapter [4,12] conflicts with their exact normalized anchor indices [10,18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The IC's commitment could be undone quickly; institutional adoption is fragile and reversible, and the director of National Intelligence's interest is encouraging but not decisive."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Reformers should expect organizational resistance to scorekeeping and should frame tournaments as serving the institutional mission rather than threatening insiders, since IARPA's success shows the framing can carry the day."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams and Organizations Amplify or Destroy Skill as qualification and Evidence-Based Forecasting Could Depolarize Policy as elaboration rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Evidence-Based Forecasting Could Depolarize Policy",
+      "path": "threads/Evidence-Based Forecasting Could Depolarize Policy.md",
+      "note_sha256": "49a7955d9f20987549a1ace05a1efa5c3107b5e054ee7d812dd8ff671f892f4c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The book's payoff is social: an evidence-based-forecasting revolution modeled on evidence-based medicine could depolarize policy debates and make institutions smarter, provided the kto-kogo forces that resist scorekeeping can be overcome."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the major argument through premise \"Kto-kogo resists change\", evidence \"Medicine overcame similar resistance\", and implication \"Adversarial collaboration and question clustering\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"Drezner's Scottish-referendum resolution\" and \"The 2010 Bernanke letter four years on\"), but source_chapter [12] conflicts with their exact normalized anchor indices [18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The revolution is uncertain; the author rates himself only modestly optimistic, and the humanist objection (Wieseltier: not everything that counts can be counted) is a real constraint on naive positivism."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Consumers of forecasting should demand evidence of accuracy before heeding forecasts, forecasters should welcome scorekeeping, and rival policy camps should design scorable bets to test their disagreements rather than shouting past each other."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Cluster Scorable Questions to Approach Big Ones as elaboration, Adversarial Collaboration Can Depolarize Debates as elaboration, and Scorekeeping Threatens Insiders and Adoption Is Fragile as qualification rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08a",
+      "name": "Cluster Scorable Questions to Approach Big Ones",
+      "path": "threads/Cluster Scorable Questions to Approach Big Ones.md",
+      "note_sha256": "afa6d1399ec0cf2c41e68102214a718f024b8c495dbe432af9b9d45647bad51d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Unscorable big questions ('how does it all turn out?') can be approximated by clusters of scorable small questions whose cumulative answers converge on the big one."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"Saffo's big question\" and mechanism \"Decompose into scorable clusters\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"The Korea question cluster\"), but source_chapter [12] conflicts with their exact normalized anchor indices [18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Question clustering is a research program, not a validated tool; it shares Bayesian updating's spirit without yet its proof, and the dot count needed for convergence is itself uncertain."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Analysts facing an unscorable big question should decompose it into scorable clusters and track the cumulative answers, accepting that convergence is approximate and that some big questions remain genuinely unscorable."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Evidence-Based Forecasting Could Depolarize Policy as elaboration and Update Beliefs in Many Small Proportionate Steps as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08b",
+      "name": "Adversarial Collaboration Can Depolarize Debates",
+      "path": "threads/Adversarial Collaboration Can Depolarize Debates.md",
+      "note_sha256": "3f79811a9312041fda3817084d6aeca20b1452759708cfeb559a46e9ca467b8b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Forecasting tournaments and adversarial collaboration can depolarize policy debates by forcing each side to translate vague claims into scorable bets and then honor the results."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Builds the supporting argument through premise \"The Kahneman-Klein precedent\" and objection \"The Keynesian-Austrian food fight\"."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The reasoning and cases are source-specific (\"The 2010 Bernanke letter signatories four years on\"), but source_chapter [12] conflicts with their exact normalized anchor indices [18]."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The design presumes good faith; strident kto-kogo voices will not participate and may dominate the public arena anyway, so the regime works only among less voluble, more reasonable debaters."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Moderators and trusted third parties should help rival camps design scorable tests of their disagreements, accept that a split decision would itself be informative, and let the reputational cost of rationalizing away the results do the depolarizing work."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Evidence-Based Forecasting Could Depolarize Policy as elaboration and Active Open-Mindedness as prerequisite rather than presenting a bare navigation list."
+        }
+      ]
+    }
+  ]
+}
+

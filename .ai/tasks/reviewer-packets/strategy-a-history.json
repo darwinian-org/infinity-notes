@@ -1,0 +1,486 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "strategy-a-history",
+  "generated_at": "2026-08-20T20:38:03Z",
+  "section_records_sha256": "19d637f41beb7649a3c6b1ecd02efa720e7e0f3a3fc49630b971213378208632",
+  "score_summary": {
+    "concepts": {"total": 75, "score2": 71, "below2": 4},
+    "threads": {"total": 246, "score2": 221, "below2": 25}
+  },
+  "flags": [
+    {"kind":"concept","id":"strategic-interaction","path":"concepts/Strategic Interaction.md","dimension":"source_grounding","score":2,"concern":"Four named anchors support the concept, but ten additional entries only assert that designated units ground it and never explain those units' contribution.","suggested_repair":"Replace or remove each placeholder; name the source episode or proposition and explain how it extends reciprocal interaction beyond the four substantive anchors."},
+    {"kind":"concept","id":"ends-means-fit","path":"concepts/Ends-Means Fit.md","dimension":"source_grounding","score":2,"concern":"The Preface, Clausewitz, and Chandler anchors are sufficient, but fourteen additional unit entries contain only generic grounding assertions.","suggested_repair":"Replace each retained placeholder with a named source moment showing a distinct ends-means adjustment, or remove that unit from rendered evidence."},
+    {"kind":"concept","id":"friction","path":"concepts/Friction.md","dimension":"source_grounding","score":1,"concern":"Both substantive examples come from Clausewitz in Chapter 7; eight other rendered unit entries are placeholders, so the central concept does not decode its claimed later recurrence.","suggested_repair":"Add a named later-book organizational, technological, or planning case and explain how it instantiates Clausewitz's friction mechanism."},
+    {"kind":"concept","id":"political-mobilization","path":"concepts/Political Mobilization.md","dimension":"source_grounding","score":2,"concern":"Marx, Gandhi, and electoral machinery provide sufficient spread, but six additional unit entries claim coverage without explaining it.","suggested_repair":"Replace each retained placeholder with a named movement, institution, or framing episode and state what it proves about converting grievance into capacity."},
+    {"kind":"concept","id":"legitimacy","path":"concepts/Legitimacy.md","dimension":"source_grounding","score":2,"concern":"Gandhi's opponent dilemma and Gramscian naturalization ground the concept, but eight placeholder entries do not show how legitimacy recurs elsewhere.","suggested_repair":"Name the relevant authority, coalition, or audience judgment in each retained unit and explain whether it stabilizes, erodes, or redirects legitimacy."},
+    {"kind":"concept","id":"strategic-choice","path":"concepts/Strategic Choice.md","dimension":"source_grounding","score":1,"concern":"The Chapter 29 example describes exclusion without naming Ford or GM; Chandler establishes allocation but not refusal, and units 39 and 43 are placeholders.","suggested_repair":"Ground exclusion in Ford's Model T commitment versus GM's range, then explain how Chandler or a Chapter 32 case supplies a second distinct recurrence."},
+    {"kind":"concept","id":"competitive-advantage","path":"concepts/Competitive Advantage.md","dimension":"source_grounding","score":2,"concern":"Porter's relational position and the management visible hand suffice, but unit 40 and 42 entries are generic and add no decoded evidence.","suggested_repair":"Replace the placeholders with named Chapter 29 and 31 cases, or remove them if they add no distinct mechanism."},
+    {"kind":"concept","id":"rational-planning","path":"concepts/Rational Planning.md","dimension":"source_grounding","score":1,"concern":"Only Riker's equilibrium is explained; unit 46 and 49 entries are placeholders, leaving a central concept without a second decoded recurrence.","suggested_repair":"Add a Chapter 35 planning case and a Chapter 37 bounded-rationality or System 1/System 2 case, explaining how each tests explicit optimization."},
+    {"kind":"concept","id":"feedback","path":"concepts/Feedback.md","dimension":"source_grounding","score":2,"concern":"Boyd, Clausewitz, and Mintzberg establish the cycle, but seven further unit entries are generic placeholders.","suggested_repair":"Replace each retained placeholder with a named observation, correction, or learning failure and identify the part of the feedback cycle it demonstrates."},
+    {"kind":"concept","id":"emergent-strategy","path":"concepts/Emergent Strategy.md","dimension":"operation","score":2,"concern":"Learning and experimentation are source-responsive, but the asserted test of coherence, reflection, and continuing purpose is not explicitly developed in Chapters 35 or 37.","suggested_repair":"Bind that test to the critique of Strategy without Design or label it clearly as an editorial boundary derived from the source."},
+    {"kind":"concept","id":"emergent-strategy","path":"concepts/Emergent Strategy.md","dimension":"source_grounding","score":1,"concern":"Both substantive examples come from Chapter 35; the Chapter 37 recurrence is a placeholder, and that unit does not discuss emergent strategy as such.","suggested_repair":"Explain a limited connection to a specific Chapter 37 rationalization passage, or remove unit 49 from this decoder's coverage."},
+    {"kind":"concept","id":"narrative","path":"concepts/Narrative.md","dimension":"source_grounding","score":2,"concern":"The future-tense definition and Chapter 26 framing example suffice, but five unit entries conceal whether they add propaganda, identity, election, or sociology evidence.","suggested_repair":"Replace placeholders with named examples and explain the different work narrative performs in each, or narrow the source coverage."},
+    {"kind":"concept","id":"script","path":"concepts/Script.md","dimension":"source_grounding","score":2,"concern":"Chapter 38 meets the supporting-role floor, but units 32 and 36 are generic and do not show that those chapters use scripts rather than related formulas or frames.","suggested_repair":"Identify exact passages that anticipate the script mechanism and explain the analogy, or remove those units from the evidence list."},
+    {"kind":"thread","id":"T00","path":"threads/Strategy Is Purposeful Action Under Uncertainty.md","dimension":"qualification","score":1,"concern":"The root only distinguishes strategic from merely purposeful action; it does not reconstruct a major counterpressure to the book-wide model as the root role requires.","suggested_repair":"Add the Preface's warning about promiscuous cross-domain use or the recurring failure of control and explain how it limits the central answer."},
+    {"kind":"thread","id":"T11","path":"threads/Deterrence Makes Prevention a Strategic Objective.md","dimension":"connections","score":0,"concern":"Irregular warfare, OODA learning, and military technology are assigned as deterrence children, although Chapters 14–16 establish independent military-strategy problems.","suggested_repair":"Move T13–T15 under the military branch or another source-supported parent; retain T12 as the direct deterrence elaboration."},
+    {"kind":"thread","id":"T13","path":"threads/Irregular Conflict Moves Strategy Into Politics.md","dimension":"connections","score":0,"concern":"The parent link calls guerrilla exhaustion a qualification of nuclear deterrence, but Chapter 14 establishes a separate route for weaker actors.","suggested_repair":"Reparent the note to the military-strategy or exhaustion thread and rewrite the connection around that source-supported dependency."},
+    {"kind":"thread","id":"T14","path":"threads/Learning Cycles Can Outpace Opponents.md","dimension":"connections","score":0,"concern":"Boyd's OODA loop is presented as an application of deterrence even though Chapter 15 treats it as a general competitive-learning method.","suggested_repair":"Reparent the note to the military or adaptation branch and connect OODA to feedback and reciprocal action rather than nuclear prevention."},
+    {"kind":"thread","id":"T15","path":"threads/Technology Changes Capacity but Cannot Replace Judgment.md","dimension":"connections","score":0,"concern":"The note is linked only as a deterrence qualification, but Chapter 16 evaluates the revolution in military affairs as a general capacity-versus-judgment problem.","suggested_repair":"Reparent it under the military branch and connect doctrine, institutions, and adaptation directly to force-to-political-effect."},
+    {"kind":"thread","id":"T21","path":"threads/Political Strategy Is a Contest Over Coalitions and Legitimacy.md","dimension":"source_grounding","score":1,"concern":"The Bush-Kerry postmortem demonstrates narrative framing, not the major thread's full mechanism of assembling coalitions and sustaining legitimacy.","suggested_repair":"Add a Chapter 27 coalition case such as Phillips's shifting blocs, the Moral Majority, or Obama, and explain how organization and legitimacy interact."},
+    {"kind":"thread","id":"T22","path":"threads/Institutions Define the Tactics Political Actors Can Use.md","dimension":"reasoning","score":1,"concern":"The moves restate that institutions constrain tactics without decoding how bureaucratic, democratic, and elite structures create different mechanisms.","suggested_repair":"Name the chapter's theorists or cases and compare why each structure rewards a different strategic route."},
+    {"kind":"thread","id":"T22","path":"threads/Institutions Define the Tactics Political Actors Can Use.md","dimension":"source_grounding","score":1,"concern":"The sole anchor summarizes the chapter title but identifies no bureaucrat, democrat, elite theorist, episode, or institutional rule.","suggested_repair":"Ground the decoder in a named Chapter 21 argument and show exactly how its rule changes the feasible tactic."},
+    {"kind":"thread","id":"T24","path":"threads/Elections Join Cultural Framing to Organizational Machinery.md","dimension":"claim","score":1,"concern":"Chapter 27 supports narratives and professional turnout, but the claim combines registration, institutional access, and coalition maintenance without locating cases for the full chain.","suggested_repair":"Restate the claim around source-supported episodes, separating the 2004 narrative postmortem from distinct organization and turnout cases."},
+    {"kind":"thread","id":"T24","path":"threads/Elections Join Cultural Framing to Organizational Machinery.md","dimension":"reasoning","score":1,"concern":"The moves assert a clean message-to-machinery conversion without identifying which Chapter 27 campaign supplies each step.","suggested_repair":"Use separate named moves from the narrative postmortem, professional turnout, Moral Majority mobilization, or Obama's organization."},
+    {"kind":"thread","id":"T24","path":"threads/Elections Join Cultural Framing to Organizational Machinery.md","dimension":"source_grounding","score":0,"concern":"The anchor attributes a Rove-led 2004 voter-identification and turnout contrast to Chapter 27, but the normalized chapter contains no Rove case.","suggested_repair":"Remove the unsupported Rove case and use an actual Chapter 27 organization case; keep 2004 only for the source's narrative-versus-litany point."},
+    {"kind":"thread","id":"T24","path":"threads/Elections Join Cultural Framing to Organizational Machinery.md","dimension":"qualification","score":1,"concern":"The temporal tradeoff between machinery, message quality, and lost legitimacy is plausible but has no Chapter 27 case or passage.","suggested_repair":"Tie the limit to a named campaign or replace it with a limitation the chapter explicitly develops."},
+    {"kind":"thread","id":"T28","path":"threads/Competition Requires Choice Rather Than Universal Excellence.md","dimension":"source_grounding","score":1,"concern":"The Chapter 29 anchor stays abstract and omits the chapter's Ford, GM, and Standard Oil material, leaving exclusion weakly anchored.","suggested_repair":"Use Ford's Model T commitment and later loss of fit against GM's range to show what accepted and refused alternatives prove."},
+    {"kind":"thread","id":"T33","path":"threads/Feedback Makes Revision a Strategic Competence.md","dimension":"reasoning","score":1,"concern":"Chapter 37 supports correcting bias and monitoring dissonant evidence, but the second move imports a generic noisy, delayed, and resisted feedback mechanism.","suggested_repair":"Rebuild the mechanism around System 1/System 2, Tetlock's monitored predictions, and the effort required to counter rationalization."},
+    {"kind":"thread","id":"T33","path":"threads/Feedback Makes Revision a Strategic Competence.md","dimension":"source_grounding","score":1,"concern":"The anchor recasts Chapter 37 as adaptation and resilience, while its concrete material concerns bounded rationality, deliberate correction, and dissonant findings.","suggested_repair":"Name the System 1/System 2 or Tetlock evidence and mark explicitly how monitoring functions as feedback."},
+    {"kind":"thread","id":"T33","path":"threads/Feedback Makes Revision a Strategic Competence.md","dimension":"qualification","score":1,"concern":"Noisy, delayed, and politically resisted feedback is a generic limit not bound to the cited Chapter 37 evidence.","suggested_repair":"Use the source-specific limit that deliberation can rationalize intuition and experts may discredit dissonant evidence."},
+    {"kind":"thread","id":"T34","path":"threads/Strategy Is Embedded in Social Relations.md","dimension":"claim","score":1,"concern":"Chapter 34 treats organizations as social systems, but the claim's vocabulary of fields and institutional pressures is not developed in the normalized source.","suggested_repair":"Use the chapter's own terms: bundles of social relationships, Weick's sensemaking, and limits of rationalist management."},
+    {"kind":"thread","id":"T34","path":"threads/Strategy Is Embedded in Social Relations.md","dimension":"reasoning","score":1,"concern":"Both moves repeat that context shapes choice; neither explains Theory X/Y, loose coupling, sensemaking, or the 7-S interaction model.","suggested_repair":"Build ordered moves from named Chapter 34 mechanisms showing how interpretation and structure change strategic action."},
+    {"kind":"thread","id":"T34","path":"threads/Strategy Is Embedded in Social Relations.md","dimension":"source_grounding","score":1,"concern":"The anchor names no theorist, model, or company despite the source supplying McGregor, Weick, Peters and Waterman, 7-S, and Enron.","suggested_repair":"Select a named case or model and explain what it proves about the social embedding of organizational choice."},
+    {"kind":"thread","id":"T34","path":"threads/Strategy Is Embedded in Social Relations.md","dimension":"qualification","score":1,"concern":"The agency-versus-structure limit is generic and not connected to Chapter 34's tension between employee initiative and top-level authority.","suggested_repair":"Use the chapter's warning that only senior management can allocate resources and accept responsibility."},
+    {"kind":"thread","id":"T38","path":"threads/Emergence Is Not an Excuse for Aimlessness.md","dimension":"claim","score":1,"concern":"The emergence-versus-drift test is coherent editorially, but Chapter 37 does not discuss emergent strategy or state the proposed coherence-and-purpose test.","suggested_repair":"Move the claim to Chapter 35's critique of Strategy without Design or mark it as an inference from Chapter 37's rationalization discussion."},
+    {"kind":"thread","id":"T38","path":"threads/Emergence Is Not an Excuse for Aimlessness.md","dimension":"reasoning","score":1,"concern":"The moves are coherent but their pattern-versus-purpose reasoning is not developed in the assigned Chapter 37 source.","suggested_repair":"Use Chapter 35's deliberate/emergent debate and critique of strategic blandness, then derive the purpose test."},
+    {"kind":"thread","id":"T38","path":"threads/Emergence Is Not an Excuse for Aimlessness.md","dimension":"source_grounding","score":0,"concern":"The note says Chapter 37 draws an emergence-versus-drift boundary, but that chapter concerns bounded rationality, heuristics, experiments, and System 1/System 2.","suggested_repair":"Rebind the note to Chapter 35's critique of Strategy without Design and one-sided Honda stories, or remove it if no exact passage supports the claim."},
+    {"kind":"thread","id":"T38","path":"threads/Emergence Is Not an Excuse for Aimlessness.md","dimension":"qualification","score":1,"concern":"The claim that purposes may evolve through explicit revision is meaningful but not grounded in the assigned Chapter 37.","suggested_repair":"Bind it to a Chapter 35 passage about direction, control, or one-sided emergent stories, or replace it with a Chapter 37 rationalization limit."},
+    {"kind":"thread","id":"T38","path":"threads/Emergence Is Not an Excuse for Aimlessness.md","dimension":"consequence","score":1,"concern":"Testing patterns against purpose follows from the editorial claim, but no source-specific practice or case explains what that testing entails.","suggested_repair":"Derive a practice from a named case, such as checking Honda's learning story against operational evidence or preserving direction while authorizing experiments."}
+  ],
+  "notes": [
+    {"kind":"concept","id":"strategic-interaction","name":"Strategic Interaction","path":"concepts/Strategic Interaction.md","note_sha256":"da65079dca2a95c533e2135732b76f681a723548bdc35eb77125e721a2b32feb","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"The reacting-will definition distinguishes action against opponents, allies, and audiences from execution against passive matter."},
+      {"dimension":"operation","score":2,"rationale":"Blocking, evasion, imitation, and redefinition explain why reciprocal choice makes plans moving targets."},
+      {"dimension":"source_grounding","score":2,"rationale":"The Preface coalition warning, chimpanzee power shifts, Clausewitz's reacting object, and interdependent game players provide four explanatory anchors, despite placeholder reservations."},
+      {"dimension":"boundaries","score":2,"rationale":"Reciprocal adaptation is separated from one actor's ends-means coherence and from feedback as an information channel."},
+      {"dimension":"book_role","score":2,"rationale":"It supplies the root thread's constitutive condition and explains why the friction and feedback branches are necessary."}
+    ]},
+    {"kind":"concept","id":"ends-means-fit","name":"Ends-Means Fit","path":"concepts/Ends-Means Fit.md","note_sha256":"3a8288b853cc31486662b9dd8461e5d11b2487963957f77ef7308e615780e24e","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"The definition gives the book's two-way balance among ends, ways, means, time, risk, and likely opposition."},
+      {"dimension":"operation","score":2,"rationale":"It explains both translating ambition into action and reducing ambition to realistic capacity as conditions change."},
+      {"dimension":"source_grounding","score":2,"rationale":"The Preface balance, Clausewitz's policy translation, and Chandler's goals-and-resource allocation establish three domains, despite placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Internal coherence is distinguished from reciprocal interaction and from the prior act of selecting a commitment."},
+      {"dimension":"book_role","score":2,"rationale":"The note identifies the alignment thread and the military and business branches that apply this coherence test."}
+    ]},
+    {"kind":"concept","id":"friction","name":"Friction","path":"concepts/Friction.md","note_sha256":"070832b78db92a96c8b6960448247f36c5de0faff8a75a2d28fbfa592c71a8e8","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Clausewitz's simplest-thing-becomes-difficult formulation specifies chance, emotion, delay, organization, and imperfect information."},
+      {"dimension":"operation","score":2,"rationale":"The dusk image, unreliable intelligence, and comparative task of coping better explain friction's operational effect."},
+      {"dimension":"source_grounding","score":1,"rationale":"Two detailed Chapter 7 examples are strong, but every claimed later recurrence is an unexplained placeholder."},
+      {"dimension":"boundaries","score":2,"rationale":"Execution disorder is distinguished from exhaustion's campaign logic and feedback's corrective information."},
+      {"dimension":"book_role","score":2,"rationale":"It supports the friction thread and qualifies the technology and management branches."}
+    ]},
+    {"kind":"concept","id":"exhaustion","name":"Exhaustion","path":"concepts/Exhaustion.md","note_sha256":"a39f940d8e5a37634edaeaac5d91834baa7d37c2517ff4ff2337d6189d82a506","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Delbrueck's Ermattungsstrategie is defined against annihilation as an extended campaign wearing down capacity and will."},
+      {"dimension":"operation","score":2,"rationale":"Extending time lets economic, material, and political costs accumulate while preserving a weaker force."},
+      {"dimension":"source_grounding","score":2,"rationale":"Delbrueck's distinction, Grant and Sherman's campaign, and Chapter 14 guerrilla warfare explain the logic in two source units."},
+      {"dimension":"boundaries","score":2,"rationale":"Ongoing attrition is separated from pre-action deterrence and from nonviolence's legitimacy leverage."},
+      {"dimension":"book_role","score":2,"rationale":"It supports the annihilation-versus-exhaustion thread and the irregular-conflict application."}
+    ]},
+    {"kind":"concept","id":"deterrence","name":"Deterrence","path":"concepts/Deterrence.md","note_sha256":"bec36bddbe3bffa020ccb93cac4bfd8d81362188b613aa6b60df345f8ff6e840","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Deterrence is precisely prevention through expected cost, with the nuclear shift from winning wars to averting them."},
+      {"dimension":"operation","score":2,"rationale":"Denial, punishment, credibility, brinkmanship, and the inference problem created by successful inaction form a complete mechanism."},
+      {"dimension":"source_grounding","score":2,"rationale":"Brodie's obsolete-theory realization and Chapter 13's denial, punishment, and credibility puzzle are distinct anchors."},
+      {"dimension":"boundaries","score":2,"rationale":"Prevention by threat is separated from exhaustion during a contest and from interaction as the broader condition."},
+      {"dimension":"book_role","score":2,"rationale":"The concept serves the nuclear-prevention major thread and its brinkmanship qualification."}
+    ]},
+    {"kind":"concept","id":"political-mobilization","name":"Political Mobilization","path":"concepts/Political Mobilization.md","note_sha256":"7d0b96ffdc9e4b56667a1ac348727d7552f990cb9a9679fbd4ef6bfa4a5d51c4","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"The note defines conversion of dispersed grievance and identity into coordinated participation and collective capacity."},
+      {"dimension":"operation","score":2,"rationale":"Participation costs, distributed roles, organizational memory, and hierarchy risks explain how mobilization creates and can distort power."},
+      {"dimension":"source_grounding","score":2,"rationale":"Marx's reluctant masses, Gandhi's disciplined movement, and electoral machinery provide three source-specific anchors, despite placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Organized capacity is distinguished from legitimacy and from nonviolent leverage as one method using participants."},
+      {"dimension":"book_role","score":2,"rationale":"It serves the strategy-from-below and organization threads and is the resource nonviolence converts."}
+    ]},
+    {"kind":"concept","id":"legitimacy","name":"Legitimacy","path":"concepts/Legitimacy.md","note_sha256":"e3c136c9d1fc348bfdaf1850bdc382c8ea71adea247d105a2a86a6dac024a1fb","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Legitimacy is perceived rightness and acceptability that changes support, obedience, and coercive requirements."},
+      {"dimension":"operation","score":2,"rationale":"Naturalization, reframing, and the opponent's repression dilemma explain how legitimacy stabilizes an order and becomes a target."},
+      {"dimension":"source_grounding","score":2,"rationale":"Gandhi forcing the oppressor role and Chapter 26's taken-for-granted power provide two explanatory anchors, despite placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Recognition is distinguished from organized participation and from narrative as a communicative means."},
+      {"dimension":"book_role","score":2,"rationale":"It explains the resource used by the nonviolence, ordinary-power, and political-coalition threads."}
+    ]},
+    {"kind":"concept","id":"nonviolent-leverage","name":"Nonviolent Leverage","path":"concepts/Nonviolent Leverage.md","note_sha256":"a5b1a0cf04103aa8fa8c1dbc05baab6bdb5e20e3b47222d7de79f3ab3b16a484","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Disciplined refusal, public participation, and exposed coercion specify active political influence without armed force."},
+      {"dimension":"operation","score":2,"rationale":"Participation, visible repression, audience response, and the concession-or-oppressor dilemma explain how restraint becomes leverage."},
+      {"dimension":"source_grounding","score":2,"rationale":"Gandhi's satyagraha and Pankhurst's courtroom use of arrest are distinct Chapter 23 conversions of discipline into political cost."},
+      {"dimension":"boundaries","score":2,"rationale":"Legitimacy pressure is separated from material exhaustion and from mobilization in general."},
+      {"dimension":"book_role","score":2,"rationale":"It defines the nonviolence thread and supplies a force-asymmetric method for strategy from below."}
+    ]},
+    {"kind":"concept","id":"strategic-choice","name":"Strategic Choice","path":"concepts/Strategic Choice.md","note_sha256":"f02846d245b87733026931e65ba235ae497bc9e56f2fee3d08a3a23e21be3b18","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Commitment and exclusion are constitutive, with customers, scope, capabilities, and value propositions specifying the choice."},
+      {"dimension":"operation","score":2,"rationale":"Focused investment explains how choice creates a position while failed assumptions explain why commitment is not permanent rigidity."},
+      {"dimension":"source_grounding","score":1,"rationale":"Chapter 29 is abstract, Chandler establishes allocation rather than refusal, and the remaining two source entries are placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Commitment is separated from competitive advantage as its intended effect and fit as its coherence test."},
+      {"dimension":"book_role","score":2,"rationale":"The concept serves the business-choice thread and the act organized by the sustained-advantage branch."}
+    ]},
+    {"kind":"concept","id":"competitive-advantage","name":"Competitive Advantage","path":"concepts/Competitive Advantage.md","note_sha256":"593b38e99ba0282a02e7a28228aa3f5ee5737bb35a1ef6614c28b634e4f6e9ab","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Advantage is relative value-producing position or capability, not general excellence or temporary activity."},
+      {"dimension":"operation","score":2,"rationale":"Rivals, substitutes, institutions, routines, and decay explain both relational value and the work of sustaining it."},
+      {"dimension":"source_grounding","score":2,"rationale":"Porter's competitive position and the Galbraith-Chandler visible hand ground two sources of advantage, despite placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"The result of strategic choice is separated from the choice itself and from internal fit."},
+      {"dimension":"book_role","score":2,"rationale":"It supplies the relational-advantage thread and the outcome sought by organization and exclusion."}
+    ]},
+    {"kind":"concept","id":"rational-planning","name":"Rational Planning","path":"concepts/Rational Planning.md","note_sha256":"106e613841f6e83407cde07ee15e17eeac50740180206feb914ab3771c947b6a","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Objectives, alternatives, information, costs, consequences, preferences, and interaction are specified as inputs to explicit choice."},
+      {"dimension":"operation","score":2,"rationale":"Visible tradeoffs and equilibrium explain its discipline, while unstable assumptions explain why clarity becomes fragile."},
+      {"dimension":"source_grounding","score":1,"rationale":"Riker's equilibrium is detailed, but the deliberate-planning and beyond-rational-choice recurrences are placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Advance design is distinguished from emergent patterns and from feedback as the test of a plan."},
+      {"dimension":"book_role","score":2,"rationale":"It maps to the rational-model thread, the optimization limit, and reconciliation with emergence."}
+    ]},
+    {"kind":"concept","id":"feedback","name":"Feedback","path":"concepts/Feedback.md","note_sha256":"5fa4f2f3218feaa682cea13e3f20e27ea7eed1b3d58f6cd6775dcb5994eebdb3","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Feedback is action-and-response information that updates a model, rather than information in the abstract."},
+      {"dimension":"operation","score":2,"rationale":"Observation, interpretation, decision, and action form a cycle that can fail through selective or stale orientation."},
+      {"dimension":"source_grounding","score":2,"rationale":"Boyd's OODA loop, Clausewitz's presence of mind, and Mintzberg's learning organization establish recurrence, despite placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Corrective information is distinguished from scripts that filter anomalies and from planning whose assumptions it tests."},
+      {"dimension":"book_role","score":2,"rationale":"It supports revision and learning threads and supplies the corrective required by deliberate and emergent strategy."}
+    ]},
+    {"kind":"concept","id":"emergent-strategy","name":"Emergent Strategy","path":"concepts/Emergent Strategy.md","note_sha256":"46ae736cb332b58e69b12bf38299a157029cf60bd4d3cb90bcb534a44d254768","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"Mintzberg's pattern realized despite or without intention precisely distinguishes emergent from deliberate strategy."},
+      {"dimension":"operation","score":2,"rationale":"Local experiments and accumulated adjustments explain discovery, though the added purpose-and-reflection test needs firmer binding."},
+      {"dimension":"source_grounding","score":1,"rationale":"Both detailed examples come from Chapter 35; the Chapter 37 entry is a placeholder unsupported by that unit's topic."},
+      {"dimension":"boundaries","score":2,"rationale":"Discovered action patterns are distinguished from advance planning and narrative accounts that may later describe them."},
+      {"dimension":"book_role","score":2,"rationale":"It serves the emergence branch, local experimentation, and the attempted aimlessness qualification."}
+    ]},
+    {"kind":"concept","id":"narrative","name":"Narrative","path":"concepts/Narrative.md","note_sha256":"4eb5ce9fccb488338e13527d5f6ed4ab265316e7751fae5f41841cfd5999c072","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"The future-tense story about power connects predicament, identity, action, and anticipated course."},
+      {"dimension":"operation","score":2,"rationale":"Selecting causes, roles, and turning points explains coordination, while audience ambiguity explains rejection and repurposing."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 38's formulation and Chapter 26's framing mechanism establish two distinct recurrences, despite placeholders."},
+      {"dimension":"boundaries","score":2,"rationale":"Broad meaning is separated from scripts' specific sequences and legitimacy as a resulting perception."},
+      {"dimension":"book_role","score":2,"rationale":"The concept supplies the narrative, framing, and ordinary-power threads."}
+    ]},
+    {"kind":"concept","id":"script","name":"Script","path":"concepts/Script.md","note_sha256":"a815ddb3b61dfa7d0e45c4c026c71889316233d569c96ed52739ac857c4fe3c3","draft_disposition":"accepted","dimensions":[
+      {"dimension":"definition","score":2,"rationale":"The concept specifies stored or composed expectations about roles and sequence in familiar situations."},
+      {"dimension":"operation","score":2,"rationale":"Fast coordination and anomaly filtering explain usefulness under matching conditions and failure when conditions change."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 38 supplies the required supporting-role anchor, although units 32 and 36 remain unexplained reservations."},
+      {"dimension":"boundaries","score":2,"rationale":"Stored sequence is distinguished from corrective feedback and narrative's broader organization of meaning."},
+      {"dimension":"book_role","score":2,"rationale":"It connects to the script thread, the narrative branch, and the earlier formulas qualification."}
+    ]},
+    {"kind":"thread","id":"T00","name":"Strategy Is Purposeful Action Under Uncertainty","path":"threads/Strategy Is Purposeful Action Under Uncertainty.md","note_sha256":"e2c4186c3aef6f0b3f2d598b39df0c9c796f27e86890cca90b4ee8344835f12c","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"The claim synthesizes the Preface's resistance, uncertainty, other actors, and art-of-creating-power formulation into a precise book-wide answer."},
+      {"dimension":"reasoning","score":2,"rationale":"Four moves progress from conflict through starting-point revision and power creation to narrative practice, satisfying the root floor."},
+      {"dimension":"source_grounding","score":2,"rationale":"Tyson's punched plan and Aron's event-posed problems are two concrete Preface anchors that explain resistance and historical contingency."},
+      {"dimension":"qualification","score":1,"rationale":"The limit on merely purposeful action is real but does not supply the root role's required major counterpressure to the whole model."},
+      {"dimension":"consequence","score":2,"rationale":"Framing, acting, observing, and revising directly operationalize the Preface's fluid strategy governed by its starting point."},
+      {"dimension":"connections","score":2,"rationale":"All seven major branches are related as applications or elaborations with distinct military, political, business, rational, and emergent roles."}
+    ]},
+    {"kind":"thread","id":"T01","name":"Strategy Aligns Purpose, Means, and Opposition","path":"threads/Strategy Aligns Purpose, Means, and Opposition.md","note_sha256":"4467d55e5d75c7786d553af753d44288ab03089c8d30a24aa3bd0e99b85e9de7","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Purpose, resources, method, and expected opposition specify the internal coherence that distinguishes strategy from intentions."},
+      {"dimension":"reasoning","score":2,"rationale":"The Preface's ends-ways-means balance advances through mutual constraint to provisional reappraisal in three ordered moves."},
+      {"dimension":"source_grounding","score":2,"rationale":"The plan-versus-strategy Preface passage explains why opposition, not a private sequence, must enter the alignment."},
+      {"dimension":"qualification","score":2,"rationale":"The moving-fit limit specifically prevents a one-time balance from being mistaken for fixed contractual coherence."},
+      {"dimension":"consequence","score":2,"rationale":"Relational judgment follows directly from the Preface's requirement to modify aims and methods as the contest changes."},
+      {"dimension":"connections","score":2,"rationale":"Conflict, shaping, domain transfer, and mastermind limits are each given a distinct dependency or counterpoint role."}
+    ]},
+    {"kind":"thread","id":"T02","name":"Conflict Creates the Need for Strategy","path":"threads/Conflict Creates the Need for Strategy.md","note_sha256":"3e9d1824b319f950bfb0d8b35a8a6d588d145e4f7c462aff241b992f4feb8935","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Resistance by a responding actor, rather than ambition alone, precisely identifies what makes action strategic."},
+      {"dimension":"reasoning","score":2,"rationale":"Resistance first creates a contest; action and counteraction then create the feedback loop that requires adaptation."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chimpanzee patrols fleeing or attacking according to party size concretely establish calculation of relative power."},
+      {"dimension":"qualification","score":2,"rationale":"Institutions, scarcity, and audiences extend resistance beyond enemies without dissolving the reciprocal mechanism."},
+      {"dimension":"consequence","score":2,"rationale":"Rejecting unilateral resource application follows from the chimpanzee case's calculated, reciprocal behavior."},
+      {"dimension":"connections","score":2,"rationale":"The parent needs this resistance premise, and shaping choices is correctly identified as its next elaboration."}
+    ]},
+    {"kind":"thread","id":"T03","name":"Shaping Choices Can Matter More Than Winning Encounters","path":"threads/Shaping Choices Can Matter More Than Winning Encounters.md","note_sha256":"dc3211fded06ff9f46669fa2bd75c93f3a7f2bd937a6e52a79e1cc15e3886302","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Deception, positioning, and timing specify how changing another actor's options can outperform direct confrontation."},
+      {"dimension":"reasoning","score":2,"rationale":"Sun Tzu's subduing without fighting leads to the mechanism of redirecting attention and incentives."},
+      {"dimension":"source_grounding","score":2,"rationale":"Machiavelli's fox, lion, traps, appearances, and lying make the choice-shaping mechanism concrete."},
+      {"dimension":"qualification","score":2,"rationale":"Credible capability and the risk of both sides reading the same text materially limit indirect shaping."},
+      {"dimension":"consequence","score":2,"rationale":"Altering the opponent's decision problem follows directly from the Sun Tzu-Machiavelli contrast with force."},
+      {"dimension":"connections","score":2,"rationale":"The note explains its role in alignment and its later military elaboration through the indirect approach."}
+    ]},
+    {"kind":"thread","id":"T04","name":"Strategy Travels Across Domains With Limits","path":"threads/Strategy Travels Across Domains With Limits.md","note_sha256":"337b101bbab7ec04a4a8d059ef047385728eb1662f8727aa11a2a820ba52fc32","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Shared purpose-and-opposition problems permit comparison while institutions, stakes, and authority prevent uncritical equivalence."},
+      {"dimension":"reasoning","score":2,"rationale":"A common vocabulary enables transfer; domain differences then change what success and acceptable means can be."},
+      {"dimension":"source_grounding","score":2,"rationale":"The Preface's account of business strategy overtaking military references by 2000 demonstrates both travel and dilution."},
+      {"dimension":"qualification","score":2,"rationale":"The note permits illuminating comparison and limits only transfers that erase institutional differences."},
+      {"dimension":"consequence","score":2,"rationale":"Disciplined borrowing follows from the source's warning that strategy can spread into a label for any desirable end."},
+      {"dimension":"connections","score":2,"rationale":"Alignment explains the shared structure, while the business-war thread is a specific application of the limit."}
+    ]},
+    {"kind":"thread","id":"T05","name":"The Mastermind Story Misdescribes Strategy","path":"threads/The Mastermind Story Misdescribes Strategy.md","note_sha256":"8e6b99158fdec4ce19d70bcadfa6922162c8a7054d95f76e148622453d18d3f8","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Organizations, subordinates, opponents, chance, and interpretation specify why solitary authorship misdescribes complex outcomes."},
+      {"dimension":"reasoning","score":2,"rationale":"Translation and resistance distribute causation; retrospective narrative then concentrates credit in a supposed mastermind."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 17's explicit master-strategist myth and impossible omniscience make the assigned case source-specific."},
+      {"dimension":"qualification","score":2,"rationale":"The note preserves consequential individual judgment while rejecting total explanatory credit."},
+      {"dimension":"consequence","score":2,"rationale":"Evaluating organization, implementation, and adaptation follows from the chapter's focus on disparate actors and improvisation."},
+      {"dimension":"connections","score":2,"rationale":"It corrects the alignment branch's planner-centered appearance and prepares the emergence account."}
+    ]},
+    {"kind":"thread","id":"T06","name":"Military Strategy Must Convert Force Into Political Effect","path":"threads/Military Strategy Must Convert Force Into Political Effect.md","note_sha256":"f70725a1a53ca4eb41d0fe38a98d30f60ec078c5099430b2ee49a7c92b55af15","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Force becomes strategic only through political purpose, distinguishing battlefield activity from valued outcome."},
+      {"dimension":"reasoning","score":2,"rationale":"Policy leads through Clausewitz's trinity to the gap between measurable military victory and durable political victory."},
+      {"dimension":"source_grounding","score":2,"rationale":"Clausewitz's Prussian-Napoleonic experience explains why battlefield brilliance could fail to produce political order."},
+      {"dimension":"qualification","score":2,"rationale":"Force can escape or contradict policy, so political purpose does not imply political control."},
+      {"dimension":"consequence","score":2,"rationale":"Continuous attention to translation follows from Napoleon's warning that military gains can be politically compromised."},
+      {"dimension":"connections","score":2,"rationale":"Friction, exhaustion, indirectness, and organization are distinct mechanisms or constraints on the force-to-effect conversion."}
+    ]},
+    {"kind":"thread","id":"T07","name":"Friction Defeats Mechanical Plans","path":"threads/Friction Defeats Mechanical Plans.md","note_sha256":"b894ce532885d528b8bbc9b254ce97f2b3ebeefc15e549b6a74dd2d853199b29","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Clausewitz's accumulated minor incidents precisely explain why careful plans fall below intended performance."},
+      {"dimension":"reasoning","score":2,"rationale":"Simple actions become difficult; chance then makes effects unmeasurable and demands presence of mind."},
+      {"dimension":"source_grounding","score":2,"rationale":"The case that both sides face friction proves it is a comparative test of generalship rather than an excuse."},
+      {"dimension":"qualification","score":2,"rationale":"Preparation can reduce some friction but cannot eliminate reciprocal uncertainty and chance."},
+      {"dimension":"consequence","score":2,"rationale":"Simplicity, reappraisal, and presence of mind directly answer the Chapter 7 dusk-and-friction problem."},
+      {"dimension":"connections","score":2,"rationale":"It explains uncertainty within military purpose and properly anticipates the later optimization limit."}
+    ]},
+    {"kind":"thread","id":"T08","name":"Destruction and Exhaustion Offer Different Paths to Success","path":"threads/Destruction and Exhaustion Offer Different Paths to Success.md","note_sha256":"2385237205c440cb58dd9d2cab746234bad655512c827b48c6309a91c00939fc","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Annihilation and exhaustion are distinct routes selected by purpose, means, and contest conditions."},
+      {"dimension":"reasoning","score":2,"rationale":"Delbrueck's two strategies lead to a selection mechanism based on political reality and practical capacity."},
+      {"dimension":"source_grounding","score":2,"rationale":"Grant, Sherman, resilient armies, and Davis's exhaustion admission concretely explain the Civil War's attritional resolution."},
+      {"dimension":"qualification","score":2,"rationale":"Overlap, decisive moments, and political cost prevent a rigid annihilation-or-exhaustion dichotomy."},
+      {"dimension":"consequence","score":2,"rationale":"Measuring success beyond decisive battle follows from the Civil War conditions that made one impossible."},
+      {"dimension":"connections","score":2,"rationale":"The note elaborates force-to-effect and supplies the exhaustion prerequisite for irregular conflict."}
+    ]},
+    {"kind":"thread","id":"T09","name":"Indirect Approaches Change the Terms of Conflict","path":"threads/Indirect Approaches Change the Terms of Conflict.md","note_sha256":"bd0469164a634c9e7f6bc606e3de85639704dc22a6c9781c9876769fc13a26ea","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Avoiding strength and disrupting expectations, position, or freedom of action specifies indirect strategy's mechanism."},
+      {"dimension":"reasoning","score":2,"rationale":"Avoiding strength first reshapes interaction; dilemmas, surprise, and dislocation then reduce the need for direct confrontation."},
+      {"dimension":"source_grounding","score":2,"rationale":"Liddell Hart's heirship to Sun Tzu and metis, with ruses, feints, maneuvers, and reasonable cost, is a concrete anchor."},
+      {"dimension":"qualification","score":2,"rationale":"Dispersed effort and the need for a credible political path limit claims that indirectness is automatically superior."},
+      {"dimension":"consequence","score":2,"rationale":"Converting inferior force through maneuver follows from the named indirect-approach tradition."},
+      {"dimension":"connections","score":2,"rationale":"It supplies a military method for force conversion and develops the earlier shaping-choices logic."}
+    ]},
+    {"kind":"thread","id":"T10","name":"Organization Turns Capacity Into Strategic Power","path":"threads/Organization Turns Capacity Into Strategic Power.md","note_sha256":"a2042527b0c8d8a9c6802a88ed821791e43f9ad0ad13cb8d5f29218f09644736","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Command, intelligence, coordination, and institutions specify what converts material capacity into timely action."},
+      {"dimension":"reasoning","score":2,"rationale":"Scale creates synchronization needs; command and information systems then translate dispersed capacity despite friction."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 10's staff systems, doctrine, and shared institutional culture explain synchronized forces as a coordinated whole."},
+      {"dimension":"qualification","score":2,"rationale":"Central coordination's rigidity and information delay are specific counterpressures to organization as capacity."},
+      {"dimension":"consequence","score":2,"rationale":"Assessing coordination and adaptation rather than resource totals follows directly from the staff-system case."},
+      {"dimension":"connections","score":2,"rationale":"It is a necessary military converter and a clear precursor to the business-management application."}
+    ]},
+    {"kind":"thread","id":"T11","name":"Deterrence Makes Prevention a Strategic Objective","path":"threads/Deterrence Makes Prevention a Strategic Objective.md","note_sha256":"ce4dfb406f3a207f2a2dc1ceff3448f66529fe105491271c1663e5140c6741bf","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"The nuclear weapon too destructive to use makes prevention, signaling, and credibility the precise strategic objective."},
+      {"dimension":"reasoning","score":2,"rationale":"Brodie's shift to averting war leads through threat-shaped calculations to civilian analytical strategy."},
+      {"dimension":"source_grounding","score":2,"rationale":"Oppenheimer's two scorpions concretely captures mutual destruction and why execution cannot solve the problem."},
+      {"dimension":"qualification","score":2,"rationale":"Misunderstanding, disbelief, and uncontrolled escalation materially constrain prevention through communicated threats."},
+      {"dimension":"consequence","score":2,"rationale":"Treating restraint and credibility as competences follows from Brodie's reversal of military purpose."},
+      {"dimension":"connections","score":0,"rationale":"T13, T14, and T15 are independent Chapter 14-16 topics, not source-supported children of deterrence; only T12 directly elaborates credibility."}
+    ]},
+    {"kind":"thread","id":"T12","name":"Credibility Can Depend on Risks No One Fully Controls","path":"threads/Credibility Can Depend on Risks No One Fully Controls.md","note_sha256":"c725b238610e08f8b3641d7f1cf61a54a32c43b27d281646df31147728ae0760","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Exposure to an uncontrolled dangerous process precisely answers why a mutually catastrophic threat might be believed."},
+      {"dimension":"reasoning","score":2,"rationale":"The credibility puzzle leads to brinkmanship, where ambiguity borrows credibility from accidental escalation risk."},
+      {"dimension":"source_grounding","score":2,"rationale":"Dulles's readiness to go to the brink and nuclear catastrophe make managed risk concrete."},
+      {"dimension":"qualification","score":2,"rationale":"Accidental escalation is intrinsic to the same uncertainty that produces credibility."},
+      {"dimension":"consequence","score":2,"rationale":"Escalation control follows directly from treating credibility as process risk rather than capability alone."},
+      {"dimension":"connections","score":2,"rationale":"The note is correctly a qualification of deterrence's credibility mechanism."}
+    ]},
+    {"kind":"thread","id":"T13","name":"Irregular Conflict Moves Strategy Into Politics","path":"threads/Irregular Conflict Moves Strategy Into Politics.md","note_sha256":"dbff23d999e614df9bab76fb88c5daf0ecdb4dc5cc5b26d7992eac4a027e51be","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Mobility, time, local support, and legitimacy specify how weaker forces avoid conventional battle."},
+      {"dimension":"reasoning","score":2,"rationale":"Guerrilla defense uses exhaustion; avoiding concentration then shifts the contest to population support and political resolve."},
+      {"dimension":"source_grounding","score":2,"rationale":"Clausewitz's defense and Jomini's alarm at animated peoples concretely establish popular resistance against occupation."},
+      {"dimension":"qualification","score":2,"rationale":"Population alienation and stronger-actor adaptation are material limits on irregular methods."},
+      {"dimension":"consequence","score":2,"rationale":"Sustaining legitimacy and population support follows from the source's relocation of conflict into politics."},
+      {"dimension":"connections","score":0,"rationale":"The exhaustion link is sound, but the assigned deterrence parent is a different nuclear-prevention problem unsupported by Chapter 14."}
+    ]},
+    {"kind":"thread","id":"T14","name":"Learning Cycles Can Outpace Opponents","path":"threads/Learning Cycles Can Outpace Opponents.md","note_sha256":"002dd18a0d4c058b25f656828caf273c91a88cd549675b0ac032e8ab476cb6c6","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Repeated observation, orientation, decision, and action precisely defines learning speed as competitive advantage."},
+      {"dimension":"reasoning","score":2,"rationale":"Actions first generate information; OODA then converts it into revised choice before the opponent adapts."},
+      {"dimension":"source_grounding","score":2,"rationale":"Boyd's getting-inside-the-opponent's-cycle case makes speed and quality of adaptation concrete."},
+      {"dimension":"qualification","score":2,"rationale":"Selective observation and stale orientation explain why rapid cycles can amplify error."},
+      {"dimension":"consequence","score":2,"rationale":"Investing in observation and orientation follows from the OODA mechanism rather than resource size alone."},
+      {"dimension":"connections","score":0,"rationale":"The feedback connection is sound, but Chapter 15 does not make OODA an application of the deterrence parent."}
+    ]},
+    {"kind":"thread","id":"T15","name":"Technology Changes Capacity but Cannot Replace Judgment","path":"threads/Technology Changes Capacity but Cannot Replace Judgment.md","note_sha256":"8c1c9f70386ef9c84be93fd5cf2060721beb4239c7d75fdf1b3cd5256f244e7e","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Doctrine, institutions, purpose, and opponent adaptation precisely limit the strategic value of new capability."},
+      {"dimension":"reasoning","score":2,"rationale":"Technology expands sensing and force application; doctrine and adaptive response then determine whether capacity serves an aim."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 16's revolution-in-military-affairs claims about precision, sensing, and networking provide the concrete test."},
+      {"dimension":"qualification","score":2,"rationale":"The note allows dramatic technological transformation while rejecting technological determinism."},
+      {"dimension":"consequence","score":2,"rationale":"Pairing investment with doctrine and learning follows from the RMA's capacity-versus-strategy distinction."},
+      {"dimension":"connections","score":0,"rationale":"The sole deterrence-parent link is not required by Chapter 16; this is a general military-judgment qualification."}
+    ]},
+    {"kind":"thread","id":"T16","name":"Strategy From Below Builds Power Before It Seizes Power","path":"threads/Strategy From Below Builds Power Before It Seizes Power.md","note_sha256":"8116a91742fe4c60cbaec45ce362785c6ffb1bc8ae5633ae40ac39940d437d6e","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Organization, commitment, and capacity precisely answer how actors without command can alter an established order."},
+      {"dimension":"reasoning","score":2,"rationale":"The underdog's ends-means gap leads to mobilization, then to the internal hierarchy problems created by organization."},
+      {"dimension":"source_grounding","score":2,"rationale":"Marx and professional revolutionaries confronting reluctant or hostile masses concretely establish power-building before seizure."},
+      {"dimension":"qualification","score":2,"rationale":"Hierarchy and distance from participants are material internal costs of the same capacity-building mechanism."},
+      {"dimension":"consequence","score":2,"rationale":"Evaluating organization, commitment, and legitimacy follows from the source's problem of turning a class into an actor."},
+      {"dimension":"connections","score":2,"rationale":"Organization, formulas, nonviolence, and frames are clearly distinguished as elaboration, qualification, method, and interpretation."}
+    ]},
+    {"kind":"thread","id":"T17","name":"Movements Need Organization as Well as Grievance","path":"threads/Movements Need Organization as Well as Grievance.md","note_sha256":"fbaf13f907ea814d473b7177dbddf6c7b2d4277a390a1d00ac16ad6760796ba2","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Coordination, roles, lower participation costs, and durable commitment explain why grievance alone lacks strategic power."},
+      {"dimension":"reasoning","score":2,"rationale":"Organization first sustains repeated action and then introduces the tradeoff between capacity and suppressed initiative."},
+      {"dimension":"source_grounding","score":2,"rationale":"The revisionist-versus-vanguard debate concretely tests disciplined party capacity against spontaneity."},
+      {"dimension":"qualification","score":2,"rationale":"Hierarchy, self-protection, and reduced initiative are source-responsive limits on formal organization."},
+      {"dimension":"consequence","score":2,"rationale":"Building durable but accountable organization follows from the vanguard debate's central tradeoff."},
+      {"dimension":"connections","score":2,"rationale":"The parent connection identifies organization as the prerequisite for strategy from below."}
+    ]},
+    {"kind":"thread","id":"T18","name":"Formulas Can Mobilize and Blind a Cause","path":"threads/Formulas Can Mobilize and Blind a Cause.md","note_sha256":"0b43820c65131c07baa783beaad2b3f3f334e73d791fac34d3706489e45a1f01","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Mobilizing unity and blindness to contrary evidence are identified as twin effects of ideological simplification."},
+      {"dimension":"reasoning","score":2,"rationale":"A clear formula first coordinates identity and sacrifice; commitment then makes revision appear disloyal."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 22's formulas, myths, propaganda, and engineering of consent provide a source-specific double-edged case."},
+      {"dimension":"qualification","score":2,"rationale":"Shared ideas become limiting only when they cannot be tested, reinterpreted, or revised."},
+      {"dimension":"consequence","score":2,"rationale":"Revision mechanisms follow directly from the source's account of propaganda binding movements to commitments."},
+      {"dimension":"connections","score":2,"rationale":"The note qualifies strategy-from-below meaning and anticipates the later general script mechanism."}
+    ]},
+    {"kind":"thread","id":"T19","name":"Nonviolence Can Convert Discipline Into Leverage","path":"threads/Nonviolence Can Convert Discipline Into Leverage.md","note_sha256":"ca3a12323b2fec5c1eb331b793db3717d2bcd3cd10e63ace31c0eaaaf096032d","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Participation, exposed coercion, and changed legitimacy costs specify how restraint produces political power."},
+      {"dimension":"reasoning","score":2,"rationale":"Visible restraint widens support; disciplined provocation then forces the concession-or-oppressor dilemma."},
+      {"dimension":"source_grounding","score":2,"rationale":"Gandhi's deliberate provocation and the British preference for a straight fight make the legitimacy mechanism concrete."},
+      {"dimension":"qualification","score":2,"rationale":"Organization, discipline, responsive audiences, and visible repression are material conditions for success."},
+      {"dimension":"consequence","score":2,"rationale":"Treating restraint as a strategic resource follows from the source's opponent-dilemma mechanism."},
+      {"dimension":"connections","score":2,"rationale":"The note is correctly an application of the underdog power-building branch."}
+    ]},
+    {"kind":"thread","id":"T20","name":"Frames Make Political Alternatives Thinkable","path":"threads/Frames Make Political Alternatives Thinkable.md","note_sha256":"a00a322bcbe9319367a4803bca9b44bd18972da155d0c7fbe06ff60ac35087f9","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Problems, identities, futures, possibility, and legitimacy specify what political frames strategically organize."},
+      {"dimension":"reasoning","score":2,"rationale":"Frames first select salience and collective identity; changing interpretation then changes what action appears legitimate."},
+      {"dimension":"source_grounding","score":2,"rationale":"Goffman's primary frameworks and Gitlin's marginalizing media coverage of SDS provide a concrete interpretive contest."},
+      {"dimension":"qualification","score":2,"rationale":"Competing interpretations, lived experience, and institutions limit any claim that frames control audiences."},
+      {"dimension":"consequence","score":2,"rationale":"Making demands intelligible before actionable follows from the Goffman-Gitlin account of authoritative interpretation."},
+      {"dimension":"connections","score":2,"rationale":"The note explains mobilization's interpretive work and links formula costs and naturalized power as two related effects."}
+    ]},
+    {"kind":"thread","id":"T21","name":"Political Strategy Is a Contest Over Coalitions and Legitimacy","path":"threads/Political Strategy Is a Contest Over Coalitions and Legitimacy.md","note_sha256":"5632ce0b63d75d70d3f8139d148178acbf820b97bc35d758f4c57b9e977bdf5b","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Assembling support across divisions and making an order acceptable precisely distinguishes political advantage from grievance intensity."},
+      {"dimension":"reasoning","score":2,"rationale":"Coalition organization leads through relational mobilization to legitimacy as the continuing political prize."},
+      {"dimension":"source_grounding","score":1,"rationale":"Bush versus Kerry is a specific narrative case, but it does not establish the full coalition-and-legitimacy mechanism of this major thread."},
+      {"dimension":"qualification","score":2,"rationale":"Office can be won without resolving divisions, and post-victory legitimacy can erode, making victory provisional."},
+      {"dimension":"consequence","score":2,"rationale":"Evaluating coalition durability rather than grievance morality follows from Chapter 27's shifting political blocs."},
+      {"dimension":"connections","score":2,"rationale":"Institutions, identity, elections, and naturalized power receive distinct elaboration or qualification roles."}
+    ]},
+    {"kind":"thread","id":"T22","name":"Institutions Define the Tactics Political Actors Can Use","path":"threads/Institutions Define the Tactics Political Actors Can Use.md","note_sha256":"311ab369b8a4d1938ab6f093e9b16a090d8696edc034d54462fadc09e5794c35","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Bureaucratic, democratic, and elite structures precisely identify institutions as active conditions of feasible tactics."},
+      {"dimension":"reasoning","score":1,"rationale":"Access and veto points are named, but the moves never decode how Chapter 21's three structures generate different routes."},
+      {"dimension":"source_grounding","score":1,"rationale":"The anchor repeats the chapter categories without a named theorist, institution, rule, or episode."},
+      {"dimension":"qualification","score":2,"rationale":"Changing or circumventing an institution remains a costly strategic project, so constraint is real but not absolute."},
+      {"dimension":"consequence","score":2,"rationale":"Mapping institutional terrain before selecting tactics follows coherently from the claim."},
+      {"dimension":"connections","score":2,"rationale":"The political parent needs institutional rules, and elections are a clear application through registration and access."}
+    ]},
+    {"kind":"thread","id":"T23","name":"Identity Can Build Commitment and Limit Reach","path":"threads/Identity Can Build Commitment and Limit Reach.md","note_sha256":"883eabdb919693196b45507c256d882ec898909051145e51a39f412310991de3","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Solidarity and narrowed coalition reach are precisely framed as two consequences of identity boundaries."},
+      {"dimension":"reasoning","score":2,"rationale":"Recognition and motivation build commitment; the same boundary then makes translation and compromise harder."},
+      {"dimension":"source_grounding","score":2,"rationale":"Black Power's solidarity and the white backlash provide a concrete Chapter 25 coalition tradeoff."},
+      {"dimension":"qualification","score":2,"rationale":"Leadership and circumstance can combine strong identity with broad coalition, so isolation is not inevitable."},
+      {"dimension":"consequence","score":2,"rationale":"Assessing identity by needed coalition effects follows directly from the Black Power case."},
+      {"dimension":"connections","score":2,"rationale":"The note qualifies coalition-building and points to elections as the later translation of identity into machinery."}
+    ]},
+    {"kind":"thread","id":"T24","name":"Elections Join Cultural Framing to Organizational Machinery","path":"threads/Elections Join Cultural Framing to Organizational Machinery.md","note_sha256":"d139cb40d19c99f4d732941af5a87eca1f8a08c8341ef8f22f372e5962440351","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":1,"rationale":"The framing-plus-machinery claim is plausible, but its full registration-to-coalition chain is not tied to the chapter's actual cases."},
+      {"dimension":"reasoning","score":1,"rationale":"The two moves describe message conversion generically without identifying which Chapter 27 campaigns establish the steps."},
+      {"dimension":"source_grounding","score":0,"rationale":"The named Rove 2004 mobilization case is absent from Chapter 27; that election appears only as a narrative-versus-litany postmortem."},
+      {"dimension":"qualification","score":1,"rationale":"The machinery-versus-legitimacy temporal tradeoff is not bound to any Chapter 27 episode."},
+      {"dimension":"consequence","score":2,"rationale":"Investing in both framing and organization follows coherently from the intended combined mechanism."},
+      {"dimension":"connections","score":2,"rationale":"The political parent and institutional sibling are relevant to elections as coalition and rule-bound activity."}
+    ]},
+    {"kind":"thread","id":"T25","name":"Power Is Strongest When It Appears Ordinary","path":"threads/Power Is Strongest When It Appears Ordinary.md","note_sha256":"7cd6912bd812ce4b662100cc23f13f22818ce2204ed08fdea9fd320cd94b41fd","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Naturalized arrangements and assumptions precisely explain durable power that needs less visible coercion."},
+      {"dimension":"reasoning","score":2,"rationale":"Frames first naturalize an order; background assumptions then shield beneficiaries and marginalize alternatives."},
+      {"dimension":"source_grounding","score":2,"rationale":"Gramsci's hegemony joins persuasion from above to consent below so challengeable propositions become taken for granted."},
+      {"dimension":"qualification","score":2,"rationale":"Contradictions and alternative organizations can expose and reframe common sense, so naturalization is not permanent."},
+      {"dimension":"consequence","score":2,"rationale":"Contesting background assumptions follows directly from the hegemony mechanism."},
+      {"dimension":"connections","score":2,"rationale":"It elaborates political legitimacy and shows the defensive inverse of making alternatives thinkable."}
+    ]},
+    {"kind":"thread","id":"T26","name":"Business Strategy Turns Organization Into Sustained Advantage","path":"threads/Business Strategy Turns Organization Into Sustained Advantage.md","note_sha256":"9fdac689cfef635223fc3d3ee1fe087e989a48cb2655300cc40052ea0dba54a2","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Scope, coordination, capabilities, and position form a theory of differential performance rather than a technique list."},
+      {"dimension":"reasoning","score":2,"rationale":"Choice creates a position, organization reproduces it, and feedback addresses relative advantage's decay."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chandler's General Motors account and strategy-leading-to-structure relationship concretely link choice to organized performance."},
+      {"dimension":"qualification","score":2,"rationale":"Markets, technologies, institutions, and rivals make any advantage relative and impermanent."},
+      {"dimension":"consequence","score":2,"rationale":"Evaluating a firm's theory and backing organization follows from Chandler's strategy-structure distinction."},
+      {"dimension":"connections","score":2,"rationale":"Coordination, exclusion, war metaphor limits, and relational advantage each receive a distinct branch role."}
+    ]},
+    {"kind":"thread","id":"T27","name":"Management Made Coordination a Strategic Resource","path":"threads/Management Made Coordination a Strategic Resource.md","note_sha256":"03ed7215982323b36deb0cdf2ddf97330c89875eb7242502462d0d7e8b8ea532","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Administrative systems, measurement, planning, and routines specify why management became productive capacity."},
+      {"dimension":"reasoning","score":2,"rationale":"Specialized work creates coordination needs; the visible hand then substitutes administrative allocation for markets."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chandler's managerial enterprise and visible-hand account provide a named source mechanism for large organizations."},
+      {"dimension":"qualification","score":2,"rationale":"Distance from local knowledge and rigidity are material costs of administrative coordination."},
+      {"dimension":"consequence","score":2,"rationale":"Treating coordination as a renewable capability follows from the source's account of scale and management."},
+      {"dimension":"connections","score":2,"rationale":"It supplies the business parent's organizational prerequisite and parallels military organization as a converter."}
+    ]},
+    {"kind":"thread","id":"T28","name":"Competition Requires Choice Rather Than Universal Excellence","path":"threads/Competition Requires Choice Rather Than Universal Excellence.md","note_sha256":"50eef03bdf19d0c8d48c7f785b7f99a405b961748bdad3e5e16aec7e0948b21e","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Commitment and refusal precisely distinguish strategic position from pursuing every attractive opportunity."},
+      {"dimension":"reasoning","score":2,"rationale":"Choice first directs investment and then exclusion protects the coherence of the resulting position."},
+      {"dimension":"source_grounding","score":1,"rationale":"The source anchor remains an abstract Chapter 29 summary despite Ford, GM, and Standard Oil offering concrete cases."},
+      {"dimension":"qualification","score":2,"rationale":"Failed assumptions require revisiting commitments, so exclusion is focused action rather than permanent rigidity."},
+      {"dimension":"consequence","score":2,"rationale":"Judging exclusions follows directly from the claim that diffusion destroys the position strategy creates."},
+      {"dimension":"connections","score":2,"rationale":"The business parent and relational-advantage sibling explain why excluding alternatives matters."}
+    ]},
+    {"kind":"thread","id":"T29","name":"War Metaphors Clarify Rivalry but Hide Interdependence","path":"threads/War Metaphors Clarify Rivalry but Hide Interdependence.md","note_sha256":"be463be933af5ae8030bf8dac2458d5f4d2f7a9cc0aef2cc4eb8a430c64b56a2","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Customers, regulation, partners, and mutual dependence specify what military rivalry language hides in business."},
+      {"dimension":"reasoning","score":2,"rationale":"Markets combine rivalry with cooperation; the war metaphor then obscures the institutions enabling competition."},
+      {"dimension":"source_grounding","score":2,"rationale":"Ries and Trout's Marketing Warfare and Attila management books provide concrete examples of military transfer."},
+      {"dimension":"qualification","score":2,"rationale":"The note allows military language in displacement-heavy industries and rejects only its use as the sole lens."},
+      {"dimension":"consequence","score":2,"rationale":"Explicitly modeling cooperative conditions follows from the chapter's critique of price wars and takeover battles."},
+      {"dimension":"connections","score":2,"rationale":"It qualifies the business branch and applies the earlier cross-domain transfer limit."}
+    ]},
+    {"kind":"thread","id":"T30","name":"Competitive Advantage Is Relational Rather Than Absolute","path":"threads/Competitive Advantage Is Relational Rather Than Absolute.md","note_sha256":"bdb55318e15c50f713959f4dcd53da68458cae8bac9c4f0902b8c35c2d9170a3","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Relative position, incentives, and anticipated response precisely explain why a capability can lose value."},
+      {"dimension":"reasoning","score":2,"rationale":"Situation first determines value; reciprocal response then turns the calculation into a moving target."},
+      {"dimension":"source_grounding","score":2,"rationale":"Industrial organization, entry, substitutes, bargaining, and rivalry explain Porter's reframing of advantage as position."},
+      {"dimension":"qualification","score":2,"rationale":"Institutional, cultural, and cognitive forces limit formal models without rejecting their analytic value."},
+      {"dimension":"consequence","score":2,"rationale":"Evaluating moves through system response follows from Porter's competitive-structure account."},
+      {"dimension":"connections","score":2,"rationale":"The note elaborates sustained advantage and explains why strategic exclusion must be defined against alternatives."}
+    ]},
+    {"kind":"thread","id":"T31","name":"Rational Models Discipline Choice but Require Strong Assumptions","path":"threads/Rational Models Discipline Choice but Require Strong Assumptions.md","note_sha256":"84d4675a05a23afb243c90e1f6ab3726ee95e2b2d035a930c187f5873ad36b06","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Objectives, alternatives, consequences, and missing real-world conditions specify both the value and limit of rational-choice analysis."},
+      {"dimension":"reasoning","score":2,"rationale":"Formal comparison exposes tradeoffs, stable inputs condition the model, and feedback turns exposed assumptions into testable premises."},
+      {"dimension":"source_grounding","score":2,"rationale":"Riker's Rochester school, game-theoretic dominance, and descriptive-prescriptive ambiguity provide a concrete institutional and theoretical anchor."},
+      {"dimension":"qualification","score":2,"rationale":"The note permits useful approximation and makes the limitation increase with uncertainty, ambiguity, and collective complexity."},
+      {"dimension":"consequence","score":2,"rationale":"Using models to expose rather than guarantee assumptions follows from Riker's eventual movement toward heresthetics."},
+      {"dimension":"connections","score":2,"rationale":"Optimization, feedback, social context, deliberate adjustment, and the root receive distinct elaboration or qualification roles."}
+    ]},
+    {"kind":"thread","id":"T32","name":"Optimization Assumes a Clarity Strategy Rarely Possesses","path":"threads/Optimization Assumes a Clarity Strategy Rarely Possesses.md","note_sha256":"5c5b5aa816541299cf8f9b35da33924f6e0fa9afdec3123ef5773117fe27c854","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Conflicting goals, partial information, shifting preferences, and interpretation specify why precise optimums become fragile."},
+      {"dimension":"reasoning","score":2,"rationale":"Missing inputs first change the apparent choice; multiple interacting interpretations then make the target move."},
+      {"dimension":"source_grounding","score":2,"rationale":"Riker's descriptive-versus-prescriptive ambiguity and unstable alternatives concretely expose formal precision's limits."},
+      {"dimension":"qualification","score":2,"rationale":"Known simplification can still aid judgment, so the target is false precision rather than analysis."},
+      {"dimension":"consequence","score":2,"rationale":"Making ambiguity explicit follows directly from the source's difficulty identifying interests and optimum strategies."},
+      {"dimension":"connections","score":2,"rationale":"It elaborates rational models and correctly generalizes the earlier military friction problem."}
+    ]},
+    {"kind":"thread","id":"T33","name":"Feedback Makes Revision a Strategic Competence","path":"threads/Feedback Makes Revision a Strategic Competence.md","note_sha256":"f4d75a6cfc79be607d4cd57b6270c49c9ca66ca5bffd2b3ea044d2142daa3d10","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Revising assumptions after evidence exposes an incomplete model is a coherent answer to rational planning's brittleness."},
+      {"dimension":"reasoning","score":1,"rationale":"Correction and monitoring fit Chapter 37, but noisy, delayed, and politically resisted feedback is imported rather than developed there."},
+      {"dimension":"source_grounding","score":1,"rationale":"Chapter 37 supplies System 1/System 2 correction and Tetlock monitoring, not the rendered adaptation-and-resilience anchor as stated."},
+      {"dimension":"qualification","score":1,"rationale":"The noisy-delay-resistance limit is generic rather than tied to Chapter 37's rationalization and dissonant-evidence counterpressure."},
+      {"dimension":"consequence","score":2,"rationale":"Building revision capacity follows from the chapter's finding that deliberate effort can correct bias and monitor prediction."},
+      {"dimension":"connections","score":2,"rationale":"The note elaborates rational-model correction and appropriately relates it to the earlier OODA learning mechanism."}
+    ]},
+    {"kind":"thread","id":"T34","name":"Strategy Is Embedded in Social Relations","path":"threads/Strategy Is Embedded in Social Relations.md","note_sha256":"410d0e8cb96e9e33802e60ccc70a1df611fdd7aa2ea55bba0cdcf97136f31531","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":1,"rationale":"Chapter 34 supports organizations as social systems, but fields and institutional pressures are asserted without source-specific development."},
+      {"dimension":"reasoning","score":1,"rationale":"The two moves repeat contextual influence without decoding McGregor, Weick, sensemaking, loose coupling, or 7-S."},
+      {"dimension":"source_grounding","score":1,"rationale":"The anchor is a generic chapter summary despite named source cases including Theory X/Y, Weick, 7-S, and Enron."},
+      {"dimension":"qualification","score":1,"rationale":"Agency versus context is generic and misses the chapter's concrete tension between employee initiative and top-level authority."},
+      {"dimension":"consequence","score":2,"rationale":"Mapping relationships and norms follows coherently from treating organizations as bundles of social relationships."},
+      {"dimension":"connections","score":2,"rationale":"The rational-model parent and naturalized-power sibling are relevant contexts for the sociological challenge."}
+    ]},
+    {"kind":"thread","id":"T35","name":"Deliberate Plans Need Emergent Adjustment","path":"threads/Deliberate Plans Need Emergent Adjustment.md","note_sha256":"02def1956e60bd62a6b7f12c2fb2373e585712e5ed53d1ffa95d8fbdf8880aba","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Deliberate direction and practice-discovered constraints are joined in a precise purpose-with-revisable-route answer."},
+      {"dimension":"reasoning","score":2,"rationale":"Plans focus attention, practice reveals response, and feedback permits route revision without abandoning purpose."},
+      {"dimension":"source_grounding","score":2,"rationale":"Mintzberg's intended-realized distinction and two-feet formulation directly support reconciliation rather than opposition."},
+      {"dimension":"qualification","score":2,"rationale":"Observed patterns can ratify drift, so emergence still requires evaluation against purpose and consequences."},
+      {"dimension":"consequence","score":2,"rationale":"Designing for deliberate direction plus learning follows from Mintzberg's explicit two-feet conclusion."},
+      {"dimension":"connections","score":2,"rationale":"The note elaborates rational planning and makes the broader emergence branch its prerequisite."}
+    ]},
+    {"kind":"thread","id":"T36","name":"Strategy Emerges Through Interaction and Adaptation","path":"threads/Strategy Emerges Through Interaction and Adaptation.md","note_sha256":"6095e0128bd16750b1a8046159ba900bc5346fdf61f9548f21aefb703c669156","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Repeated distributed adjustment producing coherent direction precisely answers how strategy can exist without complete advance design."},
+      {"dimension":"reasoning","score":2,"rationale":"Local decisions form patterns, feedback connects learning to purpose, and emergence distributes strategic work across members."},
+      {"dimension":"source_grounding","score":2,"rationale":"Mintzberg's pattern in a stream of decisions and intended-versus-realized distinction directly anchor the branch."},
+      {"dimension":"qualification","score":2,"rationale":"Accidental pattern without coherence, reflection, or continuing purpose is explicitly excluded from strategy."},
+      {"dimension":"consequence","score":2,"rationale":"Assessing coherent direction rather than plan fidelity follows from Mintzberg's emergent-strategy definition."},
+      {"dimension":"connections","score":2,"rationale":"Mastermind, experimentation, drift, narrative, and scripts are each assigned a distinct elaboration or qualification role."}
+    ]},
+    {"kind":"thread","id":"T37","name":"Local Experimentation Reveals Opportunities a Master Plan Misses","path":"threads/Local Experimentation Reveals Opportunities a Master Plan Misses.md","note_sha256":"5e8ed3972d617641e3cb1acce251243c8031bfac8d3f0a148a717a7809c2bf4a","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Bounded trial as inquiry precisely identifies information that centralized advance planning cannot possess."},
+      {"dimension":"reasoning","score":2,"rationale":"Small moves expose demand and resistance; interpreted results then refine later ends-means commitments."},
+      {"dimension":"source_grounding","score":2,"rationale":"Mintzberg's unstable environment, experimentation, and surrender of control to those closest to the situation form a concrete mechanism."},
+      {"dimension":"qualification","score":2,"rationale":"Resource cost, scattered attention, boundaries, and interpretation materially constrain experimentation."},
+      {"dimension":"consequence","score":2,"rationale":"Authorizing bounded trials and interpretation channels follows from the source's local-information advantage."},
+      {"dimension":"connections","score":2,"rationale":"It elaborates how emergence discovers and connects experiment-generated information to revision."}
+    ]},
+    {"kind":"thread","id":"T38","name":"Emergence Is Not an Excuse for Aimlessness","path":"threads/Emergence Is Not an Excuse for Aimlessness.md","note_sha256":"af01369a8c7020d46992b04c469cd42310dba837f0a4c3ba766303b681b383e4","draft_disposition":"repair_recommended","dimensions":[
+      {"dimension":"claim","score":1,"rationale":"The coherence-and-purpose test is plausible, but assigned Chapter 37 does not discuss emergent strategy or drift."},
+      {"dimension":"reasoning","score":1,"rationale":"Pattern comparison and reflective adaptation are coherent moves but are not the reasoning developed in Chapter 37."},
+      {"dimension":"source_grounding","score":0,"rationale":"The claimed Chapter 37 boundary between emergence and drift is absent; that chapter treats bounded rationality and System 1/System 2."},
+      {"dimension":"qualification","score":1,"rationale":"Evolving purposes through explicit revision is meaningful but not grounded in the assigned source unit."},
+      {"dimension":"consequence","score":1,"rationale":"Testing patterns against purpose lacks a named source practice or case explaining how the test works."},
+      {"dimension":"connections","score":2,"rationale":"As an editorial idea it qualifies the emergence parent and meaningfully parallels the mastermind warning about retrospective credit."}
+    ]},
+    {"kind":"thread","id":"T39","name":"Narratives Coordinate Action by Staging a Future","path":"threads/Narratives Coordinate Action by Staging a Future.md","note_sha256":"165496b150a78a8a25873ce22fd20ed415ac996ea45c1ec074e156f9af9177f1","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Predicament, identity, anticipated action, and plausible course specify how narrative coordinates under ambiguity."},
+      {"dimension":"reasoning","score":2,"rationale":"Stories select causes and roles, then give social form alongside scripts' expected sequences."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 38's story about power told in the future tense is an exact and explanatory anchor."},
+      {"dimension":"qualification","score":2,"rationale":"Audience rejection, repurposing, and experiential mismatch materially limit narrative coordination."},
+      {"dimension":"consequence","score":2,"rationale":"Crafting stories that connect present predicament to future action follows from the source's strategic-narrative formulation."},
+      {"dimension":"connections","score":2,"rationale":"Narrative is explained as a communicative elaboration of adaptive strategy and as a generalization of political framing."}
+    ]},
+    {"kind":"thread","id":"T40","name":"Scripts Enable Coordination but Can Trap Actors","path":"threads/Scripts Enable Coordination but Can Trap Actors.md","note_sha256":"bca8b1781f9571f599b335ebe74e26f1de3c874808222fa394633de33efa4af8","draft_disposition":"accepted","dimensions":[
+      {"dimension":"claim","score":2,"rationale":"Expected roles and sequences explain both rapid action and failure when a familiar response meets an unfamiliar situation."},
+      {"dimension":"reasoning","score":2,"rationale":"Stored expectations first coordinate behavior and then filter anomalies, making the same mechanism enabling and trapping."},
+      {"dimension":"source_grounding","score":2,"rationale":"Chapter 38's weak and strong scripts, automatic responses, abnormal situations, and strategic-failure warning directly support the note."},
+      {"dimension":"qualification","score":2,"rationale":"Well-tested routines remain valuable when circumstances match, locating failure in misapplication rather than routine itself."},
+      {"dimension":"consequence","score":2,"rationale":"Recognizing and overriding a mismatched script follows from the source's abnormal-situation warning."},
+      {"dimension":"connections","score":2,"rationale":"The note qualifies adaptive coordination and generalizes the earlier formulas-can-blind mechanism."}
+    ]}
+  ]
+}

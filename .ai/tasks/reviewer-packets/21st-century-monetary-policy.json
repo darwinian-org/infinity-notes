@@ -1,0 +1,2112 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "21st-century-monetary-policy",
+  "generated_at": "2026-08-20T19:18:04.892Z",
+  "section_records_sha256": "1f9036e1caddcc8128b90cce314833cd64f2412241364301ab3f701e56711b9e",
+  "score_summary": {
+    "concepts": {
+      "total": 19,
+      "score2": 18,
+      "below2": 1
+    },
+    "threads": {
+      "total": 32,
+      "score2": 23,
+      "below2": 9
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "secular-stagnation",
+      "path": "concepts/Secular Stagnation.md",
+      "score": 2,
+      "dimension": "source_grounding",
+      "concern": "The supporting concept meets its one-anchor role floor, but its entire source grounding rests on a single Chapter 4 example, leaving little redundancy for a human reviewer to test the synthesis.",
+      "suggested_repair": "Reviewer should verify that the Chapter 4 Summers/Hansen example sufficiently realizes the concept; if not, add a second source-backed case from the same mapped unit without inventing new claims."
+    },
+    {
+      "kind": "concept",
+      "id": "global-savings-glut",
+      "path": "concepts/Global Savings Glut.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The concept maps to Chapters 4 and 5, but the rendered Examples section realizes only Bernanke's Chapter 4 savings-glut thesis; the Chapter 5 mortgage-security recurrence is asserted rather than concretely anchored.",
+      "suggested_repair": "Add a source-backed Chapter 5 example showing how the safe-asset shortage channeled global savings into engineered mortgage securities, using only the existing canonical evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "M32",
+      "path": "threads/The 2008 Crisis Was a Shadow-Banking Panic, Not Just Bad Mortgages.md",
+      "score": 2,
+      "dimension": "reasoning",
+      "concern": "The securitization and repo-haircut moves each restate their mechanism twice, but the three-step chain from funding structure to opacity to fire sales remains decodable.",
+      "suggested_repair": "Remove the repeated second sentence in the securitization and repo moves while preserving their distinct causal roles."
+    },
+    {
+      "kind": "thread",
+      "id": "M33",
+      "path": "threads/The Lender and Buyer of Last Resort Grew Far Beyond Bagehot.md",
+      "score": 2,
+      "dimension": "reasoning",
+      "concern": "The 2020 buyer-of-last-resort move repeats the Treasury-market mechanism, although the thread still clearly reconstructs the expansion from moral suasion to 13(3) lending to outright purchases.",
+      "suggested_repair": "Collapse the duplicated 2020 clause into one sentence and retain the explicit distinction between lending and outright purchase."
+    },
+    {
+      "kind": "thread",
+      "id": "M34",
+      "path": "threads/Credit Booms Tied to Real Estate Are the Dangerous Financial Risk.md",
+      "score": 2,
+      "dimension": "reasoning",
+      "concern": "Both empirical evidence moves repeat the cited finding in near-identical language; the housing-leverage mechanism and qualification still make the comparison sufficient.",
+      "suggested_repair": "Keep one statement for each study and use the recovered space to sharpen the inference from credit-market breakdown to macroeconomic damage."
+    },
+    {
+      "kind": "thread",
+      "id": "M35",
+      "path": "threads/Regulation, Not Rates, Should Be the First Line Against Financial Risk.md",
+      "score": 2,
+      "dimension": "reasoning",
+      "concern": "The rate-leaning objection is duplicated almost verbatim, though the premise, post-2008 evidence, and conditional qualification still decode the regulation-first ordering.",
+      "suggested_repair": "Delete the repeated objection clause and state the high bar for rate leaning once."
+    },
+    {
+      "kind": "thread",
+      "id": "M40",
+      "path": "threads/The Fed's Political Independence Is Earned, Not Guaranteed.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "All three argument moves contain near-duplicate restatements, so this major thread repeats its evidence instead of presenting a clean premise-mechanism-evidence reconstruction.",
+      "suggested_repair": "Collapse each duplicated pair into one sentence and preserve three distinct moves: institutional protection, technocratic justification, and historical stress-test evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "M41",
+      "path": "threads/Political Pressure Bent the 1960s and 1970s Fed Toward Inflation.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The Johnson-pressure and Burns-concession moves each repeat their central claim in nearly identical wording, weakening the supporting thread's reasoning flow.",
+      "suggested_repair": "Remove the duplicate clauses in the first and third moves and retain one source-bound statement for Johnson pressure, one for Nixon/Burns, and one for Burns's concession."
+    },
+    {
+      "kind": "thread",
+      "id": "M42",
+      "path": "threads/Transparency Replaced Secrecy as the Basis for Fed Accountability.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Each of the three argument moves repeats its source-specific point in a second sentence, making the transparency chronology mechanically redundant.",
+      "suggested_repair": "Rewrite each move as one non-repeating chronological step and make the inference from disclosure to policy transmission and democratic accountability explicit."
+    },
+    {
+      "kind": "thread",
+      "id": "M43",
+      "path": "threads/The Fed's Reach Is Extending into New Technologies and Social Questions.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "All three moves repeat their examples in nearly equivalent language, so the thread lists technologies and social questions without a cleanly compressed mechanism.",
+      "suggested_repair": "Collapse each duplicated pair, then state one mechanism each for payments technology, supervisory data/cyber capacity, and the mandate/independence boundary."
+    },
+    {
+      "kind": "thread",
+      "id": "M50",
+      "path": "threads/The Fed's Tools, Framework, and Communication Evolved as One System.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The post-2008 coordination and 2020 deployment moves each contain duplicate restatements, weakening a major thread that should synthesize the toolkit as one system.",
+      "suggested_repair": "Remove duplicate clauses and make the three moves explicitly cumulative: Greenspan risk management, post-2008 coordination, then 2020 rapid recombination."
+    },
+    {
+      "kind": "thread",
+      "id": "M51",
+      "path": "threads/Crisis Responses Recombined Old and New Tools Under One Strategy.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The thread has only two evidence moves, the 2020 move is duplicated, and no distinct inference or mechanism explicitly derives institutional learning from the comparison.",
+      "suggested_repair": "Remove the duplicate 2020 sentence and add a distinct inference explaining why reuse of legal and operational infrastructure demonstrates institutional learning."
+    },
+    {
+      "kind": "thread",
+      "id": "M60",
+      "path": "threads/Fiscal Policy Is the Necessary Partner in Deep Downturns.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The targeting mechanism and cross-crisis evidence are each stated twice in near-identical form, weakening the major thread's monetary-fiscal reasoning chain.",
+      "suggested_repair": "Collapse the duplicated mechanism and evidence sentences and retain a clear chain from the lower bound to fiscal targeting capacity to cross-crisis evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "M61",
+      "path": "threads/Monetary-Fiscal Cooperation Carries Independence and Inflation Risks.md",
+      "score": 2,
+      "dimension": "reasoning",
+      "concern": "The CARES Act legal-separation evidence is duplicated, but the two objections and the qualification still distinguish necessary cooperation from sustained monetization.",
+      "suggested_repair": "Collapse the duplicated CARES Act sentence and retain the Treasury-permission and Section 13(3) guardrails as the concrete evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "M70",
+      "path": "threads/The Central Bank's Legitimacy Depends on Explaining Itself.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The post-2008 backlash and Powell-outreach moves each duplicate their central point, weakening the major legitimacy thread's explanatory progression.",
+      "suggested_repair": "Remove duplicate clauses and preserve a three-step argument from democratic obligation, through post-2008 legitimacy failure, to institutionalized public outreach."
+    },
+    {
+      "kind": "thread",
+      "id": "M71",
+      "path": "threads/Plain Language and Public Outreach Defend Independence.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "All three mechanism moves repeat themselves in paired sentences, so the supporting thread is source-specific but editorially incoherent and needlessly repetitive.",
+      "suggested_repair": "Collapse all three paired repetitions into one sentence per mechanism and distinguish market communication, congressional relationship-building, and regional community legitimacy."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "phillips-curve",
+      "name": "Phillips Curve",
+      "path": "concepts/Phillips Curve.md",
+      "note_sha256": "6aab1d98f7abed2c5009994f48bbb07336c18eac4acb16e51df65dddbb7f0437",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Phillips Curve as The Phillips curve is the empirical and theoretical relationship between the degree of slack in the labor market (usually measured by the unemployment rate) and the rate of inflation. In its modernized form it asserts three things: demand-driven expansions… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: The curve works as a diagnostic and a policy lever. When unemployment falls below the natural rate u*, demand pressure pushes wages and then prices up along a stable expectations-augmented curve; when a supply shock hits, the curve shifts unfavorably to give stagflation; and… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 004 (Introduction), unit 006 (Chapter 1: The Great Inflation), unit 007 (Chapter 2: Burns and Volcker), unit 016 (Chapter 9: Powell and Trump) and uses the source-specific example \"The original 1958 curve and its breakdown\": A. W. Phillips's 1958 paper found low unemployment accompanied by faster wage growth, and the 1960s seemed to confirm a stable trade-off; the 1970s stagflation broke that simple version and forced the supply-shock and…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Inflation Expectations and Natural Rate of Unemployment (u); for Inflation Expectations, it states \"The Phillips curve is the structural relationship between slack and inflation given the current state of expectations.\" and separately \"Inflation expectations are the separate variable that shifts the whole curve; the curve does not move without a change in expectations or a supply…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: The Phillips curve is the load-bearing concept for The Great Inflation Forged the Modern Inflation-Fighting Doctrine and every child claim about inflation behavior, and it is the mechanism through which Miscalibrated Unemployment Estimates and Politics Overheated the 1960s Economy and The…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "inflation-expectations",
+      "name": "Inflation Expectations",
+      "path": "concepts/Inflation Expectations.md",
+      "note_sha256": "4ccc6e08dc6ff4f46daf287273a08a74462290855a5b9c4d6eb0fdcfe806fd0c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Inflation Expectations as Inflation expectations are the rate of future price increases that households, workers, and firms anticipate. They are not merely forecasts: through wage and price setting they become self-confirming. When unmoored they produce a wage-price spiral in which… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Expectations enter the modernized Phillips curve one-for-one: holding unemployment and supply shocks fixed, a one-percentage-point rise in expected inflation raises actual inflation by about one point. That makes credibility, the reputation for following through on the… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 004 (Introduction), unit 006 (Chapter 1: The Great Inflation), unit 007 (Chapter 2: Burns and Volcker), unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 015 (Chapter 8: Liftoff), plus 2 additional mapped units and uses the source-specific example \"The 1970s wage-price spiral\": As inflation ratcheted higher, workers routinely demanded cost-of-living adjustments and employers passed costs on, so higher expectations gave inflation new momentum which then ratified those expectations, the…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Credibility and Phillips Curve; for Credibility, it states \"Inflation expectations are the public's forward-looking variable that the central bank tries to influence.\" and separately \"Credibility is the central bank's reputation asset that makes expectations move toward the target; expectations are the outcome, credibility the…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Inflation expectations are the variable the Fed's inflation-fighting doctrine exists to anchor; they make The Great Inflation Forged the Modern Inflation-Fighting Doctrine and Volcker Restored Credibility at High Cost intelligible and they drive the 2020 make-up framework in The 2020 Framework…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "credibility",
+      "name": "Credibility",
+      "path": "concepts/Credibility.md",
+      "note_sha256": "9b7dcfe1fa999428b84e5fcdfe4b59f87a5e3f448cb67c05e7c7dc71f8c554f0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Credibility as Credibility is a central bank's reputation for following through on its commitments, especially its promise to control inflation. It is critical because of the role of public psychology: if workers, firms, and markets believe the bank will sustain a war on… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Credibility operates through the expectations channel. A credible bank can ease without un-anchoring expectations, absorb supply shocks without persistent inflation, and credibly promise future ease at the lower bound. It is earned primarily through deeds and results, not words… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 007 (Chapter 2: Burns and Volcker), unit 008 (Chapter 3: Greenspan and the Nineties Boom) and uses the source-specific example \"Volcker's stage-managed October 1979 break\": The Saturday FOMC meeting and shift to money-growth targeting publicly signaled a decisive break with stop-go policy, designed to restore the credibility Burns had lost and break the public's inflation psychology."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Inflation Expectations and Federal Reserve Independence; for Inflation Expectations, it states \"Credibility is the central bank's reputation asset that anchors expectations.\" and separately \"Inflation expectations are the public's forward-looking variable; credibility is the bank-side property that moves expectations toward the target.\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Credibility is the asset Volcker restored and Greenspan consolidated, and it is the mechanism that makes Volcker Restored Credibility at High Cost and the Great Moderation intelligible; without it the cost of disinflation is a deep recession rather than a managed slowdown."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dual-mandate",
+      "name": "Dual Mandate",
+      "path": "concepts/Dual Mandate.md",
+      "note_sha256": "8df342df9e534e2872cbdae063f89af29fa5dbac79c6f6cecf99e5aafeb8f5cc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Dual Mandate as The dual mandate is Congress's 1977 instruction (in amendments to the Federal Reserve Act) that the FOMC manage monetary policy to pursue stable prices, maximum employment, and moderate long-term interest rates. Because stable prices and maximum employment… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: The mandate is the legal frame inside which every policy choice is justified. It does not give the Fed goal independence (Congress sets the goals) but does give policy independence (the Fed chooses instruments). The Humphrey-Hawkins Act of 1978 added semiannual reporting and… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 004 (Introduction), unit 006 (Chapter 1: The Great Inflation), unit 007 (Chapter 2: Burns and Volcker), unit 015 (Chapter 8: Liftoff), unit 017 (Chapter 10: Pandemic), plus 4 additional mapped units and uses the source-specific example \"The 1977 compromise that created the mandate\": Democrats pushed for greater emphasis on employment and Republicans insisted on equal status for price stability, producing the instruction to pursue stable prices, maximum employment, and moderate long-term interest…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Average Inflation Targeting and Federal Reserve Independence; for Average Inflation Targeting, it states \"The dual mandate is the legal instruction to pursue both employment and stable prices.\" and separately \"Average inflation targeting is the specific operating strategy for the price-stability half of the mandate; the mandate is the goal, the framework…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: The dual mandate is the legal frame inside which After 2000 the Fed Learned That Inflation Can Be Too Low reverses the sign of the inflation concern and The 2020 Framework Made Up for Past Inflation Undershoots makes employment shortfalls the binding concern; it also constrains the legitimacy of…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "natural-rate-unemployment",
+      "name": "Natural Rate of Unemployment (u)",
+      "path": "concepts/Natural Rate of Unemployment (u).md",
+      "note_sha256": "930ba0aad42a4b42e139fcff9a69ad4f184819b917b5101dd317ab482e1270c5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Natural Rate of Unemployment (u) as The natural rate of unemployment, abbreviated u* and pronounced u-star, is the lowest unemployment rate consistent with stable inflation, the modern refinement of Okun's 'highest level of employment achievable without inflation pressure.' It is unobservable… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: u* is the reference point that makes the Phillips curve operational: below u* inflation tends to accelerate, at u* it is stable, and above u* it tends to decelerate. Its unobservability makes policymaking fragile: the CBO's retrospective estimates put u* at about 5.5 percent in… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 006 (Chapter 1: The Great Inflation), unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 015 (Chapter 8: Liftoff), unit 016 (Chapter 9: Powell and Trump) and uses the source-specific example \"The 4 percent estimate that overheated the 1960s\": The Kennedy CEA estimated full employment at about 4 percent unemployment, but the CBO's retrospective estimates put u* at 5.5 percent in the 1960s and 6 percent in the 1970s, so policymakers were too confident and ran…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Phillips Curve and Neutral Rate of Interest (R); for Phillips Curve, it states \"u* is the unemployment benchmark at which the curve says inflation is stable.\" and separately \"The Phillips curve is the full dynamic relationship around u*; u* is the single reference point that gives the curve its policy meaning.\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: u* is the benchmark the Fed misestimated in the 1960s and 1970s (causing Miscalibrated Unemployment Estimates and Politics Overheated the 1960s Economy) and learned to treat with humility in the post-Greenspan era (Data-Driven Humility Replaced Model Confidence About the Stars); its uncertainty is…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fed-independence",
+      "name": "Federal Reserve Independence",
+      "path": "concepts/Federal Reserve Independence.md",
+      "note_sha256": "f2d98edae400f73e4269df2b2b5fcb0d5c015b34e14f91dbac0c0e8f2159e68c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Federal Reserve Independence as Federal Reserve independence is the institution's practical ability to set its policy instruments toward its congressionally mandated goals free of short-term political pressure. In Stanley Fischer's distinction, the Fed does not have goal independence… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Independence lets the Fed take the long-horizon view that monetary policy requires: substantial lags mean easing or tightening plays out over years, and credible forward guidance requires consistency that a political agency facing elections every two years cannot provide. The… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 004 (Introduction), unit 006 (Chapter 1: The Great Inflation), unit 007 (Chapter 2: Burns and Volcker), unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 011 (Chapter 5: The Global Financial Crisis), plus 3 additional mapped units and uses the source-specific example \"The 1951 Accord frees the Fed from Treasury financing\": The Treasury-Fed Accord ended the wartime interest-rate peg and freed the Fed to set rates for macroeconomic stabilization including inflation control, the turning point in its drive for policy independence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Credibility and Dual Mandate; for Credibility, it states \"Independence is the institutional insulation that makes long-horizon credible policy possible.\" and separately \"Credibility is the reputation asset the bank earns by following through; an independent bank can still lack credibility, and a credible reputation…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Independence is the cross-cutting theme that mediates all three driving forces in The Fed's Political Independence Is Earned, Not Guaranteed and its children; it is the institutional precondition for the credibility, forward guidance, and framework stability on which the other branches depend, and…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "neutral-rate-of-interest",
+      "name": "Neutral Rate of Interest (R)",
+      "path": "concepts/Neutral Rate of Interest (R).md",
+      "note_sha256": "a9e26622009293e010173e87658422a553ce0f0077af9679ec3a889294a28e62",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Neutral Rate of Interest (R) as The neutral rate of interest, abbreviated R* and pronounced R-star, is the short-run interest rate that prevails when the economy is at full employment with stable inflation, the Wicksellian benchmark for whether policy is expansionary or contractionary.… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: R* governs how much room the Fed has to cut before hitting the effective lower bound. Before the global financial crisis, a typical recession called for 5 to 6 percentage points of rate cuts; with R* now only 2 or 3 percent, that room no longer exists, so the lower bound binds… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 010 (Chapter 4: New Century, New Challenges), unit 015 (Chapter 8: Liftoff), unit 016 (Chapter 9: Powell and Trump), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance), unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks) and uses the source-specific example \"The four-decade decline in ten-year Treasury yields\": Ten-year Treasury yields peaked above 15 percent early in Volcker's term and declined fairly steadily to less than 2 percent before the pandemic, a trend that continued through both recessions and expansions, showing…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Effective Lower Bound and Natural Rate of Unemployment (u); for Effective Lower Bound, it states \"R* is the unobservable benchmark rate at which policy is neutral.\" and separately \"The effective lower bound is the floor (near or below zero) below which the policy rate cannot go; R* sets the distance from the floor and therefore…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: R* is the load-bearing variable for A Falling Neutral Rate Limited the Fed's Room to Cut and the reason The Lower Bound Forced the Fed to Build New Tools exists; its unobservability also drives Data-Driven Humility Replaced Model Confidence About the Stars."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "secular-stagnation",
+      "name": "Secular Stagnation",
+      "path": "concepts/Secular Stagnation.md",
+      "note_sha256": "516a089d2fe7f242bf97335bf0fd819a1f55f6bfd0c76677172c817eb6934727",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Secular Stagnation as Secular stagnation is Larry Summers's updating of Alvin Hansen's 1938 hypothesis that slow population growth and a declining pace of technological innovation would leave the economy stagnant. In Summers's modern version, persistent drags including slowing… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Secular stagnation explains the demand-side component of the fall in R*: weak investment demand means savings earn lower returns even at full employment. It implies that the sluggish economic recoveries of recent decades did not result primarily from one-off factors like the… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 010 (Chapter 4: New Century, New Challenges) and uses the source-specific example \"Summers's modernization of Hansen\": Summers updated Hansen's 1938 fear that slow population growth and limited technological innovation would stagnate the economy, arguing that slow labor-force growth, modest capital needs of new industries, and weak…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Global Savings Glut and Neutral Rate of Interest (R); for Global Savings Glut, it states \"Secular stagnation emphasizes the demand side for investable funds, the weak desired investment that depresses returns.\" and separately \"The global savings glut emphasizes the supply side, the excess worldwide saving seeking returns; the two are complementary explanations of the same…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Secular stagnation is one of the two complementary explanations for why R* has fallen, and it is the demand-side premise behind the argument in Secular Stagnation and a Global Savings Glut Depressed Neutral Rates that the too-low-inflation and lower-bound problems are structural rather than…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "global-savings-glut",
+      "name": "Global Savings Glut",
+      "path": "concepts/Global Savings Glut.md",
+      "note_sha256": "4e26131ba1061d4607623f23fbf0e0eb477241677bc4d17219852c0103b90e6e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Global Savings Glut as The global savings glut is Bernanke's 2005 thesis that, at the level of real interest rates that prevailed over much of the postwar period, global saving today significantly exceeds the global demand for new capital investment. The excess is driven by… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: The savings glut explains the supply-side component of the fall in R* and links it to the U.S. asset booms: global investors scrambling for safe assets turned to Wall Street's engineered mortgage securities, and the chronic shortage of truly safe assets (exacerbated when U.S.… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note maps Global Savings Glut to unit 010 (Chapter 4: New Century, New Challenges), unit 011 (Chapter 5: The Global Financial Crisis), but its only concrete example is \"Bernanke's 2005 thesis\" from Chapter 4; the Chapter 5 link from safe-asset demand to mortgage securities appears in exposition without a second realized example."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Secular Stagnation and Neutral Rate of Interest (R); for Secular Stagnation, it states \"The global savings glut emphasizes the supply side, the excess worldwide saving seeking returns.\" and separately \"Secular stagnation emphasizes the demand side, the weak desired investment; the two are complementary accounts of the same fall in R*.\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: The global savings glut is the supply-side complement to secular stagnation in Secular Stagnation and a Global Savings Glut Depressed Neutral Rates, and it is the mechanism connecting the fall in R* to the demand for safe assets that helped fuel the housing bubble."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "effective-lower-bound",
+      "name": "Effective Lower Bound",
+      "path": "concepts/Effective Lower Bound.md",
+      "note_sha256": "1fdaded74cf47ef0953ee29f633a950dec29ee1bd1a1bbc9a7c676b0900dd8b3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Effective Lower Bound as The effective lower bound is the lowest level to which a central bank is willing (or able) to push its short-term policy rate. Before the 2007-2009 crisis it was assumed to be zero, or perhaps slightly positive, out of concern that zero rates would interfere… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: The lower bound converts a low R* into a binding and recurring constraint. When R* is only 2 or 3 percent, the typical 5-6 percentage points of pre-crisis cuts are no longer available, so the lower bound binds in most recessions and forces the Fed to substitute large-scale… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 010 (Chapter 4: New Century, New Challenges), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 017 (Chapter 10: Pandemic), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance), plus 2 additional mapped units and uses the source-specific example \"The 2003 deflation scare approaches the bound\": By mid-2003 core PCE inflation was running about 1 percent and the staff projected outright deflation with a one-in-four chance, with the funds rate already at 1 percent, forcing the FOMC to think systematically about…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Neutral Rate of Interest (R) and Quantitative Easing; for Neutral Rate of Interest (R), it states \"The effective lower bound is the floor near zero that the policy rate cannot usefully cross.\" and separately \"R* is the benchmark rate at which policy is neutral; the gap between R* and the lower bound is the room the Fed has to cut, so a low R* makes the…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: The effective lower bound is the constraint that motivates The Lower Bound Forced the Fed to Build New Tools and all its child claims about QE, forward guidance, and the menu of additional tools; it is also why Fiscal Policy Is the Necessary Partner in Deep Downturns becomes binding."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "quantitative-easing",
+      "name": "Quantitative Easing",
+      "path": "concepts/Quantitative Easing.md",
+      "note_sha256": "0e5ab00e6e900a180c9ad121fa3774e3ba1fbd093fab62d283a513dc55d276c3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Quantitative Easing as Quantitative easing (QE) is large-scale purchases by the central bank of longer-term securities, paid for by creating bank reserves, aimed at reducing longer-term interest rates, easing financial conditions, and ultimately achieving macroeconomic objectives… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: QE works in practice through two complementary channels. The portfolio-balance channel rests on preferred habitats: investors care about maturity and asset class beyond risk and return, so removing longer-term Treasuries and MBS from the public bids up their prices and bids… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 015 (Chapter 8: Liftoff), unit 017 (Chapter 10: Pandemic), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance), plus 2 additional mapped units and uses the source-specific example \"QE1 announcements move asset prices\": Event studies over five key QE1 announcement dates found a full percentage point decline in ten-year Treasury yields and more than a point decline in MBS yields, with spillovers into corporate bonds and stocks,…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Forward Guidance and Effective Lower Bound; for Forward Guidance, it states \"QE is the purchase program that operates through portfolio balance and the sequencing signal it sends.\" and separately \"Forward guidance is the communication tool that shapes expectations of the future rate path directly; QE reinforces guidance through the signal that…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: QE is the principal new tool dissected in Quantitative Easing Works Through the Supply of Long-Term Securities and one of the two legs of The Lower Bound Forced the Fed to Build New Tools; its portfolio-balance and signaling mechanisms are the formal-content obligation the book insists must not be…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "forward-guidance",
+      "name": "Forward Guidance",
+      "path": "concepts/Forward Guidance.md",
+      "note_sha256": "d070d2d27b1c933c3f539b48cd22cef7ecd2f1ce60fbc881e07b8667bf2f395a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Forward Guidance as Forward guidance is communication by monetary policymakers about the likely future course of policy. Its premise is that longer-term interest rates depend in part on market expectations of future short rates: if investors come to believe the Fed will keep… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Forward guidance evolved through increasingly explicit forms. The 2003 'considerable period' was vague qualitative guidance; the 2011 'at least through mid-2013' was time-contingent (simple but inflexible); the 2012 unemployment thresholds were state-contingent (conceptually… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 010 (Chapter 4: New Century, New Challenges), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 015 (Chapter 8: Liftoff), unit 017 (Chapter 10: Pandemic), plus 3 additional mapped units and uses the source-specific example \"The 2003 'considerable period' is the first systematic guidance\": The August 2003 statement's commitment to maintain accommodation 'for a considerable period' was the first systematic forward guidance, an acknowledgment of a positive inflation target and a promise to keep policy…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Quantitative Easing and FOMC Communication and Transparency; for Quantitative Easing, it states \"Forward guidance is the communication tool that shapes the expected future rate path directly.\" and separately \"QE is the purchase program that works through portfolio balance and the sequencing signal; QE reinforces guidance but the two are distinct levers.\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Forward guidance is the second principal new tool dissected in Forward Guidance Extends Easing by Shaping Rate Expectations and the mechanism by which the 2020 framework in The 2020 Framework Made Up for Past Inflation Undershoots becomes operational; it is also the bridge between After 2000 the…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "shadow-banking",
+      "name": "Shadow Banking and Wholesale Funding",
+      "path": "concepts/Shadow Banking and Wholesale Funding.md",
+      "note_sha256": "11b3e5e8dae68e081f7555eb0dac763758ef120387ba840b27302a4cfd485c20",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Shadow Banking and Wholesale Funding as Shadow banking is the network of lightly regulated nonbank financial institutions and markets that developed alongside the traditional commercial banking system and collectively provides many of the same services, including business and household lending and… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: The shadow-banking structure is what made the 2008 crisis a panic rather than a mortgage loss. By 2006 shadow banks provided more credit to U.S. firms and households than traditional banks, and uninsured wholesale funding ($5.6 trillion) exceeded insured deposits ($4.1… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 011 (Chapter 5: The Global Financial Crisis), unit 017 (Chapter 10: Pandemic), unit 022 (Chapter 14: Monetary Policy and Financial Stability) and uses the source-specific example \"Wholesale funding exceeds insured deposits in 2006\": On the eve of the crisis, government-insured bank deposits totaled $4.1 trillion while financial institutions' uninsured wholesale funding totaled $5.6 trillion, and asset-backed commercial paper had reached about $1.2…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Securitization and Financial Panic and Fire Sales; for Securitization, it states \"Shadow banking describes the institutional structure: nonbank intermediaries funded by uninsured wholesale liabilities.\" and separately \"Securitization is the financial-engineering practice of bundling loans into tradable tranches; the two are closely related in practice because…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Shadow banking is the institutional mechanism in The 2008 Crisis Was a Shadow-Banking Panic, Not Just Bad Mortgages and the reason The Lender and Buyer of Last Resort Grew Far Beyond Bagehot had to reach beyond banks to dealers, money funds, and whole securities markets."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "securitization",
+      "name": "Securitization",
+      "path": "concepts/Securitization.md",
+      "note_sha256": "be9ea02ba759328f07c9c668c56aeec972f7f7cd28ccf141493f0aae648ad7a4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Securitization as Securitization is the bundling of diverse types of loans into complex securities that can be sold to investors, and the carving of those securities into tranches of different risk. Conceptually separate from shadow banking but closely related in practice,… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Securitization changed the incentives of mortgage lending. Under the originate-to-distribute model, if a mortgage went bad it was no longer the originator's problem but the ultimate purchaser's, so originators drastically lowered standards to generate more loans (the NINJA… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 010 (Chapter 4: New Century, New Challenges), unit 011 (Chapter 5: The Global Financial Crisis), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 017 (Chapter 10: Pandemic) and uses the source-specific example \"Originate-to-distribute lowers lending standards\": Because securitization let originators sell mortgages to global investors rather than holding them, originators drastically lowered standards to generate volume, producing the infamous NINJA loan and fueling the…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Shadow Banking and Wholesale Funding and Financial Panic and Fire Sales; for Shadow Banking and Wholesale Funding, it states \"Securitization is the financial-engineering practice of bundling loans into tradable tranches.\" and separately \"Shadow banking is the institutional structure of nonbank intermediaries; the two are closely related because shadow banks created and held…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Securitization is the mechanism that turned a small subprime loss into a systemic fire sale in The 2008 Crisis Was a Shadow-Banking Panic, Not Just Bad Mortgages and the reason Credit Booms Tied to Real Estate Are the Dangerous Financial Risk became a global rather than a local event; it is also…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financial-panic",
+      "name": "Financial Panic and Fire Sales",
+      "path": "concepts/Financial Panic and Fire Sales.md",
+      "note_sha256": "48a744ff13bb54c9149f7942b14c397cc2b842cd522c0002dbce44324ec6e9a3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Financial Panic and Fire Sales as A financial panic is a self-reinforcing run in which providers of short-term funding to leveraged financial institutions flee, leaving those institutions unable to fund longer-term illiquid investments. Forced to replace lost funding, they sell assets at… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Panics follow a common sequence: a buildup of speculative loans financed by short-term debt; a loss of confidence triggered by bad news about some investments; a run by short-term funding providers who can easily pull their money; forced fire sales that depress prices and… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 011 (Chapter 5: The Global Financial Crisis), unit 017 (Chapter 10: Pandemic), unit 022 (Chapter 14: Monetary Policy and Financial Stability) and uses the source-specific example \"The classic Bagehot sequence in 2008\": The 2007-2009 crisis followed the usual sequence of a classic panic, a buildup of risky lending, a loss of confidence, runs on wholesale funding, forced fire sales, and insolvencies, but in real time the complexity and…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Lender of Last Resort and Shadow Banking and Wholesale Funding; for Lender of Last Resort, it states \"Financial panic and fire sales is the dynamic process the central bank tries to arrest.\" and separately \"Lender of last resort is the institutional response, lending freely against good collateral to solvent institutions to replace lost funding and stop…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Financial panic and fire sales is the dynamic that The 2008 Crisis Was a Shadow-Banking Panic, Not Just Bad Mortgages diagnoses and that The Lender and Buyer of Last Resort Grew Far Beyond Bagehot exists to arrest; it is the formal-content obligation that distinguishes a panic from a collection of…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "lender-of-last-resort",
+      "name": "Lender of Last Resort",
+      "path": "concepts/Lender of Last Resort.md",
+      "note_sha256": "d31abbc547bf74c67d2509662890da543f13b4ae712535756265dce99e8d38b1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Lender of Last Resort as The lender of last resort is the central bank's founding role of lending freely, against good collateral, to solvent institutions during runs, in order to replace lost private funding, avoid fire sales, give institutions breathing space to raise capital, and… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: The role works by replacing the private funding that has fled, removing the incentive for remaining providers to run, and limiting fire sales. Its tools evolved with the structure of the financial system: when the Fed was founded credit flowed mostly through banks and bank runs… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 004 (Introduction), unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 011 (Chapter 5: The Global Financial Crisis), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 017 (Chapter 10: Pandemic), plus 1 additional mapped units and uses the source-specific example \"Bagehot's dictum as the founding template\": Walter Bagehot's 1873 Lombard Street prescribed lending early and freely, to solvent firms with good collateral, at a penalty rate, the principle the Fed invoked in its terse 1987 statement and Roger Ferguson's 9/11…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Financial Panic and Fire Sales and Macroprudential Regulation; for Financial Panic and Fire Sales, it states \"Lender of last resort is the institutional response that arrests panics.\" and separately \"Financial panic and fire sales is the dynamic the lender of last resort exists to stop; the panic is the disease, the lending is the treatment.\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Lender of last resort is the evolving crisis-response role traced in The Lender and Buyer of Last Resort Grew Far Beyond Bagehot and validated by The 2020 Pandemic Stress-Tested and Validated the Crisis Toolkit; it is the formal-content obligation that keeps the distinction between lending and…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "macroprudential-regulation",
+      "name": "Macroprudential Regulation",
+      "path": "concepts/Macroprudential Regulation.md",
+      "note_sha256": "24a3744a71938ddb45cbc7b827eddf6d0d6daadcae306f8955a8d10633895eaf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Macroprudential Regulation as Macroprudential regulation is the set of capital, liquidity, stress-testing, and monitoring rules aimed not at the safety of individual institutions but at the safety of the financial system as a whole. It targets systemic externalities, situations in which… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Macroprudential tools work by raising the cost of risk-taking that produces systemic externalities, forcing firms to internalize costs their failures would impose on others. The book argues these tools should be the first line of defense against financial instability because… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 016 (Chapter 9: Powell and Trump), unit 022 (Chapter 14: Monetary Policy and Financial Stability) and uses the source-specific example \"The clean-versus-lean debate favors cleaning up\": Identifying dangerous bubbles in real time is hard and the record of leaning is mixed, so the clean-versus-lean debate generally favors cleaning up after a bust with regulation and lender-of-last-resort capacity rather…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Lender of Last Resort and Dual Mandate; for Lender of Last Resort, it states \"Macroprudential regulation is the preventive first line, aimed at stopping risk buildup before a panic.\" and separately \"Lender of last resort is the crisis response, deployed after a panic begins; the two are complementary, prevention before and lending during.\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Macroprudential regulation is the prescription in Regulation, Not Rates, Should Be the First Line Against Financial Risk and the formal-content obligation that distinguishes the systemic-safety toolkit from monetary-policy leaning against bubbles."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fomc-communication",
+      "name": "FOMC Communication and Transparency",
+      "path": "concepts/FOMC Communication and Transparency.md",
+      "note_sha256": "36a15b45e3bbee6e1e17f2039dbac12eea93106c6f2b6212b2bccd61666f84a6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines FOMC Communication and Transparency as FOMC communication and transparency is the post-1994 evolution of the Federal Open Market Committee from secrecy to disclosure, treating communication itself both as a policy tool that shapes market expectations and as an accountability requirement for an… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Communication works as policy because longer-term rates depend on expected future short rates, so credible communication about the path moves current financial conditions. It works as accountability because, if unelected officials make consequential decisions, they owe the… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 015 (Chapter 8: Liftoff), unit 016 (Chapter 9: Powell and Trump), plus 3 additional mapped units and uses the source-specific example \"The February 1994 statement begins the shift\": The February 1994 rate increase was the first policy change to be formally announced, an innovation Greenspan pursued because he wanted the change of direction to be very visible to markets, beginning the shift from…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Forward Guidance and Federal Reserve Independence; for Forward Guidance, it states \"FOMC communication and transparency is the broad post-1994 disclosure evolution.\" and separately \"Forward guidance is a specialized application, communication about the likely future rate path used to ease conditions; forward guidance is one tool…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: FOMC communication and transparency is the mechanism by which Transparency Replaced Secrecy as the Basis for Fed Accountability operates and the broader disclosure program within which forward guidance becomes a tool; it is also the legitimacy strategy behind Plain Language and Public Outreach…"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "average-inflation-targeting",
+      "name": "Average Inflation Targeting",
+      "path": "concepts/Average Inflation Targeting.md",
+      "note_sha256": "dc1e28547ba85f29ea2b61310de8693de19bef8d7ce3e94a9e2128c338e60f52",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note defines Average Inflation Targeting as Average inflation targeting is the Powell Fed's August 2020 framework, the outcome of a review begun before the pandemic, promising to make up for past undershoots of 2 percent inflation by letting inflation run moderately above 2 percent for some time. It… This is self-contained and specific to the book's monetary-policy vocabulary."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The note explains the mechanism as follows: Average inflation targeting strengthens the credibility of the 2 percent target by promising to offset past misses, addressing the risk that persistent undershoots un-anchor expectations below target (the mirror of the Great Inflation problem). It accompanies 'not even thinking… The operation is causal or diagnostic rather than a dictionary restatement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The note is bound to unit 004 (Introduction), unit 015 (Chapter 8: Liftoff), unit 017 (Chapter 10: Pandemic), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance), unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks) and uses the source-specific example \"The August 2020 framework change\": The Powell Fed's August 2020 flexible average inflation targeting framework deliberately accepted above-2 percent inflation to make up for past undershoots, replacing the pre-emptive Greenspan-era strategy with a…"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note gives positive and negative distinctions from Forward Guidance and Dual Mandate; for Forward Guidance, it states \"Average inflation targeting is the framework that makes policy history-dependent.\" and separately \"Forward guidance is the communication tool that operationalizes the framework; the framework sets the rule, guidance communicates the resulting…\""
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The note explicitly locates the concept in the argument graph: Average inflation targeting is the framework expression of the too-low-inflation recognition in After 2000 the Fed Learned That Inflation Can Be Too Low and the central subject of The 2020 Framework Made Up for Past Inflation Undershoots; it is the make-up strategy that strengthens forward…"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M00",
+      "name": "Three Economic Developments Reshaped 21st Century Monetary Policy",
+      "path": "threads/Three Economic Developments Reshaped 21st Century Monetary Policy.md",
+      "note_sha256": "c8b65ac730805277a4652245e449fe563822ab532881976c5fe2eb3b02f32af2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What three economic developments, rather than new theory or formal powers, transformed the Fed's tools, framework, and communication since the 1951 Accord?\" with the scoped claim: Since the 1951 Treasury-Fed Accord, the Federal Reserve's tools, strategy, and communication have been transformed not by new theory or formal powers but by three broad economic developments, the changing behavior of inflation and employment, the long decline in the neutral…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The thesis stated\", mechanism \"Each force recurs across postwar history\", inference \"The forces, not the mandate or theory, explain the toolkit\", implication \"The pandemic recompressed all three at once\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 004 (Introduction) and grounds them with \"Powell's January 29 versus March 3, 2020 press conferences\": The book opens by contrasting Powell's upbeat January 29 press conference, where the coronavirus drew a follow-up only 21 minutes in, with his much darker March 3 statement announcing an emergency rate cut, the five-week arc that frames the whole post-Accord…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The three forces are primarily economic, but understanding policy choices also requires attention to the Fed's political and social environment; and monetary policy is not a panacea, though money matters a great deal."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: A reader should locate any 21st-century Fed choice within one of the three forces or within the cross-cutting independence theme, and should expect the integrated toolkit (rates, QE, forward guidance, lender-of-last-resort, framework) rather than funds-rate-only policy to be…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 7 typed graph relation(s); for example, The Great Inflation Forged the Modern Inflation-Fighting Doctrine is marked elaboration because \"Develops the first force, the changing inflation-employment relationship, across three eras.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M10",
+      "name": "The Great Inflation Forged the Modern Inflation-Fighting Doctrine",
+      "path": "threads/The Great Inflation Forged the Modern Inflation-Fighting Doctrine.md",
+      "note_sha256": "b6622b2a492efe18460e99c3c2c4020717bcae15abacce81c0421097fea94f77",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did the inflation-employment relationship change across the three postwar eras, and what did each shift teach the Fed about the Phillips curve and policy strategy?\" with the scoped claim: The relationship between inflation and employment has changed across three eras, the Great Inflation, the Great Moderation, and the too-low-inflation era, and each shift forced a rethinking of the Phillips curve and of policy strategy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Three eras of inflation behavior\", mechanism \"The Great Inflation modernized the Phillips curve\", mechanism \"The Great Moderation flattened the trade-off\", inference \"After 2000 the sign of the concern reversed\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 006 (Chapter 1: The Great Inflation), unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 010 (Chapter 4: New Century, New Challenges) and grounds them with \"The modernized Phillips curve as the spine\": The book summarizes the modernized Phillips curve as three assertions: demand-driven expansion ultimately raises inflation; supply shocks are stagflationary; and, holding unemployment and supply shocks constant, increases in expected inflation raise actual…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The Phillips curve relationship is unstable and its parameters, including the natural rate u*, are poorly measured in real time, so each era's policy lessons had to be learned under uncertainty about the underlying structure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Each era left a durable doctrine: the Great Inflation taught that expectations must be actively anchored; the Great Moderation taught that anchored expectations flatten the trade-off and let the economy run hotter; and the too-low-inflation era taught that inflation can be too…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 5 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"This thread develops the first of the three forces named by the root.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M11",
+      "name": "Miscalibrated Unemployment Estimates and Politics Overheated the 1960s Economy",
+      "path": "threads/Miscalibrated Unemployment Estimates and Politics Overheated the 1960s Economy.md",
+      "note_sha256": "5b76bfd3c10dc2a144848fe1779e79554a980580d3e708e20caece0823652394",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What specific combination of mismeasurement and politics overheated the 1960s and 1970s economy, and what did it teach about inflation expectations?\" with the scoped claim: The Great Inflation taught the Fed that inflation expectations are self-confirming and must be actively anchored, and that passivity or stop-go easing in the face of political pressure makes the eventual disinflation costlier."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The 4 percent u* estimate was far too low\", mechanism \"Friedman-Phelps and expectations one-for-one\", evidence \"Burns's stop-go easing let expectations ratchet\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 006 (Chapter 1: The Great Inflation), unit 007 (Chapter 2: Burns and Volcker) and grounds them with \"Johnson's guns-and-butter pressure on Martin\": Johnson's simultaneous Vietnam War spending and Great Society programs, with no matching tax increase, overheated the economy, and when Martin finally won a discount-rate increase at the 4 percent unemployment threshold, Johnson dressed him down at his Texas…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Estimates of u* were too low in the 1960s and 1970s, and overconfidence in those estimates was itself a cause of the inflation; wage-price controls temporarily suppressed the signal and caused shortages rather than a cure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The lesson later chairs drew was that inflation expectations are self-confirming and must be actively anchored, and that passivity or stop-go easing under political pressure raises the ultimate cost of disinflation, the doctrine Volcker would put into practice."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, The Great Inflation Forged the Modern Inflation-Fighting Doctrine is marked prerequisite because \"This thread supplies the Great Inflation mechanism the parent doctrine summarizes.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M12",
+      "name": "Volcker Restored Credibility at High Cost",
+      "path": "threads/Volcker Restored Credibility at High Cost.md",
+      "note_sha256": "719d24ce920a2cdc6a461f809757b5e1e43224c7130d3c69907d85abcdbd4fc3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did Volcker restore the Fed's anti-inflation credibility, what did it cost, and what durable benefits did the credibility bonus deliver?\" with the scoped claim: Volcker's monetarist operating change and subsequent persistence restored the Fed's anti-inflation credibility at a high cost in jobs and financial stress, and that credibility underpinned the Great Moderation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The October 6, 1979 Saturday meeting\", mechanism \"Persistence through 10.8 percent unemployment\", implication \"Credibility underpinned two decades of stability\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 007 (Chapter 2: Burns and Volcker) and grounds them with \"The Latin American debt crisis and Continental Illinois\": Volcker's tight money had destructive side effects including the Latin American debt crisis (Mexico ran out of reserves in August 1982), the near-failure of Continental Illinois in 1984, and the S&L collapse, evidence that the credibility bonus was won at…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The credibility bonus was partial: disinflation still required a deep 1981-82 recession and long-term rates stayed elevated for years (mortgage rates above 10 percent into 1987), because investors remained skeptical the conquest was permanent."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Volcker's conquest of inflation restored the Fed's anti-inflation credibility and made both the Great Moderation and the post-1990s scope to ease without un-anchoring expectations possible; the broader lesson is that credibility is earned through deeds, not words."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, The Great Inflation Forged the Modern Inflation-Fighting Doctrine is marked prerequisite because \"Volcker's credibility restoration is the resolution of the Great Inflation era.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M13",
+      "name": "The Greenspan Era Revealed a Flatter Phillips Curve",
+      "path": "threads/The Greenspan Era Revealed a Flatter Phillips Curve.md",
+      "note_sha256": "90fabc7f327185c48db71414c78903a3959f5b5ac15e9a2683886154656b787b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why did inflation stay low in the late-1990s boom even as unemployment fell well below estimated u*, and what does that tell us about the Phillips curve?\" with the scoped claim: The Greenspan era showed that, once expectations were anchored and productivity accelerated, the economy could sustain much lower unemployment than earlier estimates of u* allowed without generating inflation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The 1994-96 soft landing\", mechanism \"Greenspan's productivity-based hold in 1996\", evidence \"The falling natural rate\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 015 (Chapter 8: Liftoff) and grounds them with \"Yellen's liftoff dilemma under continued flattening\": The liftoff chapter shows Yellen's FOMC grappling with the same flattening a decade later, justifying slow rate increases despite falling unemployment by repeatedly revising down estimates of both u* and R*, the operational legacy of the Greenspan-era…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Greenspan's worker-insecurity hypothesis did not hold up (subsequent studies found workers felt more secure, not less), and his productivity insight delayed tightening by only about six months; the broader inflation regime was changing for multiple reasons including anchored…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The Greenspan era established that, once expectations are anchored and productivity accelerates, the unemployment-inflation trade-off is far weaker than the original Phillips curve implied, a qualification later FOMCs would operationalize as slow liftoff and, eventually, the…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Great Inflation Forged the Modern Inflation-Fighting Doctrine is marked qualification because \"Qualifies the inflation-unemployment trade-off by showing the curve had flattened under anchored expectations.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M14",
+      "name": "After 2000 the Fed Learned That Inflation Can Be Too Low",
+      "path": "threads/After 2000 the Fed Learned That Inflation Can Be Too Low.md",
+      "note_sha256": "2b014b3bf374eb07a998f11316c1336a8bc4d922e2c1cf33bdf14a211a9d7841",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did the 2003 deflation scare teach the Fed that inflation can be too low, and what new tools and strategic turn did it produce?\" with the scoped claim: After 2000 the Fed learned that inflation can be too low as well as too high, and the resulting deflation scare produced the first systematic forward guidance and a strategic turn toward avoiding the Japan trap."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The 2001 recession and jobless recovery\", mechanism \"The May and August 2003 statement language\", implication \"A reframed dual mandate and framework review\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 010 (Chapter 4: New Century, New Challenges) and grounds them with \"Core PCE at 1 percent with deflation tail risk\": By mid-2003 core PCE inflation was running at about 1 percent and the Board staff projected it to fall further, with a one-in-four chance of outright deflation according to staff models, the disorienting situation for policymakers whose formative years had…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The 2003 deflation scare was a near-miss; outright deflation did not arrive in the United States as it had in Japan, and the 'considerable period' language was replaced by 'patient' guidance in January 2004 as the recovery firmed."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The recognition that inflation can be too low reframed the dual mandate, produced the first systematic forward guidance, and set in motion the two-decade framework review that culminated in the 2020 average-inflation-targeting strategy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Establishes the third era of the first driving force.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M15",
+      "name": "The 2020 Framework Made Up for Past Inflation Undershoots",
+      "path": "threads/The 2020 Framework Made Up for Past Inflation Undershoots.md",
+      "note_sha256": "179151798b3ff16f1d0359fc2fe84c1011e6625e32f419ef3cbb2a895a27ec6e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How does flexible average inflation targeting make up for past undershoots, and what trade-off does it create when supply shocks hit?\" with the scoped claim: The Powell Fed's August 2020 flexible average inflation targeting framework deliberately accepted above-2-percent inflation to make up for past undershoots, replacing the pre-emptive Greenspan-era strategy with a make-up logic tuned to a lower-rate, too-low-inflation world."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Persistent undershoots risk un-anchoring below target\", mechanism \"Make-up strategy makes policy history-dependent\", implication \"Accompanied by prolonged-ease guidance\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 017 (Chapter 10: Pandemic), unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks) and grounds them with \"The framework review began before the pandemic\": The framework had begun before the pandemic through a multi-year review of the too-low-inflation problem and was not solely a crisis response, evidence the make-up strategy was the considered answer to a decade of below-target inflation rather than a…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Average inflation targeting helps with undershoots but complicates the response to supply-shock inflation, as the 2021 episode of shortages and bottlenecks showed when the make-up commitment implied tolerating above-target inflation even from an adverse supply shock rather than…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The 2020 framework is the operational expression of the too-low-inflation recognition: a make-up strategy that strengthens the credibility of the 2 percent target by promising to offset past misses, accompanied by prolonged-ease forward guidance, while exposing the Fed to a…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, After 2000 the Fed Learned That Inflation Can Be Too Low is marked prerequisite because \"Carries the too-low-inflation concern to its framework conclusion.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M20",
+      "name": "A Falling Neutral Rate Limited the Fed's Room to Cut",
+      "path": "threads/A Falling Neutral Rate Limited the Fed's Room to Cut.md",
+      "note_sha256": "c6c0ee178bc4aba8281ce6841b19e2bc1e6b760720716d05c1746643524afdb8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why does the four-decade decline in the neutral rate of interest threaten the Fed's ability to fight recessions, and how does it interact with the lower bound?\" with the scoped claim: The four-decade decline in the neutral rate of interest (R*) has shrunk the Fed's room to cut rates in recessions, making the effective lower bound a binding and recurring constraint on monetary policy."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The four-decade decline in Treasury yields\", mechanism \"A low R* shrinks the room to cut\", inference \"The Japan-trap vicious circle\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 010 (Chapter 4: New Century, New Challenges), unit 015 (Chapter 8: Liftoff) and grounds them with \"Yellen's and Powell's revised R* estimates\": Yellen's FOMC repeatedly revised down its estimate of R* as unemployment fell without inflation, and Powell's August 2018 Jackson Hole speech made the 'navigating by the stars' humility about R* and u* explicit, the operational reality of a falling and…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: R* is unobservable and its estimates are revised substantially over time, as Yellen's and Powell's FOMCs discovered; the Laubach-Williams methodology puts the real neutral rate at less than 0.5 percent today, down from more than 3.5 percent in 1985, but with wide uncertainty."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: A low and falling R* makes the effective lower bound a binding and recurring constraint, forcing the Fed to build the unconventional toolkit of QE and forward guidance and to seek monetary-fiscal cooperation in severe downturns."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 4 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Develops the second of the three forces named by the root.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M21",
+      "name": "Secular Stagnation and a Global Savings Glut Depressed Neutral Rates",
+      "path": "threads/Secular Stagnation and a Global Savings Glut Depressed Neutral Rates.md",
+      "note_sha256": "824925195b3e76677fc1b012d5194d28347da4198b562407ec804043e4e6b621",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What complementary forces explain the four-decade decline in the neutral rate, and why do they persist?\" with the scoped claim: The decline in R* is best explained by the complementary forces of secular stagnation (weak desired investment relative to saving) and a global savings glut (excess worldwide saving relative to investment opportunities), both rooted in demographics, slow growth, and the demand…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Lower inflation explains part of the decline via Fisher\", mechanism \"Secular stagnation: weak investment demand\", mechanism \"Global savings glut: excess worldwide saving\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 010 (Chapter 4: New Century, New Challenges) and grounds them with \"Fiscal deficits have already kept R* higher than otherwise\": Summers with Rachel concluded that without sustained fiscal deficits real neutral interest rates would have been even lower, probably quite negative, evidence the observed low R* understates the underlying imbalance because fiscal deficits have partly offset…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The exact split between the demand-side (secular stagnation) and supply-side (savings glut) explanations, and the role of safe-asset scarcity and inequality, remains debated, though the fact of a significant decline in R* is beyond dispute."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Because both forces are rooted in demographics, slow growth, and the demand for safe assets, they likely will persist, making the low-R* and lower-bound problems structural rather than temporary and the unconventional toolkit a permanent need."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, A Falling Neutral Rate Limited the Fed's Room to Cut is marked prerequisite because \"Explains the causes of the R* decline the parent describes.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M22",
+      "name": "The Lower Bound Forced the Fed to Build New Tools",
+      "path": "threads/The Lower Bound Forced the Fed to Build New Tools.md",
+      "note_sha256": "37473d9d1a4929740af6e5f2ef1af0c8bdd398729ee7f94aaaed309bdf0600d9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What two principal new tools did the Fed build in response to the lower bound, and how did they gain acceptance?\" with the scoped claim: Confronted with the effective lower bound, the Fed built two new principal tools, large-scale asset purchases and forward guidance, that became permanent additions to the monetary policy toolkit."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"From funds-rate-only to the new toolkit\", mechanism \"Large-scale purchases brought under FOMC control\", evidence \"Acceptance by the pandemic\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance) and grounds them with \"QE introduced as a last-ditch measure in 2008\": QE was introduced during the global financial crisis as a last-ditch measure under great uncertainty about both its effectiveness and its possible costs, and it faced intense political criticism before proving useful without dire side effects and gaining…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The tools were introduced experimentally under great uncertainty and faced intense political criticism before gaining acceptance; early caution and learning curves limited the benefits in 2009-2010, and lessons learned made the pandemic response faster and more forceful."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: QE and forward guidance are now permanent additions to the monetary policy toolkit in the United States and an increasing number of other economies, the institutional legacy of the lower-bound constraint."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 5 typed graph relation(s); for example, A Falling Neutral Rate Limited the Fed's Room to Cut is marked prerequisite because \"The lower bound is the constraint that motivated the new toolkit.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M23",
+      "name": "Quantitative Easing Works Through the Supply of Long-Term Securities",
+      "path": "threads/Quantitative Easing Works Through the Supply of Long-Term Securities.md",
+      "note_sha256": "f972e9f81066ac1fe4f1e162a31f91f092dff47fac2402e7c6558f27c9d16bc9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Through what two channels does QE ease financial conditions, and why is it not the same as government spending or money-printing?\" with the scoped claim: Quantitative easing works in practice mainly by reducing the net supply of longer-term securities held by the public (the portfolio-balance channel), reinforced by signaling that policy will stay easy, rather than by expanding bank reserves per se."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Investors have preferred habitats by maturity\", mechanism \"Portfolio-balance removes duration from the market\", mechanism \"The signaling channel\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance) and grounds them with \"QE1 event studies show large yield responses\": A staff memo over five key QE1 announcement dates found a full percentage point decline in ten-year Treasury yields and more than a point in MBS yields, with spillovers into corporate bonds and stocks, evidence the portfolio-balance channel operates at…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: QE is a swap of one asset (reserves) for another (longer-term securities), not government spending and not money-printing; conflating QE with either is a common analytical error the book repeatedly corrects, and the Japanese reserves-focused version that relied on a flawed…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Because QE works through portfolio balance and signaling rather than through bank reserves per se, it can reduce longer-term yields even with short-term rates at the lower bound, easing financial conditions through the same channels as ordinary rate cuts and making it a…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Lower Bound Forced the Fed to Build New Tools is marked prerequisite because \"Dissects the QE mechanism that is one of the two principal tools.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M24",
+      "name": "Forward Guidance Extends Easing by Shaping Rate Expectations",
+      "path": "threads/Forward Guidance Extends Easing by Shaping Rate Expectations.md",
+      "note_sha256": "48e84c10b3e5a5c4de60194b5eaaf12d8a820a4ec1204cef496c8b31031e946e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How does forward guidance extend easing at the lower bound, and how did its forms evolve over time?\" with the scoped claim: Forward guidance extends easing at the lower bound by shaping market expectations of the future path of short rates, and it evolved from vague qualitative hints through time-contingent dates to state-contingent thresholds as the FOMC learned to use communication itself as a…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Longer-term rates depend on expected future short rates\", evidence \"The 2003 'considerable period'\", mechanism \"Evolution to state-contingent thresholds\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 010 (Chapter 4: New Century, New Challenges), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 015 (Chapter 8: Liftoff) and grounds them with \"Yellen Fed drops the 6.5 percent unemployment threshold for 'considerable time'\": Chapter 8 recounts the Yellen Fed replacing the 6.5 percent unemployment threshold with guidance that rates would stay near zero 'for a considerable time after the asset purchase program ends', the state-contingent evolution of forward guidance this thread…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Time-contingent guidance is simple and direct but inflexible; state-contingent guidance is conceptually superior because it ties commitment to economic conditions but harder to communicate. Woodford argued vague 'extended period' language could be read as mere pessimism rather…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Forward guidance lets the FOMC extend easing at the lower bound without additional rate cuts, and its evolution from qualitative hints to state-contingent thresholds has made communication itself a first-order policy tool, not merely an explanation of actions."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, The Lower Bound Forced the Fed to Build New Tools is marked prerequisite because \"Dissects the forward-guidance mechanism that is one of the two principal tools.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M25",
+      "name": "The New Tools Help But Cannot Fully Replace Rate Cuts",
+      "path": "threads/The New Tools Help But Cannot Fully Replace Rate Cuts.md",
+      "note_sha256": "94a7dacfabd2b9e48fdeab455c8db01bf1920bdcec4dc87a3a637d99045039f5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Do QE and forward guidance fully compensate for the loss of rate-cutting room at the lower bound, and what does the cross-country evidence show?\" with the scoped claim: QE and forward guidance meaningfully improve employment and inflation outcomes at the lower bound, but they do not fully compensate for the loss of rate-cutting room, so deep downturns will require additional tools and monetary-fiscal cooperation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses evidence \"FRB/US and historical assessments\", evidence \"Cross-country evidence favors proactive use\", inference \"Insufficiency motivates a broader search\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance), unit 020 (Chapter 12: Is the Fed's Toolkit Enough?), unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks) and grounds them with \"The pandemic as a faster, more forceful deployment\": The faster and more forceful 2020 deployment of the same toolkit reflected lessons learned from the cautious 2008-2010 start, and the stronger 2020 recovery is partial evidence that the tools work better when applied promptly and at scale."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Disentangling monetary policy from fiscal and virus-driven effects in 2020-21 is difficult, so the stronger pandemic recovery is consistent with but does not by itself prove the sufficiency of the new toolkit."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Because the new tools help but do not fully replace rate cuts, deep downturns will require the additional tools and frameworks of M26 and the monetary-fiscal cooperation of M60, making the lower bound a recurring strategic problem rather than a solved one."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, The Lower Bound Forced the Fed to Build New Tools is marked qualification because \"Qualifies the toolkit's aggregate effectiveness and sufficiency.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M26",
+      "name": "Additional Tools and Frameworks Could Yet Expand Policy Space",
+      "path": "threads/Additional Tools and Frameworks Could Yet Expand Policy Space.md",
+      "note_sha256": "958964a48f775590c65b27e91d01c8fdd779c5304bc40be3e9e357aff88cdfa3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What additional tools and alternative frameworks could expand monetary policy space, and what constraints does each face?\" with the scoped claim: Beyond QE and forward guidance, a menu of additional tools (broader-asset QE, funding-for-lending, negative rates, yield curve control) and alternative frameworks (price-level targeting, average inflation targeting, nominal GDP targeting) could expand policy space, though each…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses evidence \"Foreign central banks have used the additional tools\", mechanism \"Make-up frameworks strengthen forward guidance\", objection \"Each option faces constraints\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks) and grounds them with \"The Fed has kept broader purchases temporary and emergency-only\": Broader-asset QE raises credit-allocation and Fed-independence concerns, so the Fed has kept such purchases temporary and emergency-only, as in the 2020 corporate and municipal facilities, rather than making them a routine tool, illustrating the political…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Average inflation targeting helps with undershoots but complicates the response to supply-shock inflation, as the 2021 episode showed; the menu is not a list of costless upgrades but a set of constrained trade-offs."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The additional tools and make-up frameworks could expand policy space at the lower bound, but each must be weighed against legal, political, and financial-stability constraints, so the menu is best understood as a set of conditional options rather than a queue of automatic next…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Lower Bound Forced the Fed to Build New Tools is marked elaboration because \"Extends the toolkit beyond the two principal tools.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M30",
+      "name": "Financial Instability Became a Recurring Threat to the Real Economy",
+      "path": "threads/Financial Instability Became a Recurring Threat to the Real Economy.md",
+      "note_sha256": "f68a3e5ac0397eea10b994502309567147b85831aa3732a2766cfc37f091e58b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why did financial instability become a recurring and increasingly damaging threat to the real economy in the 21st century?\" with the scoped claim: Financial instability became a recurring and increasingly damaging threat to the real economy in the 21st century, making the preservation of financial stability a de facto third element of the Fed's mandate."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Recessions now come from financial disruptions\", mechanism \"Finance grew and globalized\", inference \"A low R* compounds the problem\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 011 (Chapter 5: The Global Financial Crisis), unit 017 (Chapter 10: Pandemic), unit 022 (Chapter 14: Monetary Policy and Financial Stability) and grounds them with \"The 2008 and 2020 crises both originated in finance\": Both the 2008 global financial crisis and the March 2020 dash for cash originated in financial disruptions rather than in anti-inflation tightening, and both required massive central-bank intervention, evidence that financial instability is now the dominant…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: A certain amount of idiosyncratic asset-price volatility is normal and consistent with a healthy economy; only systemic instability that threatens the functioning of the financial system as a whole is a policy concern."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Many policymakers now see maintaining financial stability as the de facto third element of the mandate because, without it, there is little hope of sustainably achieving maximum employment and price stability, a reframing that elevates macroprudential regulation and the…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 6 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Develops the third of the three forces named by the root.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "name": "Recessions Since 1990 Increasingly Came from Financial Disruptions",
+      "path": "threads/Recessions Since 1990 Increasingly Came from Financial Disruptions.md",
+      "note_sha256": "f06cab00c6324c54faff7fb6e20daf6f0413f34827c8dc6a7bb4c9db9e8ee5a8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How has the proximate cause of U.S. recessions shifted since 1990, and why?\" with the scoped claim: Since 1990, with inflation well controlled, financial disruptions rather than anti-inflation tightening have been the dominant proximate cause of U.S. recessions."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Pre-1990 recessions followed anti-inflation tightening\", evidence \"Post-1990 recessions originate in finance\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 008 (Chapter 3: Greenspan and the Nineties Boom) and grounds them with \"The 1990-91 recession as a transitional case\": The moderate 1990-91 recession was a transitional case involving both monetary restraint and a commercial-real-estate credit crunch, illustrating the shift from anti-inflation-driven to finance-driven recessions rather than a clean break."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The 1990-91 recession was a transitional case involving both monetary restraint and a commercial-real-estate credit crunch, so the regime shift is a change in the dominant pattern rather than an absolute one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The shift in recession sources means the Fed's crisis-fighting role now centers on financial stability and lender-of-last-resort capacity rather than on the pre-emptive anti-inflation tightening that defined the Greenspan-era doctrine."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, Financial Instability Became a Recurring Threat to the Real Economy is marked prerequisite because \"Establishes the empirical recession-source shift the parent summarizes.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M32",
+      "name": "The 2008 Crisis Was a Shadow-Banking Panic, Not Just Bad Mortgages",
+      "path": "threads/The 2008 Crisis Was a Shadow-Banking Panic, Not Just Bad Mortgages.md",
+      "note_sha256": "6baf69b3930b7cc9b74659ad29abf442db5cf32231c4ee8ff758734f48785d9a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why did a relatively small quantity of bad mortgages trigger a global financial panic, and what does that tell us about the structure of modern finance?\" with the scoped claim: The 2008 crisis was a classic financial panic amplified by the shadow-banking system's reliance on short-term wholesale funding and by opaque securitization, not merely a collection of bad mortgages."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Shadow banks perform bank functions without insured deposits\", mechanism \"Securitization made the loss opaque and systemic\", mechanism \"Wholesale funding runs via larger haircuts\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 011 (Chapter 5: The Global Financial Crisis) and grounds them with \"The BNP Paribas redemption freeze of August 2007\": The August 2007 BNP Paribas announcement that it had stopped investor redemptions from three funds because it could no longer value their subprime-backed securities was the wake-up call that set off a wave of panicky selling, the moment the small subprime…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Pre-crisis bank capital looked adequate under then-current regulatory standards, a false comfort that masked the build-up of off-balance-sheet and wholesale-funding risk; the panic was not a failure of pricing mathematics but of run-prone funding structure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Because the 2008 crisis was a panic in the shadow-banking system rather than a collection of bad mortgages, the response had to reach beyond banks to dealers, money funds, and wholesale funding markets, expanding the lender-of-last-resort role far beyond Bagehot."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, Financial Instability Became a Recurring Threat to the Real Economy is marked prerequisite because \"Supplies the specific 2008 panic mechanism the parent summarizes.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M33",
+      "name": "The Lender and Buyer of Last Resort Grew Far Beyond Bagehot",
+      "path": "threads/The Lender and Buyer of Last Resort Grew Far Beyond Bagehot.md",
+      "note_sha256": "2044ee58ae36d194a198d983d38ea1cd357416662e2deeb1466c497e6b301e67",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did the Fed's lender-of-last-resort role expand across the 21st-century crises, and what new legitimacy and moral-hazard concerns did the expansion raise?\" with the scoped claim: The Fed's lender-of-last-resort role expanded far beyond Bagehot's dictum during the 21st-century crises, reaching from banks to dealers, money funds, and whole securities markets, and at times becoming a buyer of last resort."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses evidence \"The 1987 and 1990s templates extended LOLR beyond banks\", mechanism \"13(3) lending to nonbanks in 2008\", evidence \"Buyer of last resort in 2020\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 017 (Chapter 10: Pandemic), unit 022 (Chapter 14: Monetary Policy and Financial Stability) and grounds them with \"The swap lines as dollar lender of last resort to the world\": Through currency swap lines with foreign central banks the Fed effectively served as dollar lender of last resort to the world in both 2008 and 2020, with foreign central banks drawing more than $400 billion by end of April 2020, the global extension of the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The expansion raised recurring moral-hazard and legitimacy concerns and was often ad hoc, lacking a clear legal framework for resolving systemically critical nonbank firms; Powell emphasized during the pandemic that the corporate and municipal facilities were temporary and…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The expanded lender-of-last-resort role is now a permanent feature of the Fed's crisis toolkit, validated by the 2020 pandemic test, but its ad hoc character and its reach into credit allocation pose ongoing legitimacy and independence questions that the macroprudential-first…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 4 typed graph relation(s); for example, Financial Instability Became a Recurring Threat to the Real Economy is marked prerequisite because \"Develops the institutional response side of the third force.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M34",
+      "name": "Credit Booms Tied to Real Estate Are the Dangerous Financial Risk",
+      "path": "threads/Credit Booms Tied to Real Estate Are the Dangerous Financial Risk.md",
+      "note_sha256": "a1f625d9f86b76985a79142b9918c94c20d458abec5ce0c197d583100235ffed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why are credit booms tied to real estate more dangerous to the macroeconomy than stock-market bubbles of similar size?\" with the scoped claim: Among financial risks, credit booms tied to real estate are far more dangerous to the macroeconomy than stock-market bubbles, because they combine leverage, banking-system exposure, and broad household wealth effects."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses evidence \"Mishkin-White: stock crashes without credit breakdown are limited\", evidence \"Jordà-Schularick-Taylor: credit-and-real-estate booms precede crises\", mechanism \"Housing is levered and central to bank balance sheets\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 022 (Chapter 14: Monetary Policy and Financial Stability) and grounds them with \"1929 and 2008 were damaging only with credit-market breakdown\": Both the 1929 crash and the 2008-09 stock decline were economically devastating only because each was accompanied by broad-based stress in banking and credit markets, not because of the stock crash itself, confirming that credit-and-real-estate breakdown is…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Stock crashes cause limited macro damage unless accompanied by a broader breakdown in credit markets, as in 1929 and 2008; the danger is the combination of a crash with credit-and-real-estate stress, not the crash alone."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Because credit-and-real-estate booms are far more dangerous than stock bubbles, the preventive response should focus on leverage and lending standards in real estate and banking rather than on trying to deflate equity bubbles with monetary policy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, Financial Instability Became a Recurring Threat to the Real Economy is marked qualification because \"Ranks which kinds of financial risk are most dangerous.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M35",
+      "name": "Regulation, Not Rates, Should Be the First Line Against Financial Risk",
+      "path": "threads/Regulation, Not Rates, Should Be the First Line Against Financial Risk.md",
+      "note_sha256": "36db0f12ca88b29d79abc56499b0c3812ad71c8ed1d072fb78b07eb2201c34ba",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why should macroprudential regulation, rather than monetary policy, be the first line of defense against financial instability, and when might rate 'leaning' still be justified?\" with the scoped claim: Macroprudential regulation and supervision should be the first line of defense against financial instability, with monetary policy used to lean against risks only when those tools prove insufficient and the systemic costs of inaction are high."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"Regulation targets risks more precisely than rate hikes\", evidence \"Post-2008 reforms expanded the toolkit\", objection \"Leaning requires a high bar that is usually not met\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 022 (Chapter 14: Monetary Policy and Financial Stability) and grounds them with \"The clean-versus-lean debate favors cleaning up\": The clean-versus-lean debate generally favors cleaning up after a bust with regulation and lender-of-last-resort capacity rather than raising rates to deflate bubbles in real time, because the latter is hard to time and costly to the dual mandate."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Regulatory reach is incomplete because much risk migrates outside the regulated perimeter, so monetary policy cannot be ruled out entirely; the regulation-first doctrine is a default ordering, not an absolute prohibition on rate leaning."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Macroprudential regulation should be the first line of defense against financial instability, with rate leaning reserved for cases where regulation proves insufficient and the systemic costs of inaction are high, an ordering that protects both stability and the dual mandate."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, Credit Booms Tied to Real Estate Are the Dangerous Financial Risk is marked prerequisite because \"The comparative-risk ranking motivates the regulatory-prescription response.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M36",
+      "name": "The 2020 Pandemic Stress-Tested and Validated the Crisis Toolkit",
+      "path": "threads/The 2020 Pandemic Stress-Tested and Validated the Crisis Toolkit.md",
+      "note_sha256": "e8f3211b6ca0755cd5dfcbec30668d7f8efd91240ff44392d1cd22c7cca658f2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did the 2020 pandemic test the Fed's crisis toolkit, and what did the validation show about institutional learning since 2008?\" with the scoped claim: The 2020 pandemic stress-tested the Fed's crisis toolkit and validated it: the swift recombination of rate cuts, large-scale purchases, 13(3) facilities, swap lines, and framework change arrested the panic and supported a faster-than-expected recovery."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses premise \"The dash for cash broke the Treasury market itself\", evidence \"Interest-sensitive sectors led the recovery\", mechanism \"The framework and guidance kept conditions accommodative\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 017 (Chapter 10: Pandemic), unit 020 (Chapter 12: Is the Fed's Toolkit Enough?) and grounds them with \"Programs did not need to be designed from scratch\": The 2020 response compressed rate cuts, purchases, 13(3) facilities, swap lines, and framework change into weeks rather than the years the 2008 response took, because the programs did not need to be designed from scratch and could be implemented immediately,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The recovery was also driven by large fiscal action (the CARES Act and later packages) and by virus-and-reopening dynamics, so isolating the monetary contribution is difficult, though the interest-sensitive sector pattern is a discernible mark of easing."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The pandemic validated the Fed's crisis toolkit and demonstrated that institutional learning since 2008 had made the response faster and more forceful, supporting the case that the unconventional toolkit is a permanent and effective addition to monetary policy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, Financial Instability Became a Recurring Threat to the Real Economy is marked prerequisite because \"Validates the toolkit in the pandemic test bed of the third force.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M40",
+      "name": "The Fed's Political Independence Is Earned, Not Guaranteed",
+      "path": "threads/The Fed's Political Independence Is Earned, Not Guaranteed.md",
+      "note_sha256": "8be606f8458cae6f97b40df57fd8d6602b9d2dc6ea5c7dc2d53f8e505d097add",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What is the modern case for Fed independence, what protects it in practice, and what are the 21st-century risks to it?\" with the scoped claim: The Fed's policy independence is justified by technical specialization and long-horizon credibility as much as by the post-Great-Inflation anti-inflation rationale, but it is a practical convention protected by statute, sustained presidential restraint, and institutional…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "All three argument moves contain near-duplicate restatements, so this major thread repeats its evidence instead of presenting a clean premise-mechanism-evidence reconstruction. The underlying moves are premise \"Structural protections insulate the Fed\", mechanism \"Technical specialization and time-sensitive response\", evidence \"Independence survived post-2008 backlash and Trump's assault\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 016 (Chapter 9: Powell and Trump), unit 023 (Chapter 15: Independence and Role in Society), unit 004 (Introduction) and grounds them with \"The 21st-century risks are greater than in some time\": The financial crisis damaged the Fed's reputation on both left (perceived Wall Street favoritism) and right (perceived risky experimental policy), and the rise of populism with its conspiracy theories and distrust of elites poses a particular threat to…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Congress can restructure the Fed at any time, the United States has no statute that explicitly guarantees independence, and the post-Nixon presidential restraint norm was broken by Trump but reasserted by Biden's reappointment of Powell; independence is a practical convention,…"
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Independence remains justified by technical specialization and long-horizon credibility and has proved more robust than its fragility might suggest, but defending it requires the transparency and public outreach that the legitimacy thread of M70 makes explicit."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 5 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Develops the cross-cutting independence theme that mediates all three forces.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M41",
+      "name": "Political Pressure Bent the 1960s and 1970s Fed Toward Inflation",
+      "path": "threads/Political Pressure Bent the 1960s and 1970s Fed Toward Inflation.md",
+      "note_sha256": "f27bd10533cbb7368af3218c677bade99c8aa997cd203f9d9f70e86f13965d2d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did political pressure and flawed doctrine combine to bend the 1960s and 1970s Fed toward inflation, and why is it the canonical case for independence?\" with the scoped claim: Political pressure from the White House and Congress, combined with flawed doctrines about the cost-push nature of inflation, bent the 1960s and 1970s Fed toward accommodating inflation, the canonical case for independence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The Johnson-pressure and Burns-concession moves each repeat their central claim in nearly identical wording, weakening the supporting thread's reasoning flow. The underlying moves are evidence \"Johnson's guns-and-butter pressure on Martin\", mechanism \"Nixon's arm-twisting of Burns\", evidence \"Burns's 'Anguish of Central Banking' concession\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 006 (Chapter 1: The Great Inflation), unit 007 (Chapter 2: Burns and Volcker) and grounds them with \"The 1977 dual mandate and 1978 Humphrey-Hawkins Act\": The 1977 dual mandate and the 1978 Humphrey-Hawkins Act signaled congressional intolerance for the unemployment cost of disinflation and set ambitious employment goals, confirming that Congress would not condone an approach to inflation control involving…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Burns's own cost-push doctrine would have inclined him toward passivity even without Nixon's pressure; politics and doctrine were entangled, and Burns's motivations during the Great Inflation were complex rather than purely political."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The 1960s and 1970s episode became the canonical case for independence: later chairs drew on Burns's 'Anguish of Central Banking' concession and on the demonstrated cost of political accommodation to argue that monetary policy must be insulated from short-term political pressure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Fed's Political Independence Is Earned, Not Guaranteed is marked prerequisite because \"Establishes the historical case for the independence the parent justifies.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M42",
+      "name": "Transparency Replaced Secrecy as the Basis for Fed Accountability",
+      "path": "threads/Transparency Replaced Secrecy as the Basis for Fed Accountability.md",
+      "note_sha256": "14aba9648bb289105c13362eb4ffd1a7ee844b26dfbfd94071d37f3bb64c2598",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did transparency replace secrecy at the Fed, and why did communication become both a policy tool and an accountability requirement?\" with the scoped claim: Transparency replaced secrecy as the basis for both policy effectiveness and democratic accountability at an independent central bank, and the FOMC's post-meeting statement, minutes, projections, inflation target, and press conferences became policy tools in themselves."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "Each of the three argument moves repeats its source-specific point in a second sentence, making the transparency chronology mechanically redundant. The underlying moves are evidence \"The February 1994 post-meeting statement\", evidence \"The transcript-release compromise and balance of risks\", mechanism \"The 2012 inflation target and the dot plot\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 013 (Chapter 7: QE3 and the Taper Tantrum), unit 016 (Chapter 9: Powell and Trump) and grounds them with \"Greenspan as transitional figure\": Greenspan was a transitional figure who valued flexibility and 'mumbling with great incoherence' while taking incremental steps toward disclosure, and his hand was sometimes forced by Congress (the Gonzalez transcript hearing) as much as by his own choice,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Transparency initiatives were sometimes driven by Congress (the Gonzalez transcript hearing) as much as by the Fed's own choice, and Greenspan resisted the explicit inflation target long after peer central banks had adopted one."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Transparency is now both a policy tool (because communication shapes expectations and therefore financial conditions) and an accountability requirement (because unelected officials making consequential decisions owe the public an explanation), the dual rationale that makes it…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, The Fed's Political Independence Is Earned, Not Guaranteed is marked prerequisite because \"Develops the communication-and-accountability mechanism supporting independence.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M43",
+      "name": "The Fed's Reach Is Extending into New Technologies and Social Questions",
+      "path": "threads/The Fed's Reach Is Extending into New Technologies and Social Questions.md",
+      "note_sha256": "09dc47e2da5a5f741ca6a30dee7ac51fc80e5b72e25bf0ba6b5db23df0b512ce",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How is the Fed's role extending into payments, digital currency, climate, and inequality, and what does each extension mean for its mandate and independence?\" with the scoped claim: The Fed's role is extending beyond traditional monetary policy into payments modernization, digital currency, and societal questions such as climate risk and inequality, raising new challenges for its mandate and its independence."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "All three moves repeat their examples in nearly equivalent language, so the thread lists technologies and social questions without a cleanly compressed mechanism. The underlying moves are mechanism \"FedNow and a possible digital dollar\", mechanism \"Big data, machine learning, and cyber risk\", objection \"Climate and inequality require careful handling\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 023 (Chapter 15: Independence and Role in Society) and grounds them with \"A digital dollar is fundamentally unlike bitcoin\": A central-bank digital currency is very different from bitcoin and other cryptocurrencies, which are not really money because they are not usable in ordinary transactions and have unstable values; even if a cryptocurrency displaced the dollar, monetary…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Engaging broad social questions could compromise independence if the Fed is seen as making political choices; the book argues for caution and congressional guidance, and notes the Fed's ability to ameliorate major social problems is constrained by its mandate and tools."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The Fed's reach into payments, digital currency, climate, and inequality extends its mandate-relevant role but raises new independence risks, so each extension should be undertaken with congressional guidance and care to preserve the technocratic nonpartisan posture on which…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 1 typed graph relation(s); for example, The Fed's Political Independence Is Earned, Not Guaranteed is marked elaboration because \"The forward-looking extension of the Fed's social role is the most recent independence challenge.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M50",
+      "name": "The Fed's Tools, Framework, and Communication Evolved as One System",
+      "path": "threads/The Fed's Tools, Framework, and Communication Evolved as One System.md",
+      "note_sha256": "0bd7fae093d8f6815d795c6ea1fd1d89a461bdf66631246278e2623ed96629c1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did the Fed's tools, framework, and communication come to function as a single integrated system rather than separate instruments?\" with the scoped claim: The Fed's tools, framework, and communication evolved as a single integrated system, so that each crisis response recombined old and new instruments under one strategy rather than deploying them in isolation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The post-2008 coordination and 2020 deployment moves each contain duplicate restatements, weakening a major thread that should synthesize the toolkit as one system. The underlying moves are premise \"Greenspan's 1998 insurance cuts introduced risk management\", mechanism \"Post-2008 deliberate coordination of complements\", evidence \"The 2020 deployment within weeks\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 008 (Chapter 3: Greenspan and the Nineties Boom), unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 019 (Chapter 11: The Post-2008 Toolkit - QE and Forward Guidance) and grounds them with \"The 2008-2010 deployment was initially uncoordinated\": Integration was a learning process: the 2008-2010 deployment was cautious and initially uncoordinated before the tools were applied with more force, so the integrated strategy emerged from experience rather than being designed from the start."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Integration was a learning process; the 2008-2010 deployment was cautious and initially uncoordinated before the tools were applied with more force, so the integrated strategy emerged from experience rather than from design."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: The Fed's tools, framework, and communication now function as one integrated system, so future crisis responses should be expected to recombine rate cuts, purchases, facilities, guidance, and framework changes into a single strategy rather than deploying any one in isolation."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Explains the meta-level integration of the toolkit the root thesis describes.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M51",
+      "name": "Crisis Responses Recombined Old and New Tools Under One Strategy",
+      "path": "threads/Crisis Responses Recombined Old and New Tools Under One Strategy.md",
+      "note_sha256": "ead55a982870195fafd208cc140e84ef773c8e2f1a24ac4f194bd9b9b1cc5f9c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did each 21st-century crisis response recombine the toolkit, and what does the compression across crises reveal about institutional learning?\" with the scoped claim: Each 21st-century crisis response recombined lender-of-last-resort lending, large-scale purchases, forward guidance, and (in 2020) fiscal cooperation into a single, faster, more forceful package than the last."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The thread has only two evidence moves, the 2020 move is duplicated, and no distinct inference or mechanism explicitly derives institutional learning from the comparison. The underlying moves are evidence \"The 2008 response unfolded over two years\", evidence \"The 2020 response compressed into weeks\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 012 (Chapter 6: A New Monetary Regime - QE1 to QE2), unit 017 (Chapter 10: Pandemic) and grounds them with \"Programs did not need to be designed from scratch\": The compression reflected institutional learning: the legal and operational details of the 13(3) programs and the purchase facilities did not need to be developed from scratch and could be implemented immediately, the concrete reason the 2020 response was…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The 2008 response was improvised under great uncertainty, while the 2020 response was largely a reuse and expansion of proven programs, so the compression reflects learning about reusable institutional capacity rather than a change in the underlying economic logic."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Each successive crisis response has recombined the toolkit into a faster and more forceful package, evidence that the integrated strategy of M50 is now the operating reality and that future responses should be expected to be similarly compressed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Fed's Tools, Framework, and Communication Evolved as One System is marked prerequisite because \"Details the crisis-by-crisis recombination the parent integration thesis describes.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M52",
+      "name": "Data-Driven Humility Replaced Model Confidence About the Stars",
+      "path": "threads/Data-Driven Humility Replaced Model Confidence About the Stars.md",
+      "note_sha256": "ec587d5003306647edecdd7f1c2bc512db9be6d2e35a01bc465ecad244265f84",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did the post-Greenspan Fed replace model-based confidence about R* and u* with data-driven humility, and what does that humility imply for policy?\" with the scoped claim: Data-driven humility about unobservables like R* and u* replaced model-based confidence as the operating philosophy of the post-Greenspan Fed, rejecting the 1970s error of overconfidence in point estimates."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses evidence \"Yellen repeatedly revised down R* and u*\", mechanism \"Powell's 'navigating by the stars' Jackson Hole speech\", implication \"The 2020 framework review embraced robustness\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 015 (Chapter 8: Liftoff), unit 016 (Chapter 9: Powell and Trump) and grounds them with \"Greenspan's risk management as precursor\": Greenspan's data-driven risk management was a precursor to the post-Greenspan humility; Powell made the humility about the stars explicit rather than implicit, building on Greenspan's approach while drawing the opposite lesson from the 1970s overconfidence."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: The approach still produced errors, such as the December 2018 overtightening, so humility about the stars is not a guarantee of correct policy; it is a discipline that reduces the risk of the 1970s-style overconfidence but does not eliminate policy mistakes."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Data-driven humility about unobservable R* and u* is now the operating philosophy of the Fed, with practical implications for framework design: robust make-up strategies that do not require precise knowledge of the stars are preferred to pre-emptive policies that depend on…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Fed's Tools, Framework, and Communication Evolved as One System is marked prerequisite because \"Explains the operating philosophy behind the integration of tools and framework.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M60",
+      "name": "Fiscal Policy Is the Necessary Partner in Deep Downturns",
+      "path": "threads/Fiscal Policy Is the Necessary Partner in Deep Downturns.md",
+      "note_sha256": "aee1d496f2e417fb1b67058db074fc48a1da321440762f47f7d06ccd3e73d3d0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why is fiscal policy the necessary partner of monetary policy in deep downturns at the lower bound, and what advantages does it have over monetary policy?\" with the scoped claim: Because monetary policy alone cannot reliably offset deep downturns when the neutral rate is low, fiscal policy is the necessary partner, with the advantages of being powerful at the lower bound and able to target the sectors and households that most need help."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The targeting mechanism and cross-crisis evidence are each stated twice in near-identical form, weakening the major thread's monetary-fiscal reasoning chain. The underlying moves are premise \"Low R* and the lower bound raise fiscal multipliers\", mechanism \"Fiscal policy can target specific sectors and households\", evidence \"Both 2008-2009 and 2020 needed both\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 004 (Introduction), unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks), unit 023 (Chapter 15: Independence and Role in Society) and grounds them with \"The 2020 CARES Act as targeted fiscal partner\": The 2020 CARES Act's $2.2 trillion included payments to individuals, support for state and local governments and health-care systems, the Paycheck Protection Program for small businesses, and a $454 billion backstop for Fed 13(3) lending, exemplifying fiscal…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Fiscal policy is hampered by a cumbersome political process and can be turned to premature austerity, as in post-2010 Europe and the United States, so the partnership is necessary but not reliably timely."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Because monetary policy alone cannot reliably offset deep downturns when R* is low, fiscal policy is the necessary partner, with the practical implication that monetary-fiscal coordination (within independence constraints) should be expected and planned for in future severe…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Carries the second force to its fiscal-policy conclusion.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M61",
+      "name": "Monetary-Fiscal Cooperation Carries Independence and Inflation Risks",
+      "path": "threads/Monetary-Fiscal Cooperation Carries Independence and Inflation Risks.md",
+      "note_sha256": "12ea415696ce07dee2f83ac9fbf0171de8fe07ec27d4751e5fd1f4e160ef8b39",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"What risks does closer monetary-fiscal cooperation, including helicopter money and Modern Monetary Theory, create for the Fed and the economy?\" with the scoped claim: Closer monetary-fiscal cooperation, including helicopter money and Modern Monetary Theory's role reversal, carries serious risks to Fed independence, inflation control, and democratic accountability, and must be approached with care."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered argument uses objection \"Sustained monetary financing risks un-anchoring expectations\", objection \"Politicizing monetary policy undermines credibility\", evidence \"Even short-of-MMT cooperation required legal separation\"; together these source-specific moves reconstruct the claim rather than merely repeat its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 021 (Chapter 13: Making Policy More Powerful - New Tools and Frameworks), unit 023 (Chapter 15: Independence and Role in Society) and grounds them with \"Helicopter money and MMT as the extreme cases\": Helicopter money is the extreme case of monetary-fiscal cooperation and is hard to reverse because it creates outright money-financed transfers, and MMT's recommendation that monetary and fiscal policy reverse their standard roles lacks a credible…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Some monetary-fiscal cooperation, such as the 2020 CARES Act facilities, is both necessary and consistent with independence when structured with legal separation; the risks concern sustained cooperation or full role reversal, not all cooperation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Closer monetary-fiscal cooperation carries serious risks to Fed independence, inflation control, and democratic accountability, so it must be approached with care and structured with legal separation that preserves the central bank's ability to refuse future monetization."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, Fiscal Policy Is the Necessary Partner in Deep Downturns is marked qualification because \"Qualifies the partnership with the risks it creates.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M70",
+      "name": "The Central Bank's Legitimacy Depends on Explaining Itself",
+      "path": "threads/The Central Bank's Legitimacy Depends on Explaining Itself.md",
+      "note_sha256": "7a35bfb6a3c1bc621364b263b1e5ce3ffd1afa004f93c430b1870019434cabaa",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"Why does an independent central bank's democratic legitimacy depend on explaining itself in plain language to the public, not only to markets?\" with the scoped claim: An independent central bank's democratic legitimacy depends on explaining itself in plain language to the public, not only to markets, especially as its tools and reach have expanded."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The post-2008 backlash and Powell-outreach moves each duplicate their central point, weakening the major legitimacy thread's explanatory progression. The underlying moves are premise \"Unelected officials owe the public an account\", evidence \"The post-2008 backlash showed markets-only is insufficient\", mechanism \"Powell institutionalized public outreach\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 016 (Chapter 9: Powell and Trump), unit 023 (Chapter 15: Independence and Role in Society) and grounds them with \"Bernanke's post-crisis expansion of audience\": As chair, Bernanke's early motivation for transparency was to improve communication with markets, but in the post-crisis political maelstrom he realized transparency and public outreach could serve the broader goal of explaining and building support for the…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Plain-language communication is a complement to, not a substitute for, the Fed's technical analysis and transparency to markets; outreach does not eliminate the legitimacy risks of populism but is the deliberate strategy for managing them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: An independent central bank's democratic legitimacy depends on explaining itself in plain language to the public, not only to markets, so the post-2008 expansion of public outreach is now a permanent legitimacy requirement rather than an optional courtesy."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 3 typed graph relation(s); for example, Three Economic Developments Reshaped 21st Century Monetary Policy is marked prerequisite because \"Connects the independence theme to its democratic-legitimacy requirement.\""
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M71",
+      "name": "Plain Language and Public Outreach Defend Independence",
+      "path": "threads/Plain Language and Public Outreach Defend Independence.md",
+      "note_sha256": "d6fc93ec8d84f93f58c98fe486a29ea617ae5e3244b9c9376c36ee52de062352",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "The note answers \"How did plain language, frequent press conferences, and congressional and community outreach become the Fed's deliberate strategy for defending its independence?\" with the scoped claim: Plain language, press conferences after every meeting, and sustained congressional and community outreach became the Fed's deliberate strategy for defending its independence in a populist era."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "All three mechanism moves repeat themselves in paired sentences, so the supporting thread is source-specific but editorially incoherent and needlessly repetitive. The underlying moves are mechanism \"Press conferences after every meeting\", mechanism \"Wearing out the carpets of Capitol Hill\", mechanism \"The Reserve Banks' community roots\", so the function is present but needs a focused editorial repair."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The thread binds its moves to unit 016 (Chapter 9: Powell and Trump), unit 023 (Chapter 15: Independence and Role in Society) and grounds them with \"Populism as a particular threat\": Outreach is no guarantee: populism and conspiracy theories pose a particular threat to technocratic institutions, and the Fed's reputation was damaged on both left and right after 2008, so the outreach strategy is a deliberate defense rather than a certain…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The limits section states a material counterpressure rather than generic uncertainty: Outreach is no guarantee: populism and conspiracy theories pose a particular threat to technocratic institutions, and the Fed's reputation was damaged on both left and right after 2008, so the outreach strategy is necessary but not sufficient for defending independence."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "The note derives a specific policy or interpretive consequence: Plain language, frequent press conferences, congressional outreach, and community engagement are now the Fed's deliberate strategy for defending its independence, operationalizing the legitimacy thesis of M70 in a populist era in which technocratic institutions are under…"
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains 2 typed graph relation(s); for example, The Central Bank's Legitimacy Depends on Explaining Itself is marked prerequisite because \"Details the strategic practice that operationalizes the legitimacy thesis.\""
+        }
+      ]
+    }
+  ]
+}

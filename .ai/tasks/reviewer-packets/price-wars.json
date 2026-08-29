@@ -1,0 +1,2056 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "price-wars",
+  "generated_at": "2026-08-20T20:24:38Z",
+  "section_records_sha256": "c90b46c9c63a994d177f40f6eb161ec96be1f4a496c935434eb31023a6f66c10",
+  "score_summary": {
+    "concepts": {
+      "total": 16,
+      "score2": 14,
+      "below2": 2
+    },
+    "threads": {
+      "total": 33,
+      "score2": 22,
+      "below2": 11
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "entitlement",
+      "path": "concepts/Entitlement.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Three examples are assigned to Sen's technical entitlement decoder even though the source uses them for elite escape, conservative austerity, and financiers' demand for social stability: the Masters' bunkers, Sunak's 'sacred duty', and keeping the hunger games out of 90210. The source metadata also declares unit 007, a Part I divider, while omitting unit 016, where Sen and Marta are actually discussed.",
+      "suggested_repair": "Keep the unit-016 record-harvest and Marta anchors, remove or reassign the three colloquial 'entitlement' examples, and change the canonical source-unit coverage from 7 to 16 before regenerating the note."
+    },
+    {
+      "kind": "thread",
+      "id": "PW12",
+      "path": "threads/The Feed and Populists Turn Refugees into Invasions.md",
+      "dimension": "claim",
+      "score": 0,
+      "concern": "The question calls the migration surge 'a few thousand refugees', but unit 008 says over a million migrants came to Europe and separately identifies 6,000 people in Moria's overflow camp. The scale in the decoder is contradicted by its source.",
+      "suggested_repair": "Replace 'a few thousand' with the source's Europe-wide scale and frame the claim around how a real million-person crisis was selectively imaged and narratively amplified into an undifferentiated invasion."
+    },
+    {
+      "kind": "thread",
+      "id": "PW00",
+      "path": "threads/Price Wars Drive the Decade's Chaos.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The four moves explain price coordination, financialization, feedback, and the 'price wars' label, but a root decoder must reconstruct the whole book. It does not explain the major boom, bust, climate, Western monetary-rule, or extraction branches that carry most of the later argument.",
+      "suggested_repair": "Add ordered moves that compress the distinct high-price, low-price, climate-market, monetary-dominance, and rational-extraction mechanisms, including the main counterpressure for each, so the root can reconstruct the book without relying on Welcome."
+    },
+    {
+      "kind": "thread",
+      "id": "PW00",
+      "path": "threads/Price Wars Drive the Decade's Chaos.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The root has eight major child branches in the section records but explains links to only three: PW01, PW05, and PW26. PW10, PW14, PW18, PW22, and PW30 are absent from Connections.",
+      "suggested_repair": "Add role-specific connections to all five omitted major branches and say what unique part of the root cascade each branch decodes."
+    },
+    {
+      "kind": "thread",
+      "id": "PW10",
+      "path": "threads/Chaos Engines Amplify the Cascade.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The major-thread reasoning names state violence, media, social capital, and the resource curse as a constellation, but only explains the Syrian violence loop. The other three engines remain labels or child links rather than distinct mechanisms that show how each amplifies a price shock.",
+      "suggested_repair": "Give each claimed engine a source-specific causal move: algorithmic outrage for media, surviving non-state bonds for social capital, and rent-funded coercion for the resource curse, then show how each feeds disruption back into prices."
+    },
+    {
+      "kind": "thread",
+      "id": "PW10",
+      "path": "threads/Chaos Engines Amplify the Cascade.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The proposed interventions—media regulation, social-capital protection, and resource-curse management—are specific but are not derived from the note's one developed Syria case or anchored to source reasoning, so the action claim outruns the decoder.",
+      "suggested_repair": "Either derive each intervention from newly added engine-specific reasoning and source anchors or narrow the consequence to the supported diagnostic claim that intervention must target amplifiers as well as the initiating price shock."
+    },
+    {
+      "kind": "thread",
+      "id": "PW23",
+      "path": "threads/Markets, Not Scarcity, Multiply Climate Chaos.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The unqualified claim says famines and climate conflicts are caused by market failure rather than absolute scarcity, while the note's own source-backed limit says subsistence populations such as Turkana herders can face direct scarcity. The scope needed to make the claim coherent appears only later.",
+      "suggested_repair": "Scope the opening claim to market-integrated populations and preserve direct scarcity as the explicit contrasting mechanism for land-dependent subsistence communities."
+    },
+    {
+      "kind": "thread",
+      "id": "PW14",
+      "path": "threads/High Prices Uncage Petrostate Aggression.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The windfall-and-sanctions mechanism is said to depend on Monetary Dominance, but that concept concerns independent central banks enforcing austerity; the note never supplies a central-bank or monetary-dominance dependency for petrostate military capacity or sanctions resistance.",
+      "suggested_repair": "Remove the Monetary Dominance link or replace it with the decoder that actually supplies the mechanism, such as Price or the petrodollar/resource-curse circuit, and explain that dependency in the move."
+    },
+    {
+      "kind": "thread",
+      "id": "PW16",
+      "path": "threads/Putin's Energy Empire Made War on Ukraine.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Gaidar premise is linked to Monetary Dominance even though unit 013 grounds it in oil-and-gas revenues, dollar earnings, and energy leverage, not independent central-bank rule. The linked concept is assigned to the wrong dependency.",
+      "suggested_repair": "Replace Monetary Dominance with Price or another energy-revenue decoder and explain that Russia's imperial capacity rises and falls with export income."
+    },
+    {
+      "kind": "thread",
+      "id": "PW21",
+      "path": "threads/Sanctions Turned Recession into Apocalypse.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "Both the dollar-debt premise and sanctions mechanism invoke Monetary Dominance, but that decoder is about central-bank independence and austerity. The source passage instead concerns dollar-denominated borrowing, US sanctions, and lost access to capital markets.",
+      "suggested_repair": "Remove the Monetary Dominance dependency or add a correctly scoped dollar-system concept; retain Dutch Disease and Price for the structural bust and import-price channels."
+    },
+    {
+      "kind": "thread",
+      "id": "PW26",
+      "path": "threads/The West's Maze Has Different Rules.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The austerity objection claims dependence on Entitlement, but that concept is Sen's theory of command over food and the move contains no food-access mechanism. The source argument is about central-bank power, deficit mythology, and social contracts.",
+      "suggested_repair": "Replace Entitlement with Social Contract or another concept actually used by the austerity argument, and state how the unequal monetary rules break or restore that political bargain."
+    },
+    {
+      "kind": "thread",
+      "id": "PW30",
+      "path": "threads/Market Irrationality Serves a Rational Interest.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The two Conclusion anchors are publicly labeled 'Chapter 21', but the source-unit map identifies unit 021 as 'Conclusion: Markets and Madness'. The prose is source-specific, yet the rendered locator is misleading.",
+      "suggested_repair": "Change both canonical chapter_ref values from 'Chapter 21' to 'Conclusion' and regenerate the note."
+    },
+    {
+      "kind": "thread",
+      "id": "PW31",
+      "path": "threads/Scapegoats Hide the Price Mechanism.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Both scapegoat anchors from unit 021 are rendered as 'Chapter 21', although the source-unit map identifies that unit as the Conclusion. The caravan anchor is correctly labeled Chapter 9, so the locator set is internally inconsistent.",
+      "suggested_repair": "Relabel the unit-021 source references as 'Conclusion' in the canonical record and regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "PW32",
+      "path": "threads/Escape Plans Concede the System's Failure.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The exact anchors come from units 018, 020, and 021, but source_chapter declares 9, 10, and 21; unit 010 is only the Part II divider. The Conclusion anchor is also rendered as 'Chapter 21'. The narrative is specific, but two exact source-unit bindings and one public locator are wrong.",
+      "suggested_repair": "Change source_chapters to [18, 20, 21], relabel the unit-021 reference as 'Conclusion', and regenerate from the corrected canonical record."
+    },
+    {
+      "kind": "concept",
+      "id": "arbitrage",
+      "path": "concepts/Arbitrage.md",
+      "dimension": "book_role",
+      "score": 1,
+      "concern": "The role correctly joins Al-Shabaab's smuggling to the Treasury basis trade, but it links the basis-trade claim to PW29, 'Covid Revealed Austerity Is a Choice', whose rendered body never discusses arbitrage or the basis trade.",
+      "suggested_repair": "Move the basis-trade anchor into the linked thread's canonical record or retarget the concept to a thread that actually decodes the Treasury-market arbitrage mechanism."
+    },
+    {
+      "kind": "concept",
+      "id": "chaos",
+      "path": "concepts/Chaos.md",
+      "dimension": "book_role",
+      "score": 2,
+      "concern": "The role is sufficient and source-specific, but its only wiki link is a self-link to Chaos rather than the root cascade or the chaos-engine thread that needs the concept.",
+      "suggested_repair": "Replace the self-link with Price Wars Drive the Decade's Chaos and/or Chaos Engines Amplify the Cascade while preserving the current explanation of feedback as the formal skeleton."
+    },
+    {
+      "kind": "concept",
+      "id": "price",
+      "path": "concepts/Price.md",
+      "dimension": "book_role",
+      "score": 2,
+      "concern": "The role clearly identifies Price as the foundational unit and controlling metaphor, but the sentence ends in a self-link instead of connecting to the root thread that makes the price-wars claim.",
+      "suggested_repair": "Retarget the self-link to Price Wars Drive the Decade's Chaos so the otherwise sufficient book-role statement opens the argument it names."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "arbitrage",
+      "name": "Arbitrage",
+      "path": "concepts/Arbitrage.md",
+      "note_sha256": "422d34a777f8df47842706df19f35b8fe5d08ff1a761237a196c3d3dd131ec9c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines arbitrage as exploiting a price difference across markets and preserves the classical riskless buy-cheap/sell-dear criterion."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains Russell's deliberate extension from textbook arbitrage to Al-Shabaab's tariff-border smuggling and the leveraged Treasury basis trade."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The sugar-and-charcoal trade is anchored to Chapter 8 and the March 2020 Treasury basis-trade failure to Chapter 10."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes price-gap arbitrage from directional trend-following and broader speculation, including the caveat that Russell's usage can bear risk."
+        },
+        {
+          "dimension": "book_role",
+          "score": 1,
+          "rationale": "It identifies the shared mechanism joining terrorists and hedge funds, but the basis-trade link targets PW29, which does not decode that trade."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "cargo-cult",
+      "name": "Cargo Cult",
+      "path": "concepts/Cargo Cult.md",
+      "note_sha256": "3271aeceaed585aa9de84aa65e07fc9b47590c6bc1de3ecef90d4cd1f0faed45",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Russell's Worsley/Lawrence-derived pattern as ritual promise, covert transfer to a prophet, and destruction of shared wealth."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Shows how trusted symbols such as airports, formulas, and derivatives conceal extraction and keep the ritual intact through scapegoating."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Kaum's seances, Worsley's copra growers, and Davos bunkers bind the analogy to Chapters 2 and 9 and the Conclusion."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates the full cargo-cult organization from information asymmetry as its mechanism and from undirected behavioral bias."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects the concept to the EMH myth, terrorist-hedge-fund analogy, and elite escape plans as the book's recurring moral model."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "chaos",
+      "name": "Chaos",
+      "path": "concepts/Chaos.md",
+      "note_sha256": "ff0326e830e70880028165bf309b0617850e2061c05f1d3fc74865dc7c9f1ed7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines chaos as deterministic nonlinear amplification through feedback, with Lorenz sensitivity and Bak criticality supplying precise properties."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains how sensitivity plus feedback turns a price shock into revolution, war, displacement, and populist backlash."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Nine examples span Lorenz's rounded weather input, Bak's sandpile, May's feedback dial, Moria, Venezuela, climate, Al-Shabaab, Covid, and the event horizon."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Explicitly distinguishes deterministic chaos from randomness and sensitivity-driven amplification from mere multi-part complexity."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Identifies feedback-driven chaos as the formal skeleton of Russell's cascade, although the rendered wiki link is unnecessarily self-referential."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dutch-disease",
+      "name": "Dutch Disease",
+      "path": "concepts/Dutch Disease.md",
+      "note_sha256": "3909d1bfe9e78beaa1e4cbfbdac6777bf81d9a982fafa71866695c7e31b81a43",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines the commodity-boom currency overvaluation that makes imports cheap and domestic tradable sectors uncompetitive."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Traces Venezuela's double loss from oil-boom atrophy through the 2014 currency bust to unaffordable imports and unrestartable farms."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Sachs's Venezuela explanation and the 1970s champagne boom are concrete Chapter 6 anchors for both sides of the cycle."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates the currency-and-trade channel from the resource curse's political channel and from hyperinflation as a downstream symptom."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Specifies why low commodity prices destroy a previously booming petrostate and deepen the resource-curse branch."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "efficient-market-hypothesis",
+      "name": "Efficient Market Hypothesis",
+      "path": "concepts/Efficient Market Hypothesis.md",
+      "note_sha256": "e2a266ada3404d2c366b372c9af9bc1b5a6b24741bba9b158a5147882817421b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "States the hypothesis as price aggregation of available information that outperforms experts or planners and tends toward self-stabilization."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains its ideological work in defeating Born's regulation and contrasts its prediction with the book's record-harvest food-price failure."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Greenspan's 2008 concession and simultaneous record harvest and hunger are specific Chapter 2 tests of the orthodoxy."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes EMH as theory from information asymmetry as its negated condition and financialization as the structure it licensed."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Places EMH as the deregulatory ideology displaced by Stiglitz's asymmetry and Russell's cargo-cult model."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "entitlement",
+      "name": "Entitlement",
+      "path": "concepts/Entitlement.md",
+      "note_sha256": "bb53bd35dc3fff593c31590f236ad904b8caffdb01d27d435580cfd76b1a01f3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Accurately defines Sen's entitlement as wages, assets, and rights that command food, allowing famine amid physical abundance."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Redirects Russell's famine, urban climate exposure, and migration analysis from aggregate shortage to the price-to-income relation."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The record-harvest and Marta cases fit Sen's concept, but bunkers, Sunak's 'sacred duty', and 90210 use ordinary-language entitlement and belong to other arguments; exact source metadata also substitutes non-substantive unit 007 for unit 016."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes market command from Malthusian physical scarcity and from the political bargain encoded by Social Contract."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Correctly makes entitlement the mechanism for the market-mediated climate-conflict and coffee-migration branches."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "feedback-loop",
+      "name": "Feedback Loop",
+      "path": "concepts/Feedback Loop.md",
+      "note_sha256": "7050d61c590185c5804cc8bf001cbfa6481df64b6dd347eba0ebe5b0183cc8f9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines a closed causal chain and differentiates amplifying positive feedback from counteracting negative feedback."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Makes loops the dynamic link among state violence, media outrage, social capital, momentum trading, and finance-to-world recirculation."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Uses Assad's repression, the circular butterfly path, trend-following, Mosul's oil effect, and Putin's chestiness as distinct loop cases."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates feedback as a mechanism from chaotic behavior and from the brittle critical state a system can approach."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Explains why feedback is required for a price trigger to cascade and links it to the trigger and chaos decoders."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financialization",
+      "name": "Financialization",
+      "path": "concepts/Financialization.md",
+      "note_sha256": "9a909fc6c08ae23ead949aa3c1de577d79d0dc83da5786bec8ef541afa3a1cf2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines the conversion of commodities into financial asset classes whose prices follow capital flows rather than only physical supply and demand."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Russell's sun-and-planets analogy explains how finance's greater gravity captures commodity price-moons and makes them move together."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Index-fund growth, bank-owned oil storage, algorithmic food trading, and the Al-Shabaab comparison provide cross-chapter structural evidence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates the post-2000 asset-class structure from individual speculation and from the EMH theory that predicted beneficial discovery."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Identifies the upstream mechanism that unmoors Price and enables trend-following and narratives to become chaos engines."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "information-asymmetry",
+      "name": "Information Asymmetry",
+      "path": "concepts/Information Asymmetry.md",
+      "note_sha256": "a15f145d562280bc68d707aab2e53bdc00b577eeca44e98e4dbdfc724424d032",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Stiglitz's unequal hidden-information condition and its use for price manipulation and extraction."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains faulty derivative formulas, index-roll front-running, and concealed ritual transfer as ways prices hide information rather than aggregate it."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "MacKenzie's quants, the $26bn Goldman-roll loss, Kaum's seances, and the ISIS oil narrative provide specific evidence across Chapters 2 and 3."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Contrasts hidden private information with EMH's perfect-information premise and with publicly contagious narratives."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Serves as Stiglitz's analytic challenge to EMH and the mechanism beneath Russell's cargo-cult moral conclusion."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "monetary-dominance",
+      "name": "Monetary Dominance",
+      "path": "concepts/Monetary Dominance.md",
+      "note_sha256": "e3ff5c7815da2b3ef904dafe98f92da1831b21d66da7e49cb72352ec9b58ce32",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines the post-1970s rule in which independent central banks constrain elected governments through rates and bond-market discipline."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains the asymmetry between rewritable financial IOUs rescued in 2008/2020 and austerity imposed on governments for four decades."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Greenspan's Clinton intervention, Bernanke's electronic account markup, and the 78-country bias study anchor the institution in Chapter 10."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates the central-bank arrangement from austerity as policy and from EMH as the theory of market superiority."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Names the umpire in the Western-rules branch and the institution exposed when Covid suspended austerity."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "narrative-economics",
+      "name": "Narrative Economics",
+      "path": "concepts/Narrative Economics.md",
+      "note_sha256": "691eb444451179670c9aeaca9a5501292a5a401f36acf6c1c8a41a9ba52c9cf3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Shiller's contagious future-facing stories as price drivers capable of making bubbles self-fulfilling."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Traces the loop from popular trader story to trade, confirming price movement, and persistence until the narrative breaks."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Anne Hathaway algorithm, the false ISIS supply-disruption story, and the Conclusion's market god make the mechanism concrete."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes publicly contagious stories from hidden information and from universal behavioral-bias explanations."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Pairs narrative contagion with trend-following and financialization to explain price divergence and the later scapegoat mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "price",
+      "name": "Price",
+      "path": "concepts/Price.md",
+      "note_sha256": "8d780910269a2ad182907402389560c6c8b7adb2e6f8bf678d7e2bbfc6a411d3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines a price as the market number condensing buyer-seller negotiation into production, affordability, and capital-allocation signals."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Explains prices as the global nervous system that coordinates dispersed supply chains and transmits anticipated shocks across them."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Nine examples trace constructive pencil coordination through the 210 threshold, hyperinflation, petrodollars, housing, crops, migration, Treasuries, and copra."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates observable transaction price from normative value and producer cost, using financial detachment and Guatemalan coffee to test both boundaries."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Clearly identifies Price as the foundational unit and controlling metaphor of the price-wars thesis, despite an avoidable self-link."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "resource-curse",
+      "name": "Resource Curse",
+      "path": "concepts/Resource Curse.md",
+      "note_sha256": "96d29c5262edc2268698b21b224b12d77aefbe352cf2c42ba734e3df61b3547c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines the paradox linking oil and gas exports to poverty, authoritarianism, inequality, and war through rent-based state finance."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Traces rents from reduced tax accountability through coercive capacity, clientelism, militant capture, and compounding Dutch disease."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Arab regime survival, Bar-Yam's windfalls, Mosul militias, the petrodollar circuit, Hendrix's locks, and Venezuela span the curse's recurrences."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates the political-institutional curse from Dutch disease's macroeconomics and clientelism as only one enabled governance tactic."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Makes the concept the channel from commodity booms to petrostate aggression and the boomerang back into Western politics."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "self-organized-criticality",
+      "name": "Self-Organized Criticality",
+      "path": "concepts/Self-Organized Criticality.md",
+      "note_sha256": "9a416a864902e492df5c2cd6506ad0668ce665e3cec1ea13ed9768b11ca98116",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Bak, Wiesenfeld, and Tang's sandpile as a system that builds toward a brittle state where a small perturbation can release any-size avalanche."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Maps food price to final grain and corruption, unemployment, and persecution to accumulated tension, separating trigger from underlying pile."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Bar-Yam's 210 threshold and warning four days before Bouazizi provide two specific Chapter 1 applications."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes a critical-state mechanism from chaos generally and from feedback as the process that can build the state."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Gives the cascade its trigger-not-cause distinction and links Price shocks to the larger Chaos decoder."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "social-contract",
+      "name": "Social Contract",
+      "path": "concepts/Social Contract.md",
+      "note_sha256": "38a1349e1d04d889542d773498537be934bfc301610a85a89da212ef35c1479a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines Russell's implicit exchange of security or sustenance for political acquiescence, with bread, jobs, and housing as currencies."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Shows how culturally distinct price shocks break analogous bargains and convert economic strain into revolution, populism, or migration."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Bread subsidies, neighborhood house prices, Venezuela, coyotes, and Covid's income guarantees cover the contract across five source units."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Separates political bargain from Sen's economic entitlement and society-wide legitimacy from targeted clientelism."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Connects price movements to political eruptions through the specific bread and housing branches."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "trend-following",
+      "name": "Trend-Following",
+      "path": "concepts/Trend-Following.md",
+      "note_sha256": "7f3d0054e05229819a76d9a726b02f6bdf4992f19b93d7fe14080798b15c69c2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Defines buying rising and shorting falling prices as a positive-feedback strategy using price movement itself as signal."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Uses Summers's model and the post-2008 capital flood to show how momentum converts wildfire and QE narratives into a food-price spike."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Parker's 2008 long, repeated 2014 shorts, and Spitznagel's crash hedge ground both upward and downward amplification."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Contrasts positive-feedback momentum with contrarian mean reversion and with cross-market price-gap arbitrage."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Identifies the dynamic that converts financialization and narrative signals into the book's violent boom-and-bust cascade."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW03",
+      "name": "Bread Is the Middle Eastern Social Contract",
+      "path": "threads/Bread Is the Middle Eastern Social Contract.md",
+      "note_sha256": "e402c750bee482f9ffc7372a0c79fd18c702203d8167eb12e22a39f8af9f4e46",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers why bread prices threaten regimes by joining regional caloric dependence to the symbolic authoritarian bargain."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from 35 per cent caloric dependence and imported wheat to subsidies as the exchange of food for acquiescence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The IMF subsidy cuts and lethal 1980s bread riots supply a concrete precedent for the contract's brittleness."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Limits bread's contract role to the region and identifies corruption and IMF pressure as accumulated counterpressure before 2011."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives the prediction that regimes unable to guarantee bread remain exposed to international wheat-price movements."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains its prerequisite relation to the 210 threshold and its application relation to the Arab Spring case."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW10",
+      "name": "Chaos Engines Amplify the Cascade",
+      "path": "threads/Chaos Engines Amplify the Cascade.md",
+      "note_sha256": "4aba07c2626716be0539a80ed050ea1713a5840c6360b74d135723fb3a0d8fb8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Clearly claims that state violence, media, social capital, and resource rents are feedback engines between price trigger and catastrophe."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The Syria repression loop is explained, but the other three named engines remain a constellation label rather than source-specific causal moves appropriate to a major decoder."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Assad's repression-to-militia-to-refugee chain is a specific multi-stage example, and the note binds the broader engine inventory to Chapters 1 and 3."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Separates amplification from origination and states that the engines need not all appear in every cascade."
+        },
+        {
+          "dimension": "consequence",
+          "score": 1,
+          "rationale": "The proposed media, social-capital, and resource-curse interventions are not derived from the only engine developed in the body."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Names distinct elaboration roles for the social-capital, media-populist, and resource-curse child decoders."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW20",
+      "name": "Chaos Is Fractal at Every Scale",
+      "path": "threads/Chaos Is Fractal at Every Scale.md",
+      "note_sha256": "665bdf1bab964961582ceee468cdebb9cf11783afb22cfabdb9159abe3a1fa09",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Precisely claims self-similar speculative incentives from global hedge funds down to Venezuelan resellers and street survival."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Uses coastline self-similarity as the premise and maps the repeated price-hoarding logic across social scales as the implication."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Ellenor's subsidized-food resale and anticipatory withholding show the hedge-fund strategy operating in a specific Caracas household economy."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Calls the fractal an interpretive analogy rather than literal identity and notes unequal access to capital."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Redirects moral judgment from individual greed to incentives reproduced throughout the hyperinflating system."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains that the leaf generalizes the speculative logic observed in the low-price petrostate-collapse branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW22",
+      "name": "Climate Change Joins the Cascade",
+      "path": "threads/Climate Change Joins the Cascade.md",
+      "note_sha256": "e65f7072acd82acc69f0761de51ec42cdce159c464bb2bc6655524a4c588594b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the scarcity-versus-price question by claiming that climate enters mainly through financialized food markets while retaining a direct-scarcity exception."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from the Pentagon's threat multiplier through Sen's entitlement channel to satellite-fed algorithms as the financial multiplier."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Newton's armed Turkana pastoralism and climate-stressed Guatemalan coffee supply both direct-scarcity and market-mediated cases."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Explicitly preserves direct Malthusian conflict for land-dependent herders and distinguishes its timescale from market amplification."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives commodity-market regulation as a necessary complement to emissions reduction for price-mediated climate conflict."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns clear elaboration roles to the scarcity, terrorism, and coffee-migration child decoders."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW25",
+      "name": "Coffee Crashes Send Migrants to the Border",
+      "path": "threads/Coffee Crashes Send Migrants to the Border.md",
+      "note_sha256": "3bfd1b54be3af5647b9d450268f8d69f7799ad5c5665dd699ac76381be045e05",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Specifically attributes the 2019 border surge to a below-cost coffee crash amplified by hedge-fund shorts and compounded by climate stress."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Connects record arabica shorts to indebted farms already weakened by roya and unpredictable weather, then to northward migration."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Gaspar Ramirez Torres's journey with his son, detention, return, and surviving debt makes the causal chain concrete."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Acknowledges real Brazilian and Vietnamese supply increases and two decades of prior climate pressure while retaining speculative amplification."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Shows why US border policy cannot be separated from the commodity-price mechanisms generating migration."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Marks the note as the founding application of the climate branch and an application of market-mediated entitlement loss."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW01",
+      "name": "Commodity Price Shocks Trigger Social Cascades",
+      "path": "threads/Commodity Price Shocks Trigger Social Cascades.md",
+      "note_sha256": "785ac1ade6f483fc37cad64ff7cb25a80b6de2ffe9aac6a0de900c4e8048022e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that sharp commodity prices trigger rather than wholly cause a cascade in already critical societies."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders Bak's brittle state, price as global perturbation, and the forgotten-trigger inference into a coherent mechanism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Bouazizi at the food-price threshold and Moria as the convergence node provide the required two major-thread anchors."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Distinguishes accumulated grievances from the initiating grain and identifies subsidy-funded oil regimes as counterexamples."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Turns the mechanism into a testable threshold-management frame for prediction and intervention."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Links the quantitative food threshold as elaboration and the root cascade as the prerequisite claim being refined."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW29",
+      "name": "Covid Revealed Austerity Is a Choice",
+      "path": "threads/Covid Revealed Austerity Is a Choice.md",
+      "note_sha256": "b4fb42dee83f2ab4d58ad1da484b5334be7d2597fbe469428df765035dd86396",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that the 2020 rule suspension exposed austerity as a political choice rather than a fixed financing constraint."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Contrasts prior deficit-and-inflation warnings with QE, monetary financing, below-target inflation, and the IMF's changed position."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Powell's August 2020 average-inflation and inclusive-employment reinterpretation anchors the institutional reversal."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Notes that finance was rescued first, conservatives sought reversal, and central-bank umpires remained in place."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Specific empirical unmasking reopens the possibility of restoring social protection through political choice."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Positions Covid as the application that unmasks the Western maze and qualifies the sibling monetary-dominance account."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW06",
+      "name": "Deregulation Armed Speculation",
+      "path": "threads/Deregulation Armed Speculation.md",
+      "note_sha256": "28e74596e0e773a58c6394c80050e715685792e0637e06d65a4212ee096b3846",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Identifies the 2000 CFMA and Born's prior defeat as the policy decision enabling unlimited commodity speculation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Born's systemic-risk warning and political defeat to statutory deregulation and speculative entry into physical commodities."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Greenspan's October 2008 'flaw' concession supplies a named, dated test of the ideology behind the policy."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Treats deregulation as enabling rather than sufficient and distributes responsibility beyond Greenspan to the Clinton administration."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives position limits and exchange trading as direct responses to the diagnosed statutory opening."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains its prerequisite relation to financialization and its qualifying relation to EMH ideology."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW19",
+      "name": "Dutch Disease Hollowed Venezuela",
+      "path": "threads/Dutch Disease Hollowed Venezuela.md",
+      "note_sha256": "b8707a2b844343b9ea81e72ada3904bb2d9e29e998c2e4dcd991c12987594509",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Explains Venezuela's exceptional collapse through boom-era destruction of agriculture and manufacturing rather than recession alone."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from currency overvaluation and cheap imports to atrophied capacity, then to unaffordable imports after the bust."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The 1973 champagne-and-Concorde boom followed by 1980s inflation, riots, and IMF austerity supplies the recurring cycle."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Separates the economic mechanism from authoritarian management and avoids making the cycle uniquely Chavista."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives diversification during the boom as the policy implication because the boom creates the later structural exposure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Names Dutch disease as the specific macroeconomic mechanism inside the low-price petrostate branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW07",
+      "name": "Efficient Markets Is a Cargo-Cult Myth",
+      "path": "threads/Efficient Markets Is a Cargo-Cult Myth.md",
+      "note_sha256": "9279300d7c2eb646a54a59b55659ec3209f4d3c323119df10659d1239ad3cb39",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers the information-aggregation puzzle by claiming that asymmetry and ritualized financial authority conceal transfer rather than truth."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Stiglitz's failed perfect-information conditions to cargo-cult ritual as the organizational extraction mechanism."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "MacKenzie's finding that quant formulas had an appearance of rigor and were bonus-manipulated makes the mechanism specific."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Limits the critique to strong EMH and deregulatory use while conceding that prices contain information and behavioral biases exist."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives the need for regulation beyond self-correction or disclosure when extraction is structurally asymmetric."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains how the note qualifies financialization and deregulation and supplies the later rational-interest moral frame."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW32",
+      "name": "Escape Plans Concede the System's Failure",
+      "path": "threads/Escape Plans Concede the System's Failure.md",
+      "note_sha256": "2b072d8cf9ecd5d1fe6dc0ad62dd0f4a5efe580d7591297cc26228595c36a997",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Interprets elite bunkers as evidence that beneficiaries expect collapse and prefer private escape to systemic repair."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Johnson's Davos reports to elite fatalism and then to the cargo-cult parallel of fleeing a failed ritual."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Johnson's bunkers and Spitznagel's 3,612 per cent return are specific, but the exact anchors are in units 018/020/021 while metadata declares 9/10/21, and the Conclusion is mislabeled Chapter 21."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Limits the claim to a visible elite faction and distinguishes catastrophe-profiting hedges from universal billionaire behavior."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Frames a concrete allocation choice between financing private escape and preventing the anticipated breakdown."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the note as an application supplying elite behavior to the parent's rational-extraction claim."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW05",
+      "name": "Financialization Unmoored Prices from Fundamentals",
+      "path": "threads/Financialization Unmoored Prices from Fundamentals.md",
+      "note_sha256": "0b66400612d8605018a8fd11f610b8585949b58bf65db25ec4c6d8c92bc51271",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Directly answers the record-harvest puzzle by making financial capital, not physical scarcity alone, the source of synchronized swings."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders institutional capital inflow, Russell's gravity analogy, and record-harvest hunger as mechanism and test."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Masters's $13bn-to-$260bn index-fund evidence and the false ISIS oil premium give distinct food and oil anchors."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Retains real fundamentals and explicitly marks the magnitude of financialization's contribution as contested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives commodity-derivatives regulation as a food-and-fuel security intervention from the diagnosed mechanism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns distinct enabling, ideological, momentum, and perceptual roles to all four child threads."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW02",
+      "name": "Food Prices Boil Societies at a Threshold",
+      "path": "threads/Food Prices Boil Societies at a Threshold.md",
+      "note_sha256": "c782fe593fdaaf2eb80de941326728a35596b2304b27f952d80e176f62180b90",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "States a falsifiable approximate UN Food Price Index threshold around 210 for worldwide unrest."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Bar-Yam's riot mapping to the December 2010 forecast and the implication that local differences lose protective power near threshold."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The 2005-08 83 per cent price rise, 48-country riots, and poverty/hunger estimates ground the statistical claim."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Calls 210 statistical rather than deterministic and identifies subsidy-rich oil regimes as counterpressure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Makes food-price management a conflict-prevention instrument because the measured signal is predictive."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Connects regional bread brittleness, the Arab Spring application, and the broader trigger mechanism with explicit roles."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW14",
+      "name": "High Prices Uncage Petrostate Aggression",
+      "path": "threads/High Prices Uncage Petrostate Aggression.md",
+      "note_sha256": "7ba20178e9a6aa550a8fc1a9448c14e568bff04b302be2b78c8ff1b3bcccb56d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Defines the boom-side price war as windfalls that fund aggression and reduce petrostate vulnerability to retaliation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Saudi/Russian windfalls through military and sanctions capacity to Hendrix's quantified dispute effect."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Bar-Yam's windfall estimates, Hendrix's $20/40 per cent result, and Russia's 2014 invasion are specific anchors."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Distinguishes enrichment chaos from collapse and retains political will as a necessary factor beyond capacity."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives price-sensitive diplomacy and sanctions from the demonstrated variation in petrostate capacity."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "Its child-thread relationships are clear, but the mechanism wrongly claims dependence on Monetary Dominance, a central-bank austerity concept absent from the petrostate source chain."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW27",
+      "name": "Laissez-Faire Was Born in a Price War",
+      "path": "threads/Laissez-Faire Was Born in a Price War.md",
+      "note_sha256": "a057d1fd71fde117cdefcbf99a4088c9ce5083d5eaf087f7dc83a58fc600a215",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that unprotected free grain markets repeatedly produced mass death from Turgot's France through British India."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Connects 1774 grain deregulation to flour wars and global price allocation to Indian grain export during famine."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The 18-to-22-million Indian death estimate and annual exports, followed by postwar social protection, provide specific historical tests."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Attributes the end of Western famine to postwar social contracts rather than claiming markets never coordinate food."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Directly rejects reliable famine prevention by unprotected food markets on the supplied historical record."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the leaf as the historical origin needed by the Western-rules branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW18",
+      "name": "Low Prices Implode Petrostates",
+      "path": "threads/Low Prices Implode Petrostates.md",
+      "note_sha256": "ff4e9835b636bf358ea378d886c14784be2b80fc26cca19c0ac54bdff8c2a86e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Defines bust-side chaos as the collapse of commodity-dependent economies and clientelist regimes when windfalls vanish."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from boom-built dependence through trend-following's negative bubble to hyperinflation and hunger as price-mediated harm."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Venezuela's million-percent inflation and weight loss plus Guatemala's below-cost coffee crash supply two distinct bust cases."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Specifies unequal harm to poor exporters and names short sellers and tail hedgers as beneficiaries."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives diversification as existential exposure reduction for climate- and finance-sensitive exporters."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns macroeconomic, fractal-incentive, and sanctions-escalation roles to all three child threads."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW30",
+      "name": "Market Irrationality Serves a Rational Interest",
+      "path": "threads/Market Irrationality Serves a Rational Interest.md",
+      "note_sha256": "baae827b2aabf2fa028f362072ce82eb003fbb67a1131412a843a4f829f1841b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Clearly reframes apparent market irrationality as upward wealth transfer rather than symmetric collective delusion."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from the clustering of informed critics through cargo-cult extraction to explosive prices as profitable opportunities at the top."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "Worsley's copra growers and the explosive-price conclusion are source-specific, but both public locators call the Conclusion 'Chapter 21'."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "States that not every inefficiency is deliberate and frames the argument as moral economy consistent with Stiglitzian rents."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives structural reform of wealth transfer rather than relying on education or better information alone."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns scapegoating as the sustaining deflection and elite escape as an admission/application of the extraction claim."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW23",
+      "name": "Markets, Not Scarcity, Multiply Climate Chaos",
+      "path": "threads/Markets, Not Scarcity, Multiply Climate Chaos.md",
+      "note_sha256": "bbe069dd55001103272f49daa86fba9d62ffcb6dc0e164f949bd6d2509ddecc2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The opening makes market failure universal, while the source and later qualification reserve direct scarcity for subsistence groups such as Turkana herders."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Orders Sen's entitlement account, record-harvest hunger, and satellite-driven algorithms into a coherent market-multiplier chain."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The London empty-house/homelessness analogy makes allocation by price concrete alongside the 2008 food and algorithm evidence."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Correctly limits Sen's channel to market-integrated populations and retains genuine absolute scarcity for subsistence herders."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives market regulation and social protection as additions to emissions reduction for market-mediated famine."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the note's prerequisite role in redirecting the parent climate branch from scarcity to prices."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW28",
+      "name": "Monetary Dominance Enforces Austerity",
+      "path": "threads/Monetary Dominance Enforces Austerity.md",
+      "note_sha256": "bba53454b108d4e00570a75d03186238b9b04e602b62626d4bc82aae23dd88dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Identifies independent central banks as post-1970s umpires structurally aligned with finance and conservative austerity."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from oil-shock stagflation and Friedman's rise to central-bank independence and measured partisan rate-setting bias."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Greenspan's 1992 discipline of president-elect Clinton supplies the founding institutional case."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Notes Friedman's own opposition and describes the alignment as structural and de facto rather than perfect."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives central-bank institutional reform as a prerequisite for electoral redistribution."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Names itself as the Western maze's umpire decoder and Covid as the qualifying unmasking event."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW09",
+      "name": "Narratives and Algorithms Move Prices",
+      "path": "threads/Narratives and Algorithms Move Prices.md",
+      "note_sha256": "3ca2efb6e47bcca6bde64ef5e94ffb9a86228ec252a394499142a9d4d6ab4025",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that contagious perceptions and headline-reading algorithms can create self-fulfilling prices divorced from physical reality."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Shiller's stories to algorithms anticipating shared narratives and trading them into confirmation."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The multi-year ISIS-in-Mosul premium despite continuing Iraqi oil flow is a specific false-narrative case."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Acknowledges that narratives may be true and locates market effect in contagion rather than falsity alone."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Extends regulation from position size to algorithmic and narrative amplification because those are the diagnosed drivers."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the perceptual role inside financialization and the signal relationship to trend-following."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW15",
+      "name": "Oil Prices Open Four Locks of Aggression",
+      "path": "threads/Oil Prices Open Four Locks of Aggression.md",
+      "note_sha256": "fa43bc9790b122e0ad364e4b3afb1d9d322d2168100d7ce35296c7953bbae542",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Names the gas weapon, windfall, sanctions shield, and chestiness as four distinct oil-price enablers of aggression."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Explains immediate supply leverage and the compounding fiscal, protective, and psychological mechanisms, then adds Hendrix's quantitative test."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Dispute peaks in 1980, 2008, and 2014 and the $20/40 per cent estimate ground the model historically and statistically."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Treats the locks as additive enablers rather than deterministic sequence and scopes the data to militarized disputes."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives the prediction that one regime's restraint varies with oil price independently of diplomatic rhetoric."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Specifies its mechanism role inside the high-price branch and application to Russia."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW00",
+      "name": "Price Wars Drive the Decade's Chaos",
+      "path": "threads/Price Wars Drive the Decade's Chaos.md",
+      "note_sha256": "37a956353ac1db58a5c4a031d972e38df88decae30cda73d0272777982c74003",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "States the book's central circular claim: commodity-price swings initiate crises whose real-world consequences are priced back into markets."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The four moves explain coordination, financialization, and feedback but do not reconstruct the major boom, bust, climate, monetary-rule, or extraction mechanisms required of the root."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Moria, the ISIS-Mosul oil feedback, and the Conclusion's market god supply three cross-book anchors for the circular cascade."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Explicitly treats the thesis as accumulated case evidence and price as trigger and connector rather than sole cause."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Identifies commodity-market architecture as a shared intervention point across otherwise disconnected political crises."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "Only three of eight canonical major children receive role explanations; the chaos-engine, boom, bust, climate, and rational-interest branches are omitted."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW16",
+      "name": "Putin's Energy Empire Made War on Ukraine",
+      "path": "threads/Putin's Energy Empire Made War on Ukraine.md",
+      "note_sha256": "03697f43d962aa35e32a6f4eb6ffe9b24c4f6946cbfab35fbd169deeb4266c51",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Links Russia's 2014 war capacity and Ukraine's strategic threat to the financialized oil boom and restored energy leverage."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from Gaidar's revenue-dependent empire to Ukraine's new gas prospects and Putin's intervention to preserve leverage."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Reuters evidence that Russian aid exceeded DPR local revenue and funded pensions, budgets, and the army concretizes the windfall channel."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Retains Surkov's information warfare and Russian imperial ideology while making energy revenue their material base."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives European energy independence as security policy from the revenue-and-leverage mechanism."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "Thread-parent and four-lock links are clear, but the Gaidar premise wrongly invokes Monetary Dominance instead of a price or energy-revenue decoder."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW21",
+      "name": "Sanctions Turned Recession into Apocalypse",
+      "path": "threads/Sanctions Turned Recession into Apocalypse.md",
+      "note_sha256": "b8de39bdf52ec75ab1600c620b3441618df573306f82048aeed52ea7a44d374a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Precisely claims that 2017 US dollar sanctions escalated an existing Venezuelan recession into catastrophic collapse."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Connects dollar-denominated oil debt to blocked dollar access, bolivar collapse, unaffordable imports, and production failure."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Sachs and Weisbrot's contested 40,000-death estimate, inflation jump, and 24-pound average weight loss provide a specific anchor."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Says sanctions escalated rather than originated the crisis and marks the mortality estimate as contested."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives heightened scrutiny for currency-targeting sanctions from the described mass human consequences."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "Low-price and Dutch-disease relations are explained, but Monetary Dominance is misassigned to dollar debt and sanctions that do not involve its central-bank austerity mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW31",
+      "name": "Scapegoats Hide the Price Mechanism",
+      "path": "threads/Scapegoats Hide the Price Mechanism.md",
+      "note_sha256": "e9ed57d4b062e660a528b60fee968479e22c9320f80b0c97aa0e96b6cf5015c7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that visible migrant imagery diverts attention from technically opaque financial mechanisms that helped produce migration."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from visibility asymmetry through Feed amplification to preservation of the upward-transfer system."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The 2018-19 caravan versus coffee-short contrast is specific, but both Conclusion anchors are mislabeled 'Chapter 21'."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Calls scapegoating an emergent political effect rather than conspiracy and preserves migrants' real agency and suffering."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives financial-causation literacy as necessary to interrupt recurring authoritarian reactions to price-driven crises."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains scapegoating as the deflection that sustains the parent's rational-extraction mechanism."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW11",
+      "name": "Social Capital Structures the Disorder",
+      "path": "threads/Social Capital Structures the Disorder.md",
+      "note_sha256": "ff30fa6e30fe19201459855ff9d3e1b8cf309476ee379f2e06dd52bae3b81083",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that post-collapse formations crystallize from sectarian, religious, labor, or criminal bonds that survived outside regime control."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from patronage-integrated stability through surviving outside bonds to their crystallization as the system cools."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Syria's 1,000 militias and 3,250 smaller brigades concretize the fragmentation predicted by suppressed nationwide organization."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Scopes the pattern to regimes that suppressed independent organization and retains foreign materiel as a selection pressure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives reconstruction through surviving social capital rather than imposed institutions that ignore the actual bond structure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the leaf as the post-collapse amplifier within the chaos-engine parent."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW24",
+      "name": "Speculators and Terrorists Share a Business Model",
+      "path": "threads/Speculators and Terrorists Share a Business Model.md",
+      "note_sha256": "cc6b9353499999dbd5c0275cad50db50508caa52fde721c3fae431fdf580331b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims a shared chaos-exploitation model and an effective joint production of the 2011 Somalia famine without asserting organizational identity."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from cross-border arbitrage through market-mediated hunger tactics to interaction with the 2010-11 speculative food-price rise."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The 6 per cent cattle-price decline associated with 72 per cent more recorded conflict quantitatively anchors the hunger-violence loop."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Limits the comparison to exploitation of price gaps and identifies unequal accountability as a moral argument."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Connects food speculation to armed-conflict outcomes, undermining its treatment as victimless financial technique."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the note as an elaboration of climate multiplication and evidence for market-mediated scarcity."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW04",
+      "name": "The Arab Spring Was a Price War",
+      "path": "threads/The Arab Spring Was a Price War.md",
+      "note_sha256": "c4082a8e6ed28c3d51f4d6c55a32f77a2be59cd8acefb66da625763f81a83c61",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Frames the 2010-11 food-price spike as the common trigger across already stressed wheat-importing regimes and into Europe's later backlash."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from crossing 210 through clustered bread-chant revolutions to civil war, ISIS, refugees, and populist reaction."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The oil-revenue survival table and the Introduction's price-as-butterfly frame supply comparative and synthetic anchors."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Preserves agency, ideology, and dictatorship as the underlying pile while assigning price only the trigger role."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Redirects prevention toward food-price and commodity-market management without erasing the political context."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains bread-contract and 210-threshold notes as prerequisites for this regional application."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW12",
+      "name": "The Feed and Populists Turn Refugees into Invasions",
+      "path": "threads/The Feed and Populists Turn Refugees into Invasions.md",
+      "note_sha256": "ea29b7d3230670fd788ba176c892f034ab588d0feb6495f4a5dd0f21ac9e1aeb",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 0,
+          "rationale": "The question's 'few thousand refugees' contradicts unit 008's statement that over a million migrants came to Europe; 6,000 refers only to Moria's overflow camp."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Explains the loop from crisis imagery through engagement algorithms and populist invasion framing back into amplified coverage."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Farage's BREAKING POINT poster, Vote Leave's leaflet, and the collision of refugee imagery with Brexit make the amplification mechanism concrete."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Acknowledges the migration surge as real while distinguishing its scale from its politically weaponized perception."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives media and algorithm accountability as intervention points within the demonstrated outrage loop."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the leaf as the media-and-politics amplifier inside the chaos-engine parent."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW17",
+      "name": "The Petrodollar Boomerang Hits the West",
+      "path": "threads/The Petrodollar Boomerang Hits the West.md",
+      "note_sha256": "7c2725be9d282a659602a7df3b18f46e266d52272b6f161410e1266576d1d175",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims a circular petrodollar route through Western finance, property, and arms that returns commodity chaos to domestic politics."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from rent recycling through tax havens to property-price voting patterns and arms-driven conflict."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Cameron's 74-Typhoon Saudi sale and UK arms use in Yemen concretize the outbound-and-return circuit."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Treats the boomerang as one channel among austerity and refugees and avoids turning house-price prediction into sole causation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives the domestic political relevance of Western financial and arms policy toward petrostates."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains the boomerang as an elaboration of boom-side aggression and a dependent application of the resource curse."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW13",
+      "name": "The Resource Curse Channels Windfalls to Monsters",
+      "path": "threads/The Resource Curse Channels Windfalls to Monsters.md",
+      "note_sha256": "7f8249e38bc8fe8f32a343f1425622c964f02955346305ef4e773893ee9cfec3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that windfall rents generate authoritarianism and war by financing the state and coercive apparatus independently of taxation."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from severed tax accountability to comparative governance and civil-war evidence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Mosul's militia rackets and scrap-scavenging children plus the windfall-grown Chavez provide street-level and regime-level cases."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Treats the curse as institution-dependent statistical tendency, names Norway, and separates compounding Dutch disease."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Explains why replacing a leader without changing rent incentives reproduces petro-politics."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Assigns the note as commodity-state amplifier and prerequisite to the high-price aggression branch."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW26",
+      "name": "The West's Maze Has Different Rules",
+      "path": "threads/The West's Maze Has Different Rules.md",
+      "note_sha256": "e9ff44623497184d91bede95466c37f9711cd6d71eca1502cd9c4f66a231a342",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Claims that Western central banks can rewrite financial rules for rescue while imposing fixed austerity constraints elsewhere."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Contrasts physically bounded commodity crises with rewritable IOUs, demonstrates rule suspension, and objects that austerity persisted."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Bernanke's computer account markup and Burns's IMF debt-enforcer proposal provide specific monetary and institutional anchors."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Says rules are unequally applied rather than nonexistent and retains Friedman's fear of central-bank capture."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives the possibility of restored social contracts from evidence that austerity rules can be changed."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The three child roles are clear, but the austerity objection wrongly claims dependence on Sen's food-command Entitlement concept."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "PW08",
+      "name": "Trend-Following Amplifies Price Shocks",
+      "path": "threads/Trend-Following Amplifies Price Shocks.md",
+      "note_sha256": "f9ab90798429554573749e5985d9a98bc7a9189d343fd7928054547a6e31a658",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Identifies capitalized trend-following as the positive feedback that turns modest disturbances into bubbles and crashes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "Moves from the momentum rule through Summers's dominance result to the post-2008 influx that armed the 2010 amplification."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Parker's profitable 2008 oil ride and repeated 2014 shorts ground both positive and negative price trends."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Notes frequent trade losses, the requirement of sufficient aligned capital, and contrarian negative feedback."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Derives momentum-specific position limits and circuit breakers from the identified amplification mechanism."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains trend-following as the strategy within financialization and narratives as its signal source."
+        }
+      ]
+    }
+  ]
+}

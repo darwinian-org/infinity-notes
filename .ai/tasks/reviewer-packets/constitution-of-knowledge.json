@@ -1,0 +1,513 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "constitution-of-knowledge",
+  "generated_at": "2026-08-20T19:46:55Z",
+  "section_records_sha256": "37e6386cb90b9fa1073acc27e3f4b4cfbc020c6e64a20c18fcbfcec633477e95",
+  "score_summary": {
+    "concepts": {"total": 16, "score2": 8, "below2": 8},
+    "threads": {"total": 41, "score2": 37, "below2": 4}
+  },
+  "flags": [
+    {"kind": "concept", "id": "constitution-of-knowledge", "path": "concepts/Constitution of Knowledge.md", "dimension": "source_grounding", "score": 2, "concern": "The constitutional analogy, bounded public jurisdiction, and institutional-defense examples are source-specific enough for the central role, but four additional entries for units 21, 30, 64, and 80 merely say the concept is grounded in its designated unit and explain no evidence.", "suggested_repair": "Replace the four placeholder entries with unit-specific cases, such as the three-liberal-orders comparison in unit 21, the knowledge/freedom/peace test in unit 30, viewpoint-diversity pressure in unit 64, and collective defense in unit 80, explaining what each recurrence adds."},
+    {"kind": "concept", "id": "reality-based-community", "path": "concepts/Reality-Based Community.md", "dimension": "source_grounding", "score": 2, "concern": "The institutional-connectors, claim-submission, and community-objectivity examples establish the concept, but nine later entries for units 19, 28, 29, 38, 39, 41, 56, 57, and 61 are empty designated-unit assertions.", "suggested_repair": "Replace those placeholders with a small deduplicated set of recurrence examples: overlapping expertise from unit 28, cross-field institutional practice from unit 38, limited jurisdiction from unit 41, and the disinformation attack on custodians from units 56-57."},
+    {"kind": "concept", "id": "liberal-science", "path": "concepts/Liberal Science.md", "dimension": "source_grounding", "score": 2, "concern": "The two-rule, motivated-reasoning, and beyond-the-laboratory examples are source-specific, but the entries for units 21, 30, and 39 are generic placeholders that do not show the concept's recurrence.", "suggested_repair": "Replace the unit 21, 30, and 39 placeholders with the liberal-orders family resemblance, the knowledge/freedom/peace performance standard, and the shared norms across scholarship, journalism, law, and government."},
+    {"kind": "concept", "id": "liberal-science", "path": "concepts/Liberal Science.md", "dimension": "boundaries", "score": 1, "concern": "The sole boundary names only 'its nearest contrast' and says the concept has a specific role; it does not distinguish liberal science from natural science, the reality-based community, or the Constitution of Knowledge.", "suggested_repair": "Add explicit two-sided distinctions: liberal science is the rule-governed method rather than a single laboratory discipline, the reality-based community is the network that practices it, and the Constitution of Knowledge is the wider institutional compact."},
+    {"kind": "concept", "id": "fallibilist-rule", "path": "concepts/Fallibilist Rule.md", "dimension": "source_grounding", "score": 2, "concern": "The no-final-say, mistake-versus-person, and correction-as-health examples support the rule, but five added entries for units 15, 29, 35, 66, and 85 are generic designated-unit claims.", "suggested_repair": "Replace the placeholders with concrete recurrence mappings, including familiarity bias's need for correction in unit 15, community-wide error detection in unit 29, selective reopening of settled claims in unit 66, and factual integrity in unit 85."},
+    {"kind": "concept", "id": "empirical-rule", "path": "concepts/Empirical Rule.md", "dimension": "source_grounding", "score": 2, "concern": "The strange-thermometer and earned-authority cases adequately ground this supporting concept, but the final unit 35 entry is a content-free designated-unit placeholder.", "suggested_repair": "Remove the placeholder or replace it with unit 35's specific persuasion mechanism, explaining how interchangeable checking forces advocates into a common conversation."},
+    {"kind": "concept", "id": "critical-persuasion", "path": "concepts/Critical Persuasion.md", "dimension": "source_grounding", "score": 2, "concern": "The two-rule process, social funnel, and Wikipedia case meet the central role's grounding floor, but four unit entries (34, 37, 44, and 80) assert grounding without describing what those sources contribute.", "suggested_repair": "Replace the placeholders with unit-specific mappings to the paired rules, cross-field adjudication, reversed digital filters, and organized pluralist counter-mobilization, retaining only recurrences that genuinely illuminate critical persuasion."},
+    {"kind": "concept", "id": "critical-persuasion", "path": "concepts/Critical Persuasion.md", "dimension": "boundaries", "score": 1, "concern": "The boundary is generic template text and never separates critical persuasion from ordinary rhetoric, popularity, free expression, or the epistemic funnel.", "suggested_repair": "Distinguish the accountable process of earning acceptance from mere rhetorical effectiveness or vote totals, and distinguish the interpersonal process from the funnel's institutional selection structure."},
+    {"kind": "concept", "id": "epistemic-funnel", "path": "concepts/Epistemic Funnel.md", "dimension": "source_grounding", "score": 2, "concern": "The wide-entry/narrow-recognition model and four institutional sectors adequately ground this supporting concept, but the extra unit 66 entry contains no source-specific explanation.", "suggested_repair": "Replace the unit 66 placeholder with its concrete selective-pluralism limit: settled or implausible claims need not receive equal attention even while the funnel remains open to serious challenge."},
+    {"kind": "concept", "id": "epistemic-valence", "path": "concepts/Epistemic Valence.md", "dimension": "source_grounding", "score": 2, "concern": "Reversed pumps, earlier media reform, and outrage-oriented interface design provide sufficient central grounding, but six entries for units 15, 49, 51, 54, 55, and 56 are empty placeholders.", "suggested_repair": "Replace the placeholders with a deduplicated positive/negative sequence: Wikipedia's accountability in unit 49, iterative truth-friendly design in unit 51, impunity and troll tactics in units 54-55, and environmental disinformation in unit 56."},
+    {"kind": "concept", "id": "institutional-nodes", "path": "concepts/Institutional Nodes.md", "dimension": "source_grounding", "score": 1, "concern": "For a central concept recurring across thirteen units, the two meaningful examples remain broad category summaries ('scholarship, journalism, government, law' and 'making integrity legible'), while eleven further examples are content-free designated-unit placeholders; the note never realizes two concrete cases across the recurrence.", "suggested_repair": "Replace the abstract and placeholder entries with at least two fully explained institutional cases, such as Wikipedia's administrators, arbitration, attribution, and revision history from unit 49 and NOAA/CNN/Chicago-principles accountability from unit 76, plus one cross-sector filtering example from unit 38."},
+    {"kind": "concept", "id": "validated-propositions", "path": "concepts/Validated Propositions.md", "dimension": "source_grounding", "score": 2, "concern": "Submission for checking and network-held knowledge adequately ground this supporting concept, but the unit 37 and 41 entries add no evidence beyond saying they are designated sources.", "suggested_repair": "Replace the placeholders with unit 37's extension of checking beyond laboratory facts and unit 41's distinction between provisional public validation and private conviction."},
+    {"kind": "concept", "id": "validated-propositions", "path": "concepts/Validated Propositions.md", "dimension": "boundaries", "score": 1, "concern": "The generic 'nearest contrast' text does not distinguish a validated proposition from a privately believed claim, a metaphysically certain truth, or a claim merely judged plausible.", "suggested_repair": "State that validation is provisional public status earned through social checking, not private conviction, certainty, popularity, or simple checkability before a claim has survived scrutiny."},
+    {"kind": "concept", "id": "viewpoint-diversity", "path": "concepts/Viewpoint Diversity.md", "dimension": "source_grounding", "score": 2, "concern": "The evolutionary-biology and psychiatry cases, plus the bias-cancellation mechanism, are sufficient for the central role, but five unit entries (17, 65, 66, 69, and 77) are unexplained placeholders.", "suggested_repair": "Replace the placeholders with recurrence-specific evidence about echo-chamber closure, zombie science and spirals of silence, selective attention limits, chilling sanctions, and concrete academic procedures."},
+    {"kind": "concept", "id": "viewpoint-diversity", "path": "concepts/Viewpoint Diversity.md", "dimension": "boundaries", "score": 1, "concern": "The boundary section is generic template prose even though the failure modes point to two real confusions: demographic representation without intellectual difference and indiscriminate attention to defeated claims.", "suggested_repair": "Turn those confusions into explicit two-sided boundaries against demographic diversity alone and against anything-goes pluralism, and distinguish viewpoint diversity from mere partisan balance."},
+    {"kind": "concept", "id": "epistemic-tragedy-of-the-commons", "path": "concepts/Epistemic Tragedy of the Commons.md", "dimension": "source_grounding", "score": 2, "concern": "Belief-as-belonging, motivated reasoning, and institutional incentive design sufficiently establish the central concept, but the entries for units 17, 65, and 74 are content-free placeholders.", "suggested_repair": "Replace them with the closed confirmation loop in unit 17, the spiral/zombie-science dynamics in unit 65, and the concentrated-benefit/diffuse-cost mechanism in unit 74."},
+    {"kind": "concept", "id": "troll-epistemology", "path": "concepts/Troll Epistemology.md", "dimension": "source_grounding", "score": 2, "concern": "Bannon's flood-the-zone formulation, the Skripal campaign, and ambiguity tactics meet the central grounding floor, but the extra entries for units 45, 54, 57, and 61 do not state what those sources add.", "suggested_repair": "Replace the placeholders with outrage amplification in unit 45, Plato's ring and digital impunity in unit 54, demobilization through distrust in unit 57, and QAnon's collision with reality in unit 61."},
+    {"kind": "concept", "id": "spiral-of-silence", "path": "concepts/Spiral of Silence.md", "dimension": "source_grounding", "score": 2, "concern": "False-consensus formation, belonging pressure, and organized minorities explain the mechanism across the book, but four further entries for units 17, 45, 64, and 69 merely assert designated-unit grounding.", "suggested_repair": "Replace those placeholders with concrete mappings to echo-chamber amplification, platform-visible social signals, lost viewpoint diversity, and the Eich punishment precedent."},
+    {"kind": "concept", "id": "spiral-of-silence", "path": "concepts/Spiral of Silence.md", "dimension": "boundaries", "score": 1, "concern": "The sole boundary is generic template text and does not separate a spiral of silence from an echo chamber, genuine consensus, formal censorship, or the broader epistemic tragedy of the commons.", "suggested_repair": "Define the spiral as the feedback from perceived isolation to silence to stronger apparent consensus, contrasting it explicitly with closed information loops, authentic majority agreement, direct censorship, and the broader collective-action failure."},
+    {"kind": "concept", "id": "truthiness", "path": "concepts/Truthiness.md", "dimension": "source_grounding", "score": 1, "concern": "Both examples paraphrase the norm and the troll mechanism without supplying a concrete source instance; the note omits unit 85's Colbert redefinition and Gingrich's explicit preference for feelings over FBI crime statistics.", "suggested_repair": "Add the Colbert/Gingrich episode from unit 85 and explain how it maps emotional authenticity onto a factual claim, then use a specific troll example from unit 55 only if it adds a distinct operation."},
+    {"kind": "concept", "id": "truthiness", "path": "concepts/Truthiness.md", "dimension": "boundaries", "score": 1, "concern": "The generic 'nearest contrast' entry does not distinguish truthiness from legitimate private meaning, ordinary factual error, deliberate lying, or source-grounded moral interpretation.", "suggested_repair": "State that truthiness substitutes felt or politically useful authenticity for checked public facts; contrast it with revisable mistake, knowingly deceptive disinformation, and private value claims that do not purport to settle public fact."},
+    {"kind": "concept", "id": "pluralist-resilience", "path": "concepts/Pluralist Resilience.md", "dimension": "source_grounding", "score": 2, "concern": "Collective defense, institutional fortitude, and mistake-tolerant correction meet the central role's floor, but nine entries for units 30, 39, 43, 51, 61, 69, 74, 77, and 85 are unexplained placeholders.", "suggested_repair": "Replace the placeholders with a small set showing distinct recurrence: the three public goods, historical institutional adaptation, troll limits, concentrated minority pressure, academic procedures, and individual factual integrity."},
+    {"kind": "concept", "id": "pluralist-resilience", "path": "concepts/Pluralist Resilience.md", "dimension": "boundaries", "score": 1, "concern": "The boundary is generic template prose and does not distinguish active pluralist resilience from passive tolerance, generic institutional durability, or coercive counter-mobilization.", "suggested_repair": "Define it against passive endurance and mere organizational survival, then state that its organized defense remains bound by critical persuasion and cannot mirror the intimidation it resists."},
+    {"kind": "thread", "id": "T16", "path": "threads/A Good Epistemic Order Provides Knowledge Freedom and Peace.md", "dimension": "reasoning", "score": 1, "concern": "The two moves define the three public goods and invoke Haidt's neuron analogy, then assert that liberal science serves all three; they do not explain the distinct mechanisms by which accumulated checking produces knowledge, decentralization protects freedom, and compartmentalized disagreement promotes peace.", "suggested_repair": "Add ordered moves from unit 30 for each good: cumulative journal growth and correction for knowledge, Polanyi's uncontrollable decentralized network for freedom, and the displacement of violent creed wars by noncoercive disagreement for peace."},
+    {"kind": "thread", "id": "T16", "path": "threads/A Good Epistemic Order Provides Knowledge Freedom and Peace.md", "dimension": "source_grounding", "score": 1, "concern": "Haidt's neuron analogy grounds social emergence but does not demonstrate the thread's three claimed outputs; unit 30 supplies concrete evidence about journal growth, decentralized inquiry, and violent creed conflict that the note omits.", "suggested_repair": "Replace or supplement the single anchor with unit 30's roughly fifteen-year journal doubling estimate, Polanyi's argument that authorities can mutilate but not shape inquiry, and the comparison with violent creedal regimes, explaining which good each supports."},
+    {"kind": "thread", "id": "T16", "path": "threads/A Good Epistemic Order Provides Knowledge Freedom and Peace.md", "dimension": "qualification", "score": 1, "concern": "Saying the goods 'conflict in difficult cases' and are imperfect is generic; it does not identify the source's actual counterpressure or a concrete tradeoff among knowledge, freedom, and peace.", "suggested_repair": "Use unit 30's concrete limits: authoritarian countries can host productive research, liberal inquiry still has bitter polarized disputes, and no knowledge-producing system approaches perfection; explain how these qualify comparative rather than absolute superiority."},
+    {"kind": "thread", "id": "T17", "path": "threads/Fallibilism Keeps Knowledge Revisable.md", "dimension": "source_grounding", "score": 1, "concern": "The 'knowledge as provisional survival' evidence paragraph only restates the fallibilist rule and supplies no concrete anchor, falling below the supporting-thread requirement even though unit 34 offers consequential claims and specific inquiry-closing moves to test against the rule.", "suggested_repair": "Apply debunkability and continuing correction to one of unit 34's named claims, such as vaccination, climate change, or election legitimacy, and show why an authority's attempt to preordain that inquiry would exit the knowledge-making process."},
+    {"kind": "thread", "id": "T29", "path": "threads/Impunity Invites Epistemic Sociopathy.md", "dimension": "source_grounding", "score": 1, "concern": "The evidence section merely paraphrases the chapter title's question and misses unit 54's concrete causal sequence from Plato's ring of invisibility through sociopathic demagoguery to social media's 'infinite' rings of anonymous impunity.", "suggested_repair": "Anchor the thread in Plato's ring and the unit's Hamilton/Burr example, then explain how anonymous digital swarms reproduce the no-accountability condition and why liberal orders are especially exposed."},
+    {"kind": "thread", "id": "T33", "path": "threads/Silence Can Manufacture a False Consensus.md", "dimension": "source_grounding", "score": 2, "concern": "The quasi-statistical organ and spoofed-consensus mechanism are source-specific enough to decode the thread, but the evidence paragraph presents the model without naming Noelle-Neumann or any of unit 65's concrete manifestations, leaving provenance and empirical texture thin.", "suggested_repair": "Name Noelle-Neumann's 1974 model and add one source manifestation, such as state-media spoofing, amplified anti-vaxxer personas, O'Connor and Weatherall's polarized-science model, or Tocqueville's account of silenced dissent."},
+    {"kind": "thread", "id": "T37", "path": "threads/Institutions Must Make Integrity Legible and Enforceable.md", "dimension": "source_grounding", "score": 0, "concern": "The evidence paragraph says 'Firing Michael Cohen,' contradicting normalized unit 76, which says law enforcement 'put away Michael Cohen'; the source's firing example concerns three CNN journalists, not Cohen.", "suggested_repair": "Correct the canonical concrete anchor and regenerate the note so it says law enforcement's prosecution or imprisonment of Cohen sent a message about lawbreaking, while retaining firing only for the three CNN journalists; then recheck the rendered hash."}
+  ],
+  "notes": [
+    {
+      "kind": "concept", "id": "constitution-of-knowledge", "name": "Constitution of Knowledge", "path": "concepts/Constitution of Knowledge.md", "note_sha256": "8cc3849c7482eed2efda33eab413b216970cb8d3f24f166c205c3b18025fb5ce", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the namesake concept as an unwritten constitutional social compact of rules, norms, and institutions that turns public disagreement into corrigible knowledge without final authority."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how the fallibilist and empirical rules force conciliation, distribute checking, exploit network intelligence, and make conflict an impersonal error-correcting process."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The U.S.-Constitution analogy, bounded jurisdiction over journals and reports, and active defense against troll and cancel pressures realize the central role across units 11, 41, and 76/80; four placeholder recurrences are flagged as reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the compact from the Reality-Based Community that follows it and from Liberal Science as the inquiry method organized by the broader constitutional frame."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions the concept as the operating system decoded by the root thread, specified by the two-rule thread, and defended by the pluralist-institutions branch."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "reality-based-community", "name": "Reality-Based Community", "path": "concepts/Reality-Based Community.md", "note_sha256": "a3574679e0f37dd173b2d3dd44933d90b114d52523e326c499ab953c6dd93d73", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a structured social network of people and institutions adhering to liberal science's rules, explicitly rejecting the image of disconnected individual inquirers."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains distributed checking across scholarship, journalism, law, government, and science, making objectivity a property of linked community practice rather than solitary expertise."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Institutional connectors, submission of claims for validation, and diverse checkers reconciling one reality provide source-specific recurrence; nine generic unit placeholders remain a flagged reservation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the network of actors from the Constitution of Knowledge's rules and from Liberal Science's rule-governed method."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the community the collective actor behind the root social-achievement claim, the institutional branch, and the disinformation branch's target."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "liberal-science", "name": "Liberal Science", "path": "concepts/Liberal Science.md", "note_sha256": "193e9506dcf201cd8f1a912daa263226ad4dc548869baef3cf8b21c6d305df0b", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines liberal science as open-ended, depersonalized, error-seeking social inquiry under no-final-say and no-personal-authority rules, spanning science, humanities, journalism, law, and intelligence."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how decentralized investigators hold one another accountable so hive-like network activity produces knowledge without a controlling authority."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The paired rules, motivated reasoning, and inquiry beyond laboratory facts ground the concept in the book's cross-field model; placeholders for units 21, 30, and 39 are flagged as reservations."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The only boundary is generic 'nearest contrast' template text and does not distinguish this method from a technical science discipline, its practitioner network, or its constitutional frame."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the general inquiry model to the two operating rules, the broad jurisdiction of public inquiry, and the need for external checks on individual rationality."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "fallibilist-rule", "name": "Fallibilist Rule", "path": "concepts/Fallibilist Rule.md", "note_sha256": "5b36da81f3783c0d58704f26b007b43c9622d600241db81d30e8f3b76c3d763b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "States the no-final-say rule precisely: a public claim is knowledge only if debunkable in principle and only while it withstands attempts at debunking."},
+        {"dimension": "operation", "score": 2, "rationale": "Shows how refusal of final settlement keeps later evidence admissible and makes error hunting and revision normal features of inquiry."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "No-final-say, Popper's mistake-versus-person norm, and correction as constitutional health establish the rule across the argument; five generic recurrence entries are flagged as reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates finality and revisability from the empirical rule's separate concern with personal authority and interchangeable checking."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies one of the two rules required by the critical-persuasion thread and connects it to the dedicated revisability and selective-pluralism threads."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "empirical-rule", "name": "Empirical Rule", "path": "concepts/Empirical Rule.md", "note_sha256": "ad70b1579c3a25f4afdece1aab41f8ae6e541e09498ce4683e41968806953797", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines no personal authority through methods whose result does not depend on the checker's identity, affiliation, or the statement's source."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how discrepant observations become a shared reconciliation problem, converting plural perspectives into one public inquiry."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 61/88/104-degree thermometer and the professor-versus-undergraduate replication case adequately ground this supporting concept; one generic unit 35 entry is flagged as a reservation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes method and impersonal authority from the fallibilist rule's prohibition on irreversible settlement."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the rule inside the paired operating system and links it to the common-reality and persuasion threads that decode its effects."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "critical-persuasion", "name": "Critical Persuasion", "path": "concepts/Critical Persuasion.md", "note_sha256": "384ac76762c2742a24de99760c938f1c6911c91ff53bf30321c970c4ff0b8ecf", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the noncoercive process created when suppression and personal status cannot settle claims, requiring public reasons, criticism, and modification."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how exposure to alternatives filters propositions so acceptance depends on surviving criticism rather than force, popularity, or tribal loyalty."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The paired-rule mechanism, wide-to-narrow social funnel, and Wikipedia dispute-resolution case realize the central role; four generic unit entries are flagged as reservations."},
+        {"dimension": "boundaries", "score": 1, "rationale": "Generic template prose fails to distinguish critical persuasion from ordinary rhetoric, vote counts, free expression alone, or the funnel that institutionalizes selection."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the two rules to knowledge production through the persuasion, funnel, and Wikipedia threads."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "epistemic-funnel", "name": "Epistemic Funnel", "path": "concepts/Epistemic Funnel.md", "note_sha256": "e5795b5bc9618e476143e6c7094f167ffd140a037c31070fedbba3554d33b32f", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a layered selection structure with open entry and progressively stronger editing, peer review, replication, and institutional memory before recognition."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the division of labor between pluralistic input and accountable winnowing, showing why expression supplies raw material but does not itself make knowledge."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The wide-entry/narrow-recognition case and scholarship, journalism, government, and law as filtering layers meet the supporting role; one unit 66 placeholder is flagged as a reservation."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the funnel's structural breadth-to-scrutiny shape from critical persuasion as the interpersonal process moving claims through it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the freedom-versus-scrutiny thread to institutional filtering and the selective allocation of attention."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "epistemic-valence", "name": "Epistemic Valence", "path": "concepts/Epistemic Valence.md", "note_sha256": "946d46b178dbe7b56eb9ed2c97e9e86d614b27192be86deabc0eb7af0c0b86c2", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines positive or negative directional tilt in an information environment's incentives and filters toward correction or amplification and error."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how business models, algorithms, norms, and architecture change what is filtered, accelerated, rewarded, and made visible, making valence redesignable rather than fated."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Reversed pumps, cheap-publication reform, and engagement features that reward display provide source-specific negative and mutable cases; six generic recurrence entries are flagged as reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes a system property concerning accuracy incentives from troll actors and from partisan or ideological bias."},
+        {"dimension": "book_role", "score": 2, "rationale": "Serves as the diagnostic for the digital-architecture branch, the iterative-design remedy, and the historical contingency argument."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "institutional-nodes", "name": "Institutional Nodes", "path": "concepts/Institutional Nodes.md", "note_sha256": "4fc0fff91c63d047f7df3da950794fb1061a0c0741327cdebbb990fd83f990cf", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines professional organizations and practices as the network's durable enablers, connectors, transmitters, credentialers, agenda setters, and accountability mechanisms."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how specialization, records, reputation, training, and repeated review give distributed inquiry memory and correction beyond individual sincerity."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "For a central concept spanning thirteen units, the only substantive entries remain broad sector and integrity summaries, followed by eleven empty designated-unit examples; no two concrete institutional cases are decoded across the recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates durable organizations inside the community from the wider network of individuals, informal norms, and institutions."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the institutional-practice and integrity-enforcement threads to the constitutional analogy that makes institutions, not isolated people, the durable carriers of inquiry."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "validated-propositions", "name": "Validated Propositions", "path": "concepts/Validated Propositions.md", "note_sha256": "6c28e771ca3cbde2378545a4788176499d2d4d6df4d777cbe23b67fb16d29849", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines claims provisionally admitted to public knowledge because they are checkable and have survived relevant social checking."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how submission to the reality-based community confers conditional public status that remains vulnerable to continuing correction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Claim submission and network-held knowledge ground the concept's supporting role, though unit 37 and 41 placeholders add no specific evidence and are flagged as reservations."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The generic boundary fails to distinguish provisional public validation from private conviction, metaphysical certainty, popularity, plausibility, or untested checkability."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the output of social knowledge-making and connects it to bounded public jurisdiction and shared method rather than factual unanimity."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "viewpoint-diversity", "name": "Viewpoint Diversity", "path": "concepts/Viewpoint Diversity.md", "note_sha256": "d4e59bf43827edf011a2c4747c94bc32d38327fe720b6ff1d59a13537735d536", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines materially different perspectives capable of challenging shared assumptions, tying community objectivity to multiplicity rather than homogeneous agreement."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how conflicting expectations direct scrutiny to methods, data, and inferences that one viewpoint would leave invisible, allowing biases to expose one another."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Evolutionary biology's inverted hypothesis, psychiatry's pathologizing consensus, and community-wide bias correction meet the central floor; five placeholders are flagged as reservations."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The boundary is template text and fails to state the note's own material distinctions from demographic representation without intellectual difference and indiscriminate attention to defeated claims."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes viewpoint diversity the remedy in the collective-objectivity thread, the resource destroyed by coercive conformity, and the target of academic procedures."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "epistemic-tragedy-of-the-commons", "name": "Epistemic Tragedy of the Commons", "path": "concepts/Epistemic Tragedy of the Commons.md", "note_sha256": "8587236e7ae62aca823f563a5e7240e3605dcb15ce7084c45b995b2dc511bb02", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the collective-action failure in which individually rewarding conformity, belonging, or signaling aggregates into collective loss of contact with reality."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how estrangement costs and affiliation rewards undercut corrective exchange until apparent consensus outweighs evidence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Belief as belonging, moral rationalization, and institutional incentive design establish the source's private-to-public failure mechanism; three generic recurrence entries are flagged as reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the broad collective-action failure from a spiral of silence as one specific feedback mechanism within it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Positions the tragedy as the social-environment branch's failure mode, stabilized by echo chambers and exploited by organized minorities."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "troll-epistemology", "name": "Troll Epistemology", "path": "concepts/Troll Epistemology.md", "note_sha256": "76d59363ab17022305ba2765320729b053fea3a6874e92d6efea9d6869ad5c87", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a parasitic strategy using outrage, ambiguity, repetition, and distrust to damage the environment for public knowledge rather than establish a coherent rival account."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains flooding, epistemic helplessness, institutional distrust, and emotion replacing factual authority, while specifying the strategy's inability to build knowledge or trust."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bannon's flood-the-zone line, the contradictory Skripal narratives, and the Daily-Stormer-style ambiguity tactic supply distinct source-specific cases; four placeholders are flagged as reservations."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates strategic troll actors from epistemic valence as the enabling environment's property and from ordinary offensive or anonymous speech."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the environmental-attack branch to its trust effect and to the qualification that parasitic falsehood cannot create durable institutions."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "spiral-of-silence", "name": "Spiral of Silence", "path": "concepts/Spiral of Silence.md", "note_sha256": "97191ece2527fc9e1609c9c39e1d0d64970cc9fcb7876502b955d5c6dc0d2b95", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the feedback loop from perceived consensus to quieter dissent to still stronger apparent unanimity."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how opinion misperception and fear of isolation let a determined minority close an intellectual environment without real majority support or formal censorship."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Misread opinion distributions, belief-as-belonging pressure, and organized-minority enforcement realize the mechanism across the book; four empty recurrences are flagged as reservations."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The generic template entry does not distinguish the feedback loop from genuine consensus, echo-chamber information closure, formal censorship, or the broader tragedy of the commons."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the manufactured-consensus thread to canceling and concentrated minority pressure inside the coercive-conformity branch."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "truthiness", "name": "Truthiness", "path": "concepts/Truthiness.md", "note_sha256": "d6873b3ea72a08cd81afcede0cf06b7167bc4b362a850d6d926e18e78e848140", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the substitution of emotional authenticity, moral satisfaction, or political usefulness for checked factual accuracy across political camps."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how selective evidence, half-truth, and feeling let participants evade the reality-based community's discipline when a narrative serves their cause."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The two examples restate the norm and troll exploitation without a concrete episode, omitting unit 85's Colbert redefinition and Gingrich's preference for feelings over FBI crime data."},
+        {"dimension": "boundaries", "score": 1, "rationale": "Generic template prose fails to distinguish truthiness from legitimate private meaning, revisable mistake, deliberate disinformation, or moral interpretation that does not claim factual authority."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places truthiness as the individual temptation rejected by the factual-integrity thread and exploited by ambiguity-and-attention tactics."}
+      ]
+    },
+    {
+      "kind": "concept", "id": "pluralist-resilience", "name": "Pluralist Resilience", "path": "concepts/Pluralist Resilience.md", "note_sha256": "10404ed08f03161e9d209a453158fa0063e0bf9b3081b166c9971ce9633ddca6", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a diverse rule-governed community's built capacity to absorb attack, correct error, and maintain confidence in open inquiry without complacency."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how standards, procedures, mutual support, and organized counter-mobilization convert individual courage into durable resistance to concentrated intimidation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Group counter-mobilization, visible institutional fortitude, and mistake-tolerant correction meet the central role's grounding floor; nine placeholder recurrences are flagged as reservations."},
+        {"dimension": "boundaries", "score": 1, "rationale": "The generic boundary does not separate active pluralist defense from passive tolerance, generic organizational durability, or coercive counter-mobilization that abandons critical persuasion."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the active-defense thread to concrete institutional enforcement and collective organization against coercion."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T00", "name": "Knowledge Is a Social Achievement", "path": "threads/Knowledge Is a Social Achievement.md", "note_sha256": "aa7bcb57a1f7bfc43b1b6c08033940d10efad2d2f70f0a157cea5b00ab27e700", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers the book's central problem by locating dependable public knowledge in a diverse rule-governed checking network rather than any mind, tribe, or authority."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves establish the social system, institutional connectors, comparative self-correction, and the two insurgencies that attack the system's conditions, meeting the root-role floor."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The extended U.S.-Constitution analogy and the book's identification of institutions and norms as the real targets supply two explained anchors for the root claim."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies comparative self-correction rather than infallibility, allowing the network to remain slow, biased, and wrong."},
+        {"dimension": "consequence", "score": 2, "rationale": "Reframes the book's task from finding a certain knower to sustaining an error-correcting social order decoded by the eight major branches."},
+        {"dimension": "connections", "score": 2, "rationale": "Names all eight major branches and distinguishes diagnosis, historical model, rules, jurisdictional qualification, two external/internal threats, and practical defense."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T01", "name": "Social Environments Shape Epistemic Performance", "path": "threads/Social Environments Shape Epistemic Performance.md", "note_sha256": "7595e8fef98efcd2a4cd7dfc48bb9ec0d511d9fff650036fa4d62487ea266c98", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that social-environment design, not individual intelligence alone, determines whether human bias yields learning or tribal error."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from biased-but-adaptable minds through decisive social incentives to the institutional-design implication, providing a distinct major-branch mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Mercier's result that paying people for correct answers improves reasoning concretely demonstrates the same minds performing differently when error becomes costly."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects cognitive fatalism by specifying that people can reason and revise when accuracy matters and their environment supports it."},
+        {"dimension": "consequence", "score": 2, "rationale": "Redirects reform from exhorting smarter individuals toward institutions that alter incentives and connections."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains four child branches as emotion, heuristics, belonging incentives, and collective echo-chamber effects within the parent diagnosis."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T02", "name": "Liberal Orders Organize Cooperation Without Final Rulers", "path": "threads/Liberal Orders Organize Cooperation Without Final Rulers.md", "note_sha256": "248f5939eefa6fde4ddf987e0a080a12676a2ff49cc6a964525936e9e5ed7e7b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's family resemblance among economic, political, and epistemic liberalism: impersonal rules and distributed decisions convert conflict among strangers into cooperation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves establish the need for constitutions, the shared distributed-network mechanism, and the inference that epistemic order is constitutional rather than a loose opinion market."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Adam Smith's social software for impersonal market cooperation provides a concrete analogue for the epistemic cooperation-without-ruler claim."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies dependence on difficult-to-maintain norms and trust, so formal rules do not automatically sustain any of the three orders."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes explicit operating rules necessary once the epistemic order is treated as a constitution rather than casual exchange."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates its four children to mistake-tolerant correction, overlapping expertise, bias cancellation, and the three public goods of the liberal order."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T03", "name": "Public Knowledge Requires Rules of Critical Persuasion", "path": "threads/Public Knowledge Requires Rules of Critical Persuasion.md", "note_sha256": "d6c3b0a30593fb0ef84098d57df89dad76ea0fbf8eadbfa25e687e2da976056d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers how contested claims become public knowledge through corrigible, status-independent checking rather than force, isolation, or shame."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from submission to the community through the fallibilist and empirical rules to the common conversation and filtering process those rules force."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The strange thermometer's incompatible readings of 61, 88, and 104 degrees concretely show why personal authority fails and reconciliatory checking is required."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that checking remains contested and does not mechanically determine every answer, while emphasizing the rules' demanding obligations."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need to decode the persuasion process and the open-entry/stringent-selection funnel generated by the rules."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns distinct roles to four children: no-final-say, no-personal-authority, persuasion, and institutional filtering."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T04", "name": "Public Knowledge Has a Limited but Necessary Jurisdiction", "path": "threads/Public Knowledge Has a Limited but Necessary Jurisdiction.md", "note_sha256": "ef78dd2f1c2b8546fb6f9d070b104cf3042f620e374ae4c5da5448af87dbffab", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Bounds the reality-based community's authority to public factual decisions while leaving private belief, identity, taste, and meaning outside its supremacy."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves establish public jurisdiction, liberal self-limitation, and shared method rather than shared conclusions as the compact's requirement."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Francis Collins's simultaneous NIH work and Christian resurrection belief concretely shows one person inhabiting professional public inquiry and private faith without contradiction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies real boundary friction because private belief affects public choice and the compact depends on public trust."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how exclusive authority over public knowledge can coexist with pluralism and therefore requires institutional and normative elaboration."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects four children to broad-but-bounded inquiry, institutional carriers, shared norms, and shared-method political assent."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T05", "name": "Digital Architecture Can Tilt Information Away From Truth", "path": "threads/Digital Architecture Can Tilt Information Away From Truth.md", "note_sha256": "ffc76fef27495e947d1bebaf507d67bb7c210d89be1837463a73a9b2218c1794", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Attributes digital media's negative epistemic valence to attention-, speed-, and engagement-oriented incentives that do not reliably reward truth or accountability."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves trace reversed filters, the advertising model's attention metric, and the distinction between emitted information and socially achieved knowledge."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Click- and page-view-sensitive engines indifferent to content meaning provide a concrete architectural mechanism for popularity outranking truth."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects technological determinism by making valence alterable through product and institutional redesign, as earlier media history suggests."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns a diagnosis of technological fate into a design problem addressed by historical, constructive, and iterative child branches."},
+        {"dimension": "connections", "score": 2, "rationale": "Differentiates historical precedent, outrage behavior, Wikipedia's constructive case, and adaptive design as four responses to negative valence."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T06", "name": "Troll Epistemology Attacks the Information Environment", "path": "threads/Troll Epistemology Attacks the Information Environment.md", "note_sha256": "27c9eedf739ba5ed49df6f6022468631f3925370cc99adf97b0f0c6f3cb9e73e", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Distinguishes modern disinformation from ordinary falsehood by its attempt to saturate the entire information environment with confusion, repetition, emotion, and distrust."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves explain environmental attack, exhaustion rather than persuasion, and the final target in the credibility of factual custodians."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Skripal campaign's mutually contradictory British, Ukrainian, accidental, suicidal, and revenge narratives concretely demonstrates bewilderment as the intended effect."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the threat by identifying troll epistemology as parasitic and unable to build durable knowledge, trust, or institutions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires defense of mutual scrutiny and trusted institutions rather than endless point-by-point factual correction."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates its children to impunity, tactical ambiguity, trust erosion, and the qualification supplied by reality's counterpressure."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T07", "name": "Coercive Conformity Damages Error Correction", "path": "threads/Coercive Conformity Damages Error Correction.md", "note_sha256": "7a7e6c2174d9bad54670221d6e53e48f775269cbb4f62151213d8d8aef2e2b64", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that punishment making dissent unsafe removes the viewpoint diversity an intellectual community needs to expose shared blind spots."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves establish diversity-dependent objectivity, invisible homogeneous assumptions, and fear-driven suppression before challenges can enter inquiry."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Researchers of different sexual orientations inverting evolutionary biology's background assumption concretely shows a previously homogeneous field gaining a new question."},
+        {"dimension": "qualification", "score": 2, "rationale": "Bounds the remedy as disciplined pluralism rather than equal credibility for all claims or purposeless reopening of settled questions."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes silence, selective pluralism, canceling, and minority political economy necessary submechanisms of the internal attack."},
+        {"dimension": "connections", "score": 2, "rationale": "Labels its children as feedback mechanism, qualification, coercive expression, and concentrated-benefit explanation."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T08", "name": "Pluralist Institutions Need Active Defense", "path": "threads/Pluralist Institutions Need Active Defense.md", "note_sha256": "8a6f93c185c146939afb1727824ccd6e810f0c837b37caca4f02f550538245ab", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that correction, pluralism, and factual integrity survive troll chaos and coercive conformity only through deliberate institutional and civic defense."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves connect institutional nodes to positive valence, value transmission to fortitude, and visible accountability to durable expectations."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "More than 300 synchronized newspaper editorials and seventy-five universities adopting Chicago principles show collective institutions publicly defining independence and academic freedom."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects a one-time cure because incentives and adversaries change and defending institutions can themselves be captured or hollowed out."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives an organized program of institutional enforcement, academic procedure, collective mobilization, and individual factual discipline."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains four child roles as institution-wide enforcement and three applications to universities, collective resistance, and individual integrity."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T09", "name": "Emotion Can Redirect Reasoning Away From Accuracy", "path": "threads/Emotion Can Redirect Reasoning Away From Accuracy.md", "note_sha256": "00469364f1f78a6340fbadf8af008cdcc3889b360307e28dde3d8f2cc59053bc", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the source's motivated-reasoning claim that moral reasoning often rationalizes prior intuitions and social motives instead of impartially weighing evidence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Haidt's persuasion-oriented evolutionary account to the counterintuitive implication that intelligence improves self-justification without improving opposite-side search."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Hume's reason-as-slave formulation, the driver/passenger metaphor, Haidt's press secretary, and the reported modern research make the mechanism source-specific rather than topical."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves a role for reasoning where evidence is concrete and socially available counterargument can educate or persuade."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why individual reasoning requires the external checks supplied by deliberately designed social environments."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the cognitive-motivation source inside the broader social-environment diagnosis and ties its moves to Liberal Science and the commons failure."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T10", "name": "Cognitive Shortcuts Create Predictable Error", "path": "threads/Cognitive Shortcuts Create Predictable Error.md", "note_sha256": "9d2f93bc681b13928d5963e6dc32346cc80f8f7b426b7cbd814372e8a8f9699a", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that useful heuristics systematically distort complex or emotionally loaded judgment and therefore can be manipulated before evidence is assessed."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the source's recurring bias inventory to familiarity bias's specific result that even debunking can increase belief by repeating a false claim."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The named catalogue of optimism, availability, familiarity, fluency, anchoring, framing, and source-confusion biases makes predictable, exploitable error concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes unavoidable, often useful shortcuts from treating their outputs as sufficient public validation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need for external institutional checks because private intuitions fail in patterned rather than merely random ways."},
+        {"dimension": "connections", "score": 2, "rationale": "Places heuristic error inside the social-environment parent and connects its mechanism to epistemic valence and fallibilist correction."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T11", "name": "Belief Can Function as Belonging", "path": "threads/Belief Can Function as Belonging.md", "note_sha256": "409c4a3c72da8373dba65b3cab46ffdb8fe3d581c6859625a8fb3198f2685f2c", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that beliefs can be defended for loyalty, status, and group membership, making factual correction socially costly."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves explain identity-protective cognition and generalize the mechanism from moral or metaphysical claims to any technical belief made sacred by a group."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The skin-cream versus gun-control data experiment, especially more-numerate participants becoming more ideologically biased, directly demonstrates motivation overriding analytic ability."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates harmful belonging incentives from groups that reward honesty, correction, and contact with outsiders."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why information delivery alone cannot repair socially rewarded false belief and why institutional incentives must change."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as the belonging incentive within the social-environment diagnosis and links its mechanism to the commons failure and silence pressure."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T12", "name": "Echo Chambers Turn Private Bias into Collective Error", "path": "threads/Echo Chambers Turn Private Bias into Collective Error.md", "note_sha256": "a2b99610d45d150bc73f526db9a7cfc88d49adba9a4b998a6ff6a349a92e2064", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that sincere information seekers become collectively irrational when they rely on one another and lose corrective contact with outsiders."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from socially enmeshed belief to mutual repetition and amplification, explaining how individually rational checking becomes a collective commons failure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Society of Earnest Men, inflammatory pamphlets, staged demonstrations, suppressed moderates, and the Civil War outcome anchor the closed-loop mechanism historically."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes group failure contingent on network closure and therefore reversible through diverse accountable criticism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives structural reconnection to outside criticism rather than merely more sincere internal information seeking."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as the collective result of the social-environment diagnosis and ties it to the commons failure, viewpoint diversity, and the silence feedback loop."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T13", "name": "Correction Must Target Mistakes Rather Than Persons", "path": "threads/Correction Must Target Mistakes Rather Than Persons.md", "note_sha256": "7b05208fe8b4d9624f45f496d6ad11d641c82374a5c1c6c8c8470f866e0c84bb", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that correction works better when admitting error remains compatible with membership, reputation, and further contribution."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Peircean fallibilism and disconfirmation to Popper's separation of hypotheses from persons so fresh mistakes remain available as epistemic raw material."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Popper's evolutionary epistemology, with hypotheses as mutations and error elimination as selection, grounds the kill-the-mistake norm in a specific model."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves sanctions for serious misconduct while distinguishing ordinary fallibility and correction from social annihilation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Requires institutions to make error admission psychologically and professionally survivable and defense mechanisms to protect those norms."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as a self-correction norm inside liberal orders and grounds its reasoning in the Fallibilist Rule, Institutional Nodes, and Pluralist Resilience."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T14", "name": "Networked Inquiry Needs Overlapping Expertise", "path": "threads/Networked Inquiry Needs Overlapping Expertise.md", "note_sha256": "a48d3de213b8f300bf8a29ee46de0091fac1cc7bb4765199f0bc15d368afab1f", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that overlapping specialist communities let the network know more than any participant by transmitting evaluation across bounded expertise."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from each scientist's tiny domain through chains of overlapping competence to objectivity as a property located on the network."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Polanyi's republic of science and its thousands of opinion fragments linked by consensual chains provide a source-specific formal model of second-hand network knowledge."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies that overlapping links can transmit error when closed or captured, making openness and diversity causal conditions rather than optional virtues."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need for diverse-bias correction and anticipates the conformity branch's warning about network closure."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as the network mechanism inside liberal cooperation and identifies Reality-Based Community and Validated Propositions as the relevant network and output concepts."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T15", "name": "Diverse Biases Can Produce Collective Objectivity", "path": "threads/Diverse Biases Can Produce Collective Objectivity.md", "note_sha256": "a32b1e797c642773b86da7a126ea8176ad6067b38ac7cb02a170fb4e009ea80c", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that collective objectivity depends on differently biased participants searching for one another's errors, not on individually bias-free scientists."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from asymmetric visibility of others' mistakes to organized community-wide checking and correction rather than personal epistemic purity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The astronomer's public correction and standing ovation plus the Decety retraction after outside data checking concretely show error exposure without personal destruction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies delayed or incomplete correction when viewpoint diversity, access, or professional incentives are weak."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes viewpoint diversity a precondition for liberal cooperation and explains why the later conformity branch is an internal threat."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as liberal inquiry's correction dynamic and links it to Viewpoint Diversity, the Reality-Based Community, and fallibilist revision."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T16", "name": "A Good Epistemic Order Provides Knowledge Freedom and Peace", "path": "threads/A Good Epistemic Order Provides Knowledge Freedom and Peace.md", "note_sha256": "6aca8f4f74c7c019c7c9e5b0400f76ace2eb1cd17a34a953dc99198d1f01b5e0", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States unit 30's explicit triadic standard for epistemic regimes: cumulative warranted knowledge, intellectual freedom, and peaceful management of disagreement."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The note defines the three goods and invokes emergent group reasoning but does not explain the source's distinct causal or institutional pathway by which liberal science delivers each good."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Haidt's neuron analogy grounds social emergence, not the claimed performance on knowledge, freedom, and peace; the source's journal-growth, Polanyi, and creed-war evidence is omitted."},
+        {"dimension": "qualification", "score": 1, "rationale": "The statement that the goods conflict in difficult cases is generic and names neither unit 30's authoritarian research counterexample nor liberal inquiry's continuing polarized disputes."},
+        {"dimension": "consequence", "score": 2, "rationale": "Uses the triadic standard to compare liberal science with regimes that trade apparent certainty or unity for freedom and peace."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as the public-goods evaluation within the liberal-orders branch and ties emergent reasoning to Liberal Science and Pluralist Resilience."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T17", "name": "Fallibilism Keeps Knowledge Revisable", "path": "threads/Fallibilism Keeps Knowledge Revisable.md", "note_sha256": "96bc8a9846e4f5d97affbfa5eac9df3df81884b03d320baf59b882b7eeff4b06", "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that public knowledge remains provisional only while open to challenge and surviving continued attempts at correction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from no-final-say and active error hunting to the exclusion of authorities and activists who shut down or preordain inquiry."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The evidence paragraph simply restates provisional survival and offers no concrete application or case, so it misses the supporting-role anchor floor despite unit 34's named claims and inquiry-closing moves."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes revisability from giving every rejected or implausible claim perpetual, equal attention."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need for a separate impersonal-checking rule and for a funnel that admits challenge while conserving earned knowledge."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the first operating rule beneath critical persuasion and connects the rule to provisional validated propositions."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T18", "name": "Impersonal Checking Creates a Common Reality Problem", "path": "threads/Impersonal Checking Creates a Common Reality Problem.md", "note_sha256": "eb067bb7c6a37db6ba6083a8d04c3693c90f2d434eb04da3a032af21a5636fbf", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that public validation depends on methods assessable by differently situated people rather than personal or tribal status."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from no personal authority to the requirement that discrepant readings be reconciled inside one common conversation about one reality."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Sterling Professor versus undergraduate replication comparison concretely shows earned expertise remaining compatible with interchangeable checking."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that interchangeability concerns standards and replicability, not identical experience or the elimination of complex credentials."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives critical persuasion as the social process of reconciling viewpoints and institutional selection as its implementation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as the empirical rule within the parent and connects it to Critical Persuasion and the Reality-Based Community it forces into shared inquiry."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T19", "name": "Persuasion Replaces Coercion as the Route to Knowledge", "path": "threads/Persuasion Replaces Coercion as the Route to Knowledge.md", "note_sha256": "02b90a09273a189e8a330c0c667069ab85083c4b67e44d4cd8acb175c6bc0a6f", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that advocates unable to silence or dominate must modify, support, criticize, and explain claims until other checkers grant noncoercive acceptance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from persuasion rather than purchase as the exchange mechanism to millions of repeated negotiations forming a dynamic error-correcting web."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The correction of Holmes's marketplace metaphor with the political marketplace's negotiated lawmaking grounds persuasion rather than consumer choice as the mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates checked persuasion from popularity and notes its dependence on access, power distribution, and institutional integrity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the epistemic funnel as the actual layered structure through which repeated persuasion gains or loses recognition."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as the process generated by the parent rules and ties it to Critical Persuasion, Fallibilist Rule, and Empirical Rule."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T20", "name": "Freedom Supplies Input but Scrutiny Makes Knowledge", "path": "threads/Freedom Supplies Input but Scrutiny Makes Knowledge.md", "note_sha256": "2aea3e50a3cec879b76138ce73d21c0727beb57c019999c96182c3ef37023fe1", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that open speech supplies hypotheses and criticism while progressively stronger professional checking is what grants recognition as knowledge."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from millions of inputs through testing, editing, review, publication, citation, and replication to the inference that speech is necessary but not sufficient."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The source's wide intake and narrow valve concretely maps the fallibilist rule to entry and the empirical rule to expert winnowing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies biased or exclusionary filters as a real failure mode requiring openness, pluralism, correction, and oversight."},
+        {"dimension": "consequence", "score": 2, "rationale": "Supports exclusivity over validated public knowledge while keeping initial participation open and therefore prepares the jurisdiction branch."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the filtering implementation of the parent rules and ties its moves to Epistemic Funnel, Critical Persuasion, and Institutional Nodes."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T21", "name": "Public Inquiry Can Address More Than Laboratory Facts", "path": "threads/Public Inquiry Can Address More Than Laboratory Facts.md", "note_sha256": "c20a099ef894fe44e89465ed4382bd68f53ad00d77a5cda66d2175cef87d5c1b", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that accountable comparison can advance empirical, historical, legal, aesthetic, and moral questions rather than only laboratory propositions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from replicable impersonal persuasion as the broad meaning of checking to the community's ability to adjudicate any proposition for which suitable rules can be developed."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Thought experiments, logical analysis, consistency with experience and established facts, credibility, and persuasiveness make the source's broader checking repertoire specific."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits outcomes to partial or directional consensus and excludes private commitments that do not make public knowledge claims."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need to identify institutions and cross-field norms that carry method-bound inquiry across heterogeneous domains."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the broad-but-bounded jurisdiction child and relates it to Liberal Science, Critical Persuasion, and Validated Propositions."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T22", "name": "Institutions Convert Norms Into Durable Practice", "path": "threads/Institutions Convert Norms Into Durable Practice.md", "note_sha256": "6d04d6949d3a493993bcaf78dd95dd8efafe7e1977857cd529ec1fcb4fe01e12", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that professional institutions make large-scale inquiry durable by training, recording, allocating attention, checking, and enforcing accountability."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from four professional sectors and their repeated practices to the shared integrity signal that being ordered to disregard findings means one is no longer doing the job."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Scholarship, journalism, government, and law are each mapped to gathering, review, correction, and the cross-sector firing-offense norm against fabrication."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies institutional capture and corruption, making independence and pluralism part of institutional design rather than automatic by-products."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives shared norms as the content institutions must reproduce and active defense as protection against capture."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as the infrastructure required inside bounded public jurisdiction and connects its moves to Institutional Nodes, Reality-Based Community, and Epistemic Funnel."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T23", "name": "Shared Norms Unite Diverse Fields", "path": "threads/Shared Norms Unite Diverse Fields.md", "note_sha256": "3c416e16534f4207103f14741707811e583fc2213009040ab7aa6bfdc84a49bb", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that fallibilism, objectivity, accountability, pluralism, civility, and professionalism create procedural citizenship across otherwise different fields."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from common cross-sector commitments to unity through inquiry and criticism rather than ideology or a single technical method."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Reasonable-person standards, adversarial court evidence, standardized police and prosecution methods, and disclosure concretely illustrate interchangeability across law and government."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that informal norms can decay without obvious formal collapse and therefore require visible maintenance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Supports bounded public authority through procedural unity while preserving the viewpoint plurality needed for correction."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the normative core of the jurisdiction parent and relates it to Reality-Based Community, Liberal Science, and Pluralist Resilience."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T24", "name": "Shared Method Matters More Than Shared Facts", "path": "threads/Shared Method Matters More Than Shared Facts.md", "note_sha256": "c0541df942f319c6b0b286188afb8e15861a1970dd561347f21f37fabaea0489", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that liberal cohesion requires allegiance to reality-based methods and institutions, not universal factual agreement or common private belief."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the scarcity of shared facts to four required forms of assent: rules and professionals, reality-based decisions, public trust, and respect for underlying values."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Belief in angels, demons, geocentrism, and vaccine-autism links amid a continuing reality-based community concretely shows factual disagreement coexisting with method-based order."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies sufficient public trust and factual literacy as vulnerable enabling conditions rather than assuming method allegiance persists automatically."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes digital and troll attacks on institutional trust direct constitutional threats even when they do not secure agreement on any single false story."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as the political condition of bounded jurisdiction and relates the method compact to the Constitution of Knowledge, Validated Propositions, and the Reality-Based Community."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T25", "name": "Information Revolutions Need Truth-Friendly Institutions", "path": "threads/Information Revolutions Need Truth-Friendly Institutions.md", "note_sha256": "fafa0d5c66c9ea09a4dc2b56676131f434ecf5c557d76e676e3416260dc69d5d", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that media technologies do not determine their own epistemic consequences; professional norms and institutions eventually shape whether flows favor correction or deception."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the printing press's crisis through sensational nineteenth-century journalism to institutional reform as the determinant of valence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Movable type becoming roughly 300 times cheaper and rapidly spreading Malleus Maleficarum, panic, and mass killing provides a precise pre-digital parallel."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies that institutional repair is slow, incomplete, and no guarantee against consequential mistakes."},
+        {"dimension": "consequence", "score": 2, "rationale": "Supports constructive design as historically possible without treating improvement as automatic."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as the historical basis for the parent design diagnosis and prepares Wikipedia and iterative design as positive-valence children."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T26", "name": "Outrage Design Rewards Display Over Deliberation", "path": "threads/Outrage Design Rewards Display Over Deliberation.md", "note_sha256": "e66eddbd1737035d5e91677243b9f274681c26505f5afe7f26098dfcd83d4f5e", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that frictionless reaction, sharing, and visible audience metrics reward identity and status display over reflection, communication, or verification."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from attention as a visible reward to interfaces channeling ordinary tribal cognition, locating the mechanism in affordances rather than immutable users."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Justine Sacco's 170-follower tweet becoming tens of thousands of tweets and a firing during an eleven-hour flight concretely demonstrates amplification into a pile-on."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects puppet-like technological determinism and preserves digital media's capacity for education, correction, and solidarity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes changed affordances a plausible remedy and connects the behavioral mechanism to iterative product design."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this thread as the behavioral mechanism within negative-valence architecture and connects its moves to Epistemic Valence, Spiral of Silence, and Troll Epistemology."}
+      ]
+    },
+    {
+      "kind": "thread", "id": "T27", "name": "Collaborative Rules Can Make Open Systems Self-Correcting", "path": "threads/Collaborative Rules Can Make Open Systems Self-Correcting.md", "note_sha256": "7a68138783775e0cb1984af3ef3747f2a54a0f22c5ac550ff48c44d870853a91", "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Claims that an anyone-can-edit reference becomes comparatively reliable through one shared reality, neutral dispute resolution, and evolved accountability rules."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Wikipedia as a social community rather than platform to administrators, arbitration, attribution, and revision history as the structures that reward correction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Wikipedia's thousand-plus administrators, supreme-court-like arbitration, and reported Britannica-level reliability ground the positive-valence case in a working institution."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats Wikipedia as exceptional and dependent on founding commitments and continuing evolution, not proof that openness self-organizes toward truth."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows positive digital valence is institutionally achievable and motivates generalization through the iterative-design sibling."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this child as a constructive application within the negative-valence parent and relates it to Institutional Nodes, Critical Persuasion, and Epistemic Valence."}
+      ]
+    }
+  ]
+}

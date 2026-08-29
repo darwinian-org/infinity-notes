@@ -1,0 +1,948 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "changing-world-order",
+  "generated_at": "2026-08-20T19:33:41Z",
+  "section_records_sha256": "8a99790aecfaac4e409ac0fe3372c9ec5e7c24ec705da30b70e4b98d54a41a82",
+  "score_summary": {
+    "concepts": {"total": 12, "score2": 12, "below2": 0},
+    "threads": {"total": 33, "score2": 19, "below2": 14}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "conflict-escalation",
+      "path": "concepts/Conflict Escalation.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The first Chapter 5 example is labeled 'Five-domain external escalation' even though its text describes internal escalation from populism to civil war; the evidence remains sufficient overall, but the label reverses the example's domain.",
+      "suggested_repair": "Rename that example to identify the internal six-stage escalation, or replace its setup with Chapter 6 evidence that actually covers the five external domains."
+    },
+    {
+      "kind": "concept",
+      "id": "external-order",
+      "path": "concepts/External Order.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Introduction example is labeled 'Internal-order cycles embedded in the whole' while its setup is specifically about external-order change; the remaining seven anchors keep the dimension sufficient.",
+      "suggested_repair": "Rename the example 'External-order cycles embedded in the whole' so its label agrees with its Introduction anchor."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Reserve-Currency Privilege Extends Borrowing Capacity.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both reasoning moves repeat the Chapter 11 claim that 1971-91 demonstrated reserve-currency benefits; neither reconstructs how foreign demand, own-currency denomination, and monetization extend borrowing capacity.",
+      "suggested_repair": "Replace one duplicate benefit statement with a mechanism move tracing foreign dollar demand to lower-cost borrowing and the ability to monetize own-currency debt, then connect that mechanism to late-cycle over-borrowing."
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "path": "threads/Reserve-Currency Privilege Extends Borrowing Capacity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Bretton Woods establishes how the dollar obtained reserve status but does not demonstrate the claimed extension of borrowing capacity, and the claim that the issuer controls who gets the currency comes from Chapter 13 although only source unit 21 is bound.",
+      "suggested_repair": "Add a Chapter 11 case showing dollarized global lending or guns-and-butter borrowing, and either bind unit 23 for the control channel or remove that unbound subclaim."
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "path": "threads/Currency Transitions Accompany Shifts in Power.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The link to T07 says the privilege is inherited by 'the parent's successor,' but T08's actual parent is the money-confidence thread, leaving the referent and graph relationship unclear.",
+      "suggested_repair": "State directly that the pound-to-dollar transition transfers the borrowing privilege decoded by T07, without referring to an unspecified parent or successor."
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "path": "threads/Internal Conflict Weakens National Capacity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The 1917-1991 Russian anchor illustrates a later internal-order collapse, not the thread's central mechanism that civil war drains attention and finances, invites foreign participation, and clusters with external war.",
+      "suggested_repair": "Use a Chapter 5 civil-war case with identified foreign participation, or explicitly show which foreign interventions in the Russian Civil War demonstrate the capacity-and-exploitation mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "path": "threads/Rising and Established Powers Face a Structural Conflict.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its only concrete anchor is a placeholder saying the designated chapter supplies the evidence, with the generic reference 'Chapter — on the claim's source grounding'; it does not itself establish the structural-conflict claim.",
+      "suggested_repair": "Replace the placeholder with a located Chapter 13 case, such as the US network of more than seventy bases confronting China's multi-domain challenge, and explain how that case proves the structural position."
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "path": "threads/Debt Relationships Can Become Geopolitical Vulnerabilities.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "The T07 prerequisite is substantively valid, but its explanation calls T07 'the parent's borrowing thread' even though T15's parent is T13; this is a localized graph-role wording error.",
+      "suggested_repair": "Say that T07 explains the reserve-currency privilege that created the cross-held debt stock, without calling it the parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "path": "threads/Education and Innovation Reinforce Each Other.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The reasoning traces education to innovation and then through productivity to reserve status, but never supplies the return path by which innovation strengthens education; it does not decode the mutual reinforcement asserted by the title and claim.",
+      "suggested_repair": "Add a source-backed feedback move showing how innovation-generated wealth, institutions, or learning capacity reinvests in education, or narrow the claim to education driving innovation within the wider determinant cycle."
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "path": "threads/Education and Innovation Reinforce Each Other.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Dutch public-company anchor demonstrates inventiveness producing financial institutions, but it does not demonstrate education producing innovation or the claimed two-way reinforcement.",
+      "suggested_repair": "Bind and explain a source case that explicitly connects broad learning or education to innovation and, if mutuality is retained, a second case or passage supporting the feedback into education."
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "path": "threads/Diversification Protects Against Model Error.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two required reasoning moves are near-verbatim duplicates about growth, inflation, risk premiums, and discount rates, so the supporting thread has only one substantive move and no explanation of how cross-country diversification protects against empire-cycle error.",
+      "suggested_repair": "Keep one four-driver premise and replace the duplicate with a distinct mechanism connecting uncorrelated environment and country exposures to reduced dependence on any one forecast."
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "path": "threads/Diversification Protects Against Model Error.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The only Evidence and Cases item is a generic placeholder with a whole-unit reference; it provides no source case for model error or diversified survival.",
+      "suggested_repair": "Replace the placeholder with Chapter 7's cross-country great-power return record or a concrete four-environment portfolio comparison and explain how it exposes survivor or model error."
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "path": "threads/Diversification Protects Against Model Error.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The T28 prerequisite explanation calls probabilistic preparation 'the parent,' but T22's actual parent is T21, obscuring whether the edge is ancestry or a cross-branch dependency.",
+      "suggested_repair": "Describe T28 explicitly as a cross-branch prerequisite whose uncertainty discipline motivates diversification, while retaining T21 as the graph parent."
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "path": "threads/Leading Indicators Improve Position Awareness.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both reasoning moves are exactly the same statement that gauges reflect current health and lead future health; the note therefore lacks the supporting role's second distinct inferential move.",
+      "suggested_repair": "Replace the duplicate with a mechanism that explains how the eighteen determinant readings and their backtested relationship to next-decade growth yield a position assessment."
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "path": "threads/Leading Indicators Improve Position Awareness.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The T28 prerequisite says the indicators feed 'the parent's preparation,' although T23's actual parent is T21; the cross-branch relation is useful but mislabeled in prose.",
+      "suggested_repair": "State that T23 supplies probability inputs to T28 as a cross-branch dependency, and separately explain how those inputs constrain the capital-allocation parent T21."
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "path": "threads/Decline and Renewal Are Sequenced Rather Than Simultaneous.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The premise and evidence repeat the same rise-top-decline sequence, while the corkscrew move distinguishes trend from cycle but does not explain the claim's key reversal difficulty; the major role lacks three distinct reasoning moves.",
+      "suggested_repair": "Retain one phase-sequence move, add a causal move showing how accumulated debts, gaps, and overextension must be unwound, and use a distinct historical or diagnostic implication for the third move."
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "path": "threads/Decline and Renewal Are Sequenced Rather Than Simultaneous.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The concrete anchor is a generic Chapter 1 placeholder, and the claim that reversal requires undoing many already-done things is explicit in Chapter 14 source unit 25 but that unit is not among this record's source_chapters.",
+      "suggested_repair": "Add source unit 25 and anchor the reversal mechanism in its spending-versus-earnings and liabilities-versus-assets example, while retaining unit 9 for the three-phase sequence and lags."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/Transition Resets Can Begin Renewal.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Both moves restate that destruction leads to a new order; neither explains the claim's mechanism in which victors install rules, institutions, and a monetary system that permit the next productive upswing.",
+      "suggested_repair": "Split the chain into destruction of the old order, victor-led institutional and monetary reconstruction, and the resulting peace-and-prosperity incentive, each grounded in the source."
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "path": "threads/Transition Resets Can Begin Renewal.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The sole concrete anchor is a generic Chapter 1 placeholder rather than a case that terminates in evidence, despite unit 9 containing the 1930-45 destruction and Bretton Woods/US-governance reset.",
+      "suggested_repair": "Replace the placeholder with the 1930-45 to 1945 reset, naming Bretton Woods, the UN, World Bank, and IMF and explaining how the settlement initiated the building phase."
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "path": "threads/A New Order Needs Both Legitimacy and Productivity.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its only concrete anchor is a generic complete-unit assertion; it does not test legitimacy and productivity against any of Chapter 8's actual settlements.",
+      "suggested_repair": "Use the Peace of Westphalia or Congress of Vienna/Pax Britannica as a located case and explain separately how accepted rules and a productive peace account for the order's endurance."
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "path": "threads/Sustaining Strength Requires Correcting Excesses Early.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "For a major thread, the premise and evidence both say extremes reverse when intolerable, leaving only two distinct moves and no worked mechanism showing what early correction changes before liabilities and conflict become locked in.",
+      "suggested_repair": "Replace the repeated evidence with a distinct corrective mechanism using the source's spending, earnings, assets, liabilities, or broad-based productivity choices, then show how acting early changes the later constraint."
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "path": "threads/Sustaining Strength Requires Correcting Excesses Early.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The only concrete anchor is a generic assertion that Chapter 14 supplies the evidence; it gives no country, episode, or measurable position for the early-correction prescription.",
+      "suggested_repair": "Replace it with Chapter 14's roughly seventy-percent-through-the-cycle US assessment and its concrete work-more/consume-less reversal choices, explaining what they show about timing."
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "path": "threads/History Supplies Mechanisms, Not Guarantees.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The T28 edge says the probabilistic stance is what 'the parent prescribes,' but T30's actual parent is T29; this confuses the valid cross-branch dependency with graph ancestry.",
+      "suggested_repair": "State that T30 supplies the epistemic prerequisite for T28's probabilistic preparation, while T29 remains the parent application concerned with early correction."
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "path": "threads/Conflict Can Destroy the Wealth It Was Meant to Protect.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The record binds only Chapter 8 source unit 18 and supplies a generic placeholder anchor, but the note's central statement that big-war losers are wiped out and winners suffer severe consequences and large debts appears in Chapter 14 source unit 25; the declared source does not support the key claim as rendered.",
+      "suggested_repair": "Bind unit 25 for the winners-and-losers debt mechanism and the relevant external-order unit for tit-for-tat over-fighting, then replace the placeholder with a located war case that shows wealth destruction despite victory."
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "path": "threads/Renewal Depends on Rebuilding Productive Cooperation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence and Cases section is a whole-unit placeholder, so the source-specific peace-is-profitable reasoning has no concrete case demonstrating cooperation-led renewal or strength-backed restraint.",
+      "suggested_repair": "Add a Chapter 14 case such as US-USSR mutually assured destruction restraining hot war, or a post-conflict cooperative recovery case, and explain how it supports productive renewal rather than mere non-war."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "big-cycle",
+      "name": "Big Cycle",
+      "path": "concepts/Big Cycle.md",
+      "note_sha256": "c778f97344edb5b73b5d953b3ecb4069fd62103daa723f8ea8692fb5652546e9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Dalio's composite cycle through the eight determinants, three nested cycles, and Rise, Top, and Decline phases."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the reinforcing rise from education through reserve-currency status, its reverse under excess, and the corkscrew relation to productivity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Introduction, Chapter 1, and Chapter 14 examples ground interacting powers, the three-phase archetype, and internal-stage reversal markers."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the composite oscillation from the productivity trend and from the debt cycle as only one component."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept as the root frame for T00, the sequencing thread T25, and the probabilistic-history thread T30."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "debt-cycle",
+      "name": "Debt Cycle",
+      "path": "concepts/Debt Cycle.md",
+      "note_sha256": "3b9dc128beab44ac187f1a325d798191a59a8db3543dc2ecf2c96151439c5554",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the short business cycle and six-stage 50-75 year debt cycle, including the central bank's terminal loss of transmission."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces credit-created spending through repayment obligations, diminishing easing, monetization, restructuring, default, or devaluation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Seven chapter-bound examples cover the six stages, four debt-reduction levers, currency devaluation, Bretton Woods, and US-China creditor exposure."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the debt cycle from the three-cycle Big Cycle and from capital allocation's decision about what borrowing funds."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the financial mechanism beneath T01 and the late-cycle pressure used by T06 and T15."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "reserve-currency",
+      "name": "Reserve Currency",
+      "path": "concepts/Reserve Currency.md",
+      "note_sha256": "da86fe1a83c1375dc327fd5d13259e344cca490a6586da3c6ffbf20dbe99c3de",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines global medium-of-exchange and storehold status as a lagging power rooted in trade and capital-flow dominance."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains own-currency borrowing and monetization as both the source of exorbitant privilege and chronic-devaluation risk."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The dollar-gold break, guilder-pound succession, Bretton Woods, and capital-war channels provide recurrent source-specific cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates reserve status from the debt cycle that exploits it and the external order it helps an incumbent enforce."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the benefit in T07, the printing cost in T06, and the lagged empire transition in T08."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "internal-order",
+      "name": "Internal Order",
+      "path": "concepts/Internal Order.md",
+      "note_sha256": "f682b2c9f80d7e6fc64644322b67935639c6eca68a079ea9c276d9facef052ef",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines enforceable domestic rules, institutions, and resource allocation and locates them in a six-stage order-disorder cycle."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how broad prosperity sustains legitimacy and how gaps, bad finances, and shocks move the order toward conflict."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Introduction, Chapters 1, 5, 8, and 14 ground recurrence, six stages, empire cases, and visible breakdown markers."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts law-backed domestic order with power-backed external order and the wealth gap as a condition within the system."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates the concept under T09 and the distribution, capacity, and adaptation threads T10-T12."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "external-order",
+      "name": "External Order",
+      "path": "concepts/External Order.md",
+      "note_sha256": "43ab2d4ededde37094cfb9993bbe26fca1234735a677c5003f4520e7873626ae",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the state-to-state power system by its lack of effective law, enforcement, adjudication, and binding collective authority."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces relative-power convergence into five-domain competition and the point at which military conflict weaponizes the other domains."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Eight anchors span the Big Cycle, raw-power rule, empire succession, British-US positions, and the US-China rivalry, despite one mislabeled example."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes external power relations from enforceable internal order and from reserve currency as one determinant of order."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept beneath T13 and T16 and as the arena for the structural-rivalry and war-cost threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "productivity",
+      "name": "Productivity",
+      "path": "concepts/Productivity.md",
+      "note_sha256": "951915a071b3dec3d2235f6d180433cb9d622327547e3ea7b66b97ade4a28fd6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines output per person from learning, building, and inventiveness as the evolutionary uptrend and as self-sufficient-plus human capital."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how education, work, cooperation, and invention raise durable output while debt cycles swing activity around that trend."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Five cases tie productivity to human capital, legitimate distribution, productive borrowing, the 500-year uptrend, and material order."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the real-output trend from Big-Cycle oscillation and from the capital-allocation decision that enables it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows why T17 treats productivity as durable power and why T04 and T32 depend on productive use and cooperation."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "capital-allocation",
+      "name": "Capital Allocation",
+      "path": "concepts/Capital Allocation.md",
+      "note_sha256": "9a37678431dfb0abe8f0655fb264ee1f844c86f023d148a25ad8b83896beaa46",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines how governments, central banks, and investors direct money and credit across uses, countries, assets, and environments."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains savings-to-investment conversion and why productive credit repays debt while consumptive allocation devalues money."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Dutch capital markets, the eight powers, Chapter 3 allocation, Chapter 7 productivity, and the investing cycle ground the mechanism."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes what credit funds from credit's cyclical quantity and the resulting productivity from the allocation decision."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the bridge decoded by T04 and T21 and the portfolio discipline used by T22 and T24."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "wealth-gap",
+      "name": "Wealth Gap",
+      "path": "concepts/Wealth Gap.md",
+      "note_sha256": "5f97329f92c0d8450a5c4aeea8550cf7fb6cbf71edb94a3241a69605fd960b75",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines domestic income, wealth, and values differentials by their interaction with suffering, power, and political grievance."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the toxic mix of gaps, bankrupt finances, and shock and the QE feedback that widens the gap late in the cycle."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 5 toxic-mix case is source-specific and sufficient for a supporting concept with one material source recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the gap as a trigger condition from internal order as system and conflict escalation as the ensuing process."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept as the driver of T10 and a condition in T11's internal breakdown."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "conflict-escalation",
+      "name": "Conflict Escalation",
+      "path": "concepts/Conflict Escalation.md",
+      "note_sha256": "fd7f519d29f6a6b0410256e4190e261d3b8941a40e66245a35249c83aa545558",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines self-reinforcing stage progression internally and across the five external conflict domains, including tit-for-tat dynamics."},
+        {"dimension": "operation", "score": 2, "rationale": "Uses bloodshed, non-military lead time, and the game-of-chicken response pressure to explain how stages advance without becoming fate."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 5, 6, 8, and 13 ground civil-war stages, five-domain war, 500-year timing, and US-China conflict; one Chapter 5 label is reversed."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes escalation as a process from external order as a structure and the wealth gap as one domestic trigger."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the dynamic to T13, T10, and the destructive consequence in T31."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "transition-reset",
+      "name": "Transition Reset",
+      "path": "concepts/Transition Reset.md",
+      "note_sha256": "6b276bcb0d4e4d5cc79d1aeb56e4951a5f3b62ca0cebdd3a7ab950c358770ad7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the discrete post-conflict re-founding of rules, institutions, and money by victors as a Big-Cycle inflection."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how war destroys an order and how legitimacy plus productivity determine whether the successor reset actually renews."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Eight anchors cover debt, currency, civil-war, external-war, empire, Vienna/post-1945, and Chapter 14 reset forms."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a discrete reset from the continuous Big Cycle and from the standing internal order it may replace."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates the concept at T25's inflection, T26's renewal possibility, and T27's quality test."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "leading-indicators",
+      "name": "Leading Indicators",
+      "path": "concepts/Leading Indicators.md",
+      "note_sha256": "1c60062bef9df1a24214e64eedd1a6c02cdab2312a731e73318cda2a1e513e77",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the eighteen-determinant gauges and quantifies their next-decade prediction rate and correlation."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains current-health and future-direction use while limiting timing precision and retaining judgment for leadership and shocks."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Determinant, civil-war marker, investor, Chapter 14 gauge, and appendix backtest cases ground both national and portfolio uses."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the gauge from the cycle it measures and from the decision discipline that acts on uncertain readings."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the measurement basis of T23 and the probability input used by T28."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "probabilistic-preparation",
+      "name": "Probabilistic Preparation",
+      "path": "concepts/Probabilistic Preparation.md",
+      "note_sha256": "6601c93099ac32d6bcd22386a4efa7350b97c59bc2892d8c98d0443abf9fb1af",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a survival-first discipline of possibility mapping, intolerable-loss removal, diversification, deferral, and triangulation."},
+        {"dimension": "operation", "score": 2, "rationale": "Orders the practice from worst-case protection through unrelated attractive bets to upside built on a protected base."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 7 environment balancing, Chapter 14 worst-case elimination, and appendix imperfect gauges provide three source-specific uses."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates preparation from leading-indicator inputs and from the broader capital-allocation decision it constrains."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept behind T28 and the diversification and survival applications T22 and T24."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T00",
+      "name": "National Power Moves Through Interlocking Cycles",
+      "path": "threads/National Power Moves Through Interlocking Cycles.md",
+      "note_sha256": "aa9a370e3a5f668eed84685543d306e499d6940bca99beafd8aa1afabb30fe02",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the root proposition that debt, order, productivity, and conflict jointly create recurring national rise and decline."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four distinct moves connect interrelated powers, creative/destructive swings, the 1930-45 confluence, and recurring human mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Dutch, British, and Chinese comparison plus the 250-year empire and 50-100 year internal scales meet the root's two-anchor floor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits recurrence to cause-and-effect norms rather than mystical or fated determinism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains that locating a country on the interlocking cycles identifies likely next conditions and possible corrections."},
+        {"dimension": "connections", "score": 2, "rationale": "Seven role-labeled branches decompose the root into debt, money, internal order, external order, productivity, allocation, and phasing."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T01",
+      "name": "Debt Converts Prosperity Into Future Constraint",
+      "path": "threads/Debt Converts Prosperity Into Future Constraint.md",
+      "note_sha256": "98fc50f584560a1a72ae59a1c5399135b7e93889d44a03ada00e709b8e4dc1aa",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly explains why credit-created spending eventually becomes a debt-service constraint."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from repayment obligation to exhausted central-bank stimulus and then to distributional conflict over a shrinking pie."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Roaring Twenties debt bubble and Great Depression concretely demonstrate boom credit turning into economy-wide constraint."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes that printing can defer the limit and productive money growth need not be harmful."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies the narrowed choice among four painful debt-reduction levers and the resulting political constraint."},
+        {"dimension": "connections", "score": 2, "rationale": "The three child links distinguish deferral, loss allocation, and productive-use qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T02",
+      "name": "Easy Credit Can Delay Necessary Adjustment",
+      "path": "threads/Easy Credit Can Delay Necessary Adjustment.md",
+      "note_sha256": "423aba15a00e4b3fa7b842abb0db68654479f6087f1833b176ad2cd52e69a5e1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States both the postponement benefit and the persistence, asset-price, and currency costs of easing."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Traces asset purchases to low rates, zero-rate monetization, and flight from money after unproductive printing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1929-32, 2008, and 2020 zero-rate crises plus Nixon's 1971 gold delinking provide two explanatory anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes productive money growth from the politically tempting but unproductive form."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows delayed adjustment storing obligations and bubbles that intensify the next shock."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains dependence on T01's constraint and the currency-side elaboration in T06."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T03",
+      "name": "Debt Restructuring Redistributes Losses",
+      "path": "threads/Debt Restructuring Redistributes Losses.md",
+      "note_sha256": "97c7671735ca834a2f83f1b6189d1684c3451e2262964b46ddd056b23d34e798",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names the four ordered levers and the debtor, creditor, money-holder, and citizen groups among whom loss moves."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains lever order, printing's hidden incidence, and why default destroys a creditor's asset as well as a debtor's balance sheet."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The fifty-year Jubilee supplies an ancient, concrete precedent for recurring loss reallocation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes private-bank default from an own-currency central bank's ability to devalue claims."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects restructuring to currency decline, wealth transfer, and economy-wide market shockwaves."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the thread to T01's binding constraint and T06's monetary application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T04",
+      "name": "Capital Allocation Determines Whether Credit Builds Capacity",
+      "path": "threads/Capital Allocation Determines Whether Credit Builds Capacity.md",
+      "note_sha256": "ae6c0d85531ad8df93818c1f508590ce18fbe796c57e51fdd07f4b24bdf3db09",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Contrasts productive debt whose returns service borrowing with consumptive money that devalues."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses productive repayment and the partial-cost-coverage threshold as two distinct supporting-role moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Germany's Autobahn, Volkswagen, unemployment, and 1933-38 equity results concretely demonstrate the mechanism while acknowledging regime character."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows economically useful investment below full debt-service coverage rather than imposing an all-or-nothing return test."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes allocation the bridge determining whether the same debt cycle yields growth or ruin."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the national-scale elaboration T21 and explicitly qualifies parent T01's constraint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T05",
+      "name": "Money Depends on Confidence in Its Future Value",
+      "path": "threads/Money Depends on Confidence in Its Future Value.md",
+      "note_sha256": "814070de4205470c53a7a93834a123b0f2ffcb9de5eb8943d89f704f96594e20",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Precisely ties money's exchange and storehold functions to expected purchasing power and convertibility."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the 750-currency base rate to the impossible real-rate problem and convertibility suspension before devaluation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Six named devaluation episodes across 1860s greenbacks through the 1968-73 gold break ground the confidence-run mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes beneficial debt-clearing devaluation from systemically destructive credit-allocation breakdown."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains flight to gold, hard assets, and other currencies and the chronic path to lost reserve status."},
+        {"dimension": "connections", "score": 2, "rationale": "Separates printing, privilege, and empire-transition applications into T06-T08."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T06",
+      "name": "Money Creation Trades Solvency for Currency Confidence",
+      "path": "threads/Money Creation Trades Solvency for Currency Confidence.md",
+      "note_sha256": "a5aa806cb76d555b1079b97e94abfe4863b08bdc6a40abae358bdbb94946fd28",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the debtor-relief versus cash-and-debt-confidence trade created by money printing."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Traces debt-targeted printing through bad real returns and hedge flows to chronic devaluation and lost reserve status."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Weimar hyperinflation fixes the catastrophic limit while the productive debt-relief case establishes the beneficial variant."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes retained power and productive allocation the conditions under which the trade can be net beneficial."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows repeated crisis relief incrementally undermining the privilege that enabled borrowing."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains prerequisite confidence in T05 and the reserve-privilege qualification in T07."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T07",
+      "name": "Reserve-Currency Privilege Extends Borrowing Capacity",
+      "path": "threads/Reserve-Currency Privilege Extends Borrowing Capacity.md",
+      "note_sha256": "dd1466be04ccd7f1096567c2036aa16bfc93e7a779780162f6a21bd2d26e7ee5",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states printing, foreign acceptance, access control, and own-currency denomination as channels of privilege."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The two Chapter 11 moves repeat the 1971-91 benefit instead of decoding the borrowing and monetization mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Bretton Woods establishes dollar status, not extended borrowing, and the Chapter 13 access-control channel is not in the declared source set."},
+        {"dimension": "qualification", "score": 2, "rationale": "Specifies current erosion through foreign dollar exposure, money growth, negative real yields, sanctions, and alternatives."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects sustained deficits and guns-and-butter spending to late-cycle creditor loss and transition risk."},
+        {"dimension": "connections", "score": 2, "rationale": "Links confidence, currency succession, and the weaponizable debtor-creditor stock with explicit roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T08",
+      "name": "Currency Transitions Accompany Shifts in Power",
+      "path": "threads/Currency Transitions Accompany Shifts in Power.md",
+      "note_sha256": "8721cf6ffaccc10366ce49faf22e87be438c0a317f3400cee2b6938a21067bd2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that reserve status lags real-power shifts and transfers only through a protracted transition."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses guilder-pound-dollar lag and sterling's twenty-year persistence as two distinct source-backed moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Sterling's 1960 trade share and the 1967 deutschemark displacement concretely exhibit lag followed by plunge."},
+        {"dimension": "qualification", "score": 2, "rationale": "Shows how US and Sterling Area political support softened the 1949 devaluation despite weak fundamentals."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why deeply embedded currencies decline late and then surprise observers when holders flee."},
+        {"dimension": "connections", "score": 1, "rationale": "The T07 edge uses an undefined parent's-successor relation rather than naming how transition transfers borrowing privilege."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T09",
+      "name": "Internal Order Requires Legitimate Distribution",
+      "path": "threads/Internal Order Requires Legitimate Distribution.md",
+      "note_sha256": "a26d30199c62a9b749ec92b847fd73c0d1d4f28d980d14d93304d2ce6b201e1a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes broad, middle-class prosperity the legitimacy condition for an internal order."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from productive prosperity through the political weight of sufferers to Aristotle's large-middle-class stability."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Property-tax-funded US education inequality concretely shows an order design defeating broad productive distribution."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects printed-money redistribution as a substitute for real broad-based productivity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects failed distribution to revolutionary restructuring and the three child failure or repair paths."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains wealth-gap erosion, capacity loss, and rule adaptation as distinct elaboration and application branches."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T10",
+      "name": "Wealth and Values Gaps Reinforce Political Conflict",
+      "path": "threads/Wealth and Values Gaps Reinforce Political Conflict.md",
+      "note_sha256": "69f3a2b8cbe946b2b9877e439b0018d69536c729e7cd7e673acbfc68557ef85e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the three-part toxic mix and the bankrupt-finances-plus-gaps leading indicator of revolution."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects the toxic mix to a fifty-plus-civil-war base and then to populism as Stage 5's political form."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Connecticut's debt, gaps, and disengagement plus the divergent 1930s political forms provide two explanatory cases."},
+        {"dimension": "qualification", "score": 2, "rationale": "Contrasts peaceful US-UK change with violent fascist and communist cases, making the mix an indicator rather than destiny."},
+        {"dimension": "consequence", "score": 2, "rationale": "Locates populism and polarization as progression markers toward Stage 6 if the mix is not reversed."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the distribution prerequisite T09 and the resulting capacity damage in T11."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T11",
+      "name": "Internal Conflict Weakens National Capacity",
+      "path": "threads/Internal Conflict Weakens National Capacity.md",
+      "note_sha256": "2390d16f960bd1816e8bd1be857bbd12d803f07ba05f819078ff04db969e6b1a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains external-war clustering through the vulnerabilities and foreign participation produced by domestic conflict."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The vulnerability and foreign-exploitation moves reconstruct the central mechanism before a longer Russian-cycle implication."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Russian 1917-1991 anchor shows internal recurrence but not the claimed foreign exploitation or internal-external war clustering."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows painful civil conflict to clear ground for a well-designed restructuring and renewal."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects drained resistance and invited intervention to the late-cycle coincidence of domestic and external wars."},
+        {"dimension": "connections", "score": 2, "rationale": "Uses T10 as the conflict prerequisite and T13 as the external-order application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T12",
+      "name": "Political Rules Must Adapt Before Legitimacy Breaks",
+      "path": "threads/Political Rules Must Adapt Before Legitimacy Breaks.md",
+      "note_sha256": "93196b11e56de1149aea0ff1509935627e476b78011333504d8fcf9f848fc5cb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States rule-following and adaptive compromise as the conditions preventing a rigid system from breaking."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from rule legitimacy through bureaucratic rigidity to democracy's paired bending capacity and breakdown risk."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "US state-central power conflict supplies a concrete Stage 6 institutional marker for the adaptation question."},
+        {"dimension": "qualification", "score": 2, "rationale": "Treats democratic flexibility as both strength and risk rather than recommending a different fixed system."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes adaptability the variable separating Stage 5 reform from Stage 6 civil war."},
+        {"dimension": "connections", "score": 2, "rationale": "Applies the rule adaptation to T09's legitimacy and to reset after failure in T26."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T13",
+      "name": "External Competition Can Escalate Across Domains",
+      "path": "threads/External Competition Can Escalate Across Domains.md",
+      "note_sha256": "0a93a56e12ead6e13ccc32038ffb61d106d7ea8d9ea7de7328fa41261e508df5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies the five conflict domains, their prewar sequence, and tit-for-tat slide into shooting war."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves explain domain weaponization, prisoner's-dilemma escalation, and the decade of visible non-military lead time."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 1940-41 US-Japan progression from export controls through oil embargo to Pearl Harbor concretely maps the sequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Defines winning by net preservation and identifies wars whose human and financial costs make them irrational."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns current economic and capital conflict into a source-specific leading indicator of military risk."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects structural rivalry, the power-based order prerequisite, and the self-destructive war-cost application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T14",
+      "name": "Rising and Established Powers Face a Structural Conflict",
+      "path": "threads/Rising and Established Powers Face a Structural Conflict.md",
+      "note_sha256": "5384f10b2a031c65add80044b2f5b1832552a7861254fff5572ddfb27f9341c5",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Frames incumbent defense and challenger revision as a multi-domain structural position rather than a single trade dispute."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses the US base network and interrelated US-China conflicts as distinct position and mechanism moves."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Evidence and Cases section is a generic whole-unit placeholder rather than the supporting role's required concrete explanatory anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances structural pressure with deterrence, interdependence, and continuing choice over escalation degree."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why power tests and the Taiwan question displace ordinary rule-based dispute resolution."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the structural prerequisite to T13's domain escalation and T15's debt-stock elaboration."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T15",
+      "name": "Debt Relationships Can Become Geopolitical Vulnerabilities",
+      "path": "threads/Debt Relationships Can Become Geopolitical Vulnerabilities.md",
+      "note_sha256": "83cef82be58e313a5d67027c4309d870e032700b407506badeb7d11be0afdc90",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how reserve-currency saving and borrowing create weaponizable cross-held claims between later rivals."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the China-US creditor stock through capital cutoff to the four-percent exposure and self-limiting dollar risk."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "China's central-bank digital currency supplies a specific sanctions hedge caused by dollar-system vulnerability."},
+        {"dimension": "qualification", "score": 2, "rationale": "Bounds current exposure and explains why unilateral weaponization reprices dollar risk for other holders."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects debt weaponization to sanctions capability and rival payment infrastructure."},
+        {"dimension": "connections", "score": 2, "rationale": "The structural-rivalry and reserve-privilege relations are substantive, though the T07 explanation mistakenly calls that cross-link a parent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T16",
+      "name": "External Order Requires Rules and Credible Power",
+      "path": "threads/External Order Requires Rules and Credible Power.md",
+      "note_sha256": "14350136bd9d6c8e1f624b69b46f83c35e0ee565deb9f7f3c61715549fb26233",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book's power-over-law account and the enforcement requirement collective bodies lack."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from raw power through the hidden-knife enforcement mechanism to Cold War outspending as a non-shooting application."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The UN's inability to overmatch the US, China, or other great powers directly demonstrates the collective-body limit."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances credible force with soft power, generosity, trust, restraint, and the resource cost of unused power."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies comparable military power plus irreconcilable differences as the most dangerous external-order condition."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the power prerequisite for T13 and the financial-strength application in T21."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T17",
+      "name": "Productivity and Competitiveness Create Durable Power",
+      "path": "threads/Productivity and Competitiveness Create Durable Power.md",
+      "note_sha256": "aab5283074bb7ea802dcae78e9170dc95399139f89f9825b4510d395139dd881",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes self-sufficient-plus human capital, rather than inherited assets, the basis of durable national power."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Distinguishes sustainable human capital, surplus finances, and commodity dependence as three causal positions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Tesla, Apple, Microsoft, and four small human-capital-rich countries provide two cross-scale concrete anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates the long productivity trend from debt-driven cyclical deviations in actual activity."},
+        {"dimension": "consequence", "score": 2, "rationale": "Diagnoses resource drawdown and unpayable debt as trouble despite current national rank."},
+        {"dimension": "connections", "score": 2, "rationale": "Decomposes education, trade-finance extension, and success-generated reversal into distinct child roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T18",
+      "name": "Education and Innovation Reinforce Each Other",
+      "path": "threads/Education and Innovation Reinforce Each Other.md",
+      "note_sha256": "fd7b4ef13f6483204aa90c57e267834f495841c80d3cf20630daffc3783387d9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a clear determinant chain from education through innovation, productivity, trade, wealth, military power, and reserve status."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The moves explain education's forward chain and general determinant co-movement but not the claimed innovation-to-education feedback."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Dutch public-company case maps innovation to finance, not education to innovation or mutual reinforcement."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that the same determinant reinforcement runs downward as well as upward."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies education and work culture as leverage points in rise and their erosion as decline indicators."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the human-capital parent and the productivity requirement of a successor order."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T19",
+      "name": "Trade and Financial Centers Extend Productive Advantage",
+      "path": "threads/Trade and Financial Centers Extend Productive Advantage.md",
+      "note_sha256": "676968924ff2ed5c9a42666206798940bfd6c0c69d19eaea50d16de31bf1f297",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how capital-market saving and buying power extend productivity into trade and national strength."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from capital-market necessity through savings-to-innovation conversion to trade and finance as Big-Cycle powers."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Amsterdam, London, New York, and rising Shanghai tie successive financial centers to successive empire positions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects any single determinant as sufficient and requires the combined indicator picture."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes financial-center succession a leading indicator of relative-power transfer."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the institutional extension of T17 and its precedence to T08's reserve transition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T20",
+      "name": "Success Produces Excesses That Reverse Its Own Advantages",
+      "path": "threads/Success Produces Excesses That Reverse Its Own Advantages.md",
+      "note_sha256": "4a8d9ce2e0899a9b38fc70875d677078765b53e2708593edd1352fc39e487aa8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names costs, copying, decadence, borrowing, and gaps as top-phase reversals produced by prior success."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from embedded excess through lost cost competitiveness to reserve-privilege over-borrowing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "British copying of Dutch ship design and US borrowing from far-poorer China demonstrate two distinct reversal channels."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains why rising majority living standards can delay conflict despite growing gaps."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes the top phase the endogenous setup for decline rather than treating decline as an external shock."},
+        {"dimension": "connections", "score": 2, "rationale": "Contrasts the productivity parent and connects its excesses to T29's early-correction prescription."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T21",
+      "name": "Capital Allocation Links Financial and National Strength",
+      "path": "threads/Capital Allocation Links Financial and National Strength.md",
+      "note_sha256": "157f4be2162bce0d429583beb11b324a8a51d304a630fa8f2cca6d272d69d85b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the guns-and-butter allocation link between wealth, military strength, trade control, and domestic endurance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses wealth-as-power, guns-and-butter financing, and the investor-side capital cycle as three distinct major-thread moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Cold War outspending and the 1900 great-power investor wipeouts connect financial capacity to geopolitical outcomes."},
+        {"dimension": "qualification", "score": 2, "rationale": "Bounds successful balance to an empire's 200-300 year lifespan rather than making it permanent."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why allocation failure and geopolitical catastrophe wipe out national and investor wealth together."},
+        {"dimension": "connections", "score": 2, "rationale": "Separates diversification, survival, and external-power applications into T22, T24, and T16."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T22",
+      "name": "Diversification Protects Against Model Error",
+      "path": "threads/Diversification Protects Against Model Error.md",
+      "note_sha256": "96815ec76c6b98d7c694161bb0ecf66f139a5c3b5e44afc800a3806607162732",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States diversification across countries and environment biases as protection from a wrong cycle forecast."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Both moves repeat the same four-driver portfolio statement, leaving no distinct country-cycle or model-error mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The sole concrete anchor is a generic complete-unit placeholder rather than an explanatory historical or portfolio case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Uses US-UK survivorship bias to explain why apparently safe national-market history understates concentration risk."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects non-diversified portfolios to empire-cycle ruin rather than ordinary volatility."},
+        {"dimension": "connections", "score": 1, "rationale": "The T28 cross-branch prerequisite is called the parent even though T22's graph parent is T21."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T23",
+      "name": "Leading Indicators Improve Position Awareness",
+      "path": "threads/Leading Indicators Improve Position Awareness.md",
+      "note_sha256": "f12bd9d149b5dae7e32073f1d2f4221170b82c178581dbe9da6c72e2a73a9967",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines position awareness through eighteen gauges and their quantified next-decade predictive performance."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The two reasoning moves are exact duplicates, so the supporting decoder has only one substantive inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The appendix's US readout maps named strengths, weaknesses, and reserve-currency swing risk into a concrete position assessment."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits quantification through leadership, acts of nature, changing weights, and weak timing precision."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns historical-cycle description into a practical assessment and corrective-action tool."},
+        {"dimension": "connections", "score": 1, "rationale": "The T28 edge miscalls probabilistic preparation the parent rather than a cross-branch consumer of indicator inputs."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T24",
+      "name": "Investment Must Respect Both Return and Survival",
+      "path": "threads/Investment Must Respect Both Return and Survival.md",
+      "note_sha256": "abcffc1d92104aa52db9a89026a32ea386ebcfc1836c544b75a5f4d40e4aae00",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Separates unmet needs, ruin, confiscation, and capital controls from volatility and average return."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the risk definition through wartime closures and devaluation to the need for protection against being wrong."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The seven-country 60/40 worst-case table supplies exact loss magnitudes from minus 87 to minus 100 percent."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that terrific post-crisis upswings make abandonment of markets an inadequate form of protection."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes survival an independent allocation constraint because one catastrophic loss defeats high average returns."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects diversification as the protection tool and T21 as the larger allocation frame."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T25",
+      "name": "Decline and Renewal Are Sequenced Rather Than Simultaneous",
+      "path": "threads/Decline and Renewal Are Sequenced Rather Than Simultaneous.md",
+      "note_sha256": "65de118c2c47d85d1c0b0e049a664e1f1dd015544ef26b673f03b363384cc87e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly combines rise-top-decline sequencing, determinant lags, and the difficulty of unwinding accumulated conditions."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Two moves repeat the phase sequence, while the corkscrew move does not explain the claimed reversal difficulty."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The anchor is generic, and Chapter 14's explicit undoing mechanism is absent from the declared unit 9 source set."},
+        {"dimension": "qualification", "score": 2, "rationale": "Uses hurricane-season timing to preserve sequence without claiming precise dates."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes stage location useful for identifying available action and its difficulty."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the reset event T26 and the early-correction application T29 to the sequence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T26",
+      "name": "Transition Resets Can Begin Renewal",
+      "path": "threads/Transition Resets Can Begin Renewal.md",
+      "note_sha256": "d2f4273b4e8cb8e0b71ed824366029f4367cf42f41f7d6f1f29c8d5c353e239c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how war destruction, victor-built rules, institutions, and money can initiate a new productive upswing."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Both moves restate destruction-to-reset and omit the institutional mechanism between victory and renewed prosperity."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The source set contains a 1930-45 and Bretton Woods reset, but the rendered anchor is only a generic chapter placeholder."},
+        {"dimension": "qualification", "score": 2, "rationale": "Versailles demonstrates that a reset may install an order that makes another war more likely."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes the legitimacy and productivity of the settlement the test for a following upswing."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the quality conditions in T27 and identifies T25's sequence as the prerequisite frame."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T27",
+      "name": "A New Order Needs Both Legitimacy and Productivity",
+      "path": "threads/A New Order Needs Both Legitimacy and Productivity.md",
+      "note_sha256": "e3b05ce1efa810b8fe7e5dc8568a70667949fd9c96a1ceb3b5384b10f756fed6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines endurance through major-power acceptance and rising productive living standards."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses the sequence of victor-made orders and the two-condition endurance test as distinct supporting moves."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The only anchor is a generic complete-unit assertion rather than a Westphalia, Vienna, or other Chapter 8 settlement case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains that winner overreach and unequal capture can erode even an initially legitimate, productive order."},
+        {"dimension": "consequence", "score": 2, "rationale": "Gives acceptance and broad living-standard growth as operational tests of a new order."},
+        {"dimension": "connections", "score": 2, "rationale": "Qualifies T26's reset and names T32's productive cooperation as an input to endurance."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T28",
+      "name": "Probabilistic Preparation Is Better Than Certainty Seeking",
+      "path": "threads/Probabilistic Preparation Is Better Than Certainty Seeking.md",
+      "note_sha256": "dd2534a3b58e463ae6a224fa72f14bd21e17f7406e6c0a22d785fb4da43047ea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a concrete uncertainty response: enumerate possibilities, eliminate intolerable outcomes, diversify, defer, and triangulate."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from uncertain probabilities through worst-case elimination to building from a protected end-of-world portfolio."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Dalio's 1982 near-bankruptcy directly grounds the survival-first discipline and its later portfolio practice."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly denies precise probability knowledge and frames the method as risk management rather than prediction."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how a protected base preserves upside while tolerating bumps instead of requiring a foretold path."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects diversification, survival protection, and T30's mechanism-without-guarantee prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T29",
+      "name": "Sustaining Strength Requires Correcting Excesses Early",
+      "path": "threads/Sustaining Strength Requires Correcting Excesses Early.md",
+      "note_sha256": "a04244f2e9447b02763464700290975eb65a4c64e29ae89af4ba445ce9080be3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes early correction of success-generated excess the condition for extending strength before reversal becomes intolerable."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The premise and evidence repeat extreme reversal, leaving the major decoder without three distinct source-responsive moves."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The rendered concrete anchor is a generic Chapter 14 assertion with no country, episode, or measurable position."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains why accumulated past choices make correction politically and materially harder late in decline."},
+        {"dimension": "consequence", "score": 2, "rationale": "Contrasts early correction that extends the run with late correction that invites destructive reversal."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects probabilistic choice in T30 and the destructive conflict extreme in T31 as applications."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T30",
+      "name": "History Supplies Mechanisms, Not Guarantees",
+      "path": "threads/History Supplies Mechanisms, Not Guarantees.md",
+      "note_sha256": "7c9e083b67c614227a0615b8fdffc1260f5c48e6b1ea337979d015c664894fe9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Distinguishes recurring cause-effect mechanisms and base rates from deterministic prediction under contingent forces."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from assessed probability through MAD-adjusted war base rates to the remaining unknowability of timing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The twelve-of-sixteen base rate, MAD adjustment, and thirty-five-percent wild-guess estimate concretely model qualified inference."},
+        {"dimension": "qualification", "score": 2, "rationale": "Keeps mechanisms real while denying precise timing, specifics, or even fully known probabilities."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives hedging and intolerable-loss protection rather than prophecy from historical study."},
+        {"dimension": "connections", "score": 1, "rationale": "The T28 prerequisite explanation calls its probabilistic stance the parent's prescription although T30's parent is T29."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T31",
+      "name": "Conflict Can Destroy the Wealth It Was Meant to Protect",
+      "path": "threads/Conflict Can Destroy the Wealth It Was Meant to Protect.md",
+      "note_sha256": "45de5a926033ed2ac0af4d9811dc84ebb9a20f8183b5c8d7a7d1611248513781",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states how winner losses, debt, and declining-empire over-fighting can make protective war self-destructive."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses victory followed by debt decline and tit-for-tat over-fighting as two distinct supporting-role moves."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Only unit 18 is bound and the anchor is generic, while the core winners-lose-and-incur-debt statement is explicit in unbound unit 25."},
+        {"dimension": "qualification", "score": 2, "rationale": "Mutually assured destruction and economic interdependence provide concrete counterpressure against escalation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives restraint and visible deterrent strength from the risk of wealth-destroying over-fighting."},
+        {"dimension": "connections", "score": 2, "rationale": "Contrasts productive cooperation in T32 and applies T13's escalation mechanism to its destructive limit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "T32",
+      "name": "Renewal Depends on Rebuilding Productive Cooperation",
+      "path": "threads/Renewal Depends on Rebuilding Productive Cooperation.md",
+      "note_sha256": "728ea372b1fb2f38909e4d3a0cec3d0e07580abd00217f0faec870e6280d7722",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States peace's productivity benefit and credible strength as the basis for cooperation rather than resource-wasting conflict."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects cooperation to living standards and then explains visible strength as deterrent support for cooperation."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The reasoning is Chapter 14-specific, but the required concrete anchor is only a generic complete-unit placeholder."},
+        {"dimension": "qualification", "score": 2, "rationale": "Taiwan supplies a specific irreconcilable interest that may defeat cooperation and require deterrent strength."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes productive cooperation versus high conflict the prescriptive test for renewal."},
+        {"dimension": "connections", "score": 2, "rationale": "Contrasts T31's self-destruction and identifies cooperation as the productivity input to T27's new order."}
+      ]
+    }
+  ]
+}

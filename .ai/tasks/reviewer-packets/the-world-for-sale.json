@@ -1,0 +1,1167 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "the-world-for-sale",
+  "generated_at": "2026-08-20T21:17:20Z",
+  "section_records_sha256": "7033cdc68a6b1f02e37453d21711cd1c314d7c711ba7995e45606c91cb68d86d",
+  "score_summary": {
+    "concepts": {"total": 17, "score2": 7, "below2": 10},
+    "threads": {"total": 33, "score2": 13, "below2": 20}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "arbitrage-and-optionality",
+      "path": "concepts/Arbitrage and Optionality.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Jamaican alumina example is bound to unit-005 (the Introduction), but the cited fixed-price alumina discussion is in unit-014, Chapter 9; unit-005 does not contain that case.",
+      "suggested_repair": "Rebind the Jamaican alumina example to unit-014-v1-part0013.md and regenerate its Source Reference while retaining unit-005 only for the general arbitrage definition it actually supports."
+    },
+    {
+      "kind": "concept",
+      "id": "commodity-supercycle",
+      "path": "concepts/Commodity Supercycle.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Davis memo and commodity-sweet-spot examples declare Chapter 8 but point to unit-008, which the source-unit map identifies as Chapter 3; the correct Big Bang source is unit-013.",
+      "suggested_repair": "Rebind both Chapter 8 examples and their locators to unit-013-v1-part0012.md, remove the duplicate synopsis-derived Big Bang example, then regenerate the note."
+    },
+    {
+      "kind": "concept",
+      "id": "emerging-markets-frontier",
+      "path": "concepts/Emerging Markets and the Frontier.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The emerging-markets/private-equity and barter examples are bound to unit-006, Chapter 1, although the source passages occur in unit-008, Chapter 3, and unit-012, Chapter 7, respectively.",
+      "suggested_repair": "Rebind the private-equity example to unit-008-v1-part0007.md and the barter example to unit-012-v1-part0011.md; retain unit-011 only for the Soviet wild-east example."
+    },
+    {
+      "kind": "concept",
+      "id": "information-edge",
+      "path": "concepts/Information Edge.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "sections source_chapters includes 1, which maps to the non-substantive cover unit, alongside the valid Chapter 1 and Conclusion units 006 and 019.",
+      "suggested_repair": "Remove the unit-001 cover binding and regenerate source_chapter from the actual evidence units 006 and 019 only."
+    },
+    {
+      "kind": "concept",
+      "id": "oil-futures-and-derivatives",
+      "path": "concepts/Oil Futures and Derivatives.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "sections source_chapters includes unit 4, which is non-substantive author front matter; all substantive futures evidence belongs to unit-009, Chapter 4.",
+      "suggested_repair": "Remove the unit-004 binding, retain unit-009-v1-part0008.md for the Nymex, paper-barrel, and Hall evidence, and regenerate the note metadata."
+    },
+    {
+      "kind": "concept",
+      "id": "oil-backed-prepayment",
+      "path": "concepts/Oil-Backed Prepayment.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Examples section appends a Big Bang synopsis from unit-013 that discusses the China supercycle and mine buying, not oil-backed prepayment.",
+      "suggested_repair": "Remove unit-013 and the Big Bang example from this concept; keep the Angola, Rosneft, Kurdistan, and Kazakhstan evidence bound to unit-018, Chapter 13."
+    },
+    {
+      "kind": "concept",
+      "id": "oil-for-food-programme",
+      "path": "concepts/Oil-For-Food Programme.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Examples section appends a Paper Barrels synopsis from unit-009, which covers the Gulf War storage trade and does not evidence the oil-for-food programme.",
+      "suggested_repair": "Remove unit-009 and its Paper Barrels example; bind the surcharge, Incomed, and Volcker evidence only to unit-014-v1-part0013.md."
+    },
+    {
+      "kind": "concept",
+      "id": "resource-nationalism",
+      "path": "concepts/Resource Nationalism.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The appended Destination Africa synopsis names Mutanda, Probo Koala, and Zimbabwe but does not explain how any case establishes resource nationalism, despite unit-015 containing relevant Congo nationalization history.",
+      "suggested_repair": "Replace the synopsis-derived item with a focused unit-015 example explaining Mobutu's nationalization of Congo mining and how state ownership later shaped trader access, or remove the item."
+    },
+    {
+      "kind": "concept",
+      "id": "sanctions-and-embargoes",
+      "path": "concepts/Sanctions and Embargoes.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The South Africa and Iran cases are bound to unit-007, Chapter 2, rather than their detailed unit-008 Chapter 3 source, while the BNP Paribas case is bound to unit-012, which contains no BNP discussion; sections also includes unit-003 Contents.",
+      "suggested_repair": "Rebind South Africa and the hostage-crisis trade to unit-008-v1-part0007.md, rebind BNP Paribas to unit-019-v1-part0018.md, and remove the unit-003 and unit-012 false bindings."
+    },
+    {
+      "kind": "concept",
+      "id": "the-abcd-traders",
+      "path": "concepts/The ABCD Agricultural Traders.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Great Grain Robbery example is assigned to unit-011, Chapter 6, which only mentions Exportkhleb in passing; the detailed 1972 episode is in unit-006, Chapter 1.",
+      "suggested_repair": "Rebind the Great Grain Robbery example to unit-006-v1-part0005.md and keep the 2008 speculation and soybean examples on unit-016-v1-part0015.md."
+    },
+    {
+      "kind": "concept",
+      "id": "the-petrostate",
+      "path": "concepts/The Petrostate.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The four core state-finance cases are sufficient, but the appended Introduction synopsis mentions Libya and the four-developments thesis without explaining the petrostate mapping.",
+      "suggested_repair": "As advisory polish, replace the broad Introduction synopsis with a sentence explaining how Vitol's credit to Libyan rebels converted control of future oil flows into political leverage."
+    },
+    {
+      "kind": "thread",
+      "id": "W05",
+      "path": "threads/The Iranian Revolution Supercharged Trader Profits and Normalized Bribery.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "The implication sentence says normalized bribery only follows once Sanctions and Embargoes is understood, although the step is principally about state allocations, price gaps, and Swiss treatment of facilitation fees.",
+      "suggested_repair": "As advisory polish, remove the sanctions dependency from that implication or explain a specific embargo relationship; retain Shell Companies and Secrecy for payment concealment."
+    },
+    {
+      "kind": "thread",
+      "id": "W06",
+      "path": "threads/Traders Became Shadow Banks to Cash-Strapped Resource States.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section includes unit-003 Contents as a case; Contents supplies only a chapter title and cannot ground the shadow-bank claim.",
+      "suggested_repair": "Remove the Contents-derived case and unit-003 binding; retain the Jamaica evidence in unit-008 and the Cuba/post-Communist extension in unit-012."
+    },
+    {
+      "kind": "thread",
+      "id": "W06",
+      "path": "threads/Traders Became Shadow Banks to Cash-Strapped Resource States.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Jamaica evidence is said to exemplify The Petrostate, but Jamaica's bauxite-and-IMF dependency is not petroleum-based and does not meet that concept's definition.",
+      "suggested_repair": "Replace the Petrostate dependency on the Jamaica step with Emerging Markets and the Frontier and Oil-Backed Prepayment, or state the broader lender-of-last-resort relationship directly."
+    },
+    {
+      "kind": "thread",
+      "id": "W08",
+      "path": "threads/Marc Rich Captured Jamaica by Acting as Its Last Bank in Town.md",
+      "dimension": "reasoning",
+      "score": 2,
+      "concern": "The causal chain is sufficient, but the foregone-revenue implication is generically said to depend on Privately Held Partnership even though the below-market contract, not ownership form, produces the loss.",
+      "suggested_repair": "As advisory polish, connect the foregone-revenue step to Arbitrage and Optionality or Tolling and remove the unsupported partnership dependency."
+    },
+    {
+      "kind": "thread",
+      "id": "W09",
+      "path": "threads/Rich's Embargo Evasion and the Iran Indictment Defined the Knife-Edge Philosophy.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section treats unit-003 Contents as a source case, but the unit contains only navigation titles and no embargo, Iran, or indictment evidence.",
+      "suggested_repair": "Remove the Contents-derived case and unit-003 binding; keep the substantive South Africa, Cobuco, Iran, indictment, and pardon evidence on unit-008."
+    },
+    {
+      "kind": "thread",
+      "id": "W09",
+      "path": "threads/Rich's Embargo Evasion and the Iran Indictment Defined the Knife-Edge Philosophy.md",
+      "dimension": "connections",
+      "score": 2,
+      "concern": "Rich's later fall is labeled a prerequisite even though the embargo-evasion and indictment thread precedes it and helps explain the toxic legacy his successors severed.",
+      "suggested_repair": "As advisory polish, relabel the Rich-fall edge as consequence or later elaboration and state that the legal legacy shaped the 1994 name break."
+    },
+    {
+      "kind": "thread",
+      "id": "W10",
+      "path": "threads/Oil Futures and Wall Street Ended the Buccaneers' Dominance.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section includes unit-004 author front matter as a case, which contains biographies of the authors rather than oil-futures evidence.",
+      "suggested_repair": "Remove the Front matter case and unit-004 binding; retain all Nymex, Wall Street, Salomon, and Deuss evidence on unit-009, Chapter 4."
+    },
+    {
+      "kind": "thread",
+      "id": "W11",
+      "path": "threads/Andy Hall's 1990 Storage Trade Became the Canonical Futures Play.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section includes unit-004 author front matter as a case; that unit cannot support Hall's storage trade, although unit-009 and the Conclusion do.",
+      "suggested_repair": "Remove unit-004 and the Front matter item, retain the 1990 evidence on unit-009 and the 2020 recurrence on unit-019, then regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "W15",
+      "path": "threads/China's WTO Accession Triggered the Fourth Commodity Supercycle.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Five core Chapter 8 moves and cases are bound to unit-008, which the source-unit map identifies as Chapter 3; the actual Big Bang chapter is unit-013.",
+      "suggested_repair": "Rebind the sweet-spot, demand, Davis memo, copper-share, and Red Kite evidence to unit-013-v1-part0012.md, deduplicate the synopsis-derived Big Bang case, and regenerate."
+    },
+    {
+      "kind": "thread",
+      "id": "W16",
+      "path": "threads/Glasenberg Bet Glencore on Coal Mines as Pure Trading Died.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Every reasoning move and concrete anchor declares Chapter 8 but is bound to unit-008, Chapter 3; none is bound to the actual Big Bang source unit-013.",
+      "suggested_repair": "Rebind all six source objects and source_chapters to unit-013-v1-part0012.md, verify each coal and mine-buying locator there, and regenerate the complete note."
+    },
+    {
+      "kind": "thread",
+      "id": "W17",
+      "path": "threads/Glencore's 2011 IPO Minted Billionaires and Lifted the Veil of Secrecy.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The note appends a unit-008 Chapter 3 synopsis about shadow banking and aluminium as evidence for the 2011 IPO, which it does not support.",
+      "suggested_repair": "Remove the Last Bank in Town item and unit-008 binding; keep the IPO, shareholder, Xstrata, and public-listing evidence on unit-017, adding unit-013 only if a specific asset-turn premise is needed."
+    },
+    {
+      "kind": "thread",
+      "id": "W18",
+      "path": "threads/The Boom Empowered Petrostates and Traders Became Their Conduits.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-009 Paper Barrels, a financialization and Hall-storage synopsis unrelated to the boom-era petrostate corruption claim.",
+      "suggested_repair": "Remove unit-009 and its Paper Barrels case; retain the oil-for-food and Gunvor evidence on unit-014 and the Congo/Africa extension on unit-015."
+    },
+    {
+      "kind": "thread",
+      "id": "W19",
+      "path": "threads/Gunvor and Mercuria Rose by Linking Russian Oil to Chinese Demand.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-009 Paper Barrels, which discusses 1980s-90s financialization rather than Gunvor, Mercuria, Russian oil, or Chinese demand.",
+      "suggested_repair": "Remove unit-009 and the Paper Barrels item; bind all Russian production, Yukos, Gunvor, Mercuria, and profit evidence to unit-014, Chapter 9."
+    },
+    {
+      "kind": "thread",
+      "id": "W20",
+      "path": "threads/Glencore's Congo Partnership with Gertler Built and Then Endangered the Firm.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-010 The Fall of Marc Rich, which contains no Gertler, Mutanda, Congo, Och-Ziff, or DOJ evidence.",
+      "suggested_repair": "Remove unit-010 and its synopsis-derived item; retain the Congo partnership and legal-exposure evidence on unit-015, Chapter 10."
+    },
+    {
+      "kind": "thread",
+      "id": "W20",
+      "path": "threads/Glencore's Congo Partnership with Gertler Built and Then Endangered the Firm.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The premise says Gertler's role in copper-and-cobalt Congo turns on The Petrostate, but that concept is explicitly petroleum-dependent and does not fit this mining-state case.",
+      "suggested_repair": "Remove the Petrostate dependency from the premise and explain the gatekeeper relationship through Shell Companies and Secrecy and the parent boom-era conduit claim."
+    },
+    {
+      "kind": "thread",
+      "id": "W21",
+      "path": "threads/The Probo Koala Scandal Crystallized the Africa-as-Dumping-Ground Reputation.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-010 The Fall of Marc Rich, which supplies no Probo Koala, Abidjan, toxic-waste, or Trafigura-disposal evidence.",
+      "suggested_repair": "Remove unit-010 and its synopsis-derived item; retain the Pemex, caustic-washing, Compagnie Tommy, health, and settlement evidence on unit-015."
+    },
+    {
+      "kind": "thread",
+      "id": "W21",
+      "path": "threads/The Probo Koala Scandal Crystallized the Africa-as-Dumping-Ground Reputation.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The dump and settlement moves are said to exemplify or depend on Sanctions and Embargoes, although the case concerns waste handling, environmental regulation, and civil/criminal exposure rather than trade sanctions.",
+      "suggested_repair": "Remove the sanctions links from those moves and connect the case to Africa Became Both an Origination and a Destination Market; keep secrecy only where the nondisclosure instruction is explained."
+    },
+    {
+      "kind": "thread",
+      "id": "W22",
+      "path": "threads/Africa Became Both an Origination and a Destination Market.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-010 The Fall of Marc Rich, which does not support African import demand, regulatory arbitrage, Zimbabwe currency, General Dino, or Alison-Madueke.",
+      "suggested_repair": "Remove unit-010 and its synopsis-derived item; keep the origination/destination cases and limitations bound to unit-015, Chapter 10."
+    },
+    {
+      "kind": "thread",
+      "id": "W23",
+      "path": "threads/Agricultural Traders Made Speculation Central to Their Model.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-011 Chapter 6's Soviet-collapse synopsis, which does not support the agricultural prop-desk claim.",
+      "suggested_repair": "Remove unit-011 and its synopsis-derived item; bind the farmer-information, Chicago futures, Cargill shorts, Leiman, and Chocfinger evidence to unit-016."
+    },
+    {
+      "kind": "thread",
+      "id": "W24",
+      "path": "threads/ADM's Ethanol Lobbying Diverted Corn into Fuel and Fueled the Arab Spring.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-011 Chapter 6's Soviet-collapse synopsis, which contains none of the ADM, ethanol-mandate, corn-diversion, or Arab Spring evidence.",
+      "suggested_repair": "Remove unit-011 and the synopsis-derived case; retain all lobbying, mandate, food-price, and qualified Arab Spring evidence on unit-016, Chapter 11."
+    },
+    {
+      "kind": "thread",
+      "id": "W24",
+      "path": "threads/ADM's Ethanol Lobbying Diverted Corn into Fuel and Fueled the Arab Spring.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The Arab Spring implication is said to depend on The Petrostate even though the source's mechanism is food inflation in import-dependent Tunisia and Egypt, not petroleum-export dependence.",
+      "suggested_repair": "Replace the Petrostate dependency with Commodity Supercycle and The ABCD Agricultural Traders, and state the qualified food-price-to-unrest chain directly."
+    },
+    {
+      "kind": "thread",
+      "id": "W25",
+      "path": "threads/Oil-Backed Prepayments Turned Traders into Merchants of Power.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-013 Big Bang, a China-supercycle and mining synopsis that does not evidence oil-backed state finance.",
+      "suggested_repair": "Remove unit-013 and its Big Bang item; keep capital-market access, SPVs, Kurdistan, Chad, Kazakhstan, and scale evidence on unit-018, Chapter 13."
+    },
+    {
+      "kind": "thread",
+      "id": "W26",
+      "path": "threads/Glencore and Vitol Bankrolled Putin's Rosneft Under Sanctions.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-013 Big Bang, which does not support the 2012 Rosneft prepayment, Crimea sanctions, or 2016 privatization.",
+      "suggested_repair": "Remove unit-013 and the Big Bang item; bind all Sechin, Rosneft, sanctions, Qatar, award, and Trafigura evidence to unit-018."
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "path": "threads/The BNP Paribas Fine Brought US Enforcement to the Trader World.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-013 Big Bang, which contains no BNP Paribas fine, dollar-clearing, Cuba-finance, or enforcement evidence.",
+      "suggested_repair": "Remove unit-013 and its synopsis-derived item; keep the complete BNP Paribas and Trafigura evidence on unit-019, the Conclusion."
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "path": "threads/The BNP Paribas Fine Brought US Enforcement to the Trader World.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The premise treats BNP Paribas's ordinary short-term commodity trade finance as an Oil-Backed Prepayment dependency, but prepayment is a commodity-secured advance to a producer or state.",
+      "suggested_repair": "Remove the Oil-Backed Prepayment link from the premise and explain BNP's revolving trade-credit role through Commodity Trading House; reserve prepayment for state commodity-backed loans."
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "path": "threads/The Post-2014 Corruption Probes Ended the Era of Trader Impunity.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-013 Big Bang, which does not support Petrobras bribery, the Vitol or Gunvor penalties, Glencore probes, or partner sanctions.",
+      "suggested_repair": "Remove unit-013 and the Big Bang item; retain the probe evidence on unit-019 and use unit-015 only for a specifically explained Congo/Gertler antecedent."
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "path": "threads/The Post-2014 Corruption Probes Ended the Era of Trader Impunity.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "All four reasoning moves are framed as depending on Sanctions and Embargoes, but Petrobras, FCPA-style bribery, money laundering, and coordinated corruption prosecutions are legally distinct from trade sanctions.",
+      "suggested_repair": "Use Shell Companies and Secrecy for concealment, explain the BNP parent as the chronological enforcement turn, and remove sanctions links except where the separate partner-sanctions case is discussed."
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "path": "threads/The 2020 COVID Oil Trade Proved Traders Remain Indispensable Buyers of Last Resort.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section appends unit-013 Big Bang, which concerns the China supercycle and does not evidence the COVID demand collapse or 2020 storage trade.",
+      "suggested_repair": "Remove unit-013 and its Big Bang item; keep all COVID, tanker, futures-spread, profit, and systemic-role evidence on unit-019."
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "path": "threads/The 2020 COVID Oil Trade Proved Traders Remain Indispensable Buyers of Last Resort.md",
+      "dimension": "reasoning",
+      "score": 2,
+      "concern": "The chain is sufficient, but the $1.3bn Glencore profit is said to exemplify Privately Held Partnership even though Glencore was public and the evidence establishes crisis-trading scale, not ownership form.",
+      "suggested_repair": "As advisory polish, remove that dependency and connect the profit evidence to Commodity Trading House or to the physical-plus-financial storage mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "W31",
+      "path": "threads/Rich's Fall Birthed Glencore and Trafigura and a New Industry Culture.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Evidence section includes unit-003 Contents as a case, which provides no zinc-corner, coup, buyout, Glencore, or Trafigura evidence.",
+      "suggested_repair": "Remove unit-003 and its Contents item; retain the detailed succession evidence on unit-010 and the relevant dynasty framing from unit-005."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "arbitrage-and-optionality",
+      "name": "Arbitrage and Optionality",
+      "path": "concepts/Arbitrage and Optionality.md",
+      "note_sha256": "c9e143d8f6c751857eecc5a808927be1ec6fdf58c08b3ed9f80cb86a430c8a81",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines both market-price arbitrage and physical-contract optionality with location, quality, timing, and volume properties."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the maximum-buy/minimum-delivery mechanism and how a rising market monetizes contract tolerances."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The optionality cases are specific, but the Jamaican alumina case is assigned to unit-005 rather than its Chapter 9 source in unit-014."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes physical optionality from exchange derivatives and separates arbitrage execution from the information edge that reveals it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the profit mechanism to Hall's storage trade, agricultural speculation, and the 2020 oil trade."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "commodity-supercycle",
+      "name": "Commodity Supercycle",
+      "path": "concepts/Commodity Supercycle.md",
+      "note_sha256": "fb7d9c3427895301afd5572dcb692fb8582c40fc7448d78aa5d3e53ed089e728",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines a demand-led multi-decade price elevation and locates the China-led episode among four historical supercycles."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains the per-capita-income sweet spot, WTO acceleration, consumption surge, and resulting trader-profit transmission."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The central Davis and sweet-spot examples point to unit-008 Chapter 3 instead of unit-013 Chapter 8, invalidating their provenance."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates a structural demand cycle from short-lived arbitrage and from firm-specific informational advantage."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the supercycle as the third great opening behind China's branch and Glencore's IPO wealth."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "commodity-trading-house",
+      "name": "Commodity Trading House",
+      "path": "concepts/Commodity Trading House.md",
+      "note_sha256": "e2688a9c10254e5f805c7ec5328292b3dbbb21638b5bdeadf5809381ff50a358",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the book's actor as an independent physical intermediary rather than a producer, consumer, bank, or hedge fund."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains thin-margin scale, logistics, finance, temporal and quality spreads, and marginal-price influence with book-specific volumes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the Introduction and Chapters 1, 2, 3, and 7 for scale, dynasty, physical intermediation, and recurring operating cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts physical intermediaries with vertically integrated Seven Sisters and paper-only Wall Street participants."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explicitly establishes the category presupposed by the root claim and every major branch."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "emerging-markets-frontier",
+      "name": "Emerging Markets and the Frontier",
+      "path": "concepts/Emerging Markets and the Frontier.md",
+      "note_sha256": "70b08bc41b591432de64ddadd1f4e2fe3ff6c4f3022e31199efc4cecb63c0101",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the frontier as fast-developing economies entered before mainstream capital, with geographic, temporal, and structural scope."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how trader finance, barter, logistics, and export dependence created rapid returns and political access."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The private-equity and barter cases are assigned to Chapter 1 unit-006 rather than their Chapter 3 and Chapter 7 source units."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the broad frontier from petroleum-dependent states and from the macro demand boom those markets helped produce."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the expansion frame to shadow banking, the Soviet opening, and Africa's two-sided market role."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "information-edge",
+      "name": "Information Edge",
+      "path": "concepts/Information Edge.md",
+      "note_sha256": "8f8580b02009fb734400615d6f43f059316559eef22c48568d0e31de3b57ed31",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines superior physical-market knowledge and identifies global offices, telex systems, and relationships as its constitutive sources."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how faster knowledge produced arbitrage and speculation gains and how Bloomberg and satellite tracking eroded them."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The substantive Chapter 1 and Conclusion cases are strong, but source_chapters also assigns the non-substantive cover unit 001."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates knowledge from the arbitrage action it enables and from the corporate form that protects it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the pioneers' advantage to the Conclusion's structural-headwinds argument."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "oil-futures-and-derivatives",
+      "name": "Oil Futures and Derivatives",
+      "path": "concepts/Oil Futures and Derivatives.md",
+      "note_sha256": "7eb8fffa274ed83e867550b1e07e77c93f2c397147765242ef843521624a34ba",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines futures, options, and swaps, their benchmark relation, and the paper-barrel distinction from physical delivery."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains hedging, leverage, exchange price discovery, and the buy-physical/sell-future storage structure."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "All rendered cases correctly use unit-009, but sections source_chapters also assigns unit-004 author front matter to this decoder."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates exchange contracts from physical optionality and forward prices from Rotterdam spot delivery."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes financialization legible as a great opening and as the enabling mechanism for Hall's recurring storage play."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "oil-backed-prepayment",
+      "name": "Oil-Backed Prepayment",
+      "path": "concepts/Oil-Backed Prepayment.md",
+      "note_sha256": "a8dde9eaadaaa7598a62c02fcf29d47a5cd03d3a9e6f9396599411f63924725e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an advance repaid in future commodity deliveries and identifies its secured-loan character and borrowers."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces scaling from Angola to Rosneft and explains how outside capital turns traders into state-finance conduits."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Four Chapter 13 cases are specific, but a fifth case incorrectly assigns the unrelated unit-013 Big Bang synopsis to prepayment."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates secured state finance from ordinary physical intermediation and from secrecy techniques that may route it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the financing form to shadow banking, merchants of power, and Rosneft under sanctions."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "oil-for-food-programme",
+      "name": "Oil-For-Food Programme",
+      "path": "concepts/Oil-For-Food Programme.md",
+      "note_sha256": "edd623feb1d30e6d940a9657d9dba9ffe99a612b426bc945940ce67517a54a32",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the 1996-2003 UN carve-out, controlled proceeds, permitted necessities, and later Iraqi surcharge scheme."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how direct surcharges, fixers, and offshore vehicles converted a humanitarian exception into trader bribery."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The Lakhani, Incomed, and Volcker cases are grounded in unit-014, but the note appends unrelated Paper Barrels evidence from unit-009."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the programme from its surrounding sanctions regime and from the broader petrostate category."},
+        {"dimension": "book_role", "score": 2, "rationale": "Locates oil-for-food as the boom-era corruption reference case that later probes revisit."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "privately-held-partnership",
+      "name": "Privately Held Partnership",
+      "path": "concepts/Privately Held Partnership.md",
+      "note_sha256": "9c60a4eb983745fd45c62667aaace4a43c82d27e0b644024484c4a4c75776b7a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines active-trader ownership, absent public shareholders, limited disclosure, and the Glencore IPO exception."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains incentive alignment, secrecy, concentrated profit, departure risk, and why listing solves a capital problem."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Philipp Brothers' 1956 distribution, the Rich succession, Glencore's IPO, and Cargill's Mosaic swap across the role's recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates ownership form from the broader trading-house category and from the informational asset it helps protect."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects partnership to the pioneers, the IPO rupture, and the industry's inherited culture."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "resource-nationalism",
+      "name": "Resource Nationalism",
+      "path": "concepts/Resource Nationalism.md",
+      "note_sha256": "3a182c980b8758d7674d653be95dd953e522ba9f5f57919cdfcc8cc0eb5d0120",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines producing-state seizure of oil, mineral, and processing assets from Western firms in the 1960s-70s and later recurrences."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how ownership transfer created state sellers that needed independent traders to market nationalized output."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "OPEC and bauxite cases are specific, but the appended Destination Africa synopsis does not explain the nationalization mechanism it is meant to evidence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the political act from the Seven Sisters regime it dismantled and the petrostate form it could produce."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies nationalization as the political mechanism behind the first great opening and later African state-resource relations."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "rotterdam-spot-market",
+      "name": "Rotterdam Spot Market",
+      "path": "concepts/Rotterdam Spot Market.md",
+      "note_sha256": "0a40831527e6e8dd198020fe681a32eb73b40e8231e1e215d410b0fb00691f18",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the post-1973 immediate-delivery physical hub, its distributed dealing geography, and market-set pricing."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains market clearing, divergence from posted prices, price discovery, trader power, and later derivatives overlay."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The hub, jungle culture, and Rhine-trader emergence are all specifically anchored to unit-007, Chapter 2."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates spot physical delivery from futures and identifies Rotterdam as the successor mechanism to Seven Sisters pricing."},
+        {"dimension": "book_role", "score": 2, "rationale": "Makes the venue of oil-price liberation legible for the OPEC and later financialization threads."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "sanctions-and-embargoes",
+      "name": "Sanctions and Embargoes",
+      "path": "concepts/Sanctions and Embargoes.md",
+      "note_sha256": "28c7dd78212c641222257f9bf4b26f106ee02c8d36236fc18d32b990718ff96f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines legal trade restrictions and scopes the shift from uneven enforcement to dollar-based secondary sanctions after 2014."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains pre-2014 jurisdictional evasion and post-2014 leverage through global dollar clearing and bank exclusion."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "South Africa, Iran, and BNP evidence are bound to units 007 and 012 that do not contain the detailed cases; the actual sources are units 008 and 019."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates legal restrictions from secrecy techniques and from commodity-backed financing exposed to those restrictions."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the Rich-era evasion pattern to BNP enforcement and the Conclusion's compliance turn."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "shell-companies-and-secrecy",
+      "name": "Shell Companies and Secrecy",
+      "path": "concepts/Shell Companies and Secrecy.md",
+      "note_sha256": "17b65e6501301cdb0bff0852e1026c8a7afd13e39a039a89581a79efe1949fce",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines offshore entities, disguised ownership, coded language, and low-scrutiny jurisdictions as deliberate operational techniques."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains protection of positions, embargo evasion, disguised origins, corrupt-payment deniability, and structured-finance routing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Trans-Asiatic, Cobuco, the stamp cabinet, coded country names, and Oilflow across Chapters 2, 3, and 13."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates secrecy techniques from the sanctions they evade and the partnership form that permits low disclosure."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the technique to Rich's evasion, boom-era corruption, and merchants-of-power finance."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-abcd-traders",
+      "name": "The ABCD Agricultural Traders",
+      "path": "concepts/The ABCD Agricultural Traders.md",
+      "note_sha256": "922a27a7483c1d49bb332cb1a9b5192ed63e42c20a1fe7bbd65cb72e39f85e62",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Names the four firms and defines their role between dispersed farmers and processors, importers, feedlots, and food companies."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains farmer-derived information aggregation, long futures experience, and why proprietary speculation is unusually central."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The Chapter 11 cases are sound, but the Great Grain Robbery is misbound to unit-011 Chapter 6 rather than unit-006 Chapter 1."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the agricultural subset from oil and metals houses and its older futures practice from oil derivatives."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the category to the agricultural speculation and ADM lobbying branches."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-petrostate",
+      "name": "The Petrostate",
+      "path": "concepts/The Petrostate.md",
+      "note_sha256": "eac228f6d99d992ce87bea4e66dc06170157633a27da3cd6560577b227af7553",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines petroleum-export dependence and the resulting political reliance on traders that sustain oil and dollar flows."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains reciprocal allocation and finance dependence, authoritarian autonomy, austerity leverage, and conflict influence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Russia, Chad, Kurdistan, and Iraq provide sufficient recurring state-finance evidence, with a non-blocking reservation on the broad Libya synopsis."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the resulting state form from nationalization as an act and prepayment as a financing instrument."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the political counterpart of trader power to the boom, prepayment, and Rosneft claims."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "the-seven-sisters",
+      "name": "The Seven Sisters",
+      "path": "concepts/The Seven Sisters.md",
+      "note_sha256": "2e4ab46356a72184324f3376838246e6618c755f7e6192423c2c0beb48a4feda",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the seven-company vertically integrated oligopoly and its posted-price control from wellhead to petrol station."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains stable administered prices, exclusion of independents, Soviet pressure, OPEC formation, and nationalization-driven collapse."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Standard Oil, Soviet exports, the 90-to-42-percent market-share fall, and the Introduction's four-openings frame."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Contrasts integrated ownership with physical intermediaries and distinguishes the oligopoly from the nationalist reaction against it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the dismantled antagonist whose collapse creates the book's first great opening."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "tolling",
+      "name": "Tolling",
+      "path": "concepts/Tolling.md",
+      "note_sha256": "d01a6007efe00af974505ba19aae4935ed0b5f54c65f7220e503e9b2aec8b9ab",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines supplying a processor's raw material and taking finished output as payment without plant ownership."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains capture of conversion margin and commodity flow through US smelters, Jamaica, and Russian aluminium."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Marc Rich, Trans-World, and Jamalco cases are specifically bound to Chapters 3 and 6."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates processing exchange from cash prepayment and from outright ownership or ordinary cargo trading."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the mechanism to the 1988 LME branch and the Russian aluminium capture."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W32",
+      "name": "A Shared Trading Culture Passed from Philipp Brothers to the Modern Dynasty",
+      "path": "threads/A Shared Trading Culture Passed from Philipp Brothers to the Modern Dynasty.md",
+      "note_sha256": "6628e01d504bc6a4bbdf7cedb8e5a4e5389416b393ab6ce1ca99c9eec20b5f5a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States a specific cultural inheritance of apprenticeship, equity, loyalty, work discipline, and relationship cultivation across the dynasty."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four moves connect mailroom training and shared ownership to continuity and relationships as a competitive weapon."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bernberg's workday, Glasenberg's greeting, and Dauphin's gift-memory provide two-plus concrete Chapter 1 anchors for this leaf."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names homogeneity, outsider suspicion, and resistance to modern disclosure as costs of the same culture."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how self-reproducing partnership culture sustains century-long firm and dynasty continuity."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the pioneer prerequisite and the Glencore-Trafigura succession as an application of the inherited culture."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W24",
+      "name": "ADM's Ethanol Lobbying Diverted Corn into Fuel and Fueled the Arab Spring",
+      "path": "threads/ADM's Ethanol Lobbying Diverted Corn into Fuel and Fueled the Arab Spring.md",
+      "note_sha256": "4c3ed0fa98a7a778ef7a986f08589c09aec2e130f6703eb8874687a7bd0c654e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Makes a qualified causal claim from ADM's lobbying through ethanol mandates and corn diversion to food-price political pressure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders Andreas-era lobbying, Bush mandates, Glencore's wheat-ban position, and food inflation into a source-specific chain."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Seven Chapter 11 anchors are strong, but an unrelated unit-011 Soviet-collapse synopsis is assigned as an eighth case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly limits ethanol and speculation to contributing or amplifying roles alongside weather and broader demand."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows trader influence inside Western policy and traces its contribution to geopolitical unrest without sole-cause language."},
+        {"dimension": "connections", "score": 1, "rationale": "The explicit branch links are useful, but the Arab Spring move incorrectly depends on the petroleum-specific Petrostate concept."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W22",
+      "name": "Africa Became Both an Origination and a Destination Market",
+      "path": "threads/Africa Became Both an Origination and a Destination Market.md",
+      "note_sha256": "3d0a39a3397606ba914491b9beded19bd17bf929e601959b726ab3d1dcff50a3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the two-sided African market transformation and scopes the exploitative destination mechanism."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects middle-class import demand, looser specifications, Zimbabwe currency, and twin trade directions in four moves."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-015 supplies multiple specific cases, but the note appends an unrelated Fall of Marc Rich synopsis from unit-010."},
+        {"dimension": "qualification", "score": 2, "rationale": "Balances exploitation against quadrupled sub-Saharan output, employment, investment, and tax gains."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the Africa-China-Western-finance triangle and its later exposure to corruption probes."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the petrostate parent to Congo origination and Probo Koala destination elaborations with stated roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W23",
+      "name": "Agricultural Traders Made Speculation Central to Their Model",
+      "path": "threads/Agricultural Traders Made Speculation Central to Their Model.md",
+      "note_sha256": "0aa4375ad1ec8071f43826c7f14cdf03150b30945b473e067dd4cd8e1bcdb8ff",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains why dispersed sourcing and long futures experience made agricultural prop trading unusually central and profitable."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from farmer-level information through Chicago practice to Cargill's 2008 shorts and the limits of speculation."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The Chapter 11 Cargill, Leiman, and Chocfinger evidence is specific, but a Chapter 6 Soviet-collapse synopsis is wrongly appended."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes hedging and arbitrage from speculation and limits speculators to amplifying rather than driving fundamentals."},
+        {"dimension": "consequence", "score": 2, "rationale": "Connects food-crisis profits to backlash and derivatives regulation."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains Hall as an oil counterpoint, ADM as policy application, and the Grain Robbery as an agricultural prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W07",
+      "name": "Aluminium Tolling and the 1988 LME Corner Defined Metals Trading",
+      "path": "threads/Aluminium Tolling and the 1988 LME Corner Defined Metals Trading.md",
+      "note_sha256": "3f1a9ddf10b379d9c378ee081f2d0558864edb14f42adca7568eeb05c6dc6d07",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Combines tolling's production-like economics with the 1988 LME squeeze's profit and risk lesson."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders the shift to LME pricing, tolling mechanism, inventory squeeze, and corner collapse."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the Jamalco 9.25-percent contract, 1988 price spike, aircraft delivery, and $100m profit from unit-008."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves Weiss's denial of intent while identifying the systemic risk and later corner failures."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains reuse of tolling in Russia and recurrence of exchange corners across commodities."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects Jamaica as feedstock prerequisite, Russian aluminium as application, and Hall's hedged storage as counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W11",
+      "name": "Andy Hall's 1990 Storage Trade Became the Canonical Futures Play",
+      "path": "threads/Andy Hall's 1990 Storage Trade Became the Canonical Futures Play.md",
+      "note_sha256": "68c5d378c511f01f9144e4b990c3937937dc7b9e827594addfa424bb6c93820f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the physical-plus-futures storage trade and its recurrences in 2008, 2015, and 2020."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Explains oversupply, locked contango spread, Hall's deliberate unhedging, and later reuse of the structure."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Chapter 4 and Conclusion anchors are strong, but unit-004 author front matter is incorrectly rendered as evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes hedged spread capture from the directional risk created when Hall went naked."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why combined tanker access and derivatives capability produces recurring industry windfalls."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains futures as prerequisite, 2020 as application, and the LME corner as an unhedged counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W15",
+      "name": "China's WTO Accession Triggered the Fourth Commodity Supercycle",
+      "path": "threads/China's WTO Accession Triggered the Fourth Commodity Supercycle.md",
+      "note_sha256": "4c375c22a007d81fc41e7fe48dbb38e020f4c44ad53e7f9264ef6d3fe8971a78",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how WTO accession and urbanization multiplied raw-material demand and converted trader asset bets into wealth."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Uses the income sweet spot, global demand shares, Davis's memo, and partnership wealth as four distinct moves."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Five central Big Bang source objects point to unit-008 Chapter 3 rather than the actual Chapter 8 unit-013."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes backwardation, consensus mean reversion, and the role of timing and luck in successful bets."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the asset turn, corruption boom, state-finance phase, and eventual plateau that follow."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects coal assets, IPO wealth, petrostates, and structural headwinds as applications and qualification of the branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W00",
+      "name": "Commodity Traders Became Indispensable Architects of the Global Resource Economy",
+      "path": "threads/Commodity Traders Became Indispensable Architects of the Global Resource Economy.md",
+      "note_sha256": "e217ba1ac44f4ba70c8f9ff63ca74841a8aeaaa3bc854fcfcd73415ea6de6c1c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the whole-book answer, actors, scale, political effect, risk appetite, and four historical openings."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Provides four typed moves from indispensability through openings and Libya to opacity and concentration, meeting the root floor."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Libya, $725bn turnover, 2020 storage, and source-unit summaries across the Introduction, four openings, and Conclusion."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names enforcement, information democratization, climate, de-globalization, and Chinese rivals without denying continued systemic relevance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Gives the reader a concrete diagnostic question for wars, food spikes, corruption, and crashes."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains nine branch relationships spanning foundations, openings, state finance, and enforcement rather than listing children bare."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W16",
+      "name": "Glasenberg Bet Glencore on Coal Mines as Pure Trading Died",
+      "path": "threads/Glasenberg Bet Glencore on Coal Mines as Pure Trading Died.md",
+      "note_sha256": "7af44cef9ab8860eead98f0384a39bba7b41471328e996463906ff1d839072ab",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Glasenberg's asset-ownership thesis as a response to the erosion of pure trading's information edge."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from his coal-desk rise through mine purchases and market scale to industry-wide asset ownership."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "All six Chapter 8 moves and anchors are assigned to unit-008 Chapter 3 instead of unit-013 Big Bang."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates Glasenberg's defensive structural thesis from any claim that he foresaw China's supercycle."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how owned mines, refineries, and silos replace democratized information with exclusive commodity flow."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the supercycle as accelerator, the IPO as elaboration, and Russian aluminium as an earlier application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W26",
+      "name": "Glencore and Vitol Bankrolled Putin's Rosneft Under Sanctions",
+      "path": "threads/Glencore and Vitol Bankrolled Putin's Rosneft Under Sanctions.md",
+      "note_sha256": "a0323f4fe3fa7130dd0a4cb170462a1450393d74cec2f3776f394e52a30b8511",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the 2012 prepayment and 2016 Qatar transaction and their budgetary effect under Crimea sanctions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders Sechin's financing need, prepayment scale, sanctions pressure, and Rosneft privatization in four moves."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Six specific Chapter 13 anchors are sound, but the note adds an unrelated unit-013 Big Bang case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Records Glencore's commercial and compliance position, its limited own capital, and political effect as a by-product."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how commercial state finance could frustrate Western policy and expose trader loyalties."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the merchants-of-power prerequisite, Gunvor context, and BNP enforcement qualification with explicit roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W17",
+      "name": "Glencore's 2011 IPO Minted Billionaires and Lifted the Veil of Secrecy",
+      "path": "threads/Glencore's 2011 IPO Minted Billionaires and Lifted the Veil of Secrecy.md",
+      "note_sha256": "7d9be29febc753f9676907d93fa039e8e9b168c5738e04a55f6d65758460f1fa",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the capital problem, $10bn London IPO, billionaire reveal, and Xstrata transformation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from partnership constraints and 2008 risk through listing mechanics to the Qatar-brokered merger."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Chapter 12 evidence is detailed, but an unrelated unit-008 Last Bank in Town synopsis is rendered as evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Identifies scrutiny, trading loss, share crash, and peer refusal to list as costs and counterpressure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the hybrid trader-miner balance sheet and industry-wide loss of opacity that followed."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains supercycle and asset prerequisites, prepayment application, and post-2014 scrutiny qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W20",
+      "name": "Glencore's Congo Partnership with Gertler Built and Then Endangered the Firm",
+      "path": "threads/Glencore's Congo Partnership with Gertler Built and Then Endangered the Firm.md",
+      "note_sha256": "f8146ebbc23a96b48533021cbd4da90444f21a08f4136d1cb7f7bb881a96dcd9",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how Gertler access helped build Mutanda wealth and later created Glencore's gravest legal exposure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders gatekeeper access, the partnership, below-value stake transfer, and multi-jurisdiction subpoena consequences."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Seven Congo-specific anchors use unit-015, but a unit-010 Fall of Marc Rich synopsis is wrongly appended."},
+        {"dimension": "qualification", "score": 2, "rationale": "Presents Gertler's denials and investment defense while distinguishing them from documented sanctions and settlement patterns."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the simultaneous copper-cobalt asset gain, investigation exposure, leadership change, and durable risk."},
+        {"dimension": "connections", "score": 1, "rationale": "The branch links are useful, but the premise incorrectly treats mining-dependent Congo as an instance of the petroleum-specific Petrostate concept."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W19",
+      "name": "Gunvor and Mercuria Rose by Linking Russian Oil to Chinese Demand",
+      "path": "threads/Gunvor and Mercuria Rose by Linking Russian Oil to Chinese Demand.md",
+      "note_sha256": "1a195ed3b82b2f9b5a77628eaa78f0085bd5e8f8602fd899e2ebaf3c196ba910",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Differentiates Gunvor's Putin-Yukos path from Mercuria's J&S Russia-to-China route while stating their shared rise."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects Russian production, Chinese demand, Yukos seizure, political proximity, and concentrated partner profits."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The Chapter 9 evidence is specific, but unit-009 Paper Barrels is appended despite not discussing Gunvor or Mercuria."},
+        {"dimension": "qualification", "score": 2, "rationale": "Records Timchenko's denial of favors and the later sanctions pressure created by the suspected relationship."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains completion of the top-tier oil-trader group and its durable Russian embed into the sanctions era."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the petrostate parent, oligarch antecedent, and enforcement qualification with specific dependencies."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W08",
+      "name": "Marc Rich Captured Jamaica by Acting as Its Last Bank in Town",
+      "path": "threads/Marc Rich Captured Jamaica by Acting as Its Last Bank in Town.md",
+      "note_sha256": "28425802f927af47765d588f5fc7667e91d03b59844742545bc713990b88285f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how emergency finance produced a decades-long relationship and favorable alumina terms."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects nationalization, emergency loans, the 9.25-percent LME formula, and quantified foregone revenue, with one non-blocking link reservation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the 2 a.m. oil shipment, IMF deposit, Jamalco contract, $370m estimate, and parliamentary quid pro quo from unit-008."},
+        {"dimension": "qualification", "score": 2, "rationale": "Includes Jamaican officials' mutual-benefit defense against the asymmetry interpretation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Generalizes the lender-of-last-resort template to Chad, Congo, Kazakhstan, Cuba, and later state finance."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains shadow banking as prerequisite, tolling as contract mechanism, and prepayment as later institutionalization."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W04",
+      "name": "Marc Rich Founded the Trading Dynasty's Second Generation",
+      "path": "threads/Marc Rich Founded the Trading Dynasty's Second Generation.md",
+      "note_sha256": "446e8b72abf34e3535a9a486f7934d8e6397434583ae0a78b877ad720a559029",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Rich's pipeline and spot-market entry and the 1974 founding as the dynasty's second-generation hinge."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from apprenticeship through pipeline access and the missed 1973 bet to the bonus dispute and split."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses shipment volumes, early profit figures, and Paribas letters of credit from unit-007 Chapter 2."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes Alan Flacks preceded Rich in oil while preserving Rich's distinct structural and dynastic importance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how the 1974 company produced Glencore and Trafigura through the 1994 succession."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the OPEC opening as prerequisite and the Iranian profits and later fall as elaborations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W03",
+      "name": "OPEC and Nationalization Broke the Seven Sisters and Freed the Oil Price",
+      "path": "threads/OPEC and Nationalization Broke the Seven Sisters and Freed the Oil Price.md",
+      "note_sha256": "9999f65ab2ee25391c3b385cdeb823280ab6084bdb21deb882e757e265648984",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how nationalization and OPEC replaced administered oil pricing with a traded market and permanent trader role."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders Soviet price pressure, nationalization, the 1973 shock, and Rotterdam price discovery in four moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Vienna, the $11.58 price, and the Sisters' 90-to-42-percent share decline from unit-007 plus relevant Introduction framing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that state politics created the opening and traders merely occupied the newly vacant conduit role."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the rise of market pricing, petrostates, and the geopolitical role presupposed by later oil branches."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects Rich, the Iranian profit/bribery pattern, and later derivatives as applications and elaborations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W10",
+      "name": "Oil Futures and Wall Street Ended the Buccaneers' Dominance",
+      "path": "threads/Oil Futures and Wall Street Ended the Buccaneers' Dominance.md",
+      "note_sha256": "0aea48b771ff4548465983c01e80585518c8e0b40d1d8ad23e40be6307d98034",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how Nymex derivatives and Wall Street capital changed the winning trader type and displaced the old guard."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects hedging and leverage to bank entry, Philipp Brothers' absorption, and a series of derivatives failures."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Nymex, Salomon, and Deuss evidence is specific to unit-009, but the note also assigns author front matter unit-004 as evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the displacement claim to relationships-only operators and notes successful physical-financial hybrids."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies financialization as a great opening enabling storage trades and deep credit access."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates Hall as elaboration, OPEC's physical opening as prerequisite, and Glencore's listing as later application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W25",
+      "name": "Oil-Backed Prepayments Turned Traders into Merchants of Power",
+      "path": "threads/Oil-Backed Prepayments Turned Traders into Merchants of Power.md",
+      "note_sha256": "ad4518ff55ef3359a72c76a92473da7156a7419a9b8598dcf6c3daeffc773c46",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how post-2008 capital access scaled commodity-backed lending into politically consequential state finance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from bonds and IPO capital through SPVs to Kurdistan and state-scale financing in four typed moves."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Seven Chapter 13 cases are specific, but a unit-013 Big Bang synopsis is incorrectly appended."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves traders' apolitical commercial account while separating motivation from demonstrable political effects."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the capacity to bankroll states, alter conflicts, defy policy, and provoke later backlash."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects Rosneft as application, earlier shadow banking as elaboration, and the IPO as capital prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W09",
+      "name": "Rich's Embargo Evasion and the Iran Indictment Defined the Knife-Edge Philosophy",
+      "path": "threads/Rich's Embargo Evasion and the Iran Indictment Defined the Knife-Edge Philosophy.md",
+      "note_sha256": "7c367b5fa61b76c88ade0df721dcb5e0328f5c371b3e67c9b97dbe32d4363d7b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the knife-edge philosophy through South Africa, Iran, Cobuco, the 1983 indictment, and fugitive consequence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from explicit moral stance through concealment and a Burundi front to the Iran trade and indictment."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The unit-008 cases are detailed, but the note renders the non-evidentiary unit-003 Contents as an additional case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains unequal prosecution and Rich's Swiss-company defense without denying the underlying conduct."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how the indictment shaped successor secrecy, reputation management, and severance of the Rich name."},
+        {"dimension": "connections", "score": 2, "rationale": "The shadow-bank limit and BNP enforcement links decode the arc, with a non-blocking reservation on labeling the later fall a prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W31",
+      "name": "Rich's Fall Birthed Glencore and Trafigura and a New Industry Culture",
+      "path": "threads/Rich's Fall Birthed Glencore and Trafigura and a New Industry Culture.md",
+      "note_sha256": "ec4ee13a320d19321b8ee8700122b816928bb47e602e036e8de8a52fe1f0426f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the zinc-triggered cash crisis, partner coup, Glencore renaming, and Trafigura founding as the modern succession."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders the corner loss, liquidity crisis, employee revolt, Roche financing, and parallel Trafigura creation."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-010 provides detailed succession evidence and the Introduction adds relevant dynasty framing, but unit-003 Contents is wrongly rendered as evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Rejects a clean handover narrative and emphasizes continuity of Rich's model, address book, and G12 ownership."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how the new names regained bank access and enabled assets, integration, and eventual public listing."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects Rich's founding as prerequisite and the coal strategy and shared culture as applications."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W29",
+      "name": "Structural Headwinds Levelled Off the Supercycle Profits",
+      "path": "threads/Structural Headwinds Levelled Off the Supercycle Profits.md",
+      "note_sha256": "e082a83c890e19d9e8e7bef048e611a820445dccd0aa1eba0bc961f5cd95e2ee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names five independent structural pressures and distinguishes them from the corruption crackdown."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects information democratization, de-globalization, climate, producer desks, and Chinese rivals in four typed moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Bloomberg, ship tracking, Zhuhai Zhenrong, Cargill's asset mix, and producer trading from the Conclusion."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the thesis to profit leveling and preserves shocks, assets, and persistent fossil demand as counterpressure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Specifies a less buccaneering, more asset-heavy, compliant, and Asian future while leaving survival open."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains BNP as compounding pressure, COVID as qualification, and Glasenberg's asset turn as response."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W30",
+      "name": "The 2020 COVID Oil Trade Proved Traders Remain Indispensable Buyers of Last Resort",
+      "path": "threads/The 2020 COVID Oil Trade Proved Traders Remain Indispensable Buyers of Last Resort.md",
+      "note_sha256": "e211127375c7a844cd4f617768f111ed9defc5523ac7b22bfc3fd76c368a4be0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how the demand crash, tanker storage, and locked futures spreads demonstrated continued buyer-of-last-resort capacity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from a 30-percent demand collapse through the Europe tanker trade to record profits and systemic support, with one non-blocking link reservation."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Six Conclusion anchors are specific, but the Evidence section adds an unrelated unit-013 Big Bang synopsis."},
+        {"dimension": "qualification", "score": 2, "rationale": "Frames 2020 as crisis evidence rather than a refutation of climate, information, and de-globalization headwinds."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains continued liquidity and storage provision and why structural decline does not yet mean dispensability."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects Hall's 1990 play as prerequisite and the parent headwinds as the thesis this leaf qualifies."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W27",
+      "name": "The BNP Paribas Fine Brought US Enforcement to the Trader World",
+      "path": "threads/The BNP Paribas Fine Brought US Enforcement to the Trader World.md",
+      "note_sha256": "7183769a46ffa83ce5a1783c0272be193dca848e8f458622d7bc3125623a1953",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the $9bn case, Trafigura Cuba financing, and dollar-system leverage as the 2014 enforcement hinge."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders BNP's financing role, dollar clearing, guilty plea, credit withdrawal, and industry compliance response."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Six Conclusion cases directly support the claim, but an unrelated unit-013 Big Bang synopsis is appended."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that the bank, not a trader, was fined and that Trafigura survived the indirect near-existential shock."},
+        {"dimension": "consequence", "score": 2, "rationale": "Identifies the case as the hinge into trader-specific probes, compliance, and constrained impunity."},
+        {"dimension": "connections", "score": 1, "rationale": "The enforcement branch links are sound, but the premise incorrectly equates ordinary trade credit with oil-backed prepayment."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W18",
+      "name": "The Boom Empowered Petrostates and Traders Became Their Conduits",
+      "path": "threads/The Boom Empowered Petrostates and Traders Became Their Conduits.md",
+      "note_sha256": "e4610bb677261d8cf926708012592557c1cd4f406f6dc774a0c9eb3cb33dde99",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how scarcity strengthened authoritarian producers and how fixers, bribes, and secrecy made traders their conduits."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from Chinese demand through payment structures and oil-for-food to Gunvor's Yukos-linked rise."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Chapter 9 and Africa evidence is specific, but the unit-009 Paper Barrels synopsis is unrelated and wrongly assigned."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates pervasive corruption patterns from legal optionality profits and from firms that avoided the riskiest markets."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the later legal reckoning and the decade-long political effects in Iraq, Russia, Congo, and Brazil."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects Gunvor, Congo, Probo Koala, and post-2014 probes as specific applications, elaboration, and qualification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W02",
+      "name": "The Great Grain Robbery First Exposed Trader Power to the World",
+      "path": "threads/The Great Grain Robbery First Exposed Trader Power to the World.md",
+      "note_sha256": "ecacdbb4713dbd1c4a416012bdb85702badc61b72975b7aa243e5e03cc75ce7c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how Belousov's simultaneous secret purchases exposed trader power and regulatory ignorance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects secrecy, uncovered forward sales, panic buying, profits, and public-policy reaction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses $1bn purchases, 11.8m tonnes of wheat, tripled prices, Cargill's $107.8m year, and Tradex's $60.17m profit from unit-006."},
+        {"dimension": "qualification", "score": 2, "rationale": "Clarifies that Belousov outsmarted the houses and distinguishes opacity and market power from deliberate manipulation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why the episode foreshadowed later demands for transparency and regulation."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the pioneers' networks as prerequisite and the later agricultural speculation model as application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W05",
+      "name": "The Iranian Revolution Supercharged Trader Profits and Normalized Bribery",
+      "path": "threads/The Iranian Revolution Supercharged Trader Profits and Normalized Bribery.md",
+      "note_sha256": "26a80c509998bf252e31c95d0d8178ea22d7685d8858a7871ad4cb54fd9af502",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the second oil shock's profit scale and the structural normalization of bribery for state allocations."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects nationalized allocation power, official-versus-spot spreads, billion-dollar profits, and tax-deductible facilitation fees."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the $125,000 NIOC bribe, Rich and Philipp profit figures, spot margins, and the Salomon purchase from unit-007."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes longstanding bribery from the newly decentralized and scaled allocation structure after nationalization."},
+        {"dimension": "consequence", "score": 2, "rationale": "Establishes the pattern later repeated by oil-for-food and targeted by post-2014 probes."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects OPEC as prerequisite and later evasion and boom corruption as elaboration and application, with one advisory concept-link reservation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W28",
+      "name": "The Post-2014 Corruption Probes Ended the Era of Trader Impunity",
+      "path": "threads/The Post-2014 Corruption Probes Ended the Era of Trader Impunity.md",
+      "note_sha256": "efb0e26e30b1211808d60dceaa9649a11405092b532b924b55594c3c28805f4c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the Petrobras, Gunvor, Vitol, and Glencore probes and their industry-wide compliance effect."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders investigation origin, cross-border coordination, penalties, and Glencore leadership consequences."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Conclusion evidence directly supports the probes, but an unrelated unit-013 Big Bang synopsis is appended."},
+        {"dimension": "qualification", "score": 2, "rationale": "Records denials, cooperation, and then-pending outcomes while distinguishing them from unprecedented enforcement facts."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains abandonment of fixers, compliance growth, reduced impunity, and reinforcement of public scrutiny."},
+        {"dimension": "connections", "score": 1, "rationale": "The branch-level links are useful, but the reasoning repeatedly conflates anti-bribery prosecutions with the distinct Sanctions and Embargoes concept."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W21",
+      "name": "The Probo Koala Scandal Crystallized the Africa-as-Dumping-Ground Reputation",
+      "path": "threads/The Probo Koala Scandal Crystallized the Africa-as-Dumping-Ground Reputation.md",
+      "note_sha256": "7a8218a250ee0a89393540c17afc7be40c590e27e84d12dd81d8155f758d3ca3",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the 2006 waste-disposal sequence, health reports, reputational meaning, and roughly $200m-plus cost."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Orders cheap coker gasoline, banned caustic washing, disposal shopping, Akouédo dumping, and legal-reputational consequences."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-015 provides the detailed Probo Koala evidence, but a unit-010 Fall of Marc Rich synopsis is wrongly appended."},
+        {"dimension": "qualification", "score": 2, "rationale": "Includes Trafigura's claim that it did not know Tommy would dump in a built-up area and Crandall's limited defense."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the emblematic destination-market case and the compliance and public-relations response it forced."},
+        {"dimension": "connections", "score": 1, "rationale": "The Africa branch links are useful, but the evidence and cost moves incorrectly claim dependence on trade sanctions."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W12",
+      "name": "The Soviet Collapse Opened the Second Great Frontier for Traders",
+      "path": "threads/The Soviet Collapse Opened the Second Great Frontier for Traders.md",
+      "note_sha256": "82be8a6f765179ca6c2e22bd7c62a930db23f029d4486557f891b89d9ac305dc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the Soviet collapse as a second great opening for commodity capture, finance, and oligarch formation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from lost state buyers through closing-down-sale prices and tolling to long-term oligarch partnerships."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses aluminium control, barter chaos, Pepsi's submarines, Lvov's murder, and relevant Introduction and Chapter 7 recurrence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Names AIOC's bankruptcy, Rich's paralysis, contested capture, and the difference between temporary and durable winners."},
+        {"dimension": "consequence", "score": 2, "rationale": "Traces the embed from 1990s aluminium to Rusal and the 2012-16 Rosneft finance."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains aluminium, oligarchs, Gunvor-Mercuria, and Rosneft as distinct applications and elaborations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W01",
+      "name": "Three Pioneers Built the Modern Trading Business Model After WWII",
+      "path": "threads/Three Pioneers Built the Modern Trading Business Model After WWII.md",
+      "note_sha256": "8a99d580b7fc0e690a2033ef0be05c1a60f29cda9eae215221e1880149a509c3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names Weisser, Jesselson, and MacMillan and the global business model they systematized after WWII."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects internationalism, arbitrage and relationships, Soviet-oil entry, and the corporate-dynasty inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Weisser's 1954 cargo, Jesselson's 1946 tour, and MacMillan's 1956 Tradax office from unit-006."},
+        {"dimension": "qualification", "score": 2, "rationale": "Credits nineteenth-century German and grain precedents while isolating the pioneers' globalization contribution."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why later partnership, information, relationship, and arbitrage behavior descends from this model."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the Grain Robbery and shared culture as elaborations and Rich's oil expansion as application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W06",
+      "name": "Traders Became Shadow Banks to Cash-Strapped Resource States",
+      "path": "threads/Traders Became Shadow Banks to Cash-Strapped Resource States.md",
+      "note_sha256": "a6c9ea08e89e55371c6f01c71f70802498ff35f50e0438c0913f04d06db7d01a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how oil wealth and risk appetite turned traders into lenders for Jamaica, South Africa, Cuba, and Angola."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects financial firepower, prepayment and barter tools, Jamaica's dependency, and political access."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Unit-008 and unit-012 provide specific cases, but unit-003 Contents is incorrectly rendered as evidence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Broadens the role beyond Rich while explaining why his appetite and firm-relative bets remain emblematic."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows the scaling path from 1980s Angola to Rosneft, Chad, Kurdistan, and Kazakhstan."},
+        {"dimension": "connections", "score": 1, "rationale": "The explicit branch links are useful, but the Jamaica evidence incorrectly invokes the petroleum-dependent Petrostate concept."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W14",
+      "name": "Traders Schooled and Financed the Russian Oligarch Class",
+      "path": "threads/Traders Schooled and Financed the Russian Oligarch Class.md",
+      "note_sha256": "05a1eb999311a03444b6fbf70e1c8e1015c328540551050458a15cbadbc3a0a4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the traders' concrete contribution of export knowledge, offshore structures, and finance to oligarch formation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from personalized power through Swiss structuring and Berezovsky evidence to durable Putin-era partnerships."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Genovese's sponsorship statement, André's Aeroflot entities, and Chernoy's protegé boast from unit-011."},
+        {"dimension": "qualification", "score": 2, "rationale": "Credits oligarchs' own banks, cooperatives, and local political power rather than treating them as passive creations."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the three-decade pathway into Rusal, Gunvor-Mercuria, and Rosneft relationships."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects the Soviet opening as prerequisite and Putin-era oil and Rosneft deals as applications."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "W13",
+      "name": "Trans-World and Glencore Captured Russian Aluminium in the Wild East",
+      "path": "threads/Trans-World and Glencore Captured Russian Aluminium in the Wild East.md",
+      "note_sha256": "e73cb184921e2c08d2eae65a64840ac25fd2b6313d2c5aef167b06979cd6e0ef",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States Trans-World's tolling-driven peak, its exit, and Glencore's more durable Rusal embed."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Connects Chernoy's local access, tolling and stakes, half-output control, violence, cash-out, and Glencore succession."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses Russian output share, estimated $3bn profit, Krasnoyarsk seizure, and Glencore's $100m Rusal rescue from unit-011."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the headline by emphasizing violence, asset seizures, Deripaska's rise, and Trans-World's short-lived dominance."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains the de facto ownership-and-finance model later reused in Rusal, Mutanda, and the asset turn."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the Soviet opening and earlier tolling as prerequisites and Glasenberg's mines as later application."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,936 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "fault-lines",
+  "generated_at": "2026-08-20T19:52:08Z",
+  "section_records_sha256": "48371210df15a260f4cada3ac9a514f0ce28959af006ef0f124fc5e4d9f7f27a",
+  "score_summary": {
+    "concepts": {
+      "total": 15,
+      "score2": 14,
+      "below2": 1
+    },
+    "threads": {
+      "total": 34,
+      "score2": 24,
+      "below2": 10
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "fault-line",
+      "path": "concepts/Fault Line.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Both central-concept examples come from the Introduction and substantially overlap: one names the three fractures and the other restates the geological framing, so they do not demonstrate the concept across the book's later applications.",
+      "suggested_repair": "Keep the Introduction framing, but replace the second example with a source-bound later application showing two fault lines interacting through finance, such as reserve inflows meeting U.S. housing-credit pressure."
+    },
+    {
+      "kind": "concept",
+      "id": "organizational-capital",
+      "path": "concepts/Organizational Capital.md",
+      "dimension": "definition",
+      "score": 1,
+      "concern": "The definition calls organizational capital 'the weakness in existing organizations' and then calls it managerial and institutional capability; the source identifies weak organizations as the deficiency and strengthened capability as the remedy.",
+      "suggested_repair": "Rewrite the canonical definition to say organizational capital is the managerial and institutional capability whose absence made existing organizations weak, preserving the distinction between deficiency and capital."
+    },
+    {
+      "kind": "thread",
+      "id": "F02",
+      "path": "threads/Export Dependence Creates Persistent Global Demand Pressure.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The authoritarian-government anchor is source-specific about how export orientation was imposed, but its explanation also claims that the same fact shows why the strategy stuck; unit 044 attributes persistence separately to policies, vested interests, and household habits.",
+      "suggested_repair": "Limit the authoritarian-government case to adoption of export discipline, then add a distinct anchor from unit 044 tying post-catch-up persistence to policies, vested interests, and household habits."
+    },
+    {
+      "kind": "thread",
+      "id": "F10",
+      "path": "threads/Late Developers Use Export Discipline to Build Organizations.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification says the strategy required authoritarian governments, while unit 044 says a few governments, typically authoritarian, drove the transformation because they resisted private-sector pressure; it does not establish authoritarianism as a necessary condition.",
+      "suggested_repair": "Qualify the historical pattern precisely: emphasize insulation from incumbent pressure and say the successful governments described were typically authoritarian, without presenting regime type as a universal requirement."
+    },
+    {
+      "kind": "thread",
+      "id": "F11",
+      "path": "threads/Growth Strategies Can Lock In Repressed Domestic Demand.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The anchor infers that authoritarian insulation made later lock-in impossible to reverse democratically, but unit 044 instead identifies government policies, vested interests, and household habits as the persistence mechanism.",
+      "suggested_repair": "Replace the inferred democracy claim with a source-bound case explaining how incumbent businesses sought continued protection and how policies, interests, and household habits sustained export dependence after catch-up."
+    },
+    {
+      "kind": "thread",
+      "id": "F11",
+      "path": "threads/Growth Strategies Can Lock In Repressed Domestic Demand.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification's exchange-rate warning is not supported by the note's sole assigned source unit, unit 044, and the note does not explain how that warning limits this lock-in claim.",
+      "suggested_repair": "Either bind and explain the specific source unit that rejects exchange-rate-only diagnosis, or replace the sentence with unit 044's supported limit that lock-in is a coordination problem among policies, interests, and habits."
+    },
+    {
+      "kind": "thread",
+      "id": "F14",
+      "path": "threads/Short-Horizon Foreign Funding Makes Domestic Systems Fragile.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The second required reasoning move is a self-link plus the generic statement that the claim is grounded in its source; it contributes no inference beyond the detailed Mexican-crisis evidence in move one.",
+      "suggested_repair": "Replace move two with the source's general mechanism: outsiders unable to monitor managed-capitalism borrowers preserve exit through equity or short-term debt, so common shocks can synchronize withdrawals across otherwise different economies."
+    },
+    {
+      "kind": "thread",
+      "id": "F18",
+      "path": "threads/Low Rates Cannot Repair Structural Employment Problems.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence and Cases block is boilerplate and supplies no concrete anchor, leaving a supporting thread below its required one-anchor floor despite two source-specific reasoning moves from unit 070.",
+      "suggested_repair": "Replace the boilerplate with unit 070's concrete sequence: prolonged joblessness kept the Fed's accelerator down, lending expanded and deteriorated even after tightening, and bubble risk rose without rapid rehiring."
+    },
+    {
+      "kind": "thread",
+      "id": "F21",
+      "path": "threads/Money Becomes an Incomplete Measure of Financial Contribution.md",
+      "dimension": "reasoning",
+      "score": 0,
+      "concern": "Both required reasoning moves are placeholders that self-link the note and merely assert source grounding; no premise or inference explains why one-off arm's-length relationships reduce nonmonetary checks or hide downstream costs.",
+      "suggested_repair": "Build two moves from unit 072: first contrast relationship-based accountability with arm's-length one-off transactions, then show how money-only performance measurement rewards exploitation of unsophisticated or nonmarket actors and reinforces herd behavior."
+    },
+    {
+      "kind": "thread",
+      "id": "F21",
+      "path": "threads/Money Becomes an Incomplete Measure of Financial Contribution.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "The Geneva annuity case is specific and explanatory enough to ground the thread, but the two main-move references are only labeled 'Chapter' and do not point the reviewer to unit 072's paragraphs on money-only performance measurement.",
+      "suggested_repair": "Retain the Geneva anchor and replace the generic move references with precise unit-072 section descriptions for performance measurement, targets with nonmarket incentives, and self-reinforcing banker behavior."
+    },
+    {
+      "kind": "thread",
+      "id": "F24",
+      "path": "threads/Expected Rescue Weakens Market Discipline Before a Crisis.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Only the first move explains the feedback from intervention to weaker discipline; move two is a generic self-link and does not reconstruct how anticipated support changes lenders' pricing before a crisis.",
+      "suggested_repair": "Replace move two with unit 085's ex ante chain: tail risk is hard to observe, markets anticipate housing and liquidity support, lenders cease demanding full risk compensation, and that cheaper funding facilitates further tail risk."
+    },
+    {
+      "kind": "thread",
+      "id": "F24",
+      "path": "threads/Expected Rescue Weakens Market Discipline Before a Crisis.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Its sole Evidence and Cases block is boilerplate rather than a concrete anchor, so the note does not meet the supporting-thread anchor floor even though unit 085 contains specific market and policy evidence.",
+      "suggested_repair": "Add an anchor from unit 085 showing markets anticipating government housing intervention plus Fed and FDIC liquidity and lending support, and explain how those expectations guided bankers toward tail risk."
+    },
+    {
+      "kind": "thread",
+      "id": "F25",
+      "path": "threads/Transparency Makes Public-Private Bargains Contestable.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Evidence and Cases block is boilerplate; the Brandeis material in the reasoning is source-specific, but the note provides no concrete public-private bargain, exposure disclosure, or monitoring case to satisfy the supporting role's anchor floor.",
+      "suggested_repair": "Anchor the claim in unit 091's proposal to publish interinstitution exposure and risk-concentration information, explaining how public release also disciplines the regulators entrusted with monitoring the system."
+    },
+    {
+      "kind": "thread",
+      "id": "F26",
+      "path": "threads/Systemic Reform Must Restore Private Loss-Bearing.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "Move one lists prevention, buffers, and resolution, but move two is a generic self-link; the note therefore does not explain the inference connecting creditor loss-bearing to restored ex ante risk pricing.",
+      "suggested_repair": "Replace move two with unit 091's resolution logic: impose appropriate losses on debt holders so they demand a risk premium instead of acquiescing in equity holders' tail-risk strategy under an expected bailout."
+    },
+    {
+      "kind": "thread",
+      "id": "F29",
+      "path": "threads/Security Can Be Strengthened Without Abandoning Flexibility.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The note supplies one substantive implication, then substitutes a self-link and generic grounding assertion for the second move, leaving the trade-off design under-explained.",
+      "suggested_repair": "Use the safety-net source to add a design move, such as predetermined contingent benefit extensions or portable health coverage, and explain how predictability reduces anxiety and discretionary stimulus while preserving mobility."
+    },
+    {
+      "kind": "thread",
+      "id": "F29",
+      "path": "threads/Security Can Be Strengthened Without Abandoning Flexibility.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The record assigns only unit 099, whose summary discusses human-capital pathways, support, and America's self-image; the claim about the old short-benefit/short-recession contract and safety-net designs preserving flexibility is located in units 070 and 098, which are not assigned.",
+      "suggested_repair": "Correct the canonical source coverage to include units 070 and 098, then anchor the note in their concrete proposals for formula-based unemployment-benefit extensions and health coverage that reduces anxiety without importing a continental employment model."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "fault-line",
+      "name": "Fault Line",
+      "path": "concepts/Fault Line.md",
+      "note_sha256": "c8986efb7b6ecd5361934ffde018f700877268fd37ba49782379f93e680436d7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Rajan's geological metaphor as a hidden, persistent political, developmental, or financial stress that becomes dangerous through interaction."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how domestic pressure, trade strategy, and clashing financial systems are transmitted and amplified through integrated finance."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Introduction's three-fracture taxonomy and geological framing specifically ground the concept, though both examples come from the same opening unit."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the general structural fracture from the particular global-imbalance pattern and from the incentive created by an implicit guarantee."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the concept as the organizing key for F00 and explains that the other threads decode individual fractures or their interactions."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "political-accommodation",
+      "name": "Political Accommodation",
+      "path": "concepts/Political Accommodation.md",
+      "note_sha256": "1eb9749874d365d916ee23dd6d0d57bb16c21b17ec5d8fd722b9d98725e3ce08",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the book's short-run political substitute for slower repairs to opportunity or security, especially easy credit with deferred costs."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces social pressure through agencies, mandates, and private intermediaries into distorted prices and financial incentives."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Uses the 1980s credit turn, housing mandates, discretionary stimulus, jobless recoveries, and chapter-nine palliative framing across five assigned units."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates accommodation from capacity-building opportunity and from a durable safety net that can reduce improvised intervention."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the concept specifically to F01's pressure, F07's credit substitute, and F28's prevention strategy."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "access-to-opportunity",
+      "name": "Access to Opportunity",
+      "path": "concepts/Access to Opportunity.md",
+      "note_sha256": "50c72d0b73c623a15bff61615f87875c4cb66adc1cfe1d96bdd276f73394ac9b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines institutionally supported access to education, retraining, and productive work as the alternative to progress through leverage."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how broad access sustains legitimate wage signals and political consensus, while narrow access redirects pressure toward credit."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Six assigned units ground unequal schooling, credit as palliative, finance as opportunity, human-capital remedies, age-specific pathways, and the epilogue's renewal program."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Clearly separates capacity-building from both credit accommodation and loss-cushioning social insurance."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why F09, F28, and F27 require opportunity as their durable inclusion mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "export-led-growth",
+      "name": "Export-Led Growth",
+      "path": "concepts/Export-Led Growth.md",
+      "note_sha256": "138115fd88fc7836b42f69fc4e8c81c779455d34c9159f442f44ac61990e3c54",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the catch-up strategy through state nurturing, producer credit, and external competitive discipline rather than mere export volume."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains both capability-building and the later lock-in of repressed consumption, surpluses, and external-demand dependence."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 044 grounds forced export competition and unit 054 grounds the resulting world demand shortfall."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the national strategy from its global imbalance outcome and from the organizational capability it is meant to build."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept in F02's diagnosis and F10-F11's developmental and persistence mechanisms."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "organizational-capital",
+      "name": "Organizational Capital",
+      "path": "concepts/Organizational Capital.md",
+      "note_sha256": "f82baae711f23a91266f5f9ed5a5d5d19a28609fa5750609d2068280d5b5ff38",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 1, "rationale": "The note identifies managerial and institutional capability, but its opening grammar incorrectly equates that capital with the weakness the capability remedies."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how temporary state nurturing plus export discipline strengthens firms without allowing infant protection to become permanent."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 044 specifically contrasts borrowed technology with the task of strengthening organizations and the India caution about permanent protection."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates firm-level capability from the export strategy that builds it and from individual-level access to human capital."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why organizational capability is the object built in F10 and why state direction alone is incomplete without discipline."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "global-imbalance",
+      "name": "Global Imbalance",
+      "path": "concepts/Global Imbalance.md",
+      "note_sha256": "2c295b136be5e61290c9c90f131edb8f35d771cb5cd6a4d9b5a4e48d2ed391b6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the sustained matching of export surpluses and reserve savings with deficit economies able and willing to absorb them."},
+        {"dimension": "operation", "score": 2, "rationale": "Traces savings toward deep U.S. markets and consumption or asset booms, showing why unilateral contraction cannot resolve a two-sided pattern."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Seven assigned units span the Introduction's trade fracture, reserve accumulation, U.S. absorption, mortgage-security flows, embedded strategies, and reciprocal reform."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Distinguishes the global pattern from export-led growth as a cause and demand of last resort as one role within it."},
+        {"dimension": "book_role", "score": 2, "rationale": "Links the pattern to F02's surplus production, F13's search for an absorber, and F32's reciprocal rebalancing."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "flighty-foreign-finance",
+      "name": "Flighty Foreign Finance",
+      "path": "concepts/Flighty Foreign Finance.md",
+      "note_sha256": "6a4a4513f3fc38a33b645e3258f99e1adfce3adea75d1343149dfbd0fb5e4b06",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines short-horizon, often foreign-currency funding as an exit response to opaque managed-capitalism borrowers."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains synchronized exit, reserve depletion, crisis, and the subsequent self-insurance response through surplus accumulation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Mexican tesobono exit and chapter-three bank-without-deposit-insurance comparison concretely ground both crisis and reserve response."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates funding horizon from arm's-length transaction form and contrasts distrust-driven exit with guarantee-induced complacency."},
+        {"dimension": "book_role", "score": 2, "rationale": "Names the fragility decoded in F14 and the formative crisis experience that motivates F12."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "demand-of-last-resort",
+      "name": "Demand of Last Resort",
+      "path": "concepts/Demand of Last Resort.md",
+      "note_sha256": "45e3166458fe3854400a06edecaa9f799841d447ce6d6831cbea77a617d20912",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the absorber role as reliably spending beyond production when surplus and post-crisis economies restrain demand."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how liquid markets and political willingness draw surplus savings into household borrowing, deficits, and financial expansion."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Units 054 and 070 specifically identify the United States as credible absorber and show the role financed through borrowing and stimulus."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the absorber position from the whole imbalance and from the domestic accommodation that makes absorption politically feasible."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects the role to F16's debt-financed realization and F13's prior search for a credible home."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "safety-net",
+      "name": "Safety Net",
+      "path": "concepts/Safety Net.md",
+      "note_sha256": "8fdfd814ed33603dac18a6fa8f7166f99c88b856f42029e1ad85d35168719cfd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines unemployment, health, retraining, and reintegration institutions and identifies the U.S. weakness exposed by longer jobless recoveries."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how weak protection creates macro-political emergency and how predictable support reduces improvised fiscal, monetary, and credit substitutes."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Five assigned units ground discretionary-stimulus abuse, short benefits, finance as resilience, security with dynamism, and the epilogue's proper government role."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates protective institutions from the jobless condition exposing them and from opportunity policies that build earning capacity."},
+        {"dimension": "book_role", "score": 2, "rationale": "Places the concept in F04's diagnosis, F17's fiscal qualification, and F29's proposed strengthening."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "jobless-recovery",
+      "name": "Jobless Recovery",
+      "path": "concepts/Jobless Recovery.md",
+      "note_sha256": "9b6a1b8552b82205fd8585284192f1d2363b13fde6d25ebdeb23b8cd351ed2a0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines output recovery with lagging employment and names productivity refocusing, global supply-chain shifts, and slower hiring as mechanisms."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains why prolonged joblessness pressures the Fed toward easy money that reaches asset prices faster than structural employment."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 070 specifically connects scarce jobs, structural rehiring limits, sustained easy policy, risk-taking, and successive bubbles."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the labor-market stressor from both the safety-net structure and the political accommodation it triggers."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why F18 diagnoses the monetary limit and why F04 treats the recovery as a trigger of political emergency."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "arms-length-finance",
+      "name": "Arm's-Length Finance",
+      "path": "concepts/Arm's-Length Finance.md",
+      "note_sha256": "72744266abaf66d4b404cc3a1a1096cba7bbbf9478b2afa2046511ff1238188a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines transparent contractual, one-off finance by contrast with durable customer relationships and ties measurement to monetary returns."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains both scale and risk spreading and the distortion when motivated intermediaries meet price-insensitive money without credible loss-bearing."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Ten assigned units ground system clashes, flighty claims, quasi-government funding, money-only measurement, alpha pressure, and inclusive reform."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates transaction form from foreign funding's exit horizon and from the transparency oversight required to sustain credible prices."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies the system transmitting F03, structuring F21's scorecard, and hosting F05's incentive amplification."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "tail-risk",
+      "name": "Tail Risk",
+      "path": "concepts/Tail Risk.md",
+      "note_sha256": "aff79e49149ec00c9286de4b224bf1aa46166cc457c2bada3339410dde4deafb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines rare catastrophic exposure whose long quiet period lets earthquake-insurance premiums resemble stable superior returns."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how measured consistency earns fees, how losses remain deferred, and how expected intervention weakens discipline and spreads the strategy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Seven units ground CDS insurance, low-rate yield search, bubbles, money-only scoring, the earthquake analogy, performance pressure, and systemic-firm reform."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the loss distribution from the guarantee enabling it and from the arm's-length institutional setting where it can thrive."},
+        {"dimension": "book_role", "score": 2, "rationale": "Connects F22's masquerade, F24's rescue feedback, and F26's loss-bearing remedy into one causal mechanism."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "implicit-guarantee",
+      "name": "Implicit Guarantee",
+      "path": "concepts/Implicit Guarantee.md",
+      "note_sha256": "40d7d4405945b1d6a0e8911da5584e01ffbef850c85bcf89e0a9de5beae77ba5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines an expected rather than formal rescue and traces it from agencies through systemic banks to the Greenspan-Bernanke put."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains cheaper funding, compressed risk premiums, private gains, public losses, weaker discipline, and growth in systemic complexity."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Six units supply agency debt, the monetary-policy put, foreign official demand, bailout expectations, too-systemic incentives, and publicity remedies."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates expected rescue from the tail exposure it enables and from the transparency mechanism that exposes hidden support."},
+        {"dimension": "book_role", "score": 2, "rationale": "Shows the distortion operating in F24, targeted by F26, and made contestable by F25."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "transparency",
+      "name": "Transparency",
+      "path": "concepts/Transparency.md",
+      "note_sha256": "65e97ad0ceefb8da21b9559c7a1304ad5f9d1895e190f940ae9e45b423fc83bc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines Brandeis-style publicity as usable visibility into guarantees, discretion, exposures, and the terms of public financial support."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how public monitoring contests preferential bargains while recognizing that disclosure needs interpretation, oversight, and enforcement."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Assigned units include public exposure releases, Brandeis's sunlight, international public explanation, interface opacity, and trust-building governance."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates visibility from the guarantee being exposed and from the contractual finance whose prices require credible information."},
+        {"dimension": "book_role", "score": 2, "rationale": "Identifies transparency as F25's accountability mechanism and the practical reform thrust within F06."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "global-economic-citizenship",
+      "name": "Global Economic Citizenship",
+      "path": "concepts/Global Economic Citizenship.md",
+      "note_sha256": "8496211e79a3d51eb923cb13a923953a7aee276232dfce90874d3e941efbc84b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Defines the public recognition that domestic policies spill across borders and require justification beyond private intergovernmental bargaining."},
+        {"dimension": "operation", "score": 2, "rationale": "Explains how multilateral communication builds domestic political momentum for reciprocal adjustment embedded in national strategies."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 109 defines the citizenship task for multilateral bodies and the epilogue grounds civil-society pressure for the global good."},
+        {"dimension": "boundaries", "score": 2, "rationale": "Separates the normative political frame from the imbalance being adjusted and from transparency as one enabling tool."},
+        {"dimension": "book_role", "score": 2, "rationale": "Explains why F30 needs domestic coalitions and F31 needs direct multilateral engagement with thinking publics."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F00",
+      "name": "Interacting Fault Lines Turn Local Choices into Systemic Crisis",
+      "path": "threads/Interacting Fault Lines Turn Local Choices into Systemic Crisis.md",
+      "note_sha256": "9d80ac018e4a0e3b216973adfbee00cf3f19e5bf3d28695c01d9eb4dbe28bf90",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers the root question with Rajan's specific interaction of domestic political, trade, and financial-system imbalances rather than a villains-only account."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves reconstruct the systemic premise, local-to-collective mechanism, three-fracture inference, and post-crisis scapegoating implication."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Stuttgart-dentist mortgage chain and 2005 Jackson Hole warning supply two explanatory Introduction anchors required of the root."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the framework to diagnosing interacting vulnerabilities rather than deterministic prediction or a single silver-bullet remedy."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a repair program aimed at opportunity, global demand, and system interfaces rather than actor replacement alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains all six major branches as distinct domestic, international, transmission, stabilization, amplification, and reform roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F01",
+      "name": "Unequal Opportunity Creates Pressure for Financial Accommodation",
+      "path": "threads/Unequal Opportunity Creates Pressure for Financial Accommodation.md",
+      "note_sha256": "a64f43cfd018b43e37aa4f3511fdf1d5bb93ca463e54bbdbfc4790732d88cb01",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifically links unequal access to education, income inequality, and political pressure for housing credit as a substitute remedy."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves proceed from schooling inequality through politically attractive home ownership to distorted private lending incentives."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Clinton and Bush housing pushes concretely show laudable political intent becoming a scaled financial fault line in unit 029."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves benign intent and useful wage differentials while locating the fault in opportunity pathways perceived as closed or illegitimate."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why costly credit redistribution points toward rebuilding access to human capital rather than expanding leverage."},
+        {"dimension": "connections", "score": 2, "rationale": "Distinguishes F07's chosen accommodation, F08's scaling failure, and F09's durable remedy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F02",
+      "name": "Export Dependence Creates Persistent Global Demand Pressure",
+      "path": "threads/Export Dependence Creates Persistent Global Demand Pressure.md",
+      "note_sha256": "cbcf298034675698430db9e548560c5741972207d5ac8c7a14237f5e96034905",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the book-specific transition from useful export discipline to post-catch-up institutional lock-in and world demand pressure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves explain capability-building, persistence through policies and habits, and the financial matching of surpluses with credible borrowers."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Unit 044 grounds the moves, but the authoritarian-government anchor overextends adoption evidence into an unsupported explanation of persistence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Credits real developmental gains and locates the fault in post-catch-up lock-in rather than condemning exporting itself."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the persistent shortfall and resulting search for an absorber that drives cross-border financial flows."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns F10-F13 distinct roles for development, persistence, reserve accumulation, and absorber search."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F03",
+      "name": "Financial-System Interfaces Transmit Imbalances",
+      "path": "threads/Financial-System Interfaces Transmit Imbalances.md",
+      "note_sha256": "40268e1f9dd5d9b6615e7e7d73b2611e30c3d0c443f23f87ffb37b4d1b5cddf2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies the two-way distortion when transparent contractual systems and opaque relationship systems finance one another."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves compare system principles, flighty arm's-length funding of managed capitalism, and the reverse flow of price-insensitive official money."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The paired emerging-market and recent-crisis flows in unit 054 concretely demonstrate distortion operating in both directions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the critique to interfaces with price-insensitive or relationship-based claims rather than condemning arm's-length allocation itself."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need to manage interfaces instead of choosing state or market as a universal system."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains F14 as the earlier outward-funding fragility and F15 as the reverse mortgage-risk amplification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F04",
+      "name": "Weak Protection Turns Recession into Political Emergency",
+      "path": "threads/Weak Protection Turns Recession into Political Emergency.md",
+      "note_sha256": "efcef9648c63bdab0df0402b70ef1eb0464744d62eb62d7ecb7f88929a458620",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Links short U.S. benefits and job-linked health costs to politically forced stimulus once recoveries become jobless."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves trace the broken social contract through political sensitivity to jobs into ad hoc fiscal and monetary damage."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 070's shift from budget surplus to deficit, monetary acceleration, and deteriorating lending concretely anchors the macro-financial overreaction."},
+        {"dimension": "qualification", "score": 2, "rationale": "Affirms protection as morally and practically warranted while contrasting predictable support with damaging improvisation."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives stronger social insurance and relief of the Fed's impossible job-creation burden."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains F16's external absorber role, F17's fiscal capture, and F18's monetary limit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F05",
+      "name": "Financial Incentives Convert Accommodation into Fragility",
+      "path": "threads/Financial Incentives Convert Accommodation into Fragility.md",
+      "note_sha256": "1e9bbf5faf5eadc2f2edbb14eb905ec60cdcc8f3b61ba2821e3f2470fdf7971d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains the interaction of performance pressure, civilized rescue, and expected intervention in producing periodic tail-risk meltdowns."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves connect scarce alpha, rescue-weakened discipline, and broken market signals rather than resting on banker character."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Citigroup's pre-crisis mid-$50s share price and crisis fall below $1 show shareholders rewarding the risk ex ante."},
+        {"dimension": "qualification", "score": 2, "rationale": "Does not absolve bankers or forbid crisis intervention, but isolates the combined incentive and expectation structure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives dispelling rescue expectations and restoring private loss-bearing rather than relying on punishment alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Assigns six children to monetary impulse, securitization, monetary measurement, tail-risk compensation, shareholder reward, and rescue feedback."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F06",
+      "name": "Reform Must Repair Interfaces Rather Than Choose State or Market",
+      "path": "threads/Reform Must Repair Interfaces Rather Than Choose State or Market.md",
+      "note_sha256": "3f1ee1f937cf962f6c1031ae9215330ce144987957cc57a73c3bf29d348781f3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Answers the reform question by locating fault lines where government and private finance meet, making interface management the target."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three moves locate the interface, explain distortion when government becomes participant, and link restored roles to renewed trust."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's paired progressive and conservative blame narratives concretely support the move from blame assignment to interface repair."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explicitly rejects eliminating either private finance or government and acknowledges the difficulty of reforming from inherited structures."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a coherent package of transparency, loss-bearing, capacity, insurance, and global adjustment."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains all nine reform branches as accountability, discipline, inclusion, prevention, insurance, political, institutional, reciprocal, and trust functions."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F07",
+      "name": "Credit Can Substitute for Unrepaired Inequality",
+      "path": "threads/Credit Can Substitute for Unrepaired Inequality.md",
+      "note_sha256": "09327f3d49527d0170119c49b4a743f60dad21e5e2a1282d64988cd147b759e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies easy credit as the post-1980s path of least resistance because benefits are immediate and costs deferred."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves explain both the avoidance of redistribution conflict and the house-price, consumption, and employment payoff politicians receive."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The case of broad political support circumventing otherwise resistant regulators concretely shows accommodation bypassing institutional checks."},
+        {"dimension": "qualification", "score": 2, "rationale": "Credits genuine concern about inequality and the slow effect of education rather than reducing the choice to cynicism."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why back-loaded costs invite overshoot and set up private-intermediary distortion."},
+        {"dimension": "connections", "score": 2, "rationale": "Positions F01 as the diagnosed pressure and F08 as the scaled financial consequence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F08",
+      "name": "Scaling Social Credit Policy Distorts Private Incentives",
+      "path": "threads/Scaling Social Credit Policy Distorts Private Incentives.md",
+      "note_sha256": "5075d980c3c9eaa2d88898063e4136126f59fac69f59b0f23e3bdd4b90a50aa6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States how a limited government instrument becomes dangerous when rapidly scaled through private actors with different objectives."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from scale limits to brokers originating weak loans once agencies and other buyers stop asking questions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Fannie and Freddie's subprime-security purchases, early low defaults, and weak regulator concretely ground the divergence of intent and volume incentives."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves the laudable home-ownership goal and early benefits while isolating the scaling mechanism as the failure."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the costly redistribution outcome in eviction, excess housing, and taxpayer losses, motivating a different remedy."},
+        {"dimension": "connections", "score": 2, "rationale": "Links back to F01's accommodation pressure and forward to F09's human-capital alternative."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F09",
+      "name": "Human Capital Is a More Durable Route to Inclusion",
+      "path": "threads/Human Capital Is a More Durable Route to Inclusion.md",
+      "note_sha256": "c0b1a9ded703e3d3f1130c709694aff87a2e0d6917ed80339f1e7bf4a999ce55",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies distinct capability pathways for young people, older workers, and people unable to retrain as the alternative to debt consumption."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves cover skill-building and remaking for workers, then productive inclusion plus support for those unable to change."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 099 ties inequality-driven overconsumption and financial excess to the need for careful human-capital and support interventions."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges upfront costs, delayed benefits, and tension with America's anti-government self-image."},
+        {"dimension": "consequence", "score": 2, "rationale": "Frames capability-building as prevention that reduces political demand for financial substitutes."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the thread as F01's remedy and F28 as the policy elaboration of prevention."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F10",
+      "name": "Late Developers Use Export Discipline to Build Organizations",
+      "path": "threads/Late Developers Use Export Discipline to Build Organizations.md",
+      "note_sha256": "32b00857605d9774621666a6c56e8deed9fd3f0b6141f82d04eb78c662b191da",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains why late developers nurtured existing firms and used the large world market to substitute for weak domestic competition."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves distinguish strengthening organizations from innovation and show how export competition checked permanent protection."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "India's 1960s-1970s stagnation concretely illustrates the permanent-protection danger external discipline was meant to prevent."},
+        {"dimension": "qualification", "score": 1, "rationale": "The caution is relevant, but it overstates unit 044 by turning typically authoritarian historical adopters into a necessary regime condition."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how successful capability and its institutions become interests that later sustain the export strategy."},
+        {"dimension": "connections", "score": 2, "rationale": "Places this mechanism beneath F02's dependence claim and connects the resulting capability to F11's lock-in problem."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F11",
+      "name": "Growth Strategies Can Lock In Repressed Domestic Demand",
+      "path": "threads/Growth Strategies Can Lock In Repressed Domestic Demand.md",
+      "note_sha256": "537c7cc3b04526377c7e2db6c4fbbbc4ace6f5eee0d9a06c975caa9d08909f04",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies policies, vested interests, and household habits as the post-catch-up mechanism preserving export dependence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves explain the three-force lock-in and incumbent businesses' incentive to retain profitable protection."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The source supports persistence and incumbent pressure, but the anchor adds an unsupported causal claim about authoritarian insulation blocking democratic reversal."},
+        {"dimension": "qualification", "score": 1, "rationale": "Calling lock-in a coordination problem is useful, but the exchange-rate warning is not bound to the sole assigned source unit."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives persistent foreign absorption pressure from continued repression of domestic demand."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains this note as F02's persistence mechanism and F13 as the resulting cross-border savings pressure."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F12",
+      "name": "Crisis-Averse Exporters Accumulate Reserves",
+      "path": "threads/Crisis-Averse Exporters Accumulate Reserves.md",
+      "note_sha256": "fe536a6df9b542de117340540029f7742ae8fc167e5892b9148427ed0037e934",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how flighty-capital crises taught exporters to prefer trade surpluses and foreign-exchange reserves as self-insurance."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves show why crises did not discredit export strategy and how reduced investment plus surpluses produced reserves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 054's small-bank-without-deposit-insurance analogy explains both the rational national lesson and its global amplification."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes a rational country-level response from the harmful aggregate result when many economies self-insure identically."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows why national safety increases world demand pressure and foreign vulnerability."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the reserve response to F02's export dependence and F14's prior flighty-funding crisis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F13",
+      "name": "Surplus Savings Search for a Credible Absorber",
+      "path": "threads/Surplus Savings Search for a Credible Absorber.md",
+      "note_sha256": "144aa5b8f27adecc3248f873f9d0618d532d4b9250662fa841c5f1052f6ec94f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States that accumulated exporter reserves require both a willing spender and a financial system credible enough to safeguard them."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves trace reserves seeking a home and identify the United States as the joint spending-and-safety candidate."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 054's comparison with crisis-hit developing countries concretely establishes why U.S. markets uniquely met the safety condition at scale."},
+        {"dimension": "qualification", "score": 2, "rationale": "Notes that U.S. domestic inequality and jobless-recovery politics made the absorber role attractive rather than purely imposed."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a two-sided national-strategy matching problem that unilateral contraction cannot fix."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects F02's surplus pressure to F16's debt-financed realization of the absorber role."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F14",
+      "name": "Short-Horizon Foreign Funding Makes Domestic Systems Fragile",
+      "path": "threads/Short-Horizon Foreign Funding Makes Domestic Systems Fragile.md",
+      "note_sha256": "2cf196fab8f022061e7f335f071184ebc2c5d9a6da356a20e7af351fedbb85e1",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains how outsiders' inability to navigate managed capitalism produced short-horizon claims vulnerable to synchronized exit."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The Mexican-crisis move is substantive, but the required second move is only a generic grounding assertion and self-link."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Tesobonos, Chiapas, Colosio's assassination, the Fed's 3-to-5.5-percent rate rise, reserve depletion, and the U.S.-IMF loan provide a concrete anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Limits the claim by noting that exits can ignore fundamentals and that maturity, currency, information, and institutions alter foreign-capital behavior."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains why crisis-hit exporters choose surplus reserves, carrying domestic funding fragility into global imbalance."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the note to F03's system interface and F12's reserve-accumulation response."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F15",
+      "name": "Foreign Money Can Become Insensitive to Underlying Mortgage Risk",
+      "path": "threads/Foreign Money Can Become Insensitive to Underlying Mortgage Risk.md",
+      "note_sha256": "d985ecb3484e2d95ad4bd571e574d58de1bf1554d9ac6542669aace6958f6b57",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names foreign central banks' agency-guarantee reliance and Landesbanks' ratings reliance as distinct paths to mortgage-risk insensitivity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves show official flows into guaranteed agency debt and private foreign demand for rated securities bidding up creation incentives."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 076's reversal—developing-country central banks financing U.S. excess as foreign investors once financed theirs—concretely anchors the interface."},
+        {"dimension": "qualification", "score": 2, "rationale": "Retains private-sector responsibility while locating the deeper amplification in motivated finance meeting investors insensitive to price and risk."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how amplified housing distortion becomes globally systemic once banks retain the securities."},
+        {"dimension": "connections", "score": 2, "rationale": "Links F03's interface mechanism to F05's banker-incentive amplification."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F16",
+      "name": "The Demand of Last Resort Becomes a Debt-Financed Role",
+      "path": "threads/The Demand of Last Resort Becomes a Debt-Financed Role.md",
+      "note_sha256": "4c9ce41f3a0245b46c88b480cb4ec76e13570130e929e8461b4644ff389c02d1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains U.S. absorption of exporter surpluses through household borrowing, fiscal deficits, and easy money under jobless-recovery pressure."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from exporters' search for reliable spenders to politically compelled U.S. debt-financed consumption."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 070's monetary accelerator, assurances, lending explosion, and post-tightening credit deterioration concretely anchor the unsustainable role."},
+        {"dimension": "qualification", "score": 2, "rationale": "Shows the role as structurally shifted toward a politically vulnerable United States, not merely chosen by profligate consumers."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives bubbles and deteriorating credit that feed fragility back through the global system."},
+        {"dimension": "connections", "score": 2, "rationale": "Connects F04's domestic stabilization pressure with F13's surplus-side search."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F17",
+      "name": "Discretionary Stimulus Invites Politically Driven Add-Ons",
+      "path": "threads/Discretionary Stimulus Invites Politically Driven Add-Ons.md",
+      "note_sha256": "4007687ab4a0a360bf1ad3872afd364b1fae06760ef9a6b182803af70d2e388f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Identifies hurried discretion during downturns as the channel for pet projects, special interests, ideology, and policy swings."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect uncertainty and emergency discretion to abuse, then to partisan volatility and misaligned spending."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The $6.5 billion cancer-research appropriation and renewed first-time-buyer tax break show constituency capture rather than countercyclical design."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows limited targeted measures in severe downturns while isolating the systematic emergency-legislation tendency."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives predictable automatic insurance as the remedy and notes foreign free-riding on U.S. overreaction."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the thread to F04's emergency diagnosis and F29's automatic-support alternative."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F18",
+      "name": "Low Rates Cannot Repair Structural Employment Problems",
+      "path": "threads/Low Rates Cannot Repair Structural Employment Problems.md",
+      "note_sha256": "92ccacf24a6d552124154c081e59639afe2e42baaec082f79d83a982d011c997",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Contrasts structural post-recession job reorganization with easy money's faster effects on risk-taking and asset prices."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves explain firms' productivity and supply-chain restructuring, then the progression from sustained low rates to successive bubbles."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The reasoning closely tracks unit 070, but the required Evidence and Cases anchor is only generic boilerplate."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes the Fed's employment mandate and political constraint, locating the limit in instrument capacity rather than willful error."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a broader financial-stability mandate plus structural employment and safety-net remedies."},
+        {"dimension": "connections", "score": 2, "rationale": "Positions the note as a limit on F04's monetary response and a precursor to F19's yield-search mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F19",
+      "name": "Monetary Assurances Encourage a Search for Yield",
+      "path": "threads/Monetary Assurances Encourage a Search for Yield.md",
+      "note_sha256": "ae3e1e66a17e79fd75c7c38c13b8ef0b8ea3f251a81b4c7f9e8758eb060ccf80",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies ultralow rates and expected Fed liquidity support as a one-way bet that redirects intermediaries toward yield-preserving instruments."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves explain differential risk-taking under rock-bottom rates and the Greenspan put's extension into a Bernanke put."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 068's reopened monetary-policy debate concretely ties employment and investment aims to financial-stability and asset-price trade-offs."},
+        {"dimension": "qualification", "score": 2, "rationale": "Credits immediate slump prevention and debtor relief while isolating the less visible stability cost."},
+        {"dimension": "consequence", "score": 2, "rationale": "Shows how monetary impulse combines with performance incentives and rescue expectation to generate tail-risk search."},
+        {"dimension": "connections", "score": 2, "rationale": "Links the macro impulse to F05's broader fragility and F22's compensation-driven tail-risk strategy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F20",
+      "name": "Securitization Can Spread or Repackage Risk",
+      "path": "threads/Securitization Can Spread or Repackage Risk.md",
+      "note_sha256": "e62520c545f3c1c536206c19c16dc647b4d217cd2ff7159089069365024a96dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains why an instrument designed to distribute loans can increase bank exposure when competition changes risk-taking incentives."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from the legitimate risk-spreading theory to the ceteris-paribus error that ignores competition and complex new risk."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The author's 2005 bank-risk plots concretely reveal exposure rising despite loan sales and motivate the corrected mechanism."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves securitization's real benefits under credible prices, information, and loss-bearing rather than condemning the instrument itself."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains how banks retaining new securities transformed a contained housing bust into global crisis."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the instrument ambiguity to F05's incentives and F15's price-insensitive foreign demand."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F21",
+      "name": "Money Becomes an Incomplete Measure of Financial Contribution",
+      "path": "threads/Money Becomes an Incomplete Measure of Financial Contribution.md",
+      "note_sha256": "a026e5d365dd5b2d1f7d4f2ec78b81d1e018979fc48646a9e9f9e7ac5d842d5f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "States the source-specific measurement problem created by one-off finance, weak customer relationships, and returns that omit diffuse costs."},
+        {"dimension": "reasoning", "score": 0, "rationale": "Both nominal moves are generic source assertions and self-links; the required premise and implication are absent."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Geneva bankers' pooled French annuities, Revolutionary default, and real-life disconnect provide a specific explanatory anchor, despite generic move references."},
+        {"dimension": "qualification", "score": 2, "rationale": "Distinguishes a structural scorecard failure from a claim that financiers lack all social concern or that self-interest is unique to banking."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives the need to internalize diffuse social costs, tail losses, and rescue expectations rather than rely on competition alone."},
+        {"dimension": "connections", "score": 2, "rationale": "Explains the measurement problem's role within F05 and how it enables F22's apparent alpha."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F22",
+      "name": "Tail-Risk Strategies Can Masquerade as Skill",
+      "path": "threads/Tail-Risk Strategies Can Masquerade as Skill.md",
+      "note_sha256": "02f2398df475c708d0c79cb35526a53bf68b75b04c6c38120032dd7fcdc5ad36",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains why unreserved rare-event insurance looks like alpha and why plentiful finance plus competition pushes ordinary managers toward it."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves reconstruct the hidden-earthquake-loss mechanism and the competitive reward that reproduces it."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Bahamas retirement and herd-failure case shows the manager's asymmetric private payoff before and after a disaster."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges that tail risk is genuinely hard to identify and does not infer that every smooth return is fraudulent alpha."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives structural private loss-bearing rather than appeals to individual restraint."},
+        {"dimension": "connections", "score": 2, "rationale": "Places the compensation distortion within F05 and links it to F26's loss-bearing remedy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F23",
+      "name": "Shareholders Can Reward Systemically Harmful Risk",
+      "path": "threads/Shareholders Can Reward Systemically Harmful Risk.md",
+      "note_sha256": "79497ea771bc0a99400d404fb8cee5e4f5f30bd788de9336d590117da907c384",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Shows why tail-risk gains and limited equity losses made risk-loving banks attractive before the crisis and penalized conservative CEOs."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect asymmetric equity payoff to high stock prices and then extend responsibility from managers to collective ownership."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Citigroup's move from the mid-$50s in spring 2007 to below $1 in crisis fixes the ex ante and ex post shareholder perspectives."},
+        {"dimension": "qualification", "score": 2, "rationale": "Retains banker responsibility while showing why employee-only incentive reform misses the owner-level payoff."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives capital-structure reforms that impose consequences on equity and bond holders."},
+        {"dimension": "connections", "score": 2, "rationale": "Extends F05's incentives to owners and identifies F26 as the matching structural remedy."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F24",
+      "name": "Expected Rescue Weakens Market Discipline Before a Crisis",
+      "path": "threads/Expected Rescue Weakens Market Discipline Before a Crisis.md",
+      "note_sha256": "2e10e15638db6f6c2bfe6676468313e86d79cf9891625f5cd59964127536f653",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifically states how anticipated systemic rescue stops lenders from demanding full risk compensation and validates the expectation after crisis."},
+        {"dimension": "reasoning", "score": 1, "rationale": "One move explains the intervention feedback, but the second is a generic self-link that adds no ex ante pricing mechanism."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Unit 085 supports the claim, but the sole Evidence and Cases block is boilerplate and fails the supporting-thread concrete-anchor floor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Separates reforming ex ante expectations from a demand that authorities permit economy-wide collapse."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a reform objective of eliminating protected-firm expectations and restoring private loss-bearing."},
+        {"dimension": "connections", "score": 2, "rationale": "Places rescue as one mechanism under F05 and links it to F26's discipline-restoring application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F25",
+      "name": "Transparency Makes Public-Private Bargains Contestable",
+      "path": "threads/Transparency Makes Public-Private Bargains Contestable.md",
+      "note_sha256": "d468b68ed3538217cf387ee904c6d1c5af11fefafada6e77df5f8ca321aafb33",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines publicity as the accountability mechanism exposing preferential treatment, rescue ambiguity, and concentrated exposures at the government-finance interface."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two moves connect interface fault lines to public monitoring and explain Brandeis's sunlight as a defense against captured remedial institutions."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The Brandeis reasoning is source-specific, but the Evidence and Cases block is boilerplate and provides no concrete monitoring anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "States that disclosure requires interpretation, oversight, authority, and substantive loss-bearing rules."},
+        {"dimension": "consequence", "score": 2, "rationale": "Explains transparency as the accountability layer making the wider reform package credible and capture-resistant."},
+        {"dimension": "connections", "score": 2, "rationale": "Relates the mechanism to F06's interface reform and F24's hidden guarantee as the counterpressure it exposes."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F26",
+      "name": "Systemic Reform Must Restore Private Loss-Bearing",
+      "path": "threads/Systemic Reform Must Restore Private Loss-Bearing.md",
+      "note_sha256": "ebfbd040638f0ccd6d0e943f2e23c783ca701ea31651670ed6f98399646db027",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Names prevention, private buffers, contingent capital, and resolution imposing creditor losses as the route to credible private risk pricing."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The three-layer architecture is substantive, but the second move is a generic self-link rather than the creditor-pricing inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 091's contingent-debt conversion threshold, canary pricing, and prohibition on levered holders concretely ground automatic loss-bearing."},
+        {"dimension": "qualification", "score": 2, "rationale": "Explains the cascade risk authorities face and why instrument holders must be outside the levered financial sector."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a combined prevention-buffer-resolution program rather than an unenforceable no-bailout promise."},
+        {"dimension": "connections", "score": 2, "rationale": "Places loss-bearing within F06 and directly counters F24's expected-rescue mechanism."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F27",
+      "name": "Democratizing Finance Requires Capacity Rather Than Debt Dependence",
+      "path": "threads/Democratizing Finance Requires Capacity Rather Than Debt Dependence.md",
+      "note_sha256": "1ef7109d8fafd8b16296f5856ab06458b73f3418ccbda7f82dde56f3775aeb27",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines inclusive finance through savings, insurance, payments, and risk capital rather than restricted choice or unsustainable household leverage."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from finance's resource-and-risk allocation role to reform that broadens access while internalizing instability costs."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The American tension between credit as opportunity and debt as sin concretely frames why full-cost choice is preferable to either pole."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allows anti-predation rules and education for consistent mistakes while explaining why paternalistic choice limits are politically fragile."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives pairing financial access with human capital and insurance so households need not use debt as palliative."},
+        {"dimension": "connections", "score": 2, "rationale": "Locates the inclusion principle within F06 and connects its capacity side to F09."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F28",
+      "name": "Opportunity Policy Reduces the Need for Financial Substitutes",
+      "path": "threads/Opportunity Policy Reduces the Need for Financial Substitutes.md",
+      "note_sha256": "c9044f5d067999c9e8c2b4568c38608dafe5136789d1c328750bee67232ef43e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Connects scarcity of skilled workers to wage inequality and identifies equal human-capital access as prevention of credit palliatives."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from stagnant-income pressure and subprime symptoms to the direct policy response of improving workforce capability."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The rich-parent/poor-parent schooling comparison concretely shows how unequal access erodes political consensus and enables scapegoating."},
+        {"dimension": "qualification", "score": 2, "rationale": "Preserves useful inequality signals and rejects undirected spending in favor of leverage points coordinating family and community initiative."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a domestic prevention strategy that reduces demand for both easy credit and over-stimulation."},
+        {"dimension": "connections", "score": 2, "rationale": "Places prevention under F06 and develops the policy consequence of F09's human-capital route."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F29",
+      "name": "Security Can Be Strengthened Without Abandoning Flexibility",
+      "path": "threads/Security Can Be Strengthened Without Abandoning Flexibility.md",
+      "note_sha256": "0a3d80254688f8042abc661a9f7412348008027db38bb212a4a0262026ac917e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Clearly states the intended trade-off: predictable protection through long transitions without abandoning U.S. labor-market mobility or work incentives."},
+        {"dimension": "reasoning", "score": 1, "rationale": "One move links support to lower anxiety and less improvisation, but the second required move is only boilerplate and a self-link."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Assigned unit 099 supports human-capital pathways and social support, but the note's old-contract and flexibility-preserving safety-net claims belong to unassigned units 070 and 098."},
+        {"dimension": "qualification", "score": 2, "rationale": "States the genuine compassion-dependency tension and makes design quality, not support versus no support, the relevant comparison."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives a social-insurance counterpart that reduces discretionary fiscal action and prolonged monetary ease."},
+        {"dimension": "connections", "score": 2, "rationale": "Places the reform under F06 and explains how predictable support counters F17's discretionary capture."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F30",
+      "name": "Global Adjustment Requires Domestic Political Coalitions",
+      "path": "threads/Global Adjustment Requires Domestic Political Coalitions.md",
+      "note_sha256": "8451ea64c824a6194ffe7cd64c1425aff30284d473aa80414ae8e5f74fcfcd26",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Explains why embedded national surplus and deficit strategies require domestic political momentum rather than summit communiqués."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from painful, deeply embedded strategies to the predictable failure of international meetings without domestic coalitions."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Unit 109's mutual belief that adjustment is easy for the other side concretely explains accusations, sanctions, and stalled change."},
+        {"dimension": "qualification", "score": 2, "rationale": "Makes change difficult for both sides and limits outsiders' ability to dictate the pace of domestic politics."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives direct civil-society explanation as the institutional task for building national momentum."},
+        {"dimension": "connections", "score": 2, "rationale": "Places the political condition under F06 and connects it to F31's multilateral vehicle."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F31",
+      "name": "Multilateral Institutions Can Broaden the Case for Adjustment",
+      "path": "threads/Multilateral Institutions Can Broaden the Case for Adjustment.md",
+      "note_sha256": "d11b9c556f3a34d1fc320924a2347f1f942be3c992d221234b0f647b6a501f5c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Assigns IMF- and World-Bank-like bodies the task of explaining painful adjustment directly to influential publics rather than leaders alone."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from civil-society engagement beyond leaders to multilateral definition of global economic citizenship with modern tools."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The contrast between appealing koalas or children and dry trade, exchange-rate, and food-scarcity issues explains the advocacy gap multilaterals must fill."},
+        {"dimension": "qualification", "score": 2, "rationale": "Acknowledges sovereignty objections and difficulty permitting outside influence while explaining the economic cost of draconian contact limits."},
+        {"dimension": "consequence", "score": 2, "rationale": "Turns F30's coalition requirement into an implementable public-communication program complementary to formal meetings."},
+        {"dimension": "connections", "score": 2, "rationale": "Places the institutional vehicle under F06 and ties it directly to F30's coalition requirement."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F32",
+      "name": "Rebalancing Changes Both Surplus and Deficit Economies",
+      "path": "threads/Rebalancing Changes Both Surplus and Deficit Economies.md",
+      "note_sha256": "5d60a98a8c00f95d9b447fa9099c5c67dd05ef5548859d5b7c6a87ea69a628b7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Specifies reciprocal domestic-demand reform in surplus economies and capability-security reform in deficit economies."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from imbalances within and between nations to exporter reform reducing dependence on foreign growth."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's paired U.S. access renewal and foreign domestic reform concretely shows rebalancing as matched national programs."},
+        {"dimension": "qualification", "score": 2, "rationale": "Recognizes weak global enforcement and grounds reciprocal change in persuasion and shared long-term interest."},
+        {"dimension": "consequence", "score": 2, "rationale": "Derives why the whole reform package must move together and why one-sided contraction only transfers imbalance."},
+        {"dimension": "connections", "score": 2, "rationale": "Places reciprocal content under F06 and links its feasibility to F30's domestic coalition condition."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "F33",
+      "name": "Proper Roles Rebuild Trust in a Market System",
+      "path": "threads/Proper Roles Rebuild Trust in a Market System.md",
+      "note_sha256": "604dc1e76732db6ee4b7d5cae8663b2e03beae9b28adfc785bb0ca9e4a4391b7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "Defines distinct government framework and distribution roles and finance's allocation role as the basis for restored market trust."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Moves from proper institutional roles to disaster when government becomes a market participant pursuing political goals."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The epilogue's call for capability-building alongside governmental restraint concretely frames trust as the product of balance rather than efficiency alone."},
+        {"dimension": "qualification", "score": 2, "rationale": "Allocates fault to both under-regulation and politically supplied private-sector edges rather than accepting a one-sided ideological account."},
+        {"dimension": "consequence", "score": 2, "rationale": "Makes legitimacy the final stake joining transparency, loss-bearing, inclusion, security, and adjustment."},
+        {"dimension": "connections", "score": 2, "rationale": "Summarizes F06's institutional balance and relates it to F28's capability-building government role."}
+      ]
+    }
+  ]
+}

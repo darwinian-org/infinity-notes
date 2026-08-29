@@ -1,0 +1,2315 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "world-of-oil-derivatives",
+  "generated_at": "2026-08-20T21:44:55.974Z",
+  "section_records_sha256": "0b5af9db069fcf617bcf9995d919f167aa0cd0943518e8f86f078fecb8d39563",
+  "score_summary": {
+    "concepts": {
+      "total": 15,
+      "score2": 14,
+      "below2": 1
+    },
+    "threads": {
+      "total": 39,
+      "score2": 25,
+      "below2": 14
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "financialisation-of-oil",
+      "path": "concepts/Financialisation of Oil.md",
+      "dimension": "definition",
+      "score": 1,
+      "concern": "The definition restricts financialisation to exchange-listed volumes/open interest, while its own Foreword evidence defines the expansion across futures/options and a near-ubiquitous OTC oil market.",
+      "suggested_repair": "Revise the definition to encompass exchange-traded and OTC derivatives, then distinguish the later migration toward exchange listing and transparency."
+    },
+    {
+      "kind": "concept",
+      "id": "financialisation-of-oil",
+      "path": "concepts/Financialisation of Oil.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The mechanism describes only standardised exchange-cleared contracts and margin access, omitting the bilateral swaps and ISDA-credit pathway developed elsewhere in the book.",
+      "suggested_repair": "Add the bilateral/OTC swaps and ISDA-credit mechanism, explaining how post-2012 exchange listing changed rather than created the financialised market."
+    },
+    {
+      "kind": "concept",
+      "id": "exchange-clearing-and-margin",
+      "path": "concepts/Exchange Clearing and Margin.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the “Derivatives anchor” uses margin to mean transaction profit, not initial or variation collateral; the SPAN, ICE-hike, and airline anchors still make the dimension sufficient.",
+      "suggested_repair": "Remove that quotation or replace it with a source passage about clearing collateral, initial margin, or variation margin."
+    },
+    {
+      "kind": "thread",
+      "id": "a-contract-hierarchy-progressive-removes-basis-risk",
+      "path": "threads/A Contract Hierarchy Progressively Removes Basis Risk.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the displayed anchor says contracts are linked but does not evidence the claimed crude-futures → product-crack → regional-swap layering.",
+      "suggested_repair": "Use the Creating a Hierarchy of Contracts passage that walks through the liquid crack, regional differential, and derived GasNap links, or paraphrase that sequence as the anchor evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "a-hypothesis-must-bind-view-to-contract-and-behaviour",
+      "path": "threads/A Hypothesis Must Bind View to Contract and Behaviour.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the displayed “market capacity” quotation supports positioning only, not the full flows/positioning/behaviour/contract/fair-value/period checklist named by the anchor.",
+      "suggested_repair": "Replace it with the contiguous checklist passage from Forming a Hypothesis or relabel the quotation narrowly as positioning evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "cot-data-shows-what-participants-do-not-say",
+      "path": "threads/Commitment of Traders Shows What Participants Do.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The note states a typical 0.5–1.2 long-short ratio where the source says 0.4–1.2, then quotes an April 2023 16% position decline that does not support the typical-ratio anchor.",
+      "suggested_repair": "Correct the lower bound to 0.4, quote or paraphrase the source’s typical-ratio paragraph, and move the April decline into a separately labelled OPEC-cut liquidity anchor."
+    },
+    {
+      "kind": "thread",
+      "id": "financial-volumes-now-set-the-physical-price",
+      "path": "threads/Financial Volumes Now Dwarf Physical Volumes.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The ICE-only caveat only makes the volume ratio larger; it does not limit the causal inference that high derivative turnover proves derivatives set physical prices.",
+      "suggested_repair": "Add a real boundary that turnover ratios alone do not prove causation, then identify benchmark settlement and physical-deal pricing as the causal bridge; retain ICE coverage as a separate measurement caveat."
+    },
+    {
+      "kind": "thread",
+      "id": "financialised-bubbles-share-a-shape-across-markets",
+      "path": "threads/Financialised Bubbles Share a Shape Across Markets.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The note lists GameStop, crypto/FTX, and Peloton, but never states the common causal sequence by which each mirrors oil’s one-sided 2022 bubble.",
+      "suggested_repair": "Add an explicit comparative chain—crowded positioning and narrative momentum, detachment from fundamentals, forced exits or infrastructure stress, then unwind—and map each case to those steps."
+    },
+    {
+      "kind": "thread",
+      "id": "intervention-in-benchmarks-threatens-market-integrity",
+      "path": "threads/Intervention in Benchmarks Threatens Market Integrity.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The LME exchange and TTF futures benchmark are both aliased to the PRA concept, which misidentifies the institutions and obscures the contract-network mechanism.",
+      "suggested_repair": "Render LME and TTF as precise exchange/futures terms without PRA aliases; connect the TTF mechanism to contract relationships and retain the valid Market Maker dependency."
+    },
+    {
+      "kind": "thread",
+      "id": "margin-hikes-and-liquidation-overwhelmed-supply-and-demand-in-2022",
+      "path": "threads/Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the JP Morgan $380/bbl anchor displays the adjacent generic sentence about downward momentum rather than the source sentence that names the call and following $10 sell-off.",
+      "suggested_repair": "Replace the displayed excerpt with the immediately following source sentence naming JP Morgan’s $380/bbl call and the subsequent sell-off."
+    },
+    {
+      "kind": "thread",
+      "id": "margin-hikes-and-liquidation-overwhelmed-supply-and-demand-in-2022",
+      "path": "threads/Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Exchange refusal to cancel trades is not a limit on the margin-and-liquidation causation claim and does not scope the role of the invasion or physical tightness.",
+      "suggested_repair": "State that the Russia–Ukraine shock and physical tightness were real contributors while margin and credit constraints amplified and reversed the move; move antifragility to evidence or consequence."
+    },
+    {
+      "kind": "thread",
+      "id": "market-conditions-must-be-defined-before-trading",
+      "path": "threads/Market Conditions Must Be Defined Before Trading.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The note is assigned to the five-stage-loss parent, but its ATR/liquidity/sizing argument has no dependency on that model and instead names A Disciplined Trade Plan as its prerequisite.",
+      "suggested_repair": "Reparent the thread to A Disciplined Trade Plan Beats Herd Trading and add a link role explaining that conditions determine sizing and stop inputs to the plan."
+    },
+    {
+      "kind": "thread",
+      "id": "market-manipulation-is-policable-at-settlement",
+      "path": "threads/Market Manipulation Is Policable at Settlement.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim overgeneralises that every listed manipulation form leaves a settlement-window or benchmark-assessment footprint; spoofing, washing, and inside information are not confined to those windows in the source.",
+      "suggested_repair": "Scope the claim to order, trade, and communications footprints generally, with settlement and benchmark windows identified as especially vulnerable rather than universal."
+    },
+    {
+      "kind": "thread",
+      "id": "market-manipulation-is-policable-at-settlement",
+      "path": "threads/Market Manipulation Is Policable at Settlement.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note aliases the CFTC to Price Reporting Agency (PRA) and spoofing to Exchange Clearing and Margin, assigning regulator and conduct terminology to unrelated concepts.",
+      "suggested_repair": "Render CFTC and spoofing as unlinked precise terms; retain PRA only for actual assessment benchmarks and keep the valid TAS and regulation relationships."
+    },
+    {
+      "kind": "thread",
+      "id": "negative-wti-was-a-tas-mechanics-event",
+      "path": "threads/Negative WTI Was a Trade-at-Settlement Mechanics Event.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The thin physically delivered Cushing expiry is linked as Exchange Clearing and Margin “mechanics”, but clearing does not explain delivery location, storage capacity, or TAS expiry mechanics.",
+      "suggested_repair": "Replace that alias with the Oil Derivative or Time Spread decoder as appropriate and explicitly connect Cushing delivery constraints to the TAS settlement mechanism."
+    },
+    {
+      "kind": "thread",
+      "id": "new-markets-need-cash-settlement-and-market-makers-to-grow",
+      "path": "threads/New Markets Need Cash Settlement and Market Makers to Grow.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "“Only if” makes all five listed conditions jointly necessary across hydrogen, power, and renewable credits, while the source says most contracts should be cash-settled and that these foundations give the best chance of traction.",
+      "suggested_repair": "Soften the claim to source-supported success conditions: most contracts should be cash-settled, independent indexes and market makers are critical, and storage/arbitrage infrastructure varies by market."
+    },
+    {
+      "kind": "thread",
+      "id": "new-markets-need-cash-settlement-and-market-makers-to-grow",
+      "path": "threads/New Markets Need Cash Settlement and Market Makers to Grow.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the quotation about debate over hydrogen scalability is attached to a move about storage, arbitrage, and curve formation, which it does not evidence; the New Markets and propane passages otherwise suffice.",
+      "suggested_repair": "Move the hydrogen quotation into the qualification or replace it with the source passage on logistics, regional arbitrage, correlated curves, and market-maker certainty."
+    },
+    {
+      "kind": "thread",
+      "id": "new-markets-need-cash-settlement-and-market-makers-to-grow",
+      "path": "threads/New Markets Need Cash Settlement and Market Makers to Grow.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The note calls a forward-looking market-design claim “evidence” for the past 2022 oil spike, reversing the evidentiary direction and leaving a weak parent edge.",
+      "suggested_repair": "Reparent it under Financialisation Democratised Oil Trading and explain that it applies oil’s access, settlement, and market-maker development path to new markets."
+    },
+    {
+      "kind": "thread",
+      "id": "positioning-not-headlines-explained-the-colonial-pipeline-move",
+      "path": "threads/Positioning, Not Headlines, Explained Colonial Pipeline.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The parent is the five-stage-loss thread, but the Colonial case explains positioning saturation and short covering without mapping any participant to the five stages.",
+      "suggested_repair": "Reparent it under Open Interest and Entry Price Reveal Live Risk and describe it as evidence that pre-existing positioning governs reaction to a physical shock."
+    },
+    {
+      "kind": "thread",
+      "id": "tighter-reporting-and-position-limits-will-deepen-democratisation",
+      "path": "threads/Tighter Reporting Will Deepen Democratisation.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The LME nickel cancellation and exchange gas-price controls are aliased to Price Reporting Agency (PRA), but the source explicitly describes intervention in the exchange mechanism.",
+      "suggested_repair": "Remove the PRA alias from the intervention move and use the linked Intervention in Benchmarks thread to decode the exchange-contract risk."
+    },
+    {
+      "kind": "thread",
+      "id": "tas-and-minute-markers-price-the-settlement",
+      "path": "threads/Trade at Settlement Prices the Settlement.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The Limits and Counterpressure section expands from TAS to minute markers instead of limiting the claim; the actual last-second price-spike risk is stranded inside the reasoning list.",
+      "suggested_repair": "Use the final-seconds algorithmic spike and the author’s $0.05/bbl miss as the material limit, and move the minute-marker expansion into the mechanism or evidence section."
+    },
+    {
+      "kind": "thread",
+      "id": "trader-loss-follows-five-stages-that-forecast-flow",
+      "path": "threads/Trader Loss Follows Five Stages That Forecast Flow.md",
+      "dimension": "connections",
+      "score": 1,
+      "concern": "The connection to Unequal Liquidity Pools claims a behavioural application, but that note is grounded in contract capacity and differential mechanics, not denial-to-acceptance stages.",
+      "suggested_repair": "Remove that child/application link and keep the five-stage thread connected to influencer reactions and cross-market crowd behaviour."
+    },
+    {
+      "kind": "thread",
+      "id": "unequal-liquidity-pools-distort-linked-contracts",
+      "path": "threads/Unequal Liquidity Pools Distort Linked Contracts.md",
+      "dimension": "connections",
+      "score": 0,
+      "concern": "The note is assigned to Trader Loss Follows Five Stages That Forecast Flow despite containing no five-stage mechanism; its source and connections instead place it in contract-network capacity.",
+      "suggested_repair": "Reparent it to All Oil Contracts Derive From Brent and WTI, whose note already describes this thread as the network’s dynamic-distortion application, and add that explicit parent role."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "commitment-of-traders",
+      "name": "Commitment of Traders (CFTC and Onyx)",
+      "path": "concepts/Commitment of Traders (CFTC and Onyx).md",
+      "note_sha256": "551f5587a038fd2e73afe3586378c304bba46f0152e667fff6be014742d7054f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: Commitment of Traders (COT) refers to two positioning reports: the weekly CFTC report that disaggregates exchange-traded futures open interest by participant category, and Onyx's daily delta-neutral report that reveals the oil-swaps market's true net position and entry prices."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: By breaking open interest into categories (producer/merchant, swap dealer, managed money, other) or by netting out the market-maker's delta-neutral book, COT data expose participant-level positioning that words and headlines conceal, turning open interest into a forecast of who must buy or sell next."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 5 source-bound examples include “April 2023 OPEC cut COT reaction”, “Q4 2022 Brent/Dubai reversal”, “About the Author anchor” across source chapters 8, 15, 16, 19, 20, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Market Positioning and Open Interest: COT is the measurement instrument; positioning is the underlying state it measures. COT is a published report with specific coverage and lag; positioning is the live risk in the market. | Market Maker: The Onyx COT subtracts the market-maker's book to reveal the rest of the market; the market maker is the entity being netted out. The market maker provides liquidity and holds the offsetting book; the COT is the report that nets that book out."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: COT is the data source for [[Commitment of Traders Shows What Participants Do]] and [[The Onyx COT Reveals the Swaps Market's Real Position]]; [[Tighter Reporting Will Deepen Democratisation]] argues it will grow more central."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "exchange-clearing-and-margin",
+      "name": "Exchange Clearing and Margin",
+      "path": "concepts/Exchange Clearing and Margin.md",
+      "note_sha256": "15c0f36d501b5f27450fcc641268a01da56de873661349c4c5ecc5c35b759938",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: Exchange clearing is the function by which a capitalised clearing house stands between counterparties on every matched trade, mutualising default risk through initial margin set by the SPAN worst-move algorithm and daily variation margin that transfers mark-to-market cash between clearing members."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: On every trade the clearing members assume the default risk, funding it with initial margin (volatility times volume, via SPAN) and posting daily variation margin as the market moves; in extremes the exchange can raise initial margin sharply, which forces participants to commit more capital or trim positions."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The SPAN worked example, ICE’s 2022 margin hike, and the airline variation-margin case sufficiently ground this central concept; however, the “Derivatives” quotation uses margin to mean trading profit, not collateral."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Investment Bank and Trade Finance: Clearing mutualises counterparty risk across the exchange; trade finance is bilateral credit extended by a bank. Clearing is centralised and rule-bound; bilateral finance is negotiated and relationship-based. | Capital and Credit Gate Who Can Move Prices: Clearing and margin are the mechanism; the capital-and-credit gate is the consequence for participation. Margin is the daily cash requirement; the gate is the structural barrier to entering the market at all."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the infrastructure behind [[Clearing and Margin Mutualise Counterparty Risk]] and the mechanism of [[Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022]]; it gates [[Capital and Credit Gate Who Can Move Prices]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "financialisation-of-oil",
+      "name": "Financialisation of Oil",
+      "path": "concepts/Financialisation of Oil.md",
+      "note_sha256": "870cd4ee52a959185b4a8aff784056b2be3ebdf460a989ca849357334810d4ad",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 1,
+          "rationale": "The note defines financialisation through paper-volume growth and benchmark dominance, but narrows the phenomenon to exchange-listed contracts even though its Foreword evidence explicitly includes the rise of OTC oil markets."
+        },
+        {
+          "dimension": "operation",
+          "score": 1,
+          "rationale": "The exchange-cleared pathway is coherent, but it omits bilateral swaps and ISDA-backed credit, which the book treats as a major route by which paper-oil exposure grew."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 6 source-bound examples include “Brent futures volume versus global production”, “ICE financial volume as a percentage of physical”, “Foreword anchor” across source chapters 6, 10, 26, 27, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Oil Derivative Contract Network: Financialisation names the historical growth of paper volumes over physical; the contract network names the internal structure that those volumes flow through. Financialisation is a trend and a thesis about what drives prices; the contract network is the static wiring among contracts that the trend fills with volume. | Market Positioning and Open Interest: Financialisation is the macro condition that makes positioning analysis necessary. Positioning is a snapshot of where risk sits at a moment; financialisation is the long-run regime that makes those snapshots dominate price action."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the central thesis of [[Paper Barrels Now Set the Oil Price]] and the premise of every analytical thread; [[Financial Volumes Now Dwarf Physical Volumes]] quantifies it and [[The 2022 Spike Was a Financialised Market Event]] proves it in the defining case."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "hedging-strategy-and-basis-risk",
+      "name": "Hedging Strategy and Basis Risk",
+      "path": "concepts/Hedging Strategy and Basis Risk.md",
+      "note_sha256": "daab60bdf3186022df0631bf50877d9a75647e230e6c8d491c78beb0fc4a92d2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: A hedging strategy uses derivatives to fix the floating price of a physical exposure; it succeeds only when correlation, liquidity, pricing-period alignment, and financing are managed so that the derivative offsets the physical exposure through to settlement, accepting that the irreducible basis risk between physical and derivative prices can be reduced but never eliminated."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: The hedger selects a contract hierarchy that progressively matches the physical exposure (flat-price crude, then product cracks, then regional swaps), aligns the pricing month and calendar to the physical loading period, secures financing for the margin, and monitors the residual basis risk through to settlement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 3 source-bound examples include “Common versus non-common pricing calendars”, “Layering crude, cracks, and regional swaps”, “Creating a Hierarchy of Contracts anchor” across source chapters 12, 24, 25, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Speculative Trading Strategy: Hedging offsets an existing exposure; speculation adds a new one for profit. A hedge is judged by how well it offsets the physical; a speculation is judged by its profit against a view. | Oil Derivative Contract Network: The contract network is the toolkit; hedging strategy is the plan for selecting from it. The network exists independently; the hedging strategy is a participant's specific use of it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the subject of [[Hedging Succeeds by Managing Basis Risk and Liquidity]] and [[A Contract Hierarchy Progressively Removes Basis Risk]], and the practical mirror of [[A Disciplined Trade Plan Beats Herd Trading]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "investment-bank-and-trade-finance",
+      "name": "Investment Bank and Trade Finance",
+      "path": "concepts/Investment Bank and Trade Finance.md",
+      "note_sha256": "06202596fa6e143fd79b0fc893a5a08881cf90dd86d953bd3e3e2d8cd7d6abfb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: Investment banks and trade-finance providers are the institutions that historically dominated bilateral oil-derivative trading and still grant the ISDA-gated credit lines and financing that let hedgers and traders participate; they earn a credit spread or 'client contribution' on the difference between their market price and the price quoted to the counterparty."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Banks run sales and trading desks that intermediate hedging flow, vetting creditworthiness and quoting prices that include a margin; post-2008 they also face capital rules that make holding offset bookkeeping expensive, reshaping which business they will finance."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-bound examples include “The airline 'take the keys' margin call”, “Geneva Energy Markets under Basel leverage” across source chapters 11, 15, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Exchange Clearing and Margin: Banks provide bilateral credit and financing; exchanges provide centralised clearing. Bank finance is relationship-based and private; exchange clearing is rule-based and visible. | Market Maker: Banks finance and intermediate; market makers provide continuous two-way liquidity. A bank's sales desk earns client contribution on intermediated flow; a market maker earns the spread on risk warehoused and offset."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: Banks and financiers gate [[Capital and Credit Gate Who Can Move Prices]] and are reshaped by [[Post-2008 Regulation Reshaped Participation]]; their credit terms decide whether [[Hedging Succeeds by Managing Basis Risk and Liquidity]] is affordable."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-conditions-volatility-liquidity",
+      "name": "Market Conditions (Volatility and Liquidity)",
+      "path": "concepts/Market Conditions (Volatility and Liquidity).md",
+      "note_sha256": "a88ed3a5aa808fc00c3e7d70b88609b108f4b253cf6acb8c8a754e86618bc9be",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: Market conditions are the current state of the market measured quantitatively by volatility (the average true range of price moves) and liquidity (traded volume against historical averages), and classified into named regimes that frame position sizing and stop placement."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Volatility and liquidity are measured against their own history so that higher volatility or lower liquidity triggers smaller positions and wider stops, keeping at-value risk consistent; three named regimes (high-vol/low-liq trending, low-vol/high-liq sideways, low-vol/low-liq trending) classify sustained states for planning."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-bound examples include “ATR for stop placement”, “Three market regimes” across source chapters 22, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Market Psychology (Five Stages of Loss): Conditions quantify the environment; psychology explains the behaviour within it. Conditions are measurable price and volume statistics; psychology is the unobservable mental state of traders. | Unequal Liquidity Pools Distort Linked Contracts: Conditions measure overall volatility and liquidity; liquidity pooling measures capacity imbalance between linked contracts. Conditions are market-wide aggregates; pooling is a structural comparison across contracts."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: Conditions are the risk input of [[Market Conditions Must Be Defined Before Trading]] and the framing for [[A Disciplined Trade Plan Beats Herd Trading]]; [[Unequal Liquidity Pools Distort Linked Contracts]] extends them across contracts."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-flow",
+      "name": "Market Flow",
+      "path": "concepts/Market Flow.md",
+      "note_sha256": "90279ff0c4b85d56639a340aa6a8577f9dc3c45a195ed306ebc0a9cdbecd3768",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: A market flow is a group of transactions entering the market from a single participant or strategy, categorised as hedging (matching a physical volume) or speculative (day, short-term, long-term, or pricing), whose source and remaining capacity predict how far a price move will extend."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Each participant emits a characteristic flow tied to physical logistics, risk capacity, and time horizon; identifying the participant and reading their flow against positioning reveals whether a move has the fuel to continue or is about to exhaust its risk capacity."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 6 source-bound examples include “Producer hedge flow as cargo volumes”, “Identifying long-term trade-house entry”, “Foreword anchor” across source chapters 6, 17, 19, 20, 21, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Market Positioning and Open Interest: Flow is the rate of transactions changing positioning; positioning is the resulting stock of risk. Flow is what is being transacted now; positioning is what is held after the transactions. | Each Participant Has a Characteristic Flow: Flow is the general category; characteristic flow is the per-participant signature. Flow is any transaction stream; a characteristic flow is the recognisable pattern tying a flow to a specific participant type."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: Flow drives the price action that [[Flows Plus Positioning Predict How Far Moves Extend]] forecasts and that [[Each Participant Has a Characteristic Flow]] decomposes; [[Influencers Move Prices Only When Traders React]] shows flow's dependence on reaction."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-maker",
+      "name": "Market Maker",
+      "path": "concepts/Market Maker.md",
+      "note_sha256": "769171b7d0eeb547e756be4109a3bb719b69e1f7b33573b745dd64e6b2d0030b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: A market maker is a participant (algorithmic in exchange-traded futures, voice or electronic in oil swaps) that takes down the market's incoming flow and offsets it against other contracts, providing immediate two-way liquidity while earning the spread between bids and offers."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: The market maker deconstructs incoming flow into its component contracts and finds offsetting flows elsewhere in the network, holding the residual cross-contract risk; because they hold contracts against other contracts, subtracting their delta-neutral book from open interest reveals the rest of the market's true position."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 5 source-bound examples include “Mandara to fifteen independent market makers”, “Deconstructing flow to offset risk”, “Foreword anchor” across source chapters 6, 20, 21, 26, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Investment Bank and Trade Finance: Market makers provide continuous liquidity; banks provide credit and intermediation. A market maker warehouses and offsets risk for the spread; a bank's sales desk earns client contribution on intermediated flow. | Commitment of Traders (CFTC and Onyx): The market maker is the entity netted out; the Onyx COT is the report that performs that netting. The market maker is a liquidity-providing participant; the COT is a measurement that uses the market maker's known book to reveal others' positions."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: Market makers are the protagonists of [[Independent Market Makers Arose From the 2012 Opening]] and the liquidity engine behind [[Financialisation Democratised Oil Trading]]; their withdrawal is the risk in [[Intervention in Benchmarks Threatens Market Integrity]]."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-positioning-and-open-interest",
+      "name": "Market Positioning and Open Interest",
+      "path": "concepts/Market Positioning and Open Interest.md",
+      "note_sha256": "f728ca2d175c3d43523a7e6e1f243630ab0ca4ea0ba33492c144c81d225297df",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: Market positioning is the stock of live risk in the market, measured by open interest (the contracts traded but not yet closed out) and the average entry prices of that interest, disaggregated by participant category to distinguish hedging from speculative exposure."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Because every speculative position must close before expiry, open interest and its entry-price distribution reveal how much risk can still be added and where stop-outs and profit-taking will cluster; discounting the market-maker side exposes the true net position underneath."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 4 source-bound examples include “Open interest into settlement signals physical interest”, “Discounting the market-maker side”, “Oil Derivatives Market Analysis anchor” across source chapters 18, 19, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Commitment of Traders (CFTC and Onyx): Positioning is the underlying risk state; COT is the data source that reveals it. Positioning exists whether or not it is measured; COT is a specific report that disaggregates it. | Market Flow: Positioning is the stock of risk; flow is the rate at which it changes. Positioning is what is held; flow is what is being transacted to change what is held."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: Positioning is the first replacement analytical layer for [[What Drives Derivatives Is the Traders in Them]]; [[Open Interest and Entry Price Reveal Live Risk]] and [[Flows Plus Positioning Predict How Far Moves Extend]] operationalise it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-psychology-five-stages",
+      "name": "Market Psychology (Five Stages of Loss)",
+      "path": "concepts/Market Psychology (Five Stages of Loss).md",
+      "note_sha256": "d904edcaa0a12e9cd0f442d9c87e1bb9ab239e4f39687a880d5f107246e9014f",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: Market psychology, in this book, is the application of the five stages of loss (denial, bargaining, anger, depression, acceptance) to losing traders, used to model and forecast the flows they will emit at each stage as the market moves against their positions."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: By mapping known participants' positions onto the five stages, a trader can anticipate when denial will keep a losing position open, when bargaining and anger will delay action, and when acceptance will produce the resumption of flow that starts the next trend."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 4 source-bound examples include “Denial phrases in the media”, “Fear vanishing liquidity”, “Oil Market Influencers anchor” across source chapters 17, 21, 27, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Market Conditions (Volatility and Liquidity): Psychology explains the human behaviour driving flows; conditions quantify the volatility and liquidity that result. Psychology is about trader mental state; conditions are about the measurable market environment. | Influencers Move Prices Only When Traders React: Psychology is the internal state of participants; influencer analysis is about external information targeting that state. Psychology governs how a trader reacts to a loss; influencers craft the narratives that can trigger or prolong losses."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the behavioural engine of [[Trader Loss Follows Five Stages That Forecast Flow]] and the human side of [[Financialised Bubbles Share a Shape Across Markets]]; [[The 2022 Spike Was a Financialised Market Event]] is read through it."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "oil-derivative-futures-swaps-options",
+      "name": "Oil Derivative (Futures, Swaps, Options)",
+      "path": "concepts/Oil Derivative (Futures, Swaps, Options).md",
+      "note_sha256": "ffa001d77d7c09d851581f206f9e2bbeb53e055f99124b4d03f1a9b9f1c7fa75",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: An oil derivative is a standard contract whose value derives from a physical oil benchmark: a future settles to an exchange methodology on expiry, a swap (or block future) settles daily to a price-reporting-agency assessment, and an option gives the purchaser the right, for a premium, to buy or sell at a strike."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Each family converts a different aspect of oil-price risk into a tradable claim: futures give liquid outright exposure that rarely goes to physical delivery, swaps align the derivative with the daily PRA-settled prices used in physical contracts, and options encode volatility and strike-priced optionality on top of either."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 3 source-bound examples include “Less than 3% of futures physically deliver”, “Swaps settle daily to a PRA”, “Trade at Settlement anchor” across source chapters 10, 12, 13, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Oil Derivative Contract Network: This concept defines the three instrument types; the network defines how those instruments connect to each other. A derivative is a single contract; the network is the system of contracts and differentials linking them. | Exchange Clearing and Margin: The derivative is the instrument; clearing and margin are the infrastructure that make it safe to trade. Derivatives carry price risk; clearing carries and mutualises counterparty default risk."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: These instrument types are the atoms of [[All Oil Contracts Derive From Brent and WTI]] and the tools of [[Hedging Succeeds by Managing Basis Risk and Liquidity]]; [[Negative WTI Was a Trade-at-Settlement Mechanics Event]] shows how futures mechanics can dominate price action."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "oil-derivative-contract-network",
+      "name": "Oil Derivative Contract Network",
+      "path": "concepts/Oil Derivative Contract Network.md",
+      "note_sha256": "3f0e4f5cd9c66a94e80f41359f6f8638bae3d387e1c92142cc134b8fa2764c2b",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: The oil derivative contract network is the interlinked set of contracts organised around Brent and WTI crude futures, in which every other contract — product cracks, regional E/W and arb differentials, time spreads — is priced as one hub contract plus one or more differentials."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Because the two hubs carry the deepest liquidity and near-24-hour trading, participants build exposure to any niche contract by trading the hub first and then the differentials; a flow or distortion in any one contract therefore propagates through the differentials to every connected contract."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 5 source-bound examples include “A fuel oil trader builds exposure from the Barge crack”, “BFOETM and Dated Brent price most physical crude”, “History of Oil and Oil Trading anchor” across source chapters 9, 12, 25, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Oil Derivative (Futures, Swaps, Options): The network is the system of relationships among contracts; the derivative is a single instrument. A derivative exists independently; the network only exists in the differential links between contracts. | Unequal Liquidity Pools Distort Linked Contracts: The network describes how contracts are linked; liquidity pooling describes how unequal capacity across those links distorts prices. The network is structural; liquidity pooling is a dynamic distortion that arises when flows hit unequal capacity within the network."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the structure that [[All Oil Contracts Derive From Brent and WTI]] describes and that [[Unequal Liquidity Pools Distort Linked Contracts]] shows being distorted; [[A Contract Hierarchy Progressively Removes Basis Risk]] uses it as a hedging tool."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "price-reporting-agency",
+      "name": "Price Reporting Agency (PRA)",
+      "path": "concepts/Price Reporting Agency (PRA).md",
+      "note_sha256": "72988782b0d7685e890c4efe0acc0161b145efc53437ec9508ecd47245de0567",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: A price reporting agency (Platts, Argus, ICIS) is an independent service that publishes daily price assessments for oil products, collected through assessment windows and published methodologies, used as the benchmark settlement prices for both physical contracts and derivative swaps."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: PRAs collect bids, offers, and trades during an assessment window, combine them with other sources through a proprietary methodology, and publish an index; that index settles swaps daily and feeds the Brent Index, giving the physical market its influence over derivative settlement."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 3 source-bound examples include “Assessment windows and e-Window transparency”, “Journalistic interpretation under low liquidity”, “Price Reporting Agencies anchor” across source chapters 12, 13, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Exchange Clearing and Margin: PRAs supply the price inputs; exchanges supply the matching, clearing, and margining. A PRA assesses and publishes prices; an exchange matches trades and guarantees their settlement. | Market Manipulation Is Policable at Settlement: PRAs provide the assessments; manipulation law polices attempts to distort them. The PRA is the measurement instrument; benchmark manipulation is an attack on that measurement."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: PRAs are the measurement layer that lets [[Time Spreads Bind Physical to Paper]] and the target of [[Market Manipulation Is Policable at Settlement]]; [[Intervention in Benchmarks Threatens Market Integrity]] extends to PRA-backed benchmarks."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "speculative-trading-strategy",
+      "name": "Speculative Trading Strategy",
+      "path": "concepts/Speculative Trading Strategy.md",
+      "note_sha256": "3423cf0c3bb324249d84d4b88f7b3af1465823d4e34e2a08fd3861f907522a11",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: A speculative trading strategy is an independent, disciplined process that binds a market view to an explicit hypothesis covering flows, positioning, behaviour, contract selection, fair value, and period, with predefined position sizing, stops, and exits, rather than a binary bullish-or-bearish call."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: The trader forms a hypothesis from the analytical layers, selects the contract that best reflects the view, sizes the position to the prevailing volatility and liquidity, places stops beyond noise, and plans exits on both winning and losing outcomes, reviewing performance against the plan rather than against headlines."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 3 source-bound examples include “Bullish NWE naphtha hypothesis”, “Common mistakes that undo plans”, “Forming a Hypothesis anchor” across source chapters 22, 23, 24, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Hedging Strategy and Basis Risk: Speculation seeks profit from a view; hedging seeks to offset an existing physical exposure. Speculation adds risk; hedging reduces an existing physical risk, though both use the same derivative tools. | Market Psychology (Five Stages of Loss): A strategy is the disciplined plan; psychology is the threat to executing it under stress. The strategy is the analytical-and-execution process; psychology is the emotional state that can override it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the practical spine of [[A Disciplined Trade Plan Beats Herd Trading]] and [[A Hypothesis Must Bind View to Contract and Behaviour]]; [[Negative WTI Was a Trade-at-Settlement Mechanics Event]] is a worked example of process beating narrative."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "time-spread-and-forward-curve",
+      "name": "Time Spread and Forward Curve",
+      "path": "concepts/Time Spread and Forward Curve.md",
+      "note_sha256": "de8923d8df67b87a8fd968e9969aeedfdf3a405358ec645bc20d305a38423671",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The note gives a self-contained source-specific definition: A time spread is the price difference between two consecutive contract months; the chain of time spreads down the curve, combined with the prompt outright price, constructs the entire forward curve, and the prompt spread settles to the physical spot-versus-month-1 differential."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "It explains the book’s mechanism rather than stopping at a dictionary gloss: Traders read each time spread as an independent market in storage and prompt tightness, so the back-end outright prices are derived as the prompt price minus the cumulative time spreads, not as independent expectations; at settlement the prompt spread converts to a physical differential, binding paper to physical."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Its 2 source-bound examples include “Building December from August minus the spread chain”, “Spot versus M1 equals the time spread at settlement” across source chapters 12, 13, with prose explaining what each case demonstrates."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "The note draws positive and negative distinctions against its nearest neighbors—Storage Economics Bound the Time Spread: The time spread is the instrument; storage economics is the physical mechanism that bounds its value. The spread can be traded for speculative or hedging reasons at any level short-term; storage economics sets the range it cannot sustainably exceed. | Oil Derivative (Futures, Swaps, Options): A time spread is a specific combination of two derivatives; a derivative is a single contract. The spread is a relative-value position between months; the derivative is an outright position in a single month."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "The decoder is tied to the book’s argument through this explicit role: It is the mechanism that [[Time Spreads Bind Physical to Paper]] describes and that [[Storage Economics Bound the Time Spread]] quantifies; it underpins [[Trade at Settlement Prices the Settlement]]."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "a-contract-hierarchy-progressive-removes-basis-risk",
+      "name": "A Contract Hierarchy Progressively Removes Basis Risk",
+      "path": "threads/A Contract Hierarchy Progressively Removes Basis Risk.md",
+      "note_sha256": "f3a8fea20baf0edd04938e1bd83a202a1150dc415a4e8015cbd5cc213f898317",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How does a hedger actually reduce basis risk across the contract network?” with the scoped proposition: Selecting pricing month and stepping down a hierarchy from flat-price crude futures toward product and regional swaps progressively removes basis risk from a hedge."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—premise: Flat-price crude leaves product and regional basis → mechanism: Add cracks then regional swaps → mechanism: Pricing month matches physical delivery—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The crude-to-crack-to-regional layering and pricing-month examples are bound to the hierarchy and pricing-month source sections and suffice for this leaf; the displayed quotation only proves that contracts are linked, not the actual layering sequence."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Each step toward the physical adds liquidity cost, so the hedger balances basis-risk reduction against the liquidity and complexity of niche contracts."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The contract hierarchy gives the hedger a systematic path from broad to precise coverage, turning the contract network into a basis-risk-reduction tool."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Hedging Succeeds by Managing Basis Risk and Liquidity (application: Operationalises the basis-risk management this parent requires.); All Oil Contracts Derive From Brent and WTI (application: Uses the contract network as a hedging tool.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "a-disciplined-trade-plan-beats-herd-trading",
+      "name": "A Disciplined Trade Plan Beats Herd Trading",
+      "path": "threads/A Disciplined Trade Plan Beats Herd Trading.md",
+      "note_sha256": "eda6b9cc06105a6c7149db742944129b0958167238d4f2f288b64052c8805258",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How does an individual trader survive a financialised market that punishes consensus?” with the scoped proposition: Because herd exits cluster at the same levels, a disciplined trade plan with predefined classification, sizing, stops, and exits beats following the consensus."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—premise: Herd traders share reports and exits → mechanism: A predefined plan covers the cycle → objection: Trade-house profits come from optionality—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Common mistakes that undo plans” anchor is bound to Trading: Directional Trade Strategy, on common mistakes that undo plans and explains its evidentiary role: Not sticking to the plan, finessing the market, attaching too much meaning to numbers, and blurring portfolio risk are the herd failure modes the disciplined plan is designed to avoid."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Trade-house and IOC directional profits come from physical optionality, so an independent trader cannot simply imitate them and must build a distinct process."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: A disciplined plan is the individual trader's defence against ruin in a market structured to punish clustered herd exits."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: A Hypothesis Must Bind View to Contract and Behaviour (elaboration: Specifies the analytical content of the plan.); Hedging Succeeds by Managing Basis Risk and Liquidity (elaboration: Applies disciplined planning to the hedger's problem.); Negative WTI Was a Trade-at-Settlement Mechanics Event (evidence: Shows process beating the supply-demand narrative.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "a-hypothesis-must-bind-view-to-contract-and-behaviour",
+      "name": "A Hypothesis Must Bind View to Contract and Behaviour",
+      "path": "threads/A Hypothesis Must Bind View to Contract and Behaviour.md",
+      "note_sha256": "9b643b678f939e493ff0fd447ce70fa2b353e0a04c573f9dfb685ecd2de2e3c8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What turns a market view into a trade-worthy hypothesis?” with the scoped proposition: A trade-worthy hypothesis binds a market view to explicit judgements about flows, positioning, behaviour, contract selection, fair value, and period, rather than resting on a binary bullish-or-bearish call."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: A binary view does not specify a trade → mechanism: Layer the analytical components → evidence: The bullish NWE naphtha example—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The NWE naphtha example and the source-bound checklist sufficiently ground this supporting decoder; the displayed quotation about market capacity supports only the positioning component, not the full checklist named by the anchor."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Acting on a correct view can be premature if positioning is light and no consensus has yet formed, so timing is part of the hypothesis."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: A bound hypothesis is the analytical core of a disciplined plan, converting the layered framework into a concrete, testable trade."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: A Disciplined Trade Plan Beats Herd Trading (elaboration: The hypothesis is the analytical content of the disciplined plan.); What Drives Derivatives Is the Traders in Them (application: Synthesises the analytical layers into a single trade.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "all-oil-contracts-derive-from-brent-and-wti",
+      "name": "All Oil Contracts Derive From Brent and WTI",
+      "path": "threads/All Oil Contracts Derive From Brent and WTI.md",
+      "note_sha256": "a0dd7e023ee5642818f213f9e4b02ba23b574647fd297b022bc3d81f26a01d3e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How is the oil-derivative complex organised, and why does a move in one contract spread to all the others?” with the scoped proposition: Brent and WTI crude futures are the liquidity hub from which every other oil derivative is built as one hub plus a differential, forming a single interlinked contract network."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—premise: Brent and WTI are the most liquid hubs → mechanism: Every contract is a hub plus a differential → evidence: The Brent complex prices most physical crude—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Building fuel oil exposure from the Barge crack” anchor is bound to Foundation: Why Would a Trader Do This?, on building exposure from the hub and explains its evidentiary role: A fuel oil trader constructs 3.5% Mediterranean exposure from the Barge crack plus Brent rather than trading the outright, illustrating the hub-and-differential method."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: NGL and petrochemical contracts are only weakly correlated to the hubs and remain early-stage, so the hub-and-differential structure is less complete there."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Because the network links every contract, a flow or distortion in one reverberates across all of them, which is why liquidity pooling and cross-contract flow analysis matter."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Clearing and Margin Mutualise Counterparty Risk (elaboration: Describes the infrastructure that makes the network tradable.); Time Spreads Bind Physical to Paper (qualification: Identifies the single channel where physical fundamentals re-enter the network.); Unequal Liquidity Pools Distort Linked Contracts (application: Shows how unequal capacity across the network's links distorts differentials.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "capital-and-credit-gate-who-can-move-prices",
+      "name": "Capital and Credit Gate Who Can Move Prices",
+      "path": "threads/Capital and Credit Gate Who Can Move Prices.md",
+      "note_sha256": "fe5bb4ff4c08f6a16e9c6335813022b96b71097c928888dacf01f35ee321edf2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Who can actually exert price influence in oil derivatives, and what lets them in?” with the scoped proposition: Access to oil derivatives is gated by capital and credit: exchange margining or an ISDA-backed bilateral line backed by a large balance sheet determines who can participate and therefore who can move prices."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—premise: Three access tiers by capital → mechanism: ISDAs and balance sheets gate swaps → evidence: EFP bilateral lines need huge collateral—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The airline 'take the keys' margin call” anchor is bound to Foundation: Investment Banks, on the airline jet-fuel margin call and explains its evidentiary role: A jet-fuel hedge whose variation margin grew so large it threatened to bankrupt the airline, prompting the CEO's email that the bank 'may as well take the keys', shows how financing gates even large hedgers."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Bilateral trading persists because it keeps deals private and, when interest rates are high, can be cheaper than exchange margining, so the gate has two doors."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Because capital gates participation, the firms with the largest balance sheets (majors, top-five trade houses, and large market makers) exert disproportionate price influence."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Post-2012 Transparency Eroded Bank Dominance (elaboration: Shows how the gate evolved as transparency shifted advantage to agile participants.); Post-2008 Regulation Reshaped Participation (elaboration: Names the formal rules that reshaped the gate after the crisis.); Hedging Succeeds by Managing Basis Risk and Liquidity (application: The credit terms set by this gate decide whether a hedge is affordable.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "clearing-and-margin-mutualise-counterparty-risk",
+      "name": "Clearing and Margin Mutualise Counterparty Risk",
+      "path": "threads/Clearing and Margin Mutualise Counterparty Risk.md",
+      "note_sha256": "a0fce332e33731666ca6f86537637945f95a3a701963be27eff03c128560073a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How can strangers trade standard contracts without trusting each other's credit?” with the scoped proposition: Exchange clearing mutualises counterparty default risk through a capitalised clearing house funded by initial and variation margin computed from worst-case moves."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: Clearing members assume default risk → mechanism: SPAN sets initial margin from worst moves → objection: Cross-exchange margin does not net—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “SPAN initial-margin worked example” anchor is bound to Foundation: Exchange Operating Margin, on the SPAN worked example and explains its evidentiary role: The $12,000 initial margin for a 1 KB Brent position at $80/bbl with a 15% worst move shows how volatility and volume translate into the cash required to open a contract."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Margin hikes in extreme conditions can themselves force liquidation rather than merely absorbing risk, as 2022 demonstrated."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Clearing is what makes the contract network safe to trade at scale, and its margin-setting power is a channel through which exchanges can move the whole market."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: All Oil Contracts Derive From Brent and WTI (prerequisite: Clearing is the infrastructure that lets the network's standard contracts trade safely.); Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022 (application: Shows the margin mechanism becoming a force that drives liquidation.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "cot-data-shows-what-participants-do-not-say",
+      "name": "Commitment of Traders Shows What Participants Do",
+      "path": "threads/Commitment of Traders Shows What Participants Do.md",
+      "note_sha256": "eeb283f6eec4cbc9a34a555f07594071d3d87892093f3330484d84337d1706e4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Where do you get the participant-level positioning data that open interest implies?” with the scoped proposition: COT data reveal what participants actually do, exposing the positions that words, headlines, and consensus conceal."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—mechanism: The CFTC breaks interest into categories → evidence: April 2023 contradicted the headline → implication: Actions expose what words conceal—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The CFTC categories and April 2023 reaction are source-specific, but the anchor changes the source’s typical producer/end-user ratio from 0.4–1.2 to 0.5–1.2 and pairs that ratio with a quotation about a separate 16% April decline."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The CFTC COT is weekly, T-3, and futures-only; it cannot see net cross-exchange or swaps positions, which is why the Onyx swaps COT is needed alongside it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: COT turns open interest into a participant-level read, which is the empirical foundation of the positioning-based forecasts that follow."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: The Onyx COT Reveals the Swaps Market's Real Position (elaboration: Extends the COT read from weekly futures into daily swaps.); Open Interest and Entry Price Reveal Live Risk (application: Operationalises the live-risk read with a concrete data source.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "each-participant-has-a-characteristic-flow",
+      "name": "Each Participant Has a Characteristic Flow",
+      "path": "threads/Each Participant Has a Characteristic Flow.md",
+      "note_sha256": "dcedeb14ecb0d315e7613eaef3e3bccf926854b0e1998062deec954001c20250",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do you identify who is generating a given flow?” with the scoped proposition: Each market participant hedges or speculates in a recognisable flow pattern tied to physical logistics, risk capacity, and time horizon, so identifying the participant identifies the flow."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: Hedge flows match cargo volumes → mechanism: Speculative flows divide by horizon → evidence: Oil traders' arbitrage hedging maps to contracts—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Identifying long-term trade-house entry” anchor is bound to Trading: Types of Flows and How to Differentiate Them, on identifying long-term trade-house entry and explains its evidentiary role: A steady, relentless 10,000-lot-per-minute Brent flow reveals a large long-term player entering a position, a signature distinct from the violent profile of stopping out."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Large trade houses can disguise directional views inside physical hedging programmes, so their flow is the hardest to read."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Once a flow is attributed to a participant type, its likely size, reactivity, and remaining capacity can be estimated, feeding the move-extent forecast."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Flows Plus Positioning Predict How Far Moves Extend (application: Provides the participant-level decomposition the forecast requires.); Trader Loss Follows Five Stages That Forecast Flow (elaboration: Adds the behavioural layer that explains how participants react under stress.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "financial-volumes-now-set-the-physical-price",
+      "name": "Financial Volumes Now Dwarf Physical Volumes",
+      "path": "threads/Financial Volumes Now Dwarf Physical Volumes.md",
+      "note_sha256": "3ac1cbef2c8ecbac0cc5f7fd06f60d5c23c8921f3fbcd3b45c59d5e6d3ea44ec",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How much larger than physical have financial oil volumes become, and what does that imply for who sets the price?” with the scoped proposition: Financial volumes have grown so large relative to physical volumes that derivatives now set the physical price, a case of the tail wagging the dog."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—evidence: ICE volume ratios over a decade → evidence: Non-commercial share of open interest → implication: Physical transactions price off the financial benchmark—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “ICE versus physical volume projection” anchor is bound to The World of Oil Derivatives: The Impact of Financialisation, on ICE versus physical volume and explains its evidentiary role: The ICE-versus-physical comparison across 2012-2020 with a 2030 projection is the quantitative backbone of the dominance claim, supplemented by CME and Eastern exchange share."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The only counterpressure says ICE-only figures are conservative and would be larger with other exchanges; that strengthens the thesis instead of limiting the inference from turnover ratios to causal price-setting power."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: If financial volumes set the physical price, then the consumer price at the pump is exposed to financial-market distortions, which is why governments and policymakers now treat derivatives as a public concern."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Paper Barrels Now Set the Oil Price (evidence: Provides the quantitative proof of the root thesis.); The 2022 Spike Was a Financialised Market Event (evidence: Shows the volume-driven dominance in action during the defining year.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "financialisation-democratised-oil-trading",
+      "name": "Financialisation Democratised Oil Trading",
+      "path": "threads/Financialisation Democratised Oil Trading.md",
+      "note_sha256": "cd992b0bbf69a0bbbda29c10f6ab650c4aeb4b84a4b93aaa7ac5449ab792e565",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How did the market that a few majors and banks once controlled become open to independent traders and market makers?” with the scoped proposition: Exchange listing of oil derivatives and the resulting transparency lowered the capital and information barriers that had let a few majors and banks control oil trading."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—premise: Standard contracts replaced bespoke bilateral deals → mechanism: Transparency eroded the informational edge → evidence: Permanent change in market dynamic—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The ISDA gate in The Big Short” anchor is bound to Foundation: Accessing Oil Derivative Trading, on the ISDA gate and explains its evidentiary role: The scene in which Brownfield Capital is rejected for an ISDA despite $30 million, because $1.5 billion is required, shows the capital barrier that exchange listing lowered."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Access still requires meaningful capital for margining, and bilateral lines remain gated by balance-sheet strength, so democratisation lowered rather than removed the barriers."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Democratisation explains why independent market makers and trade houses could capture share from banks after 2012, and why liquidity and participation kept compounding."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Standard Contracts and Exchanges Enable Liquid Speculation (elaboration: Specifies the exchange institution through which democratisation operates.); Independent Market Makers Arose From the 2012 Opening (application: Names the participant class that most benefited from the opening.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "financialised-bubbles-share-a-shape-across-markets",
+      "name": "Financialised Bubbles Share a Shape Across Markets",
+      "path": "threads/Financialised Bubbles Share a Shape Across Markets.md",
+      "note_sha256": "12e81eba6900f6db8cb6c34c086d494bbac1f63c200923fd878600fbab0ae5a8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Is the 2022 oil bubble unique, or do other financialised markets show the same shape?” with the scoped proposition: Financialised bubbles in oil, GameStop, crypto, and tech stocks share the same one-sided, sentiment-driven shape, so the lessons transfer across markets."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "GameStop, FTX/crypto, and Peloton are source-specific cases, but the note catalogs them without reconstructing the common sequence that would make their “shape” comparable to oil’s 2022 bubble."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “GameStop's 2,500% spike” anchor is bound to The World of Oil Derivatives: GameStop, on GameStop's 2,500% spike and explains its evidentiary role: GameStop's 2,500% peak gain, driven by retail buyers forcing hedge funds to cover shorts, is the author's clearest cross-market parallel to oil's one-sided positioning."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Contrarian timing is tricky; the author advises profiting from bubbles without becoming a fanatic rather than righteous opposition."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Because bubbles share a shape, oil traders can borrow detection and survival tools from other markets, and policymakers face a common behavioural challenge."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: The 2022 Spike Was a Financialised Market Event (elaboration: Generalises the 2022 case across markets.); Trader Loss Follows Five Stages That Forecast Flow (application: The shared bubble shape is a consequence of the same behavioural mechanics.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "flows-plus-positioning-predict-how-far-moves-extend",
+      "name": "Flows Plus Positioning Predict How Far Moves Extend",
+      "path": "threads/Flows Plus Positioning Predict How Far Moves Extend.md",
+      "note_sha256": "6f264c8b75d9de3180530d43e72a3de9f730c71578cc907a080147df947f381d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do you tell whether a price move has the fuel to continue or is about to reverse?” with the scoped proposition: Judging whether a flow has exhausted the market's risk capacity distinguishes a move that will continue from one about to reverse, so flows plus positioning predict how far prices move."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Every participant has a risk capacity → mechanism: Saturated markets force price to find liquidity → implication: Read positioning to forecast extent—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The Brent/Dubai short-covering rally” anchor is bound to Trading: Market Participants and Their Flows, on the Brent/Dubai short-covering rally and explains its evidentiary role: With no new sellers to absorb buying after the Q4 2022 OPEC cut, an overextended short market rallied until sell-side liquidity was found, illustrating flow-against-capacity."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Market makers have no maximum capacity as long as outlets exist for their risk, so their flows must be treated differently from directional participants."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Combining flow identification with positioning saturation gives a trader a forecast of how far a move extends and where it is likely to reverse."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Each Participant Has a Characteristic Flow (application: Decomposes aggregate flow into the participant signatures this forecast needs.); The Onyx COT Reveals the Swaps Market's Real Position (prerequisite: Provides the positioning data the forecast reads against capacity.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "hedging-succeeds-by-managing-basis-risk-and-liquidity",
+      "name": "Hedging Succeeds by Managing Basis Risk and Liquidity",
+      "path": "threads/Hedging Succeeds by Managing Basis Risk and Liquidity.md",
+      "note_sha256": "9fc923f9b5b7e3fe123f76073958376dd5d06165bb34351bac1aac6849c79fdd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What separates a hedge that protects a physical exposure from one that fails?” with the scoped proposition: A hedge succeeds only when correlation, liquidity, pricing-period alignment, and financing are managed so the derivative offsets the physical exposure through to settlement."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: Correlation determines risk removed → mechanism: Liquidity determines exit slippage → mechanism: Pricing period and financing hold to settlement—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Common versus non-common calendar mismatch” anchor is bound to Trading: Hedging Strategies, on common versus non-common calendar mismatch and explains its evidentiary role: An isolated Brent swap priced on the ICE calendar and a DFL-linked Brent swap priced on a UK-bank-holiday calendar produce different monthly averages, a basis risk the hedger must track."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: No hedge is perfect: basis risk between the final physical price and the derivative settlement can be reduced but never eliminated."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Managing the four hedge variables turns a derivative from a speculative instrument into reliable physical-risk protection, the practical mirror of the speculative plan."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: A Contract Hierarchy Progressively Removes Basis Risk (elaboration: The contract hierarchy is the tool that reduces basis risk.); A Disciplined Trade Plan Beats Herd Trading (application: Applies disciplined planning to the hedger's problem.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "independent-market-makers-arose-from-the-2012-opening",
+      "name": "Independent Market Makers Arose From the 2012 Opening",
+      "path": "threads/Independent Market Makers Arose From the 2012 Opening.md",
+      "note_sha256": "d03f832e31b5008bd1884ccb4ce8ce50bdd33c88c1b8ff787fe73d85362410bb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Who provides the liquidity that makes a financialised oil market possible?” with the scoped proposition: The 2012 exchange listing of oil swaps, combined with algorithmic trading, let independent market makers grow from a single firm with 5% share to fifteen-plus firms holding over 50% of swap volumes."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Listing swaps opened the market → evidence: Algorithmic share rose sharply → evidence: Onyx's scale—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Mandara to fifteen market makers” anchor is bound to The World of Oil Derivatives: The Growth of the Market Maker, on Mandara to fifteen market makers and explains its evidentiary role: In 2012 Mandara was the only independent oil-swap market maker with barely 5% share; today fifteen-plus firms hold over 50%, showing the structural change in liquidity provision."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Market making is highly stressful and competitive; only the sharpest firms survive, and new entrants can lose heavily despite exchange rebates."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Independent market makers are now the dominant liquidity providers in swaps, which is the structural precondition for the financialised moves the 2022 case exhibits."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: The 2022 Spike Was a Financialised Market Event (evidence: Identifies the liquidity structure that made the 2022 moves possible.); Financialisation Democratised Oil Trading (application: Names the participant class that most benefited from democratisation.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "influencers-move-prices-only-when-traders-react",
+      "name": "Influencers Move Prices Only When Traders React",
+      "path": "threads/Influencers Move Prices Only When Traders React.md",
+      "note_sha256": "234a600f1d35282d8891c73820aaa32b834095495350dfb3cb2bf43de33ad4ff",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do headlines and influencer statements actually move oil prices?” with the scoped proposition: News and influencer statements move prices only when positioned traders react, so influencers target sentiment by 'talking their book' rather than moving the physical market directly."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Reactions, not headlines, move markets → mechanism: Influencers talk their book → evidence: A trade house talking up a market it was exiting—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The bank trader caught three times” anchor is bound to Trading: Oil Market Influencers, on the bank trader caught three times and explains its evidentiary role: A trader at a bank confessed to falling for an influential trade house's bullish Brent-spread narrative three times, each time finding the trade house was exiting, proving the 'talk their book' mechanism."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Influencers lose power when the market stops believing them for repeated false signals, so their influence is contingent on credibility."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Recognising that influence works through reaction, not physical change, lets a trader read headlines as sentiment tools rather than fundamental signals."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: OPEC+ Blends Production Cuts With Narrative Control (elaboration: Details the most consequential influencer.); Trader Loss Follows Five Stages That Forecast Flow (application: Information is the trigger for the behavioural flows the parent describes.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "intervention-in-benchmarks-threatens-market-integrity",
+      "name": "Intervention in Benchmarks Threatens Market Integrity",
+      "path": "threads/Intervention in Benchmarks Threatens Market Integrity.md",
+      "note_sha256": "a34d87f81db9000533d8efe9546d2aefe2a89fedc965726b0d766af5d515a1d6",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What are the dangers when governments or exchanges intervene directly in benchmark prices?” with the scoped proposition: Direct intervention in benchmarks, such as the LME cancelling nickel trades or the European TTF price cap, breaks the contract relationships that market makers and hedgers rely on and endangers liquidity."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—evidence: The LME nickel cancellation → mechanism: The TTF cap breaks contract relationships → implication: Market makers withdraw liquidity—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “ICE's threatened TTF relocation” anchor is bound to The World of Oil Derivatives: Title Transfer Facility Price Cap, on ICE's threatened TTF relocation and explains its evidentiary role: ICE warned that the TTF cap's margin calls could reach $33 billion and threatened to move the contract to the UK to sit outside the cap, showing how intervention endangers the exchange itself."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The TTF cap has not bound in practice because prompt prices fell well below the cap level, but the precedent remains for a future high-price environment."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Intervention risk is now a structural input: hedgers and market makers must price the chance that a benchmark's contract relationships will be broken by policy."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The links to the 2022 branch and market makers are useful, but two core moves alias the LME exchange and the TTF futures benchmark to Price Reporting Agency (PRA), contradicting the institutions described in the source."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "margin-hikes-and-liquidation-overwhelmed-supply-and-demand-in-2022",
+      "name": "Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022",
+      "path": "threads/Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022.md",
+      "note_sha256": "bc93f496ff0deb44da4851a7e374671db57932f1ca4a185970a7b053566c9690",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What forced the 2022 oil bubble to reverse so violently against bullish fundamentals?” with the scoped proposition: Exchange margin hikes of up to 90% and bank capital calls beyond clearing requirements forced even the largest trade houses to trim positions, turning risk reduction into a liquidation event that overwhelmed supply-and-demand signals."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: ICE raised margin up to 90% → mechanism: Banks raised capital beyond clearing → implication: Trimming became liquidation—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The ICE margin, bank-capital, and forced-liquidation passages provide sufficient source-specific grounding; the displayed JP Morgan $380/bbl anchor quotes only the preceding generic sentence about downward momentum rather than the source’s next sentence naming the call and sell-off."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "Saying exchanges resisted trade cancellation is evidence about market integrity, not a boundary on the claim that margin and capital calls overwhelmed physical signals; the physical invasion shock and other causal contributors are not scoped here."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Margin and financing constraints are a channel through which financial structure can override physical fundamentals, so they must be part of any 2022-style analysis."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: The 2022 Spike Was a Financialised Market Event (elaboration: Specifies the mechanism that turned the bubble into liquidation.); Clearing and Margin Mutualise Counterparty Risk (application: Shows the margin mechanism becoming a market-moving force.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "market-conditions-must-be-defined-before-trading",
+      "name": "Market Conditions Must Be Defined Before Trading",
+      "path": "threads/Market Conditions Must Be Defined Before Trading.md",
+      "note_sha256": "0182a79ec5efb3ed7f589927ba3bc1e4d175d7e2a4d08edd5f9c1f4d06fa67ac",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do you keep position sizing and stops consistent across changing markets?” with the scoped proposition: Volatility and liquidity conditions must be defined before trading so that position sizing and stop placement stay consistent and the risk of ruin falls."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: ATR measures volatility → mechanism: Volume against history measures liquidity → implication: Higher vol or lower liquidity means smaller size—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Three named market regimes” anchor is bound to Trading: Evaluating Market Conditions, on three named market regimes and explains its evidentiary role: The high-volatility/low-liquidity trending, low-volatility/high-liquidity sideways, and low-volatility/low-liquidity trending regimes classify sustained conditions and their characteristic dangers for planning."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The three named regimes are diagnostic labels, not deterministic predictions of future price action."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Defining conditions before trading turns psychology-driven volatility and liquidity into disciplined risk-management inputs."
+        },
+        {
+          "dimension": "connections",
+          "score": 0,
+          "rationale": "The note’s parent is Trader Loss Follows Five Stages That Forecast Flow, yet its argument is about ATR, liquidity, sizing, and stops and never derives from the five-stage loss model; its own Connections section instead identifies A Disciplined Trade Plan as the prerequisite."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "market-manipulation-is-policable-at-settlement",
+      "name": "Market Manipulation Is Policable at Settlement",
+      "path": "threads/Market Manipulation Is Policable at Settlement.md",
+      "note_sha256": "9835ca77159b2a705a2c471cfd0c66d6a1232909aa43f0d02e9f75552f3dbd7b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The claim is contestable and specific, but it says every named form—including spoofing, washing, and inside information—leaves a settlement-period or benchmark-window footprint, while the source does not confine those forms to those windows."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—mechanism: Banging the close shows in the settlement window → mechanism: Spoofing shows as cancelled large orders → evidence: Benchmark manipulation drew a record fine—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “JPM washing trades between common-owner entities” anchor is bound to Foundation: Marking or Banging the Close or Open, on JPM washing trades between common-owner entities and explains its evidentiary role: JPM executed block trades between separate legal entities with the same beneficial owner to manage position limits, illustrating the washing footprint and its enforcement."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Exchanges self-regulate while competing with the brokers and platforms they oversee, creating an anti-competition tension that can weaken enforcement."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Because manipulation leaves footprints, participants can read settlement-period and window activity both to comply and to anticipate the price impact of others' aggressive orders."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent and TAS relationships are explained, but the reasoning aliases the CFTC to Price Reporting Agency (PRA) and aliases spoofing to Exchange Clearing and Margin, assigning both terms to the wrong concepts."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "negative-wti-was-a-tas-mechanics-event",
+      "name": "Negative WTI Was a Trade-at-Settlement Mechanics Event",
+      "path": "threads/Negative WTI Was a Trade-at-Settlement Mechanics Event.md",
+      "note_sha256": "00506598fb97fa65c80c53eb2945cd0e6ba759e190f1d4f1ea258b5b04b7a07a",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What actually caused WTI to go negative in April 2020, if not a supply-demand collapse?” with the scoped proposition: The April 2020 negative-WTI print was a derivatives-mechanics event in which traders bought TAS and sold WTI into a thin, oversupplied, physically-delivered expiry, not a supply-demand collapse."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: The setup was a thin, oversupplied expiry → mechanism: Buy TAS and sell WTI short → implication: Mechanics, not fundamentals, drove the print—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The Essex outfit's trade” anchor is bound to Foundation: Short Story Trade at Settlement Involvement in Negative WTI Prices, on the Essex outfit's trade and explains its evidentiary role: A small trading outfit in Essex profited by buying tens of thousands of TAS lots and selling WTI into the thin 2020 expiry, a trade only intelligible through TAS mechanics."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The trade was high-risk: the traders were exposed to multi-dollar-per-barrel adverse moves and huge notional losses if the mechanics had not played out."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The negative-WTI case proves that understanding derivatives mechanics can uncover trades the supply-demand narrative entirely misses, vindicating process over headline."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The TAS and disciplined-plan relationships are clear, but the opening premise links physical-delivery, Cushing-storage, and thin-expiry mechanics to Exchange Clearing and Margin, which does not decode those mechanics."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "new-markets-need-cash-settlement-and-market-makers-to-grow",
+      "name": "New Markets Need Cash Settlement and Market Makers to Grow",
+      "path": "threads/New Markets Need Cash Settlement and Market Makers to Grow.md",
+      "note_sha256": "30d450d06dd2a1c646ac84482a4c05faddfabce632728ba3b91510110d6bb3d7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 1,
+          "rationale": "The source supports cash settlement, PRA indexes, and market makers as high-probability success conditions, but the note’s “only if” makes storage, arbitrage, and every listed condition jointly necessary for hydrogen, power, and renewable-credit markets."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—evidence: Shale was financeable through hedging → mechanism: Cash settlement and PRAs draw participation → mechanism: Storage and arbitrage found the curve—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The propane-volume case and the New Markets passage sufficiently ground this supporting decoder; the hydrogen-scalability quotation attached to the storage-and-arbitrage move does not itself evidence that mechanism."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Power storage and transmission infrastructure lag oil's, so the path will be slower and more political than oil's was."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Oil's development template gives a concrete checklist for building liquid new-energy derivatives markets, which is where the book sees future growth."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The market-maker application is useful, but calling this forward-looking market-design thread “evidence” for the 2022 spike reverses the evidentiary direction and leaves its parent relationship under-explained."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "opec-plus-blends-production-cuts-with-narrative-control",
+      "name": "OPEC+ Blends Production Cuts With Narrative Control",
+      "path": "threads/OPEC+ Blends Production Cuts With Narrative Control.md",
+      "note_sha256": "6b221fa7494b16cd57ee8988a589246ffd2fbc0560ef249ed25e76a513cfaeaf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How does the most powerful oil influencer actually exert its influence?” with the scoped proposition: OPEC+ blends physical production cuts with coordinated media briefings, because perceived fundamentals move positioned traders as much as the facts do."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—evidence: Al Muhanna's psychology doctrine → mechanism: Cuts paired with private briefings → evidence: The 2022 WSJ headline and Saudi denial—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The 'lack of investment' narrative” anchor is bound to Trading: Organization of the Petroleum Exporting Countries, on the 'lack of investment' narrative and explains its evidentiary role: The widely repeated claim that underinvestment caused the 2022 supply shortage was hard to verify yet adopted as gospel, showing OPEC+ and industry narrative power over consensus."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: OPEC+ dislikes volatility and can lose control of the narrative when the market turns against it for repeated false signals."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Reading OPEC+ statements as staged narrative tools, not pure fundamental signals, lets a trader anticipate the positioned-trader reactions they are designed to provoke."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Influencers Move Prices Only When Traders React (elaboration: OPEC+ is the most powerful instance of the influencer mechanism.); The 2022 Spike Was a Financialised Market Event (evidence: OPEC+ narrative and production strategy shaped the 2022 price path.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "open-interest-and-entry-price-reveal-live-risk",
+      "name": "Open Interest and Entry Price Reveal Live Risk",
+      "path": "threads/Open Interest and Entry Price Reveal Live Risk.md",
+      "note_sha256": "1c29cab05d8e8e88e2f8dcde33712052179afd283595c4b5e282b49538127b27",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do you measure the live risk that supply-and-demand models omit?” with the scoped proposition: Open interest and the average entry prices of that interest reveal how much risk is live in the market and where stop-outs and profit-taking will cluster."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Open interest measures live exposure → mechanism: Entry prices forecast stop-out clusters → evidence: High prompt interest signals physical interest—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Discounting the market-maker side” anchor is bound to Trading: Open Interest, on discounting the market-maker side and explains its evidentiary role: Because market makers hold contracts against other contracts, discounting their side of the open interest reveals the market's true net position, the basis of the Onyx COT method."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Open interest can be inflated by market-maker deconstruction, so the market-maker side must be discounted to reveal the true net position."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Quantifying live risk and its entry prices lets a trader anticipate where forced flows will emerge, turning positioning into a forecasting tool."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Commitment of Traders Shows What Participants Do (elaboration: COT is the data source that operationalises this read.); What Drives Derivatives Is the Traders in Them (elaboration: Supplies the first replacement analytical layer.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "derivatives-now-dominate-oil-price-discovery",
+      "name": "Paper Barrels Now Set the Oil Price",
+      "path": "threads/Paper Barrels Now Set the Oil Price.md",
+      "note_sha256": "26129b408cb9d6e751d765ee622ea8d7f77be5af222bb0e577c33770a6f20136",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What actually sets the price of the world's most traded commodity, and why do physical supply and demand no longer suffice as the explanation?” with the scoped proposition: Financial oil derivatives now dominate oil price discovery, so the paper market, not physical supply and demand alone, sets the price the world pays."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The root decoder reconstructs a source-specific chain—premise: Paper barrels outnumber physical barrels → mechanism: Exchanges route exposure into standard contracts → evidence: Volume ratios quantify the takeover → implication: Physical re-enters only at a bounded settlement—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Brent futures as a multiple of global production” anchor is bound to Introduction: The Financialisation of the Oil Market, on Brent volume versus global production and explains its evidentiary role: Brent futures volume being fourteen times daily global crude production is the author's headline illustration that paper trading, not physical barrels, now dominates the benchmark contract that prices the world's oil."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Physical supply and demand are not abolished: they fix part of every derivative's settlement value, but only within the storage-economics range of the prompt time spread, so their influence is real but bounded."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: If derivatives dominate price discovery, then analysts, traders, and policymakers must study positioning, flows, and behaviour rather than physical supply and demand alone, and physical-irrational price levels can persist until a settlement forces correction."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Financialisation Democratised Oil Trading (elaboration: Explains the access-and-transparency mechanism by which derivatives displaced the old bilateral market.); What Drives Derivatives Is the Traders in Them (elaboration: States the analytical consequence: the traders in derivatives become the primary subject of analysis.); The 2022 Spike Was a Financialised Market Event (evidence: Proves the thesis in the defining case of a year set by financial positioning.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "positioning-not-headlines-explained-the-colonial-pipeline-move",
+      "name": "Positioning, Not Headlines, Explained Colonial Pipeline",
+      "path": "threads/Positioning, Not Headlines, Explained Colonial Pipeline.md",
+      "note_sha256": "964482f158092bf18e6a206ccabb73f0053874573f24a5700caff2775f325cc7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What does a major physical disruption prove about what really drives derivative prices?” with the scoped proposition: During the 2021 Colonial Pipeline shutdown, the muted EBOB-crack and rallying arb response followed from pre-existing positioning saturation, not from the physical shock itself."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—evidence: The EBOB crack was already saturated long → mechanism: Selling pressure drove the crack lower → evidence: The arb rallied via short covering—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The Colonial Pipeline shutdown” anchor is bound to Trading: Short story EBOB Colonial Pipeline ransomware attack, on the Colonial Pipeline shutdown and explains its evidentiary role: The May 2021 ransomware shutdown of the 3 Mbbl/day Colonial Pipeline was a major physical event whose derivative-market response was set by pre-existing EBOB saturation rather than the shock itself."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The case proves positioning can override a physical shock, not that physical shocks never matter; it is evidence for the layered framework, not against physical relevance."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The Colonial case demonstrates that reading positioning can predict a derivative response opposite to the headline-driven consensus, validating the framework."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The case clearly connects to positioning and the layered framework, but its parent is the five-stage-loss thread even though the note never maps participants to denial, bargaining, anger, depression, or acceptance."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "regulation-reshaped-participation-after-2008",
+      "name": "Post-2008 Regulation Reshaped Participation",
+      "path": "threads/Post-2008 Regulation Reshaped Participation.md",
+      "note_sha256": "0f47198103a4156edad0dfb74faba7a301b8d4d04fe85b089012d27415af62b1",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What formal rules reshaped who could trade oil derivatives after the 2008 crisis?” with the scoped proposition: Post-2008 regulation (Volcker, Basel III, EMIR, MiFID II) reshaped oil-derivatives participation by ending bank proprietary trading, raising capital costs on gross notional, forcing OTC to clearing, and capping positions."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: Volcker ended bank prop trading → mechanism: Basel III raised gross-notional capital costs → mechanism: EMIR and MiFID II forced clearing and limits—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Geneva Energy Markets' collapse” anchor is bound to Foundation: Basel III, on Geneva Energy Markets and the leverage ratio and explains its evidentiary role: A market maker with over $50 billion notional but only around $2 million value-at-risk collapsed under Basel's gross-notional leverage calculation, illustrating the regulation's bite."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: MiFID II position limits are not restrictive on outright holdings but bind through time spreads for the largest participants, and research unbundling had negligible effect."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The post-2008 regime permanently redistributed participation toward non-bank firms and made position reporting central to how the market is analysed."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Regulation Has Governed Oil Derivatives Since NYMEX (evidence: Provides the historical baseline these regimes extend.); Market Manipulation Is Policable at Settlement (elaboration: Enforcement within this regime works through detectable footprints.); Tighter Reporting Will Deepen Democratisation (application: Projects the regime's trajectory forward.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "post-2012-transparency-eroded-bank-dominance",
+      "name": "Post-2012 Transparency Eroded Bank Dominance",
+      "path": "threads/Post-2012 Transparency Eroded Bank Dominance.md",
+      "note_sha256": "628efaf93442742dcdf00953f043e808c7b5593062bdda32813b9e89b2171aa5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How did the investment banks that once dominated oil derivatives lose their edge?” with the scoped proposition: Exchange listing of swaps and rising price visibility from 2012 onward eroded the investment banks' opaque, off-market-margin dominance and let independent traders and market makers capture share."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Banks thrived on opaqueness → mechanism: Visibility made clients direct their own hedging → implication: A vacuum opened for independents—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Twenty banks reduced to a few” anchor is bound to Foundation: Investment Banks, on at least twenty investment banks and explains its evidentiary role: At least twenty investment banks once traded oil derivatives; after 2012 their bilateral business struggled and only a few continued, with independent financing houses now competing."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Some banks adapted and continue to do well, so bank dominance declined rather than vanished."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The same transparency that eroded bank dominance also enabled the analytical data (live prices, COT) on which the rest of the book's framework depends."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Capital and Credit Gate Who Can Move Prices (elaboration: Details how the gate evolved under transparency.); Independent Market Makers Arose From the 2012 Opening (application: Names the participant class that filled the vacuum.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "regulation-has-governed-oil-derivatives-since-nymex",
+      "name": "Regulation Has Governed Oil Derivatives Since NYMEX",
+      "path": "threads/Regulation Has Governed Oil Derivatives Since NYMEX.md",
+      "note_sha256": "28ae0fe5d9a7aa57f03d444d3c3e167d4f7a7654570975698d66d3c98e3deb60",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Is regulation of oil derivatives new, and does it actually reduce volatility?” with the scoped proposition: Oil-derivative markets have been regulated since NYMEX listed its first contract, and the onion-futures precedent shows that futures markets respond to and reduce, rather than cause, cash-market volatility."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—premise: The CFTC has had teeth since 1974 → evidence: The onion-futures controlled study → inference: Futures reduce rather than cause volatility—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The 1958 Onion Futures Act” anchor is bound to Foundation: Compliance and Regulation, on the 1958 Onion Futures Act ban and explains its evidentiary role: Congress banned onion futures after a corner crashed prices, giving economists the test case that later showed futures reducing cash-market volatility."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Hedging is hard to distinguish from speculation when the underlying is a tangible physical asset, which complicates enforcement even under longstanding regulation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The volatility-reduction precedent undercuts political blame of speculators for high prices and justifies the post-2008 deepening of the regime."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Post-2008 Regulation Reshaped Participation (evidence: Establishes the baseline the post-2008 regimes extend.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "standard-contracts-and-exchanges-enable-liquid-speculation",
+      "name": "Standard Contracts and Exchanges Enable Liquid Speculation",
+      "path": "threads/Standard Contracts and Exchanges Enable Liquid Speculation.md",
+      "note_sha256": "e5d02be58fe011356a9ac0dee3ab495edc59dde4c63f0a2222d473bafcc997bc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “What institutional machinery lets a speculator trade oil exposure with a stranger at will?” with the scoped proposition: Standard contracts traded on exchanges enable liquid speculation by providing price discovery, guaranteed creditworthiness, and the ability to enter and exit at will."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Standardisation makes contracts tradeable → mechanism: Exchanges bundle the services speculation needs → inference: Liquid entry and exit follow—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The WTI 'CL' contract example” anchor is bound to Introduction: Commodities Exchanges, on the CME WTI contract specifications and explains its evidentiary role: The CME WTI contract's specified 1,000-barrel lot and tick size illustrate how standardisation produces a contract a speculator can trade without taking delivery."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Exchanges are businesses that profit from volume, so they favour derivative over physical trading and design rules that maximise activity."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Standardisation and exchange services are what make round-trip speculation possible, which is the behavioural raw material the rest of the book analyses."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Financialisation Democratised Oil Trading (prerequisite: The exchange institution is the mechanism of the democratisation this branch describes.); Clearing and Margin Mutualise Counterparty Risk (elaboration: Clearing is the specific exchange service that guarantees the creditworthiness standardisation requires.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "storage-economics-bound-the-time-spread",
+      "name": "Storage Economics Bound the Time Spread",
+      "path": "threads/Storage Economics Bound the Time Spread.md",
+      "note_sha256": "62cc4f43d34ae1f3c9ef290393247ba22b015034c662e27bfd967e961d679207",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How far can physical fundamentals move derivative prices through the time spread?” with the scoped proposition: Physical storage economics bound the prompt time spread to a narrow range (historically about +/-$5/bbl), because contango that covers storage and backwardation that rewards destocking are both self-limiting."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—mechanism: Contango is self-limiting through storage fill → mechanism: Backwardation is self-limiting through destocking → evidence: Historical extremes stayed within the band—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The 2015 Cushing super-contango” anchor is bound to Foundation: Contango, on the 2015 WTI super contango and explains its evidentiary role: When US production overwhelmed Cushing's landlocked storage, the prompt WTI spread reached a deep contango some called 'super contango', illustrating the lower edge of the storage-economics band."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The band can be exceeded only in physical extremes that have historically invited exchange or government intervention, and financing constraints can cap backwardation even when demand is strong."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Knowing the roughly +/-$5/bbl bound lets traders quantify the maximum retracement an overstretched derivative price can suffer when physical settlement re-enters."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Time Spreads Bind Physical to Paper (qualification: Quantifies the range of the binding this parent identifies.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "supply-and-demand-models-alone-cannot-explain-derivatives",
+      "name": "Supply and Demand Models Alone Cannot Explain Derivatives",
+      "path": "threads/Supply and Demand Models Alone Cannot Explain Derivatives.md",
+      "note_sha256": "4081cb542e815dfac9455f7bd6731bc0ed0fe89a548861acce5f6d75fb11d031",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Why do the supply-and-demand models that long dominated oil analysis fail for derivatives?” with the scoped proposition: Supply-and-demand models alone cannot explain derivative prices because they use retrospective data, rest on untestable assumptions, ignore forward-curve economics and hedging, and assume a physical-drives-derivatives link that the volumes contradict."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—objection: Data lag and untestable assumptions → objection: Forward curves and hedging are ignored → objection: The volumes contradiction—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “GDP projections routinely revised” anchor is bound to Trading: What Are the Challenges with Supply and Demand Models?, on GDP projections routinely revised and explains its evidentiary role: Central-bank and think-tank GDP projections that feed forward demand are often proved inaccurate by final figures, cascading into unreliable six-month demand forecasts."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: A supply-and-demand view is still a reasonable starting point for forming a trade hypothesis, and physical prices retain a bounded role at settlement."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Once the legacy framework is shown insufficient, the analyst must add positioning, flows, behaviour, and conditions to explain derivative price action."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: What Drives Derivatives Is the Traders in Them (elaboration: Makes the negative case that necessitates the layered framework.); Open Interest and Entry Price Reveal Live Risk (elaboration: Begins the replacement with the positioning layer.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "the-2022-spike-was-a-financialised-market-event",
+      "name": "The 2022 Spike Was a Financialised Market Event",
+      "path": "threads/The 2022 Spike Was a Financialised Market Event.md",
+      "note_sha256": "2dfdc5670f1bce52e63d6c3727f416f690f9ba98cf61342ead1f9dd3c8078b6d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Did physical supply and demand drive the 2022 oil spike, or did financial positioning?” with the scoped proposition: The 2022 oil-price spike was a financialised-market event in which withheld producer hedging, a one-sided speculative bubble, and capital constraints overwhelmed physical supply-and-demand signals."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—evidence: Withheld hedging starved sell-side liquidity → evidence: Black Friday exposed the one-sided bubble → implication: Positioning set the price path—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Pioneer, Antero, and Devon running unhedged” anchor is bound to The World of Oil Derivatives: Influencing the World's Oil Price, on Pioneer, Antero, and Devon running unhedged and explains its evidentiary role: Major shale producers publicly closed out or minimised 2022 hedges, withholding the selling flow the market was accustomed to and implicitly going long."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The Russia-Ukraine invasion was a real physical shock, but the author argues the price path was set by financial positioning and capital constraints around that shock."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: If 2022 was a financialised event, then the same analytical framework that explains it applies to future episodes, and policymakers must address positioning and capital, not just physical supply."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Margin Hikes and Liquidation Overwhelmed Supply and Demand in 2022 (elaboration: Specifies the capital-constraint mechanism.); Financialised Bubbles Share a Shape Across Markets (elaboration: Generalises the 2022 case across markets.); Independent Market Makers Arose From the 2012 Opening (evidence: Names the liquidity structure that made the moves possible.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "onyx-cot-reveals-the-swaps-market-s-real-position",
+      "name": "The Onyx COT Reveals the Swaps Market's Real Position",
+      "path": "threads/The Onyx COT Reveals the Swaps Market's Real Position.md",
+      "note_sha256": "b96e77ca082d9a8385aee64d7aeda33ed5d40409e17c7930f3ad65329f5888c0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do you read positioning in the oil-swaps market that the CFTC futures report cannot see?” with the scoped proposition: By subtracting its delta-neutral book from observed open interest, Onyx's daily COT reveals the oil-swaps market's true net position and entry prices that the CFTC futures report cannot see."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—mechanism: Delta-neutral books net out market risk → mechanism: Subtracting Onyx isolates the market's position → evidence: The Q4 2022 Brent/Dubai reversal—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The EBOB-crack delta-neutral decomposition” anchor is bound to Trading: The Onyx Commitment of Traders Report, on the EBOB-crack delta-neutral decomposition and explains its evidentiary role: Long EBOB crack, short Singapore RON 92 crack, and long gasoline E/W net to zero market risk but keep three contracts on the balance sheet, the decomposition the Onyx COT reverses to read the market."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The Onyx COT reflects Onyx's large but incomplete market share, so it is highly rather than perfectly representative of the whole."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: A daily swaps COT catches what participants do, not what they say, which is essential for reading the market where most physical hedging actually occurs."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Commitment of Traders Shows What Participants Do (elaboration: Extends the COT read from weekly futures into daily swaps.); Flows Plus Positioning Predict How Far Moves Extend (application: Provides the positioning data that flow-against-capacity forecasts require.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "tighter-reporting-and-position-limits-will-deepen-democratisation",
+      "name": "Tighter Reporting Will Deepen Democratisation",
+      "path": "threads/Tighter Reporting Will Deepen Democratisation.md",
+      "note_sha256": "1df2233309c7986c09a17192758c67658ec217f687f2e3cd838cbb47e46a57ad",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Where is regulation heading, and what are its dangers?” with the scoped proposition: Tighter position limits and granular reporting will deepen market democratisation by making positioning data like COT central to analysis, though direct exchange intervention in benchmarks threatens integrity."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—mechanism: Granular reporting centralises positioning data → objection: Direct intervention endangers contracts—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The 2022 LME nickel cancellation” anchor is bound to Foundation: Future of Compliance and Regulation, on the 2022 LME nickel trade cancellation and explains its evidentiary role: The LME cancelled a session of nickel trades after a 250%-in-24-hours squeeze, an unprecedented intervention the author treats as the cautionary precedent for benchmark integrity."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Position limits may already be loose enough for the largest holders, so tighter reporting matters more than tighter limits for democratisation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: The regulatory trajectory points toward more transparent positioning data and more intervention risk, both of which reshape how the market is analysed and traded."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The parent and intervention-thread roles are explicit, but the objection aliases LME nickel and exchange gas-price controls to Price Reporting Agency (PRA), while the source identifies exchange-mechanism intervention."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "time-spreads-bind-physical-to-paper",
+      "name": "Time Spreads Bind Physical to Paper",
+      "path": "threads/Time Spreads Bind Physical to Paper.md",
+      "note_sha256": "f5216945e5bc89ecdb877acd93959a6ddb846e83dff5ea13df889d9dc4330f7a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Where, precisely, does the physical oil market re-enter the pricing of derivatives?” with the scoped proposition: The time spread between prompt and next-month contracts is the channel through which physical spot prices bind to derivative prices, because it settles to the physical spot-versus-M1 differential."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Physical deals price as differentials to a benchmark → mechanism: The settlement identity binds spot to M1 → implication: The two markets cannot be analysed in isolation—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The Dated Brent spot-versus-10-30-day mechanism” anchor is bound to Foundation: The Physical and Derivative Relationship, on Dated Brent spot versus forward and explains its evidentiary role: The Dated Brent swap settles to physical spot values versus 10-30 days forward rather than spot versus M1, showing a variant of the same binding mechanism the author uses to generalise the argument."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Some contracts settle to spot versus 10-30 days forward rather than spot versus M1, but the binding logic is the same."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Identifying the prompt spread as the single binding channel tells analysts exactly where physical fundamentals matter and why time-spread analysis is inseparable from outright-price analysis."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Storage Economics Bound the Time Spread (elaboration: Quantifies the range within which the binding can move derivative prices.); Trade at Settlement Prices the Settlement (elaboration: Explains the tooling through which the binding settlement is priced and traded.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "tas-and-minute-markers-price-the-settlement",
+      "name": "Trade at Settlement Prices the Settlement",
+      "path": "threads/Trade at Settlement Prices the Settlement.md",
+      "note_sha256": "7d5023279d9cdaa8d9c825cfe8a85f33143e2bee749ab9bffc909c7492fa064b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “How do traders actually transact at the settlement price that binds physical to paper?” with the scoped proposition: Because settlement prices determine every contract's final cash flow, exchanges provide Trade at Settlement and minute-marker contracts that let traders transact exactly at the assessment price."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The leaf decoder reconstructs a source-specific chain—premise: Settlement fixes the definitive cash flow → mechanism: TAS converts at the volume-weighted settlement → objection: TAS is risky in its final seconds—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “TAS liquidity versus live futures” anchor is bound to Foundation: Trade at Settlement, on TAS versus live liquidity and explains its evidentiary role: Live Brent futures show around 25 KB on each side, while TAS can reach 5,000 KB on each side, showing how TAS concentrates liquidity at the settlement price."
+        },
+        {
+          "dimension": "qualification",
+          "score": 1,
+          "rationale": "The note contains a real final-seconds TAS execution risk in its reasoning, but the rendered Limits and Counterpressure section merely broadens the tooling to minute markers rather than stating a boundary on the claim."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Understanding TAS is a prerequisite for reading events like negative WTI, where TAS mechanics, not supply and demand, drove the price."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Negative WTI Was a Trade-at-Settlement Mechanics Event (application: The negative-WTI case is a direct consequence of TAS mechanics.); Market Manipulation Is Policable at Settlement (elaboration: Manipulation often exploits the same settlement windows TAS serves.)"
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "trader-loss-follows-five-stages-that-forecast-flow",
+      "name": "Trader Loss Follows Five Stages That Forecast Flow",
+      "path": "threads/Trader Loss Follows Five Stages That Forecast Flow.md",
+      "note_sha256": "edf8f0156b5264ebfbced9c17b935332031f7c04d1382e75e9afb6abb8f4a42d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Why do positioned traders generate predictable flows when the market moves against them?” with the scoped proposition: Losing traders pass through denial, bargaining, anger, depression, and acceptance, so the five stages forecast the flow they will generate at each point."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—premise: Traders are human and biased → mechanism: Each stage produces a distinct flow → implication: Map positions to stages to forecast—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Denial phrases in the media” anchor is bound to Trading: Denial, on denial phrases in the media and explains its evidentiary role: Phrases like 'the oil market is broken' and 'disconnected from demand' are audible signs of collective denial the author quotes from The Wall Street Journal."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The stages are a heuristic for accelerating one's own loss processing, not an exact predictor applicable to every trader."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Behavioural modelling turns positioning data into a forecast of human-driven flow, which is the engine of the speculative bubbles the book analyses."
+        },
+        {
+          "dimension": "connections",
+          "score": 1,
+          "rationale": "The influencer and cross-market-bubble links extend the behavioural model, but the claimed application to Unequal Liquidity Pools is unsupported: that child is about contract capacity and linked differentials, not stages of trader loss."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "unequal-liquidity-pools-distort-linked-contracts",
+      "name": "Unequal Liquidity Pools Distort Linked Contracts",
+      "path": "threads/Unequal Liquidity Pools Distort Linked Contracts.md",
+      "note_sha256": "f50260cddda54a8053b3ea55fb539409a5caaff5fee70c84f1c8ede3364ab401",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “Why do differentials sometimes move to levels that violate physical economics?” with the scoped proposition: When linked contracts have unequal liquidity capacity, flows in the larger pool overwhelm flows in the smaller one, forcing differentials to levels that violate physical economics."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The supporting decoder reconstructs a source-specific chain—premise: Each contract has finite capacity → mechanism: Unequal capacity distorts differentials → evidence: The May 2022 GasNap rally—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “Relative open interest in gasoline differentials” anchor is bound to Trading: Liquidity Pools, on relative open interest in gasoline differentials and explains its evidentiary role: RBOB open interest exceeds EBOB, which exceeds naphtha, so gasoline buying power flowing through the arb forces the smaller GasNap differential to widen regardless of naphtha selling."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: The distortion persists only as long as the imbalance in the independent legs continues; once the larger leg's flow stops, the differential reverts."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Understanding liquidity pooling lets a trader anticipate when a differential will defy physical economics and position for either the distortion or its reversion."
+        },
+        {
+          "dimension": "connections",
+          "score": 0,
+          "rationale": "The canonical parent is Trader Loss Follows Five Stages That Forecast Flow, but the note’s mechanism is entirely contract-network capacity and GasNap flow imbalance; it neither uses nor explains the five-stage-loss parent edge."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "what-drives-derivatives-is-the-traders-in-them",
+      "name": "What Drives Derivatives Is the Traders in Them",
+      "path": "threads/What Drives Derivatives Is the Traders in Them.md",
+      "note_sha256": "c4bf153e7fdf800813e1dec3135b4ec53f93bac3df46c6f66064a107ffd485e8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "It answers “If derivatives dominate, what should the analyst actually study to predict prices?” with the scoped proposition: What drives oil-derivatives prices is the buyers and sellers in them, so a complete analysis must layer positioning, flows, behaviour, conditions, and technicals on top of physical supply and demand."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The major decoder reconstructs a source-specific chain—premise: Price discovery happens through trades → mechanism: Six analytical layers stack together → evidence: Supply and demand alone is incomplete—with each move advancing the claim rather than repeating its title."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The “The democratisation of physical data” anchor is bound to Trading: Oil Derivatives Market Analysis, on the democratisation of physical data and explains its evidentiary role: Ship tracking, aerial storage surveillance, and satellite imagery democratised physical data, eroding the IOCs' edge and forcing analysts to add financial layers to keep an edge."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The note states a material boundary or counterpressure: Physical markets still matter because they feed the settlement that partly fixes derivative prices, so the layers supplement rather than replace supply and demand."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "It makes the downstream interpretive or practical consequence explicit: Adopting the layered framework is the entry condition for the rest of the Trading chapter, which develops each layer in turn."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "The note explains why its linked decoders matter: Supply and Demand Models Alone Cannot Explain Derivatives (elaboration: Establishes the negative case for the legacy framework.); Open Interest and Entry Price Reveal Live Risk (elaboration: Supplies the first replacement analytical layer.); Each Participant Has a Characteristic Flow (elaboration: Decomposes flow into participant-level signatures.)"
+        }
+      ]
+    }
+  ]
+}

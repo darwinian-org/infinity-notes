@@ -1,0 +1,2916 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "range",
+  "generated_at": "2026-08-20T20:28:41.135Z",
+  "section_records_sha256": "607bc4e40d3e203112da5f0d2fd13e192db07a8ce048eb380ccc65469527756a",
+  "score_summary": {
+    "concepts": {
+      "total": 24,
+      "score2": 2,
+      "below2": 22
+    },
+    "threads": {
+      "total": 43,
+      "score2": 37,
+      "below2": 6
+    }
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "kind-learning-environment",
+      "path": "concepts/Kind Learning Environment.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The cognitive-entrenchment example is bound to unit-010/Chapter 2, but the bridge and new-tax-law evidence is in unit-009/Chapter 1; the note also leaves unit-012 as a generic placeholder.",
+      "suggested_repair": "Rebind the cognitive-entrenchment anchor to unit-009-v1-chapter-1.md and replace the unit-012 placeholder with an explanatory Chapter 4 case or remove unsupported unit-012 coverage."
+    },
+    {
+      "kind": "concept",
+      "id": "kind-learning-environment",
+      "path": "concepts/Kind Learning Environment.md",
+      "dimension": "boundaries",
+      "score": 2,
+      "concern": "The boundary says a kind environment does not reward flexibility and that apparent success reliably signals true skill, while the same note acknowledges unfamiliar edge cases inside chess, golf, and surgery.",
+      "suggested_repair": "Qualify the distinction to the repeating portion of the task: feedback certifies skill only while the governing structure remains stable."
+    },
+    {
+      "kind": "concept",
+      "id": "wicked-learning-environment",
+      "path": "concepts/Wicked Learning Environment.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The physician anchor is contradicted by the source: the note says a headache diagnosis in unit-010/Chapter 2, while unit-009/Chapter 1 describes a typhoid diagnostician whose unwashed hands transmitted typhoid; four other declared units are generic placeholders.",
+      "suggested_repair": "Correct the physician case and bind it to unit-009-v1-chapter-1.md, then replace each unit-012, unit-013, unit-019, and unit-021 placeholder with a source-specific case and evidentiary explanation."
+    },
+    {
+      "kind": "concept",
+      "id": "sampling-period",
+      "path": "concepts/Sampling Period.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The second central-concept example claims unit-009/Chapter 1 explains sampling as skill and self-knowledge, but that unit develops kind/wicked expertise and contains no sampling-period evidence.",
+      "suggested_repair": "Keep the Introduction athlete evidence and replace the unit-009 anchor with a verified sampling case from unit-011-v1-chapter-3.md, updating source_chapters and the public Chapter reference."
+    },
+    {
+      "kind": "concept",
+      "id": "delayed-specialization",
+      "path": "concepts/Delayed Specialization.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The claimed unit-009/Chapter 1 mechanism for breadth becoming later depth is not present in that unit, and the only conclusion coverage is a generic placeholder.",
+      "suggested_repair": "Rebind the later-depth mechanism to a verified developmental sequence such as the music evidence in unit-011-v1-chapter-3.md, and replace the unit-021 placeholder with the conclusion’s specific specialization qualification."
+    },
+    {
+      "kind": "concept",
+      "id": "deliberate-practice",
+      "path": "concepts/Deliberate Practice.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-010-v1-chapter-2.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-010-v1-chapter-2.md with a concrete source case, its operative feature, and an explanation of how it supports Deliberate Practice."
+    },
+    {
+      "kind": "concept",
+      "id": "transfer",
+      "path": "concepts/Transfer.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-008-v1-introduction.md, unit-010-v1-chapter-2.md, unit-013-v1-chapter-5.md, unit-015-v1-chapter-7.md, unit-017-v1-chapter-9.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-008-v1-introduction.md, unit-010-v1-chapter-2.md, unit-013-v1-chapter-5.md, unit-015-v1-chapter-7.md, unit-017-v1-chapter-9.md with a concrete source case, its operative feature, and an explanation of how it supports Transfer."
+    },
+    {
+      "kind": "concept",
+      "id": "far-transfer",
+      "path": "concepts/Far Transfer.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-012-v1-chapter-4.md, unit-013-v1-chapter-5.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-012-v1-chapter-4.md, unit-013-v1-chapter-5.md with a concrete source case, its operative feature, and an explanation of how it supports Far Transfer."
+    },
+    {
+      "kind": "concept",
+      "id": "relational-analogy",
+      "path": "concepts/Relational Analogy.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-016-v1-chapter-8.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-016-v1-chapter-8.md with a concrete source case, its operative feature, and an explanation of how it supports Relational Analogy."
+    },
+    {
+      "kind": "concept",
+      "id": "conceptual-tool",
+      "path": "concepts/Conceptual Tool.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-012-v1-chapter-4.md, unit-013-v1-chapter-5.md, unit-018-v1-chapter-10.md, unit-019-v1-chapter-11.md, unit-020-v1-chapter-12.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-012-v1-chapter-4.md, unit-013-v1-chapter-5.md, unit-018-v1-chapter-10.md, unit-019-v1-chapter-11.md, unit-020-v1-chapter-12.md with a concrete source case, its operative feature, and an explanation of how it supports Conceptual Tool."
+    },
+    {
+      "kind": "concept",
+      "id": "match-quality",
+      "path": "concepts/Match Quality.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-008-v1-introduction.md, unit-015-v1-chapter-7.md, unit-021-v1-conclusion.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-008-v1-introduction.md, unit-015-v1-chapter-7.md, unit-021-v1-conclusion.md with a concrete source case, its operative feature, and an explanation of how it supports Match Quality."
+    },
+    {
+      "kind": "concept",
+      "id": "explore-exploit-tradeoff",
+      "path": "concepts/Explore-Exploit Tradeoff.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-008-v1-introduction.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-008-v1-introduction.md with a concrete source case, its operative feature, and an explanation of how it supports Explore-Exploit Tradeoff."
+    },
+    {
+      "kind": "concept",
+      "id": "possible-selves",
+      "path": "concepts/Possible Selves.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-014-v1-chapter-6.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-014-v1-chapter-6.md with a concrete source case, its operative feature, and an explanation of how it supports Possible Selves."
+    },
+    {
+      "kind": "concept",
+      "id": "career-experiment",
+      "path": "concepts/Career Experiment.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-014-v1-chapter-6.md, unit-021-v1-conclusion.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-014-v1-chapter-6.md, unit-021-v1-conclusion.md with a concrete source case, its operative feature, and an explanation of how it supports Career Experiment."
+    },
+    {
+      "kind": "concept",
+      "id": "outside-in-problem-solving",
+      "path": "concepts/Outside-In Problem Solving.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-015-v1-chapter-7.md, unit-017-v1-chapter-9.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-015-v1-chapter-7.md, unit-017-v1-chapter-9.md with a concrete source case, its operative feature, and an explanation of how it supports Outside-In Problem Solving."
+    },
+    {
+      "kind": "concept",
+      "id": "withered-technology",
+      "path": "concepts/Withered Technology.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-016-v1-chapter-8.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-016-v1-chapter-8.md with a concrete source case, its operative feature, and an explanation of how it supports Withered Technology."
+    },
+    {
+      "kind": "concept",
+      "id": "withered-technology",
+      "path": "concepts/Withered Technology.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundary names only “its nearest contrast” and repeats a generic statement, so it never distinguishes withered technology from frontier invention or from outside-in problem solving.",
+      "suggested_repair": "Add positive and negative distinctions against frontier technology and Outside-In Problem Solving: mature components are the resource, while outside-in reasoning is the importing act."
+    },
+    {
+      "kind": "concept",
+      "id": "integrative-forecasting",
+      "path": "concepts/Integrative Forecasting.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundary is a literal “its nearest contrast” placeholder and does not distinguish integration from averaging forecasts or indiscriminate eclecticism.",
+      "suggested_repair": "Contrast Integrative Forecasting with simple averaging and single-model forecasting, explaining that it evaluates and updates partial models rather than merely collecting views."
+    },
+    {
+      "kind": "concept",
+      "id": "productive-dissent",
+      "path": "concepts/Productive Dissent.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-010-v1-chapter-2.md, unit-018-v1-chapter-10.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-010-v1-chapter-2.md, unit-018-v1-chapter-10.md with a concrete source case, its operative feature, and an explanation of how it supports Productive Dissent."
+    },
+    {
+      "kind": "concept",
+      "id": "productive-dissent",
+      "path": "concepts/Productive Dissent.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundary is a literal generic placeholder, leaving productive dissent indistinguishable from unstructured conflict or refusal to execute a decision.",
+      "suggested_repair": "Distinguish pre-decision, evidence-directed dissent from interpersonal conflict and post-decision insubordination, using the Carter Racing and hunches-held-lightly cases."
+    },
+    {
+      "kind": "concept",
+      "id": "boundary-spanning",
+      "path": "concepts/Boundary Spanning.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-016-v1-chapter-8.md, unit-018-v1-chapter-10.md, unit-019-v1-chapter-11.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-016-v1-chapter-8.md, unit-018-v1-chapter-10.md, unit-019-v1-chapter-11.md with a concrete source case, its operative feature, and an explanation of how it supports Boundary Spanning."
+    },
+    {
+      "kind": "concept",
+      "id": "base-rate-reasoning",
+      "path": "concepts/Base-Rate Reasoning.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-019-v1-chapter-11.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-019-v1-chapter-11.md with a concrete source case, its operative feature, and an explanation of how it supports Base-Rate Reasoning."
+    },
+    {
+      "kind": "concept",
+      "id": "interdisciplinary-education",
+      "path": "concepts/Interdisciplinary Education.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-012-v1-chapter-4.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-012-v1-chapter-4.md with a concrete source case, its operative feature, and an explanation of how it supports Interdisciplinary Education."
+    },
+    {
+      "kind": "concept",
+      "id": "interdisciplinary-education",
+      "path": "concepts/Interdisciplinary Education.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundary is a literal generic placeholder and does not distinguish a shared inquiry-method curriculum from a multidisciplinary roster or list of electives.",
+      "suggested_repair": "Add a boundary against multidisciplinary exposure: the R3 model integrates logic, evidence, statistics, and history as shared methods rather than merely colocating subjects."
+    },
+    {
+      "kind": "concept",
+      "id": "exploratory-slack",
+      "path": "concepts/Exploratory Slack.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-017-v1-chapter-9.md, unit-021-v1-conclusion.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholders for unit-017-v1-chapter-9.md, unit-021-v1-conclusion.md with a concrete source case, its operative feature, and an explanation of how it supports Exploratory Slack."
+    },
+    {
+      "kind": "concept",
+      "id": "high-variance-experimentation",
+      "path": "concepts/High-Variance Experimentation.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "Declared recurrence is not decoded for unit-020-v1-chapter-12.md; each renders only the generic “grounded in the source material” placeholder.",
+      "suggested_repair": "Replace the placeholder for unit-020-v1-chapter-12.md with a concrete source case, its operative feature, and an explanation of how it supports High-Variance Experimentation."
+    },
+    {
+      "kind": "concept",
+      "id": "high-variance-experimentation",
+      "path": "concepts/High-Variance Experimentation.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundary is a literal generic placeholder and never separates high-variance experimentation from careless randomness or from the slack that funds it.",
+      "suggested_repair": "Distinguish the feedback-bearing portfolio of probes from reckless trial-and-error, and distinguish its return distribution from Exploratory Slack as the protected capacity."
+    },
+    {
+      "kind": "thread",
+      "id": "R00",
+      "path": "threads/Range Is an Adaptive Response to Uncertain Environments.md",
+      "dimension": "reasoning",
+      "score": 2,
+      "concern": "The root meets the four-move floor, but every move and both anchors come from the Introduction; learning, analogy, careers, innovation, teams, and institutions appear chiefly as one-line connection roles.",
+      "suggested_repair": "Add a compact source-specific synthesis move or anchor spanning later units so the root itself reconstructs the whole-book mechanism, while retaining the current kind-domain counterpressure."
+    },
+    {
+      "kind": "thread",
+      "id": "R12",
+      "path": "threads/Reliable Routines Can Become Traps When Rules Change.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves infer changed-rule routine failure from Luria’s grouping and cotton/white-bear tasks, but those tasks test context-bound abstraction rather than an expert routine encountering altered rules.",
+      "suggested_repair": "Rebuild the moves around a stable routine encountering changed conditions, using bridge experts under altered play and accountants applying a replacement tax law."
+    },
+    {
+      "kind": "thread",
+      "id": "R12",
+      "path": "threads/Reliable Routines Can Become Traps When Rules Change.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Rakmat’s tool grouping is correctly located in unit-010, but it is assigned to the wrong decoder claim; the source’s direct changed-rule cases are firefighters, chess, bridge, and accountants in unit-009.",
+      "suggested_repair": "Replace the Rakmat anchor with the bridge/accountant cognitive-entrenchment evidence in unit-009-v1-chapter-1.md and update source_chapters and public references."
+    },
+    {
+      "kind": "thread",
+      "id": "R13",
+      "path": "threads/Performance Feedback Can Teach the Wrong Causal Lesson.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The moves state a noisy-feedback causal mechanism, but the Flynn-effect case concerns generational abstraction and competing scholarly explanations, not performance feedback teaching a practitioner the wrong causal lesson.",
+      "suggested_repair": "Use the typhoid case to show the causal chain: repeated correct diagnoses, unnoticed transmission by the physician, and success reinforcing the harmful method."
+    },
+    {
+      "kind": "thread",
+      "id": "R13",
+      "path": "threads/Performance Feedback Can Teach the Wrong Causal Lesson.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Flynn-effect evidence is assigned to the wrong decoder; unit-009’s typhoid diagnostician is the book’s direct case of repeated successful feedback reinforcing the wrong causal lesson.",
+      "suggested_repair": "Replace the Flynn anchor with the typhoid diagnostician in unit-009-v1-chapter-1.md, binding the exact source unit and explaining why the feedback was falsely confirming."
+    },
+    {
+      "kind": "thread",
+      "id": "R15",
+      "path": "threads/Later Intensity Can Exploit a Broader Foundation.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The moves assert breadth followed by more purposeful intensive practice, but the cited Chapter 1 unit supplies no athlete sampling-to-intensification sequence, leaving the mechanism weakly anchored.",
+      "suggested_repair": "Add a source-backed sequence that shows broad sampling, later narrowing, and increased practice volume rather than asserting that sequence abstractly."
+    },
+    {
+      "kind": "thread",
+      "id": "R15",
+      "path": "threads/Later Intensity Can Exploit a Broader Foundation.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The note binds “developmental sequences in athletes” and “breadth becoming a platform” to unit-009/Chapter 1, but that unit contains no sampling or later-specialization evidence.",
+      "suggested_repair": "Rebind the decoder to the music sampling evidence in unit-011-v1-chapter-3.md (or another verified unit) and update source_chapters and Source References."
+    },
+    {
+      "kind": "thread",
+      "id": "R23",
+      "path": "threads/Far Transfer Depends on Abstract Schemas Rather Than More Examples.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The figlie del coro case is source-specific but demonstrates breadth across instruments inside music; the note asserts far transfer to a markedly different domain without a cross-domain anchor.",
+      "suggested_repair": "Replace or supplement the figlie case with a case that crosses genuinely different surface domains, then explain the abstract schema that survives the transfer."
+    },
+    {
+      "kind": "thread",
+      "id": "R30",
+      "path": "threads/Neglected Knowledge Can Become an Innovation Resource.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Tu Youyou, sweet-wormwood, 240,000-compound, and 146-million-case evidence occurs in unit-020/Chapter 12, not the declared unit-017/Chapter 9.",
+      "suggested_repair": "Either rebind the Tu Youyou anchor to unit-020-v1-chapter-12.md and cite Chapter 12, or replace it with a verified unit-017/Chapter 9 neglected-knowledge case."
+    },
+    {
+      "kind": "thread",
+      "id": "R38",
+      "path": "threads/Education Should Teach How to Reason Before Narrow Facts Crowd It Out.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "Flynn’s GPA/critical-thinking study occurs in unit-010/Chapter 2, not unit-020/Chapter 12; unit-020 only invokes Flynn generally while developing Casadevall’s professional-education argument.",
+      "suggested_repair": "Use Casadevall’s R3 curriculum and his argument for deemphasizing forgettable detail from unit-020-v1-chapter-12.md, or rebind the Flynn study to unit-010/Chapter 2."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "kind-learning-environment",
+      "name": "Kind Learning Environment",
+      "path": "concepts/Kind Learning Environment.md",
+      "note_sha256": "f0cad3f6eee3a422bf0e1bb9d3e402dbd5144c81b0018a2761c93fb382edf81d",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A Kind Learning Environment is a domain in which the rules are stable, patterns repeat, and feedback on each action is immediate and accurate, so that the same response reliably produces the same result and experience compresses directly into skill."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "In a kind environment, deliberate practice works as advertised: because feedback is unambiguous and the next situation resembles the last, repeating a correct procedure and discarding failing ones builds reliable intuition. The environment rewards pattern matching and routine, so specialists who drill one task can become faster and more accurate than those who range widely — so long as the task keeps its structure."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The cognitive-entrenchment example is bound to unit-010/Chapter 2, but the bridge and new-tax-law evidence is in unit-009/Chapter 1; the note also leaves unit-012 as a generic placeholder."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Kind Learning Environment from Wicked Learning Environment and Deliberate Practice with positive and negative differences: A Kind Learning Environment supplies stable rules and rapid, accurate feedback that make experience directly instructive. Unlike a Wicked Learning Environment, it does not reward flexibility, conceptual reasoning, or suspicion of one's own feedback; apparent success reliably signals true skill. Reservation: its absolute wording about flexibility and success is stronger than the note’s own edge-case qualification."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Kind Learning Environment defines the favorable boundary condition in Specialization Works Best When the Environment Repeats and the practice claim of Deliberate Practice Is Conditional Rather Than Universal, and supplies the contrast that the root thread Range Is an Adaptive Response to Uncertain Environments needs to scope its own claim."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "wicked-learning-environment",
+      "name": "Wicked Learning Environment",
+      "path": "concepts/Wicked Learning Environment.md",
+      "note_sha256": "4268ec56d86815fa9a5ce7b1d300d977f641fb33b08189c475f8a29298f00df4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A Wicked Learning Environment is a domain in which the rules are incomplete or hidden, feedback is delayed or deceptive, and the same problem rarely recurs in identical form, so that a successful past action may be luck rather than a transferable rule."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "In a wicked environment, experience alone cannot certify skill because outcomes are compatible with several explanations and the next case may obey different variables than the last. The environment therefore rewards conceptual reasoning, explicit comparison, and the humility to test whether yesterday's rule still applies, and it penalizes the routine expert who carries a valid procedure into the wrong conditions."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The physician anchor is contradicted by the source: the note says a headache diagnosis in unit-010/Chapter 2, while unit-009/Chapter 1 describes a typhoid diagnostician whose unwashed hands transmitted typhoid; four other declared units are generic placeholders."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Wicked Learning Environment from Kind Learning Environment and Conceptual Tool with positive and negative differences: A Wicked Learning Environment demands that feedback be evaluated and that competing causal accounts be compared. Unlike a Kind Learning Environment, apparent success can reinforce an incorrect rule, so experience does not automatically become expertise."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Wicked Learning Environment defines the adverse condition in Wicked Environments Punish Familiarity Mistaken for Understanding and the failure mode of Reliable Routines Can Become Traps When Rules Change, and is the reason Confidence and Credentials Do Not Guarantee Prediction and Performance Feedback Can Teach the Wrong Causal Lesson are taken seriously."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "sampling-period",
+      "name": "Sampling Period",
+      "path": "concepts/Sampling Period.md",
+      "note_sha256": "f7d70e2b875d001c0f3399ed0a9db886b792c7257a38414bcdda0ac60edd0d05",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A Sampling Period is a developmental phase in which a learner deliberately tries a range of activities, often in unstructured or lightly structured settings, in order to accumulate transferable capabilities and discover which demands, interests, and contexts fit before committing to a single focus."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The sampling period makes breadth a purposeful search rather than aimless delay: each activity supplies both a physical or cognitive capability and evidence about the learner's own aptitudes and preferences, so that later specialization rests on better information than a narrowly trained beginner could possess. It postpones a costly commitment without forgoing the eventual depth that gives expertise its force."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The second central-concept example claims unit-009/Chapter 1 explains sampling as skill and self-knowledge, but that unit develops kind/wicked expertise and contains no sampling-period evidence."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Sampling Period from Delayed Specialization and Match Quality with positive and negative differences: A Sampling Period names the exploratory phase that gathers skills and self-knowledge. Unlike Delayed Specialization, it is not the later timing of commitment but the breadth that precedes and informs it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Sampling Period operationalizes the developmental path in Sampling Builds the Information Needed for Better Specialization and the self-knowledge claim of Sampling Produces Both Skills and Self-Knowledge, and supplies the exploratory phase that Later Intensity Can Exploit a Broader Foundation then turns into depth."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "delayed-specialization",
+      "name": "Delayed Specialization",
+      "path": "concepts/Delayed Specialization.md",
+      "note_sha256": "145d40f3a1861c88bc382348b68e89043fa61544d048a7b88325907dd58ba00e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Delayed Specialization is the practice of concentrating technical, focused practice in a single domain later in development, after a sampling period has supplied transferable capabilities and clearer evidence of fit, rather than committing narrowly and early."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Delayed specialization connects breadth to eventual depth: once a direction is chosen, concentrated practice can build on the coordination, concepts, and motivation developed through earlier variety, so the learner catches up to and can overtake early specializers who began with less information about where their effort belongs. It treats the timing of commitment as a decision informed by evidence rather than a virtue in itse…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The claimed unit-009/Chapter 1 mechanism for breadth becoming later depth is not present in that unit, and the only conclusion coverage is a generic placeholder."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Delayed Specialization from Sampling Period and Deliberate Practice with positive and negative differences: Delayed Specialization is the later transition toward focused development. Unlike the Sampling Period that precedes it, it is the intensifying of practice, not the gathering of breadth and self-knowledge."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Delayed Specialization is the long-run outcome of Sampling Builds the Information Needed for Better Specialization and the developmental sequence generalized by Specialization Is a Timing Decision, Not an Identity Test, and it answers Later Intensity Can Exploit a Broader Foundation."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "deliberate-practice",
+      "name": "Deliberate Practice",
+      "path": "concepts/Deliberate Practice.md",
+      "note_sha256": "4250d56bf396b5753eb2f47e9cb92fec38b01c9092d51071575d157e505ad768",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Deliberate Practice is highly structured, individually supervised practice on repeatable tasks, with explicit instruction on the best method and immediate informative feedback on performance, intended to improve a defined skill."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Deliberate practice compresses experience into skill by making feedback frequent and unambiguous, so that errors are corrected before they consolidate — but its mechanism only works when the task structure makes the feedback trustworthy. The book treats it as genuinely valuable while insisting that its evidence belongs to stable, kind environments and cannot be generalized to changing or ill-defined tasks."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains The ten-thousand-hours claim and its boundary, but declared coverage for unit-010-v1-chapter-2.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Deliberate Practice from Kind Learning Environment and Desirable Difficulties with positive and negative differences: Deliberate practice is the training method whose feedback is reliable. Unlike the environment itself, it is a practice regimen, not the task conditions that make that regimen informative."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Deliberate Practice is qualified by Deliberate Practice Is Conditional Rather Than Universal and bounded by Specialization Works Best When the Environment Repeats, and its early-advantage reading is limited by A Head Start Can Measure Closed Skill Rather Than Lasting Advantage."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "transfer",
+      "name": "Transfer",
+      "path": "concepts/Transfer.md",
+      "note_sha256": "3a21649c10a6087073e9f31c7fe4a51224e53d01afffad2bb0bdafa1cfa7b20b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Transfer is the application of learning acquired in one task, context, or domain to a different task, context, or domain, requiring the learner to adapt rather than merely reproduce what was originally practiced."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Transfer is the practical payoff of the book's broad learning: when knowledge has been abstracted into relations rather than stored as surface details, it can travel to settings the learner has never seen. The book treats transfer as the criterion by which learning should be judged, because the world's wickedness makes the original setting unreliable as a guide to future demands."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Breadth of training predicts breadth of transfer; Transfer as the criterion for learning, but declared coverage for unit-008-v1-introduction.md, unit-010-v1-chapter-2.md, unit-013-v1-chapter-5.md, unit-015-v1-chapter-7.md, unit-017-v1-chapter-9.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Transfer from Far Transfer with positive and negative differences: Transfer names the general capacity to apply learning across tasks. Far transfer is the demanding case in which the new setting differs greatly from the old; near transfer, the easier case, is only one kind of transfer."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Transfer is the outcome that Slow Learning Creates Knowledge That Can Travel produces and that Far Transfer Depends on Abstract Schemas Rather Than More Examples sharpens, and it is the payoff the root thread Range Is an Adaptive Response to Uncertain Environments promises."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "far-transfer",
+      "name": "Far Transfer",
+      "path": "concepts/Far Transfer.md",
+      "note_sha256": "128030e5f5eabc31f643c7b7fd45b4f590a77bb0d0c62ec5560dee1a07a49a91",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Far Transfer is the application of a learned structure to a setting that differs markedly in surface features from the one in which it was acquired, depending on the learner having abstracted the underlying relations rather than memorized surface cues."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Far transfer raises the bar for learning: because the new setting shares no helpful surface cues with the old, the learner must represent the organization of the problem independently of the particular context in which it was learned. The book treats far transfer as the cognitive payoff of breadth, since it is precisely what narrow training cannot supply."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Abstract models reduce reliance on a single example, but declared coverage for unit-012-v1-chapter-4.md, unit-013-v1-chapter-5.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Far Transfer from Transfer and Relational Analogy with positive and negative differences: Far transfer is the demanding case in which the new domain shares only deep structure with the old. Unlike near transfer, it cannot lean on surface similarity and so depends on a schema rather than a familiar example."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Far Transfer states the cognitive payoff of Analogies Become Powerful When They Preserve Relations and is the high bar that Multiple Analogies Reveal Deep Structure and Far Transfer Depends on Abstract Schemas Rather Than More Examples are built to meet."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "desirable-difficulties",
+      "name": "Desirable Difficulties",
+      "path": "concepts/Desirable Difficulties.md",
+      "note_sha256": "c814ca5cb8dc774f948fee0a3f14af2d531188f12695d5ff941bf7f182b66ff7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Desirable Difficulties are learning conditions — such as testing, spacing, and interleaving — that make practice slower, more frustrating, and less fluent in the short run while strengthening later retrieval, discrimination, and transfer."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "A desirable difficulty works by removing the cues that let a learner rely on immediate context, forcing reconstruction and discrimination that build durable, flexible knowledge. The difficulty is desirable only when it targets the knowledge to be learned; its signature is that current performance falls while later retention and transfer rise, which is why it punishes anyone who judges learning by in-session fluency."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounding uses The eighth-grade math class that subverted difficulty (Chapter 4, on desirable difficulties in the classroom) and explains how each case instantiates Desirable Difficulties."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Desirable Difficulties from Deliberate Practice with positive and negative differences: Desirable Difficulties deliberately vary conditions to weaken cues and strengthen transfer. Unlike Deliberate Practice, they sacrifice current performance for later benefit rather than optimizing a single performance."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Desirable Difficulties supply the mechanisms behind Retrieval and Spacing Build Durable Knowledge and Interleaving Teaches Strategy Selection, and explain why Immediate Fluency Is a Misleading Measure of Learning holds."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "interleaving",
+      "name": "Interleaving",
+      "path": "concepts/Interleaving.md",
+      "note_sha256": "9b070e2b32fce4a55089434734087103c121a066fcb3cbb9463f88f676c1bfe7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Interleaving is the practice of mixing related problem types or skills within a single session, so that the learner can no longer apply the procedure announced by a block of exercises and must instead diagnose which method fits each new problem."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Interleaving turns practice into a selection problem: because the next task no longer signals its own solution, the learner compares features and learns to detect which strategy applies. Its immediate cost is confusion and lower in-session accuracy; its durable benefit is the discrimination that makes transfer possible, since the learner has practiced choosing a method rather than executing one already chosen."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounding uses Varied or mixed practice versus blocked practice (Chapter 4, on interleaving versus blocked practice) and explains how each case instantiates Interleaving."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Interleaving from Desirable Difficulties with positive and negative differences: Interleaving is the specific difficulty that trains discrimination among methods. Desirable Difficulties are the broader class; interleaving is one member, alongside spacing and testing."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Interleaving provides the discrimination mechanism named by Interleaving Teaches Strategy Selection and is one of the methods behind Slow Learning Creates Knowledge That Can Travel."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "relational-analogy",
+      "name": "Relational Analogy",
+      "path": "concepts/Relational Analogy.md",
+      "note_sha256": "a4f356242b61f6e4b3145e457d027ff1cb344ae85ad5797124143c28226cdc7b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A Relational Analogy is an analogy that holds because two situations share a pattern of relationships rather than a surface resemblance, so that a structure discovered in one can be carried to the other even when the two look nothing alike."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Relational analogy is the reasoning process that turns breadth into creative reach: by comparing multiple cases and stripping away their accidental features, a learner abstracts the relation that organizes them and can retrieve it for a problem that looks new. The book treats it as the cognitive bridge that makes far transfer possible and that surface analogy, the first familiar story, cannot supply."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Kepler's fusillade of analogies; Duncker's radiation problem, but declared coverage for unit-016-v1-chapter-8.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Relational Analogy from Far Transfer with positive and negative differences: Relational analogy is the reasoning process that produces transfer. Far transfer is the outcome; the analogy is the act of mapping the relations that makes the outcome possible."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Relational Analogy is the reasoning process that Analogies Become Powerful When They Preserve Relations describes, the failure mode that Surface Similarity Encourages the Wrong Analogy corrects, and the method that Multiple Analogies Reveal Deep Structure operationalizes."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "conceptual-tool",
+      "name": "Conceptual Tool",
+      "path": "concepts/Conceptual Tool.md",
+      "note_sha256": "6cd798447d645906cd7ee8d98ce2b4178b97b724f88af2f1fb4c2b03b87223c4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A Conceptual Tool is a portable reasoning scheme — a way to investigate, decompose, compare, or check — that can be carried across domains and used to organize facts and evaluate claims the learner has not yet encountered."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "A conceptual tool outlives the details of any course or case: rather than storing a fact, it guides how to interrogate information not yet known, which is why the book prefers it as the product of education. Tools such as base-rate reasoning, comparison across cases, and counterfactual questioning let a specialist test experience rather than merely accumulate it."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Tools that organize experience in wicked environments; Breadth of training as the source of transferable tools, but declared coverage for unit-012-v1-chapter-4.md, unit-013-v1-chapter-5.md, unit-018-v1-chapter-10.md, unit-019-v1-chapter-11.md, unit-020-v1-chapter-12.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Conceptual Tool from Interdisciplinary Education with positive and negative differences: The Conceptual Tool is the portable reasoning scheme itself. Interdisciplinary education is the curricular structure that teaches such tools; the tool is what the curriculum is meant to produce."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Conceptual Tool is what Education Should Teach How to Reason Before Narrow Facts Crowd It Out prescribes and what Base Rates Protect Reasoning From Intuitive Error exemplifies, and it is the educational product Institutions Must Teach Reasoning and Protect Exploration is built to produce."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "match-quality",
+      "name": "Match Quality",
+      "path": "concepts/Match Quality.md",
+      "note_sha256": "867053fe3f8893090d91fbfaf591b627c8f16c6c167bc16c1d40c739faff841f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Match Quality, a term economists use, is the degree of fit between the work someone does and who they are — their abilities, interests, and proclivities — measured against the actual demands and opportunities of the role."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Match quality reframes career decisions: rather than asking only whether a person is persistent enough to continue, it asks whether the goal still fits, and it shows that exploratory careers can overtake early advantages precisely by locating a better long-run match. It turns the timing of commitment into an evidence problem, since fit is discovered through trying rather than declared in advance."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Van Gogh's search for fit; The Scottish late specializers who won on fit, but declared coverage for unit-008-v1-introduction.md, unit-015-v1-chapter-7.md, unit-021-v1-conclusion.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Match Quality from Explore-Exploit Tradeoff with positive and negative differences: Match quality is the output — the fit — that exploration tries to discover. The explore-exploit tradeoff is the decision logic that governs the search for fit; match quality is what the search aims to maximize."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Match Quality is the quantity that Career Design Should Improve Match Quality Before It Demands Persistence places ahead of grit, the evidence that Exploration Can Rationally Sacrifice Speed for Better Fit is worth its cost, and the test that Persistence Is Valuable Only When the Goal Still Fits applies."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "explore-exploit-tradeoff",
+      "name": "Explore-Exploit Tradeoff",
+      "path": "concepts/Explore-Exploit Tradeoff.md",
+      "note_sha256": "ac39eb4f5afa44752bf81559324dc613d9e113c2ac68f3213490f1b65035882b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "The Explore-Exploit Tradeoff is the decision problem of allocating effort between exploitation — using an option already known to be good — and exploration — trying alternatives that sacrifice immediate return but may reveal a better option and information about the landscape of choices."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "The tradeoff gives career experimentation and sampling a formal decision logic: exploration purchases information about options, while exploitation uses information already available, and premature exploitation can lock a person into a low-match option. The book uses it to show why early exploration, even at the cost of a head start, can be the rational strategy when uncertainty about fit remains high."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains The multi-armed bandit of career choice; Exploration as the response to uncertainty, but declared coverage for unit-008-v1-introduction.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Explore-Exploit Tradeoff from Match Quality with positive and negative differences: The Explore-Exploit Tradeoff is the decision logic that governs the search for fit. Match quality is the fit the search reveals; the tradeoff is the rule for when to keep searching and when to commit."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Explore-Exploit Tradeoff is the decision logic of Exploration Can Rationally Sacrifice Speed for Better Fit, the framework that Specialization Is a Timing Decision, Not an Identity Test generalizes, and the structure that Career Design Should Improve Match Quality Before It Demands Persistence applies."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "possible-selves",
+      "name": "Possible Selves",
+      "path": "concepts/Possible Selves.md",
+      "note_sha256": "1dc7fbc9f6b95d719ee8173f64fcbfa6ed3b50a879a57a1f78c4fa32724f1dd8",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Possible Selves are provisional future identities — images of the person one might become — that can be tested through temporary roles, projects, and relationships rather than declared once and pursued rigidly."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Possible selves make career design iterative: instead of waiting for a single definitive answer, a person tries on a provisional identity through bounded experiments and uses the feedback to revise it. The concept turns uncertainty about the future into something to investigate through action, and it explains why nonlinear careers can be rational rather than evidence of drift."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Frances Hesselbein's flirtation with future selves, but declared coverage for unit-014-v1-chapter-6.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Possible Selves from Career Experiment with positive and negative differences: The possible self is the provisional identity being tested. The career experiment is the bounded trial that tests it; the self is the hypothesis, the experiment is the method."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Possible Selves operationalize the iterative career design of Short-Term Plans Make Identity Testable and give Career Design Should Improve Match Quality Before It Demands Persistence its unit of analysis."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "career-experiment",
+      "name": "Career Experiment",
+      "path": "concepts/Career Experiment.md",
+      "note_sha256": "3a0e294c442ab44bd7a30015833703596bd0764e4dd8c23cd0ac514ad87086e7",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "A Career Experiment is a bounded trial of work, training, project, or community, chosen to update a meaningful hypothesis about a future role and to gather information about direction and fit that introspection alone cannot supply."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "A career experiment converts uncertainty into evidence: a temporary role supplies feedback about what a future identity actually entails and whether it fits, so that commitment is based on tested information rather than an early declaration. The book treats short planning horizons and lateral moves as experiments rather than drift when they are chosen to update a hypothesis."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Hesselbein's repeated six-week commitments, but declared coverage for unit-014-v1-chapter-6.md, unit-021-v1-conclusion.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Career Experiment from Possible Selves with positive and negative differences: The career experiment is the bounded trial that tests a hypothesis. The possible self is the provisional identity the experiment tests; the experiment is the method, not the identity."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Career Experiment operationalizes the adaptive career design of Short-Term Plans Make Identity Testable and is the method that Specialization Should Follow Evidence Rather Than Fear of Being Behind recommends."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "outside-in-problem-solving",
+      "name": "Outside-In Problem Solving",
+      "path": "concepts/Outside-In Problem Solving.md",
+      "note_sha256": "c89f015922fbb6923706b15723f0005a8934d972f87eacc86b2ae74068d88eef",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Outside-In Problem Solving is the solving of a specialized problem by importing knowledge, representations, or methods from a remote domain, where the outsider's distance from the field's local search lets a new representation of the problem unlock a solution insiders could not reach."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Outside-in problem solving works because specialists tend toward local search — methods that worked before — while an outsider can perceive a structural resemblance to a distant experience and reframe the problem in a way that opens a new route. It is not generic diversity that helps but a concrete knowledge distance that changes the problem's representation, and it requires the outsider's idea to be validated by the target d…"
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains InnoCentive's outside solvers; Distance as the predictor of a solution, but declared coverage for unit-015-v1-chapter-7.md, unit-017-v1-chapter-9.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Outside-In Problem Solving from Withered Technology with positive and negative differences: Outside-In Problem Solving is the human and methodological source of new combinations. Withered technology is the material resource often imported; outside-in reasoning is the act of importing it into a new problem."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Outside-In Problem Solving is the human mechanism behind Innovation Often Arrives Through Recombination Across Boundaries and the practice that Outsiders Can Escape a Field's Local Search and Problem Framing Determines Whether Diverse Knowledge Can Enter explain."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "withered-technology",
+      "name": "Withered Technology",
+      "path": "concepts/Withered Technology.md",
+      "note_sha256": "4ebed0d1faa1e5cc3b9e4cf949337726bde51ad84aa6d143002057e174376d17",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Withered Technology, in Gunpei Yokoi's phrase, is technology that has become old enough to be extremely well understood and cheaply available, so that it can be repurposed in a novel context without requiring a specialist's knowledge or frontier invention."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Withered technology lowers the cost of originality: because its components are inexpensive, reliable, and familiar, a creator can focus effort on a novel arrangement or use rather than on inventing a new component. The book treats it as evidence that innovation can come from broad recombination across time rather than only from frontier invention."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Gunpei Yokoi's lateral thinking with withered technology, but declared coverage for unit-016-v1-chapter-8.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The boundary names only “its nearest contrast” and repeats a generic statement, so it never distinguishes withered technology from frontier invention or from outside-in problem solving."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Withered Technology is the material example behind Withered Technology Can Lower the Cost of Originality and one source of the recombination that Innovation Often Arrives Through Recombination Across Boundaries and Neglected Knowledge Can Become an Innovation Resource describe."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "integrative-forecasting",
+      "name": "Integrative Forecasting",
+      "path": "concepts/Integrative Forecasting.md",
+      "note_sha256": "36372128dbe47276c4bcf9088179d3b20dc5ef9497faff284e0db9d0372c59af",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Integrative Forecasting is the practice of predicting uncertain outcomes by combining multiple partial models, updating probabilities as evidence arrives, and holding contradiction and ambiguity long enough to construct a less brittle account rather than forcing events through one complete theory."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Integrative forecasting treats contradiction as information to be reconciled rather than eliminated: the integrator separates what each model explains, updates probabilities, and resists the false certainty of a single lens. The book shows that this stance improves prediction in wicked systems and that, done in teams with the right norms, it lets diverse forecasters outperform both narrow experts and large crowds."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "Grounding uses Tetlock's foxes who held contradictions together (Chapter 10, on foxes, hedgehogs, and integration); Superteams that integrated independent forecasts (Chapter 10, on superteams that beat the crowd) and explains how each case instantiates Integrative Forecasting."
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The boundary is a literal “its nearest contrast” placeholder and does not distinguish integration from averaging forecasts or indiscriminate eclecticism."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Integrative Forecasting is the cognitive alternative named by Integrators Forecast Better by Holding Contradictions Together and the individual practice that Broad Teams Improve When Members Learn From One Another scales into a team process, and it answers Confidence and Credentials Do Not Guarantee Prediction."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "productive-dissent",
+      "name": "Productive Dissent",
+      "path": "concepts/Productive Dissent.md",
+      "note_sha256": "839d8a03c2c657f1ad7df9a3fec6c078b704c1ded9d770c1c8b31b7d1b115abf",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Productive Dissent is structured disagreement, organized before a decision is made, that surfaces hidden assumptions, missing evidence, and alternative interpretations so that a choice can be improved rather than merely ratified."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Productive dissent works by making the pre-decision phase adversarial: by inviting doubt across hierarchy and asking for missing comparisons, it exposes what a familiar process would conceal. It is most valuable before commitment, since once execution begins coordinated authority still matters; the book pairs it with norms that keep disagreement aimed at analysis rather than paralysis."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Carter Racing and the missing comparison set; Hotshots who dropped or refused to drop their tools, but declared coverage for unit-010-v1-chapter-2.md, unit-018-v1-chapter-10.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The boundary is a literal generic placeholder, leaving productive dissent indistinguishable from unstructured conflict or refusal to execute a decision."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Productive Dissent is the team practice that Teams Under Uncertainty Need Integration and Dissent requires, the evidence discipline behind Missing Comparison Data Can Reverse a Decision, and the substance that Healthy Organizations Separate Communication From Command institutionalizes."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "boundary-spanning",
+      "name": "Boundary Spanning",
+      "path": "concepts/Boundary Spanning.md",
+      "note_sha256": "9607e7f449eb53830cd6e9cdce1da8e18d7da219d7b9ad111e83c80a18441e55",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Boundary Spanning is the repeated movement of ideas, people, and information across team, organizational, and disciplinary divisions, creating the active links between otherwise isolated expertise on which creative teams and institutions depend."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Boundary spanning turns a collection of specialists into a creative system: by crossing boundaries, members import conventions from one area into another, generating combinations that are initially unusual but can acquire long-run value. The book treats it as the network condition that connects individual range to institutional innovation, distinct from merely assembling a multidisciplinary roster."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Porous networks and Broadway's hit seasons, but declared coverage for unit-016-v1-chapter-8.md, unit-018-v1-chapter-10.md, unit-019-v1-chapter-11.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Boundary Spanning from Outside-In Problem Solving with positive and negative differences: Boundary Spanning is the network condition that makes outside-in exchange repeatable. Outside-in problem solving is a single act of importing distant knowledge; boundary spanning is the persistent structure that lets such acts recur."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Boundary Spanning extends education into the network design of Porous Networks Create the Interfaces Where Ideas Combine and is the network condition that Broad Teams Improve When Members Learn From One Another and Innovation Often Arrives Through Recombination Across Boundaries require."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "base-rate-reasoning",
+      "name": "Base-Rate Reasoning",
+      "path": "concepts/Base-Rate Reasoning.md",
+      "note_sha256": "5324a6207ce42e417e84ffabc6eb49cdd6edaa8bb0fa91c3b12905dabedee902",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Base-Rate Reasoning is the interpretation of a piece of evidence — a test result, an observation, a forecast — in light of the underlying prevalence of the condition or event being assessed, by counting the full reference population rather than the focal result alone."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Base-rate reasoning guards against the intuition that a positive result is itself the answer: by making the hidden denominator explicit, it shows that a low-prevalence condition can generate many more false than true positives even with a modest false-positive rate. The book treats it as a transferable reasoning tool that specialists must be taught because even physicians reliably fail it."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains The Harvard medical test problem, but declared coverage for unit-019-v1-chapter-11.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Base-Rate Reasoning from Conceptual Tool with positive and negative differences: Base-Rate Reasoning is one specific portable reasoning scheme. Conceptual Tool is the broader class of transferable methods; base-rate reasoning is the book's diagnostic instance."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Base-Rate Reasoning is the diagnostic example of Base Rates Protect Reasoning From Intuitive Error and the transferable tool that Institutions Must Teach Reasoning and Protect Exploration and Education Should Teach How to Reason Before Narrow Facts Crowd It Out prescribe."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "interdisciplinary-education",
+      "name": "Interdisciplinary Education",
+      "path": "concepts/Interdisciplinary Education.md",
+      "note_sha256": "4b69be4d6b994c63e39a4cba9cf57506c13cac2ccdcaa909f627abcceae058a2",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Interdisciplinary Education is education that centers shared methods of inquiry — logic, evidence, statistics, communication, and the history of how knowledge is justified — across disciplinary content, so that specialists learn to use and critique the tools of their field beyond narrow familiar cases."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Interdisciplinary education prepares specialists to reason, not merely to recall: by organizing a curriculum around transferable practices rather than forgettable detail, it lets learners evaluate claims and detect errors even when the facts of their eventual work change. The book treats it as the remedy for training that rushes technical detail before reasoning, and it can reduce detail without reducing rigor."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Casadevall's R3 Initiative, but declared coverage for unit-012-v1-chapter-4.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The boundary is a literal generic placeholder and does not distinguish a shared inquiry-method curriculum from a multidisciplinary roster or list of electives."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Interdisciplinary Education is the design principle behind Education Should Teach How to Reason Before Narrow Facts Crowd It Out and one expression of Institutions Must Teach Reasoning and Protect Exploration."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "exploratory-slack",
+      "name": "Exploratory Slack",
+      "path": "concepts/Exploratory Slack.md",
+      "note_sha256": "92e24547decf7997e614b2f0a11b83f12c2216947d4c6560d8c8e25de3e180a0",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "Exploratory Slack is protected time, attention, and institutional tolerance for low-immediate-output work that permits synthesis, probing, and the unexpected connections from which discoveries emerge, undertaken because the outcome cannot be specified in advance."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "Exploratory slack is the resource on which breakthroughs depend: because original work begins as findings without an obvious application, a system that funds only specified outcomes filters out such paths before their value can be known. The book treats slack as a deliberate capacity for learning rather than waste, and as the complement to the high-variance search that produces both failures and large successes."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Oliver Smithies's Saturday morning experiments, but declared coverage for unit-017-v1-chapter-9.md, unit-021-v1-conclusion.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 2,
+          "rationale": "Distinguishes Exploratory Slack from High-Variance Experimentation with positive and negative differences: Exploratory Slack is the protected capacity that makes probing possible. High-variance experimentation is the risk profile of the work the slack supports; slack is the resource, variance is the shape of the returns."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "Exploratory Slack is the institutional resource that Exploratory Slack Is a Necessary Cost of Breakthroughs defends and that Institutions Must Teach Reasoning and Protect Exploration must preserve."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "high-variance-experimentation",
+      "name": "High-Variance Experimentation",
+      "path": "concepts/High-Variance Experimentation.md",
+      "note_sha256": "13861aabb6bb2f04e408f7b96dba39da02f9bf7ca23f537f7cb1fdcfd93d6e7c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "definition",
+          "score": 2,
+          "rationale": "High-Variance Experimentation is a process of original work that produces many failures or modest outcomes while preserving the possibility of an unusually large success, so that its path cannot look reliably efficient either in real time or in retrospect."
+        },
+        {
+          "dimension": "operation",
+          "score": 2,
+          "rationale": "High-variance experimentation reframes creative work as rational under uncertainty: because going where no one has gone produces dead ends alongside breakthroughs, a portfolio evaluated only by its near-term hit rate will bias the system toward incremental work and away from novel options. The book treats the willingness to tolerate this variance as the price of discovering what has not yet become known."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The note explains Creators who strike out a lot and hit grand slams, but declared coverage for unit-020-v1-chapter-12.md is rendered only as the generic sentence “The concept is grounded in the source material of its designated unit.”"
+        },
+        {
+          "dimension": "boundaries",
+          "score": 1,
+          "rationale": "The boundary is a literal generic placeholder and never separates high-variance experimentation from careless randomness or from the slack that funds it."
+        },
+        {
+          "dimension": "book_role",
+          "score": 2,
+          "rationale": "High-Variance Experimentation is the risk profile that Experimentation Has Uneven Costs and Uneven Returns states and that Exploratory Slack Is a Necessary Cost of Breakthroughs is meant to protect, and it grounds Specialization Should Follow Evidence Rather Than Fear of Being Behind."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R00",
+      "name": "Range Is an Adaptive Response to Uncertain Environments",
+      "path": "threads/Range Is an Adaptive Response to Uncertain Environments.md",
+      "note_sha256": "b8a7eba546f978f9afbcd27434868c2a30f4ea6bccfd76d8edbc68e717280f0a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “When the world rewards narrow specialization, why does broad experience paired with later focus so often win in uncertain work?” with the scoped proposition: Range combines broad experience, conceptual tools, and later focus so people and institutions can adapt when the next problem does not resemble the last; the route to and organization of expertise must fit the environment rather than assume early narrow speciali…"
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Two developmental paths, two outcomes”) → mechanism (“The environment decides whether specialization helps”) → inference (“Overspecialization creates collective failure”) → implication (“We need more Rogers as complexity grows”), giving the root decoder a claim-specific inferential sequence. Reservation: all four moves are sourced only to the Introduction, so later book regions are represented mainly through connection summaries."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Tiger versus Roger as archetypes anchor is bound to unit-008-v1-introduction.md and explains its evidentiary role: Tiger Woods embodies the cult of the head start: a putter at ten months, mapped destiny at three, deliberate practice as the sole route to expertise. Roger Federer sampled basketball, badminton, skateboarding, and soccer, and only later focused on tennis, yet dominated far longer. The pairing shows that the apparent universal r…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Range is not a claim that everyone should avoid expertise; it is a claim that the route to expertise and the organization of expertise must fit the environment, and in kind domains narrow specialization remains appropriate."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because range is the adaptive response to uncertainty, individuals and institutions facing complex, changing problems should expect to sample widely, reason conceptually, and focus late rather than commit early to a single narrow path."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Specialization Works Best When the Environment Repeats as elaboration; Wicked Environments Punish Familiarity Mistaken for Understanding as elaboration; Sampling Builds the Information Needed for Better Specialization as elaboration; Slow Learning Creates Knowledge That Can Travel as elaboration; Analogies Become Powerful When They Preserve Relations as elaboration; Career Design Should Improve Match Quality Before It Demands Persistence as application; Innovation Often Arrives Through Recombination Across Boundaries as application; Teams Under Uncertainty Need Integration and Dissent as application; Institutions Must Teach Reasoning and Protect Exploration as application, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R01",
+      "name": "Specialization Works Best When the Environment Repeats",
+      "path": "threads/Specialization Works Best When the Environment Repeats.md",
+      "note_sha256": "e7efdb69503badb3dc7990ccb2f52ab96c120357d81e4496500debe0e733ebb8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Under what conditions does focused, early specialization actually deliver its advertised advantage?” with the scoped proposition: Focused specialization earns its strongest advantage in kind environments where correct procedures recur and feedback accurately rewards their reproduction, so the case for early focus cannot be generalized from a stable task to a changing one."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Premodern minds were perfectly prepared for the familiar”) → mechanism (“Repetition compresses experience into reliable routines”) → implication (“The advantage cannot be generalized to a changing task”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Premodern villagers as kind-environment specialists anchor is bound to unit-010-v1-chapter-2.md and explains its evidentiary role: Luria's premodern villagers were extremely well prepared for what they had experienced before and extremely poorly equipped for everything else, solving cotton-growing puzzles they had direct experience with but refusing to reason about white bears in a place they had never been. The case fixes the boundary thesis from the oppo…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Even a generally kind field can contain unfamiliar edge cases that require broader reasoning, so the kind-environment advantage is real but bounded."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because specialization's advantage is conditional on environmental repetition, claims that early narrow focus is the universal route to expertise must be restricted to the kind domains that earned them, which sets the boundary for the rest of the book's argument."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Deliberate Practice Is Conditional Rather Than Universal as elaboration; A Head Start Can Measure Closed Skill Rather Than Lasting Advantage as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R02",
+      "name": "Wicked Environments Punish Familiarity Mistaken for Understanding",
+      "path": "threads/Wicked Environments Punish Familiarity Mistaken for Understanding.md",
+      "note_sha256": "0259464099626e37e96aafaaebdde3e349c9a9e8ff69f3388629cef9e7026ce0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does accumulated experience sometimes fail to produce expertise, and even make confident experts worse?” with the scoped proposition: In wicked environments, delayed or misleading feedback can reward the wrong lesson, so experience must be supplemented by conceptual reasoning and uncertainty awareness rather than accepted as self-validating."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Modern work demands conceptual transfer”) → mechanism (“Direct experience can hide the relation that matters”) → implication (“Experience must be supplemented by reasoning”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Luria's villagers who could not be taught to abstract anchor is bound to unit-010-v1-chapter-2.md and explains its evidentiary role: When Luria's team tried to teach grouping by example, using three adults and one child, the remote villager Rakmat insisted the boy must stay with the adults to fetch things, and refused to group a hammer, saw, hatchet, and log as tools because the log made them useful together. No amount of cajoling could get the villagers to…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Experience still supplies evidence in wicked environments, but its meaning requires explicit testing and comparison rather than the automatic acceptance that kind-environment repetition permits."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because experience in wicked environments can mislead, professionals facing uncertain feedback must supplement practice with conceptual reasoning, comparison, and explicit attention to what they might be missing."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Reliable Routines Can Become Traps When Rules Change as elaboration; Performance Feedback Can Teach the Wrong Causal Lesson as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R03",
+      "name": "Sampling Builds the Information Needed for Better Specialization",
+      "path": "threads/Sampling Builds the Information Needed for Better Specialization.md",
+      "note_sha256": "9262064bc253e9b50f3f21a73985d9baa34c33656588cdfe53411296026c736e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does a period of varied, less-specialized activity often precede eventual elite performance?” with the scoped proposition: Early breadth can improve later specialization because varied activity develops capabilities and reveals the learner's aptitudes and preferences before a costly commitment, so sampling gathers information rather than wastes time."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Elite athletes sample before they focus”) → mechanism (“Sampling produces skills and self-knowledge”) → implication (“Late specializers can catch up and pass early ones”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The World Cup winners who played other sports anchor is bound to unit-008-v1-introduction.md and explains its evidentiary role: Members of Germany's 2014 World Cup-winning team typically did not play more organized soccer than amateurs until age twenty-two or later, instead spending childhood on non-organized soccer and other sports. The finding, echoed across sports from hockey to volleyball, fixes the sampling-then-focus pattern in elite development r…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The appropriate length and breadth of sampling depend on the domain's entry constraints and the learner's circumstances, so sampling is a structured information-gathering phase, not indefinite dabbling."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because sampling produces both transferable skills and self-knowledge, developmental systems that protect a broad early phase set up better-informed and more durable later specialization."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Sampling Produces Both Skills and Self-Knowledge as elaboration; Later Intensity Can Exploit a Broader Foundation as elaboration; Specialization Is a Timing Decision, Not an Identity Test as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R04",
+      "name": "Slow Learning Creates Knowledge That Can Travel",
+      "path": "threads/Slow Learning Creates Knowledge That Can Travel.md",
+      "note_sha256": "d71f6248bec1a345c81a2f140801f9ecf9890134245bc915cb5050fa49b776a6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does learning that feels slow and frustrating often outperform learning that feels smooth and fast?” with the scoped proposition: Learning methods that reduce short-run fluency can produce more durable and transferable knowledge than smooth repetition, because forcing retrieval and discrimination builds flexible understanding even when it impairs immediate performance."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Desirable difficulties impair the short run”) → mechanism (“Retrieval and discrimination build flexibility”) → implication (“Fluency misleads learners and raters”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Air Force Academy calculus professors anchor is bound to unit-012-v1-chapter-4.md and explains its evidentiary role: At the Air Force Academy, where cadets are randomly assigned to calculus sections using identical syllabi and exams, the professors who most boosted student performance on the Calculus I exam were worse for students in subsequent math and engineering courses, while professors who caused short-term struggle produced deeper learn…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Difficulties are desirable only when they strengthen the target knowledge rather than overload or confuse the learner, so spacing must be calibrated so retrieval remains effortful but possible."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because slow, difficult learning produces durable and flexible knowledge, training should be evaluated by delayed and varied tests rather than by the easy fluency that students and raters naturally prefer."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Retrieval and Spacing Build Durable Knowledge as elaboration; Interleaving Teaches Strategy Selection as elaboration; Immediate Fluency Is a Misleading Measure of Learning as elaboration; Open Skills Compound More Than Rushed Closed Skills as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R05",
+      "name": "Analogies Become Powerful When They Preserve Relations",
+      "path": "threads/Analogies Become Powerful When They Preserve Relations.md",
+      "note_sha256": "abba6cbbf3f1da3b065f4ce91b6c4978bf8a17b2a29c4e7d19cd6d9eb2c80f7e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How does knowledge from one domain become useful in a completely different one, and what makes an analogy creative rather than misleading?” with the scoped proposition: Analogy supports creative reasoning when it maps a deep relational structure from one situation to another rather than copying the first familiar surface pattern, so breadth becomes useful only when it is abstracted into relationships."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Relational thinking is humanity's edge”) → mechanism (“Multiple analogies expose deep structure”) → implication (“Breadth must be abstracted, not accumulated”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Kepler's analogies that invented astrophysics anchor is bound to unit-013-v1-chapter-5.md and explains its evidentiary role: Johannes Kepler inherited a universe of crystalline spheres and planetary souls and, with no prior concept of physical force, used a fusillade of analogies (light, heat, smells, magnets, boats, brooms) to invent astrophysics and discover that planets move in ellipses. The case fixes relational analogy as a creative engine when…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "An appealing analogy can still mislead if its relevant causal relations do not survive the transfer, so comparison must be followed by testing whether the abstract relation fits the target's constraints."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because analogy preserves relations rather than surfaces, broad experience becomes creative only when paired with the discipline of comparing cases to extract and test their underlying structure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Surface Similarity Encourages the Wrong Analogy as elaboration; Multiple Analogies Reveal Deep Structure as elaboration; Far Transfer Depends on Abstract Schemas Rather Than More Examples as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R06",
+      "name": "Career Design Should Improve Match Quality Before It Demands Persistence",
+      "path": "threads/Career Design Should Improve Match Quality Before It Demands Persistence.md",
+      "note_sha256": "323ab686eda39d846e45b3d9f7a56f6f2dee823a3eb4d5a4a9acd584d23356b5",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “When does changing course in a career signal rational learning rather than a failure of perseverance?” with the scoped proposition: Exploration, short planning horizons, and changing directions can be rational ways to identify work that fits rather than signs of deficient grit, because persistence is most valuable after a goal has earned commitment through evidence of fit."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Match quality is the target of career choice”) → mechanism (“Switchers optimize through informed quitting”) → implication (“Grit can become a liability”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Van Gogh's match-quality optimization anchor is bound to unit-014-v1-chapter-6.md and explains its evidentiary role: Vincent van Gogh failed spectacularly as an art dealer, teacher, bookseller, and pastor before, near thirty-three, he turned to drawing and invented a new art in his final years. His work ethic was enormous but his interests whipsawed, matching the multi-armed bandit process: test options intensely, get the fit signal fast, mov…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Exploration does not excuse abandoning a worthwhile project at the first difficulty, and real constraints limit available experiments, so exploration should be bounded and aimed at informative alternatives."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because match quality is discovered through action, career systems should facilitate sampling and informed switching rather than demanding lifelong commitment before individuals can know what fits."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Exploration Can Rationally Sacrifice Speed for Better Fit as elaboration; Persistence Is Valuable Only When the Goal Still Fits as elaboration; Short-Term Plans Make Identity Testable as elaboration; Departed Work Can Remain Productive Material as elaboration; Specialization Should Follow Evidence Rather Than Fear of Being Behind as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R07",
+      "name": "Innovation Often Arrives Through Recombination Across Boundaries",
+      "path": "threads/Innovation Often Arrives Through Recombination Across Boundaries.md",
+      "note_sha256": "f72b0bb660f42d027546aea133eeb77a9548c953e62b469b9004916285f27301",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why do breakthrough solutions so often come from outside the specialty that owns the problem?” with the scoped proposition: Innovation often arrives through recombination across boundaries: outsiders, mature tools, and neglected knowledge can produce solutions because they reframe a local problem with resources that specialists are unlikely to search."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Specialists default to local search”) → mechanism (“Distance reframes the problem”) → implication (“Neglected knowledge is a resource, not waste”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The InnoCentive's outside-in solvers anchor is bound to unit-016-v1-chapter-8.md and explains its evidentiary role: When Eli Lilly posted internally stumped chemistry problems openly, outsiders solved them, including a lawyer who solved a molecular synthesis by thinking of tear gas. Karim Lakhani later found that the further a problem was from a solver's expertise, the more likely they were to solve it. The case fixes the recombination thesi…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Outsider ideas require validation by the target domain; distance alone does not make an idea correct, so recombination must be tested against present evidence rather than admired for its novelty."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because innovation often arrives through recombination, systems seeking breakthroughs should make it easier for problems and people to cross disciplinary boundaries rather than only funding deeper local search."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Outsiders Can Escape a Field's Local Search as elaboration; Problem Framing Determines Whether Diverse Knowledge Can Enter as elaboration; Neglected Knowledge Can Become an Innovation Resource as elaboration; Withered Technology Can Lower the Cost of Originality as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R08",
+      "name": "Teams Under Uncertainty Need Integration and Dissent",
+      "path": "threads/Teams Under Uncertainty Need Integration and Dissent.md",
+      "note_sha256": "a2fa0ce168b6d3d542acadb0fe1407f8cda6a84e734bd673becdb12acbb64236",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What group process turns diverse knowledge into better judgment under uncertainty?” with the scoped proposition: Teams under uncertainty need integration and dissent: complex prediction and high-stakes decisions improve when teams combine diverse models, solicit missing evidence, and challenge consensus before committing."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Hedgehog expertise fails in wicked domains”) → mechanism (“Foxes integrate competing models”) → implication (“The best team is a process, not a roster”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The The Good Judgment Project superteams anchor is bound to unit-018-v1-chapter-10.md and explains its evidentiary role: In a four-year IARPA prediction tournament, volunteers drawn from the general public beat intelligence analysts with classified data by margins that remain classified. Randomly arranged into small online teams, the foxiest forecasters shared information, challenged each other politely, and updated their beliefs, becoming 50 per…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Once a decision is made, coordinated execution still matters; dissent is most valuable before commitment, so teams require explicit norms for independent assessment and revision."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because teams under uncertainty need integration and dissent, organizations should design group processes that preserve independent judgment, surface missing evidence, and reward belief-updating rather than confident consensus."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Confidence and Credentials Do Not Guarantee Prediction as elaboration; Integrators Forecast Better by Holding Contradictions Together as elaboration; Broad Teams Improve When Members Learn From One Another as elaboration; Missing Comparison Data Can Reverse a Decision as elaboration; Healthy Organizations Separate Communication From Command as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R09",
+      "name": "Institutions Must Teach Reasoning and Protect Exploration",
+      "path": "threads/Institutions Must Teach Reasoning and Protect Exploration.md",
+      "note_sha256": "5635e683de52dc000f4aebdff2f63ff17f9c972f5d8d07752234b5c874075ca0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How should education and research institutions be designed to produce adaptive rather than narrow expertise?” with the scoped proposition: Institutions must teach reasoning and protect exploration: education and research systems create more adaptive expertise when they teach transferable methods and preserve time, connections, and incentives for exploratory work."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Narrow training fails even specialists”) → mechanism (“Porous networks create combinations”) → implication (“Efficiency can become self-defeating”), giving the major decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Casadevall's R3 Initiative against parallel trenches anchor is bound to unit-020-v1-chapter-12.md and explains its evidentiary role: Microbiologist Arturo Casadevall warns that science has become a system of parallel trenches where young scientists are rushed to specialize before learning to reason, and he co-founded the R3 Initiative at Johns Hopkins to teach philosophy, logic, statistics, and the anatomy of scientific error alongside biology. His argument,…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Institutions still need deep expertise and accountability; the remedy is not indiscriminate breadth but an intentional interface between fields, so the change is to ordering and integration, not the abolition of depth."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because adaptive expertise requires both transferable reasoning and protected exploration, institutions should reorganize curricula and funding to teach reasoning first and to preserve the slack and porous networks on which breakthroughs depend."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Base Rates Protect Reasoning From Intuitive Error as elaboration; Education Should Teach How to Reason Before Narrow Facts Crowd It Out as elaboration; Porous Networks Create the Interfaces Where Ideas Combine as elaboration; Exploratory Slack Is a Necessary Cost of Breakthroughs as elaboration; Experimentation Has Uneven Costs and Uneven Returns as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R10",
+      "name": "Deliberate Practice Is Conditional Rather Than Universal",
+      "path": "threads/Deliberate Practice Is Conditional Rather Than Universal.md",
+      "note_sha256": "839d59c06c7452eb5ce612bb3343d186e4913ceba7557073a564b7becee3edea",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the ten-thousand-hours rule of deliberate practice a universal route to expertise, or is its power conditional?” with the scoped proposition: Focused, feedback-rich practice is indispensable for improving a defined skill, but its lesson cannot be separated from the stable task conditions that make feedback informative, so deliberate practice is conditional rather than universal."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Practice improves kind-domain performance”) → implication (“Presence of practice does not prove it caused superiority”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Gobet and Campitelli's chess cutoff anchor is bound to unit-009-v1-chapter-1.md and explains its evidentiary role: Psychologists Fernand Gobet and Guillermo Campitelli found that the chances of a competitive chess player reaching international master status dropped from one in four to one in fifty-five if rigorous training had not begun by age twelve. The case proves deliberate practice matters in chess while also proving that the finding i…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Some tightly constrained fields may require unusually early technical preparation, though even there broad capabilities can remain useful, so the conditional nature of practice does not abolish early technical training where it is genuinely required."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because deliberate practice is conditional on stable, feedback-rich tasks, the popular ten-thousand-hours rule must be restricted to kind domains rather than prescribed as a universal life hack."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Specialization Works Best When the Environment Repeats as prerequisite, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R11",
+      "name": "A Head Start Can Measure Closed Skill Rather Than Lasting Advantage",
+      "path": "threads/A Head Start Can Measure Closed Skill Rather Than Lasting Advantage.md",
+      "note_sha256": "a9bcbc967482fcd89d54272fa3e884d2b883b28e00eb5b56cdf3cb4bde1a642e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Do early academic or procedural leads actually compound, or do they often fade as others catch up?” with the scoped proposition: A head start can measure closed skill rather than lasting advantage: early gains from rapidly teachable closed skills often fade because others can later acquire the same procedures, whereas open skills scaffold future learning."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Programs can rush a visible closed skill”) → implication (“Open skills compound across later learning”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The The fadeout of sixty-seven early-childhood programs anchor is bound to unit-012-v1-chapter-4.md and explains its evidentiary role: Education economist Greg Duncan and colleagues reviewed sixty-seven early childhood programs meant to boost academic achievement and found a pervasive fadeout effect where a temporary advantage quickly diminished or vanished. The reason, they concluded, was that programs teach closed skills that everyone acquires eventually, li…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Early instruction can matter when it develops genuinely open skills rather than merely rushing a common milestone, so the critique targets rushed closed skills, not all early teaching."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because head starts on closed skills fade while open skills compound, parents and institutions should distinguish a temporary lead from a compounding capability and invest accordingly."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Specialization Works Best When the Environment Repeats as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R12",
+      "name": "Reliable Routines Can Become Traps When Rules Change",
+      "path": "threads/Reliable Routines Can Become Traps When Rules Change.md",
+      "note_sha256": "ecd4ad4cc39162602ff6c175ddeebd806eec8cbbd38b0e0b1e3d9cd5b99d267b",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why do expert routines suddenly fail, and what makes the failure systematic rather than a simple mistake?” with the scoped proposition: Reliable routines can become traps when rules change: procedures learned from repeated feedback become dangerous when a new case violates the pattern that originally made them reliable."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The two moves infer changed-rule routine failure from Luria’s grouping and cotton/white-bear tasks, but those tasks test context-bound abstraction rather than an expert routine encountering altered rules."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Rakmat’s tool grouping is correctly located in unit-010, but it is assigned to the wrong decoder claim; the source’s direct changed-rule cases are firefighters, chess, bridge, and accountants in unit-009."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Routine expertise remains valuable for the recurrent portion of a task and should be augmented rather than discarded, so the remedy is checking whether the environment still supports the rule before applying it."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because routines become traps when the rules change, experts in shifting domains must build the habit of verifying that the environment still supports their routines rather than applying them automatically."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Wicked Environments Punish Familiarity Mistaken for Understanding as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R13",
+      "name": "Performance Feedback Can Teach the Wrong Causal Lesson",
+      "path": "threads/Performance Feedback Can Teach the Wrong Causal Lesson.md",
+      "note_sha256": "673654dbaac26b5fa8e60aa22c7103ca6e8697ab08337a886694c304cfbca663",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does outcome feedback sometimes deepen the wrong belief rather than correct it?” with the scoped proposition: Performance feedback can teach the wrong causal lesson: when outcomes are noisy or delayed, success and failure alone cannot reveal which action caused them, so learning must include models, comparison, and counterfactual questioning."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The moves state a noisy-feedback causal mechanism, but the Flynn-effect case concerns generational abstraction and competing scholarly explanations, not performance feedback teaching a practitioner the wrong causal lesson."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The Flynn-effect evidence is assigned to the wrong decoder; unit-009’s typhoid diagnostician is the book’s direct case of repeated successful feedback reinforcing the wrong causal lesson."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Formal models also have limits and must be revised when their assumptions fail, so adding models does not replace the need to test them against observable outcomes."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because outcome feedback in noisy domains can teach the wrong lesson, professionals must add comparison classes, counterfactual questioning, and explicit models to interpret what their experience actually shows."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Wicked Environments Punish Familiarity Mistaken for Understanding as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R14",
+      "name": "Sampling Produces Both Skills and Self-Knowledge",
+      "path": "threads/Sampling Produces Both Skills and Self-Knowledge.md",
+      "note_sha256": "7d794458c100f11c5046f4a04af82b85735bccfb1f5396491997d224d2b124be",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What exactly does a sampling period produce that makes later specialization better informed?” with the scoped proposition: Sampling produces both skills and self-knowledge: broad early activity builds a repertoire while also teaching learners which demands, interests, and social settings fit them best, so sampling is organized around later choice rather than being mere variety."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Different activities expose distinct responses”) → implication (“Apparent inefficiency can reduce the cost of a poor fit”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The The athlete-sampling findings as self-knowledge anchor is bound to unit-008-v1-introduction.md and explains its evidentiary role: Across an array of sports from hockey to volleyball, eventual elites undergo a sampling period in which they play a variety of sports in an unstructured or lightly structured environment, gain a range of physical proficiencies, and learn about their own abilities and proclivities before focusing in. Studies of the German nation…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Breadth needs enough reflection and continuity to turn experiences into useful information, so sampling must be organized around later choice rather than indefinite dabbling."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because sampling produces both skills and self-knowledge, parents and programs should treat a varied early phase as deliberate information gathering rather than as a deficit to be eliminated by earlier focus."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Sampling Builds the Information Needed for Better Specialization as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R15",
+      "name": "Later Intensity Can Exploit a Broader Foundation",
+      "path": "threads/Later Intensity Can Exploit a Broader Foundation.md",
+      "note_sha256": "37c8bd7c0b0f9eb6e5101d48a3c7d8f606ae8150c9cc9efb06cb1655935ed895",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Does broad sampling delay expertise forever, or does it set up a different route to depth?” with the scoped proposition: Later intensity can exploit a broader foundation: once a direction is chosen, concentrated practice can build on the coordination, concepts, and motivation developed through earlier variety."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 1,
+          "rationale": "The moves assert breadth followed by more purposeful intensive practice, but the cited Chapter 1 unit supplies no athlete sampling-to-intensification sequence, leaving the mechanism weakly anchored."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The note binds “developmental sequences in athletes” and “breadth becoming a platform” to unit-009/Chapter 1, but that unit contains no sampling or later-specialization evidence."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The sequence is not a fixed timetable and depends on the domain's risks, access, and learning structure, so breadth-then-focus is a flexible developmental logic, not a universal schedule."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because later intensity can exploit a broader foundation, the choice between early specialization and lifelong generalism is false: the adaptive path is informed focus following structured sampling."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Sampling Builds the Information Needed for Better Specialization as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R16",
+      "name": "Specialization Is a Timing Decision, Not an Identity Test",
+      "path": "threads/Specialization Is a Timing Decision, Not an Identity Test.md",
+      "note_sha256": "ca7dd45c66ee415ebfcf173cddffb682e99e44976ae6fda37ae3a6e537624d9e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the debate between specialists and generalists really a question of identity, or of timing?” with the scoped proposition: Specialization is a timing decision, not an identity test: the relevant question is when and how deeply to focus given available evidence, not whether a person is permanently a specialist or a generalist."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“The source shows breadth combined with later depth”) → implication (“Commitment need not betray breadth”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The The conclusion's rejection of the binary anchor is bound to unit-021-v1-conclusion.md and explains its evidentiary role: The conclusion argues there is nothing inherently wrong with specialization since everyone specializes to some degree, and the constructive response to uncertainty is to run informed experiments rather than to compare oneself to another person's timeline. The case reframes the specialist-versus-generalist debate into an adaptiv…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Some roles require sustained depth; range changes the route to and use of that depth rather than abolishing it, so the timing view preserves the value of focused expertise."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because specialization is a timing decision, individuals and institutions should evaluate focus by fit and evidence rather than by an identity test that treats any change of direction as failure."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Sampling Builds the Information Needed for Better Specialization as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R17",
+      "name": "Retrieval and Spacing Build Durable Knowledge",
+      "path": "threads/Retrieval and Spacing Build Durable Knowledge.md",
+      "note_sha256": "7addf2e5e9df3db3ff32c53febbcdda8a6b37c954c7e69a7c244850c8152c40e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What makes knowledge durable rather than easy to forget, and why does it feel harder?” with the scoped proposition: Retrieval and spacing build durable knowledge: forcing learners to retrieve knowledge after time has passed can strengthen memory more than keeping the answer continuously available."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Spacing removes the immediate cue”) → implication (“Struggle, not ease, signals learning”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Spanish vocabulary retained 250 percent more after eight years anchor is bound to unit-012-v1-chapter-4.md and explains its evidentiary role: In a spacing study, one group of Spanish vocabulary learners was tested the same day they learned the material, and another was tested a month later. Eight years later, with no studying in between, the spaced group retained 250 percent more. The case fixes the retrieval-and-spacing thesis in long-term outcomes: for a given amou…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Spacing must be calibrated so that retrieval remains effortful but possible, so the difficulty is desirable only within the range where the learner can still reconstruct the knowledge."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because retrieval and spacing build durable knowledge, learners should interpret productive struggle as a sign of storage rather than failure, and design study to space and test rather than reread."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Slow Learning Creates Knowledge That Can Travel as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R18",
+      "name": "Interleaving Teaches Strategy Selection",
+      "path": "threads/Interleaving Teaches Strategy Selection.md",
+      "note_sha256": "d65b4144868c047f6f95dbd9dd9cbb2e5824aa78059801bfe66d8ee852ae81ac",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does mixing up practice problems help, even when it makes practice feel harder and less confident?” with the scoped proposition: Interleaving teaches strategy selection: mixing problem types makes learners practice choosing a method from the structure of a new problem rather than applying the method announced by a block of exercises."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Mixed practice removes the task signal”) → implication (“Confusion can signal acquiring discrimination”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Painter identification from shuffled flash cards anchor is bound to unit-012-v1-chapter-4.md and explains its evidentiary role: To learn to identify the artist of paintings never seen before, students should shuffle Cezanne, Picasso, and Renoir flash cards rather than study each artist in a block. Interleaved learners struggle more and feel less confident during practice but discern each style better on test day, even for paintings not in the cards. The…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The problems must be related enough for comparison to reveal meaningful differences and similarities, so interleaving is not random chaos but structured mixing of comparable cases."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because interleaving teaches strategy selection, practice should mix problem types so that learners acquire the diagnostic judgment that lets them match methods to novel problems."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Slow Learning Creates Knowledge That Can Travel as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R19",
+      "name": "Immediate Fluency Is a Misleading Measure of Learning",
+      "path": "threads/Immediate Fluency Is a Misleading Measure of Learning.md",
+      "note_sha256": "f3cef56ef5d085b5dc710519f9b645b2d6a9aa1589d3cffbe40862001498b6d2",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why is the smoothest-feeling training often the least durable, and how should learning be judged instead?” with the scoped proposition: Immediate fluency is a misleading measure of learning: training that feels smooth can inflate confidence because familiar cues make performance easy without demonstrating that knowledge will persist or transfer."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Repeated context supports rapid correct responses”) → implication (“Judge by delayed and varied tests”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Cadets punishing their most helpful professors anchor is bound to unit-012-v1-chapter-4.md and explains its evidentiary role: At the Air Force Academy, cadets gave the best evaluations to the calculus professors who served them least in the long run, and harshly rated the professors who caused short-term struggle but produced deep learning. The case fixes the fluency-misleads thesis in a controlled setting: students selectively punished the teachers w…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Immediate feedback can still be necessary for safety-critical or basic procedural learning, so the warning targets using fluency as the sole measure, not abolishing immediate feedback where it matters."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because immediate fluency misleads, learners and institutions should evaluate training by delayed and varied outcomes rather than by the smooth in-session performance that feels like learning."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Slow Learning Creates Knowledge That Can Travel as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R20",
+      "name": "Open Skills Compound More Than Rushed Closed Skills",
+      "path": "threads/Open Skills Compound More Than Rushed Closed Skills.md",
+      "note_sha256": "8631a0b8f5ed49898f87692417fe13c48c5e6b3267e95b4630b9778e559eea60",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What kind of early skill actually compounds into later advantage, rather than fading as others catch up?” with the scoped proposition: Open skills compound more than rushed closed skills: skills that help a learner interpret context, connect clues, and organize new information provide a scaffold for future learning that early procedural acceleration may not."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Open skills support later acquisition”) → implication (“Invest in capacities that make later learning faster”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Hunting for contextual clues instead of reading early anchor is bound to unit-012-v1-chapter-4.md and explains its evidentiary role: Duncan and colleagues concluded that teaching children to read a little early is not a lasting advantage, while teaching them to hunt for and connect contextual clues to understand what they read can be. The motor-skill equivalent is rushing a child to walk early, which everyone will do anyway. The case fixes the open-skills-co…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Closed skills are not worthless; the point is that their early acquisition alone may not create a lasting lead, so the argument targets over-investment in rushing them rather than abolishing them."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because open skills compound while rushed closed skills fade, education should prioritize the conceptual capacities that organize future learning over the procedural milestones that everyone eventually reaches."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Slow Learning Creates Knowledge That Can Travel as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R21",
+      "name": "Surface Similarity Encourages the Wrong Analogy",
+      "path": "threads/Surface Similarity Encourages the Wrong Analogy.md",
+      "note_sha256": "5d1276e3f0d05027ccc1a60957f137eb45f81cc6bdcb3a8d6ce6231a779d6121",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does the most obvious analogy often mislead, and what does relational reasoning replace it with?” with the scoped proposition: Surface similarity encourages the wrong analogy: the first familiar story that comes to mind can mislead in a new problem because salient objects and labels may conceal a different causal structure."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“People retrieve a superficial match automatically”) → implication (“Slow down to compare relations, not appearances”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Cold War students pulled toward war or diplomacy by framing anchor is bound to unit-013-v1-chapter-5.md and explains its evidentiary role: Stanford international relations students given a scenario framed like World War II chose to go to war, while those given the same scenario framed like Vietnam chose diplomacy, even with all other information held constant. College football coaches rated the same player very differently depending on which former player he was l…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Surface resemblance can be useful when it genuinely tracks the operative relation, so relational reasoning corrects rather than abolishes surface analogy."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because the first familiar analogy often misleads, decision makers should slow down and compare the relations that made a prior case work rather than importing its solution from surface features alone."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Analogies Become Powerful When They Preserve Relations as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R22",
+      "name": "Multiple Analogies Reveal Deep Structure",
+      "path": "threads/Multiple Analogies Reveal Deep Structure.md",
+      "note_sha256": "2fb38f0be396a9b475cf005fbb6e6353ae62e3adbb6628ccdbdfa6a5f82ba34a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does using several analogies outperform using the single best one, and how does it produce transfer?” with the scoped proposition: Multiple analogies reveal deep structure: comparing more than one source case helps learners abstract the relationship shared by cases and apply it to a novel target problem."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Variation strips away accidental features”) → implication (“A reference class beats a single best analogy”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Duncker's radiation problem solved by convergence anchor is bound to unit-013-v1-chapter-5.md and explains its evidentiary role: In Duncker's radiation problem, only about 10 percent of solvers find the answer alone; given two structurally similar stories (the fortress and the fire chief), 80 percent solve it by directing multiple low-intensity rays that converge on the tumor. The case fixes the comparison thesis: a batch of analogies from disparate doma…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Comparison does not eliminate the need to test whether the abstract relation fits the target's constraints, so multiple analogies generate a hypothesis that still must be checked."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because multiple analogies reveal deep structure, broad experience should be organized as comparison rather than accumulation, giving learners several cases from which to derive an abstract model."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Analogies Become Powerful When They Preserve Relations as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R23",
+      "name": "Far Transfer Depends on Abstract Schemas Rather Than More Examples",
+      "path": "threads/Far Transfer Depends on Abstract Schemas Rather Than More Examples.md",
+      "note_sha256": "7db30dca9a3b9968a1be76980770dc9a832f21c75d82c7f0ff4e92ced8181c3e",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What makes knowledge usable in a domain entirely unlike the one where it was learned?” with the scoped proposition: Far transfer depends on abstract schemas rather than more examples: knowledge transfers far when a learner can represent the underlying organization of a problem independently of the particular setting in which it was learned."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Breadth of training predicts breadth of transfer”) → implication (“The goal is schemas, not encyclopedic exposure”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 1,
+          "rationale": "The figlie del coro case is source-specific but demonstrates breadth across instruments inside music; the note asserts far transfer to a markedly different domain without a cross-domain anchor."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Abstract schemas can become empty verbal labels unless repeatedly connected to concrete problems, so transfer requires schemas tied to cases rather than slogans."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because far transfer depends on abstract schemas, education should pursue conceptual models that organize new cases rather than accumulating examples that remain tied to their original settings."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Analogies Become Powerful When They Preserve Relations as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R24",
+      "name": "Exploration Can Rationally Sacrifice Speed for Better Fit",
+      "path": "threads/Exploration Can Rationally Sacrifice Speed for Better Fit.md",
+      "note_sha256": "84e5f5f2d4297535e6c9eb0f17ce4cb3029d0d58e2e8110cc159439dfd76c213",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “When is slowing down to try alternatives a rational career strategy rather than procrastination?” with the scoped proposition: Exploration can rationally sacrifice speed for better fit: trying alternatives can reduce short-run progress in one path while increasing the chance of locating a role whose returns and satisfaction justify long-term commitment."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Exploration purchases information about options”) → implication (“An apparent detour can be a rational investment”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The The multi-armed bandit model of career matching anchor is bound to unit-014-v1-chapter-6.md and explains its evidentiary role: Economist Robert Miller modeled career matching as a multi-armed bandit process: a gambler in front of many slot machines must test the arms to learn their payoffs and then allocate pulls to maximize reward. Young and foolish risk-taking, Miller showed, is ideal because beginners have the least information and should test high-…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Exploration has opportunity costs, so it should be bounded and aimed at informative alternatives rather than used as a license for indefinite sampling."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because exploration can rationally sacrifice speed for fit, career changers and new entrants should treat apparent detours as information-gathering investments when uncertainty about fit remains high."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Career Design Should Improve Match Quality Before It Demands Persistence as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R25",
+      "name": "Persistence Is Valuable Only When the Goal Still Fits",
+      "path": "threads/Persistence Is Valuable Only When the Goal Still Fits.md",
+      "note_sha256": "2a511f60aa8e7736c36c19b49fb0e7817badad14cd8f16904459c67dfdd630b0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “When does the virtue of grit become a liability, and on what evidence should persistence be reconsidered?” with the scoped proposition: Persistence is valuable only when the goal still fits: grit can become a liability when sunk costs and a fixed self-story keep a person pursuing a goal that new experience has shown to be a poor match."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Sunk costs pressure continued pursuit”) → implication (“Changing direction can reflect updated judgment”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The West Point graduates who left for better matches anchor is bound to unit-014-v1-chapter-6.md and explains its evidentiary role: Since the mid-1990s about half of West Point graduates leave active service as soon as their five-year commitment allows, despite a half-million-dollar scholarship. The Army's monograph pinned the problem on match quality, not lost grit: as talented officers grew, they discovered options outside the military that fit better. Th…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "A transient setback is not by itself evidence that a well-chosen goal should be abandoned, so the qualification targets goals that new experience has shown to be a poor fit, not any difficulty."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because persistence is valuable only when the goal still fits, individuals should distinguish resilience through difficulty from sunk-cost-driven rigidity, and update their commitments when match evidence changes."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Career Design Should Improve Match Quality Before It Demands Persistence as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R26",
+      "name": "Short-Term Plans Make Identity Testable",
+      "path": "threads/Short-Term Plans Make Identity Testable.md",
+      "note_sha256": "e1931c77d489df78793663ce9dec11aacd646d8257e3fc653aa4acf499992aca",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can someone discover who they are professionally without waiting for certainty that never arrives?” with the scoped proposition: Short-term plans make identity testable: near-term projects and provisional commitments allow people to test possible selves in the world instead of waiting for a single definitive career answer."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“We learn who we are by living”) → implication (“Test-and-learn beats plan-and-implement”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Frances Hesselbein's short-term plans anchor is bound to unit-015-v1-chapter-7.md and explains its evidentiary role: Frances Hesselbein kept taking on six-week or six-month temporary roles, expecting to step aside, until she was past the age her peers retired and realized she had short-term-planned her way to the CEO seat of a three-million-member organization. Peter Drucker called her the best CEO in the country. The case fixes short-term pl…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Experiments should be chosen with enough intention to distinguish useful feedback from noise, so short-term planning is structured probing rather than random drift."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because short-term plans make identity testable, career design should replace grand fixed plans with quick experiments that generate evidence about fit and adjust the narrative accordingly."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Career Design Should Improve Match Quality Before It Demands Persistence as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R27",
+      "name": "Departed Work Can Remain Productive Material",
+      "path": "threads/Departed Work Can Remain Productive Material.md",
+      "note_sha256": "f91ded6c3fee7f5d0065555603b83856e682f203fbe63a5eb503164503cc4019",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Is the time spent in an abandoned career wasted, or can it become a later advantage?” with the scoped proposition: Departed work can remain productive material: experience from an abandoned role or domain can later become a distinctive resource when it is recombined with a new problem or field."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Skills and perspectives persist across changes”) → implication (“A nonlinear résumé can hold an advantage”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Crichton's medical degree becoming Jurassic Park anchor is bound to unit-015-v1-chapter-7.md and explains its evidentiary role: Michael Crichton became disenchanted with medical practice partway through Harvard Medical School and switched to writing, but his medical education was not wasted: he used it to craft Jurassic Park and to create ER, which earned a record 124 Emmy nominations. The case fixes departed work as productive material: the abandoned p…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Past experience becomes useful only when the person can recognize and translate its relevance to the new context, so departed work requires active translation rather than passive carryover."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because departed work can remain productive material, career changers should treat their previous paths as a recombination library rather than as sunken cost, and look for new problems where the old experience becomes newly relevant."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Career Design Should Improve Match Quality Before It Demands Persistence as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R28",
+      "name": "Outsiders Can Escape a Field's Local Search",
+      "path": "threads/Outsiders Can Escape a Field's Local Search.md",
+      "note_sha256": "6186a7d594e9b47f1f334c9e903345556a6d95170cd62ac6ae076cbde19386ca",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why can a distant outsider solve a problem that the field's own specialists cannot?” with the scoped proposition: Outsiders can escape a field's local search: a problem that defeats insiders can yield to an outsider whose remote knowledge supplies a representation the dominant specialty did not consider."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Specialists search near, outsiders search far”) → implication (“Open selected problems to varied backgrounds”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Jill Viles linking the sprinter and the patient anchor is bound to unit-016-v1-chapter-8.md and explains its evidentiary role: Jill Viales, a part-time teacher with muscular dystrophy, used Google Images to recognize that Olympic sprinter Priscilla Lopes-Schliep shared her rare lamin-gene lipodystrophy, and pushed specialists until testing confirmed it, spurring a life-altering medical intervention for the athlete. Even a specialist admitted it was rem…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Outsiders are not universally better; their advantage appears when the problem benefits from a remote connection, so outsider success is conditional on the problem's structure."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because outsiders can escape a field's local search, innovation systems should open selected problems to varied backgrounds rather than relying solely on the specialists who own them."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Innovation Often Arrives Through Recombination Across Boundaries as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R29",
+      "name": "Problem Framing Determines Whether Diverse Knowledge Can Enter",
+      "path": "threads/Problem Framing Determines Whether Diverse Knowledge Can Enter.md",
+      "note_sha256": "1bd78c469293851ea631a3184399abc34c9d352393e051dfd2f332b6ce08e37d",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How does the way a problem is described change who can solve it?” with the scoped proposition: Problem framing determines whether diverse knowledge can enter: a challenge is more likely to attract useful distant solutions when it is framed so that people from varied fields can recognize a connection to it."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Narrow descriptions signal only one specialty”) → implication (“Treat problem translation as part of problem solving”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The InnoCentive's challenge-framing trick anchor is bound to unit-016-v1-chapter-8.md and explains its evidentiary role: InnoCentive found that the more likely a challenge was to appeal not just to scientists but also to attorneys, dentists, and mechanics, the more likely it was to be solved. Seekers learned to frame challenges in terms of the underlying need rather than the narrow technical description so that distant solvers could recognize a c…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Broader framing must preserve enough specificity for a proposed solution to be tested against the real problem, so reframing is a balance between accessibility and precision."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because problem framing determines whether diverse knowledge can enter, organizations seeking outside-in solutions should invest in translating their challenges so that distant solvers can recognize the connection."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Innovation Often Arrives Through Recombination Across Boundaries as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R30",
+      "name": "Neglected Knowledge Can Become an Innovation Resource",
+      "path": "threads/Neglected Knowledge Can Become an Innovation Resource.md",
+      "note_sha256": "e68264ba7ebf24d397b6705c0528a7fa1408f4fd5e36414e35af98ed886835a4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does looking backward at old or peripheral knowledge sometimes yield more than chasing the frontier?” with the scoped proposition: Neglected knowledge can become an innovation resource: knowledge that is old, peripheral, or no longer fashionable can yield new value when a different problem makes its structure newly relevant."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Mature knowledge is cheap and well understood”) → implication (“Search backward as well as outward”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "The Tu Youyou, sweet-wormwood, 240,000-compound, and 146-million-case evidence occurs in unit-020/Chapter 12, not the declared unit-017/Chapter 9."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Old knowledge is not automatically useful; it must be reframed around a current problem and evaluated on present evidence, so neglected knowledge is a candidate resource rather than a guaranteed answer."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because neglected knowledge can become an innovation resource, search for solutions should look backward and outward as well as forward, treating mature knowledge as a library to be recombined rather than discarded."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Innovation Often Arrives Through Recombination Across Boundaries as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R31",
+      "name": "Withered Technology Can Lower the Cost of Originality",
+      "path": "threads/Withered Technology Can Lower the Cost of Originality.md",
+      "note_sha256": "a26d208f9225d7415d680f5c8f4471ad17ddcae0b8a24c2ea8ab2088ce47bd30",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can technological lag or cheap old parts become a creative advantage rather than a disadvantage?” with the scoped proposition: Withered technology can lower the cost of originality: repurposing mature technologies can create novel products because their components are inexpensive, reliable, and accessible enough to support unconventional combinations."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Shift from inventing components to arranging them”) → implication (“Constraints can be creative inputs”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Nintendo's Game Boy from withered technology anchor is bound to unit-017-v1-chapter-9.md and explains its evidentiary role: Gunpei Yokoi's Game Boy used a 1970s processor and a green-tinted screen against technologically superior competitors, yet sold 118.7 million units and became the bestselling console of the twentieth century. His doctrine of lateral thinking with withered technology deliberately retreated from the cutting edge: cheap, well-unde…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Mature components may also impose limits that make them unsuitable for some frontier problems, so withered technology is a strategy for original combinations, not a universal prescription."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because withered technology can lower the cost of originality, creators should treat cheap, mature components as a creative input and consider retreating from the cutting edge when arrangement matters more than invention."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Innovation Often Arrives Through Recombination Across Boundaries as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R32",
+      "name": "Confidence and Credentials Do Not Guarantee Prediction",
+      "path": "threads/Confidence and Credentials Do Not Guarantee Prediction.md",
+      "note_sha256": "b1c46eff1f743cea0cb675bc00f9987a8733aa7cd2052e6a317455c60d969193",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why do the most credentialed, confident forecasters often make the worst predictions in complex domains?” with the scoped proposition: Confidence and credentials do not guarantee prediction: in complex forecasting, years of specialized experience and authoritative certainty can coexist with poor calibration and recurring surprise."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“A single lens insulates itself from correction”) → implication (“Judge by calibration, not confidence”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Tetlock's twenty-year expert forecasting study anchor is bound to unit-018-v1-chapter-10.md and explains its evidentiary role: Philip Tetlock collected 82,361 forecasts from 284 highly educated experts over twenty years and found that the average expert was a horrific forecaster, with specialty, experience, degrees, and even classified access making no difference. There was a perverse inverse relationship between fame and accuracy: the most televised e…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Specialized knowledge remains necessary input; the problem is untested certainty, not expertise itself, so the critique targets self-sealing confidence rather than the existence of specialists."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because confidence and credentials do not guarantee prediction, organizations should evaluate forecasters by calibration and belief-updating rather than by status, narrative skill, or self-assurance."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams Under Uncertainty Need Integration and Dissent as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R33",
+      "name": "Integrators Forecast Better by Holding Contradictions Together",
+      "path": "threads/Integrators Forecast Better by Holding Contradictions Together.md",
+      "note_sha256": "126b57c7cea03bd0e304576178d360ac464c315952304b9897854fc0abb52187",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “If single-theory experts fail, what cognitive alternative lets some forecasters succeed in wicked domains?” with the scoped proposition: Integrators forecast better by holding contradictions together: forecasters improve in uncertain systems when they combine partial insights from competing models instead of forcing events through one complete theory."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Integrators update and accept ambiguity”) → implication (“Breadth reconciles rather than collects”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Foxes who foresaw the Soviet collapse anchor is bound to unit-018-v1-chapter-10.md and explains its evidentiary role: In Tetlock's study of Cold War predictions, a small subgroup of integrator foxes managed to see more of the Soviet collapse coming. Unlike hedgehogs vested in a single theory, they agreed that Gorbachev was a real reformer and that the Soviet Union had lost legitimacy outside Russia, integrating apparently contradictory worldvi…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Integration can become vague eclecticism unless each contribution is assessed against observable outcomes, so integrative forecasting requires testing each model against reality rather than merely averaging views."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because integrators forecast better by holding contradictions together, individual reasoning under uncertainty should mimic the fox: roam across theories, update probabilities, and accept ambiguity long enough to reconcile competing evidence."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams Under Uncertainty Need Integration and Dissent as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R34",
+      "name": "Broad Teams Improve When Members Learn From One Another",
+      "path": "threads/Broad Teams Improve When Members Learn From One Another.md",
+      "note_sha256": "f751a706ee5a205a4c9035cb692663e9ad12e6c72442e5b3dbe17e876e5343a9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “When does team discussion actually improve forecasts rather than just amplifying the majority view?” with the scoped proposition: Broad teams improve when members learn from one another: teams of wide-ranging forecasters can outperform larger crowds and narrow expert groups when individuals retain independent judgments and then exchange information."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Independent predictions preserve diverse signals”) → implication (“Composition and process are inseparable”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Superteams that beat intelligence analysts anchor is bound to unit-018-v1-chapter-10.md and explains its evidentiary role: In the Good Judgment Project, randomly arranged online teams of twelve superforecasters beat other university teams so badly that IARPA dropped the competitors, and beat intelligence analysts with classified data by margins that remain classified. Members posted evidence, challenged each other politely, and a finance expert fla…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Discussion can also amplify conformity, so teams require explicit norms for independent assessment and revision, or the supposed benefit of diversity collapses into majority echo."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because broad teams improve when members learn from one another, organizations should pair diverse membership with structured discussion norms that preserve independence before integrating views."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams Under Uncertainty Need Integration and Dissent as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R35",
+      "name": "Missing Comparison Data Can Reverse a Decision",
+      "path": "threads/Missing Comparison Data Can Reverse a Decision.md",
+      "note_sha256": "f88be2ddecee752c11a6c7cf1984dd002a184e873bbb2b451afbf1f1fd8a49a9",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can the data you are shown mislead you, and what discipline surfaces the missing data that matter?” with the scoped proposition: Missing comparison data can reverse a decision: a decision framed with only confirming or failure cases can conceal the pattern needed to judge risk, so teams must actively ask what relevant observations are absent."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Apparent patterns can be selection artifacts”) → implication (“Test whether the data answer the actual decision”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Carter Racing and the Challenger nonfailures anchor is bound to unit-019-v1-chapter-11.md and explains its evidentiary role: Harvard Business School students given the Carter Racing case saw no correlation between temperature and engine failure and mostly voted to race; when the professor added the seventeen races with no failure, every cool-temperature race had failed. The case was actually the Challenger launch data: NASA and Thiokol engineers had…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "More data do not automatically resolve uncertainty; relevance, measurement, and causal assumptions still require scrutiny, so the missing-data discipline is about which observations matter, not about gathering everything."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because missing comparison data can reverse a decision, teams should build the habit of asking what relevant observations are absent before they calculate or commit, especially when the data presented are convenient to a preferred choice."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams Under Uncertainty Need Integration and Dissent as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R36",
+      "name": "Healthy Organizations Separate Communication From Command",
+      "path": "threads/Healthy Organizations Separate Communication From Command.md",
+      "note_sha256": "6736bda707367b76ce63c76982a42d90293dd9e3592de7070389fd6c607168cb",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How can a hierarchical organization stay open to dissent without losing the ability to execute?” with the scoped proposition: Healthy organizations separate communication from command: high-stakes organizations need channels through which people can raise doubts across hierarchy before a decision, even when execution afterward requires clear authority."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Formal chains can suppress concerns”) → implication (“Conformity can masquerade as efficiency”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Von Braun's Monday Notes at NASA anchor is bound to unit-019-v1-chapter-11.md and explains its evidentiary role: Wernher von Braun balanced NASA's rigid process with an informal individualistic culture: every week engineers submitted a single page of notes, von Braun handwrote comments in the margins, and the compilation circulated so everyone saw other divisions' work and could raise problems. After von Braun, William Lucas turned Monday…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Open communication requires professional norms so that disagreement improves analysis rather than producing paralysis, so the separation of communication from command still demands post-decision compliance."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because healthy organizations separate communication from command, leaders should build cross-hierarchy channels for raising doubts before decisions while preserving clear authority for execution afterward."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Teams Under Uncertainty Need Integration and Dissent as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R37",
+      "name": "Base Rates Protect Reasoning From Intuitive Error",
+      "path": "threads/Base Rates Protect Reasoning From Intuitive Error.md",
+      "note_sha256": "33af0d25d7683797983c494956f82653a91a21a1400fdc73763254f1d237f2dd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why do even trained professionals misread a simple diagnostic test, and what reasoning tool prevents the error?” with the scoped proposition: Base rates protect reasoning from intuitive error: a positive test must be interpreted against prevalence, because in a low-prevalence population a positive is far more likely to be a false positive than the test's apparent accuracy suggests."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Counting the whole reference population reveals the denominator”) → implication (“Make hidden denominators explicit”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Harvard physicians and the 95-percent trap anchor is bound to unit-020-v1-chapter-12.md and explains its evidentiary role: When doctors and medical students at Harvard and Boston University were given a problem with a disease prevalence of 1/1000 and a 5 percent false-positive rate, only a quarter gave the correct answer of about 1.96 percent; the most common answer was 95 percent. Every respondent had the numerical ability to solve it. The case fi…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "The calculation depends on the stated prevalence and test characteristics; changing them changes the posterior probability, so base-rate reasoning is a method tied to the actual numbers, not a slogan."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because base rates protect reasoning from intuitive error, professional training should make explicit-denominator reasoning a transferable tool used across domains, not a fact memorized for one exam."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Institutions Must Teach Reasoning and Protect Exploration as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R38",
+      "name": "Education Should Teach How to Reason Before Narrow Facts Crowd It Out",
+      "path": "threads/Education Should Teach How to Reason Before Narrow Facts Crowd It Out.md",
+      "note_sha256": "2afa199750a3cdc1a7f6717371c74e15e7273547f52e22a2b9ed6c9dc53ab07c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What should professional schools teach first, broad reasoning or narrow disciplinary facts?” with the scoped proposition: Education should teach how to reason before narrow facts crowd it out: professional education better prepares adaptive specialists when it emphasizes logic, evidence, statistics, and inquiry methods that can be used beyond a single discipline."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Transferable tools outlast changing facts”) → implication (“Reduce detail without reducing rigor”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 0,
+          "rationale": "Flynn’s GPA/critical-thinking study occurs in unit-010/Chapter 2, not unit-020/Chapter 12; unit-020 only invokes Flynn generally while developing Casadevall’s professional-education argument."
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Domain facts and technical skill remain necessary; the argument is about their ordering and integration with reasoning, so the design change is sequencing, not the abolition of disciplinary content."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because reasoning tools outlast changing facts, professional curricula should foreground transferable inquiry methods so that narrow facts extend rather than extinguish a learner's ability to think across domains."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Institutions Must Teach Reasoning and Protect Exploration as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R39",
+      "name": "Porous Networks Create the Interfaces Where Ideas Combine",
+      "path": "threads/Porous Networks Create the Interfaces Where Ideas Combine.md",
+      "note_sha256": "58fe46c4ffdd7b431bfa4f047d2fd0f1f0796064ba7c90095f55c7539fdc1f75",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “What kind of network structure turns separate specialists into a creative engine?” with the scoped proposition: Porous networks create the interfaces where ideas combine: creative ecosystems are more likely to produce significant work when people and ideas move across team, institutional, and disciplinary boundaries."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Boundary crossing imports conventions”) → implication (“Judge systems by permeability, not just team efficiency”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Broadway's collaborative mix versus stagnant teams anchor is bound to unit-020-v1-chapter-12.md and explains its evidentiary role: When researchers analyzed the networks behind creative triumph in economics, ecology, and Broadway musicals, they found a universal setup: thriving ecosystems had porous boundaries where individuals moved easily among teams. The 1920s Broadway era of repeat collaborations among Porter, Berlin, and Gershwin had a 90 percent flop…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Novel combinations can be ignored or fail, so network openness must coexist with standards for evidence and follow-through rather than substituting perpetual mixing for evaluation."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because porous networks create the interfaces where ideas combine, institutions should design for permeability across teams and disciplines, judging the larger system and not only the efficiency of established teams."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Institutions Must Teach Reasoning and Protect Exploration as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R40",
+      "name": "Exploratory Slack Is a Necessary Cost of Breakthroughs",
+      "path": "threads/Exploratory Slack Is a Necessary Cost of Breakthroughs.md",
+      "note_sha256": "806c779c05d5efdf3c5a6df6e9937d4cea3e2c524f27eb0fa7fc39ec0fa150c7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why can demanding efficiency from research be self-defeating, and what must be protected instead?” with the scoped proposition: Exploratory slack is a necessary cost of breakthroughs: research cultures that demand immediate predictable output can suppress the probing, synthesis, and apparently inefficient work from which unexpected discoveries emerge."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Breakthroughs begin without obvious application”) → implication (“Reserve capacity for curiosity-driven work”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Oliver Smithies and Saturday morning experiments anchor is bound to unit-020-v1-chapter-12.md and explains its evidentiary role: Oliver Smithies used Saturday mornings, when the lab was empty and he could be irrational, to experiment freely; one such morning, a childhood memory of his mother starching shirts led him to substitute starch gel for paper and invent gel electrophoresis, revolutionizing biology and chemistry. His lab labeled damaged equipment…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "Exploration needs resources and review, but requiring it to predict its own discovery defeats its purpose, so the slack is bounded by accountability rather than by near-term return on investment."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because exploratory slack is a necessary cost of breakthroughs, funders and institutions should reserve protected capacity for curiosity-driven work and informal connection rather than demanding predictable output from every project."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Institutions Must Teach Reasoning and Protect Exploration as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R41",
+      "name": "Experimentation Has Uneven Costs and Uneven Returns",
+      "path": "threads/Experimentation Has Uneven Costs and Uneven Returns.md",
+      "note_sha256": "ebfee0090cd679b81f62f4dced0543fc62e8c5c3a03967fbe2a1b6dfe552d730",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “Why does creative exploration look inefficient even when it is the best strategy, and how should it be judged?” with the scoped proposition: Experimentation has uneven costs and uneven returns: creative exploration produces many failures and ordinary results while preserving the possibility of unusually large discoveries, so its path cannot look reliably efficient in retrospect or in real time."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Original work tests possibilities with unknown outcomes”) → implication (“Near-term hit rate biases toward incremental work”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Edison's thousand patents and many duds anchor is bound to unit-021-v1-conclusion.md and explains its evidentiary role: Thomas Edison held more than a thousand patents, most completely unimportant, sandwiched landmarks like the light bulb and phonograph among failures, and was rejected for many more. Rachel Whiteread won the Turner Prize and the Anti-Turner Prize in the same year. Howard Scott Warshaw designed Atari's bestselling original title…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "High variance does not excuse careless experimentation; learning requires feedback, reflection, and the ability to stop unpromising paths, so the variance is structured, not reckless."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because experimentation has uneven returns, evaluators should judge creative work by portfolio outcomes over time rather than by near-term efficiency, accepting that breakthroughs travel with many duds."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Institutions Must Teach Reasoning and Protect Exploration as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "R42",
+      "name": "Specialization Should Follow Evidence Rather Than Fear of Being Behind",
+      "path": "threads/Specialization Should Follow Evidence Rather Than Fear of Being Behind.md",
+      "note_sha256": "10acb251318ad3038207f6995c48c37814a05f4aebddaa1322c2f583e568edc6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {
+          "dimension": "claim",
+          "score": 2,
+          "rationale": "Answers “How should someone decide when and what to specialize in, given uncertainty about their own future?” with the scoped proposition: Specialization should follow evidence rather than fear of being behind: specialization remains valuable when chosen in response to evidence about a problem and a fit rather than to premature comparison with another person's timeline."
+        },
+        {
+          "dimension": "reasoning",
+          "score": 2,
+          "rationale": "The ordered moves run premise (“Breadth and detours become inputs to later depth”) → implication (“Compare progress to your own evidence, not others' timelines”), giving the supporting decoder a claim-specific inferential sequence."
+        },
+        {
+          "dimension": "source_grounding",
+          "score": 2,
+          "rationale": "The Caesar weeping before Alexander's statue anchor is bound to unit-021-v1-conclusion.md and explains its evidentiary role: Two Roman historians recorded that the young Julius Caesar, seeing a statue of Alexander the Great, wept that Alexander at his age had conquered nations while he had done nothing memorable, a fear of being behind that soon became irrelevant when Caesar took charge of the Roman Republic. The book's one-sentence advice, don't fee…"
+        },
+        {
+          "dimension": "qualification",
+          "score": 2,
+          "rationale": "This is not a promise that every experiment will pay off or that external constraints disappear, so the advice targets the decision criterion, not a guarantee of success."
+        },
+        {
+          "dimension": "consequence",
+          "score": 2,
+          "rationale": "Because specialization should follow evidence, individuals should run informed experiments, compare their progress against their own evolving fit, and choose focus in response to what they learn rather than to a fear of being behind."
+        },
+        {
+          "dimension": "connections",
+          "score": 2,
+          "rationale": "Explains Career Design Should Improve Match Quality Before It Demands Persistence as elaboration, so the links state argument roles rather than serving as bare navigation."
+        }
+      ]
+    }
+  ]
+}

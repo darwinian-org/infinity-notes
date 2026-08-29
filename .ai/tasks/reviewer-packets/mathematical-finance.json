@@ -1,0 +1,1204 @@
+{
+  "packet_version": 1,
+  "status": "DRAFT - unsigned reviewer packet; NOT an acceptance record",
+  "book": "mathematical-finance",
+  "generated_at": "2026-08-20T20:07:02Z",
+  "section_records_sha256": "35ae9d545346c63f4559ceb8b366de3a8da9d57722dc82d7e85e0e45274044c8",
+  "score_summary": {
+    "concepts": {"total": 18, "score2": 13, "below2": 5},
+    "threads": {"total": 40, "score2": 33, "below2": 7}
+  },
+  "flags": [
+    {
+      "kind": "concept",
+      "id": "binomial-tree-model",
+      "path": "concepts/Binomial Tree Model.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The definition says d < 1/u is typical, but Chapter 3's Cox-Ross-Rubinstein construction explicitly takes d = 1/u.",
+      "suggested_repair": "Replace d < 1/u with the source's d = 1/u specialization, or omit that relation and retain only the no-arbitrage condition d < R < u."
+    },
+    {
+      "kind": "concept",
+      "id": "binomial-tree-model",
+      "path": "concepts/Binomial Tree Model.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "Backward induction discounts by exp(-r delta-t) while q is defined with R after R was set to 1+r, leaving the per-step compounding convention inconsistent.",
+      "suggested_repair": "Use V = (qVu + (1-q)Vd)/R with R = 1+r per period, or define R = exp(r delta-t) before using exponential discounting."
+    },
+    {
+      "kind": "concept",
+      "id": "binomial-tree-model",
+      "path": "concepts/Binomial Tree Model.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Chapter 3 anchor supports d = 1/u and per-period discounting by 1/R, not the rendered parameter and discount conventions.",
+      "suggested_repair": "Re-render the parameterization directly from Chapter 3's multi-period tree and state any continuous-compounding conversion explicitly."
+    },
+    {
+      "kind": "concept",
+      "id": "black-scholes-model",
+      "path": "concepts/Black-Scholes Model and Formula.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The displayed call formula omits the dividend-yield factor even though it is presented without a zero-dividend restriction and Chapter 3 explicitly treats q as one of the six inputs.",
+      "suggested_repair": "Either label the formula as the zero-dividend special case or render the source's dividend-paying call formula and matching d1 definition."
+    },
+    {
+      "kind": "concept",
+      "id": "black-scholes-model",
+      "path": "concepts/Black-Scholes Model and Formula.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Chapter 3 source describes a dividend-paying asset and a formula with S0, K, T, r, q, and sigma, while the rendered equation silently drops q.",
+      "suggested_repair": "Bind the equation to the six-parameter source formula or explicitly cite it as the q = 0 specialization."
+    },
+    {
+      "kind": "concept",
+      "id": "risk-measures-coherence",
+      "path": "concepts/Coherent Risk Measures.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The note says the source has four axioms, omits R(0)=0, and gives cash translation as R(X+c)=R(X)+c; Chapter 7 lists five conditions and R(X+a)=R(X)-a for portfolio value X.",
+      "suggested_repair": "Restore all five source conditions, including normalization, and use the source's portfolio-value sign convention consistently throughout."
+    },
+    {
+      "kind": "concept",
+      "id": "risk-measures-coherence",
+      "path": "concepts/Coherent Risk Measures.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The central axiom list contradicts the Chapter 7 anchor in both its count and cash-translation sign.",
+      "suggested_repair": "Re-transcribe the five Chapter 7 axioms exactly, then explain any alternative loss-variable convention as an explicit conversion."
+    },
+    {
+      "kind": "concept",
+      "id": "fundamental-theorem-asset-pricing",
+      "path": "concepts/Fundamental Theorem of Asset Pricing.md",
+      "dimension": "definition",
+      "score": 2,
+      "concern": "Reservation: the opening iff statement is the book's simplified formulation; the same note later acknowledges that the definitive theorem modifies both arbitrage and the risk-neutral distribution.",
+      "suggested_repair": "Label the opening as the book's simplified FTAP statement and point immediately to the admissibility and measure refinements described later."
+    },
+    {
+      "kind": "concept",
+      "id": "volatility-surface",
+      "path": "concepts/Implied Volatility and the Volatility Surface.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The operation groups rough volatility with models that retain predictive power, but Chapter 8 says rough models calibrate easily and does not itself establish their predictive performance.",
+      "suggested_repair": "Separate Chapter 3's predictive-power claim for stochastic volatility from Chapter 8's narrower rough-volatility calibration claim."
+    },
+    {
+      "kind": "concept",
+      "id": "volatility-surface",
+      "path": "concepts/Implied Volatility and the Volatility Surface.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The rough-volatility example attributes retained predictive power to Chapter 8, whose normalized text only claims easy calibration to implied-volatility surfaces.",
+      "suggested_repair": "Restrict the rough-volatility anchor to calibration and non-semimartingale volatility, unless another exact source passage supports prediction."
+    },
+    {
+      "kind": "concept",
+      "id": "risk-neutral-pricing",
+      "path": "concepts/Risk-Neutral Pricing.md",
+      "dimension": "definition",
+      "score": 0,
+      "concern": "The note defines the risk-neutral probability as unique without limiting that statement to complete markets, contradicting Chapter 3's trinomial example with many risk-neutral measures.",
+      "suggested_repair": "Define risk-neutral pricing using a martingale measure, then state that the measure and price are unique only when the market is complete."
+    },
+    {
+      "kind": "concept",
+      "id": "risk-neutral-pricing",
+      "path": "concepts/Risk-Neutral Pricing.md",
+      "dimension": "operation",
+      "score": 1,
+      "concern": "The replication-to-expectation mechanism is explained as universal without stating that exact replication, and therefore a unique expectation price, fails for non-replicable claims in incomplete markets.",
+      "suggested_repair": "Make replication conditional on claim attainability and explain that incomplete markets admit multiple martingale measures and arbitrage-free values."
+    },
+    {
+      "kind": "concept",
+      "id": "risk-neutral-pricing",
+      "path": "concepts/Risk-Neutral Pricing.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The examples are source-specific, but the synthesis generalizes the binomial and Black-Scholes uniqueness result past Chapter 3's explicit incomplete-market counterexample.",
+      "suggested_repair": "Add the trinomial counterexample to the grounding and scope every uniqueness statement to complete markets or replicable payoffs."
+    },
+    {
+      "kind": "concept",
+      "id": "risk-neutral-pricing",
+      "path": "concepts/Risk-Neutral Pricing.md",
+      "dimension": "boundaries",
+      "score": 1,
+      "concern": "The boundaries distinguish no-arbitrage and martingales but omit market completeness, the neighboring concept that determines whether the measure and price are unique.",
+      "suggested_repair": "Add a boundary against Market Completeness that separates existence of a martingale measure from uniqueness of that measure and price."
+    },
+    {
+      "kind": "thread",
+      "id": "M12",
+      "path": "threads/Forward Prices Are Model-Free.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The Rolls-Royce anchor says the 9.31 calculation uses the dividend, but Chapter 1 explicitly says dividends were ignored and would reduce the amount borrowed.",
+      "suggested_repair": "State that 9.31 comes from spot 9.13 and the six-month 2 percent rate with dividends ignored, then explain separately how dividends lower the forward price."
+    },
+    {
+      "kind": "thread",
+      "id": "M22",
+      "path": "threads/Geometric Brownian Motion Keeps Prices Non-Negative.md",
+      "dimension": "source_grounding",
+      "score": 2,
+      "concern": "Reservation: the note calls Samuelson's drifted exponential model geometric Brownian motion, while its Chapter 3 anchor reserves that name for the m=0 martingale case.",
+      "suggested_repair": "Clarify the book's naming convention and distinguish the general drifted Samuelson model from its m=0 martingale specialization."
+    },
+    {
+      "kind": "thread",
+      "id": "M15",
+      "path": "threads/Option Values Are Independent of the Drift.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The qualification vaguely says discrete hedging and model error reintroduce 'some dependence' on the true process without a source anchor or an explanation of which value or risk depends on drift.",
+      "suggested_repair": "Scope drift independence to frictionless perfect-replication pricing, then distinguish pricing from real-world risk management, where the physical process matters."
+    },
+    {
+      "kind": "thread",
+      "id": "M39",
+      "path": "threads/Post-Crisis Directions Broaden the Field.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "The stated overlap with network theory and computer science reinforces breadth but does not qualify the claim or expose a trade-off, uncertainty, or counterpressure.",
+      "suggested_repair": "Use Chapter 8's unresolved flash-crash mechanisms and its question about the social benefit of ultra-fast trading as concrete counterpressure."
+    },
+    {
+      "kind": "thread",
+      "id": "M17",
+      "path": "threads/Spanning Determines Completeness.md",
+      "dimension": "reasoning",
+      "score": 2,
+      "concern": "Reservation: the note first counts two traded assets including cash for two states, then repeats the source phrase 'n traded assets plus the bank account,' leaving n's counting convention ambiguous.",
+      "suggested_repair": "Define whether n counts states, risky assets, or non-cash spanning securities and reconcile the binomial and trinomial examples with that convention."
+    },
+    {
+      "kind": "thread",
+      "id": "M27",
+      "path": "threads/Stochastic and Rough Volatility Retain Predictive Power.md",
+      "dimension": "claim",
+      "score": 1,
+      "concern": "The claim assigns retained predictive power to rough-volatility models, while Chapter 8 only states that they calibrate easily to implied-volatility surfaces.",
+      "suggested_repair": "Split the supported claims: Chapter 3 motivates stochastic volatility for prediction; Chapter 8 supports rough volatility's calibration and non-semimartingale construction."
+    },
+    {
+      "kind": "thread",
+      "id": "M27",
+      "path": "threads/Stochastic and Rough Volatility Retain Predictive Power.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The Heston move is source-supported, but the rough-volatility move jumps from easy calibration to predictive power without an intervening source-backed inference.",
+      "suggested_repair": "Explain only the source-supported rough-volatility result or add an exact source anchor that demonstrates prediction across days."
+    },
+    {
+      "kind": "thread",
+      "id": "M27",
+      "path": "threads/Stochastic and Rough Volatility Retain Predictive Power.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The Chapter 8 anchor supports easy surface calibration with non-semimartingale volatility, not the rendered predictive-power attribution.",
+      "suggested_repair": "Narrow the Chapter 8 anchor to its actual calibration claim and keep prediction attached to Chapter 3's stochastic-volatility discussion."
+    },
+    {
+      "kind": "thread",
+      "id": "M27",
+      "path": "threads/Stochastic and Rough Volatility Retain Predictive Power.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The recommendation says practitioners can choose rough volatility for predictive dynamics, extending beyond the evidence recorded from Chapter 8.",
+      "suggested_repair": "Recommend Heston-type stochastic models for the source's predictive aim and describe rough models only by the calibration property the source establishes."
+    },
+    {
+      "kind": "thread",
+      "id": "M19",
+      "path": "threads/The Definitive FTAP Required Subtle Refinements.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The two moves say a general theorem was sought and that refinements were subtle, but never reconstruct the bounded-strategy problem or another refinement Chapter 3 actually outlines.",
+      "suggested_repair": "Add the doubling-strategy counterexample, explain why admissible wealth must be bounded below, and show how that changes the naive theorem."
+    },
+    {
+      "kind": "thread",
+      "id": "M19",
+      "path": "threads/The Definitive FTAP Required Subtle Refinements.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The concrete anchor establishes broad model scope, not what the refinements are; 'topology of the risk-neutral distribution' is asserted without a matching source passage.",
+      "suggested_repair": "Ground the note in Chapter 3's explicit doubling/admissibility discussion and remove or precisely source the topology statement."
+    },
+    {
+      "kind": "thread",
+      "id": "M19",
+      "path": "threads/The Definitive FTAP Required Subtle Refinements.md",
+      "dimension": "qualification",
+      "score": 1,
+      "concern": "Saying the details are too subtle for a Very Short Introduction is a format disclaimer, not a material boundary on the theorem or its use.",
+      "suggested_repair": "State the actual admissibility boundary: unlimited-loss doubling strategies defeat the naive no-arbitrage statement unless strategy values are bounded below."
+    },
+    {
+      "kind": "thread",
+      "id": "M04",
+      "path": "threads/The FTAP Unifies the Examples.md",
+      "dimension": "claim",
+      "score": 2,
+      "concern": "Reservation: the clean iff claim is the book's simplified statement and is only made safe later by a generic warning about modified definitions.",
+      "suggested_repair": "Mark the claim as the book's simplified FTAP and surface the admissible-strategy caveat in the claim paragraph rather than only under limits."
+    },
+    {
+      "kind": "thread",
+      "id": "M37",
+      "path": "threads/VaR Fails Coherence Expected Shortfall Passes.md",
+      "dimension": "source_grounding",
+      "score": 0,
+      "concern": "The concrete anchor paraphrases subadditivity as saying a combined portfolio cannot increase risk; Chapter 7 says its risk cannot exceed the sum of the two individual risks.",
+      "suggested_repair": "Render the exact inequality R(X1+X2) <= R(X1)+R(X2) and explain that combined risk may rise, but not beyond the sum."
+    },
+    {
+      "kind": "thread",
+      "id": "M06",
+      "path": "threads/Volatility Is Not Constant.md",
+      "dimension": "reasoning",
+      "score": 1,
+      "concern": "The third move states that Chapter 8's rough-volatility models retain predictive power, but the source passage establishes easy calibration rather than prediction.",
+      "suggested_repair": "Keep prediction tied to Chapter 3's stochastic-volatility move and describe rough volatility by Chapter 8's supported calibration result."
+    },
+    {
+      "kind": "thread",
+      "id": "M06",
+      "path": "threads/Volatility Is Not Constant.md",
+      "dimension": "source_grounding",
+      "score": 1,
+      "concern": "The smile and local-volatility anchors are precise, but the rough-volatility anchor overstates Chapter 8 by adding retained predictive power.",
+      "suggested_repair": "Narrow the rough-volatility source claim to easy calibration with non-semimartingale volatility or add direct prediction evidence."
+    },
+    {
+      "kind": "thread",
+      "id": "M06",
+      "path": "threads/Volatility Is Not Constant.md",
+      "dimension": "consequence",
+      "score": 1,
+      "concern": "The model-selection consequence requires both calibration and cross-day prediction, but the note has not grounded that requirement for rough volatility.",
+      "suggested_repair": "Separate the practitioner's criteria: surface fit for rough models as sourced, and predictive dynamics for stochastic models as sourced."
+    }
+  ],
+  "notes": [
+    {
+      "kind": "concept",
+      "id": "binomial-tree-model",
+      "name": "Binomial Tree Model",
+      "path": "concepts/Binomial Tree Model.md",
+      "note_sha256": "70e5ddb65b8597273c291517b1dc37b64dbae3b67df953ecc219b888ca77cf63",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 0, "rationale": "The discrete up/down model is recognizable, but d < 1/u contradicts Chapter 3's d = 1/u construction."},
+        {"dimension": "operation", "score": 1, "rationale": "Backward induction and American exercise are explained, but the R and exponential-discount conventions are not reconciled."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Preface and Chapter 3 examples are specific, yet the rendered parameterization diverges from the normalized chapter."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It clearly separates the discrete tree from continuous Black-Scholes and from the general risk-neutral recipe."},
+        {"dimension": "book_role", "score": 2, "rationale": "It explicitly powers M13 and M23 and provides the book's pedagogical route into arbitrage pricing."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "black-scholes-model",
+      "name": "Black-Scholes Model and Formula",
+      "path": "concepts/Black-Scholes Model and Formula.md",
+      "note_sha256": "2eacf7640d8cfcda9a3ce9dcb9dee25e55be48e08b88a41ec3d6f4f12c697c79",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It identifies geometric Brownian motion, the call formula, delta replication, and the frictionless constant-volatility assumptions."},
+        {"dimension": "operation", "score": 1, "rationale": "Risk-neutral valuation, the PDE, and delta are explanatory, but the displayed call formula silently omits dividend yield."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The preface and Chapters 1 and 3 anchors are concrete, but Chapter 3's six-parameter formula includes q."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the continuous benchmark from the binomial approximation and the empirical volatility surface."},
+        {"dimension": "book_role", "score": 2, "rationale": "It anchors M05 and supplies the benchmark qualified by the book's volatility branch."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "brownian-motion-stochastic-calculus",
+      "name": "Brownian Motion and Ito Calculus",
+      "path": "concepts/Brownian Motion and Ito Calculus.md",
+      "note_sha256": "a191e2d3e55335e9d5c8686b6ff6c8d02ff5a079a04c2e7bf3c9692bf183ecac",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines independent normal increments, continuous nowhere-differentiable paths, and Ito calculus as the required replacement calculus."},
+        {"dimension": "operation", "score": 2, "rationale": "Ito's lemma, Samuelson's exponential model, and the smooth-path arbitrage mechanism show how the machinery operates."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface's Ito emphasis and Chapter 3's nowhere-differentiability argument are both specifically reconstructed."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the stochastic machinery from Black-Scholes and Brownian motion from the broader martingale class."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies the machinery for M05 and the direct premise for M20."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "calibration-model-error",
+      "name": "Calibration and Model Error",
+      "path": "concepts/Calibration and Model Error.md",
+      "note_sha256": "0f39e7795b3852bf91d4f24afcfdc772082e32f26b23724bc9221341f0a5f25e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "Calibration is precisely separated from statistical estimation, with model error tied to divergent new-option prices and Knightian uncertainty."},
+        {"dimension": "operation", "score": 2, "rationale": "The squared-pricing-error objective and the calibration-without-prediction consequence explain the procedure and its limitation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Five chapter-specific cases span local volatility, rates, credit, and portfolio estimation rather than relying on generic examples."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the fitting procedure from both the volatility-surface data and the credit models being fitted."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is explicitly the recurring limit behind M26 and M33 across the book's model families."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "risk-measures-coherence",
+      "name": "Coherent Risk Measures",
+      "path": "concepts/Coherent Risk Measures.md",
+      "note_sha256": "fb616e634671f84d9f0797747cefb221cb849c4029c4e9384eea8f5046d8e67c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 0, "rationale": "The rendered four-axiom list omits normalization and reverses Chapter 7's cash-translation sign for portfolio values."},
+        {"dimension": "operation", "score": 2, "rationale": "The VaR quantile, Expected Shortfall tail expectation, BIS shift, and estimation cost explain how the measures behave."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "Its central formal definition directly contradicts the five conditions in normalized Chapter 7."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates risk measurement from allocation choice and coherence from the estimation problem."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supports M37 and locates real-world risk measurement outside the arbitrage-pricing core."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "credit-default-models",
+      "name": "Credit Risk and Default Models",
+      "path": "concepts/Credit Risk and Default Models.md",
+      "note_sha256": "4541a0ebdf3067f6ccf65f285c6b1aa6ff9b829c49d6c1d64289a73a7e0818b8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines default-time modelling and distinguishes structural put/barrier models from reduced-form intensity models."},
+        {"dimension": "operation", "score": 2, "rationale": "CDS calibration, survival probability, hedging sensitivities, and multi-name correlation limits form a coherent mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface, CDS introduction, Chapter 5 model families, and Chapter 8 XVA expansion are specifically anchored."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It contrasts discrete default with default-free curve dynamics and separates credit models from their calibration procedure."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the concept hub for M08 and the structural, reduced-form, and CVA descendants."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "dutch-book-argument",
+      "name": "Dutch Book Argument",
+      "path": "concepts/Dutch Book Argument.md",
+      "note_sha256": "da219ea7f5d624c3e961ed83b0a5d30cd1d1af844c8be3366b6195708c0c2f0c",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It identifies inconsistent implied probabilities, guaranteed bookie loss, fair odds, and the result's Ramsey-De Finetti provenance."},
+        {"dimension": "operation", "score": 2, "rationale": "Computing implied probabilities and combining positive and negative bets explains how inconsistency becomes arbitrage."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface's subjectivist link and Chapter 2's consistent-odds theorem are both specifically explained."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes fixed-odds gambling from financial no-arbitrage and the later continuous-trading FTAP."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies the precursor used by M11 and the conceptual bridge in M01."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fractional-reserve-banking",
+      "name": "Fractional-Reserve Banking and Leverage",
+      "path": "concepts/Fractional-Reserve Banking and Leverage.md",
+      "note_sha256": "a05b8eda34753e31becbe2128fc947538be0777cee86c8069c4cb6972decbdf6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines fractional reserves, money creation, leverage, and the inability to satisfy all deposit withdrawals simultaneously."},
+        {"dimension": "operation", "score": 2, "rationale": "The ten-percent reserve example and inter-bank freeze show how leverage becomes systemic liquidity risk."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 1's one-to-nine-million example and Chapter 8's liquidity-crisis diagnosis are accurately reconstructed."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates systemic banking leverage from individual default models and from traded-market microstructure."},
+        {"dimension": "book_role", "score": 2, "rationale": "It provides the structural premise for M38 and the post-crisis branch of the root argument."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "fundamental-theorem-asset-pricing",
+      "name": "Fundamental Theorem of Asset Pricing",
+      "path": "concepts/Fundamental Theorem of Asset Pricing.md",
+      "note_sha256": "e9fdefab025fd7e7ee99c42b880b72890f2321ece74bf4c85da4c1def32861d3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It states the book's no-arbitrage/martingale-measure equivalence and separately identifies uniqueness with completeness, with a simplification reservation flagged."},
+        {"dimension": "operation", "score": 2, "rationale": "The equivalent-measure change, discounted martingale equation, and expectation valuation explain the theorem's inferential use."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Preface centrality, the Dutch Book precursor, and Delbaen-Schachermayer's dated refinements are source-specific anchors."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the economic no-arbitrage condition from the theorem and the martingale property from the existence bridge."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is explicitly the unifying result of M04 and one half of the root thread's organizing axis."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "volatility-surface",
+      "name": "Implied Volatility and the Volatility Surface",
+      "path": "concepts/Implied Volatility and the Volatility Surface.md",
+      "note_sha256": "898b29f438bef1a6c3d9d4ff228c66bbd2f42c8c376560cf7dda1e295b211907",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines implied volatility by inversion, the strike-maturity surface, and the smile's contradiction of constant-volatility Black-Scholes."},
+        {"dimension": "operation", "score": 1, "rationale": "Surface inversion and local-volatility calibration are clear, but rough-volatility prediction is asserted beyond Chapter 8's claim."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 3's smile is precise; the Chapter 8 rough-volatility anchor supports calibration, not retained prediction."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes the empirical surface from the Black-Scholes benchmark and from calibration as a fitting method."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the empirical problem driving M06 and its local, stochastic, and rough modelling responses."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-completeness",
+      "name": "Market Completeness",
+      "path": "concepts/Market Completeness.md",
+      "note_sha256": "c32d252d162d82893e334632c37922737c5ac0851dfeb4ef3ca687a893a9a307",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines completeness through universal replication and equivalent uniqueness of the risk-neutral measure."},
+        {"dimension": "operation", "score": 2, "rationale": "The state-spanning comparison explains why binomial prices are unique and trinomial prices form a range."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Both Chapter 3 examples are concrete and tied to the number of states, assets, and martingale measures."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates a market-wide spanning property from one hedge and existence from uniqueness in the FTAP."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies the condition stated by M03 and developed by M17."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "market-microstructure-lob",
+      "name": "Market Microstructure and the Limit Order Book",
+      "path": "concepts/Market Microstructure and the Limit Order Book.md",
+      "note_sha256": "1d74caa29415a7927d5258f9dcd78c29e32e3dd2e370a60d0c896d6d1a8443b3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines microstructure, bids, offers, the order book, price formation, impact, and optimal execution."},
+        {"dimension": "operation", "score": 2, "rationale": "Order consumption across price levels and Almgren-Chriss proportional impact explain the market mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapters 1, 2, and 8 anchor electronic trading, endogenous volatility, and the detailed order-book case."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It contrasts real spreads and impact with frictionless no-arbitrage and separates trading structure from bank leverage."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the concrete post-crisis topic used by M39 and the broader-field branch."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "martingale",
+      "name": "Martingale",
+      "path": "concepts/Martingale.md",
+      "note_sha256": "d807b2198ba59321e9dd47ad70c4a132956b302c661b5216caac727f6189a79a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It gives the conditional-expectation fair-game property and explicitly rejects independent increments as a requirement."},
+        {"dimension": "operation", "score": 2, "rationale": "Discounted prices under Q and compensated Poisson counts show continuous-price and point-event uses."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Fair games, Brownian discounted prices, and Chapter 5's compensated Poisson process provide three distinct anchors."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the general process property from Brownian motion and from the FTAP's existence theorem."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the process hinge used by M04 and M02 across pricing and credit."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "no-arbitrage-principle",
+      "name": "No-Arbitrage Principle",
+      "path": "concepts/No-Arbitrage Principle.md",
+      "note_sha256": "9fa2ce88737d19cf1479591cc2d1abf814a22264861049d9a1d50929613d35d0",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines a sure-profit/no-loss strategy and makes exclusion of such strategies the book's consistency condition."},
+        {"dimension": "operation", "score": 2, "rationale": "Replication, the Law of One Price, the binomial inequality, and the FTAP show the principle at several levels."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface, cash-and-carry, Dutch Book, and binomial replication furnish four explained source cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the condition from its theorem and from the constructive replication mechanism."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is explicitly load-bearing for M01 and inherited by the root's entire classical-pricing branch."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "perfect-hedging-replication",
+      "name": "Perfect Hedging and Replication",
+      "path": "concepts/Perfect Hedging and Replication.md",
+      "note_sha256": "30173c2916e9a2d421087d341701299f6b6e31071f81a312d6a69f97a8d92995",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines a self-financing portfolio matching every terminal state and connects setup cost to the Law of One Price."},
+        {"dimension": "operation", "score": 2, "rationale": "Binomial equations, continuous delta, portfolio composition, and self-financing rebalancing reconstruct replication."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The one-period equations and three-period self-financing scenario are both concrete Chapter 3 cases."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes construction from expectation pricing and one payoff's hedge from market-wide completeness."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the constructive engine for M16, M05, and the risk-neutral pricing thread."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "portfolio-optimization",
+      "name": "Portfolio Optimization and Utility",
+      "path": "concepts/Portfolio Optimization and Utility.md",
+      "note_sha256": "41fc2f4850e0152386d783e288ea32f6ddab26fa40e2a4ff7d64622df9f7680a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines allocation choice through Markowitz, Kelly, and Merton and separates optimization from arbitrage pricing."},
+        {"dimension": "operation", "score": 2, "rationale": "Mean-variance efficiency, growth maximization, expected utility, Sharpe ratio, and estimation sensitivity are coherently related."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface's fund-management framing and Chapter 6's three paradigms are specifically anchored."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It distinguishes allocation from risk measurement and real-world optimization from risk-neutral consistency pricing."},
+        {"dimension": "book_role", "score": 2, "rationale": "It supplies M35 and a distinct non-arbitrage region of M09."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "risk-neutral-pricing",
+      "name": "Risk-Neutral Pricing",
+      "path": "concepts/Risk-Neutral Pricing.md",
+      "note_sha256": "c827248ca04adc63abf65070145c7df50d4ae40f8a4c517330765e64cea0dcd4",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "definition", "score": 0, "rationale": "It calls the risk-neutral probability unique without the complete-market condition contradicted by Chapter 3's trinomial case."},
+        {"dimension": "operation", "score": 1, "rationale": "Replication and discounted expectation are clear for attainable claims, but incomplete-market multiplicity is omitted."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Four source-specific applications are present, yet the synthesis overgeneralizes uniqueness beyond their complete cases."},
+        {"dimension": "boundaries", "score": 1, "rationale": "No-arbitrage and martingales are distinguished, but Market Completeness—the uniqueness boundary—is absent."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is correctly placed at the computational heart of M02 and the rates extension M07."}
+      ]
+    },
+    {
+      "kind": "concept",
+      "id": "yield-curve-interest-rate-models",
+      "name": "Yield Curve and Interest-Rate Models",
+      "path": "concepts/Yield Curve and Interest-Rate Models.md",
+      "note_sha256": "88cacc4692f344e0dd2d386cb58b94ede7455b9a77b4b158b0b85a0471abcf17",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "definition", "score": 2, "rationale": "It defines the inferred zero-coupon term structure and names the short-rate, HJM, and LMM model families."},
+        {"dimension": "operation", "score": 2, "rationale": "Risk-neutral bond valuation, infinite dimensionality, PCA modes, and volatility-determined drifts explain curve modelling."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The preface, Chapter 1 bonds, and Chapter 4's model comparison supply source-specific recurrence."},
+        {"dimension": "boundaries", "score": 2, "rationale": "It separates the curve model family from the general pricing recipe and from discrete default-time models."},
+        {"dimension": "book_role", "score": 2, "rationale": "It is the object of M07 and the single curve later qualified by M30."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M10",
+      "name": "Arbitrage Means a Sure Profit with No Loss",
+      "path": "threads/Arbitrage Means a Sure Profit with No Loss.md",
+      "note_sha256": "d535498e50c429a8a5b1093d6d8b82f28b7076ab9a53336597f11176b62be585",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "The thread answers its definitional question with the source's precise sure-profit/no-loss criterion."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The racetrack definition and binomial replication give two distinct typed moves from meaning to enforcement."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Tipperary 100-for-98 case concretely demonstrates the Chapter 2 arbitrage."},
+        {"dimension": "qualification", "score": 2, "rationale": "Bid-ask spreads, short-sale constraints, and symmetric trading identify when textbook arbitrage is unavailable."},
+        {"dimension": "consequence", "score": 2, "rationale": "It turns the definition into a model test that the FTAP generalizes."},
+        {"dimension": "connections", "score": 2, "rationale": "The parent is explicitly elaborated and the Dutch Book note is identified as evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M09",
+      "name": "Beyond the Classical Core Lies a Broader Field",
+      "path": "threads/Beyond the Classical Core Lies a Broader Field.md",
+      "note_sha256": "2482e4736a7f3a38e9447319468a28d5ba3fd2f81a029888e34a5caab40239cf",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It identifies portfolio optimization, real-world risk, and post-crisis systems as distinct regions beyond classical pricing."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Three typed moves explain the optimization, measurement, and systemic/microstructure branches required of a major thread."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The 2008 liquidity-crisis anchor explains why the field broadened rather than merely listing new topics."},
+        {"dimension": "qualification", "score": 2, "rationale": "It explicitly says the broader field supplements rather than replaces the still-important arbitrage core."},
+        {"dimension": "consequence", "score": 2, "rationale": "It gives readers a two-region map and notes the absence of one post-crisis grand challenge."},
+        {"dimension": "connections", "score": 2, "rationale": "Five descendants have specific elaboration, evidence, or application roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M05",
+      "name": "Black-Scholes Is the Canonical Realization",
+      "path": "threads/Black-Scholes Is the Canonical Realization.md",
+      "note_sha256": "582c9157319ad3584649176a6fc2b154e0253e136c17fa38d51fc40e7790e6fc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It makes the contestable source-specific claim that Black-Scholes remains canonical despite empirically false assumptions."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Formula prominence, geometric-Brownian/delta mechanism, and premium-versus-realized robustness form three substantive moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The binomial convergence case explains how the model became pedagogically and computationally usable."},
+        {"dimension": "qualification", "score": 2, "rationale": "Frictionless continuous trading and the observed smile state concrete limits on robustness."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains benchmark use and the source's premium-volatility hedging prescription."},
+        {"dimension": "connections", "score": 2, "rationale": "Four links are assigned evidence, application, qualification, and counterpoint roles."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M34",
+      "name": "CVA and CDOs Operationalize Credit Risk",
+      "path": "threads/CVA and CDOs Operationalize Credit Risk.md",
+      "note_sha256": "91d760069aa8b512cbb8225b9e0e6b31e1ac4409633264c189e1b53c33607814",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It precisely joins post-crisis counterparty adjustments to the book's structured-credit CDO case."},
+        {"dimension": "reasoning", "score": 2, "rationale": "CVA's value difference and the CDO waterfall/rating conflict provide two distinct operational mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The payer/receiver swap example explains right-way and wrong-way CVA rather than merely naming the adjustment."},
+        {"dimension": "qualification", "score": 2, "rationale": "Computation cost and credit-data sparsity materially constrain the operationalized models."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why essentially every post-crisis contract now requires credit modelling."},
+        {"dimension": "connections", "score": 2, "rationale": "Parent, crisis evidence, and reduced-form prerequisite roles are explicit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M33",
+      "name": "Credit Modelling Can Never Be Exact",
+      "path": "threads/Credit Modelling Can Never Be Exact.md",
+      "note_sha256": "c6518d9515086da8ebec65e2eb148b9f2dca7d4d312aa06076de2d40b1bc56e6",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It ties credit inexactness to never-observed contagion parameters and Knightian uncertainty."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Never-occurred events and the risk/uncertainty distinction explain why calibration cannot close the gap."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 5's explicit comparison with option and interest-rate exactness supplies the concrete anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "The long history of reserve-backed insurance shows inexactness need not make the enterprise unusable."},
+        {"dimension": "consequence", "score": 2, "rationale": "It directs practitioners toward scenario dependence and reserves rather than false precision."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies both the major credit thread and the CVA/CDO application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M08",
+      "name": "Credit Risk Requires Default-Time Modelling",
+      "path": "threads/Credit Risk Requires Default-Time Modelling.md",
+      "note_sha256": "db3646e6a0851fe9993dc6ccbe3b04f48cc657eeb93bf6f10d63e2e1c15b4c6a",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states why volatility alone is insufficient and couples default-time modelling to data sparsity."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four moves cover problem, two model families, Knightian objection, and post-crisis CVA implication."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The two-firm diamond model demonstrates contagion mechanics and the resulting estimation gap."},
+        {"dimension": "qualification", "score": 2, "rationale": "It distinguishes risk-neutral CDS calibration from unobserved real-world contagion effects."},
+        {"dimension": "consequence", "score": 2, "rationale": "It gives a specific model-dependent valuation posture and explains universal post-crisis counterparty adjustments."},
+        {"dimension": "connections", "score": 2, "rationale": "Structural, reduced-form, inexactness, and CVA descendants each have a clear logical role."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M24",
+      "name": "Delta-Hedging Works If Premium Vol Exceeds Realized",
+      "path": "threads/Delta-Hedging Works If Premium Vol Exceeds Realized.md",
+      "note_sha256": "7629fa9fd568f9036942ded01c62a925c6c8e37a68278870f839013808467bce",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It precisely states Chapter 3's robustness condition connecting charged premium volatility and realized volatility."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The empirical-model objection and mathematical hedging reply directly resolve the question."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Quoting at the highest expected average volatility is the source's concrete practitioner case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Discrete rebalancing, transaction costs, and gap risk delimit the frictionless continuous result."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why Black-Scholes remains a usable hedge rather than only a theoretical formula."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies the Black-Scholes parent and feeds the Greeks application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M12",
+      "name": "Forward Prices Are Model-Free",
+      "path": "threads/Forward Prices Are Model-Free.md",
+      "note_sha256": "6be3ca3c7bcbcb31d28a3109eb852e3723344495ab4d2fb529583b298f3da93c",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It clearly states the cash-and-carry determinants and absence of a price-process model."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Buying spot, borrowing, and excluding deviations by arbitrage explain why the result is model-free."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The Rolls-Royce anchor incorrectly says the worked 9.31 price includes dividends, which the source explicitly ignores."},
+        {"dimension": "qualification", "score": 2, "rationale": "The forward/futures distinction under stochastic long-term interest rates supplies concrete counterpressure."},
+        {"dimension": "consequence", "score": 2, "rationale": "It specifies exactly which observed inputs practitioners need to quote a forward."},
+        {"dimension": "connections", "score": 2, "rationale": "It is correctly identified as an application of the no-arbitrage parent."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M22",
+      "name": "Geometric Brownian Motion Keeps Prices Non-Negative",
+      "path": "threads/Geometric Brownian Motion Keeps Prices Non-Negative.md",
+      "note_sha256": "df8f447c38630963b081a140ff2df28adc533afa852aea129c30a56aeedd41ee",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It identifies non-negativity and normal log-returns as Samuelson's correction to Bachelier's normal-price model."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The negative-price objection and exponential-process reply give a complete two-move mechanism."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's drift, volatility, and martingale discussion is specific, with a naming-convention reservation flagged."},
+        {"dimension": "qualification", "score": 2, "rationale": "Heavy tails and the volatility smile state exactly what non-negativity does not repair."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why the model became a tractable benchmark and what later models relax."},
+        {"dimension": "connections", "score": 2, "rationale": "It supports Black-Scholes and points to constant volatility as the counterpoint."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M18",
+      "name": "Greeks Manage Replication in Practice",
+      "path": "threads/Greeks Manage Replication in Practice.md",
+      "note_sha256": "cd8a3efee34c2ac15a770442799f29bc9d48c58bc24c9ef045ecbb5d6fc0d4cc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It specifies Delta, Gamma, Vega, and the Delta-neutral low-Gamma target rather than generically invoking sensitivities."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Definitions of the Greeks lead directly to the different frequencies of futures and option rehedging."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's threshold-triggered delta reset and costlier Gamma reset form a concrete trading-book case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Model-derived sensitivities and volatility-model error materially limit the practical hedge."},
+        {"dimension": "consequence", "score": 2, "rationale": "It provides an actionable hierarchy for delta, gamma, and vega management."},
+        {"dimension": "connections", "score": 2, "rationale": "It is an application of completeness/replication and is qualified by the premium-volatility result."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M07",
+      "name": "Interest-Rate Finance Extends Pricing to the Yield Curve",
+      "path": "threads/Interest-Rate Finance Extends Pricing to the Yield Curve.md",
+      "note_sha256": "1eed0925a867f50fc6cc6ed8f003c036f612aca0d32f8f55fe7025010e39b28e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the scalar-to-infinite-dimensional extension and why a separate model family is required."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Central object, inferred curve, and model-richness moves form a coherent major-thread progression."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Caps, caplets, swaptions, and Bermuda exercise provide source-specific instruments the models must price."},
+        {"dimension": "qualification", "score": 2, "rationale": "The post-2008 multiple-curve split directly limits the elegant single-curve framework."},
+        {"dimension": "consequence", "score": 2, "rationale": "It translates PCA's shift, twist, and hump into a model-selection and curve-reconciliation requirement."},
+        {"dimension": "connections", "score": 2, "rationale": "Construction, richness, crisis qualification, and pricing prerequisite roles are all explained."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M26",
+      "name": "Local Volatility Fits but Does Not Predict",
+      "path": "threads/Local Volatility Fits but Does Not Predict.md",
+      "note_sha256": "b5d0ea3c7669874329b79ea65e23aae620fe86dbd27329c9ad142a8764781a0e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It sharply contrasts exact same-day surface fit with failure of next-day prediction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Dupire inversion and daily re-estimation explain both the fit and the predictive failure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Chapter 3 risk-management use explains why a non-predictive model remains useful."},
+        {"dimension": "qualification", "score": 2, "rationale": "Finite observed strike-maturity points and required interpolation limit the exact-fit premise."},
+        {"dimension": "consequence", "score": 2, "rationale": "It assigns local volatility to current consistency and dynamic models to prediction."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies the smile response and contrasts directly with the stochastic/rough branch."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M00",
+      "name": "Mathematical Finance Is Organized by No-Arbitrage and the FTAP",
+      "path": "threads/Mathematical Finance Is Organized by No-Arbitrage and the FTAP.md",
+      "note_sha256": "966789aa87afe9dfc184099c05b1953317effc9453f06bf242742d9d1d1f0849",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "The root gives a source-specific central answer joining the classical no-arbitrage core to the post-2008 reorientation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Four typed moves cover founding focus, completion, crisis watershed, and broadened field as required for a root."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Bachelier-to-Lehman periodization and Chapter 8's reorientation provide the two required explained anchors."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves the continuing importance of classical pricing rather than declaring it obsolete after 2008."},
+        {"dimension": "consequence", "score": 2, "rationale": "It gives readers a usable classification for every topic in the book."},
+        {"dimension": "connections", "score": 2, "rationale": "All seven major regions are linked as prerequisites or elaborations with distinct explanations."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M01",
+      "name": "No-Arbitrage Is the Foundational Consistency Condition",
+      "path": "threads/No-Arbitrage Is the Foundational Consistency Condition.md",
+      "note_sha256": "9df8cda7ca8e4e27f505600a5f9987ced8fe85a429a8492ec29afdba3f311723",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It identifies no-arbitrage as the consistency condition unifying the book's classical theory."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Definition, Dutch Book precedent, and replication enforcement provide three logically distinct moves."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Black-Scholes abstract is explained as Dutch Book plus trading, not left as a bare quotation."},
+        {"dimension": "qualification", "score": 2, "rationale": "Symmetric betting and bounded-below strategies identify the technical conditions needed by the theorem."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains how consistency pricing avoids estimating real-world probabilities."},
+        {"dimension": "connections", "score": 2, "rationale": "Definition, historical evidence, and model-free forward application roles are explicit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M20",
+      "name": "Nowhere-Differentiable Paths Prevent Arbitrage",
+      "path": "threads/Nowhere-Differentiable Paths Prevent Arbitrage.md",
+      "note_sha256": "4c7f917d13f573ee175e258d859a92c503c09bf352cda37aa595d7c27d70776e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the source's smooth-slope arbitrage and Brownian-path response precisely."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Persistent positive slope yields a trade, while nowhere differentiability removes that continuous-path strategy."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's 'stochastic calculus tailored to finance' conclusion is explained through the path property."},
+        {"dimension": "qualification", "score": 2, "rationale": "Jump models are correctly separated from the continuous-path argument."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why Ito rather than ordinary calculus is required in continuous-time models."},
+        {"dimension": "connections", "score": 2, "rationale": "It is evidence for both the FTAP parent and the refinements thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M02",
+      "name": "Option Value Is Discounted Expected Payoff Under the Risk-Neutral Measure",
+      "path": "threads/Option Value Is Discounted Expected Payoff Under the Risk-Neutral Measure.md",
+      "note_sha256": "016df67b12879440a208883753563159e02ebbda11a5a9419d6ba01fd10d5ef4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It answers how pricing avoids physical-probability forecasts by using replication-bound risk-neutral expectation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Replication, expectation rewriting, and drift independence form a coherent three-move derivation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The explicit binomial q formula and its continuous-time form supply a concrete mathematical anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "It states that uniqueness fails when multiple risk-neutral measures exist in incomplete markets."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains the practical benefit of not estimating the source's 1,500-year drift parameter."},
+        {"dimension": "connections", "score": 2, "rationale": "Four descendants cover derivation, interpretation, drift evidence, and replication evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M15",
+      "name": "Option Values Are Independent of the Drift",
+      "path": "threads/Option Values Are Independent of the Drift.md",
+      "note_sha256": "f62a888b15020778ad94b8f9882e11c357e394f47188b0458b2004a6ba48ea95",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It combines drift independence with the source's memorable 1,500-year estimation consequence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Replacing physical drift by the riskless rate and the estimation horizon explain mechanism and importance."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The discounted-portfolio martingale calculation specifically shows why drift disappears."},
+        {"dimension": "qualification", "score": 1, "rationale": "The vague claim that real frictions reintroduce 'some dependence' is neither sourced nor semantically separated from pricing."},
+        {"dimension": "consequence", "score": 2, "rationale": "It directly explains why option pricing remains usable despite physical drift being unidentifiable."},
+        {"dimension": "connections", "score": 2, "rationale": "It serves as evidence for M02 and elaborates the pricing/physical-measure distinction."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M35",
+      "name": "Portfolio Theory Is a Distinct Optimization Paradigm",
+      "path": "threads/Portfolio Theory Is a Distinct Optimization Paradigm.md",
+      "note_sha256": "d124a03ddc7d51613243f9736b736cefd399c57df8d202ddba5b0f3de13e751e",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It names all three Chapter 6 paradigms and ties limited practical impact to parameter estimation."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The optimization-family mechanism and mean-return estimation objection resolve both parts of the question."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The two-security correlation example demonstrates diversification's quantitative portfolio effect."},
+        {"dimension": "qualification", "score": 2, "rationale": "It distinguishes real-world estimated optimization from replication-secured arbitrage pricing."},
+        {"dimension": "consequence", "score": 2, "rationale": "It recommends parameter-sensitive use supplemented by diversification and scenarios."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates the broader-field parent and connects to the neighboring real-world risk enterprise."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M39",
+      "name": "Post-Crisis Directions Broaden the Field",
+      "path": "threads/Post-Crisis Directions Broaden the Field.md",
+      "note_sha256": "f459c354258b66a19e872930c615a6d6216d0049c27563defd0fea4746c0e555",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It specifically names banking networks, microstructure, execution, and machine learning and contrasts them with the FTAP era."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Network propagation and algorithmic order-book work supply two distinct post-crisis mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 8's enlarged toolkit and lack of a single grand challenge form a concrete source conclusion."},
+        {"dimension": "qualification", "score": 1, "rationale": "Cross-disciplinary overlap confirms breadth but does not provide a boundary, objection, uncertainty, or trade-off."},
+        {"dimension": "consequence", "score": 2, "rationale": "It directs entrants toward a broad toolkit and engagement with several neighboring disciplines."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates M09 and identifies the liquidity crisis as its motivating prerequisite."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M32",
+      "name": "Reduced-Form Models Use the Compensated Poisson Process",
+      "path": "threads/Reduced-Form Models Use the Compensated Poisson Process.md",
+      "note_sha256": "92dc10ade5e2321350163ef60e8af6c20c5d9ce3f79b2e3e2ab438615fb8efa8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It identifies default intensity and the compensated Poisson martingale as the reduced-form construction."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Hazard-based survival and the point-event/Brownian analogy explain tractability."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Exponential memorylessness and process restart provide the required concrete source anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "Stochastic intensities can model contagion, but multi-name calibration remains limited by sparse data."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains the path from a point-event martingale to CDS baskets and CDO models."},
+        {"dimension": "connections", "score": 2, "rationale": "Parent evidence, structural counterpoint, and CVA/CDO application roles are explicit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M16",
+      "name": "Replication Forces the Law of One Price",
+      "path": "threads/Replication Forces the Law of One Price.md",
+      "note_sha256": "7af5198d900cf46b72e589cc76c693b8f73f63a7155ff51a9abf30931b4f7a31",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It precisely relates payoff replication, setup cost, unique value, and the Law of One Price."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Solving terminal-state equations leads directly to the equal-cash-flow price inference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The three-period self-financing path shows replication surviving every realized up/down sequence."},
+        {"dimension": "qualification", "score": 2, "rationale": "Transaction costs replace exact equality with an explicit no-arbitrage band."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains why finding and managing the hedge becomes the practical pricing problem."},
+        {"dimension": "connections", "score": 2, "rationale": "It evidences the expectation-pricing parent and feeds the Greeks application."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M36",
+      "name": "Risk Management Lives in the Real-World Measure",
+      "path": "threads/Risk Management Lives in the Real-World Measure.md",
+      "note_sha256": "e70c8423ccd49f2f1b6ed2723b5adb30f772ccb7ee4a93afe58fa3ee0588e0d7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It clearly distinguishes outcome measurement under physical probabilities from consistency pricing under Q."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Real-world outcomes lead to quantile forecasts and probability-integral-transform backtesting."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The one-week physical simulation followed by risk-neutral valuation concretely exhibits the two-measure calculation."},
+        {"dimension": "qualification", "score": 2, "rationale": "It notes that valuation and outcomes remain complementary despite requiring distinct measures."},
+        {"dimension": "consequence", "score": 2, "rationale": "It assigns econometrics to risk forecasts and Q valuation to mark-to-market work."},
+        {"dimension": "connections", "score": 2, "rationale": "It evidences M09, applies through M37, and contrasts with the risk-neutral-probability thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M17",
+      "name": "Spanning Determines Completeness",
+      "path": "threads/Spanning Determines Completeness.md",
+      "note_sha256": "7aed64bd96b2d6ae93b47e41886b150f87827b7d65d0ce58c3ea14c0afe0a7d8",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "The binomial/trinomial contrast makes the spanning criterion and its pricing consequence explicit."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Two-state uniqueness and three-state underdetermination explain completeness, with the asset-count convention flagged as a reservation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's equations-versus-unknowns comparison concretely supports the market distinction."},
+        {"dimension": "qualification", "score": 2, "rationale": "It correctly treats completeness as model-relative and alterable by adding a traded claim."},
+        {"dimension": "consequence", "score": 2, "rationale": "It connects state spanning to the decision whether unique pricing needs an extra traded asset."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates M03 and qualifies the uniqueness of expectation pricing."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M27",
+      "name": "Stochastic and Rough Volatility Retain Predictive Power",
+      "path": "threads/Stochastic and Rough Volatility Retain Predictive Power.md",
+      "note_sha256": "124724fc4acb3e4682dbf18ca8aa8b7945adc9ee362e52fa528dfa840dc4704f",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 1, "rationale": "Heston prediction is supported, but retained predictive power is extended to rough volatility without direct Chapter 8 evidence."},
+        {"dimension": "reasoning", "score": 1, "rationale": "The Heston move is explanatory; the rough move jumps from easy calibration to prediction."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "Chapter 8 grounds non-semimartingale rough calibration, not the thread's predictive-power attribution."},
+        {"dimension": "qualification", "score": 2, "rationale": "It specifically explains why non-semimartingale volatility avoids the traded-asset arbitrage objection."},
+        {"dimension": "consequence", "score": 1, "rationale": "The practitioner recommendation relies on the same unsupported rough-prediction claim."},
+        {"dimension": "connections", "score": 2, "rationale": "It supports the volatility parent and contrasts explicitly with non-predictive local volatility."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M21",
+      "name": "Strategies Must Be Bounded to Rule Out Doubling",
+      "path": "threads/Strategies Must Be Bounded to Rule Out Doubling.md",
+      "note_sha256": "e380e57b0e6cd272b592d76faf9356b01516c8325cfbd85eb18bc891354b6e51",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the exact admissibility condition and the doubling strategy it excludes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Exponential stake growth produces apparent guaranteed profit, and a lower wealth bound blocks it."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Vanity Fair and Baden Baden history makes the Chapter 3 martingale example concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "It separates the theorem's explicit model assumption from real capital and margin constraints."},
+        {"dimension": "consequence", "score": 2, "rationale": "It restricts FTAP coverage to admissible bounded-below hedging strategies."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies M04 and supplies an explicit refinement for M19."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M31",
+      "name": "Structural Models Equate Default with a Put",
+      "path": "threads/Structural Models Equate Default with a Put.md",
+      "note_sha256": "34e4bb3a2cdfe6a72ad559ddadd271f7a9a908446c704b53583ec7f7c2148bed",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states both the put/barrier representation and the practical obstacle of unobservable firm value."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Merton's payoff construction and the observability objection directly answer mechanism and limitation."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Black-Cox first-barrier extension is a concrete development beyond terminal-date default."},
+        {"dimension": "qualification", "score": 2, "rationale": "It explains the practical move to abstract calibrated factors after dropping literal firm value."},
+        {"dimension": "consequence", "score": 2, "rationale": "It preserves the put/barrier intuition while limiting direct operational use."},
+        {"dimension": "connections", "score": 2, "rationale": "It evidences the credit parent and contrasts with reduced-form intensity modelling."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M30",
+      "name": "The 2008 Crisis Split the Single Curve",
+      "path": "threads/The 2008 Crisis Split the Single Curve.md",
+      "note_sha256": "35e2161bac79153d91bb792bad3303171da805633d9be3ef68140cf1265a4fc7",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It links inter-bank credit risk and LIBOR manipulation to the post-crisis multiple-curve world."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Maturity-dependent bank risk and benchmark manipulation explain two distinct breaks with the single curve."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 4's conclusion that rates are no longer insulated from credit is the concrete anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "The source-era uncertainty over replacing LIBOR is bounded by the stock of live contracts."},
+        {"dimension": "consequence", "score": 2, "rationale": "It requires multiple curve construction and integrated inter-bank credit treatment."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies the rates parent and identifies default-time credit as the causal evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M38",
+      "name": "The 2008 Crisis Was a Liquidity Crisis",
+      "path": "threads/The 2008 Crisis Was a Liquidity Crisis.md",
+      "note_sha256": "3bd43a19eb04aafc54e07b181978372072dcbe67c65045e7232032d7162ff7e4",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It gives the book's specific liquidity, leverage, RMBS/CDO, and rating-agency diagnosis and its quant-labor consequence."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Fractional-reserve vulnerability leads to the inter-bank freeze amid mistrusted structured-credit assets."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Northern Rock and Lehman's dated failures provide two diagnostic cases rather than a generic crisis summary."},
+        {"dimension": "qualification", "score": 2, "rationale": "The source's allocation of blame prevents the 'not pricing mathematics' claim from absolving quants entirely."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains the shift from exotic trading desks toward risk management and XVA."},
+        {"dimension": "connections", "score": 2, "rationale": "It evidences the broader field, motivates new directions, and connects CDO structure to the crisis."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M13",
+      "name": "The Binomial Price Is Discounted Expectation Under q",
+      "path": "threads/The Binomial Price Is Discounted Expectation Under q.md",
+      "note_sha256": "e7abfebcd43c3f70e8d5b835645b0173d0609d84b371fdae002d0b55a903b396",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the explicit q formula, discounted payoff expectation, and continuous-time generalization."},
+        {"dimension": "reasoning", "score": 2, "rationale": "One-period replication and multi-period backward induction explain how the expectation form propagates."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The spot-100, q=0.5286, value-8.579 call calculation is a specific Chapter 3 anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "It correctly limits unique expectation pricing to complete models."},
+        {"dimension": "consequence", "score": 2, "rationale": "It connects the formula to the tree's implementable backward-induction algorithm."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates M02, carries the physical-probability warning, and feeds the Black-Scholes approximation."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M23",
+      "name": "The Binomial Tree Approximates Black-Scholes",
+      "path": "threads/The Binomial Tree Approximates Black-Scholes.md",
+      "note_sha256": "a42170e0e00e6af7c91e1897303651063f366432609b514a533b85f2c2b2f380",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It combines the tree's pedagogical, convergence, computational, and American-option roles."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Mean/variance matching plus the CLT and American backward exercise supply two complete mechanisms."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The source's practical preference for trinomial flexibility usefully qualifies the named binomial method."},
+        {"dimension": "qualification", "score": 2, "rationale": "It specifies that convergence requires reparameterization preserving mean and variance at each refinement."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains how the tree made continuous-time theory implementable in a few lines of code."},
+        {"dimension": "connections", "score": 2, "rationale": "It applies the Black-Scholes parent and depends explicitly on the binomial expectation formula."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M19",
+      "name": "The Definitive FTAP Required Subtle Refinements",
+      "path": "threads/The Definitive FTAP Required Subtle Refinements.md",
+      "note_sha256": "63aec59cd57b14cfb34fddaf0e91169b07d5102fab92a40ef6700aca6a17a611",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It clearly states the twenty-year Delbaen-Schachermayer result and the two categories needing refinement."},
+        {"dimension": "reasoning", "score": 1, "rationale": "It repeats that refinements were subtle without explaining the bounded-strategy issue Chapter 3 actually develops."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The broad model-class anchor does not ground the refinements, and the topology phrase lacks an exact source basis."},
+        {"dimension": "qualification", "score": 1, "rationale": "A format disclaimer replaces a material statement of the theorem's admissibility boundary."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains the value of one characterization replacing separate case-by-case proofs."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates M04 and points to bounded strategies and path regularity as evidence."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M11",
+      "name": "The Dutch Book Theorem Is the Precursor of FTAP",
+      "path": "threads/The Dutch Book Theorem Is the Precursor of FTAP.md",
+      "note_sha256": "46993bc07999d7583d4e00727c54731999951c6b2e4e2267760c46c4201ef129",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states the inconsistency-to-arbitrage and consistency-to-fair-game bridge to the FTAP."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Guaranteed loss from invalid implied probabilities leads directly to the fair-odds measure."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The Tipperary implied probabilities summing to 1.0709 make the Chapter 2 inconsistency concrete."},
+        {"dimension": "qualification", "score": 2, "rationale": "It states the crucial unrealistic availability of positive and negative bets at identical odds."},
+        {"dimension": "consequence", "score": 2, "rationale": "It carries fair-odds intuition into the continuous-trading martingale-measure setting."},
+        {"dimension": "connections", "score": 2, "rationale": "It evidences M01 and is explicitly generalized by M04."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M04",
+      "name": "The FTAP Unifies the Examples",
+      "path": "threads/The FTAP Unifies the Examples.md",
+      "note_sha256": "2859aaa6732233abf39e2b6cf385567ba2d533e24f134a290ca8b8eaec188486",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It gives the book's simplified unifying iff statement, with the definitive-refinement reservation explicitly flagged."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Preface centrality, Dutch Book special case, and definitive martingale theorem form a complete major-thread progression."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The smooth-path arbitrage case specifically explains why continuous martingales enter the theorem."},
+        {"dimension": "qualification", "score": 2, "rationale": "It warns that naive arbitrage and risk-neutral definitions do not survive unchanged in full generality."},
+        {"dimension": "consequence", "score": 2, "rationale": "It supplies one equivalent-measure test that replaces direct arbitrage searches in each model."},
+        {"dimension": "connections", "score": 2, "rationale": "Refinement, path evidence, strategy qualification, and no-arbitrage prerequisite roles are explicit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M14",
+      "name": "The Risk-Neutral Measure Is Not the Real Probability",
+      "path": "threads/The Risk-Neutral Measure Is Not the Real Probability.md",
+      "note_sha256": "bc7c64b6966d1625785e56033ca092d265e1bf7ecb2bc063e69ebe867fcca746",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It clearly denies a physical interpretation of q and states that real up probabilities may vary by node."},
+        {"dimension": "reasoning", "score": 2, "rationale": "No prior probability plus replication determination explains the category difference."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Chapter 3's q fixed by hedging rather than forecasting is the exact evidentiary anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves q's validity for pricing and assigns physical probability to risk management."},
+        {"dimension": "consequence", "score": 2, "rationale": "It gives practitioners an explicit two-measure division of labor."},
+        {"dimension": "connections", "score": 2, "rationale": "It qualifies M02 and contrasts directly with the real-world risk thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M25",
+      "name": "The Smile Proves Constant Volatility Wrong",
+      "path": "threads/The Smile Proves Constant Volatility Wrong.md",
+      "note_sha256": "2f0383240957df153532740b7d35cb5365572e4287ff6223501ab2af8b8e35bd",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states exactly how systematic strike and maturity variation refutes constant-volatility Black-Scholes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "BS inversion constructs the surface, and non-flat observed values contradict the model prediction."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The S&P surface's at-the-money minimum and short-maturity prominence provide a concrete empirical anchor."},
+        {"dimension": "qualification", "score": 2, "rationale": "It separates refutation of the constant parameter from continued use of BS as a quoting convention."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains both implied-volatility quoting and surface fit as a model-selection criterion."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates M06 and routes to local and stochastic/rough responses."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M28",
+      "name": "The Yield Curve Is Inferred Not Traded",
+      "path": "threads/The Yield Curve Is Inferred Not Traded.md",
+      "note_sha256": "7d415d91075fcdfb5c7c1f7cdf072341ede5b6b4aa9d8040f55f8894195116e3",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states both curve construction from traded rates and the three empirical PCA movement modes."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Yield-curve generation leads to PCA evidence that constrains acceptable dynamic models."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The October 2017 USD, GBP, and EUR curves provide a dated, source-specific case."},
+        {"dimension": "qualification", "score": 2, "rationale": "Interpolation differences are acknowledged and bounded by high cross-bank agreement."},
+        {"dimension": "consequence", "score": 2, "rationale": "It links daily curve construction and observed modes to model design."},
+        {"dimension": "connections", "score": 2, "rationale": "It elaborates M07 and supplies the PCA richness test for M29."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M03",
+      "name": "Unique Pricing Requires Complete Markets",
+      "path": "threads/Unique Pricing Requires Complete Markets.md",
+      "note_sha256": "c289a29dba3b987efcb75e3e7326d50d8bf5dc3245847dc50a24b48839197cdc",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It clearly states when replication gives one price and when no-arbitrage leaves a range."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Spanning, failed replication, and Greeks-based practice provide the three moves required of a major thread."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "The trinomial line of admissible probabilities concretely demonstrates underdetermination."},
+        {"dimension": "qualification", "score": 2, "rationale": "Transaction costs and jump risks correctly mark completeness as a model idealization."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains when an additional selection criterion is needed for price."},
+        {"dimension": "connections", "score": 2, "rationale": "Spanning elaboration, Greeks application, and pricing prerequisite roles are all distinct."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M37",
+      "name": "VaR Fails Coherence Expected Shortfall Passes",
+      "path": "threads/VaR Fails Coherence Expected Shortfall Passes.md",
+      "note_sha256": "4e04116f5f3b31ae07d9d2e7d45e88fecfa5cee4d5dcf3d5c098ec21c67e9a77",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It states VaR's non-coherence, Expected Shortfall's coherence, and the latter's estimation/backtesting cost."},
+        {"dimension": "reasoning", "score": 2, "rationale": "Tail blindness and possible subadditivity failure motivate Expected Shortfall's conditional tail mean."},
+        {"dimension": "source_grounding", "score": 0, "rationale": "The required concrete anchor misstates subadditivity as no risk increase rather than no excess over summed risks."},
+        {"dimension": "qualification", "score": 2, "rationale": "Sparse extreme quantiles and weak backtesting possibilities are material costs of Expected Shortfall."},
+        {"dimension": "consequence", "score": 2, "rationale": "It explains the BIS shift and the practical trade of harder estimation for tail-aware coherence."},
+        {"dimension": "connections", "score": 2, "rationale": "It applies both the broader-field branch and the real-world risk-measurement thread."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M06",
+      "name": "Volatility Is Not Constant",
+      "path": "threads/Volatility Is Not Constant.md",
+      "note_sha256": "d880c6a36116c51ac47179eacc2c7bd82eb3c8630a2516258c01e0571ae71376",
+      "draft_disposition": "repair_recommended",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "The persistent smile and its role as option pricing's central empirical problem are clearly stated."},
+        {"dimension": "reasoning", "score": 1, "rationale": "Smile and local-volatility moves are strong, but the rough-volatility move adds unsupported prediction."},
+        {"dimension": "source_grounding", "score": 1, "rationale": "The S&P and Dupire anchors are precise; Chapter 8 only supports easy rough calibration."},
+        {"dimension": "qualification", "score": 2, "rationale": "It preserves Black-Scholes as a market quoting language despite rejecting constant volatility."},
+        {"dimension": "consequence", "score": 1, "rationale": "The cross-day prediction selection rule is not grounded for every model class the note recommends."},
+        {"dimension": "connections", "score": 2, "rationale": "Smile evidence, local qualification, dynamic response, and Black-Scholes counterpoint roles are explicit."}
+      ]
+    },
+    {
+      "kind": "thread",
+      "id": "M29",
+      "name": "Whole-Yield Models Are Rich Enough",
+      "path": "threads/Whole-Yield Models Are Rich Enough.md",
+      "note_sha256": "4ff3258d2d4c62c379f11cf1dca8d10ed004fa9a5147e9e7822626e9c3547420",
+      "draft_disposition": "accepted",
+      "dimensions": [
+        {"dimension": "claim", "score": 2, "rationale": "It contrasts one-factor parallel shifts with HJM/LMM richness and volatility-determined drift."},
+        {"dimension": "reasoning", "score": 2, "rationale": "The single-factor sign restriction explains poverty; whole-yield volatility structure supplies the reply."},
+        {"dimension": "source_grounding", "score": 2, "rationale": "Jamshidian's numeraire derivation provides a named mechanism rather than a generic model comparison."},
+        {"dimension": "qualification", "score": 2, "rationale": "Large LMM dimension and Monte Carlo cost state the price of curve richness."},
+        {"dimension": "consequence", "score": 2, "rationale": "It turns twist and hump evidence into a whole-yield model requirement."},
+        {"dimension": "connections", "score": 2, "rationale": "It evidences M07 and applies M28's PCA richness test."}
+      ]
+    }
+  ]
+}
