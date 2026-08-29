@@ -222,6 +222,18 @@ command that proves it.
 - Phase 4 bindings are reconciled by SET EQUALITY — use
   `scripts/bookops-campaign/section-bindings.py <book>` rather than hand
   authoring them.
+- **No thread or concept name may contain a path separator.** Names become note
+  filenames and URL segments; a slash fragments the path, and gate-apply's
+  `note_coverage` filter compares a note basename to the concept name, so a
+  slash defeats that too. anarchy-state-and-utopia carried three slash names
+  into a signed Phase-2 ledger and the conflict only surfaced at Phase 3; the
+  repair was to normalize them in the coverage ledger and re-sign the gap gate,
+  which is only cheap while the book still sits at `gap-accepted`. Both audit
+  scripts now check this.
+  Note what is NOT a problem: `:`, `?` and `#` are safe. `helpers/note-url.ts`
+  encodes every segment with `encodeURIComponent` and all three round-trip —
+  verified, after a first over-broad version of the check falsely failed a gated
+  book over a colon.
 
 1. **Identity verbatim rule**: `source-unit-map.json` unit `source_unit_id`,
    `path`, `order`, `classification` are copied **verbatim** from
