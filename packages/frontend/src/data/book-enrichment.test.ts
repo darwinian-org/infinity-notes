@@ -150,6 +150,7 @@ describe('published catalog curation', () => {
   const expectedPublishedCatalogIds = [
     '21st-century-monetary-policy',
     'a-history-of-religious-ideas',
+    'a-theory-of-justice',
     'a-world-appears',
     'addiction-by-design',
     'age-of-thinking',
@@ -368,6 +369,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'the-communist-manifesto': 'history',
+    'a-theory-of-justice': 'structures-power',
     'the-spirit-of-the-laws': 'structures-power',
     'between-facts-and-norms': 'structures-power',
     'theological-political-treatise': 'structures-power',
@@ -410,6 +412,7 @@ describe('published catalog curation', () => {
   const expectedPresentationIds = [
     '21st-century-monetary-policy',
     'a-history-of-religious-ideas',
+    'a-theory-of-justice',
     'a-world-appears',
     'addiction-by-design',
     'age-of-thinking-en',
@@ -726,13 +729,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(125)
+      expect(presented).toHaveLength(126)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(125)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(126)
   })
 })
 
