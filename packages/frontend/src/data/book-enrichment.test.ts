@@ -172,6 +172,7 @@ describe('published catalog curation', () => {
     'debt-the-first-5000-years',
     'devil-take-the-hindmost',
     'discourse-on-the-origin-of-inequality',
+    'discourses-on-livy',
     'efficiently-inefficient',
     'fabric-of-reality',
     'fault-lines',
@@ -370,6 +371,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'the-communist-manifesto': 'history',
+    'discourses-on-livy': 'structures-power',
     'the-constitution-of-liberty': 'structures-power',
     'a-theory-of-justice': 'structures-power',
     'the-spirit-of-the-laws': 'structures-power',
@@ -434,6 +436,7 @@ describe('published catalog curation', () => {
     'debt-the-first-5000-years',
     'devil-take-the-hindmost',
     'discourse-on-the-origin-of-inequality',
+    'discourses-on-livy',
     'efficiently-inefficient',
     'fabric-of-reality',
     'fault-lines',
@@ -732,13 +735,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(127)
+      expect(presented).toHaveLength(128)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(127)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(128)
   })
 })
 
