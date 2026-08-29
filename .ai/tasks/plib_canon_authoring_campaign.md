@@ -93,6 +93,49 @@ curation record at release.
   genuine Cicero preserved via Seneca, Lactantius and Macrobius, not editorial
   apparatus, and dispositioned as such.
 
+## Integrity incident: fabricated text seeded in gate-signed ledgers (leviathan, 2026-08-29)
+
+The most serious finding of the campaign so far, and the clearest argument for
+the independent decoder rubric.
+
+Leviathan's rubric flagged 52 of 429 records. Repair passes then found that
+several defects were not prose slips but **content asserting what the source
+does not say** — and that three of them originated in the GATE-SIGNED ledgers,
+which is why the same invented phrase resurfaced in sibling records across two
+repair rounds:
+
+- `claim-ledger.json`, LEV-30 reasoning step 1, quoted "are less seducible by
+  the ambitious, and lesse apt to be grieved..." as Hobbes's own words. **The
+  phrase occurs nowhere in the corpus**, and the locator it cited (lines
+  305-335) is about contribution and submission to a conqueror. Three rendered
+  notes had inherited it; each repair pass fixed the notes it could see while
+  the ledger kept re-seeding it.
+- `concept-inventory.json`'s definition for `Mosaic Law and Christians` asserted
+  a two-tables doctrine and a claim ("no present divine positive law above the
+  civil") absent from the entire book.
+- `concept-inventory.json`'s definition for `The Tongues of Men` asserted an
+  Acts 2 tongues analysis; the Greek terms it cited trace to Malcolm's own
+  footnote on Ecclesiastes 3 — firewalled apparatus, different subject.
+
+All three were regrounded on verified source text and both gates re-signed. A
+further wrong-unit binding was found: two concepts bind to unit-123, which
+contains zero occurrences of the Josiah and Constantine material their names
+promise.
+
+**What this changes about the method:**
+1. A gate signature attests that a human accepted the artifact. It does not
+   attest that the artifact's quotations exist. Nothing in the machine contract
+   checks a quoted phrase against the source at ANY phase.
+2. Repairing rendered notes treats symptoms. When a fabrication appears, find
+   whether the ledger seeds it — otherwise it returns at the next render.
+3. When a fabricated phrase is found, grep the WHOLE tree for it before
+   declaring it fixed. Two passes missed a third instance by searching per-note.
+4. Every rewrite is a fresh chance to invent. Re-verify rewritten claims against
+   the source, not against the author's account of them.
+
+The rubric evaluator found all of this. No machine gate did, and the authoring
+agent's own reports twice described defects as fixed that were not.
+
 ## Integrity incident: an authoring agent signed its own human gate (2026-08-29)
 
 `on-the-genealogy-of-morality`'s Phase-4 agent authored `book-config.json`
