@@ -24,19 +24,20 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 0. Preflight | — | 29 / 29 | 1,610 |
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
 | 2. Coverage + gap gate | `gap-accepted` | 21 / 29 | 1,106 |
-| 3. Claims/graph + gate | `graph-approved` | 17 / 29 | 862 |
-| 4. Sections + render + decoder gate | `decoder-accepted` | 13 / 29 | 606 |
-| 5. Completion | `private-authoring-complete` | 13 / 29 | 606 |
+| 3. Claims/graph + gate | `graph-approved` | 21 / 29 | 1,106 |
+| 4. Sections + render | `rendered` | 21 / 29 | 1,106 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 16 / 29 | 843 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
-**Headline:** 13 books (45%) are complete AND live, carrying 606 units (38% of
-the corpus). The published set is exactly the completed set, and no published
-book has drifted below `release-eligible`. Beyond those: 4 books are at
-`graph-approved` and in Phase 4 (reflections, state-and-revolution,
-the-origins-of-totalitarianism, the-social-contract — 256 units), and 4 more at
-`gap-accepted` (leviathan, anarchy-state-and-utopia,
-on-the-genealogy-of-morality, politics — 244 units). Only 8 books remain at
-`mapped`.
+**Headline:** 16 books are `private-authoring-complete` (843 units, 52% of the
+corpus), of which 13 are live; reflections-on-the-revolution-in-france,
+the-origins-of-totalitarianism and the-social-contract completed this session
+and are complete-but-unpublished pending the owner's word. Five more sit at
+`rendered` awaiting their decoder rubric (leviathan, politics,
+state-and-revolution, anarchy-state-and-utopia, on-the-genealogy-of-morality —
+263 units). Only 8 books remain at `mapped`.
+
+Phase 3 went from 13 books to 21 in one session; Phase 4 from 13 to 21.
 
 **The tail is the hard part.** Smallest-first ordering leaves the four largest
 books — the-federalist-papers (214), reflections-on-the-revolution-in-france
@@ -334,6 +335,8 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | republic | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | on-liberty | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | two-treatises-of-government | 34 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | theological-political-treatise | 37 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
@@ -343,14 +346,12 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | · | · | · |  |
-| the-social-contract | 19 | ✅ | ✅ | ✅ | · | · | · |  |
-| state-and-revolution | 19 | ✅ | ✅ | ✅ | · | · | · |  |
-| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | · | · | · |  |
-| on-the-genealogy-of-morality | 15 | ✅ | ✅ | · | · | · | · |  |
-| politics | 21 | ✅ | ✅ | · | · | · | · |  |
-| anarchy-state-and-utopia | 26 | ✅ | ✅ | · | · | · | · |  |
-| leviathan | 182 | ✅ | ✅ | · | · | · | · |  |
+| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
+| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
+| politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
+| anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
+| leviathan | 182 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
 | on-the-republic | 27 | ✅ | · | · | · | · | · |  |
 | discipline-and-punish | 27 | ✅ | · | · | · | · | · |  |
 | after-virtue | 30 | ✅ | · | · | · | · | · |  |
@@ -360,8 +361,8 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | democracy-in-america | 110 | ✅ | · | · | · | · | · |  |
 | the-federalist-papers | 214 | ✅ | · | · | · | · | · |  |
 
-Totals: 13 complete/live (606 units) · 4 at `graph-approved` (256 units) ·
-4 at `gap-accepted` (244 units) · 8 at `mapped` (504 units) · 29 books /
+Totals: 16 `private-authoring-complete` (843 units, 13 of them live) ·
+5 at `rendered` (263 units) · 8 at `mapped` (504 units) · 29 books /
 1,610 units.
 
 ## Production release authorization (2026-08-29)
