@@ -104,7 +104,7 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 | state-and-revolution | 19 | 412k | | ✅ |  |  |  |  |  | |
 | the-city-of-god | 32 | 3214k | | ✅ |  |  |  |  |  | |
 | the-communist-manifesto | 13 | 235k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | (unpublished) |
-| the-constitution-of-liberty | 50 | 912k | | ✅ | ✅ |  |  |  |  | |
+| the-constitution-of-liberty | 50 | 302k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
 | the-federalist-papers | 214 | 2298k | |  |  |  |  |  |  | |
 | the-origins-of-totalitarianism | 15 | 849k | | ✅ |  |  |  |  |  | |
 | the-prince | 32 | 871k | | ✅ |  |  |  |  |  | |
