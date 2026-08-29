@@ -19,8 +19,12 @@ const parseMessages = (body: unknown): UIMessage[] | null => {
   if (!Array.isArray(messages) || messages.length === 0) return null
   if (messages.length > MAX_MESSAGES) return null
 
+  // convertToModelMessages reads message.parts unconditionally, so a message
+  // without one reaches the model layer and throws where a 400 belongs.
+  if (!messages.every((message) => Array.isArray(message?.parts))) return null
+
   const textChars = messages
-    .flatMap((message) => (Array.isArray(message?.parts) ? message.parts : []))
+    .flatMap((message) => message.parts)
     .filter((part) => part?.type === 'text')
     .reduce((total, part) => total + String(part.text ?? '').length, 0)
   if (textChars > MAX_TEXT_CHARS) return null

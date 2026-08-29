@@ -88,6 +88,13 @@ describe('chat route', () => {
     expect((await post(bucket, JSON.stringify({messages: 'nope'}))).status).toBe(400)
   })
 
+  it('should reject messages that carry no parts array', async () => {
+    const bucket = await seededBucket()
+
+    const legacy = JSON.stringify({messages: [{id: 'm1', role: 'user', content: 'Hi'}]})
+    expect((await post(bucket, legacy)).status).toBe(400)
+  })
+
   it('should reject oversized conversations', async () => {
     const bucket = await seededBucket()
     const messages = Array.from({length: 41}, (_, index) => ({
