@@ -237,6 +237,7 @@ describe('published catalog curation', () => {
     'the-beginning-of-infinity',
     'the-book-of-elon',
     'the-communist-manifesto',
+    'the-constitution-of-liberty',
     'the-contrarian',
     'the-end-of-the-free-market',
     'the-future-of-money',
@@ -369,6 +370,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'the-communist-manifesto': 'history',
+    'the-constitution-of-liberty': 'structures-power',
     'a-theory-of-justice': 'structures-power',
     'the-spirit-of-the-laws': 'structures-power',
     'between-facts-and-norms': 'structures-power',
@@ -497,6 +499,7 @@ describe('published catalog curation', () => {
     'the-beginning-of-infinity',
     'the-book-of-elon',
     'the-communist-manifesto',
+    'the-constitution-of-liberty',
     'the-contrarian',
     'the-end-of-the-free-market',
     'the-future-of-money',
@@ -729,13 +732,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(126)
+      expect(presented).toHaveLength(127)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(126)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(127)
   })
 })
 
