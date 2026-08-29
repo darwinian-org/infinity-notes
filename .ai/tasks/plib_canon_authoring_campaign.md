@@ -1,23 +1,100 @@
 # PLib Canon — 29-Book Authoring Campaign (2026-08-28 →)
 
 **Executor:** ZCode subagent fleet (operator session), plan approved 2026-08-28.
-**Endpoint:** `private-authoring-complete` for all 29 (publication is a separate,
-human-gated campaign — the three publication scopes remain `pending` in every
-source manifest).
+**Endpoints:** `private-authoring-complete` for all 29, and — since the
+2026-08-29 production release authorization (below) — publication to production
+on completion. Publication scope state, verified per manifest 2026-08-29:
+`private_processing` approved for all 29; `quotation_publication` approved for
+exactly the 13 completed/live books and `pending` for the other 16 (it is
+flipped per book at release-prep, and `derive-milestone --release` cannot pass
+without it); `source_visual_publication` and `derived_diagram_publication`
+`pending` for all 29 — these books publish no source visuals or diagrams.
 **Review posture:** hardened v1 contract (`on-war` pattern) — every human gate is
 signed by reviewer identity ≠ lead; no schema-v2/accountably_reviewed artifacts.
 **Order:** smallest-first by substantive unit count.
 
 ## Campaign state at a glance
 
-| Phase | Milestone | State |
-|---|---|---|
-| 0. Preflight | — | ✅ done 2026-08-28 (see below) |
-| 1. Mapping | `mapped` | 🔄 in progress |
-| 2. Coverage + gap gate | `gap-accepted` | ⬜ |
-| 3. Claims/graph + gate | `graph-approved` | ⬜ |
-| 4. Sections + render + decoder gate | `decoder-accepted` | ⬜ |
-| 5. Completion | `private-authoring-complete` | ⬜ |
+State verified 2026-08-29 (later session) from `derive-milestone` on all 29
+book directories, `pnpm bookops fleet --refresh` + `work --json`, and the live
+catalog. Counts are books / substantive units.
+
+| Phase | Milestone | Books through | Units through |
+|---|---|---:|---:|
+| 0. Preflight | — | 29 / 29 | 1,610 |
+| 1. Mapping | `mapped` | 29 / 29 | 1,610 |
+| 2. Coverage + gap gate | `gap-accepted` | 15 / 29 | 991 |
+| 3. Claims/graph + gate | `graph-approved` | 13 / 29 | 606 |
+| 4. Sections + render + decoder gate | `decoder-accepted` | 13 / 29 | 606 |
+| 5. Completion | `private-authoring-complete` | 13 / 29 | 606 |
+| 6. Published (separate gate) | live in production | 13 / 29 | 606 |
+
+**Headline:** 13 books (45%) are complete AND live; they carry 606 units (38%
+of the corpus). The published set is exactly the completed set — no book is
+complete-but-unpublished, and no published book has drifted below
+`release-eligible` (re-proven for all 13 under `--release` strictness).
+
+**The tail is the hard part.** Smallest-first ordering means the four largest
+books in the corpus are all still incomplete: the-federalist-papers (214),
+reflections-on-the-revolution-in-france (203), leviathan (182),
+democracy-in-america (110) = 709 units, 44% of the whole corpus in 4 books.
+Remaining work is 1,004 units across 16 books.
+
+## Open items (audit 2026-08-29, later session)
+
+Findings from a full re-verification of campaign state. Each is stated with the
+command that proves it.
+
+1. **Deployed-but-uncommitted release infrastructure — blocks the cold-start
+   claim.** `packages/worker/src/index.ts` (+143), `index.test.ts` (+183),
+   `test/fakes.ts`, and `scripts/book-rewrite/release-wave.mjs` (+71) are
+   uncommitted in the working tree. They contain the plan-bound
+   `POST /api/releases/upload/:bookId` endpoint, `GET /api/releases/lock`, and
+   the `<plan>.upload.json` sidecar — the exact path every publication in this
+   campaign used (including capital's chunked recovery). The code is live in
+   production (worker version e2723178) but exists in version control nowhere.
+   Until it is committed, the cold-start runbook's "everything needed to
+   continue lives in the repository" is false and a stray `git checkout` would
+   destroy the campaign's publish path. Tests are green:
+   `pnpm --filter @infinity-notes/worker test` → 68/68;
+   `pnpm test:book-rewrite` → 190/190.
+
+2. **`release-ops` curation test pinned a catalog size that the campaign grows.**
+   `packages/release-ops/test/curation.test.ts` asserted
+   `expect(inventory!.catalogIds).toHaveLength(117)` while its sibling
+   assertions use `toBeGreaterThanOrEqual`. The catalog is now 131 (117 + 14
+   published since), so the suite failed. The assertion was a snapshot of
+   catalog size, not an invariant — catalog↔books consistency is already
+   guarded by the tested `uncategorized-published` rule — so it was changed to
+   `toBeGreaterThanOrEqual(117)`, matching its siblings. Left pinned it would
+   have broken on each of the 16 remaining publications. Curation data itself
+   is clean: `published-catalog.json` (131 ids) equals the live `/api/books`
+   set exactly, zero drift; frontend suite 153/153.
+
+3. **The work queue overstates remaining canon work by 13 items.** After
+   `pnpm bookops fleet --refresh`, the registry agrees exactly with
+   `derive-milestone` (13 PAC / 2 gap-accepted / 14 mapped, one W1 per canon
+   book, 29 total). But the fleet scan derives the *draft* milestone only, so
+   each of the 13 completed books still carries a P2 W1 "complete closure gates
+   … to reach release-eligible" with `blocker_milestone: null` and
+   `first_error: null` — work that `derive-milestone --release` proves is
+   already done. Read the 13 P2 items as noise; the real canon queue is the 14
+   P7 (need Phase 2) and 2 P6 (need Phase 3) items. The other 103 queue items
+   (91 W1 / 15 W3 / 12 W8) belong to non-canon platform books.
+
+4. **chat-500 incident still open, re-verified today.**
+   `POST /api/books/on-liberty/chat` → HTTP 500 "Internal Server Error".
+   Platform-wide (all 131 books), pre-existing, not caused by this campaign.
+   Worker chat unit tests pass (`src/chat/*.test.ts`, 20 tests), so the defect
+   is in wiring or runtime data the tests fake out, not in the tested units.
+   Every live-verification matrix in this campaign has waived the chat surface
+   by this incident. It needs a separate root-cause fix + redeploy.
+
+5. **Untracked campaign records.** `.ai/tasks/reviewer-packets/` (56 packets —
+   the reviewable record backing the waived per-book reviews),
+   `.ai/tasks/bookops_approval_rebind_log.md`, and
+   `.ai/analyses/11_remote_mcp_server_target_architecture.md` are untracked.
+   `.ai/tasks/bookops_dashboard.html` has ~2,140 uncommitted lines.
 
 ## Phase 0 record (2026-08-28)
 
@@ -77,40 +154,48 @@ signed by reviewer identity ≠ lead; no schema-v2/accountably_reviewed artifact
 
 ## Per-book ledger
 
-Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
-(L-tier: 1 at a time, chunked reading).
+Regenerated 2026-08-29 from ground truth, **not** hand-maintained: `units` is
+`len(source-manifest.json.files[])`; each phase column is derived from
+`node scripts/booklib/derive-milestone.mjs examples/<id>`; `status` is
+membership in the live `/api/books` set. Ordered by milestone, then unit count
+(the campaign's smallest-first dispatch order). Regenerate the table rather
+than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
+(>100 units) run 1 at a time with chunked reading.
 
 | book | units | mapped | gap | graph | sections+render | decoder | PAC | status |
-|---|---|---|---|---|---|---|---|---|
-| a-theory-of-justice | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| after-virtue | ? | ✅ | · | · | · | · | · |  |
-| anarchy-state-and-utopia | ? | ✅ | · | · | · | · | · |  |
-| between-facts-and-norms | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| capital-volume-i | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| democracy-in-america | ? | ✅ | · | · | · | · | · |  |
-| discipline-and-punish | ? | ✅ | · | · | · | · | · |  |
-| discourse-on-the-origin-of-inequality | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| discourses-on-livy | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| leviathan | ? | ✅ | ✅ | · | · | · | · |  |
-| on-liberty | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| on-the-genealogy-of-morality | ? | ✅ | · | · | · | · | · |  |
-| on-the-republic | ? | ✅ | · | · | · | · | · |  |
-| politics | ? | ✅ | · | · | · | · | · |  |
-| politics-as-a-vocation | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| reflections-on-the-revolution-in-france | ? | ✅ | ✅ | · | · | · | · |  |
-| republic | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| republicanism | ? | ✅ | · | · | · | · | · |  |
-| state-and-revolution | ? | ✅ | · | · | · | · | · |  |
-| the-city-of-god | ? | ✅ | · | · | · | · | · |  |
-| the-communist-manifesto | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| the-constitution-of-liberty | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| the-federalist-papers | ? | ✅ | · | · | · | · | · |  |
-| the-origins-of-totalitarianism | ? | ✅ | · | · | · | · | · |  |
-| the-prince | ? | ✅ | · | · | · | · | · |  |
-| the-social-contract | ? | ✅ | · | · | · | · | · |  |
-| the-spirit-of-the-laws | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| theological-political-treatise | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| two-treatises-of-government | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+|---|---:|---|---|---|---|---|---|---|
+| politics-as-a-vocation | 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| republic | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| on-liberty | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| two-treatises-of-government | 34 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| theological-political-treatise | 37 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-constitution-of-liberty | 50 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-spirit-of-the-laws | 54 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| a-theory-of-justice | 56 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| leviathan | 182 | ✅ | ✅ | · | · | · | · |  |
+| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | · | · | · | · |  |
+| on-the-genealogy-of-morality | 15 | ✅ | · | · | · | · | · |  |
+| the-origins-of-totalitarianism | 15 | ✅ | · | · | · | · | · |  |
+| the-social-contract | 19 | ✅ | · | · | · | · | · |  |
+| state-and-revolution | 19 | ✅ | · | · | · | · | · |  |
+| politics | 21 | ✅ | · | · | · | · | · |  |
+| anarchy-state-and-utopia | 26 | ✅ | · | · | · | · | · |  |
+| on-the-republic | 27 | ✅ | · | · | · | · | · |  |
+| discipline-and-punish | 27 | ✅ | · | · | · | · | · |  |
+| after-virtue | 30 | ✅ | · | · | · | · | · |  |
+| the-city-of-god | 32 | ✅ | · | · | · | · | · |  |
+| the-prince | 32 | ✅ | · | · | · | · | · |  |
+| republicanism | 32 | ✅ | · | · | · | · | · |  |
+| democracy-in-america | 110 | ✅ | · | · | · | · | · |  |
+| the-federalist-papers | 214 | ✅ | · | · | · | · | · |  |
+
+Totals: 13 complete/live (606 units) · 2 at `gap-accepted` (385 units) ·
+14 at `mapped` (619 units) · 29 books / 1,610 units.
 
 ## Production release authorization (2026-08-29)
 
@@ -144,6 +229,9 @@ Per-book production sequence, all steps executed and verified once:
 2. Curation: `packages/frontend/src/data/curation/books/<id>.json` +
    published-catalog.json (must equal live /api/books set + new id) + test
    lists/shelf-map in book-enrichment.test.ts; full frontend suite + build.
+   Also run `pnpm test:release-ops` — `packages/release-ops/test/curation.test.ts`
+   validates the real curation tree and was missed by the first 14 releases
+   (see Open items #2).
 3. Immutable wave: release manifest (frontend_commit = HEAD 40-hex, books[0],
    curated_catalog_ids == [id], release_type addition) →
    `node scripts/book-rewrite/release-wave.mjs plan --manifest <manifest.json>
@@ -185,7 +273,6 @@ Reusable tooling: scripts/book-rewrite/release-prep.py (gates) + the wave
 sequence documented above. ttog also completed private-authoring-complete
 this session (5th complete book).
 
-## Publication batch 2026-08-29 (evening)
 ## Cold-start runbook (for any operator resuming this campaign)
 
 Everything needed to continue lives in the repository:
@@ -227,8 +314,6 @@ Everything needed to continue lives in the repository:
   partial (90/142 concepts) — resume agents dispatched to verify+complete.
   atoj sections, capital coverage, livy mapping lost pre-write — clean
   re-dispatches. All 5 relaunched after the limit lifted.
-
-## Interruption log
 
 - 2026-08-29 ~01:13 UTC: 5-hour usage cap killed 9 in-flight agents (reset 04:49).
   Recovered WITHOUT re-authoring: ttog P3 artifacts were complete on disk ->
