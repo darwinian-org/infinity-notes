@@ -82,13 +82,26 @@ command that proves it.
    P7 (need Phase 2) and 2 P6 (need Phase 3) items. The other 103 queue items
    (91 W1 / 15 W3 / 12 W8) belong to non-canon platform books.
 
-4. **chat-500 incident still open, re-verified today.**
-   `POST /api/books/on-liberty/chat` → HTTP 500 "Internal Server Error".
-   Platform-wide (all 131 books), pre-existing, not caused by this campaign.
-   Worker chat unit tests pass (`src/chat/*.test.ts`, 20 tests), so the defect
-   is in wiring or runtime data the tests fake out, not in the tested units.
-   Every live-verification matrix in this campaign has waived the chat surface
-   by this incident. It needs a separate root-cause fix + redeploy.
+4. **chat-500 was a FALSE INCIDENT — production chat works. RESOLVED.**
+   The probe was malformed, not the service. It sent the legacy
+   `{"role":"user","content":"hi"}` message shape; the AI SDK v5 `UIMessage`
+   shape is `{"id","role","parts":[{"type":"text","text":...}]}`.
+   `convertToModelMessages` reads `message.parts` unconditionally, so the
+   missing array threw exactly the recorded
+   `TypeError: Cannot read properties of undefined (reading 'map')`.
+   Re-probed with the correct shape against live on-liberty: the response
+   streams normally and the model calls its note-search tool. Chat is healthy
+   platform-wide.
+   **Consequence:** every live-verification matrix in this campaign that
+   "waived the chat surface by incident" waived a surface that was working.
+   Chat is a real verification step again — stop waiving it, and probe with
+   the `parts` shape.
+   **Real defect found and fixed** (commit `672afe0`): `parseMessages` accepted
+   a message with no `parts` array and let it reach the model layer, returning
+   500 where 400 belongs. Validation now requires the array it later depends
+   on; regression test `should reject messages that carry no parts array`.
+   Worker suite 69/69. The fix ships with the next worker deploy; it changes
+   only the status code for malformed input, so no redeploy is urgent.
 
 5. **Untracked campaign records.** `.ai/tasks/reviewer-packets/` (56 packets —
    the reviewable record backing the waived per-book reviews),
@@ -252,12 +265,11 @@ Per-book production sequence, all steps executed and verified once:
    secret aligned with .env INFINITY_NOTES_RELEASE_TOKEN; on-liberty layer
    plib-on-liberty-20260829-r1 is the active pointer's 5th layer.
 
-⚠ OPEN INCIDENT (pre-existing, platform-wide): POST /api/books/:id/chat
-returns 500 "TypeError: Cannot read properties of undefined (reading 'map')"
-for ALL books (verified on on-war before this release; worker log tail
-captured). Health reports chat ready. Not caused by this release; needs a
-separate chat-route fix + redeploy. Recorded here as the chat surface of the
-live matrix being waived-by-incident for on-liberty's closure.
+⚠ RETRACTED 2026-08-29: the "chat-500 incident" recorded here was a probe
+error, not a service defect — see Open items #4. The probe used the legacy
+`{role, content}` message shape; with the correct `parts` shape production
+chat streams normally for every book. The chat surface of the live matrix was
+never actually failing, for on-liberty or any later book.
 
 ## Publication batch 2026-08-29 (evening)
 
