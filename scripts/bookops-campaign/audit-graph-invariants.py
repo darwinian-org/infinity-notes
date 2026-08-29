@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Audit Phase-3 graph invariants that derive-milestone does not enforce.
+
+derive-milestone proves the machine-checked graph contract (one root, unique
+ids, computed depth, reachability, claim/thread correspondence). These are the
+corpus conventions it does NOT check, each of which holds in every completed
+live book and would otherwise surface at the Phase-4 render gate:
+
+  1. thread names and concept names are disjoint - threads and concepts render
+     into sibling note paths keyed by name (threads/<name>.md vs
+     concepts/<name>.md)
+  2. every concept named by a claim exists in concept-inventory.json - the gate
+     script silently prunes coverage concepts absent from the inventory
+  3. claim evidence locators parse, name a manifest path, and stay in bounds
+  4. the image manifest is byte-identical at its two required locations
+
+Usage:
+  python3 scripts/bookops-campaign/audit-graph-invariants.py <book-id> [...]
+Exit status is 1 if any invariant is violated.
+"""
+import json
+import os
+import re
+import sys
+
+LOCATOR = re.compile(r"^([^:]+):\s*(?:(complete unit)|(\d+)-(\d+|end))(?:\s*\([^)]*\))?$")
+
+
+def load(path):
+    return json.load(open(path)) if os.path.exists(path) else None
+
+
+def audit(book):
+    root = f"examples/{book}"
+    build = f"{root}/book-build"
+    claims = load(f"{build}/claim-ledger.json")
+    threads = load(f"{build}/thread-skeleton.json")
+    inventory = load(f"{build}/concept-inventory.json")
+    manifest = load(f"{build}/source-manifest.json")
+    if claims is None or threads is None or inventory is None:
+        return None
+
+    problems = []
+    thread_names = {t.get("thread_name") for t in threads.get("threads", [])}
+    concept_names = {c.get("name") for c in inventory.get("concepts", [])}
+    for name in sorted(thread_names & concept_names):
+        problems.append(f"name is used as both a thread and a concept: {name}")
+
+    for claim in claims.get("claims", []):
+        for name in claim.get("concepts", []):
+            if name not in concept_names:
+                problems.append(f"{claim.get('claim_id')} names a concept absent from the inventory: {name}")
+
+    by_id = {f.get("source_unit_id"): f.get("path") for f in manifest.get("files", [])}
+    for claim in claims.get("claims", []):
+        for evidence in claim.get("evidence", []):
+            locator = str(evidence.get("locator", ""))
+            match = LOCATOR.match(locator)
+            if not match:
+                problems.append(f"{claim.get('claim_id')}: locator does not match the grammar: {locator[:60]}")
+                continue
+            path = match.group(1)
+            if by_id.get(evidence.get("source_unit_id")) != path:
+                problems.append(f"{claim.get('claim_id')}: locator path does not belong to {evidence.get('source_unit_id')}")
+                continue
+            source = f"{build}/source-private/{path}"
+            if not os.path.exists(source):
+                problems.append(f"{claim.get('claim_id')}: source file is missing: {path}")
+                continue
+            if match.group(3):
+                lines = len(open(source, encoding="utf-8", errors="replace").read().splitlines())
+                start = int(match.group(3))
+                end = lines if match.group(4) == "end" else int(match.group(4))
+                if start < 1 or end > lines or start > end:
+                    problems.append(f"{claim.get('claim_id')}: range is outside the file ({lines} lines): {locator[:50]}")
+
+    canonical, duplicate = f"{root}/image-manifest.json", f"{build}/image-manifest.json"
+    if not os.path.exists(canonical):
+        problems.append("image-manifest.json is missing at the book root (the canonical location)")
+    elif not os.path.exists(duplicate):
+        problems.append("image-manifest.json is missing under book-build/")
+    elif open(canonical, "rb").read() != open(duplicate, "rb").read():
+        problems.append("the two image-manifest.json copies are not byte-identical")
+
+    return problems
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    failed = 0
+    for book in argv:
+        problems = audit(book)
+        if problems is None:
+            print(f"{book}: no Phase-3 artifacts yet")
+            continue
+        if problems:
+            failed += 1
+            print(f"{book}: {len(problems)} invariant violation(s)")
+            for problem in problems[:12]:
+                print(f"    {problem}")
+        else:
+            print(f"{book}: graph invariants hold")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

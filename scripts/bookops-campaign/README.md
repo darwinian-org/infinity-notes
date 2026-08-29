@@ -13,7 +13,8 @@ Phase conveyor (per book):
     mapping agent   -> examples/<book>/book-build/source-unit-map.json
     coverage agent  -> audit-coverage-locators.py <book> && \
                        gap-gate.py <book>            # gap-accepted
-    graph agent     -> gate-apply.py <book>          # graph-approved
+    graph agent     -> audit-graph-invariants.py <book> && \
+                       gate-apply.py <book>          # graph-approved
     sections agent  -> render-prep.py <book> && \
                        node scripts/booklib/render-notes.mjs examples/<book>
     rubric agent    -> decoder-accept.py <book>      # decoder-accepted -> PAC
@@ -22,6 +23,15 @@ Phase conveyor (per book):
     publish.sh <book> <release-id-suffix>            # live
 
 Publishing is strictly one book at a time (immutable release lock).
+
+Audit scripts (run BEFORE the matching gate; both exit 1 on failure):
+- `audit-coverage-locators.py <book>` - coverage evidence locators against the
+  real files. The contract validates claim-ledger locators at Phase 3 but no
+  coverage locators at Phase 2, so this is the missing check.
+- `audit-graph-invariants.py <book>` - the Phase-3 corpus conventions
+  derive-milestone does not enforce: thread and concept names disjoint, claim
+  concepts present in the inventory, claim locators in bounds, image manifest
+  byte-identical at both paths. Verified to hold in every completed live book.
 
 Known operational constraints:
 - Subagents hit a 5-hour usage cap; durable artifacts survive, so recovery =

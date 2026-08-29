@@ -61,7 +61,10 @@ DELIVERABLES (all under `examples/{{BOOK}}/`):
 ```
 Set `book-profile.image_manifest_sha256` and `visual-inventory.image_manifest_sha256` to `sha256sum examples/{{BOOK}}/image-manifest.json` of what you actually wrote.
 
-SELF-VERIFY before reporting done — run and iterate until clean:
+SELF-VERIFY before reporting done — run BOTH and iterate until clean:
+
+`python3 scripts/bookops-campaign/audit-graph-invariants.py {{BOOK}}` — must report `graph invariants hold`. It checks the corpus conventions derive-milestone does NOT enforce: thread names and concept names must be disjoint sets (they render into sibling note paths keyed by name), every concept named by a claim must exist in the inventory (the gate script prunes concepts absent from it), claim locators must be in bounds, and the two image-manifest.json copies must be byte-identical.
+
 `node scripts/booklib/derive-milestone.mjs examples/{{BOOK}} --json`
 The ONLY acceptable remaining `graph-approved` errors are the ones the operator's gate script fixes: unsigned/pending approvals (`editorial approval`, `independent approval`, `semantic distinctness review`, per-claim `independent review`), `profile fingerprint mismatch`, threads `not approved`, and `coverage-ledger.json: missing accepted claim ID ...` (the gate lifts those). EVERY other error — locator failures, missing reasoning steps, duplicate ids, depth mismatches, unreachable threads, source_scale mismatches, disposition mismatches — is yours to fix.
 
