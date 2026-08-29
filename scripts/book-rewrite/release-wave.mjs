@@ -65,18 +65,22 @@ export const buildBookReleaseInventory = (book) => {
   const rebuiltMeta = stable({...meta, noteCount: rawNotes.length})
   const index = buildBookIndex(rawNotes.map((note) => parseNote(note.path, note.content)))
   const assetManifestFiles = []
-  const entries = [
-    ...rawNotes.map((note) => inventoryEntry(note.key, note.content)),
-    inventoryEntry(`${targetPrefix}/${book.id}/meta.json`, rebuiltMeta),
-    inventoryEntry(`${targetPrefix}/${book.id}/_previews.json`, stable(index.previews)),
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/_search_index.json`,
-      buildSearchIndex(Object.values(index.notes)),
-    ),
-    ...Object.entries(index.notes).map(([path, note]) =>
-      inventoryEntry(`${targetPrefix}/${book.id}/_notes/${path}.json`, stable(note)),
-    ),
-  ]
+  const entries = []
+  const payloads = []
+  const addPayload = (key, value) => {
+    payloads.push({key, content: value})
+    entries.push(inventoryEntry(key, value))
+  }
+  for (const note of rawNotes) addPayload(note.key, note.content)
+  addPayload(`${targetPrefix}/${book.id}/meta.json`, rebuiltMeta)
+  addPayload(`${targetPrefix}/${book.id}/_previews.json`, stable(index.previews))
+  addPayload(
+    `${targetPrefix}/${book.id}/_search_index.json`,
+    buildSearchIndex(Object.values(index.notes)),
+  )
+  for (const [path, note] of Object.entries(index.notes)) {
+    addPayload(`${targetPrefix}/${book.id}/_notes/${path}.json`, stable(note))
+  }
 
   const imageManifestPath = join(book.directory, 'book-build', 'image-manifest.json')
   if (!existsSync(imageManifestPath)) {
@@ -95,22 +99,21 @@ export const buildBookReleaseInventory = (book) => {
       sha256: file.sha256,
       mime: file.mime,
     })
-    entries.push(inventoryEntry(`${targetPrefix}/${book.id}/assets/${file.path}`, readFileSync(assetPath)))
+    addPayload(`${targetPrefix}/${book.id}/assets/${file.path}`, readFileSync(assetPath))
   }
 
-  entries.push(
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/_asset-manifest.json`,
-      `${stable({schema_version: 1, files: assetManifestFiles})}\n`,
-    ),
-    inventoryEntry(
-      `${targetPrefix}/${book.id}/_upload-pending-prune.json`,
-      '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n',
-    ),
+  addPayload(
+    `${targetPrefix}/${book.id}/_asset-manifest.json`,
+    `${stable({schema_version: 1, files: assetManifestFiles})}\n`,
+  )
+  addPayload(
+    `${targetPrefix}/${book.id}/_upload-pending-prune.json`,
+    '{"schema_version":1,"attempted_raw":[],"stale_derived":[]}\n',
   )
 
   return {
     entries,
+    payloads,
     meta: {...meta, noteCount: rawNotes.length},
     imageManifestSha256: sha256(imageManifestBytes),
   }
@@ -304,6 +307,30 @@ const main = async () => {
       targetInventory: targetInventory.entries,
     })
     writeFileSync(outputPath, `${JSON.stringify(plan, null, 2)}\n`)
+    // Materialize the exact planned bytes for worker-API upload (the plan
+    // itself only carries hashes). Written as a sibling sidecar so the plan
+    // format and its lock binding stay untouched.
+    const inventories = manifest.books.map((book) =>
+      buildBookReleaseInventory({...book, targetPrefix: manifest.target_prefix}),
+    )
+    const toFile = (payload) => ({
+      key: payload.key,
+      content_base64: (Buffer.isBuffer(payload.content)
+        ? payload.content
+        : Buffer.from(payload.content, 'utf8')
+      ).toString('base64'),
+    })
+    const finalCatalog = inventories
+      .map((inventory) => inventory.meta)
+      .sort((left, right) => left.title.localeCompare(right.title))
+    const uploadFiles = [
+      ...inventories.flatMap((inventory) => inventory.payloads.map(toFile)),
+      toFile({key: `${manifest.target_prefix}/_catalog.json`, content: stable({books: finalCatalog})}),
+    ]
+    writeFileSync(
+      `${outputPath.replace(/\.json$/u, '')}.upload.json`,
+      `${JSON.stringify({release_id: manifest.release_id, files: uploadFiles}, null, 2)}\n`,
+    )
     await requestJson(`${worker}/api/releases/lock/acquire`, token, {
       method: 'POST',
       headers: {'content-type': 'application/json'},

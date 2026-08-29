@@ -412,6 +412,26 @@ app.post('/api/releases/lock/assert', async (c) => {
   return c.json({success: true, held: true})
 })
 
+app.get('/api/releases/lock', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const lockKey = releaseLockKey(c.env)
+  if (!lockKey) return c.json({error: {message: 'release lock is not configured'}}, 503)
+  const object = await c.env.NOTES_BUCKET.get(lockKey)
+  if (!object) return c.json({held: false, lock: null})
+  let value: unknown
+  try {
+    value = JSON.parse(await object.text())
+  } catch {
+    return c.json({held: false, lock: null, malformed: true})
+  }
+  const record = parseReleaseLockRecord(c.env, value)
+  if (record?.state === 'held') return c.json({held: true, lock: record})
+  if (record?.state === 'released') return c.json({held: false, lock: record})
+  // Unrecognized legacy shapes are surfaced verbatim for operator diagnosis.
+  return c.json({held: false, lock: value, recognized: false})
+})
+
 app.post('/api/releases/lock/release', async (c) => {
   const unauthorized = releaseUnauthorized(c)
   if (unauthorized) return unauthorized
@@ -466,6 +486,129 @@ app.post('/api/releases/rebuild/:bookId', async (c) => {
   const {noteCount} = await rebuildBook(targetEnv, c.req.param('bookId'))
   clearContextCache()
   return c.json({success: true, noteCount, duration: `${Date.now() - started}ms`})
+})
+
+type ReleaseUploadPlan = {
+  schema_version: 1
+  status: 'planned'
+  releaseId: string
+  targetPrefix: string
+  bookIds: string[]
+  manifestSha256: string
+  pointerBeforeSha256: string
+  pointerBeforeEtag: string
+  planSha256: string
+  expectedInventory: Array<{key: string, bytes: number, sha256: string}>
+}
+
+const contentTypeForKey = (key: string): string => {
+  if (key.endsWith('.md')) return 'text/markdown; charset=utf-8'
+  if (key.endsWith('.json')) return 'application/json; charset=utf-8'
+  if (key.endsWith('.jpg') || key.endsWith('.jpeg')) return 'image/jpeg'
+  if (key.endsWith('.png')) return 'image/png'
+  if (key.endsWith('.webp')) return 'image/webp'
+  if (key.endsWith('.svg')) return 'image/svg+xml'
+  return 'application/octet-stream'
+}
+
+// Plan-bound raw content upload. The wrangler CLI and the Worker can disagree
+// about which physical bucket a name resolves to, so release content enters
+// production only through this endpoint: every byte must match the verified
+// plan's expected inventory hash for the lock the caller holds.
+app.post('/api/releases/upload/:bookId', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const bookId = c.req.param('bookId')
+  const body = await c.req.json().catch(() => null)
+  const plan = body && typeof body === 'object' ? (body as {plan?: unknown}).plan : null
+  const files = body && typeof body === 'object' ? (body as {files?: unknown}).files : null
+  if (!plan || typeof plan !== 'object' || !Array.isArray(files)) {
+    return c.json({error: {message: 'release upload requires a plan and a files array'}}, 400)
+  }
+  const typed = plan as Partial<ReleaseUploadPlan>
+  const inventoryValid = Array.isArray(typed.expectedInventory) && typed.expectedInventory.every((entry) =>
+    entry && typeof entry === 'object' &&
+    typeof (entry as {key?: unknown}).key === 'string' &&
+    Number.isSafeInteger((entry as {bytes?: unknown}).bytes) &&
+    sha256Pattern.test(String((entry as {sha256?: unknown}).sha256)))
+  if (
+    typed.schema_version !== 1 ||
+    typed.status !== 'planned' ||
+    typeof typed.releaseId !== 'string' ||
+    typeof typed.targetPrefix !== 'string' ||
+    !releaseTargetPrefix(c.env, typed.targetPrefix) ||
+    !Array.isArray(typed.bookIds) ||
+    !typed.bookIds.includes(bookId) ||
+    typeof typed.manifestSha256 !== 'string' ||
+    !sha256Pattern.test(typed.manifestSha256) ||
+    typeof typed.pointerBeforeSha256 !== 'string' ||
+    !sha256Pattern.test(typed.pointerBeforeSha256) ||
+    typeof typed.pointerBeforeEtag !== 'string' ||
+    typed.pointerBeforeEtag.length === 0 ||
+    typeof typed.planSha256 !== 'string' ||
+    !sha256Pattern.test(typed.planSha256) ||
+    !inventoryValid
+  ) {
+    return c.json({error: {message: 'release plan is invalid for this upload'}}, 400)
+  }
+
+  const {status: planStatus, planSha256: planSha, ...immutable} = typed
+  void planStatus
+  void planSha
+  const planDigest = await sha256Json(immutable)
+  if (planDigest !== typed.planSha256) {
+    return c.json({error: {message: 'release plan binding does not match its own hash'}}, 409)
+  }
+  const expectedLock: ReleaseLock = {
+    schema_version: 1,
+    release_id: typed.releaseId,
+    target_prefix: typed.targetPrefix,
+    manifest_sha256: typed.manifestSha256,
+    pointer_before_sha256: typed.pointerBeforeSha256,
+    pointer_before_etag: typed.pointerBeforeEtag,
+    plan_sha256: typed.planSha256,
+  }
+  if (!await assertHeldReleaseLock(c.env, expectedLock)) {
+    return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+  }
+
+  const expectedByKey = new Map(
+    (typed.expectedInventory as ReleaseUploadPlan['expectedInventory']).map((entry) => [entry.key, entry]),
+  )
+  for (const file of files) {
+    if (!file || typeof file !== 'object') {
+      return c.json({error: {message: 'release upload file entries must be objects'}}, 400)
+    }
+    const candidate = file as {key?: unknown, content_base64?: unknown}
+    if (typeof candidate.key !== 'string' || typeof candidate.content_base64 !== 'string') {
+      return c.json({error: {message: 'release upload file requires key and content_base64'}}, 400)
+    }
+    const entry = expectedByKey.get(candidate.key)
+    if (!entry) {
+      return c.json({error: {message: `release upload key is not in the plan inventory: ${candidate.key}`}}, 400)
+    }
+    let bytes: Uint8Array
+    try {
+      bytes = Uint8Array.from(atob(candidate.content_base64), (ch) => ch.charCodeAt(0))
+    } catch {
+      return c.json({error: {message: `release upload content is not valid base64: ${candidate.key}`}}, 400)
+    }
+    if (bytes.byteLength !== entry.bytes || await sha256(bytes.buffer as ArrayBuffer) !== entry.sha256) {
+      return c.json({error: {message: `release upload content does not match the plan inventory: ${candidate.key}`}}, 400)
+    }
+    await c.env.NOTES_BUCKET.put(candidate.key, bytes, {
+      httpMetadata: {contentType: contentTypeForKey(candidate.key)},
+    })
+  }
+
+  const expectedKeys = new Set(expectedByKey.keys())
+  const present = (await listAllKeys(c.env.NOTES_BUCKET, `${typed.targetPrefix}/`))
+    .filter((key) => expectedKeys.has(key))
+  return c.json({
+    success: true,
+    uploaded: present.length,
+    remaining: expectedKeys.size - present.length,
+  })
 })
 
 app.get('/api/releases/active', async (c) => {

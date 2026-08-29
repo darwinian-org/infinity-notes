@@ -715,6 +715,189 @@ describe('worker API', () => {
       })
   })
 
+  it('exposes the held release lock for operator diagnosis', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+
+    const unauthenticated = await request('/api/releases/lock', bucket, undefined, env)
+    expect(unauthenticated.status).toBe(401)
+
+    const empty = await request('/api/releases/lock', bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    expect(empty.status).toBe(200)
+    await expect(empty.json()).resolves.toEqual({held: false, lock: null})
+
+    const lock = await acquireReleaseLock(
+      bucket,
+      env,
+      '2026-08-20-lock-view',
+      'infinity-notes/releases/2026-08-20-lock-view/books',
+    )
+
+    const held = await request('/api/releases/lock', bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    expect(held.status).toBe(200)
+    await expect(held.json()).resolves.toEqual({held: true, lock: {...lock, state: 'held'}})
+  })
+
+  it('uploads plan-bound release content through the worker API', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const targetPrefix = 'infinity-notes/releases/2026-08-20-upload-pilot/books'
+    const meta = JSON.stringify({
+      id: 'bayesians',
+      title: 'Bayesian Inference',
+      authors: [],
+      description: 'A formal upload pilot',
+    })
+    const note = '# Welcome\n\nThe posterior is $P(H\\mid D)$.\n'
+    const catalog = `${JSON.stringify({books: [{id: 'bayesians', title: 'Bayesian Inference'}]}, null, 2)}\n`
+    const entries = [
+      {key: `${targetPrefix}/bayesians/meta.json`, content: meta},
+      {key: `${targetPrefix}/bayesians/notes/Welcome.md`, content: note},
+      {key: `${targetPrefix}/_catalog.json`, content: catalog},
+    ]
+    const active = await request('/api/releases/active', bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    const pointer = await active.json()
+    const digest = async (text: string) => {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+      return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+    }
+    const inventory = []
+    for (const entry of entries) {
+      inventory.push({key: entry.key, bytes: entry.content.length, sha256: await digest(entry.content)})
+    }
+    inventory.sort((left, right) => (left.key < right.key ? -1 : left.key > right.key ? 1 : 0))
+    const core = {
+      schema_version: 1,
+      releaseId: '2026-08-20-upload-pilot',
+      targetPrefix,
+      frontendCommit: 'c'.repeat(40),
+      releaseType: 'addition',
+      bookIds: ['bayesians'],
+      manifestSha256: 'a'.repeat(64),
+      imageManifestSha256: 'd'.repeat(64),
+      pointerBefore: pointer,
+      pointerBeforeSha256: await sha256Json(pointer),
+      pointerBeforeEtag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
+      expectedInventory: inventory,
+    }
+    const plan = {...core, status: 'planned', planSha256: await sha256Json(core)}
+    const lock = {
+      schema_version: 1,
+      release_id: plan.releaseId,
+      target_prefix: plan.targetPrefix,
+      manifest_sha256: plan.manifestSha256,
+      pointer_before_sha256: plan.pointerBeforeSha256,
+      pointer_before_etag: plan.pointerBeforeEtag,
+      plan_sha256: plan.planSha256,
+    }
+    const acquired = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(lock),
+    }, env)
+    expect(acquired.status).toBe(200)
+
+    const authHeaders = {
+      'content-type': 'application/json',
+      'x-infinity-notes-release-token': 'pilot-token',
+    }
+    const uploadBody = (uploadPlan: unknown, files: Array<{key: string, content_base64: string}>) =>
+      JSON.stringify({plan: uploadPlan, files})
+    const encode = (text: string) => btoa(text)
+
+    const unauthenticated = await request('/api/releases/upload/bayesians', bucket, {
+      method: 'POST',
+      headers: {'content-type': 'application/json'},
+      body: uploadBody(plan, [{key: entries[0].key, content_base64: encode(entries[0].content)}]),
+    }, env)
+    expect(unauthenticated.status).toBe(401)
+
+    const tampered = await request('/api/releases/upload/bayesians', bucket, {
+      method: 'POST',
+      headers: authHeaders,
+      body: uploadBody(
+        {...plan, planSha256: 'e'.repeat(64)},
+        [{key: entries[0].key, content_base64: encode(entries[0].content)}],
+      ),
+    }, env)
+    expect(tampered.status).toBe(409)
+
+    const foreignBook = await request('/api/releases/upload/other-book', bucket, {
+      method: 'POST',
+      headers: authHeaders,
+      body: uploadBody(plan, [{key: entries[0].key, content_base64: encode(entries[0].content)}]),
+    }, env)
+    expect(foreignBook.status).toBe(400)
+
+    const outsidePlan = await request('/api/releases/upload/bayesians', bucket, {
+      method: 'POST',
+      headers: authHeaders,
+      body: uploadBody(plan, [
+        {key: `${targetPrefix}/bayesians/notes/Unplanned.md`, content_base64: encode('# nope\n')},
+      ]),
+    }, env)
+    expect(outsidePlan.status).toBe(400)
+
+    const alteredContent = await request('/api/releases/upload/bayesians', bucket, {
+      method: 'POST',
+      headers: authHeaders,
+      body: uploadBody(plan, [{key: entries[0].key, content_base64: encode('{"tampered": true}')}]),
+    }, env)
+    expect(alteredContent.status).toBe(400)
+
+    const partial = await request('/api/releases/upload/bayesians', bucket, {
+      method: 'POST',
+      headers: authHeaders,
+      body: uploadBody(plan, [
+        {key: entries[0].key, content_base64: encode(entries[0].content)},
+        {key: entries[1].key, content_base64: encode(entries[1].content)},
+      ]),
+    }, env)
+    expect(partial.status).toBe(200)
+    await expect(partial.json()).resolves.toMatchObject({success: true, uploaded: 2, remaining: 1})
+
+    const completed = await request('/api/releases/upload/bayesians', bucket, {
+      method: 'POST',
+      headers: authHeaders,
+      body: uploadBody(plan, [{key: entries[2].key, content_base64: encode(entries[2].content)}]),
+    }, env)
+    expect(completed.status).toBe(200)
+    await expect(completed.json()).resolves.toMatchObject({success: true, uploaded: 3, remaining: 0})
+
+    expect(bucket.objects.get(`${targetPrefix}/bayesians/meta.json`)).toBe(meta)
+    expect(bucket.objects.get(`${targetPrefix}/bayesians/notes/Welcome.md`)).toBe(note)
+    expect(bucket.objects.get(`${targetPrefix}/_catalog.json`)).toBe(catalog)
+  })
+
   it('conditionally activates only while the lock and planned pointer version remain current', async () => {
     const bucket = new FakeR2Bucket()
     const originalPointer = {
