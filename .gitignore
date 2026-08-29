@@ -55,3 +55,6 @@ examples/age-of-thinking/ko/*
 .mcp.json
 .cursor/mcp.json
 .opencode/plugins/drwn-hooks.js
+
+# Byte-code from the campaign audit scripts importing render_safe_names
+__pycache__/
