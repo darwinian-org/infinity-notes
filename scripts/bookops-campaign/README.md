@@ -11,7 +11,8 @@ from the repo root. Standing authorizations (recorded in
 Phase conveyor (per book):
 
     mapping agent   -> examples/<book>/book-build/source-unit-map.json
-    coverage agent  -> gap-gate.py <book>            # gap-accepted
+    coverage agent  -> audit-coverage-locators.py <book> && \
+                       gap-gate.py <book>            # gap-accepted
     graph agent     -> gate-apply.py <book>          # graph-approved
     sections agent  -> render-prep.py <book> && \
                        node scripts/booklib/render-notes.mjs examples/<book>

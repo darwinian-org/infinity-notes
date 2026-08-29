@@ -103,7 +103,38 @@ command that proves it.
    Worker suite 69/69. The fix ships with the next worker deploy; it changes
    only the status code for malformed input, so no redeploy is urgent.
 
-5. **Untracked campaign records.** `.ai/tasks/reviewer-packets/` (56 packets —
+5. **Phase 2 never validates coverage evidence locators — 1 canon book is
+   affected.** `validateClaims` checks every `claim-ledger.json` locator against
+   the real file at Phase 3, but `stageGapAccepted` checks none of the
+   `coverage-ledger.json` locators, so a coverage locator naming a nonexistent
+   file, or a range past the end of one, passes the gap gate silently. Audited
+   the whole corpus with the new
+   `scripts/bookops-campaign/audit-coverage-locators.py`: **318 of 3,489
+   evidence records invalid, in 9 of 78 books.** Only one is a canon book —
+   `the-communist-manifesto` (16/16 invalid), the canary whose Phase-2
+   artifacts were authored 2026-08-28 under the pre-hardening rule; it uses
+   free-form suffixes (`: image-only unit`, `: contents list`) instead of the
+   `complete unit` / `<start>-<end>` grammar. The other 28 canon books are
+   clean, and so are the other 12 live campaign books. The remaining 8
+   offenders are older platform books with three distinct legacy shapes: a
+   bare path with no suffix (a-history-of-religious-ideas, understanding-media),
+   a free-form suffix (thinking-in-bets), a prose reference with no path at all
+   (price-wars, material-world), and evidence stored as a plain string rather
+   than an object (stabilizing-an-unstable-economy, 21st-century-monetary-policy,
+   theory-and-reality).
+   **Decision needed from the owner — not applied.** Tightening
+   `stageGapAccepted` to validate coverage locators the way Phase 3 already
+   validates claim locators would close the gap, but it would immediately fail
+   the gate for 9 books including one live in production, and the repair is
+   only mechanical for some of them: nobody now knows which lines the
+   prose-reference locators in price-wars and material-world point at. Until
+   that is decided, run the audit script before every gap gate — the campaign
+   conveyor now does.
+   Note this does NOT touch quote integrity: the published quotation chain runs
+   through claim-ledger locators, which are validated, and these books publish
+   paraphrase-first notes with empty quote fields.
+
+6. **Untracked campaign records.** `.ai/tasks/reviewer-packets/` (56 packets —
    the reviewable record backing the waived per-book reviews),
    `.ai/tasks/bookops_approval_rebind_log.md`, and
    `.ai/analyses/11_remote_mcp_server_target_architecture.md` are untracked.
