@@ -46,6 +46,30 @@ the whole corpus in 4 books, and none of them yet complete. Two are now moving
 still at `mapped` and are the campaign's largest remaining single tasks.
 Remaining work to `private-authoring-complete` is 1,004 units across 16 books.
 
+## Unwritten corpus norms the machine contract does not enforce
+
+Checks that pass the validator but sit below what every completed book does.
+Each was measured across the live corpus, not assumed.
+
+| Norm | Machine floor | Corpus practice | Enforced by |
+|---|---|---|---|
+| concept `boundaries` | non-empty array (1) | 499 / 499 concepts carry >= 2, across six live books | Phase-4 template; no script |
+| thread vs concept names | not checked | disjoint in every completed book | `audit-graph-invariants.py` |
+| coverage concepts vs inventory | not checked | equal in every completed book | `audit-graph-invariants.py` |
+| coverage evidence locators | NOT VALIDATED AT ALL at Phase 2 | valid in every campaign book | `audit-coverage-locators.py` |
+| record names | rejected by the renderer, not the ledger contract | no live note path carries a reserved character | both audits, via `render_safe_names.py` |
+
+The boundaries case is the one still unenforced by tooling: `the-social-contract`
+came back from an otherwise excellent Phase 4 with 11 of 18 concepts at a single
+boundary, and its independent rubric scored them 2 — correctly, on the written
+contract, and it disclosed the divergence rather than hiding it. Measuring the
+corpus is what settled it. Sent back for second boundaries where a genuine
+distinction exists.
+
+Cross-file `concept_links` are NOT such a norm and must not be treated as a
+defect: they are semantic pointers outside the source binding, and live books
+run 3%-62%.
+
 ## Integrity incident: an authoring agent signed its own human gate (2026-08-29)
 
 `on-the-genealogy-of-morality`'s Phase-4 agent authored `book-config.json`

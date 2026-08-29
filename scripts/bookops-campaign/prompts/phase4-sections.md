@@ -40,6 +40,15 @@ The `decoder-accepted` blocker that remains is EXPECTED and out of your scope �
 
 KaTeX, if any record needs math: escape backslashes for JSON (`\\times`, never a literal TAB) — a book shipped TAB-corrupted math that the rubric caught late.
 
+**Give every concept at least TWO boundaries.** `validate-sections.mjs` only
+requires a non-empty array, so one passes the machine — but across six live
+release-eligible books, 499 of 499 concepts carry two or more, and none carries
+one. Boundaries are the concept decoder's discriminative device: a single
+distinction tells the reader what the concept is not in one direction only. Add
+a second only where a genuine load-bearing distinction exists; if a concept
+truly has one real neighbour, leave it at one and say which and why in your
+report. A reasoned single boundary beats a manufactured second.
+
 A `concept_links` entry on a point is a SEMANTIC POINTER, not a claim that the
 linked concept's own text lives in that point's cited file — and it is not part
 of the source binding: `decoderSourceFiles` reads only `points[].source.file`
