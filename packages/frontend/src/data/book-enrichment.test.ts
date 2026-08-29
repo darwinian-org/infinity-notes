@@ -160,6 +160,7 @@ describe('published catalog curation', () => {
     'analysing-and-interpreting-the-yield-curve',
     'basic-writings-of-john-stuart-mill',
     'bayesians-versus-frequentists',
+    'between-facts-and-norms',
     'big-debt-crises',
     'capital',
     'capital-and-ideology',
@@ -366,6 +367,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'the-communist-manifesto': 'history',
+    'between-facts-and-norms': 'structures-power',
     'theological-political-treatise': 'structures-power',
     'two-treatises-of-government': 'structures-power',
     'republic': 'structures-power',
@@ -414,6 +416,7 @@ describe('published catalog curation', () => {
     'analysing-and-interpreting-the-yield-curve',
     'basic-writings-of-john-stuart-mill',
     'bayesians-versus-frequentists',
+    'between-facts-and-norms',
     'big-debt-crises',
     'capital',
     'capital-and-ideology',
@@ -720,13 +723,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(123)
+      expect(presented).toHaveLength(124)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(123)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(124)
   })
 })
 
