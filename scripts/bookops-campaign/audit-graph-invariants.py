@@ -25,10 +25,6 @@ live book and would otherwise surface at the Phase-4 render gate:
      frontend URL helper instead of the renderer.
   5. claim evidence locators parse, name a manifest path, and stay in bounds
   6. the image manifest is byte-identical at its two required locations
-
-Usage:
-  python3 scripts/bookops-campaign/audit-graph-invariants.py <book-id> [...]
-Exit status is 1 if any invariant is violated.
 """
 import json
 import os
