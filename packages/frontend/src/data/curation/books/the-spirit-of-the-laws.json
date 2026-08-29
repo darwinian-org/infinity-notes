@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "the-spirit-of-the-laws",
+  "cluster": "structures-power",
+  "essence": "Laws are not arbitrary commands: each regime has a spirit — a principle animating its education, honor, and fears — and liberty depends on constitutions that check power by power.",
+  "synthesis": "Montesquieu's comparative science of law derives the spirit of laws from the nature and principle of each regime (virtue in republics, honor in monarchies, fear in despotisms), then traces how climate, terrain, commerce, religion, and mores shape positive law — culminating in the English constitution's separation of powers and the judgment that moderate government is the art of arranging opposing forces so law itself reigns.",
+  "year": "1748",
+  "kindred": [
+    "two-treatises-of-government",
+    "what-is-power"
+  ]
+}

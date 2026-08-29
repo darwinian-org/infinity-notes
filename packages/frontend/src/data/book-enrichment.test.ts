@@ -253,6 +253,7 @@ describe('published catalog curation', () => {
     'the-rockefellers',
     'the-sages',
     'the-soros-lectures',
+    'the-spirit-of-the-laws',
     'the-world-for-sale',
     'theological-political-treatise',
     'theory-and-reality',
@@ -367,6 +368,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'the-communist-manifesto': 'history',
+    'the-spirit-of-the-laws': 'structures-power',
     'between-facts-and-norms': 'structures-power',
     'theological-political-treatise': 'structures-power',
     'two-treatises-of-government': 'structures-power',
@@ -509,6 +511,7 @@ describe('published catalog curation', () => {
     'the-rockefellers',
     'the-sages',
     'the-soros-lectures',
+    'the-spirit-of-the-laws',
     'the-world-for-sale',
     'theological-political-treatise',
     'theory-and-reality',
@@ -723,13 +726,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(124)
+      expect(presented).toHaveLength(125)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(124)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(125)
   })
 })
 
