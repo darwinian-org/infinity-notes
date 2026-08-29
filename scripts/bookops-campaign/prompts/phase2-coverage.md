@@ -58,7 +58,7 @@ Never sign it. Never write an approval, a reviewer identity, or an acceptance re
 
 SELF-VERIFY before reporting done:
 1. `python3 -c "import json;d=json.load(open('examples/{{BOOK}}/book-build/coverage-ledger.json'));m=json.load(open('examples/{{BOOK}}/book-build/source-manifest.json'));print(len(d['units']),len(m['files']));print([u['source_unit_id'] for u in d['units']]==[f['source_unit_id'] for f in m['files']])"` — counts must be equal and the id comparison must print True.
-2. `python3 scripts/bookops-campaign/audit-coverage-locators.py {{BOOK}}` — must report every evidence record valid. This is the same audit the operator runs before gating; a failure here blocks the book.
+2. `python3 scripts/bookops-campaign/audit-coverage-locators.py {{BOOK}}` — must report every evidence record valid. This is the same audit the operator runs before gating; a failure here blocks the book. USE THIS SCRIPT, do not write your own line-count check: a previous wave's agent used `content.split("\n")`, which counts one line too many for any file ending in a trailing newline (every file in this corpus does), so its self-check passed a locator citing line 111 of a 110-line file. `splitlines()` is correct; the committed script uses it.
 3. `node scripts/booklib/derive-milestone.mjs examples/{{BOOK}} --json` — the ONLY remaining gap-accepted errors may be `review_status must be independently_reviewed` (that flip is the operator's human gate). No schema, id, locator, or exclusion errors may remain.
 4. Fix everything else yourself and re-run until clean.
 
