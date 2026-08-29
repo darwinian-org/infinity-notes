@@ -40,6 +40,15 @@ The `decoder-accepted` blocker that remains is EXPECTED and out of your scope �
 
 KaTeX, if any record needs math: escape backslashes for JSON (`\\times`, never a literal TAB) — a book shipped TAB-corrupted math that the rubric caught late.
 
+A `concept_links` entry on a point is a SEMANTIC POINTER, not a claim that the
+linked concept's own text lives in that point's cited file — and it is not part
+of the source binding: `decoderSourceFiles` reads only `points[].source.file`
+and `concrete_anchors[].source.file`. Cross-file concept links are normal
+throughout the corpus (live books run from 3% to 62% of their links). Do not
+spend effort forcing them to co-locate, and do not report them as defects. What
+DOES matter is that a point's own paraphrased content is grounded in the file
+that point cites.
+
 HONESTY CONTRACT: read the real source text for every record you write; the ledgers are a spine, not a substitute. Never fabricate an anchor, an example, or a source binding. This campaign has repeatedly found agent self-verification claims to be wrong — run the commands and paste their real output rather than asserting they passed. If you sample rather than read something in full, say which and how much. If the record count is more than you can do well in one pass, say what you completed rather than thinning the work.
 
 FINAL REPORT: concept and thread record counts, the section file layout you chose, the verbatim final derive-milestone output, the note and link counts from the render, editorial judgement calls the rubric evaluator should know about, and anything you could not ground.
