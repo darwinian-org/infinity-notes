@@ -47,3 +47,10 @@ Each constraint in them was bought with a failed wave:
 - `phase3-graph.md` — `gap-accepted` -> candidate claim/concept/thread/profile/
   visual/image artifacts. Operator then runs `gate-apply.py <book> <packet>` to
   reach `graph-approved`.
+- `phase5-rubric.md` — `rendered` -> `decoder-rubric-scores.json`. Dispatch to an
+  agent that did NOT author the sections: the review posture requires evaluator
+  != lead. Operator then runs `decoder-accept.py <book>`, which REFUSES while any
+  note is `needs_repair`.
+
+Phase 4 (sections + render) has no template: its constraints are per-book and
+come from `section-bindings.py <book>`, whose output is authoritative.
