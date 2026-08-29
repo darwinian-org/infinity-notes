@@ -82,35 +82,36 @@ Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 
 | book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
 |---|---|---|---|---|---|---|---|---|---|
-| the-communist-manifesto | 13 | 22k | canary | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 |
-| politics-as-a-vocation | 3 | 21k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | ✅ 08-29 |
-| republic | 10 | 222k | 1a | ✅ 08-28 | | | | | |
-| on-liberty | 15 | 53k | 1a | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | 🌐 PUBLISHED 08-29 |
-| on-the-genealogy-of-morality | 15 | 96k | 1a | ✅ 08-28 | | | | | |
-| the-origins-of-totalitarianism | 15 | 111k | 1b | ✅ 08-28 | | | | | |
-| the-social-contract | 19 | 71k | 1b | ✅ 08-28 | | | | | |
-| discourse-on-the-origin-of-inequality | 19 | 57k | 1b | ✅ 08-28 | ✅ 08-28 | ✅ 08-28 | ✅ 08-29 | ✅ 08-29 | ✅ 08-29 |
-| state-and-revolution | 19 | 63k | 1b | ✅ 08-28 | | | | | |
-| politics | 21 | 137k | 1c | ✅ 08-28 | | | | | |
-| anarchy-state-and-utopia | 26 | 152k | 1c | ✅ 08-28 | | | | | |
-| discipline-and-punish | 27 | 132k | 1c | ✅ 08-28 | | | | | |
-| on-the-republic | 27 | 100k | 1c | ✅ 08-28 | | | | | |
-| after-virtue | 30 | 138k | 1d | ✅ 08-28 | | | | | |
-| the-prince | 32 | 35k | 1d | ✅ 08-28 | | | | | |
-| republicanism | 32 | 136k | 1d | ✅ 08-28 | | | | | |
-| the-city-of-god | 32 | 460k | 1d | ✅ 08-28 ⚠ | | | | | |
-| two-treatises-of-government | 34 | 106k | 1d | ✅ 08-28 | | | | | |
-| theological-political-treatise | 37 | 136k | 1d | ✅ 08-28 | | | | | |
-| the-constitution-of-liberty | 50 | 302k | 1d | ✅ 08-28 | | | | | |
-| the-spirit-of-the-laws | 54 | 300k | 1d | ⬜ | | | | | |
-| a-theory-of-justice | 56 | 262k | 1d | ✅ 08-29 | coverage running | | | | |
-| between-facts-and-norms | 67 | 256k | 1e (L) | ✅ 08-29 | coverage running | | | | |
-| capital-volume-i | 86 | 407k | 1e (L) | ⬜ | | | | | |
-| democracy-in-america | 110 | 347k | 1e (L) | ⬜ | | | | | |
-| discourses-on-livy | 162 | 211k | 1e (L) | ⬜ | | | | | |
-| leviathan | 182 | 761k | 1e (L) | ⬜ | | | | | |
-| reflections-on-the-revolution-in-france | 203 | 138k | 1e (L) | ⬜ | | | | | |
-| the-federalist-papers | 214 | 241k | 1e (L) | ⬜ | | | | | |
+| the-communist-manifesto | 13 | 22k | canary | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | (unpublished — pre-campaign decoder work; v1 conversion pending final gates) |
+| a-theory-of-justice | 56 | 7980k | | ✅ |  |  |  |  |  | |
+| after-virtue | 30 | 1267k | | ✅ |  |  |  |  |  | |
+| anarchy-state-and-utopia | 26 | 757k | | ✅ |  |  |  |  |  | |
+| between-facts-and-norms | 67 | 5713k | | ✅ | ✅ | ✅ |  |  |  | |
+| capital-volume-i | 86 | 17364k | |  |  |  |  |  |  | |
+| democracy-in-america | 110 | 17527k | |  |  |  |  |  |  | |
+| discipline-and-punish | 27 | 9062k | | ✅ |  |  |  |  |  | |
+| discourse-on-the-origin-of-inequality | 19 | 760k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| discourses-on-livy | 162 | 2619k | |  |  |  |  |  |  | |
+| leviathan | 182 | 15183k | |  |  |  |  |  |  | |
+| on-liberty | 15 | 811k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| on-the-genealogy-of-morality | 15 | 923k | | ✅ |  |  |  |  |  | |
+| on-the-republic | 27 | 344k | | ✅ |  |  |  |  |  | |
+| politics | 21 | 2020k | | ✅ |  |  |  |  |  | |
+| politics-as-a-vocation | 3 | 306k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| reflections-on-the-revolution-in-france | 203 | 2076k | |  |  |  |  |  |  | |
+| republic | 10 | 561k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| republicanism | 32 | 19247k | | ✅ |  |  |  |  |  | |
+| state-and-revolution | 19 | 412k | | ✅ |  |  |  |  |  | |
+| the-city-of-god | 32 | 3214k | | ✅ |  |  |  |  |  | |
+| the-communist-manifesto | 13 | 235k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | (unpublished) |
+| the-constitution-of-liberty | 50 | 912k | | ✅ | ✅ |  |  |  |  | |
+| the-federalist-papers | 214 | 2298k | |  |  |  |  |  |  | |
+| the-origins-of-totalitarianism | 15 | 849k | | ✅ |  |  |  |  |  | |
+| the-prince | 32 | 871k | | ✅ |  |  |  |  |  | |
+| the-social-contract | 19 | 758k | | ✅ |  |  |  |  |  | |
+| the-spirit-of-the-laws | 54 | 960k | | ✅ | ✅ |  |  |  |  | |
+| theological-political-treatise | 37 | 481k | | ✅ | ✅ | ✅ | ✅ | ✅ |  | |
+| two-treatises-of-government | 34 | 453k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 
 ## Production release authorization (2026-08-29)
 
