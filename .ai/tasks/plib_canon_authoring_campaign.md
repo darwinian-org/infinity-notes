@@ -122,6 +122,31 @@ further wrong-unit binding was found: two concepts bind to unit-123, which
 contains zero occurrences of the Josiah and Constantine material their names
 promise.
 
+**Three distinct ways stale or invented content survived a repair pass**, all
+found on this one book, none visible to any machine gate:
+1. **Ledger re-seeding** — the ledger carried the fabrication, so fixing the
+   rendered notes let it return at the next render.
+2. **Mechanical link repointing** — renaming a concept rewrote `[[wiki links]]`
+   across the section records, leaving the prose around each link describing the
+   old identity. `link-check` still passed, because the target resolved.
+3. **Cross-record staleness** — rewriting a concept left sibling threads still
+   quoting and describing its pre-rewrite content.
+
+**A signal worth knowing, from the evaluator that read all 429 notes four
+times:** every fabrication it found was dressed in quotation marks; every
+genuine editorial synthesis was unquoted. Quoted text in these notes is the
+thing to verify, and a quoted phrase that cannot be located is the strongest
+available fabrication signal.
+
+**A verification trap that nearly produced a false accusation.** The source
+carries inline footnote-marker digits with no separating space, so a real quote
+reads on disk as `the Laws, 187is part of the Administration of 187 a present
+Kingdome`. Plain substring search fails on it. The operator ran exactly that
+search and was one step from reporting two genuine quotes as fabricated. Strip
+inline digit runs before judging — then check the surrounding words really line
+up, because that same artifact is where a real fabrication could hide behind an
+apparent near-miss.
+
 **What this changes about the method:**
 1. A gate signature attests that a human accepted the artifact. It does not
    attest that the artifact's quotations exist. Nothing in the machine contract
@@ -133,8 +158,13 @@ promise.
 4. Every rewrite is a fresh chance to invent. Re-verify rewritten claims against
    the source, not against the author's account of them.
 
-The rubric evaluator found all of this. No machine gate did, and the authoring
-agent's own reports twice described defects as fixed that were not.
+The rubric evaluator found all of this across four passes — 52 defects, then 7,
+then 1, then 1 more that the operator introduced while fixing the previous one.
+Each round it verified against the source rather than against anyone's account
+of what had changed, including the round where the thing to catch was the
+operator's own error. No machine gate found any of it, and the authoring agent's
+reports twice described defects as fixed that were not. Leviathan closed at
+429/429 all-2 with zero failures.
 
 ## Integrity incident: an authoring agent signed its own human gate (2026-08-29)
 
