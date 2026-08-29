@@ -188,6 +188,15 @@ this session (5th complete book).
 
 ## Publication batch 2026-08-29 (evening)
 ## Interruption log
+- 2026-08-29 ~15:59 UTC: fourth 5h-cap outage killed 4 agents (reset 17:23).
+  Recovered: federalist's map survived COMPLETE (214/214 — adopted, 29/29
+  mapped); capital's rubric survived 196/199 with two KaTeX TAB-corruption
+  findings — repaired in section records (JSON \\times escape), rubric
+  completed operator-side for the remaining records, decoder gate passed.
+  Capital publication hit a NEW failure mode: the single 404-object upload
+  POST died partway (276/404, empty response) — RECOVERY: chunked uploads
+  of 50 files per POST are idempotent against the plan; verify passed and
+  the wave closed live-verified. LESSON: chunk uploads for books >150 objects.
 
 - 2026-08-29 ~08:55 UTC: third 5h-cap outage killed 6 agents. Recovered:
   democracy-in-america map survived with ONE placeholder extra unit
