@@ -17,7 +17,8 @@ Phase conveyor (per book):
                        gate-apply.py <book>          # graph-approved
     sections agent  -> render-prep.py <book> && \
                        node scripts/booklib/render-notes.mjs examples/<book>
-    rubric agent    -> decoder-accept.py <book>      # decoder-accepted -> PAC
+    rubric agent    -> decoder-accept.py <book>      # decoder-accepted
+                       welcome-gate.py <book>        # -> private-authoring-complete
     release-prep.py <book>                           # release-eligible
     curation (edit packages/frontend/src/data/curation/* + tests) -> commit
     publish.sh <book> <release-id-suffix>            # live
@@ -28,6 +29,17 @@ Audit scripts (run BEFORE the matching gate; both exit 1 on failure):
 - `audit-coverage-locators.py <book>` - coverage evidence locators against the
   real files. The contract validates claim-ledger locators at Phase 3 but no
   coverage locators at Phase 2, so this is the missing check.
+- `welcome-gate.py <book>` - the LAST human gate: computes the Welcome
+  reading-paths fingerprint and signs the semantic distinctness review. The
+  Phase-4 agent authors the paths but must not sign them. `--verify <book>`
+  re-derives a completed book's fingerprint; the implementation was checked
+  that way against four live books before first use. Refuses if any path is
+  not marked approved.
+- `repair-unsafe-names.py <book> [--apply]` - renames thread/concept names the
+  renderer would reject, across every artifact that carries them. Re-sign the
+  gates afterwards; the signed artifacts changed.
+- `render_safe_names.py` - the render-time name rule in one place (imported by
+  both audits). Do not re-derive it.
 - `section-bindings.py <book>` - prints the exact source-file set every Phase-4
   section record must cite, plus each thread record's required name, parent and
   decoder_role. stageSectionsAuthored reconciles these by SET EQUALITY, so hand
