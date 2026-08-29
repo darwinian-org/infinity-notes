@@ -189,6 +189,16 @@ this session (5th complete book).
 ## Publication batch 2026-08-29 (evening)
 ## Interruption log
 
+- 2026-08-29 ~08:55 UTC: third 5h-cap outage killed 6 agents. Recovered:
+  democracy-in-america map survived with ONE placeholder extra unit
+  (unit-065-placeholder-remove) — removed, 110/110 verified, mapped+adopted
+  (26/29). sotl sections partial (52c + 23/37 threads) and tcol sections
+  partial (90/142 concepts) — resume agents dispatched to verify+complete.
+  atoj sections, capital coverage, livy mapping lost pre-write — clean
+  re-dispatches. All 5 relaunched after the limit lifted.
+
+## Interruption log
+
 - 2026-08-29 ~01:13 UTC: 5-hour usage cap killed 9 in-flight agents (reset 04:49).
   Recovered WITHOUT re-authoring: ttog P3 artifacts were complete on disk ->
   programmatic graph gate applied (graph-approved); discourse P4 artifacts
