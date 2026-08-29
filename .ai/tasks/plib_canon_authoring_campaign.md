@@ -230,10 +230,23 @@ command that proves it.
   repair was to normalize them in the coverage ledger and re-sign the gap gate,
   which is only cheap while the book still sits at `gap-accepted`. Both audit
   scripts now check this.
-  Note what is NOT a problem: `:`, `?` and `#` are safe. `helpers/note-url.ts`
-  encodes every segment with `encodeURIComponent` and all three round-trip —
-  verified, after a first over-broad version of the check falsely failed a gated
-  book over a colon.
+  **The full rule, and a correction.** The renderer, not the frontend, is the
+  gate: `gen-book.mjs` writes each note as `${record.name}.md`, and
+  `validate-notes.mjs`'s `isSafeStableIdentifier` rejects a slug containing
+  `< > " | ? # * : \ /` or a control character — it decodes before testing, so
+  encoding does not help. An intermediate version of this rule wrongly declared
+  `:` `?` `#` safe, on the strength of testing `helpers/note-url.ts`, which
+  encodes every segment with `encodeURIComponent` and round-trips them fine.
+  That was the wrong layer. state-and-revolution then authored all 40 of its
+  section records against a colon-bearing concept name and could not render;
+  anarchy-state-and-utopia carried six such names. Both were repaired with
+  `repair-unsafe-names.py` and both gates re-signed.
+  The rule now lives in one place, `scripts/bookops-campaign/render_safe_names.py`,
+  which both audits import — and its `clean_name` mirrors the platform's own
+  `prepare-config.mjs` sanitisation (`:` → ` -`, `/` → ` and `), which had
+  always known this but was never wired into the ledger-identity path.
+  Lesson: verify a constraint against the component that enforces it, not
+  against a neighbouring component that happens to tolerate the input.
 
 1. **Identity verbatim rule**: `source-unit-map.json` unit `source_unit_id`,
    `path`, `order`, `classification` are copied **verbatim** from
