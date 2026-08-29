@@ -30,7 +30,10 @@ DELIVERABLES (all under `examples/{{BOOK}}/`):
    - `editorial_form_review` — `{"candidate_shape": "claim" | "topic_or_chapter_placeholder", "disposition": <MUST equal the claim's disposition>, "rationale": "..."}`. A `topic_or_chapter_placeholder` may NOT be `accepted`.
    - `independent_review_outcome` — pending object
 
-2. `book-build/concept-inventory.json` — `{schema_version: 1, presentation_id: "{{BOOK}}", concepts: [{name, definition, why, boundary}, ...]}`. Every concept name referenced by any claim must appear here; `boundary` distinguishes it from its nearest neighbour concept.
+2. `book-build/concept-inventory.json` — `{schema_version: 1, presentation_id: "{{BOOK}}", concepts: [{name, definition, why, boundary}, ...]}`. `boundary` distinguishes each concept from its nearest neighbour.
+   **The inventory must contain every concept name the gate-signed `coverage-ledger.json` proposes, verbatim** — not just the concepts your claims happen to name. `gate-apply.py` DELETES coverage concepts absent from this inventory, so an inventory built from the claims alone silently destroys Phase-2 editorial work. In every completed live book the two sets are exactly equal. List them with:
+   `python3 -c "import json;c=json.load(open('examples/{{BOOK}}/book-build/coverage-ledger.json'));print(sorted({n for u in c['units'] for n in u.get('concepts',[])}))"`
+   If a coverage concept is a genuine variant of another, reconcile by using the coverage ledger's exact string — never by dropping it.
 
 3. `book-build/thread-skeleton.json` — `{schema_version: 1, source_manifest_sha256, source_fingerprint, threads: [...]}`. One thread per ACCEPTED claim, no more and no fewer. Each thread: `{thread_id, thread_name, claim_id, parent_thread_id, relationship, depth, approval_status: "candidate"}`. Hard constraints, all machine-checked:
    - exactly ONE root (`parent_thread_id: null`, `relationship: null`, `depth: 1`)
@@ -46,7 +49,9 @@ DELIVERABLES (all under `examples/{{BOOK}}/`):
    - `thread_planning_band: {minimum, maximum}` OR a `thread_exception` object with a `rationale` (use the exception if the thread count sits below the 30-thread default floor, and justify it from the source)
    - `welcome_path_minimum`, `visual_obligations` (array), `formal_content_obligations` (array), `primary_shelf_proposal`, `generated_at` (ISO8601 Z)
    - `source_manifest_sha256`, `source_fingerprint`, `image_manifest_sha256`
-   - `profile_fingerprint`: `""`, and `editorial_approval` / `independent_approval`: pending objects — the gate script recomputes and signs these.
+   - `profile_fingerprint`: 64 zeros (`"0"*64`) — the schema types this field as a strict `^[a-f0-9]{64}$`, so an empty string fails schema validation instead of producing the allowed fingerprint-mismatch error. The gate script overwrites it unconditionally.
+   - `editorial_approval` / `independent_approval`: these use the schema's stricter `artifactApproval` shape, which requires a non-nullable `reviewed_artifact_hashes` block even while `status` stays `"pending"`. Populate it with the real current file hashes and leave status/reviewer/reviewed_at/rationale pending. (Per-claim `independent_review_outcome` and `semantic_distinctness_review` use the simpler shape and take the plain 4-key pending object.)
+   - `generated_at` must be a real PAST timestamp; a future one makes the gate-signed approvals register as stale.
 
 6. `image-manifest.json` — write it at BOTH `examples/{{BOOK}}/image-manifest.json` and `examples/{{BOOK}}/book-build/image-manifest.json`, byte-identical (the first is canonical, the second feeds the asset-manifest generator). If the book publishes no images:
 ```
