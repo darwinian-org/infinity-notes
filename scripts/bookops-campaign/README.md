@@ -28,6 +28,12 @@ Audit scripts (run BEFORE the matching gate; both exit 1 on failure):
 - `audit-coverage-locators.py <book>` - coverage evidence locators against the
   real files. The contract validates claim-ledger locators at Phase 3 but no
   coverage locators at Phase 2, so this is the missing check.
+- `section-bindings.py <book>` - prints the exact source-file set every Phase-4
+  section record must cite, plus each thread record's required name, parent and
+  decoder_role. stageSectionsAuthored reconciles these by SET EQUALITY, so hand
+  authoring gets them wrong; the rules were verified to reproduce the bindings
+  in a completed live book exactly. Not a gate - give its output to the sections
+  agent.
 - `audit-graph-invariants.py <book>` - the Phase-3 corpus conventions
   derive-milestone does not enforce: thread and concept names disjoint, claim
   concepts present in the inventory, claim locators in bounds, image manifest
