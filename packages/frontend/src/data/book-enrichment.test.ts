@@ -165,6 +165,7 @@ describe('published catalog curation', () => {
     'big-debt-crises',
     'capital',
     'capital-and-ideology',
+    'capital-volume-i',
     'changing-world-order',
     'complete-conversations-with-god',
     'complexity',
@@ -371,6 +372,7 @@ describe('published catalog curation', () => {
     'politics-as-a-vocation': 'structures-power',
     'discourse-on-the-origin-of-inequality': 'history',
     'the-communist-manifesto': 'history',
+    'capital-volume-i': 'structures-power',
     'discourses-on-livy': 'structures-power',
     'the-constitution-of-liberty': 'structures-power',
     'a-theory-of-justice': 'structures-power',
@@ -429,6 +431,7 @@ describe('published catalog curation', () => {
     'big-debt-crises',
     'capital',
     'capital-and-ideology',
+    'capital-volume-i',
     'changing-world-order',
     'complete-conversations-with-god',
     'complexity',
@@ -735,13 +738,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(128)
+      expect(presented).toHaveLength(129)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(128)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(129)
   })
 })
 
