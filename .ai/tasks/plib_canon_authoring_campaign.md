@@ -186,6 +186,29 @@ sequence documented above. ttog also completed private-authoring-complete
 this session (5th complete book).
 
 ## Publication batch 2026-08-29 (evening)
+## Cold-start runbook (for any operator resuming this campaign)
+
+Everything needed to continue lives in the repository:
+
+1. CURRENT STATE — read, in order: this file (authorizations, runbooks,
+   outage lessons); `pnpm bookops fleet --refresh` + the per-book table
+   above (regenerate via the documented pattern; never hand-edit); the live
+   catalog (curl https://infinity-notes-api.dev-726.workers.dev/api/books).
+   Queue inference: books at `mapped` need coverage; at `gap-accepted` need
+   Phase 3; etc. (conveyor in scripts/bookops-campaign/README.md).
+2. TOOLS — scripts/bookops-campaign/: gap-gate.py, gate-apply.py,
+   render-prep.py, decoder-accept.py, publish.sh (chunked uploads —
+   mandatory for >150 objects); release-prep.py in scripts/book-rewrite/.
+3. AGENT PROMPTS — the dispatch templates encode the lessons listed under
+   "Authoring contract" (collision pre-flight, orphan check, apparatus
+   chapters in About.source_chapters, pending review shapes, no-anchor
+   zones). Every phase's acceptance criterion is a derive-milestone string,
+   so correctness is checkable without the session history.
+4. AUTH — .env (worker token, R2 creds); wrangler login. The release token
+   is already aligned with the deployed worker secret.
+5. OPEN ITEMS — chat-500 incident; the 5h subagent cap pattern; the
+   one-book-at-a-time release lock.
+
 ## Interruption log
 - 2026-08-29 ~15:59 UTC: fourth 5h-cap outage killed 4 agents (reset 17:23).
   Recovered: federalist's map survived COMPLETE (214/214 — adopted, 29/29
