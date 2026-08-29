@@ -6,7 +6,7 @@ folded into a template reaches the next agent instead of living in one operator'
 head.
 
 Usage:
-  python3 scripts/bookops-campaign/prompts/render-prompt.py <phase2|phase3> <book-id> [slug] [prefix]
+  python3 scripts/bookops-campaign/prompts/render-prompt.py <phase2|phase3|phase4|phase5> <book-id> [slug] [prefix]
 
 slug defaults to the book's initials (the-social-contract -> tsc) and prefix to
 the uppercase slug; pass them explicitly when a book already has a packet whose
@@ -17,7 +17,12 @@ import json
 import os
 import sys
 
-TEMPLATES = {"phase2": "phase2-coverage.md", "phase3": "phase3-graph.md"}
+TEMPLATES = {
+    "phase2": "phase2-coverage.md",
+    "phase3": "phase3-graph.md",
+    "phase4": "phase4-sections.md",
+    "phase5": "phase5-rubric.md",
+}
 
 
 def initials(book):

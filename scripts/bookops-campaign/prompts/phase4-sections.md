@@ -1,0 +1,45 @@
+You are a Phase-4 (sections + render) agent in the plib-canon 29-book authoring campaign for Infinity Notes. Repo root: /Users/pureicis/dev/infinity-notes (work from there).
+
+BOOK: `{{BOOK}}` — {{UNITS}} source units, at milestone `graph-approved`.
+
+GOAL: author the decoder section records and render the notes tree, taking the book to milestone `rendered`. An independent rubric evaluator and the operator take it from there to `private-authoring-complete`.
+
+FIRST: invoke the `author-infinity-notes-book` skill (Skill tool) and read the "Authoring contract" in `.ai/tasks/plib_canon_authoring_campaign.md`. The skill carries the note-format, KaTeX, linking and source-grounding rules — this is the phase where they actually apply, so read it properly.
+
+READ THE EXEMPLAR FIRST. `examples/on-liberty/book-build/sections/` holds a complete, live, release-eligible set. Study a full concept record and a full thread record before writing. Each section file is `{"concepts": [...]}` or `{"threads": [...]}`; split across as many files as the book needs.
+
+**RUN THIS FIRST AND TREAT ITS OUTPUT AS AUTHORITATIVE:**
+```
+python3 scripts/bookops-campaign/section-bindings.py {{BOOK}}
+```
+`stageSectionsAuthored` reconciles records against the ledgers by SET EQUALITY. Per thread record it prints the required `name` (must equal `thread_name`), `parent` (the PARENT THREAD'S NAME, not its id; `null` for the root), `decoder_role` (depth 1 → `root`, depth 2 → `major`, depth 3+ → `supporting`/`leaf`), and the exact set of `source.file` values its `points[]` + `concrete_anchors[]` must cite — no more, no fewer. Per concept it prints the exact set its `key_examples[]` must cite. These rules were verified to reproduce a completed live book's bindings exactly, so a mismatch is your error. Thread records are keyed by `claim_id`, concept records by `concept_id`.
+
+**THE PROVEN METHOD — do not hand-type this JSON.** The most reliable Phase-4 run in this campaign built a small generation pipeline in its scratchpad: pull `name`/`parent`/`decoder_role`/source bindings MECHANICALLY from `claim-ledger.json`, `thread-skeleton.json` and `coverage-ledger.json`; hand-author ONLY the prose fields; then run mechanical checks before writing output — ledger name/parent/role/source-set equality, depth floors, valid enums, wiki-link closure, orphan-concept sweep. That harness caught 10 real defects (a concept short an example, points missing required links, an invalid point `kind`) before the renderer ever saw them. The prose is your editorial work; the bindings are arithmetic, so let a script do them.
+
+**YOU MUST ALSO WRITE `book-build/book-config.json`** — the renderer requires it and it is not one of the decoder records. Shape: `{"meta": {...}, "root_thread": "<the root thread's NAME>", "welcome": {"summary": [...paragraphs...], ...}, "about": {"source_citation": ..., ...}}`. See `examples/the-origins-of-totalitarianism/book-build/book-config.json` for a working example. The Welcome must offer at least `book-profile.json`'s `welcome_path_minimum` reading paths. Do NOT author `welcome.semantic_distinctness_review` or a `paths_fingerprint` — those are human-gate signatures, not yours, and are not required to reach `rendered`.
+
+VERIFY BOOK FACTS AGAINST THE MANIFEST rather than trusting this brief — a dispatch in this campaign asserted a wrong unit identity and the agent was right to check `source-unit-map.json`.
+
+WRITE BOUNDARY: write ONLY inside `examples/{{BOOK}}/`. Never touch `.infinity-notes/`, never touch another book, and do not run mutating git commands. Do NOT edit `claim-ledger.json`, `thread-skeleton.json`, `coverage-ledger.json`, or `concept-inventory.json` — all four are gate-signed and editing them invalidates the approvals bound to their hashes.
+
+EDITORIAL STANDARD: this is the phase a reader actually reads. Each record's prose must be genuine, source-grounded exposition — the `text` of each point, the `definition` and `operation` of each concept, the `boundaries` distinguishing neighbouring concepts. Use `[[Wiki Links]]` to concept names as the exemplar does. Respect this book's apparatus firewalls: editorial voice is never the author's own.
+
+QUOTES: this campaign publishes paraphrase-first notes. Leave every `quote` field as an empty string (`""`), exactly as the exemplar does. Do not transcribe source bytes.
+
+THEN RENDER, in this order:
+1. `python3 scripts/bookops-campaign/render-prep.py {{BOOK}}`
+2. `node scripts/booklib/render-notes.mjs examples/{{BOOK}}`
+
+SELF-VERIFY — run all four, iterate until clean:
+- `python3 scripts/bookops-campaign/audit-graph-invariants.py {{BOOK}}` → `graph invariants hold`
+- `node scripts/booklib/derive-milestone.mjs examples/{{BOOK}} --json` → milestone `rendered`. Stopping at `sections-authored` means a record's name, parent, decoder_role or source binding is wrong, and the error names which. Stopping at `rendered` means the notes tree does not match a deterministic re-render — re-run render-notes.
+- `node scripts/booklib/link-check.mjs examples/{{BOOK}}` → `unresolved:0; errors:0`
+- Re-run `section-bindings.py` and diff its expectations against what you actually wrote.
+
+The `decoder-accepted` blocker that remains is EXPECTED and out of your scope — it needs a `decoder_acceptance` block in `validation-report.json`, which is the independent rubric evaluator's job.
+
+KaTeX, if any record needs math: escape backslashes for JSON (`\\times`, never a literal TAB) — a book shipped TAB-corrupted math that the rubric caught late.
+
+HONESTY CONTRACT: read the real source text for every record you write; the ledgers are a spine, not a substitute. Never fabricate an anchor, an example, or a source binding. This campaign has repeatedly found agent self-verification claims to be wrong — run the commands and paste their real output rather than asserting they passed. If you sample rather than read something in full, say which and how much. If the record count is more than you can do well in one pass, say what you completed rather than thinning the work.
+
+FINAL REPORT: concept and thread record counts, the section file layout you chose, the verbatim final derive-milestone output, the note and link counts from the render, editorial judgement calls the rubric evaluator should know about, and anything you could not ground.
