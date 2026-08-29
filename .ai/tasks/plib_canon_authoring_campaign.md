@@ -80,38 +80,37 @@ signed by reviewer identity ≠ lead; no schema-v2/accountably_reviewed artifact
 Unit counts from the intake map (1,610 total). Wave = 4 parallel agents
 (L-tier: 1 at a time, chunked reading).
 
-| book | units | words | wave | mapped | gap | graph | sections/render | decoder | PAC |
-|---|---|---|---|---|---|---|---|---|---|
-| the-communist-manifesto | 13 | 22k | canary | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| a-theory-of-justice | 56 | 262k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| after-virtue | 30 | 1267k | | ✅ |  |  |  |  |  | |
-| anarchy-state-and-utopia | 26 | 757k | | ✅ |  |  |  |  |  | |
-| between-facts-and-norms | 67 | 256k | 1e (L) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| capital-volume-i | 86 | 407k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| democracy-in-america | 110 | 17527k | |  |  |  |  |  |  | |
-| discipline-and-punish | 27 | 9062k | | ✅ |  |  |  |  |  | |
-| discourse-on-the-origin-of-inequality | 19 | 760k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| discourses-on-livy | 162 | 211k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| leviathan | 182 | 15183k | |  |  |  |  |  |  | |
-| on-liberty | 15 | 811k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| on-the-genealogy-of-morality | 15 | 923k | | ✅ |  |  |  |  |  | |
-| on-the-republic | 27 | 344k | | ✅ |  |  |  |  |  | |
-| politics | 21 | 2020k | | ✅ |  |  |  |  |  | |
-| politics-as-a-vocation | 3 | 306k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| reflections-on-the-revolution-in-france | 203 | 2076k | |  |  |  |  |  |  | |
-| republic | 10 | 561k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| republicanism | 32 | 19247k | | ✅ |  |  |  |  |  | |
-| state-and-revolution | 19 | 412k | | ✅ |  |  |  |  |  | |
-| the-city-of-god | 32 | 3214k | | ✅ |  |  |  |  |  | |
-| the-communist-manifesto | 13 | 235k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | (unpublished) |
-| the-constitution-of-liberty | 50 | 302k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| the-federalist-papers | 214 | 2298k | |  |  |  |  |  |  | |
-| the-origins-of-totalitarianism | 15 | 849k | | ✅ |  |  |  |  |  | |
-| the-prince | 32 | 871k | | ✅ |  |  |  |  |  | |
-| the-social-contract | 19 | 758k | | ✅ |  |  |  |  |  | |
-| the-spirit-of-the-laws | 54 | 300k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| theological-political-treatise | 37 | 136k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE 08-29 |
-| two-treatises-of-government | 34 | 453k | | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| book | units | mapped | gap | graph | sections+render | decoder | PAC | status |
+|---|---|---|---|---|---|---|---|---|
+| a-theory-of-justice | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| after-virtue | ? | ✅ | · | · | · | · | · |  |
+| anarchy-state-and-utopia | ? | ✅ | · | · | · | · | · |  |
+| between-facts-and-norms | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| capital-volume-i | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| democracy-in-america | ? | ✅ | · | · | · | · | · |  |
+| discipline-and-punish | ? | ✅ | · | · | · | · | · |  |
+| discourse-on-the-origin-of-inequality | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| discourses-on-livy | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| leviathan | ? | ✅ | ✅ | · | · | · | · |  |
+| on-liberty | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| on-the-genealogy-of-morality | ? | ✅ | · | · | · | · | · |  |
+| on-the-republic | ? | ✅ | · | · | · | · | · |  |
+| politics | ? | ✅ | · | · | · | · | · |  |
+| politics-as-a-vocation | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| reflections-on-the-revolution-in-france | ? | ✅ | ✅ | · | · | · | · |  |
+| republic | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| republicanism | ? | ✅ | · | · | · | · | · |  |
+| state-and-revolution | ? | ✅ | · | · | · | · | · |  |
+| the-city-of-god | ? | ✅ | · | · | · | · | · |  |
+| the-communist-manifesto | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-constitution-of-liberty | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-federalist-papers | ? | ✅ | · | · | · | · | · |  |
+| the-origins-of-totalitarianism | ? | ✅ | · | · | · | · | · |  |
+| the-prince | ? | ✅ | · | · | · | · | · |  |
+| the-social-contract | ? | ✅ | · | · | · | · | · |  |
+| the-spirit-of-the-laws | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| theological-political-treatise | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| two-treatises-of-government | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 
 ## Production release authorization (2026-08-29)
 
