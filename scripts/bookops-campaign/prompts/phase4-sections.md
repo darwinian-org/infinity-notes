@@ -58,6 +58,14 @@ spend effort forcing them to co-locate, and do not report them as defects. What
 DOES matter is that a point's own paraphrased content is grounded in the file
 that point cites.
 
+DO NOT TRUST BOOK-SPECIFIC CLAIMS IN THIS BRIEF. Verify every one against
+`source-manifest.json`, `source-unit-map.json` and the text itself. The operator
+has been wrong twice: a dispatch said "unit-018 is maps" when unit-008 was maps
+and unit-018 was the bibliography, and another asserted a blanket
+translator-firewall over a book's endnotes when those notes were the author's own
+first-person prose. Both times the agent checked and was right. Correct the brief
+in your report rather than working around it silently.
+
 HONESTY CONTRACT: read the real source text for every record you write; the ledgers are a spine, not a substitute. Never fabricate an anchor, an example, or a source binding. This campaign has repeatedly found agent self-verification claims to be wrong — run the commands and paste their real output rather than asserting they passed. If you sample rather than read something in full, say which and how much. If the record count is more than you can do well in one pass, say what you completed rather than thinning the work.
 
 FINAL REPORT: concept and thread record counts, the section file layout you chose, the verbatim final derive-milestone output, the note and link counts from the render, editorial judgement calls the rubric evaluator should know about, and anything you could not ground.

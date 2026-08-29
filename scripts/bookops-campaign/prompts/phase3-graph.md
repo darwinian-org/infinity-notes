@@ -73,6 +73,14 @@ SELF-VERIFY before reporting done — run BOTH and iterate until clean:
 `node scripts/booklib/derive-milestone.mjs examples/{{BOOK}} --json`
 The ONLY acceptable remaining `graph-approved` errors are the ones the operator's gate script fixes: unsigned/pending approvals (`editorial approval`, `independent approval`, `semantic distinctness review`, per-claim `independent review`), `profile fingerprint mismatch`, threads `not approved`, and `coverage-ledger.json: missing accepted claim ID ...` (the gate lifts those). EVERY other error — locator failures, missing reasoning steps, duplicate ids, depth mismatches, unreachable threads, source_scale mismatches, disposition mismatches — is yours to fix.
 
+DO NOT TRUST BOOK-SPECIFIC CLAIMS IN THIS BRIEF. Verify every one against
+`source-manifest.json`, `source-unit-map.json` and the text itself. The operator
+has been wrong twice: a dispatch said "unit-018 is maps" when unit-008 was maps
+and unit-018 was the bibliography, and another asserted a blanket
+translator-firewall over a book's endnotes when those notes were the author's own
+first-person prose. Both times the agent checked and was right. Correct the brief
+in your report rather than working around it silently.
+
 HONESTY CONTRACT: source-grounded editorial work. Verify each evidence locator against the real file rather than trusting the packet. Never fabricate a claim, a reasoning step, or an evidence range. Respect the book's apparatus firewall: editorial-apparatus units are never evidence for the author's own claims. If you cannot ground something, say so in your final report rather than inventing it.
 
 FINAL REPORT: accepted claim count, concept count, thread count and tree depth, any packet claim you changed or dropped and why, the exact final derive-milestone error list, and anything you could not ground.

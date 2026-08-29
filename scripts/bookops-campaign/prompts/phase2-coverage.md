@@ -62,6 +62,14 @@ SELF-VERIFY before reporting done:
 3. `node scripts/booklib/derive-milestone.mjs examples/{{BOOK}} --json` — the ONLY remaining gap-accepted errors may be `review_status must be independently_reviewed` (that flip is the operator's human gate). No schema, id, locator, or exclusion errors may remain.
 4. Fix everything else yourself and re-run until clean.
 
+DO NOT TRUST BOOK-SPECIFIC CLAIMS IN THIS BRIEF. Verify every one against
+`source-manifest.json`, `source-unit-map.json` and the text itself. The operator
+has been wrong twice: a dispatch said "unit-018 is maps" when unit-008 was maps
+and unit-018 was the bibliography, and another asserted a blanket
+translator-firewall over a book's endnotes when those notes were the author's own
+first-person prose. Both times the agent checked and was right. Correct the brief
+in your report rather than working around it silently.
+
 HONESTY CONTRACT: this is source-grounded editorial work. Read the actual unit text — the map's synopses are a spine, not a substitute. Never fabricate a concept, an evidence range, or an exclusion reason. If you could not read a unit fully, say so in that unit's `gaps` AND in your final report.
 
 FINAL REPORT: unit count, concepts proposed, proposed claim ids, the exact derive-milestone output, and any unit you could not fully ground.
