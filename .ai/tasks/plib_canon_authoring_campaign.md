@@ -573,6 +573,55 @@ Their exposure is unmarked verbatim, which `audit-quotes.py` is blind to by
 construction — the failure mode `audit-verbatim.py` exists to measure.
 `discipline-and-punish` is the Sheridan translation and firmly in copyright.
 
+### What the repair pass found (running)
+
+**the-social-contract — complete, 47 -> 2.** 20 distinct defects across 51
+occurrences: 31 occurrences were chapter-title pairs quoted as one title (fixed
+presentationally), 9 misquotations (wording corrected to the source), 6
+paraphrases wearing quotation marks (marks removed), **0 fabrications**. The 2
+residual are documented instrument cases.
+
+Three things that pass generalises to the rest of the corpus:
+
+1. **The signed rubric had scored the notes in their defective state, and its
+   own written rationales repeat two of the misquotations verbatim.** A rubric
+   that misquotes the book is itself a defect, and re-scoring has to re-read
+   the rationales, not only the notes.
+2. **The gate-signed ledgers still carry some of these misquotations**
+   (`claim-ledger.json` 568, 1302, 1310; `coverage-ledger.json` 503, 504, 610,
+   772). Repair agents cannot touch gate-signed artifacts, so these are the
+   operator's, and they are a live re-seeding risk on a future render.
+3. **Two fixes required restructuring the surrounding sentence**, because the
+   frame had been built around the invented wording. That is the cross-record
+   staleness failure mode arriving inside a single note.
+
+**democracy-in-america** reports the same shape at Phase 2: 82 unlocated spans,
+all in its gate-signed `coverage-ledger.json`. Six were hand-checked and all
+were genuine, failing only on em-dash transcription, editorial brackets, or one
+word-order swap. Also operator-owned.
+
+### Instrument defects the audit itself surfaced
+
+Four separate bugs in `audit-quotes.py`, each found by running it against real
+books rather than by reading it:
+
+| defect | how it failed | found by |
+|---|---|---|
+| plain substring match | `virtu` matched inside `virtue` | writing the regression test |
+| source-internal quote marks | Arendt's nested scare quotes broke literal matching | the-origins-of-totalitarianism triage |
+| critical-edition page furniture | leviathan's inlined marginal line numbers, in three shapes | leviathan triage |
+| wiki links deleted, alias and all | punched a hole in any quotation whose wording came through a link | the-social-contract repair agent |
+
+Counts moved in **both** directions each time, which is the signature of a
+correct fix rather than a loosened one. `test-audit-quotes.py` now pins the
+cases against real corpus text, so they cannot drift away from the books.
+
+Two false-positive classes remain and are inherent, not fixable: the note
+author's own **scare quotes** (`but "forgets" that liberation requires...`) and
+**quoted counter-examples** (`reducing the definition to a slogan ("the state is
+violence")`). Neither is a quotation of the source and neither can be
+distinguished mechanically from one.
+
 ### Decision this raises
 
 The standing production release authorization
