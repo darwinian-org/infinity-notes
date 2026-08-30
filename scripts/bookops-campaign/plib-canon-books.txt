@@ -1,0 +1,32 @@
+# The 29 books of the plib-canon campaign, one id per line.
+# The ledger table regenerator reads this; it is the campaign's roster and the
+# only place the membership is written down.
+politics-as-a-vocation
+republic
+the-communist-manifesto
+on-liberty
+the-origins-of-totalitarianism
+the-social-contract
+discourse-on-the-origin-of-inequality
+two-treatises-of-government
+theological-political-treatise
+the-constitution-of-liberty
+the-spirit-of-the-laws
+a-theory-of-justice
+between-facts-and-norms
+capital-volume-i
+discourses-on-livy
+reflections-on-the-revolution-in-france
+on-the-genealogy-of-morality
+state-and-revolution
+politics
+anarchy-state-and-utopia
+leviathan
+on-the-republic
+discipline-and-punish
+after-virtue
+the-city-of-god
+the-prince
+republicanism
+democracy-in-america
+the-federalist-papers

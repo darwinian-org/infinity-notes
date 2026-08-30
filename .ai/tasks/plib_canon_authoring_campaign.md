@@ -23,29 +23,35 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 |---|---|---:|---:|
 | 0. Preflight | — | 29 / 29 | 1,610 |
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
-| 2. Coverage + gap gate | `gap-accepted` | 21 / 29 | 1,106 |
-| 3. Claims/graph + gate | `graph-approved` | 21 / 29 | 1,106 |
-| 4. Sections + render | `rendered` | 21 / 29 | 1,106 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 16 / 29 | 843 |
+| 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
+| 3. Claims/graph + gate | `graph-approved` | 27 / 29 | 1,286 |
+| 4. Sections + render | `rendered` | 23 / 29 | 1,160 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 23 / 29 | 1,160 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
-**Headline:** 16 books are `private-authoring-complete` (843 units, 52% of the
-corpus), of which 13 are live; reflections-on-the-revolution-in-france,
-the-origins-of-totalitarianism and the-social-contract completed this session
-and are complete-but-unpublished pending the owner's word. Five more sit at
-`rendered` awaiting their decoder rubric (leviathan, politics,
-state-and-revolution, anarchy-state-and-utopia, on-the-genealogy-of-morality —
-263 units). Only 8 books remain at `mapped`.
+**Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
+72% of the corpus), of which 13 are live. Every one of the 29 is now through
+Phase 2. The remaining six are all in flight: four at `graph-approved` awaiting
+sections and render (after-virtue 30 units, the-city-of-god 32, the-prince 32,
+republicanism 32) and two at `gap-accepted` awaiting their claim graph
+(democracy-in-america 110, the-federalist-papers 214).
 
-Phase 3 went from 13 books to 21 in one session; Phase 4 from 13 to 21.
+**The tail is the hard part, and it is now the whole of what remains.** Of the
+four largest books in the corpus, two are finished — reflections-on-the-
+revolution-in-france (203 units) and leviathan (182) — and the other two,
+the-federalist-papers (214) and democracy-in-america (110), are the only books
+left before Phase 3. Those two carry 324 units, 72% of the 450 units still
+outstanding, in 2 of the 6 remaining books. The four `graph-approved` books are
+uniformly small (126 units between them) but carry 262 section records, so their
+cost is in record count rather than reading.
 
-**The tail is the hard part.** Smallest-first ordering leaves the four largest
-books — the-federalist-papers (214), reflections-on-the-revolution-in-france
-(203), leviathan (182), democracy-in-america (110) — carrying 709 units, 44% of
-the whole corpus in 4 books, and none of them yet complete. Two are now moving
-(reflections is in Phase 4, leviathan in Phase 3); federalist and democracy are
-still at `mapped` and are the campaign's largest remaining single tasks.
-Remaining work to `private-authoring-complete` is 1,004 units across 16 books.
+Both tables above are generated, not maintained:
+`python3 scripts/bookops-campaign/ledger-table.py --write` derives every cell
+from `derive-milestone.mjs`, `source-manifest.json` and the live `/api/books`
+set, and rewrites them in place. It exists because the hand-maintained versions
+drifted apart from each other and from the repository — the phase table claimed
+16 complete while the ledger showed on-the-republic as merely `mapped`, a book
+that was in fact finished.
 
 ## Unwritten corpus norms the machine contract does not enforce
 
@@ -482,8 +488,14 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | on-liberty | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| discipline-and-punish | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | two-treatises-of-government | 34 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | theological-political-treatise | 37 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | the-constitution-of-liberty | 50 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
@@ -492,24 +504,16 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| leviathan | 182 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
-| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
-| politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
-| anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
-| leviathan | 182 | ✅ | ✅ | ✅ | ✅ | ✅ | · |  |
-| on-the-republic | 27 | ✅ | · | · | · | · | · |  |
-| discipline-and-punish | 27 | ✅ | · | · | · | · | · |  |
-| after-virtue | 30 | ✅ | · | · | · | · | · |  |
-| the-city-of-god | 32 | ✅ | · | · | · | · | · |  |
-| the-prince | 32 | ✅ | · | · | · | · | · |  |
-| republicanism | 32 | ✅ | · | · | · | · | · |  |
-| democracy-in-america | 110 | ✅ | · | · | · | · | · |  |
-| the-federalist-papers | 214 | ✅ | · | · | · | · | · |  |
+| after-virtue | 30 | ✅ | ✅ | ✅ | · | · | · |  |
+| the-city-of-god | 32 | ✅ | ✅ | ✅ | · | · | · |  |
+| the-prince | 32 | ✅ | ✅ | ✅ | · | · | · |  |
+| republicanism | 32 | ✅ | ✅ | ✅ | · | · | · |  |
+| democracy-in-america | 110 | ✅ | ✅ | · | · | · | · |  |
+| the-federalist-papers | 214 | ✅ | ✅ | · | · | · | · |  |
 
-Totals: 16 `private-authoring-complete` (843 units, 13 of them live) ·
-5 at `rendered` (263 units) · 8 at `mapped` (504 units) · 29 books /
-1,610 units.
+Totals: 23 `private-authoring-complete` (1160 units, 13 of them live) · 4 `graph-approved` (126 units) · 2 `gap-accepted` (324 units) · 29 books / 1,610 units.
 
 ## Production release authorization (2026-08-29)
 
