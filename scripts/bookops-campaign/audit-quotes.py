@@ -83,6 +83,17 @@ QUOTED = [
 ]
 
 
+def tighten(text: str) -> str:
+    """Collapse whitespace stranded before punctuation.
+
+    Dropping emphasis markers or an editorial bracket leaves a space where the
+    source had none ("but to smash it [marxs italics...], and" -> "smash it ,
+    and"), and a note quoting the sentence straight through then fails on that
+    one space. Applied on both sides, so it cannot manufacture a match.
+    """
+    return re.sub(r"\s+([,.;:!?])", r"\1", text)
+
+
 def normalise(text: str) -> str:
     # A soft hyphen is an invisible mid-word line-break hint the source
     # carries ("the civill \u00adsoveraigne"); nothing quoting the word
@@ -113,9 +124,7 @@ def normalise(text: str) -> str:
     # inline footnote markers: digits wedged against a letter on either side
     text = re.sub(r"(?<=[A-Za-z,;.])\d{1,3}(?=[A-Za-z])", " ", text)
     text = re.sub(r"\s+", " ", text)
-    # Dropping emphasis markers can leave a space stranded before punctuation
-    # ("ruminating _,_" -> "ruminating ,"). Both sides get the same treatment.
-    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+    text = tighten(text)
     return text.lower().strip()
 
 
@@ -220,6 +229,12 @@ UNQUOTE = re.compile(r"[\"']")
 # to the preceding one (`but what is1 law`).
 LINE_NUMBER = re.compile(r"(?<![A-Za-z0-9])\d{1,3}(?![0-9])|(?<=[a-z])\d{1,3}(?![0-9])")
 SOFT_HYPHEN = re.compile(r"-\s+(?=[a-z])")
+# An editor's square-bracket interpolation is not the author's text, and a
+# faithful quotation silently drops it - which is correct practice. Lenin's
+# Kugelmann-letter quotation reads "...but to smash it [marxs italics-the
+# original is zerbrechen], and this is the precondition...", so a note quoting
+# the sentence straight through could never match it.
+INTERPOLATION = re.compile(r"\[[^\]]{0,120}\]")
 
 
 @functools.lru_cache(maxsize=4)
@@ -229,7 +244,9 @@ def denoise(text: str) -> str:
     Cached: this runs over a 4.5MB normalised source, and calling it per failed
     span made the leviathan run take longer than a 15-minute timeout.
     """
-    return re.sub(r"\s+", " ", SOFT_HYPHEN.sub("", LINE_NUMBER.sub(" ", text)))
+    text = INTERPOLATION.sub(" ", text)
+    text = re.sub(r"\s+", " ", SOFT_HYPHEN.sub("", LINE_NUMBER.sub(" ", text)))
+    return tighten(text)
 
 
 def located(span: str, source: str, unquoted_source: str = None) -> bool:
