@@ -185,6 +185,33 @@ def candidate_files(book: str):
 
 WIKILINK = re.compile(r"\[\[([^\]]*)\]\]")
 
+# `title` and `snippet` LOOK like metadata and are published text. snippet is
+# rendered by note-preview-popover.tsx, note-links.tsx, concept-dictionary.tsx
+# and thread-breadcrumb.tsx, and indexed by note-processor/search.ts; title is
+# the note's display name and therefore the text every [[wiki link]] to it
+# shows. Stripping the whole frontmatter hid both from these audits - which is
+# how the-prince shipped a thread TITLE reproducing seven of the nine words of
+# "it is far safer to be feared than loved", propagating unmarked into every
+# reference to that note. Every other frontmatter key is real metadata and
+# stays out.
+PUBLISHED_KEYS = ("title", "snippet")
+FRONT_FIELD = re.compile(
+    r"^(title|snippet):\s*(?:\"(?P<dq>(?:[^\"\\]|\\.)*)\"|'(?P<sq>(?:[^']|'')*)'|(?P<bare>.+))$",
+    re.MULTILINE)
+
+
+def published_text(raw: str) -> str:
+    """The note's body plus the frontmatter values a reader actually sees."""
+    front = FRONTMATTER.match(raw)
+    body = FRONTMATTER.sub("", raw)
+    if not front:
+        return body
+    fields = []
+    for m in FRONT_FIELD.finditer(front.group(0)):
+        value = m.group("dq") or m.group("sq") or m.group("bare") or ""
+        fields.append(value.replace('\\"', '"').replace("''", "'"))
+    return "\n".join(fields) + "\n" + body
+
 
 def unlink(text: str) -> str:
     """Replace a wiki link with the text a reader actually sees.
@@ -203,7 +230,7 @@ FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 def spans(text: str):
     # YAML frontmatter quotes metadata values (title, snippet, concept_id), not
     # source text; wiki links carry note titles. Neither is a quotation.
-    text = FRONTMATTER.sub("", text)
+    text = published_text(text)
     text = unlink(text)
     for pattern in QUOTED:
         for match in pattern.finditer(text):
