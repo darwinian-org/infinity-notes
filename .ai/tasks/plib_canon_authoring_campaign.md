@@ -996,6 +996,69 @@ class — "constitution", "people", "states" colliding with the filenames of the
 Constitution text and the title page — every label correctly naming its
 Federalist number and binding to the right file.
 
+### Correction: the operator's resume investigation was wrong on one of three
+
+When three agents were killed by a session rate limit, the operator investigated
+what survived and reported that all three "left zero on-disk state — clean
+resume, nothing partial to reconcile." **That was wrong for
+`the-federalist-papers`**, which had a **2,803-line, 385KB
+`book-build/fed_build_sections.py` with 27 of its 28 threads fully authored**,
+plus a compiled `.pyc` proving it had run. The re-dispatched agent found it,
+and correctly refused to trust it on sight: it wrote its own `fed_verify.py` to
+recompute the ledgers' authoritative bindings and diff them against the module,
+then scanned every inherited field and found genuine misquotations in them.
+
+The investigation checked the *expected output* artifacts — `sections/`,
+`book-config.json`, `decoder-rubric-scores.json` — and concluded from their
+absence that nothing existed. It never looked for *working* state. The right
+question is "what under `examples/<book>/` changed while that agent ran", not
+"are the outputs there". The conclusion held for the other two books by luck:
+their agents happened to use the session scratchpad rather than the book
+directory.
+
+### the-federalist-papers: the only book at zero on both measures
+
+    audit-quotes.py --all        0 quoted spans
+    audit-verbatim.py            0 unmarked runs >= 8 words
+    audit-verbatim.py --min 6    128 runs, longest 7
+    audit-note-titles.py         0 verbatim titles
+    link-check.mjs               resolved:500 unresolved:0
+
+Achieved on the **largest book in the campaign** (214 units), by roughly nine
+rounds of restructuring rather than synonym-swapping. The agent stopped at the
+6-word floor deliberately and said why: what remains is literal constitutional
+clause text (`the times, places and manner of`, `the supreme law of the land`),
+Madison's definitional formula (`the whole body of the people`), and
+`ambition must be made to counteract ambition`, which is the name of one of its
+own threads. `book-profile.json`'s `formal_content_obligations` directs
+preserving exact clause wording where a claim paraphrases specific
+constitutional text, so further rewriting would make the notes less accurate.
+It flagged those 128 as a judgment call needing a human skim rather than
+asserting them clean.
+
+It also hit the set-equality citation hazard **three times** and resolved each
+by reassigning the example to a concept the unit actually tags — never by
+mislabelling. That is the hazard that produced on-liberty's false citation.
+
+### Corpus total: 48,301 words reproduced unmarked
+
+Across all 29 books: **61,661 words** of source text reproduced in runs of 8+
+words, of which **48,301 are genuinely unmarked** — presented as the editors'
+own prose.
+
+**17 of the 29 books mark none of it at all.** The 12 that mark some:
+
+| book | raw | genuinely unmarked |
+|---|---:|---:|
+| discourse-on-the-origin-of-inequality | 258 / 7,765 | 166 / 2,078 |
+| leviathan | 467 / 5,642 | 259 / 2,874 |
+| the-social-contract | 266 / 3,105 | 157 / 1,647 |
+| state-and-revolution | 199 / 2,250 | 129 / 1,329 |
+| on-the-genealogy-of-morality | 104 / 1,695 | 46 / 593 |
+| the-city-of-god | 94 / 1,227 | 55 / 606 |
+| the-federalist-papers | 58 / 518 | **0 / 0** |
+| anarchy-state-and-utopia, politics-as-a-vocation, reflections, the-origins-of-totalitarianism, politics | | marginal reductions |
+
 ### Correction: the operator's 141-word claim was wrong
 
 An earlier note in this document reported `discourse-on-the-origin-of-inequality`
