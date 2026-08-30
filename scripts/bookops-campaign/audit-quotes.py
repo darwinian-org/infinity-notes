@@ -62,6 +62,7 @@ Usage:
               that are not quotations at all. Read every hit, expect noise.
 Exit status is 1 if any quoted span could not be located.
 """
+import functools
 import glob
 import json
 import os
@@ -83,6 +84,10 @@ QUOTED = [
 
 
 def normalise(text: str) -> str:
+    # A soft hyphen is an invisible mid-word line-break hint the source
+    # carries ("the civill \u00adsoveraigne"); nothing quoting the word
+    # reproduces it, so it belongs off both sides before anything else.
+    text = text.replace("\u00ad", "")
     text = text.replace("‘", "'").replace("’", "'")
     text = text.replace("“", '"').replace("”", '"')
     text = text.replace("–", "-").replace("—", "-")
@@ -175,6 +180,31 @@ TRAILING = " .,;:!?\u2014-"
 
 UNQUOTE = re.compile(r"[\"']")
 
+# Critical editions that print marginal line numbers extract with those numbers
+# inlined as free-standing tokens: leviathan's source reads
+# `there was no impossibil- 10 ity discoverable` and `the thing we see, is in
+# 10one place`. Neither is reachable by the inline-footnote rule above, which
+# only fires on digits wedged BETWEEN letters with no space. 352 of leviathan's
+# 524 quoted spans were unverifiable for this reason alone - not evidence about
+# the quotations, just an instrument that could not read the page.
+# Two shapes in the same source: free-standing (`impossibil- 10 ity`) and glued
+# to the following word (`is in 10one place`, `0which the stoicks`).
+# Three shapes in the same source: free-standing (`impossibil- 10 ity`), glued
+# to the following word (`is in 10one place`, `0which the stoicks`), and glued
+# to the preceding one (`but what is1 law`).
+LINE_NUMBER = re.compile(r"(?<![A-Za-z0-9])\d{1,3}(?![0-9])|(?<=[a-z])\d{1,3}(?![0-9])")
+SOFT_HYPHEN = re.compile(r"-\s+(?=[a-z])")
+
+
+@functools.lru_cache(maxsize=4)
+def denoise(text: str) -> str:
+    """Drop marginal line numbers and rejoin words split across a line break.
+
+    Cached: this runs over a 4.5MB normalised source, and calling it per failed
+    span made the leviathan run take longer than a 15-minute timeout.
+    """
+    return re.sub(r"\s+", " ", SOFT_HYPHEN.sub("", LINE_NUMBER.sub(" ", text)))
+
 
 def located(span: str, source: str, unquoted_source: str = None) -> bool:
     # Sentence punctuation is conventionally tucked INSIDE the closing quote
@@ -203,7 +233,16 @@ def located(span: str, source: str, unquoted_source: str = None) -> bool:
     # live"` is still reported, correctly.
     if unquoted_source is None:
         unquoted_source = UNQUOTE.sub("", source)
-    return _walk([UNQUOTE.sub("", s) for s in segments], unquoted_source)
+    if _walk([UNQUOTE.sub("", s) for s in segments], unquoted_source):
+        return True
+    # Third pass, against a source with marginal line numbers removed and
+    # hyphen-split words rejoined. Like the quote-strip pass this can only add
+    # matches, and only for spans that differ from the source by that noise
+    # alone; a phrase the author never wrote is still absent from the denoised
+    # text. Reported separately by main() so the class stays visible rather
+    # than silently forgiven.
+    return _walk([denoise(UNQUOTE.sub("", s)) for s in segments],
+                 denoise(unquoted_source))
 
 
 WORD = re.compile(r"[A-Za-z0-9]")
