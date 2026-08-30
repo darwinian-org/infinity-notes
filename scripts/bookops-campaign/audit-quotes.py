@@ -52,9 +52,14 @@ book quotes heavily, go read these" and not "this book is full of
 fabrications".
 
 Usage:
-  python3 scripts/bookops-campaign/audit-quotes.py <book-id> [--min N] [--all]
+  python3 scripts/bookops-campaign/audit-quotes.py <book-id> [--min N] [--all] [--phase2]
     --min N   ignore quoted spans shorter than N characters (default 20)
     --all     also report short spans and show every hit, not just a sample
+    --phase2  ALSO scan coverage-ledger and gap-review-packet prose, so a book
+              can be checked before it renders. Noisier: ledger prose quotes
+              structural labels as well as source text. On the-prince it found
+              real defects; on a-theory-of-justice it reports 65 heading-quotes
+              that are not quotations at all. Read every hit, expect noise.
 Exit status is 1 if any quoted span could not be located.
 """
 import glob
@@ -103,6 +108,44 @@ def load_source(book: str) -> str:
     return normalise("\n".join(parts))
 
 
+# Prose fields in the Phase-2 artifacts. These are checked BEFORE any note
+# exists, which is the whole point: a Phase-2 agent's own verifier found 21 real
+# quote defects across 258 fragments in exactly these fields, none of which the
+# rendered-notes scan could have seen because the book had not been rendered.
+LEDGER_PROSE = ("reasoning", "qualifications", "objections", "examples", "gaps")
+EVIDENCE_PROSE = ("for",)
+
+
+def ledger_spans(book: str):
+    """Quoted spans in the coverage ledger and gap-review packet prose."""
+    coverage = f"examples/{book}/book-build/coverage-ledger.json"
+    if os.path.exists(coverage):
+        for unit in json.load(open(coverage)).get("units", []):
+            if not isinstance(unit, dict):
+                continue
+            where = f"coverage-ledger.json:{unit.get('source_unit_id')}"
+            for field in LEDGER_PROSE:
+                for value in unit.get(field, []) or []:
+                    if isinstance(value, str):
+                        yield where, value
+            for evidence in unit.get("evidence", []) or []:
+                if isinstance(evidence, dict):
+                    for field in EVIDENCE_PROSE:
+                        if isinstance(evidence.get(field), str):
+                            yield where, evidence[field]
+            for exclusion in unit.get("exclusions", []) or []:
+                if isinstance(exclusion, dict) and isinstance(exclusion.get("reason"), str):
+                    yield where, exclusion["reason"]
+    for path in sorted(glob.glob(f"examples/{book}/book-build/reviews/*-gap-review-packet.json")):
+        packet = json.load(open(path))
+        where = os.path.basename(path)
+        for claim in packet.get("proposed_claim_ids", []) or []:
+            if isinstance(claim, dict) and isinstance(claim.get("canonical_claim"), str):
+                yield where, claim["canonical_claim"]
+        if isinstance(packet.get("notes"), str):
+            yield where, packet["notes"]
+
+
 def candidate_files(book: str):
     # Rendered notes only. Scanning sections/*.json with a double-quote pattern
     # matches every JSON string value as if it were a quotation - a first
@@ -127,9 +170,18 @@ def spans(text: str):
             yield match.group(1)
 
 
+TRAILING = " .,;:!?\u2014-"
+
+
 def located(span: str, source: str) -> bool:
+    # Sentence punctuation is conventionally tucked INSIDE the closing quote
+    # even when the source sentence continues past the quoted words - the
+    # ledger's "...pondered over and sifted." against a source reading
+    # "...sifted by me, and now reduced". Trimming the edges of each segment is
+    # the difference between flagging that and flagging nothing useful.
     # An ellipsis marks elision: each segment must appear, in order.
-    segments = [s.strip() for s in normalise(span).split("...") if s.strip()]
+    segments = [s.strip(TRAILING) for s in normalise(span).split("...")]
+    segments = [s for s in segments if s]
     if not segments:
         return True
     cursor = 0
@@ -150,6 +202,7 @@ def main():
         return 2
     book = argv[0]
     show_all = "--all" in argv
+    phase2 = "--phase2" in argv
     minimum = 20
     if "--min" in argv:
         minimum = int(argv[argv.index("--min") + 1])
@@ -169,6 +222,20 @@ def main():
             if not located(span, source):
                 missing.append((os.path.relpath(path, f"examples/{book}"), span))
 
+    # Phase-2 prose, so a book can be checked before it renders. Off by
+    # default: ledger prose quotes structural labels (chapter headings, TOC
+    # entries, "PREFACE FOR THE REVISED EDITION / Contents") as well as source
+    # text, and those are not quotations of anything - a-theory-of-justice, a
+    # clean live book, reports 65 such hits. The notes scan has no such class,
+    # so leaving this opt-in keeps the default trustworthy.
+    for where, text in (ledger_spans(book) if phase2 else ()):
+        for span in spans(text):
+            if len(span) < minimum and not show_all:
+                continue
+            checked += 1
+            if not located(span, source):
+                missing.append((where, span))
+
     print(f"{book}: {checked} quoted span(s) checked, {len(missing)} not located in the source")
     if missing:
         seen = set()
@@ -184,6 +251,13 @@ def main():
                 break
             print(f"    {where}")
             print(f"        {span[:150]}")
+        splices = [(w, s) for w, s in missing if "..." in normalise(s) or "\u2026" in s]
+        if splices:
+            print(f"\n{len(splices)} of these contain an ellipsis. That is a DIFFERENT failure")
+            print("mode from a transcription slip: an editorial splice joining non-adjacent")
+            print("source spans behind a '...'. Each segment may exist while the join asserts")
+            print("an adjacency the source does not have. Check the segments AND the join.")
+
         print("\nEach of these needs a human read before it is called a fabrication:")
         print("period orthography and OCR noise produce genuine hits. But a quoted")
         print("phrase you cannot find is how every fabrication in this campaign looked.")
