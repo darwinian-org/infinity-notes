@@ -58,3 +58,6 @@ examples/age-of-thinking/ko/*
 
 # Byte-code from the campaign audit scripts importing render_safe_names
 __pycache__/
+
+# unlazy gate ledgers and evidence (local)
+/.unlazy/
