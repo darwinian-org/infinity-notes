@@ -853,6 +853,55 @@ graph-structural change no repair pass may make.
   gloss + `ities`, `expectinga`, `hisAuthor.`, a running header wedged between
   "accompanied with" and "signes". A span that looks fabricated may be this.
 
+### Every book's About page asserts something several of them contradict
+
+`book-config.json`'s `about.method` carries this sentence, near-identically, in
+**25 of the 29 books**:
+
+> Public notes are explanatory paraphrases; no source quotation or source image
+> is published while those rights scopes remain pending.
+
+**17 of those 25 publish marked quotations.** Measured with `audit-quotes.py --all`:
+
+| book | marked quoted spans | live? |
+|---|---:|---|
+| leviathan | 1,032 | no |
+| the-social-contract | 462 | no |
+| on-the-genealogy-of-morality | 420 | no |
+| state-and-revolution | 288 | no |
+| politics-as-a-vocation | 178 | **LIVE** |
+| anarchy-state-and-utopia | 147 | no |
+| the-origins-of-totalitarianism | 109 | no |
+| the-city-of-god | 97 | no |
+| the-constitution-of-liberty | 39 | **LIVE** |
+| republic | 14 | **LIVE** |
+| capital-volume-i | 13 | **LIVE** |
+| after-virtue | 13 | no |
+| the-spirit-of-the-laws | 11 | **LIVE** |
+| reflections-on-the-revolution-in-france | 9 | no |
+| republicanism | 5 | no |
+| a-theory-of-justice | 4 | **LIVE** |
+| discourses-on-livy | 1 | **LIVE** |
+
+**Seven live books state on a page every reader can see that they publish no
+source quotation, while publishing source quotations.** leviathan's copy of the
+sentence sits above 1,032 quoted spans, five of which were fabricated.
+
+For the eight books with zero marked spans the sentence is defensible on a
+strict reading of "quotation" — but its first clause, "Public notes are
+explanatory paraphrases", still sits above thousands of words of unmarked
+verbatim: on-liberty 326 runs / 3,763 words, between-facts-and-norms 498 /
+5,978. Strictly true, materially misleading.
+
+Two independent decoder rubrics found this on their own books (the-prince,
+after-virtue) before the corpus-wide scan; neither could fix it, because
+`About.md` renders from `book-config.json` and is outside a rubric's write
+boundary.
+
+**This is one sentence per book to correct — but the accurate replacement
+depends on what the rights position actually is, which is the owner's to
+settle, and seven of the corrections require republishing a live book.**
+
 ### Decision this raises
 
 The standing production release authorization
