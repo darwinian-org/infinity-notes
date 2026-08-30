@@ -25,8 +25,8 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
-| 4. Sections + render | `rendered` | 28 / 29 | 1,428 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 24 / 29 | 1,133 |
+| 4. Sections + render | `rendered` | 29 / 29 | 1,610 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 25 / 29 | 1,165 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
@@ -496,6 +496,7 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discipline-and-punish | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | the-city-of-god | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| the-prince | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | republicanism | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | two-treatises-of-government | 34 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | theological-political-treatise | 37 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
@@ -509,11 +510,10 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | · | · |  |
-| the-prince | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| leviathan | 182 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-federalist-papers | 214 | ✅ | ✅ | ✅ | ✅ | · | · |  |
-| leviathan | 182 | ✅ | ✅ | ✅ | · | · | · |  |
 
-Totals: 24 `private-authoring-complete` (1133 units, 13 of them live) · 4 `rendered` (295 units) · 1 `sections-authored` (182 units) · 29 books / 1,610 units.
+Totals: 25 `private-authoring-complete` (1165 units, 13 of them live) · 4 `rendered` (445 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
@@ -1166,6 +1166,36 @@ frozen Phase-2 review snapshot and rewriting it would falsify the record.
 occurrence across every file in the book directory *before* editing anything;
 fix; then re-read each affected sentence in the rendered output. Searching the
 artifact you intend to edit finds only what you already expected.
+
+### Resolved: the evaluator reversed itself, on evidence
+
+Sent the two lines and the filtered audit output, the evaluator re-examined and
+**reversed its own finding**. `PR-06` is `accepted`; the-prince is **78/78, zero
+`needs_repair`**, and is `private-authoring-complete`.
+
+It also found the confirming detail neither the operator nor round two had: the
+note's own analytical sentence at line 24 **independently paraphrases** the pair
+— "The Ottoman ruler exemplifies the sole-prince model... while the King of
+France exemplifies the baronial model" — so the note never reproduces the span in
+its own voice at all. That is stronger evidence than the label/citation argument
+it was sent.
+
+Its account of its own error is worth recording verbatim in substance: it had
+applied the naming-versus-asserting discriminator correctly to chapter-title
+citations *elsewhere in the same evaluation*, and failed to apply it consistently
+to a Source References line — an inconsistency inside one pass, not a missing
+rule.
+
+And it kept the finding that survives the reversal: PR-06's pre-existing
+acceptance rationale claimed "matching Chapter 4's own account" without ever
+checking that phrase for verbatim overlap. The content is fine; the verification
+was never done. Recorded so no later pass rediscovers either the phrase or the
+reasoning.
+
+**This is the loop working in the direction it had not yet gone.** Six re-scores
+corrected the operator; this one was corrected by the operator, on evidence, and
+improved the answer past what either party had. Neither side deferring is what
+made that possible.
 
 ### A re-score that was itself wrong, and why deferring to the latest pass is not a rule
 
