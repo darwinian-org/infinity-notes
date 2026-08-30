@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "on-the-republic",
+  "cluster": "structures-power",
+  "essence": "A commonwealth is the people's own affair — and a people is not any crowd, but a group united by agreement on right and shared advantage.",
+  "synthesis": "Cicero defines the res publica by the quality of its bond rather than its size or power, and defends the mixed constitution through Rome's own cumulative, multi-generational founding rather than a single lawgiver's design. Against Carneades he grounds justice in a true law that is right reason congruent with nature, valid for all peoples and all times; and he closes with the dream of Scipio, setting civic honour against the smallness of the earth and the eternity of the statesman's reward.",
+  "year": "c. 51 BC",
+  "kindred": [
+    "republic",
+    "politics"
+  ]
+}

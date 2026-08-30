@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "the-prince",
+  "cluster": "structures-power",
+  "essence": "A ruler who insists on being good in every respect will be ruined among the many who are not, so statecraft must begin from how people actually behave.",
+  "synthesis": "Machiavelli breaks from the mirror-for-princes tradition by taking the effectual truth of the matter rather than an imagined republic: he sorts princedoms by how they were acquired, insists that good arms precede good laws and that mercenaries and auxiliaries destroy the states that hire them, and argues that liberality, mercy and good faith must be governed by circumstance. Fortune rules about half of what we do, leaving the rest to a prince's own energy.",
+  "year": "1532",
+  "kindred": [
+    "discourses-on-livy",
+    "republicanism"
+  ]
+}

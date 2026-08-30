@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "politics",
+  "cluster": "structures-power",
+  "essence": "The city exists by nature and for the sake of living well, so the right question about a regime is what kind of life it makes possible.",
+  "synthesis": "Aristotle begins from the household and the natural priority of the city, then asks who counts as a citizen and how regimes are to be classified — by who rules and in whose interest — arriving at the six-fold scheme and its deviations. He examines the causes of faction and constitutional change, defends the collective judgment of the many under the right conditions, and treats the middle sort as the stabilizing element, closing with the education a regime must give if it is to preserve itself.",
+  "year": "c. 335 BC",
+  "kindred": [
+    "republic",
+    "on-the-republic"
+  ]
+}

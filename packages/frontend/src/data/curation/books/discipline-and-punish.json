@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "discipline-and-punish",
+  "cluster": "structures-power",
+  "essence": "The prison did not replace the scaffold out of humanity — a technology of discipline built elsewhere colonized punishment and then spread through the whole social body.",
+  "synthesis": "Foucault traces the shift from the public execution, where power was displayed on the condemned body, to the timetable and the examination, where power produces subjects rather than spectacles. Discipline works through the distribution of bodies in space, the control of activity, hierarchical observation and normalizing judgment, with the Panopticon as its diagram; and the prison's failure to reduce crime is its success, since it manufactures delinquency as a manageable illegality within a carceral archipelago.",
+  "year": "1975",
+  "kindred": [
+    "the-origins-of-totalitarianism",
+    "on-liberty"
+  ]
+}

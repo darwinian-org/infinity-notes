@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "democracy-in-america",
+  "cluster": "structures-power",
+  "essence": "Equality of condition is the generative fact from which everything else in a democratic society follows, including the dangers.",
+  "synthesis": "Tocqueville examines how American institutions — township government, an independent judiciary, the jury, and voluntary association — channel the sovereignty of the people into liberty rather than into the tyranny of the majority. The second volume turns from institutions to mores, tracing how equality reshapes thought, feeling, and family life, and warning that a democratic people may exchange freedom for an immense tutelary power that keeps them in perpetual childhood.",
+  "year": "1835",
+  "kindred": [
+    "the-social-contract",
+    "on-liberty"
+  ]
+}

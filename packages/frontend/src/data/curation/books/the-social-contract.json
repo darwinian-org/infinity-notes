@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "the-social-contract",
+  "cluster": "structures-power",
+  "essence": "Legitimate authority rests on no force and no inheritance, but only on a compact in which each gives himself to all and so obeys only himself.",
+  "synthesis": "Rousseau replaces every naturalistic account of authority — force, paternity, conquest, slavery — with an association in which each associate surrenders his rights to the whole community and receives them back secured. Sovereignty is the exercise of the general will, which is inalienable, indivisible, and aimed at the common good rather than the sum of private interests; law is the general will applied to general objects; and government is not a party to the contract but a commission the sovereign may withdraw.",
+  "year": "1762",
+  "kindred": [
+    "discourse-on-the-origin-of-inequality",
+    "the-spirit-of-the-laws"
+  ]
+}
