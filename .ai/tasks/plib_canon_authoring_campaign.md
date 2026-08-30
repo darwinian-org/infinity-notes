@@ -122,6 +122,22 @@ further wrong-unit binding was found: two concepts bind to unit-123, which
 contains zero occurrences of the Josiah and Constantine material their names
 promise.
 
+**What a rename must reach.** Renaming a thread or concept is not a string
+substitution in one file; each of these was learned by breaking something:
+1. the ledgers (`thread-skeleton.json`, `concept-inventory.json`,
+   `coverage-ledger.json`, `claim-ledger.json`) — identity, matched by exact
+   string equality;
+2. the section records' identity fields AND the `[[wiki links]]` in their prose;
+3. `book-config.json` — `root_thread`, welcome prose, reading-path items.
+   Skipping it left `Welcome.md` linking to a note that no longer existed and
+   failed the render outright;
+4. **plain-text labels that merely echo the old wording** — `chapter_ref` and
+   `section` strings rendering into Source References lines. These are not
+   links, so `link-check` is blind to them and no audit sees them. A decoder
+   rubric found three surviving an otherwise complete rename.
+Then re-sign both gates and re-render. `repair-unsafe-names.py` covers 1-3 and
+reports prose occurrences for 4.
+
 **Three distinct ways stale or invented content survived a repair pass**, all
 found on this one book, none visible to any machine gate:
 1. **Ledger re-seeding** — the ledger carried the fabrication, so fixing the
