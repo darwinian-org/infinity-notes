@@ -28,6 +28,8 @@ quotes as invented). Before comparing, this collapses:
   * spaced ellipses ". . ." -> "..."
   * markdown emphasis markers: source "_noblesse_ of soul" vs quoted
     "noblesse of soul"
+  * footnote links wedged mid-sentence: "impure sustenance[51](notes.html#id)
+    mixed with the pure"
   * case
 
 Ellipses inside a quotation are treated as segment breaks: each segment must
@@ -84,6 +86,10 @@ def normalise(text: str) -> str:
     # literal match against a note quoting "noblesse of soul". Dropping the
     # markers on both sides is the only way those compare equal.
     text = re.sub(r"[_*`]", "", text)
+    # Footnote LINKS wedged mid-sentence: "impure sustenance[51](notes.html#id)
+    # mixed with the pure". The bracket-paren run has to go before whitespace
+    # collapsing or the words either side of it never become adjacent.
+    text = re.sub(r"\[[^\]]{0,40}\]\([^)]{0,200}\)", " ", text)
     # inline footnote markers: digits wedged against a letter on either side
     text = re.sub(r"(?<=[A-Za-z,;.])\d{1,3}(?=[A-Za-z])", " ", text)
     text = re.sub(r"\s+", " ", text)
