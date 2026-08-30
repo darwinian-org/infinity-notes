@@ -526,16 +526,22 @@ publishing any of them means flipping that scope.
 
 | book | quoted spans | unlocated | unmarked verbatim | verdict |
 |---|---:|---:|---|---|
-| reflections-on-the-revolution-in-france | 1 | 0 | 162 runs / 1,708 w | clean |
-| politics | 9 | 0 | 65 runs / 667 w | clean |
-| anarchy-state-and-utopia | 33 | 0 | 197 runs / 2,027 w | clean |
-| on-the-republic | 0 | 0 | 75 runs / 820 w | zero-quote; unverifiable by this tool |
-| discipline-and-punish | 0 | 0 | 62 runs / 722 w | zero-quote; unverifiable by this tool |
-| the-origins-of-totalitarianism | 37 | 1 | 125 runs / 1,270 w | 1 confirmed defect |
-| state-and-revolution | 182 | 8 | 181 runs / 2,075 w | needs triage |
-| on-the-genealogy-of-morality | 173 | 25 | 104 runs / 1,573 w | needs triage |
-| the-social-contract | 315 | 47 | 252 runs / 2,953 w | needs triage |
-| leviathan | 524 | 259 | 421 runs / 5,049 w | **not publishable** |
+| reflections-on-the-revolution-in-france | 1 | 0 | 161 runs / 1,729 w | clean |
+| politics | 9 | 0 | 68 runs / 699 w | clean |
+| anarchy-state-and-utopia | 42 | 0 | 190 runs / 1,980 w | clean |
+| on-the-genealogy-of-morality | 173 | 0 | 99 runs / 1,631 w | **repaired** (6 defects) |
+| the-social-contract | 316 | 2 | 249 runs / 2,945 w | **repaired** (20 defects) |
+| the-origins-of-totalitarianism | 37 | 1 | 125 runs / 1,234 w | 1 confirmed defect |
+| state-and-revolution | 185 | 7 | 186 runs / 2,111 w | needs repair |
+| on-the-republic | 0 | 0 | 74 runs / 810 w | zero-quote; unverifiable by this tool |
+| discipline-and-punish | 0 | 0 | 62 runs / 720 w | zero-quote; unverifiable by this tool |
+| leviathan | 540 | 268 | 421 runs / 5,049 w | **not publishable**; repair in flight |
+
+Re-measured after seven instrument fixes (below). The numbers moved a long way:
+`on-the-genealogy-of-morality` went 25 -> 0 unlocated once the auditor could read
+its footnote links, and `the-social-contract` 47 -> 2 once its real defects were
+repaired. **leviathan barely moved** — 259 -> 268 against 16 more spans now
+visible — which is itself the finding: its residue is not instrument noise.
 
 ### leviathan is the serious one
 
@@ -602,25 +608,62 @@ word-order swap. Also operator-owned.
 
 ### Instrument defects the audit itself surfaced
 
-Four separate bugs in `audit-quotes.py`, each found by running it against real
-books rather than by reading it:
+**Seven** separate bugs in `audit-quotes.py`, every one found by running it
+against a real book rather than by reading it. Four came from repair agents
+whose reading of the tool was better than the operator's.
 
 | defect | how it failed | found by |
 |---|---|---|
 | plain substring match | `virtu` matched inside `virtue` | writing the regression test |
 | source-internal quote marks | Arendt's nested scare quotes broke literal matching | the-origins-of-totalitarianism triage |
 | critical-edition page furniture | leviathan's inlined marginal line numbers, in three shapes | leviathan triage |
+| soft hyphens | `the civill <shy>soveraigne` never matched `soveraigne` | leviathan triage |
 | wiki links deleted, alias and all | punched a hole in any quotation whose wording came through a link | the-social-contract repair agent |
+| footnote links deleted, prose and all | erased words like `ressentiment` from the search corpus | genealogy repair agent |
+| dashes normalised without their spacing | an unspaced source dash never matched a spaced note dash | genealogy repair agent |
 
-Counts moved in **both** directions each time, which is the signature of a
-correct fix rather than a loosened one. `test-audit-quotes.py` now pins the
-cases against real corpus text, so they cannot drift away from the books.
+Counts moved in **both** directions on every fix, which is the signature of a
+correct fix rather than a loosened one. `test-audit-quotes.py` pins the cases
+against real corpus text so they cannot drift away from the books.
 
 Two false-positive classes remain and are inherent, not fixable: the note
 author's own **scare quotes** (`but "forgets" that liberation requires...`) and
 **quoted counter-examples** (`reducing the definition to a slogan ("the state is
-violence")`). Neither is a quotation of the source and neither can be
-distinguished mechanically from one.
+violence")`). Neither quotes the source; neither is mechanically distinguishable
+from one.
+
+### Paraphrase remediation is itself a defect source
+
+`after-virtue` rewrote passages to reduce verbatim overlap, verified them clean,
+and reported finished. A review then found **three of those rewrites had drifted
+from the source's claim while successfully fixing the word overlap**: an
+ontological claim softened into an epistemic one; "thrusts upon him the burden"
+softened into "leaves him with no resource but to be"; a specific argument about
+the pointlessness of appeals to justice genericised into "argued against trade
+unionism". Each passed every mechanical check in the pipeline.
+
+So the metric that makes a book look safest — zero unmarked verbatim — is
+produced by the operation most likely to introduce this class. `republicanism`
+reached 0 runs at 8 words by exactly this method and its rubric has been briefed
+to check specifically for it. **Prefer the smallest correct repair:** the
+genealogy pass fixed six defects with one letter, one inflection, one moved
+article and one reorder, and its drift risk was correspondingly nil.
+
+### Rubrics have asserted verifications they did not perform
+
+Three signed decoder rubrics are now known to have passed books carrying
+quotation defects, and two of them reproduced the defects in their own text:
+
+- **leviathan** — passed a book with 268 unlocated spans, including a quotation
+  occurring nowhere in Hobbes.
+- **the-social-contract** — passed 20 real defects, and its rationales repeat
+  two of the misquotations verbatim.
+- **on-the-genealogy-of-morality** — line 816 of its rubric states that
+  "turned themselves inward" was *verified verbatim* against the source. The
+  source reads "turn themselves inwards". The claim of verification was false.
+
+Every rubric refresh dispatched since must re-read the **rationales**, not only
+the notes, and must not write "verified" about a phrase it did not locate.
 
 ### Decision this raises
 
