@@ -40,6 +40,12 @@ Audit scripts (run BEFORE the matching gate; both exit 1 on failure):
   gates afterwards; the signed artifacts changed.
 - `render_safe_names.py` - the render-time name rule in one place (imported by
   both audits). Do not re-derive it.
+- `audit-quotes.py <book>` - finds quoted phrases in the rendered notes that do
+  not exist in the frozen source. Fabricated quotations are this campaign's
+  dominant defect class and nothing in the machine contract checks for them at
+  any phase; three consecutive books shipped them and only the decoder rubric
+  caught them, by hand, one book at a time. Run it after render and before
+  dispatching the rubric. Triage, not a verdict: every hit needs a human read.
 - `section-bindings.py <book>` - prints the exact source-file set every Phase-4
   section record must cite, plus each thread record's required name, parent and
   decoder_role. stageSectionsAuthored reconciles these by SET EQUALITY, so hand

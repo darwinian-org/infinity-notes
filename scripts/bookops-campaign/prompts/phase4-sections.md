@@ -34,6 +34,7 @@ SELF-VERIFY — run all four, iterate until clean:
 - `python3 scripts/bookops-campaign/audit-graph-invariants.py {{BOOK}}` → `graph invariants hold`
 - `node scripts/booklib/derive-milestone.mjs examples/{{BOOK}} --json` → milestone `rendered`. Stopping at `sections-authored` means a record's name, parent, decoder_role or source binding is wrong, and the error names which. Stopping at `rendered` means the notes tree does not match a deterministic re-render — re-run render-notes.
 - `node scripts/booklib/link-check.mjs examples/{{BOOK}}` → `unresolved:0; errors:0`
+- `python3 scripts/bookops-campaign/audit-quotes.py {{BOOK}}` → read EVERY hit. It lists quoted phrases in your notes that it cannot find in the source. It is triage, not a verdict — period orthography produces genuine hits — but a phrase you cannot locate is exactly how every fabrication in this campaign looked. For each hit, either quote what the source actually says or drop the quotation marks and let it stand as paraphrase. Do not invent a replacement formulation.
 - Re-run `section-bindings.py` and diff its expectations against what you actually wrote.
 
 The `decoder-accepted` blocker that remains is EXPECTED and out of your scope — it needs a `decoder_acceptance` block in `validation-report.json`, which is the independent rubric evaluator's job.

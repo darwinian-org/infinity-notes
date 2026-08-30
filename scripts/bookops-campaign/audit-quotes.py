@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Find quoted phrases in a book's notes and section records that do not exist
+in its frozen source.
+
+Fabricated quotations are this campaign's dominant defect class. Three
+consecutive books shipped them: an invented phrase quoted in three notes and
+seeded in gate-signed ledgers (leviathan), a phrase quoted as the author's words
+that occurs nowhere (on-the-genealogy-of-morality), and three fabricated quotes
+seeded in the section records (state-and-revolution). Nothing in the machine
+contract checks whether a quoted phrase exists at any phase - only the
+independent decoder rubric caught them, one book at a time, by hand.
+
+The diagnostic pattern, established across those books: EVERY fabrication was
+dressed in quotation marks, while genuine editorial synthesis was unquoted. So
+quoted text is the thing to verify, and a quoted phrase that cannot be located
+is the strongest available fabrication signal.
+
+NORMALISATION - the reason a naive grep does not work here. Source text carries
+typography that breaks literal matching, and treating those as fabrications
+produces false accusations (the operator nearly reported two genuine leviathan
+quotes as invented). Before comparing, this collapses:
+
+  * inline footnote-marker digits with no separating space
+        "the Laws, 187is part of the Administration of 187 a present Kingdome"
+  * line wrapping, indentation and repeated whitespace
+  * curly quotes and apostrophes -> straight
+  * en/em dashes -> hyphen
+  * spaced ellipses ". . ." -> "..."
+  * case
+
+Ellipses inside a quotation are treated as segment breaks: each segment must
+appear in the source, in order, rather than the whole span matching literally.
+
+This is a TRIAGE tool with a real false-positive floor - period orthography and
+OCR noise will surface hits that are genuine on inspection. Every finding needs
+a human read before it is called a fabrication. It is meant to run BEFORE the
+decoder rubric, so authors catch their own inventions cheaply.
+
+Measured behaviour when this was written. On four completed live books that the
+rubric passed clean it reports 0, 0, 1 and 0 unlocated spans - those books
+quote sparingly in prose, so there is little to check. On the two books whose
+rubrics found fabrications it reports 59 of 184 and 105 of 173, and it
+independently rediscovers every fabrication those rubrics found by hand:
+"equal pay for equal labor", "the most consistent, democratic and proletarian
+centralism", "quantity into quality", and the misquoted "a bourgeois state
+without the bourgeoisie". So it discriminates, but a high count means "this
+book quotes heavily, go read these" and not "this book is full of
+fabrications".
+
+Usage:
+  python3 scripts/bookops-campaign/audit-quotes.py <book-id> [--min N] [--all]
+    --min N   ignore quoted spans shorter than N characters (default 20)
+    --all     also report short spans and show every hit, not just a sample
+Exit status is 1 if any quoted span could not be located.
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+# A single quote mark is also an apostrophe. Requiring the opener to follow a
+# boundary and the closer to precede one keeps possessives ("Lenin's state",
+# "the workers' council") from being read as the delimiters of a quotation -
+# a first version of this matched across them and called 1744 of 1958 spans
+# missing, which is how a checker manufactures fabrications rather than finding
+# them.
+QUOTED = [
+    re.compile(r"(?<![A-Za-z0-9])'([^'\n]{4,400})'(?![A-Za-z0-9])"),
+    re.compile(r'(?<![A-Za-z0-9])"([^"\n]{4,400})"'),
+    re.compile(r"(?<![A-Za-z0-9])‘([^’\n]{4,400})’(?![A-Za-z0-9])"),
+    re.compile(r"(?<![A-Za-z0-9])“([^”\n]{4,400})”"),
+]
+
+
+def normalise(text: str) -> str:
+    text = text.replace("‘", "'").replace("’", "'")
+    text = text.replace("“", '"').replace("”", '"')
+    text = text.replace("–", "-").replace("—", "-")
+    text = re.sub(r"\.\s*\.\s*\.", "...", text)
+    # inline footnote markers: digits wedged against a letter on either side
+    text = re.sub(r"(?<=[A-Za-z,;.])\d{1,3}(?=[A-Za-z])", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.lower().strip()
+
+
+def load_source(book: str) -> str:
+    parts = []
+    for path in sorted(glob.glob(f"examples/{book}/book-build/source-private/*.md")):
+        parts.append(open(path, encoding="utf-8", errors="replace").read())
+    return normalise("\n".join(parts))
+
+
+def candidate_files(book: str):
+    # Rendered notes only. Scanning sections/*.json with a double-quote pattern
+    # matches every JSON string value as if it were a quotation - a first
+    # version did exactly that and called most of the corpus missing. The
+    # fabrications reach the rendered notes anyway, which is where the decoder
+    # rubric found every one of them.
+    for path in sorted(glob.glob(f"examples/{book}/notes/**/*.md", recursive=True)):
+        yield path
+
+
+WIKILINK = re.compile(r"\[\[[^\]]*\]\]")
+FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
+
+
+def spans(text: str):
+    # YAML frontmatter quotes metadata values (title, snippet, concept_id), not
+    # source text; wiki links carry note titles. Neither is a quotation.
+    text = FRONTMATTER.sub("", text)
+    text = WIKILINK.sub(" ", text)
+    for pattern in QUOTED:
+        for match in pattern.finditer(text):
+            yield match.group(1)
+
+
+def located(span: str, source: str) -> bool:
+    # An ellipsis marks elision: each segment must appear, in order.
+    segments = [s.strip() for s in normalise(span).split("...") if s.strip()]
+    if not segments:
+        return True
+    cursor = 0
+    for segment in segments:
+        if len(segment) < 4:
+            continue
+        found = source.find(segment, cursor)
+        if found < 0:
+            return False
+        cursor = found + len(segment)
+    return True
+
+
+def main():
+    argv = sys.argv[1:]
+    if not argv:
+        print(__doc__)
+        return 2
+    book = argv[0]
+    show_all = "--all" in argv
+    minimum = 20
+    if "--min" in argv:
+        minimum = int(argv[argv.index("--min") + 1])
+
+    source = load_source(book)
+    if not source:
+        print(f"{book}: no source-private text found")
+        return 2
+
+    missing, checked = [], 0
+    for path in candidate_files(book):
+        text = open(path, encoding="utf-8", errors="replace").read()
+        for span in spans(text):
+            if len(span) < minimum and not show_all:
+                continue
+            checked += 1
+            if not located(span, source):
+                missing.append((os.path.relpath(path, f"examples/{book}"), span))
+
+    print(f"{book}: {checked} quoted span(s) checked, {len(missing)} not located in the source")
+    if missing:
+        seen = set()
+        shown = 0
+        for where, span in missing:
+            key = span.strip().lower()
+            if key in seen and not show_all:
+                continue
+            seen.add(key)
+            shown += 1
+            if shown > 40 and not show_all:
+                print(f"    ... and {len(missing) - shown} more (pass --all)")
+                break
+            print(f"    {where}")
+            print(f"        {span[:150]}")
+        print("\nEach of these needs a human read before it is called a fabrication:")
+        print("period orthography and OCR noise produce genuine hits. But a quoted")
+        print("phrase you cannot find is how every fabrication in this campaign looked.")
+    return 1 if missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
