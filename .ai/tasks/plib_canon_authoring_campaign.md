@@ -1411,6 +1411,53 @@ Three options, and the third is what the last four evaluators did unprompted:
    re-opening, and it puts the judgment where a human-equivalent reader is
    already looking.
 
+### The renames the operator finally performed
+
+the-federalist-papers' re-score returned **54/56**, both remaining defects
+**title-only**: `FED-21` and `FED-26` had correctly narrowed bodies under titles
+still promising what the notes no longer contain. `FED-26` was the sharper case —
+**its own body explicitly disclaims the jurisdiction-extent its title's first
+half promises.**
+
+Renaming is graph-structural, so it is the operator's, and after three books
+produced this shape it was time to do one:
+
+| claim | was | now |
+|---|---|---|
+| FED-21 | The Senate's Judicial and Treaty Roles | The Senate as Court of Impeachment |
+| FED-26 | The Extent of Federal Jurisdiction and the Civil Jury Question | The Civil Jury Question |
+
+Both new names were checked render-safe, collision-free, and **not verbatim
+source text** before use. `repair-unsafe-names.py --rename` rewrote all four
+gate-signed ledgers, the section files and `book-config.json`; gates re-signed,
+re-rendered, stale note files removed by the renderer itself. Five note hashes
+moved — the two renamed plus `senate`, `FED-20`, `FED-25`, whose wiki links
+display the changed titles. `audit-note-titles` 0/0, link-check 506 resolved / 0
+unresolved, invariants hold.
+
+`FED-24`'s "The President's Remaining Powers" was judged to survive narrowing
+because it names no specific power and so cannot over-promise — a distinction
+worth keeping: **a vague title is safer than a precise one that has gone stale.**
+
+### The evaluator corrected the operator twice more
+
+- **The footnote count is 122, not 123.** Checked against the book's own
+  `book-profile.json` and About: 56 + 47 + 11 + 8 = 122, and 85 + 122 + 5 + 2 =
+  214 total units exactly. The operator had been repeating 123 with no basis.
+- **`FED-13 is not `FED-10`'s parent** — both are `FED-08`'s children, and FED-13
+  was touched only for the Ottoman rewrite. The operator's "four parents" framing
+  of the upward-propagation sweep was loose.
+
+It also found **two false verification claims** in the first rubric: `Union.md`
+called "a courtesan's resentment" the body's own phrasing when No. 6 says
+"resentment of a prostitute" and only the footnote names Aspasia; and
+`energetic-government.book_role` listed FED-22 among seven linking threads when
+FED-22 does not link it at all.
+
+And it was scrupulous about its own scope: its firewall check covered **75 of the
+122 footnote units** by keyword, and it said so rather than implying an
+exhaustive sweep.
+
 ### Narrowing a claim propagates upward — a seventh defect class
 
 the-federalist-papers' repair fixed 13 flagged notes and touched **17 records**.
