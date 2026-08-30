@@ -730,6 +730,82 @@ operator must not re-sign it alone.
 | state-and-revolution | 5 | **queued** |
 | leviathan | repair in flight | not yet |
 
+### The release gate audits quotations the corpus does not write
+
+`validate-ledgers.mjs`'s `stageReleaseClosure` requires `quote-review.json` to
+carry a passed audit whose `notes_inventory_sha256` matches the exact notes tree
+(lines ~1258-1284). That is a real, hash-bound control, and it is enforced.
+
+`scripts/book-rewrite/audit-quote-integrity.mjs` produces it, and its
+`quoteBlocks()` collects **markdown blockquotes** — lines beginning `>`.
+
+These books do not use blockquotes. They quote inline, inside prose, in
+quotation marks.
+
+| live book | blockquote lines | release audit `quote_count` |
+|---|---:|---:|
+| discourse-on-the-origin-of-inequality | 147 | **91** |
+| the other twelve | 0 | **0** |
+
+So twelve of the thirteen live books passed a hash-bound quote-integrity audit
+that examined nothing. The one book that uses blockquotes got a real audit of 91
+quotations — the control works, on the shape of quotation the corpus almost
+never uses.
+
+**This is the mechanism behind every finding above.** It is why leviathan
+reached `private-authoring-complete` carrying 268 unlocated inline quotations and
+one fabrication; why three signed rubrics passed books with quotation defects;
+why the pipeline has never once flagged an invented quotation. Nothing in it
+examines inline quotation at any stage. `audit-quotes.py` was written this week
+precisely because that hole existed, but it is an operator tool and no gate calls
+it.
+
+### What the live books actually publish
+
+Measured with both auditors after the frontmatter fix — so this includes `title`
+and `snippet`, which are published and were previously invisible.
+
+| live book | inline quoted spans | unmarked verbatim >= 8 words |
+|---|---:|---|
+| between-facts-and-norms | 0 | 498 runs / 5,978 w |
+| the-spirit-of-the-laws | 11 | 414 runs / 5,430 w |
+| on-liberty | 0 | 326 runs / 3,763 w |
+| discourse-on-the-origin-of-inequality | 16 | 251 runs / 7,666 w |
+| the-constitution-of-liberty | 39 | 231 runs / 2,535 w |
+| politics-as-a-vocation | 178 | 213 runs / 2,057 w |
+| theological-political-treatise | 0 | 190 runs / 2,231 w |
+| two-treatises-of-government | 0 | 186 runs / 2,029 w |
+| a-theory-of-justice | 4 | 99 runs / 978 w |
+| republic | 14 | 17 runs / 160 w |
+| the-communist-manifesto | 3 | 4 runs / 40 w |
+
+**Correction to the entry below.** The earlier note recorded "369 quoted spans in
+capital-volume-i, 42 in a-theory-of-justice, 22 in on-liberty". Those counts were
+taken before the auditor learned to read frontmatter as published text, and they
+counted YAML values — `title: "..."`, `snippet: "..."` — as quotations. The real
+figures are far smaller, and on-liberty's is zero. The *conclusion* of that entry
+survives and gets stronger: these books do publish substantial source text, but
+almost all of it is **unmarked**, not quoted. Marked quotation is the small part.
+
+The rights exposure is therefore not mainly about quotation marks. It is
+thousands of words of the author's own sentences, unmarked, published under
+`quotation_publication` scopes that `stageReleaseClosure` requires to be
+`approved` and that are `pending` on all ten unpublished books.
+
+### Can gate-signed ledger defects re-seed? Two agents, two answers, both right
+
+- **On render: no.** `render-notes.mjs` reads only `canonicalSections(paths.sections)`;
+  it never opens `claim-ledger.json` or `coverage-ledger.json`. Verified.
+- **On a future re-author: yes.** `prompts/phase4-sections.md` directs an author
+  to take bindings mechanically from those ledgers and hand-author prose against
+  them. The near-verbatim match between the ledgers' defective phrasing and the
+  pre-repair notes is evidence that is exactly how the defects arrived the first
+  time.
+
+So the ledgers are inert for rendering and live for re-authoring. Any future
+Phase-4 pass on these four books inherits their defects unless the briefs name
+them.
+
 ### Decision this raises
 
 The standing production release authorization
