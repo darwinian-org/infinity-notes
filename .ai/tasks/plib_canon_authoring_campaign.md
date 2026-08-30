@@ -26,7 +26,7 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
 | 4. Sections + render | `rendered` | 29 / 29 | 1,610 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 26 / 29 | 1,195 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 27 / 29 | 1,214 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
@@ -491,6 +491,7 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
@@ -509,11 +510,10 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | leviathan | 182 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-federalist-papers | 214 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 
-Totals: 26 `private-authoring-complete` (1195 units, 13 of them live) · 3 `rendered` (415 units) · 29 books / 1,610 units.
+Totals: 27 `private-authoring-complete` (1214 units, 13 of them live) · 2 `rendered` (396 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
@@ -1140,6 +1140,41 @@ verification it had not performed.
 and no drift. The rename is clean end to end — About's Thread Organization list,
 the parent's Connections, and the child concept all carry the new name, and
 `audit-note-titles.py` reports zero assertions.
+
+### Round four was also incomplete, in the gate the operator re-signs
+
+Pass four returned **40/40 accepted** and then found what four rounds of repair
+and three re-scores had all missed: **the Welcome gate was never re-signed.**
+
+Round four edited `book-config.json`'s `reading_paths[8].items[0].description` to
+fix the inversion, then re-signed `gap-gate.py` and `gate-apply.py` — and not
+`welcome-gate.py`. So `paths_fingerprint` and `reviewed_paths_sha256` stayed
+bound to the pre-fix wording (`37bcf781...`, stamped `04:22:11Z`, hours before the
+edit), and `validate-ledgers.mjs` failed on **Welcome paths fingerprint mismatch**
+and **Welcome semantic distinctness review hash mismatch** the whole time.
+Verified, re-signed to `601cbb5f...`, `--verify` now MATCH, validator clean.
+
+The evaluator's characterization of what that gate does is the sharpest statement
+of the campaign's central problem:
+
+> the fingerprint isn't a no-op — `hashObject(paths)` genuinely hashes the text —
+> it just never evaluates whether that text is *true*, only whether it matches
+> what a human signed, which is exactly why it caught round four's own edit and
+> never caught the inversion.
+
+**Every gate in this pipeline has that shape.** They bind artifacts to
+signatures, and none of them reads. That is why an independent evaluator is
+load-bearing rather than ceremonial, and it is the one-sentence answer to why
+this campaign found six shapes of *citation machinery correct, assertion false*.
+
+The pass also corrected two of its own overclaims before finalizing, caught on a
+second advisor pass — a rationale asserting an "exact" match it had not
+displayed, and a bracketed source interpolation attributed to the wrong quoted
+span within a note. It reported both rather than shipping them.
+
+**state-and-revolution is `private-authoring-complete`** after four repair rounds
+and four re-scores — the most-iterated book in the campaign, and the only one
+where every round found the previous round incomplete rather than wrong.
 
 ### Four rounds on state-and-revolution, and the gap the repair rules created
 
