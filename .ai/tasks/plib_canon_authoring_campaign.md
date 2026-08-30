@@ -1042,9 +1042,14 @@ mislabelling. That is the hazard that produced on-liberty's false citation.
 
 ### Corpus total: 48,301 words reproduced unmarked
 
-Across all 29 books: **61,661 words** of source text reproduced in runs of 8+
-words, of which **48,301 are genuinely unmarked** — presented as the editors'
-own prose.
+Across all 29 books: **47,733 words** of source text reproduced unmarked in runs
+of 8+ words — presented as the editors' own prose.
+
+*(Figure corrected twice. It read 48,301 before `longest_runs` was given
+word-boundary matching; that bug let a run end on a word that is only a prefix of
+the source's next, inflating counts by 568 words corpus-wide. The correction is
+1.2% overall but concentrated — `politics-as-a-vocation` alone dropped 20%,
+2,022 to 1,627. Sixteen of 29 books moved.)*
 
 **17 of the 29 books mark none of it at all.** The 12 that mark some:
 
