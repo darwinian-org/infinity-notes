@@ -515,6 +515,75 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 
 Totals: 23 `private-authoring-complete` (1160 units, 13 of them live) · 4 `graph-approved` (126 units) · 2 `gap-accepted` (324 units) · 29 books / 1,610 units.
 
+## Pre-release quotation audit: the ten complete-but-unpublished books
+
+Run 2026-08-30 before publishing, against `audit-quotes.py` after two matching
+defects in the auditor itself were fixed (word-boundary matching, and reading a
+critical edition's inlined page furniture). `unmarked verbatim` is
+`audit-verbatim.py`: runs of >= 8 source words reproduced without quotation
+marks. **Every one of the ten has `quotation_publication` still `pending`**, so
+publishing any of them means flipping that scope.
+
+| book | quoted spans | unlocated | unmarked verbatim | verdict |
+|---|---:|---:|---|---|
+| reflections-on-the-revolution-in-france | 1 | 0 | 162 runs / 1,708 w | clean |
+| politics | 9 | 0 | 65 runs / 667 w | clean |
+| anarchy-state-and-utopia | 33 | 0 | 197 runs / 2,027 w | clean |
+| on-the-republic | 0 | 0 | 75 runs / 820 w | zero-quote; unverifiable by this tool |
+| discipline-and-punish | 0 | 0 | 62 runs / 722 w | zero-quote; unverifiable by this tool |
+| the-origins-of-totalitarianism | 37 | 1 | 125 runs / 1,270 w | 1 confirmed defect |
+| state-and-revolution | 182 | 8 | 181 runs / 2,075 w | needs triage |
+| on-the-genealogy-of-morality | 173 | 25 | 104 runs / 1,573 w | needs triage |
+| the-social-contract | 315 | 47 | 252 runs / 2,953 w | needs triage |
+| leviathan | 524 | 259 | 421 runs / 5,049 w | **not publishable** |
+
+### leviathan is the serious one
+
+A hand-read sample of 14 of its 259 unlocated spans, each checked against the
+denoised source:
+
+- `no man can be representative of any people that hath not first borne their
+  person by their consent` — **occurs nowhere.** Neither "representative of any
+  people" nor "borne their person" appears in the text. A fabricated quotation.
+- `ignorance is no excuse` — the source reads "ignorance of the law, is no good
+  excuse". Two words dropped inside quotation marks.
+- `accompanied with signs of passion` — the source reads "accompanied with
+  signes in him that giveth it, of vehement desire". A paraphrase in quotes.
+- `partaking with the altar` — occurs nowhere; neither "partaker" nor "of the
+  altar" appears.
+- `the eye in the body naturall` — the source reads "an eye in the body
+  naturall".
+- `the feare of darknesse` — the source reads "the fear of darknesse". This
+  edition's orthography, altered inside a quotation.
+- `faith, turned into knowledge, dies` — the Latin *fides enim conversa in
+  scientiam interit* IS in the source; the English is the note author's own
+  translation, presented as if quoted.
+
+Roughly half the sample is a genuine defect and one is an outright fabrication,
+so the residual 259 is mostly real. leviathan already carries a **signed decoder
+acceptance** — the rubric passed it. That is the second time an independent
+rubric has passed a book carrying fabricated quotations on this project, and the
+first time one did so at this volume.
+
+### The two zero-quote books are unverifiable, not clean
+
+`on-the-republic` and `discipline-and-punish` report `0 quoted span(s) checked`.
+That is not a pass; it is the auditor reporting that it has nothing to look at.
+Their exposure is unmarked verbatim, which `audit-quotes.py` is blind to by
+construction — the failure mode `audit-verbatim.py` exists to measure.
+`discipline-and-punish` is the Sheridan translation and firmly in copyright.
+
+### Decision this raises
+
+The standing production release authorization
+(`conversation://2026-08-29/plib-canon-production-release-authorization`) covers
+flipping `quotation_publication` per completed book. But its recorded rationale
+— "quote fields are empty, so no source bytes ship" — is corrected below as
+understated: the notes carry exact-byte quotations inline in prose. Flipping ten
+scopes at once, under a rationale known to be wrong, on a set that includes a
+book with a fabricated quotation, is not what that authorization was for. Held
+for the owner.
+
 ## Production release authorization (2026-08-29)
 
 The project owner instructed: "Whenever we're completed with a book, we want
