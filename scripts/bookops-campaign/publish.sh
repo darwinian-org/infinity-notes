@@ -5,9 +5,13 @@
 #
 # Usage: bash scripts/bookops-campaign/publish.sh <book-id> <release-id-suffix>
 #   e.g. bash scripts/bookops-campaign/publish.sh leviathan plib-lev-20260830-r1
+#   Third arg is the release type: addition (default) or replacement. The wave
+#   refuses an addition whose catalog ID is already active, and refuses a
+#   replacement whose ID is not - so a re-release of a live book needs
+#   "replacement" explicitly.
 # Env: set -a; source .env; set +a  (needs INFINITY_NOTES_RELEASE_TOKEN)
 set -euo pipefail
-BOOK="$1"; RID="$2"
+BOOK="$1"; RID="$2"; RTYPE="${3:-addition}"
 WORKER="${INFINITY_NOTES_WORKER_URL:-https://infinity-notes-api.dev-726.workers.dev}"
 COMMIT="$(git rev-parse HEAD)"
 PLAN="/tmp/${BOOK}-plan.json"
@@ -15,7 +19,7 @@ SIDE="/tmp/${BOOK}-plan.upload.json"
 BODY="/tmp/${BOOK}-upload.json"
 
 cat > "/tmp/${BOOK}-manifest.json" <<EOF
-{"schema_version": 1, "release_id": "$RID", "target_prefix": "infinity-notes/releases/$RID/books", "frontend_commit": "$COMMIT", "books": [{"id": "$BOOK", "directory": "examples/$BOOK"}], "curated_catalog_ids": ["$BOOK"], "release_type": "addition"}
+{"schema_version": 1, "release_id": "$RID", "target_prefix": "infinity-notes/releases/$RID/books", "frontend_commit": "$COMMIT", "books": [{"id": "$BOOK", "directory": "examples/$BOOK"}], "curated_catalog_ids": ["$BOOK"], "release_type": "$RTYPE"}
 EOF
 
 node scripts/book-rewrite/release-wave.mjs plan --manifest "/tmp/${BOOK}-manifest.json" --output "$PLAN" --worker "$WORKER"
