@@ -21,7 +21,28 @@ def hash_object(v):
     return hashlib.sha256(json.dumps(canonical(v), ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 book = sys.argv[1]
-packet = sys.argv[2] if len(sys.argv) > 2 else f"{book}-gap-review-packet.json"
+
+
+def find_packet(book_id):
+    """Locate the book's gap-review packet.
+
+    The old default was f"{book}-gap-review-packet.json", which matches no real
+    file: packet slugs are book-chosen abbreviations (fed, dia, cog, rpm, prince),
+    so they cannot be derived from the book id. gap-gate.py already finds the
+    file instead of guessing; this is the same fix, and the-federalist-papers is
+    the book that surfaced it.
+    """
+    import glob
+    found = sorted(glob.glob(f"examples/{book_id}/book-build/reviews/*-gap-review-packet.json"))
+    if len(found) == 1:
+        return os.path.basename(found[0])
+    if len(found) > 1:
+        names = ", ".join(os.path.basename(f) for f in found)
+        raise SystemExit(f"{book_id}: several gap-review packets ({names}); pass one explicitly")
+    raise SystemExit(f"{book_id}: no gap-review packet found under book-build/reviews/")
+
+
+packet = sys.argv[2] if len(sys.argv) > 2 else find_packet(book)
 now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 AUTH = "conversation://2026-08-28/plib-canon-full-completion-authorization"
 LEAD = {"identity": "operator-agent fleet (plib-canon campaign)", "role": "lead editorial author"}
