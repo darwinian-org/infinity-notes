@@ -902,6 +902,54 @@ boundary.
 depends on what the rights position actually is, which is the owner's to
 settle, and seven of the corrections require republishing a live book.**
 
+### The operator's own repair was wrong, and "minimal" is why
+
+The state-and-revolution decoder rubric caught a defect the operator introduced.
+The `ready-made state machine -> machinery` fix was applied as a blind word-level
+substitution across every section record, and **two of the records it changed
+quote a different passage by a different author.**
+
+Both phrases are in this source and they are not variants:
+
+- `ready-made state machinery` — Marx and Lenin's phrase, throughout.
+- `"ready-made state machines"` — the modern editor's, once, framing the two
+  errors.
+
+The two records about the *editor's* framework were changed to Marx's word,
+leaving each self-contradictory — one field saying "machines", another
+"machinery", inside the same note. Both fixed; the Marx/Lenin records untouched.
+
+**This corrects a claim made earlier in this document.** The repair logs argued
+that the smallest correct repair is the safe one. Minimal is not the same as
+safe: a one-word substitution is safe only once you have established which
+passage, and whose words, the record quotes. This one was minimal and wrong, and
+it was the operator who made it after warning four agents about exactly this
+failure mode.
+
+Same book, second finding: a passage headed **"Engels's Origin Passage,
+Verbatim"** is 54 words whose longest verbatim run is 11 — it merges two of
+Engels's clauses and drops a third. The content is accurate; the *label* was
+false. Nothing in the pipeline checks whether a label's own truth-claim is true.
+Heading now reads "Engels's Origin Passage".
+
+### A second book where repairing a claim invalidated its title
+
+leviathan's *Deputies Bear the Sovereign Person* and state-and-revolution's
+*The Two Errors — Ready-Made Machinery and the Anarchist Illusion* have the same
+shape: the record was corrected and its **name** now describes the uncorrected
+version. Renaming is graph-structural — a name is the note filename and must
+stay equal across gate-signed ledgers — so no repair pass may do it. Both are
+held for the owner.
+
+### Correction: the operator's brief overstated a finding
+
+The city-of-god brief asserted "two ellipsis splices skipping 1–3 words". Its
+rubric checked and found **exactly one** ellipsis-joined quotation in the whole
+book, skipping several hundred words with word order preserved on both sides.
+The operator had relayed the authoring agent's self-report without verifying it.
+The rubric also corrected the brief's apparatus-unit numbering: the commentary
+anthology is unit-028, not unit-029.
+
 ### Decision this raises
 
 The standing production release authorization
