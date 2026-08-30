@@ -161,7 +161,20 @@ def candidate_files(book: str):
         yield path
 
 
-WIKILINK = re.compile(r"\[\[[^\]]*\]\]")
+WIKILINK = re.compile(r"\[\[([^\]]*)\]\]")
+
+
+def unlink(text: str) -> str:
+    """Replace a wiki link with the text a reader actually sees.
+
+    Deleting the whole link removes its display text too, so a word that IS on
+    the rendered page vanishes from the span being checked - three of
+    the-social-contract's residual findings were exactly this, on links whose
+    alias supplied a word of the quotation ("government", "sovereignty", "the
+    Roman people"). The displayed alias is published text and belongs in the
+    comparison.
+    """
+    return WIKILINK.sub(lambda m: m.group(1).rsplit("|", 1)[-1], text)
 FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 
 
@@ -169,7 +182,7 @@ def spans(text: str):
     # YAML frontmatter quotes metadata values (title, snippet, concept_id), not
     # source text; wiki links carry note titles. Neither is a quotation.
     text = FRONTMATTER.sub("", text)
-    text = WIKILINK.sub(" ", text)
+    text = unlink(text)
     for pattern in QUOTED:
         for match in pattern.finditer(text):
             yield match.group(1)

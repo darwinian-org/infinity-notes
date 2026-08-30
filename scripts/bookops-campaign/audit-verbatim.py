@@ -38,7 +38,7 @@ _aq = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_aq)
 normalise = _aq.normalise
 FRONTMATTER = _aq.FRONTMATTER
-WIKILINK = _aq.WIKILINK
+unlink = _aq.unlink
 
 
 def source_words(book):
@@ -52,7 +52,7 @@ def note_texts(book):
     for path in sorted(glob.glob(f"examples/{book}/notes/**/*.md", recursive=True)):
         raw = open(path, encoding="utf-8", errors="replace").read()
         raw = FRONTMATTER.sub("", raw)
-        raw = WIKILINK.sub(" ", raw)
+        raw = unlink(raw)
         raw = re.sub(r"^#{1,6} .*$", " ", raw, flags=re.MULTILINE)  # headings
         yield os.path.relpath(path, f"examples/{book}"), normalise(raw)
 
