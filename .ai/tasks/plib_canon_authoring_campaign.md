@@ -26,7 +26,7 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
 | 4. Sections + render | `rendered` | 29 / 29 | 1,610 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 25 / 29 | 1,165 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 26 / 29 | 1,195 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
@@ -495,6 +495,7 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discipline-and-punish | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | the-city-of-god | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | the-prince | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | republicanism | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
@@ -509,11 +510,10 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
-| after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | leviathan | 182 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-federalist-papers | 214 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 
-Totals: 25 `private-authoring-complete` (1165 units, 13 of them live) · 4 `rendered` (445 units) · 29 books / 1,610 units.
+Totals: 26 `private-authoring-complete` (1195 units, 13 of them live) · 3 `rendered` (415 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
@@ -1272,6 +1272,50 @@ contradicting the note's own `qualification` field. Both were caught before
 finalizing. **And the correction to the second introduced a fresh 7-word match**,
 caught only because the agent re-ran the audit instead of assuming its fix was
 safe.
+
+### The discriminator, refined to three categories by a divergence test
+
+after-virtue's third evaluator scored `AV-03` down for a 6-word run, the operator
+put the counter-case to it, and it **reversed on a test better than either side
+had offered**. The run is `only as a thesis about the`. Its ruling:
+
+> the word immediately *after* the shared run diverges completely — source
+> continues "timeless meaning of sentences," the note continues "use of moral
+> language." That's the signature of shared syntactic frame, not shared content:
+> a run that would recur whenever any writer makes a narrowing-thesis move,
+> independent of what thesis is being narrowed.
+
+And the clincher it found on its own: the note's clause does not even *draw* from
+the sentence it overlaps. Its content traces to a different passage
+(`09-10-section-10.md`) that licenses the exclusive framing directly and shares
+no wording. So the overlap is coincidental scaffolding, not an eye drifting onto
+that sentence.
+
+**The discriminator is now three-way**, and the evaluator wrote it into the
+rationale so the next pass does not re-derive it:
+
+1. **Name** — a doctrinal label, technical term, chapter title, or note name.
+2. **Assert in distinctive wording** — a defect.
+3. **Shared generic frame with diverging content** — not a defect. Test it by
+   looking at what comes immediately *after* the shared run: if both sides
+   continue into different material, the match is grammar, not substance.
+
+Category 3 had been applied twice before by different agents — to
+`able to recognize each other as` — without anyone naming the test that
+justified it.
+
+### The surgical pattern, in miniature and self-evidencing
+
+The same pass flagged `solitude inaccessible to praise or blame` as possibly a
+threshold-dodge and said honestly it could describe the shape but not the intent.
+The shape resolved on inspection: the record's `definition` carried the trimmed
+form while its own `key_examples[0].setup` **already carried a proper reword** —
+"whose solitude lies beyond the reach of others' praise or blame". The note
+demonstrably knew how to say it without the source's words; one instance was
+reworded and its sibling trimmed.
+
+That is the strongest single piece of evidence for the surgical-repair diagnosis,
+because the correct wording and the trimmed wording sit in the same record.
 
 ### A useful discriminator, from the after-virtue evaluator
 
