@@ -1327,6 +1327,38 @@ Three options, and the third is what the last four evaluators did unprompted:
    re-opening, and it puts the judgment where a human-equivalent reader is
    already looking.
 
+### The trilemma: you cannot have all three at once
+
+leviathan's second repair pass surfaced this by being honest about a result that
+looked like a regression. Its unmarked-verbatim count went **up**, 426 -> 502
+runs, while it was *fixing* defects. The mechanism it reported:
+
+> several misquotation fixes replaced modernized paraphrase with exact archaic
+> source wording, sometimes landing unquoted in surrounding prose
+
+That is not a mistake. It is the three goals colliding:
+
+1. **Quote accurately** — a quotation must be the author's exact words.
+2. **Publish no quotations** — `quotation_publication` is `pending`, so nothing
+   may be marked as a quotation.
+3. **Reproduce no source text** — the unmarked-verbatim measure.
+
+**Any two are achievable. All three are not.** Fixing a misquotation means
+restoring the source's exact words (1), which cannot be marked (2), so it lands
+as unmarked reproduction (3). The only escape is to paraphrase instead — which
+is where the drift failures come from, three of them on after-virtue and two on
+the-prince, each passing every mechanical check while saying something the author
+did not.
+
+So the corpus's 48,297 unmarked words are not simply carelessness. A substantial
+part is the **forced outcome** of accuracy under a pending rights scope. Every
+repair pass in this campaign has been walking this line without it being named.
+
+**This resolves the moment the scope is approved**, because marking becomes
+available and accuracy stops costing exposure. Until then, each repair is a
+choice between two defects, and the campaign has no stated preference. That is
+the decision underneath the publication decision.
+
 ### Decision this raises
 
 The standing production release authorization
