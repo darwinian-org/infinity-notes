@@ -25,7 +25,7 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
-| 4. Sections + render | `rendered` | 28 / 29 | 1,396 |
+| 4. Sections + render | `rendered` | 29 / 29 | 1,610 |
 | 5. Decoder gate + completion | `private-authoring-complete` | 22 / 29 | 991 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
@@ -511,9 +511,9 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | the-prince | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | leviathan | 182 | ✅ | ✅ | ✅ | ✅ | · | · |  |
-| the-federalist-papers | 214 | ✅ | ✅ | ✅ | · | · | · |  |
+| the-federalist-papers | 214 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 
-Totals: 22 `private-authoring-complete` (991 units, 13 of them live) · 6 `rendered` (405 units) · 1 `graph-approved` (214 units) · 29 books / 1,610 units.
+Totals: 22 `private-authoring-complete` (991 units, 13 of them live) · 7 `rendered` (619 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
@@ -984,6 +984,75 @@ book, skipping several hundred words with word order preserved on both sides.
 The operator had relayed the authoring agent's self-report without verifying it.
 The rubric also corrected the brief's apparatus-unit numbering: the commentary
 anthology is unit-028, not unit-029.
+
+### 29 / 29 rendered
+
+`the-federalist-papers` rendered on the second attempt after the first was lost
+to a session rate limit. **Every book in the campaign — 1,610 units — is now
+through Phase 4.** Its own numbers are the cleanest in the corpus: 0 quoted
+spans, 8 genuinely unmarked runs totalling 75 words, 0 verbatim titles, 500
+links resolved. Its 24 `audit-chapter-refs` suspects are all the known noise
+class — "constitution", "people", "states" colliding with the filenames of the
+Constitution text and the title page — every label correctly naming its
+Federalist number and binding to the right file.
+
+### Correction: the operator's 141-word claim was wrong
+
+An earlier note in this document reported `discourse-on-the-origin-of-inequality`
+publishing "141 contiguous words of Rousseau, unmarked". **The real figure is 35.**
+The 141 came from the raw scan bridging out of unmarked prose, across a blanked
+heading, and into an adjacent properly-marked blockquote. The tool had no span
+awareness, so a run could be assembled from both.
+
+The finding underneath survives: that note's opening line is 129 words of close
+Rousseau, of which 35 are contiguous and verbatim, unmarked, in a live book. But
+the number given was not measured, it was assembled by a bug.
+
+### Marked versus genuinely unmarked, measured properly
+
+`audit-verbatim.py --unmarked-only` blanks blockquote lines and quoted spans
+before scanning. Four agents had each hand-rolled this and each reported theirs
+unreliable; it is now in the tool. Both columns below are post-dash-fix.
+
+| book | raw runs / words | genuinely unmarked |
+|---|---:|---:|
+| between-facts-and-norms | 501 / 6,023 | **501 / 6,023** |
+| the-spirit-of-the-laws | 439 / 5,751 | **439 / 5,751** |
+| on-liberty | 329 / 3,818 | **329 / 3,818** |
+| the-social-contract | 266 / 3,105 | 157 / 1,647 |
+| discourse-on-the-origin-of-inequality | 258 / 7,765 | 166 / 2,078 |
+| capital-volume-i | 251 / 2,633 | **251 / 2,633** |
+| the-constitution-of-liberty | 231 / 2,551 | **231 / 2,551** |
+| politics-as-a-vocation | 224 / 2,170 | 209 / 2,022 |
+| theological-political-treatise | 193 / 2,261 | **193 / 2,261** |
+| two-treatises-of-government | 186 / 2,037 | **186 / 2,037** |
+| the-origins-of-totalitarianism | 127 / 1,291 | 121 / 1,216 |
+| a-theory-of-justice | 101 / 996 | **101 / 996** |
+| republic | 18 / 168 | **18 / 168** |
+| the-communist-manifesto | 4 / 40 | **4 / 40** |
+
+**In ten of these fourteen the two columns are identical.** Those books mark
+nothing, so every word of source they reproduce is presented as the editors'
+own. Only four mark any of it, and only two — the-social-contract and
+discourse-on-the-origin-of-inequality — mark enough to move the figure much.
+
+That is the rights position stated accurately. It is not that these books quote
+heavily; most quote almost nothing. It is that they **reproduce** heavily and
+**mark almost none of it**.
+
+### Both instruments were wrong, in opposite directions
+
+Worth recording together, because it is a caution about every number in this
+document:
+
+- The **dash rule** fused the words either side of an en/em dash, hiding every
+  run that began just after one. It **understated** counts — the-prince 69 → 94,
+  after-virtue 58 → 75, capital-volume-i 215 → 251.
+- The **raw scan** counted marked quotations and could bridge from unmarked
+  prose into a blockquote. It **overstated** exposure — the 141-word claim above.
+
+Neither figure was trustworthy until both were fixed, and both bugs were found
+by agents reading the tool rather than by the operator who wrote it.
 
 ### Decision this raises
 
