@@ -90,7 +90,11 @@ def normalise(text: str) -> str:
     text = text.replace("\u00ad", "")
     text = text.replace("‘", "'").replace("’", "'")
     text = text.replace("“", '"').replace("”", '"')
-    text = text.replace("–", "-").replace("—", "-")
+    # An en/em dash is set unspaced in some sources and spaced in others, and a
+    # note rendering it the other way then never matches. Collapsing the
+    # surrounding whitespace along with the substitution makes both forms
+    # compare equal. Only these dashes - a plain hyphen keeps its spacing.
+    text = re.sub(r"\s*[\u2013\u2014]\s*", "-", text)
     text = re.sub(r"\.\s*\.\s*\.", "...", text)
     # Markdown emphasis inside the source ("_noblesse_ of soul") breaks a
     # literal match against a note quoting "noblesse of soul". Dropping the
@@ -99,10 +103,19 @@ def normalise(text: str) -> str:
     # Footnote LINKS wedged mid-sentence: "impure sustenance[51](notes.html#id)
     # mixed with the pure". The bracket-paren run has to go before whitespace
     # collapsing or the words either side of it never become adjacent.
-    text = re.sub(r"\[[^\]]{0,40}\]\([^)]{0,200}\)", " ", text)
+    # ...but only when the bracket text IS a marker. A link whose bracket text
+    # is real prose ("impure [ressentiment](notes.html#id) mixed") had its words
+    # deleted from the search corpus entirely, so a note quoting them could
+    # never match. Keep the text, drop the target.
+    text = re.sub(r"\[([^\]]{0,40})\]\([^)]{0,200}\)",
+                  lambda m: " " if re.fullmatch(r"[\W\d_]*", m.group(1)) else m.group(1),
+                  text)
     # inline footnote markers: digits wedged against a letter on either side
     text = re.sub(r"(?<=[A-Za-z,;.])\d{1,3}(?=[A-Za-z])", " ", text)
     text = re.sub(r"\s+", " ", text)
+    # Dropping emphasis markers can leave a space stranded before punctuation
+    # ("ruminating _,_" -> "ruminating ,"). Both sides get the same treatment.
+    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
     return text.lower().strip()
 
 
