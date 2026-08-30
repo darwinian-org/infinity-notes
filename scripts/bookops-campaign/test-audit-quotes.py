@@ -74,6 +74,17 @@ CASES = [
      False, "fabricated quotation - denoise must not rescue it"),
     ("leviathan", "ignorance is no excuse", False,
      "source reads: ignorance of the law, is no good excuse"),
+
+    # --- dash handling must not fuse the words either side -------------------
+    # A wiki link followed by a dash opens most Connections lines in this
+    # corpus. An earlier dash rule substituted a hyphen and joined the tokens,
+    # so `[[Some Note]] - A prince should therefore disregard the reproach`
+    # became "...used-a prince...", hiding every run that started at that "A".
+    # These two are exact source reproductions that the tool could not see.
+    ("the-prince", "A prince should therefore disregard the reproach", True,
+     "run beginning immediately after a wiki link and a dash"),
+    ("the-prince", "a prudent Prince neither can nor ought to keep his word", True,
+     "same shape, second occurrence"),
 ]
 
 

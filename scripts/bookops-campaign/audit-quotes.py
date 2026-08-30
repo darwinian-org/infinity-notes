@@ -102,10 +102,18 @@ def normalise(text: str) -> str:
     text = text.replace("‘", "'").replace("’", "'")
     text = text.replace("“", '"').replace("”", '"')
     # An en/em dash is set unspaced in some sources and spaced in others, and a
-    # note rendering it the other way then never matches. Collapsing the
-    # surrounding whitespace along with the substitution makes both forms
-    # compare equal. Only these dashes - a plain hyphen keeps its spacing.
-    text = re.sub(r"\s*[\u2013\u2014]\s*", "-", text)
+    # note rendering it the other way then never matches. Replacing the dash AND
+    # its surrounding whitespace with a single SPACE makes both forms compare
+    # equal without fusing the words either side.
+    #
+    # An earlier version substituted a hyphen instead, which fused them: the
+    # very common pattern `[[Some Note]] - A prince should therefore...` became
+    # the single token `used-a`, so every run starting at that `A` was invisible
+    # to audit-verbatim's word scan. That hid two exact six-word reproductions
+    # of Machiavelli in the-prince even at --min 6, and it hid them in every
+    # book using a wiki link followed by a dash, which is the corpus's normal
+    # way of opening a Connections line. Found by the-prince's repair agent.
+    text = re.sub(r"\s*[\u2013\u2014]\s*", " ", text)
     text = re.sub(r"\.\s*\.\s*\.", "...", text)
     # Markdown emphasis inside the source ("_noblesse_ of soul") breaks a
     # literal match against a note quoting "noblesse of soul". Dropping the
