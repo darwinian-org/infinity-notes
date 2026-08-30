@@ -42,6 +42,7 @@ _spec.loader.exec_module(_aq)
 normalise = _aq.normalise
 unlink = _aq.unlink
 published_text = _aq.published_text
+_find = _aq._find
 
 
 def source_words(book):
@@ -83,16 +84,24 @@ def note_texts(book, unmarked_only=False):
 
 
 def longest_runs(note, source, minimum):
-    """Greedy scan for maximal word runs from the note that occur in source."""
+    """Greedy scan for maximal word runs from the note that occur in source.
+
+    Matching respects word boundaries. A plain substring test lets a run end on
+    a word that is merely a PREFIX of the source's next word - "the most
+    culturally powerful of the" matched inside "...powerful of them all...",
+    reporting a 7-word reproduction where the real overlap is 5 and
+    sub-threshold. Found by after-virtue's repair agent, and the same defect
+    already fixed in audit-quotes.py's own search; this reuses that search
+    rather than keeping a second, weaker copy.
+    """
     words = note.split()
     runs, i = [], 0
     while i < len(words):
-        lo, best = minimum, None
-        # grow while still present
+        best = None
         length = minimum
         while length <= len(words) - i:
             candidate = " ".join(words[i:i + length])
-            if candidate in source:
+            if _find(source, candidate, 0) >= 0:
                 best = candidate
                 length += 1
             else:
