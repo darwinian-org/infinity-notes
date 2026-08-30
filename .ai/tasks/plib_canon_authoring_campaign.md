@@ -25,8 +25,8 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
-| 4. Sections + render | `rendered` | 27 / 29 | 1,286 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 19 / 29 | 1,092 |
+| 4. Sections + render | `rendered` | 28 / 29 | 1,396 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 19 / 29 | 925 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
@@ -487,6 +487,7 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | republic | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | on-liberty | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
@@ -500,9 +501,7 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| leviathan | 182 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
@@ -510,10 +509,11 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | the-city-of-god | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-prince | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | republicanism | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
-| democracy-in-america | 110 | ✅ | ✅ | ✅ | · | · | · |  |
+| democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| leviathan | 182 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-federalist-papers | 214 | ✅ | ✅ | ✅ | · | · | · |  |
 
-Totals: 19 `private-authoring-complete` (1092 units, 13 of them live) · 8 `rendered` (194 units) · 2 `graph-approved` (324 units) · 29 books / 1,610 units.
+Totals: 19 `private-authoring-complete` (925 units, 13 of them live) · 9 `rendered` (471 units) · 1 `graph-approved` (214 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
@@ -810,6 +810,48 @@ thousands of words of the author's own sentences, unmarked, published under
 So the ledgers are inert for rendering and live for re-authoring. Any future
 Phase-4 pass on these four books inherits their defects unless the briefs name
 them.
+
+### leviathan, pass one: five fabrications, and 215 spans still unclassified
+
+The repair agent classified **114 of 298** flagged spans and **deliberately left
+215 unclassified rather than guessing**. That was the right call and it is the
+honest state of the book. Default-threshold audit: 259 -> **207 unlocated of
+551**. A second pass is running.
+
+Five fabrications, all now absent from the notes (verified), **four of them also
+sitting in gate-signed `coverage-ledger.json` / `concept-inventory.json`**:
+
+- `no man can be Representative ... that hath not first borne their Person by their consent` — zero corpus support
+- `the least crime deserves punishment` — zero corpus support
+- `make war upon a people` as a stated colonization purpose — the source describes the destination's past state
+- `partaking with the altar` — occurs nowhere
+- `the Law is the publique Conscience` — **a genuine Hobbes sentence from Ch.29's conscience argument, borrowed to explain Ch.26's letter-vs-equity rule**
+
+That last is the hardest class in this campaign: a quotation that *exists* and
+does not say what the note claims. `audit-quotes.py` cannot see it — the phrase
+locates fine. Only a reader who checks what the cited passage is *about* catches
+it. It is the same failure as the `chapter_ref` mismatch and the
+unquoted-but-attributed claim: the citation machinery is correct and the
+assertion is false.
+
+**A structural consequence, left for the owner.** After the *Deputies Bear the
+Sovereign Person* fabrication was corrected, the concept's **title** contradicts
+its own body — Hobbes's point is that it is *absurd* to treat summoned deputies
+as bearing the representative person; only the instituted sovereign does.
+Repairing a claim can invalidate the name it was filed under, and renaming is a
+graph-structural change no repair pass may make.
+
+**Three process findings worth keeping:**
+- The agent's edit script printed "OK" per edit but aborted the batch on a later
+  failure, **silently discarding earlier successful edits**. Three real fixes
+  were lost and recovered only by re-running the audit against every touched
+  note. A repair pass must verify against a fresh audit, never against its own
+  success output.
+- Six spans were fixed in `definition`/`setup` and left broken in `snippet` —
+  which is published.
+- This source **splices marginal apparatus into the middle of words**: `qual-` +
+  gloss + `ities`, `expectinga`, `hisAuthor.`, a running header wedged between
+  "accompanied with" and "signes". A span that looks fabricated may be this.
 
 ### Decision this raises
 
