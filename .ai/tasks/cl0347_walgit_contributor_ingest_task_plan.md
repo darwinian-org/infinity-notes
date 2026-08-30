@@ -1,0 +1,1605 @@
+<!-- ABOUTME: GATE 2 task plan for secure walgit contributor ingest, evidenced release, -->
+<!-- ABOUTME: containment, contributor onboarding, catalog staging, and write-lane cutover. -->
+
+# Walgit Contributor Ingest Implementation Plan
+
+> Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
+
+**Status:** GATE 1 review requested from committed review candidate; GATE 2 plan content ready behind G1
+**Created:** 2026-08-30
+**Updated:** 2026-08-30 after execution-readiness audit
+**Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
+**Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance; an nginx edge enforces principal-to-repository access before requests reach walgit. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
+**Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, nginx tested in Docker, Railway, Cloudflare Workers/Pages.
+
+**Canonical issue identity:** The CL Issue Tracker generated **I347** (`3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`). All architecture, plan, review, branch, PR, and completion artifacts use the zero-padded `cl0347_` / `I347` identity.
+
+**References:**
+
+- `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
+- `.ai/knowledges/walgit_contributor_onboarding.md`
+- `.ai/tasks/plib_canon_authoring_campaign.md`
+- `scripts/booklib/derive-milestone.mjs`
+- `scripts/booklib/validate-ledgers.mjs`
+- `scripts/booklib/build-source.mjs`
+- `scripts/book-rewrite/audit-quote-integrity.mjs`
+- `scripts/book-rewrite/release-wave.mjs`
+- `scripts/book-rewrite/publish-book.sh`
+- `packages/bookops/src/domain/blockers.ts`
+- `packages/bookops/src/views/handoff.ts`
+- `packages/bookops/src/stores/events.ts`
+- `packages/release-ops/src/client.ts`
+- `packages/worker/src/releases.ts`
+- `packages/worker/src/release-records.ts`
+- `packages/infinity-notes-skills/skills/publish-infinity-notes-book/SKILL.md`
+- `packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md`
+- `https://github.com/tobi/walgit`
+
+---
+
+## Gate 0 — authority to execute
+
+No implementation, commit, deployment, token mutation, production lock, or bulk push starts until every item below is true:
+
+- [x] The Issue Tracker row exists with generated ID 347 and every local artifact uses `cl0347_`.
+- [x] The issue page records motivation, objectives, target end state, and verifiable success criteria.
+- [x] The Welcome-byline generator migration is closed for all 88 current generator-owned workspaces: 59 safe one-file regenerations plus 29 already migrated, 29 release-grade quote audits refreshed with waiver counts preserved, no migrated workspace blocked at `rendered`, and 21 legacy/demo/rollback exceptions recorded for Task 7 inventory.
+- [ ] The target architecture is synchronized with Decisions C–F in this revision and the amended GATE 1 is approved before GATE 2 review.
+- [ ] GATE 1 is passed and this revised GATE 2 artifact is submitted through the workflow-v0.4 atomic transaction: tracker property, Issue Status table, and newest-first Issue Thread entry with real Notion mentions.
+- [x] Workflow-rule projection drift is recorded: the active machine contract names `.ai/rules/org-wide/06_issue_workflow.md` and `.ai/rules/repo-wide/{01_git_conventions,02_test_stack}.md`, while this checkout has only the older flat `.ai/rules/` files; I347 follows the active v0.4 contract and does not mix the legacy workflow.
+- [x] This plan and its synchronized architecture/review record are committed as the G1/G2 review candidate.
+- [ ] Execution runs in a dedicated clean worktree created from the reviewed commit, with `pnpm install --frozen-lockfile` completed.
+- [x] The private-workspace topology is explicit: implementation code runs in the I347 worktree, while ignored private books remain under `/Users/pureicis/dev/infinity-notes/examples`; operator commands use absolute workspace paths and never copy or rebind `source-private` merely to populate the worktree.
+- [x] The walgit fork/base decision in Decision E is recorded; Task 5 does not operate from the stale local `origin/main` assumption.
+- [x] The production replay choice in Decision F is recorded. `politics-as-a-vocation` remains the text-only replacement proof because it isolates ingest/release parity from new-book curation and reader-visible content, despite 13 eligible unpublished alternatives now existing.
+- [ ] Every production or Railway mutation has a named owner, rollback owner, change window, and explicit approval immediately before the mutation.
+
+Recommended worktree commands after the issue and G2 state are authoritative:
+
+```bash
+git status --short --branch
+git worktree add /Users/pureicis/dev/infinity-notes-i347-walgit \
+  -b codex/i347-walgit-contributor-ingest main
+cd /Users/pureicis/dev/infinity-notes-i347-walgit
+pnpm install --frozen-lockfile
+pnpm verify
+```
+
+Expected: the new worktree is clean, the committed plan is present, dependency installation exits 0, and the baseline `pnpm verify` exits 0 before the first RED test.
+
+---
+
+## Verified baseline — 2026-08-30
+
+These are starting observations, not permanent truths. Gate 0 rechecks them; Task 0.2 owns the walgit-specific pin and Task 0.3 owns the repository/live baseline.
+
+1. `pnpm verify` exits 0 on the current repository baseline.
+2. Project skill projections pass `pnpm --dir packages/infinity-notes-skills run sync:projections -- --check`.
+3. Walgit `/healthz` and `/readyz` return 200, but readiness reports an empty revision; the deployed commit cannot be proven from health metadata.
+4. `books/onboard-dry-run.git` `refs/heads/main` is `9911f1bf306cf707020e3f3f9c32fbca3b161d7c`.
+5. The dry-run packet derives `mapped` and blocks at `gap-accepted` because `unit-1` is not independently reviewed.
+6. The live Worker catalog contains 131 IDs.
+7. After the Welcome-byline migration and audit refresh, fresh release derivation across the 29-book campaign finds 26 `release-eligible` books and 3 at `rendered` awaiting decoder acceptance. Thirteen eligible books are live and thirteen are unpublished.
+8. `politics-as-a-vocation` is live, `release-eligible`, text-only, and has byte-identical empty root and `book-build/` image manifests. It remains the selected replacement proof as the lowest-variance parity exercise; the choice is deliberate, not forced by an empty unpublished set.
+9. The BookOps runtime contains 47 blocker records and zero `blocker-resolved` events.
+10. Of the 131 live catalog IDs, 32 lack a usable top-level local metadata workspace, 44 lack local notes, 43 lack a source manifest, and 59 lack `source-private`. Bulk staging cannot truthfully assume complete local inputs.
+11. The local `/Users/pureicis/dev/walgit` clone is at `8e3ece5` with six untracked overlay files; the plan's former `live-smoke.sh` claim was false. Remote upstream `main` is `6d8fa54`, which includes admin separation for repository deletion and policy mutation.
+12. `rights/grants.json` exists only in planning documents; no schema, validator, or owner registry exists in code.
+13. Welcome-byline migration evidence: 109 Welcome surfaces discovered; 88 current generator-owned workspaces carry the byline; 21 legacy/demo/rollback exceptions are classified; all 29 existing release-grade audits were regenerated through the auditor with waivers preserved; no migrated workspace is blocked at `rendered`.
+
+Refresh commands:
+
+```bash
+pnpm verify
+git ls-remote https://github.com/tobi/walgit.git HEAD refs/heads/main
+git -C /Users/pureicis/dev/walgit status --short --branch
+node scripts/booklib/derive-milestone.mjs --release \
+  /Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation --json
+```
+
+The authenticated walgit `ls-remote` and live catalog/roster scan must use the token-safe transport and preflight tooling created below; do not put bearer tokens in command arguments.
+
+---
+
+## Frozen guardrails
+
+- Never publish `onboard-dry-run`; the release boundary carries an explicit denylist assertion.
+- Never give a contributor Worker, Wrangler, R2, Railway, Pages, `me`, or release-publish credentials.
+- Never trust contributor-supplied waivers, human approvals, decoder acceptance, handoff records, or grant approvals.
+- Never place a token in argv, logs, committed nginx configuration, packet files, event payloads, or test snapshots.
+- Never checkout an uninspected Git tree; reject symlinks, submodules, unsafe modes, portable path collisions, excessive files, excessive blobs, and forbidden classes before materialization.
+- Never publish below `release-eligible`, with an unhealthy BookOps event chain, with unresolved authoritative blockers, or with a handoff that cannot be reconciled to stored owner events.
+- Never acquire or release the production lock silently. Ambiguous failure retains the lock and opens `release-incident`.
+- Never close a release before exact target parity, Pages deployment, and the live verification evidence required by the publication runbook.
+- Never claim catalog migration complete while an ID lacks either a recorded walgit SHA plus source disposition or an owner-approved scope change recorded as a new decision.
+- No feed, accounts, mobile application, public GitHub book ingest, Worker reads from `walgit/`, or immutable six-record-chain migration in this issue.
+
+---
+
+## Target end state and success criteria
+
+The completed state is one provenance-bound publication lane with explicit human pauses: contributors can write only their assigned walgit repository; the owner CLI can reproduce or refuse a recorded commit; production releases are resumable and bind their walgit origin; catalog migration is fully reconciled before the old lane is retired.
+
+- [ ] The canonical Issue Tracker ID, amended GATE 1, GATE 2 approval, reviewed commit, and dedicated worktree are all evidenced.
+- [x] The unrelated Welcome-byline generator/output migration is closed for every current generator-owned workspace, with private rollback/evidence retained and legacy exceptions handed to the migration inventory.
+- [ ] Active BookOps blockers are derived from immutable blocker plus resolution history; reconciliation is idempotent and handoffs are checked against real observation/acceptance events.
+- [ ] Packet inspection happens before checkout and rejects every forbidden mode, path, size, identity, secret, and authority condition in the case catalog.
+- [ ] `source-private` is materialized only from a digest-verified owner cache/workspace and never aliases or mutates the cache.
+- [ ] Contributor-supplied waivers, approved grants, human reviews, decoder acceptance, and handoffs have zero release authority.
+- [ ] `onboard-dry-run` at `9911f1bf306cf707020e3f3f9c32fbca3b161d7c` produces one idempotent `gap-accepted` refusal and zero release calls; its denylist prevents publication even with forged eligible inputs.
+- [ ] Every release lock contains exact `{kind:"walgit", slug, sha, packet_sha256}` provenance or explicit evidenced break-glass provenance.
+- [ ] `politics-as-a-vocation` completes an exact text-only replacement release through the walgit lane, Pages deployment, live matrix, closure, and same-SHA idempotent rerun.
+- [ ] The edge passes the complete live hostile-path matrix; walgit has no bypassable public domain; only `me` is admin; the throwaway token is revoked and proven unusable.
+- [ ] One owner-selected real contributor receives only their token and URL, can push/clone only their slug, and receives a durable owner-evidence refusal rather than publication authority.
+- [ ] Every live catalog ID appears exactly once in the migration inventory; every staged wave is verified and journaled; unresolved IDs cannot be hidden or skipped.
+- [ ] The migration inventory reaches zero unresolved IDs, or the manual publication lane remains visibly active and issue completion is withheld.
+- [ ] One asset-bearing live book completes a provenance-bound replacement with exact asset bytes, MIME, rights, responsive/browser evidence, and closure.
+- [ ] Only after both production proofs, containment, contributor proof, zero unresolved inventory, and deployed provenance enforcement do the canonical publication skill/runbook retire direct publication.
+- [ ] `pnpm verify`, all focused tiers, projection checks, live checks, CI, `git diff --check`, and GATE 3 review pass with evidence in the completion artifact and PR.
+- [ ] A separate tracked follow-up issue owns production wiring of the six-record immutable release chain.
+
+---
+
+## Strategy decisions (SCQA)
+
+### Decision A — contributor containment boundary
+
+- **Situation:** The deployed walgit build has host-wide write tokens and no per-principal repository scope.
+- **Complication:** Ref policy alone cannot stop cross-slug creation/push, and the deployed revision cannot be read from health metadata.
+- **Question:** Where does v1 principal-to-repository authorization live?
+- **Answer 1 — exact edge ACL (selected):** A private walgit service sits behind a public nginx edge. The edge maps a bearer to one principal, allows `me` globally, and allows a contributor only the four smart-HTTP read/write operations on one exact `.git` path. *Pros:* bounded, independently testable, no Rust fork. *Cons:* token configuration is duplicated and requires a redeploy.
+- **Answer 2 — maintain a scoped Rust fork:** Add repository scopes to walgit. *Pros:* one authorization layer. *Cons:* delays v1 and creates a fork burden.
+- **Decision:** Use Answer 1 for v1, with current-upstream admin separation as defense-in-depth and a future upstream scoping proposal.
+
+### Decision B — release protocol
+
+- **Situation:** `release-wave.mjs` plus Worker routes is the only path with production mileage; the six-record `release-ops/client.ts` chain is not wired to production persistence.
+- **Complication:** Debuting both a new ingest lane and an unproven release persistence protocol in one replay multiplies failure modes.
+- **Question:** Which release back half does the job drive?
+- **Answer 1 — proven release wave behind a typed adapter (selected):** Keep `release-wave.mjs` and protected Worker routes, add required walgit/break-glass provenance to their lock contract, and drive them through a resumable adapter. *Pros:* smallest production delta, preserves existing protocol. *Cons:* immutable six-record closure remains follow-up work.
+- **Answer 2 — finish the six-record chain first:** *Pros:* matches the long-term architecture. *Cons:* delays ingest and debuts two systems together.
+- **Decision:** Use Answer 1. File the immutable-chain wiring as a separate issue before this issue closes.
+
+### Decision C — catalog migration
+
+- **Situation:** The live catalog has 131 IDs, but the local filesystem cannot supply a canonical publishable packet and source cache for every ID.
+- **Complication:** The former "one eager bulk session" silently assumed inputs that do not exist.
+- **Question:** How can the write lane migrate without inventing provenance or silently skipping books?
+- **Answer 1 — inventory-first staged waves with a zero-unresolved cutover gate (selected):** Classify every live ID, stage only exact canonical workspaces in restartable waves, resolve missing-source dispositions explicitly, and forbid manual-path retirement until the inventory has zero unresolved IDs. *Pros:* truthful, resumable, no fabricated packets. *Cons:* cutover may wait for source recovery.
+- **Answer 2 — synthesize legacy snapshot packets from live output:** *Pros:* immediate walgit anchor. *Cons:* creates a second packet kind without authoring ledgers or source identity and cannot support a future release.
+- **Decision:** Use Answer 1. A missing source blocks cutover; it is never converted into a fake success.
+
+### Decision D — owner evidence boundary
+
+- **Situation:** Existing ledger validators check shapes, timestamps, names, and hashes, not the real-world identity of the writer. `rights/grants.json` has no implementation.
+- **Complication:** A contributor can copy or forge owner-only JSON fields unless the job distinguishes packet content from owner-held authority.
+- **Question:** What can a contributor packet prove?
+- **Answer 1 — contributor content plus owner-held authority (selected):** Contributor packets may carry content and pending review fields. Approved grant IDs must match a private owner registry; contributor packets with approved human-only fields, decoder acceptance, or a handoff are refused. Only operator-staged packets, bound to a `me` staging event and reconciled BookOps events, can cross the release boundary in v1. *Pros:* fail-closed and implementable now. *Cons:* publishing a contributor after human review needs a later promotion workflow.
+- **Answer 2 — trust self-described reviewer records:** *Pros:* no new owner state. *Cons:* names and timestamps are not authentication.
+- **Decision:** Use Answer 1. The first real contributor's expected v1 outcome is a durable named refusal, not publication.
+
+### Decision E — walgit base
+
+- **Situation:** The local overlay clone is based on stale `8e3ece5`; upstream `main` is `6d8fa54` and includes an admin permission that the old build lacks.
+- **Complication:** Forking or deploying without choosing a base can preserve known authorization defects or accidentally absorb unreviewed upstream drift.
+- **Question:** Which exact commit owns the edge deployment?
+- **Answer 1 — review and pin `6d8fa54` (selected):** Rebase the overlay onto the reviewed current upstream commit and mark only `me` as `admin=true`. *Pros:* removes contributor policy/repo-delete authority in-process. *Cons:* requires overlay revalidation and deployment rehearsal.
+- **Answer 2 — preserve `8e3ece5`:** *Pros:* matches the presumed live binary. *Cons:* commit provenance is stale and keeps known admin defects.
+- **Decision:** Use Answer 1 unless upstream has moved at execution time; any new HEAD requires a fresh review and a newly recorded pin, never an automatic upgrade.
+
+### Decision F — replay proof
+
+- **Situation:** Fresh remediation leaves 26 release-eligible campaign books: 13 live and 13 unpublished. `politics-as-a-vocation` is the smallest already-live, text-only candidate with zero publishable assets and current curation.
+- **Complication:** An unpublished addition would combine the first ingest/release proof with reader-visible catalog activation; a replacement adds an immutable layer but isolates the new lane from new-book curation and content risk.
+- **Question:** Which bounded production proof minimizes variables while exercising the real lock and live closure?
+- **Answer 1 — exact replacement of `politics-as-a-vocation` (selected):** Stage its current canonical workspace, prove the walgit clone rebuilds the identical release inventory, and publish an explicit `replacement` release. *Pros:* smallest text-only eligible book, no asset variables, exercises the real lock. *Cons:* adds a new immutable layer without new reader content.
+- **Answer 2 — publish an eligible unpublished book:** *Pros:* adds reader value and proves addition semantics. *Cons:* combines ingest validation with new catalog activation and reader-visible change.
+- **Decision:** Use Answer 1. Abort if the same-day preflight no longer proves live membership, release eligibility, zero publishable assets, or exact input parity.
+
+---
+
+## Execution graph
+
+```mermaid
+flowchart LR
+  G0["Gate 0: issue, G2, worktree, pins"] --> B["BookOps authority foundation"]
+  B --> P["Packet, Git, cache, staging"]
+  P --> O["Gate orchestration"]
+  O --> D["Live dry-run refusal"]
+  D --> R["Provenance-bound release adapter"]
+  R --> X["Text replacement proof"]
+  G0 --> E["Edge ACL and live containment"]
+  E --> C["First contributor refusal"]
+  X --> M["Catalog inventory and staged waves"]
+  M --> A["Asset-bearing proof"]
+  A --> Z["Manual-lane retirement"]
+  C --> Z
+```
+
+The edge lane may run alongside BookOps/packet implementation after Gate 0. Contributor onboarding strictly follows live containment. Catalog staging begins only after the text replacement proof. Manual-lane retirement waits for containment, contributor proof, text proof, asset proof, and zero unresolved catalog IDs.
+
+---
+
+## Phase 0 — workflow, baseline, and deployment provenance
+
+### Task 0.1: Establish canonical issue identity and execution worktree
+
+**Files:**
+
+- Verify: Issue Tracker row and issue page
+- Verify or rename: `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
+- Verify or rename: `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
+- Verify: `.ai/knowledges/walgit_contributor_onboarding.md`
+
+**Step 1: Prove the tracker-generated issue ID.**
+
+Read CL Issue Tracker row `3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`. Expected: ID 347, title begins `[I347]`, Owner is Remy, Reviewer is JGB, and local artifacts use `cl0347_`.
+
+**Step 2: Record workflow-rule drift.**
+
+Add a newest-first Issue Thread decision noting that the active v0.4 machine contract and the checkout's flat `.ai/rules/` projection differ. Expected: no issue state is mutated without the complete atomic transaction.
+
+**Step 3: Verify and resubmit the synchronized target architecture.**
+
+Verify the GATE 1 artifact's packet trust boundary, walgit base, replacement proof, and inventory-first migration still match Decisions C–F here. If review changes a decision, update both artifacts in the same revision. Expected: the architecture and this plan prescribe one compatible packet, replay, and migration design.
+
+**Step 4: Submit this revision for G2 review.**
+
+Expected: Owner Status reflects Planning, Reviewer Status reflects the earliest ready unapproved gate, and the issue page/table/thread agree.
+
+**Step 5: Commit the approved artifacts only after explicit approval.**
+
+```bash
+git add .ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md \
+  .ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md
+git commit -m "[docs:bookops] align walgit ingest architecture and plan"
+```
+
+Expected: both GATE artifacts are tracked at the reviewed commit.
+
+**Step 6: Create the dedicated worktree and run the baseline commands from Gate 0.**
+
+Expected: clean worktree, installed workspace, `pnpm verify` exit 0.
+
+### Task 0.2: Review and pin the walgit fork base
+
+**Files:**
+
+- Modify in `/Users/pureicis/dev/walgit`: Git remotes and branch only
+- Adopt: `/Users/pureicis/dev/walgit/Dockerfile`
+- Adopt: `/Users/pureicis/dev/walgit/docker-entrypoint.sh`
+- Adopt: `/Users/pureicis/dev/walgit/railway.toml`
+- Adopt: `/Users/pureicis/dev/walgit/walgit.railway.toml`
+- Adopt: `/Users/pureicis/dev/walgit/docs/walgit-architecture-overview.html`
+- Adopt: `/Users/pureicis/dev/walgit/tests/architecture_overview.py`
+- Create later in Task 5.1: `/Users/pureicis/dev/walgit/deploy/railway-edge/live-smoke.sh`
+
+**Step 1: Re-read `/Users/pureicis/dev/walgit/AGENTS.md` and `docs/POLICY.md`.**
+
+Expected: deployment work follows the pinned repo's instructions, not this repository's commit conventions.
+
+**Step 2: Verify the remote pin without fetching into the dirty clone.**
+
+```bash
+git ls-remote https://github.com/tobi/walgit.git HEAD refs/heads/main
+```
+
+Expected at plan revision: `6d8fa54ba0f83072a1a50317bb6c8c1afa5a3cd1`. Any different SHA stops the task for review.
+
+**Step 3: Review the old-to-new authorization delta.**
+
+Confirm `require_admin` protects repository deletion and policy/settings mutation and static tokens support `admin=false`. Expected: contributor tokens retain `write=true, admin=false`; only `me` has `admin=true`.
+
+**Step 4: Resolve the fork and overlay branch with the owner.**
+
+Create the fork/branch only after approval, rebase the six existing overlay files onto the pinned commit, and preserve `upstream=https://github.com/tobi/walgit.git`.
+
+**Step 5: Run upstream gates and overlay tests before the first deployment.**
+
+```bash
+just test
+just warnings
+python3 -m pytest tests/architecture_overview.py
+git status --short --branch
+```
+
+Expected: all commands exit 0 and only reviewed overlay files are changed.
+
+**Step 6: Commit and push the reviewed overlay branch.**
+
+Use the walgit repository's native commit convention. Expected: clean branch pushed to the fork; the exact base SHA is recorded in the Issue Thread.
+
+### Task 0.3: Refresh the repository and live execution baseline
+
+**Files:**
+
+- Verify: `packages/frontend/src/data/curation/published-catalog.json`
+- Verify: `/Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation/`
+- Verify: `.infinity-notes/bookops/` (read-only in this task)
+- Record: Issue page baseline progress toggle
+
+**Step 1: Verify Welcome-byline migration closure.**
+
+Recount canonical Welcome surfaces and rerun the campaign release derivation. Expected: 88 current generator-owned Welcome pages carry the byline, the 21 non-owned exceptions are present in the recorded inventory, no migrated workspace blocks at `rendered`, the campaign derives 26 `release-eligible` plus 3 `rendered`, and every release-grade quote audit is current. Different counts stop the baseline until explained.
+
+**Step 2: Prove committed and live catalog identity.**
+
+```bash
+node --input-type=module - <<'NODE'
+import fs from "node:fs";
+const committed = JSON.parse(
+  fs.readFileSync("packages/frontend/src/data/curation/published-catalog.json", "utf8"),
+).catalog_ids;
+const payload = await fetch("https://infinity-notes-api.dev-726.workers.dev/api/books")
+  .then((response) => {
+    if (!response.ok) throw new Error(`catalog HTTP ${response.status}`);
+    return response.json();
+  });
+const live = (Array.isArray(payload) ? payload : payload.books).map((book) => book.id);
+const normalize = (ids) => JSON.stringify([...ids].sort());
+if (normalize(committed) !== normalize(live)) throw new Error("committed/live catalog drift");
+console.log(JSON.stringify({catalog_ids: live.length}));
+NODE
+```
+
+Expected at plan revision: `{"catalog_ids":131}`. Any set drift stops replay/migration planning until reconciled.
+
+**Step 3: Reconfirm the replacement candidate.**
+
+```bash
+node scripts/booklib/derive-milestone.mjs --release \
+  /Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation --json
+cmp /Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation/image-manifest.json \
+  /Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation/book-build/image-manifest.json
+```
+
+Expected: `release-eligible`, no first blocker, and `cmp` exit 0. Verify both manifests still contain zero files and the live catalog still contains the ID.
+
+**Step 4: Recount blocker history without mutating it.**
+
+```bash
+find .infinity-notes/bookops/blockers -maxdepth 1 -type f -name '*.json' | wc -l
+rg -l '"payload_type"\s*:\s*"blocker-resolved"' .infinity-notes/bookops/events | wc -l
+```
+
+Expected at plan revision: 47 blocker records and zero resolution events. Different counts are acceptable only after inspecting the intervening evidence; never force them back to the baseline.
+
+**Step 5: Record the refreshed facts and stop conditions in the Issue Thread.**
+
+Expected: downstream tasks cite the new timestamp and exact counts rather than this document's historical baseline.
+
+---
+
+## Phase 1 — BookOps authority foundation
+
+### Task 1.1: Project authoritative open/resolved blocker state
+
+**Files:**
+
+- Modify: `packages/bookops/src/stores/events.ts`
+- Modify: `packages/bookops/src/domain/blockers.ts`
+- Modify: `packages/bookops/src/cli/index.ts`
+- Create: `packages/bookops/test/blockers.test.ts`
+
+**Step 1: Write failing blocker lifecycle tests.**
+
+Cover: unresolved blocker is active; a valid `blocker-resolved` event removes it from the active projection without deleting history; duplicate resolution is idempotent; resolution on an unhealthy chain fails; a newly derived observation—not the original failure hash—is recorded as resolution evidence; unrelated blockers remain active.
+
+**Step 2: Run the focused test and verify RED.**
+
+```bash
+pnpm --filter @infinity-notes/bookops exec vitest run test/blockers.test.ts
+```
+
+Expected: FAIL because `listActiveBlockers` and observation-bound resolution do not exist.
+
+**Step 3: Expose ordered read-only event access.**
+
+Add this supported surface in `events.ts`:
+
+```ts
+export function listScopeEvents(runtimeRoot: string, scopeId: string): EventRecord[];
+```
+
+It must call chain verification and return events in chain order, not filename order.
+
+**Step 4: Implement the blocker projection and targeted adoption-resolution API.**
+
+```ts
+export function listActiveBlockers(runtimeRoot: string, presentationId?: string): BlockerRecord[];
+
+export function resolveAdoptionBlockerFromObservation(input: {
+  runtimeRoot: string;
+  blocker: BlockerRecord;
+  observationId: string;
+  observationSha256: string;
+  provenMilestone: string;
+  recordedAt: string;
+}): "resolved" | "already-resolved";
+```
+
+The function may resolve only `blk-adopt-*` blockers when the fresh proven milestone ranks strictly above the blocker's failed gate. Existing `resolveBlocker` semantics for release incidents remain unchanged.
+
+**Step 5: Add a plan-first CLI.**
+
+Add `bookops blockers reconcile [--presentation <id>] [--dry-run|--apply]`. Default behavior is refusal with usage; `--dry-run` prints exact proposals; only `--apply` appends events.
+
+**Step 6: Run focused and package tests.**
+
+```bash
+pnpm --filter @infinity-notes/bookops exec vitest run test/blockers.test.ts
+pnpm test:bookops
+```
+
+Expected: PASS with zero failures.
+
+**Step 7: Commit.**
+
+```bash
+git add packages/bookops/src/stores/events.ts packages/bookops/src/domain/blockers.ts \
+  packages/bookops/src/cli/index.ts packages/bookops/test/blockers.test.ts
+git commit -m "[bookops] project resolved blocker state"
+```
+
+### Task 1.2: Bind handoff authority to the BookOps event chain
+
+**Files:**
+
+- Modify: `packages/bookops/src/views/handoff.ts`
+- Modify: `packages/bookops/test/handoff.test.ts`
+
+**Step 1: Write failing authority tests.**
+
+Cover: copied/forged acceptance event IDs fail; absent observations fail; active blocker IDs fail; resolved blocker history does not fail; mismatched presentation/fingerprint/milestone fails; a current owner-generated handoff passes.
+
+**Step 2: Run RED.**
+
+```bash
+pnpm --filter @infinity-notes/bookops exec vitest run test/handoff.test.ts
+```
+
+Expected: FAIL because `reconcileHandoff` currently validates shape/fingerprint/milestone without runtime event authority.
+
+**Step 3: Extend reconciliation.**
+
+```ts
+export function reconcileHandoff(input: {
+  runtimeRoot: string;
+  workspaceRoot: string;
+  presentationId: string;
+  expectedMilestone: string;
+}): HandoffReconciliation;
+```
+
+Require every `gate_observations` entry to exist, every `acceptance_event_ids` entry to be on the healthy presentation chain, and `record.blockers` plus `listActiveBlockers(...)` to be empty at release.
+
+**Step 4: Run GREEN.**
+
+```bash
+pnpm --filter @infinity-notes/bookops exec vitest run test/handoff.test.ts
+pnpm test:bookops
+```
+
+Expected: PASS.
+
+**Step 5: Commit.**
+
+```bash
+git add packages/bookops/src/views/handoff.ts packages/bookops/test/handoff.test.ts
+git commit -m "[bookops] reconcile handoffs against owner events"
+```
+
+### Task 1.3: Reconcile the existing blocker store through the supported CLI
+
+**Files:**
+
+- Runtime only: `.infinity-notes/bookops/` (ignored, owner-private)
+- Record progress: Issue page toggle for blocker reconciliation
+
+**Step 1: Run a fresh fleet scan and dry-run.**
+
+```bash
+pnpm bookops fleet --refresh --summary
+pnpm bookops blockers reconcile --dry-run
+```
+
+Expected: proposals only where the fresh observation proves a milestone above the failed gate; no runtime bytes change in dry-run.
+
+**Step 2: Review every proposal.**
+
+Do not resolve `the-prince` or any other genuinely active blocker merely because an older plan expected it to be stale.
+
+**Step 3: Obtain explicit owner approval, then apply.**
+
+```bash
+pnpm bookops blockers reconcile --apply
+pnpm bookops blockers reconcile --dry-run
+```
+
+Expected: first command appends exact resolution events; second command proposes zero already-resolved blockers.
+
+**Step 4: Verify event chains and active blocker counts.**
+
+```bash
+pnpm bookops status --json
+pnpm test:bookops
+```
+
+Expected: healthy chains and passing tests. Record counts and evidence in the Issue Thread.
+
+---
+
+## Phase 2 — packet contract, secure Git transport, source binding, and staging
+
+All new Node code lives under `scripts/walgit-publish/`. Add root script `walgit-publish:test` and keep it Node 20 compatible.
+
+### Task 2.1: Extract the canonical corpus fingerprint primitive
+
+**Files:**
+
+- Create: `scripts/booklib/source-fingerprint.mjs`
+- Create: `scripts/booklib/source-fingerprint.test.mjs`
+- Modify: `scripts/booklib/build-source.mjs`
+
+**Step 1: Write failing parity and adversarial tests.**
+
+Cover lexical path ordering, path+NUL+bytes framing, byte drift, missing file, extra file, symlink, hard-link alias, and parity with an existing finalized source manifest.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/booklib/source-fingerprint.test.mjs
+```
+
+Expected: FAIL because the shared exported primitive does not exist.
+
+**Step 3: Implement and reuse one primitive.**
+
+```js
+export function normalizedCorpusSha256(files) {}
+export function verifySourcePrivateAgainstManifest({sourceRoot, manifest}) {}
+```
+
+Move the current internal hash algorithm out of `build-source.mjs`; do not create a second implementation.
+
+**Step 4: Run GREEN and the full booklib tier.**
+
+```bash
+node --test scripts/booklib/source-fingerprint.test.mjs
+pnpm test:booklib
+```
+
+Expected: PASS.
+
+**Step 5: Commit.**
+
+```bash
+git add scripts/booklib/source-fingerprint.mjs scripts/booklib/source-fingerprint.test.mjs \
+  scripts/booklib/build-source.mjs
+git commit -m "[booklib] share canonical source fingerprint verification"
+```
+
+### Task 2.2: Implement the packet and owner-rights contract
+
+**Files:**
+
+- Create: `scripts/walgit-publish/packet-contract.mjs`
+- Create: `scripts/walgit-publish/packet-contract.test.mjs`
+- Create: `scripts/walgit-publish/rights-grants.schema.json`
+- Create: `scripts/walgit-publish/owner-rights.mjs`
+- Create: `scripts/walgit-publish/owner-rights.test.mjs`
+- Modify: `package.json`
+- Modify: `.github/workflows/bookops.yml`
+
+**Step 1: Add `walgit-publish:test` to `package.json`.**
+
+```json
+"walgit-publish:test": "node --test scripts/walgit-publish/*.test.mjs"
+```
+
+Do not add it to `verify` until the first focused tests exist.
+
+**Step 2: Write failing packet tests.**
+
+Cover strict slug `[a-z0-9][a-z0-9-]{0,127}`, full lowercase 40-hex SHA, minimum contributor tree, operator release tree, `meta.id === slug`, both canonical image manifests for operator release packets, byte identity between those manifests, forbidden source/private/deploy/secret classes, unknown top-level files, portable path collisions, and exact JSON closure.
+
+**Step 3: Write failing authority tests.**
+
+Contributor mode must reject `book-build/handoff.json`, decoder acceptance, approved human-only review fields, and an approved grant without a matching private owner record. Operator mode must require a `me` staging event plus matching owner grant records.
+
+**Step 4: Run RED.**
+
+```bash
+pnpm walgit-publish:test
+```
+
+Expected: FAIL because the contract modules do not exist.
+
+**Step 5: Implement the closed contract.**
+
+```js
+export function validatePacketTree({root, slug, mode}) {}
+export function assertNoContributorAuthority({root}) {}
+export function validateOwnerGrantBinding({packetGrant, ownerRecord}) {}
+```
+
+Owner grant records live only under `.infinity-notes/bookops/rights-grants/`. A staging tool may seed them from a complete, already owner-reviewed source-manifest authorization record only under explicit `--apply`; it never invents or widens a status.
+
+**Step 6: Run GREEN.**
+
+```bash
+pnpm walgit-publish:test
+```
+
+Expected: PASS.
+
+**Step 7: Add the suite to `verify` and CI.**
+
+Modify `package.json` so `pnpm verify` includes `pnpm walgit-publish:test`; add a direct `pnpm walgit-publish:test` step to `.github/workflows/bookops.yml`, whose Node version remains 20 unless the whole repository deliberately upgrades.
+
+**Step 8: Commit.**
+
+```bash
+git add package.json .github/workflows/bookops.yml scripts/walgit-publish
+git commit -m "[walgit-publish] define packet and owner-rights contracts"
+```
+
+### Task 2.3: Build object-safe, token-safe Git transport
+
+**Files:**
+
+- Create: `scripts/walgit-publish/git-client.mjs`
+- Create: `scripts/walgit-publish/git-client.test.mjs`
+
+**Step 1: Write failing tests.**
+
+Use local bare remotes. Cover: SHA absent from `main`; abbreviated or revision-expression SHA; invalid slug; symlink mode `120000`; submodule mode `160000`; executable/unexpected mode; more than 10,000 files; packet over 100 MiB; blob over 25 MiB; LFS pointer; Unicode/case collision; forbidden path; cleanup after failure; stdout/stderr/error objects contain no token; child argv contains no token.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/git-client.test.mjs
+```
+
+Expected: FAIL because `fetchAndMaterializePacket` does not exist.
+
+**Step 3: Implement the transport.**
+
+```js
+export async function fetchAndMaterializePacket({baseUrl, slug, sha, tokenSource, destination}) {}
+```
+
+Use a mode-0600 temporary Git config containing the authorization header, clear the token from the Git child environment, fetch `main` without tags, prove ancestry, inspect `git ls-tree -rlz` before checkout, then materialize only after all limits pass. Never invoke a shell with slug, SHA, URL, or token interpolation.
+
+**Step 4: Run GREEN.**
+
+```bash
+node --test scripts/walgit-publish/git-client.test.mjs
+pnpm walgit-publish:test
+```
+
+Expected: PASS and no secret in captured process data.
+
+**Step 5: Commit.**
+
+```bash
+git add scripts/walgit-publish/git-client.mjs scripts/walgit-publish/git-client.test.mjs
+git commit -m "[walgit-publish] inspect git objects before packet checkout"
+```
+
+### Task 2.4: Bind `source-private` through a protected digest cache
+
+**Files:**
+
+- Create: `scripts/walgit-publish/source-cache.mjs`
+- Create: `scripts/walgit-publish/source-cache.test.mjs`
+
+**Step 1: Write failing tests.**
+
+Cover verified cache hit, missing digest, byte mismatch, manifest path escape, symlink/hard-link alias, extra/missing unit, operator workspace fallback, contributor-mode fallback refusal, cache immutability after job mutation, and no private path in persisted output.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/source-cache.test.mjs
+```
+
+Expected: FAIL because `bindSourcePrivate` does not exist.
+
+**Step 3: Implement exact copy semantics.**
+
+```js
+export function bindSourcePrivate({packetRoot, cacheRoot, operatorWorkspace = null}) {}
+```
+
+Cache layout is `.infinity-notes/source-cache/<corpus_sha256>/`. Verify with `verifySourcePrivateAgainstManifest`, copy regular files into the disposable packet workspace, and never symlink/hard-link back to the cache.
+
+**Step 4: Run GREEN.**
+
+```bash
+node --test scripts/walgit-publish/source-cache.test.mjs
+pnpm walgit-publish:test
+```
+
+Expected: PASS.
+
+**Step 5: Commit.**
+
+```bash
+git add scripts/walgit-publish/source-cache.mjs scripts/walgit-publish/source-cache.test.mjs
+git commit -m "[walgit-publish] bind private source by canonical corpus hash"
+```
+
+### Task 2.5: Stage canonical operator packets before the replay
+
+**Files:**
+
+- Create: `scripts/walgit-publish/stage-packet.mjs`
+- Create: `scripts/walgit-publish/stage-packet.test.mjs`
+- Create: `scripts/walgit-publish/fixtures/onboard-dry-run/` (synthetic only)
+
+**Step 1: Write failing staging tests.**
+
+Cover: deterministic tree; minimum canonical files; exclusion of `source-private`, EPUBs, secrets, recovery data, and local paths; both image manifests copied and byte-identical; only allowlisted publishable assets copied; owner grant mirror matches private registry; source cache seed verifies before write; operator handoff is retained only when apply mode can append a matching `me` staging event after computing the packet digest; staged packet plus rebound source and regenerated quote audit derives the source workspace's milestone.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/stage-packet.test.mjs
+```
+
+Expected: FAIL because `stage-packet.mjs` does not exist.
+
+**Step 3: Implement dry-run-first CLI.**
+
+```text
+node scripts/walgit-publish/stage-packet.mjs \
+  --book examples/<id> --slug <id> --out <directory> --dry-run
+node scripts/walgit-publish/stage-packet.mjs \
+  --book examples/<id> --slug <id> --out <directory> --apply
+```
+
+`--apply` may seed verified owner rights/cache state and write the stage tree; it never pushes. Emit a content inventory and deterministic packet digest.
+
+After the tree and digest are durable, `--apply` appends the `me` staging event. If event append fails, report the stage as incomplete and refuse it at the publish boundary until an idempotent resume records the event.
+
+**Step 4: Run GREEN and round-trip `politics-as-a-vocation`.**
+
+```bash
+node --test scripts/walgit-publish/stage-packet.test.mjs
+node scripts/walgit-publish/stage-packet.mjs \
+  --book /Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation \
+  --slug politics-as-a-vocation \
+  --out /tmp/politics-as-a-vocation-packet \
+  --dry-run
+```
+
+Expected: tests pass; dry-run reports text-only, zero publishable assets, no private bytes, and no write.
+
+**Step 5: Commit.**
+
+```bash
+git add scripts/walgit-publish/stage-packet.mjs scripts/walgit-publish/stage-packet.test.mjs \
+  scripts/walgit-publish/fixtures/onboard-dry-run
+git commit -m "[walgit-publish] stage canonical operator packets"
+```
+
+---
+
+## Phase 3 — canonical gating and live refusal proof
+
+### Task 3.1: Regenerate quote evidence without trusting packet waivers
+
+**Files:**
+
+- Create: `scripts/walgit-publish/quote-audit.mjs`
+- Create: `scripts/walgit-publish/quote-audit.test.mjs`
+
+**Step 1: Write failing tests.**
+
+Cover hostile packet waiver removal, contributor has no owner waiver source, operator workspace may provide only its owner-held waiver array, stale/unknown owner waiver still fails, audit runs with `--release --persist-audit`, failed audit stops before validation, and persisted audit binds the current notes hash.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/quote-audit.test.mjs
+```
+
+Expected: FAIL because the isolated audit runner does not exist.
+
+**Step 3: Implement exact audit order.**
+
+Delete the packet copy, optionally restore a validated waiver-only ledger from the trusted operator workspace, invoke `audit-quote-integrity.mjs --release --persist-audit <packet>`, and read back the persisted result. Do not modify the canonical quote auditor.
+
+**Step 4: Run GREEN.**
+
+```bash
+node --test scripts/walgit-publish/quote-audit.test.mjs
+pnpm walgit-publish:test
+```
+
+Expected: PASS.
+
+**Step 5: Commit.**
+
+```bash
+git add scripts/walgit-publish/quote-audit.mjs scripts/walgit-publish/quote-audit.test.mjs
+git commit -m "[walgit-publish] regenerate quote evidence from owner state"
+```
+
+### Task 3.2: Orchestrate gates, refusals, and release eligibility
+
+**Files:**
+
+- Create: `scripts/walgit-publish/publish-from-walgit.mjs`
+- Create: `scripts/walgit-publish/publish-from-walgit.test.mjs`
+- Create: `scripts/walgit-publish/bookops-events.mjs`
+- Create: `scripts/walgit-publish/bookops-events.test.mjs`
+
+**Step 1: Write failing orchestration tests.**
+
+Cover the exact sequence: fetch/inspect → packet lint → owner authority check → source bind → quote audit → `validate-ledgers --release` → `derive-milestone --release --json` → BookOps handoff/runtime reconciliation → active-blocker assertion → release seam. Assert no later effect runs after a failure.
+
+**Step 2: Add refusal/idempotency tests.**
+
+Cover named gate errors verbatim, content-addressed refusal event, repeated same refusal as no-op, healthy predecessor chain, matching blocker creation without duplicates, token redaction, contributor packet with approved owner fields, and explicit release denial for `onboard-dry-run` even with a forged eligible fixture.
+
+**Step 3: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/publish-from-walgit.test.mjs \
+  scripts/walgit-publish/bookops-events.test.mjs
+```
+
+Expected: FAIL because the orchestrator and event adapter do not exist.
+
+**Step 4: Implement a dependency-injected orchestrator.**
+
+```js
+export async function runPublishJob(input, effects) {
+  // Return one of: refused, awaiting-production-approval,
+  // awaiting-live-verification, live-verified, already-live-verified.
+}
+```
+
+The CLI defaults to non-mutating preflight. `--apply` is required for BookOps event writes; production release has a separate approval gate in Phase 4.
+
+**Step 5: Run GREEN.**
+
+```bash
+pnpm walgit-publish:test
+pnpm test:bookops
+pnpm test:booklib
+```
+
+Expected: PASS.
+
+**Step 6: Commit.**
+
+```bash
+git add scripts/walgit-publish/publish-from-walgit.mjs \
+  scripts/walgit-publish/publish-from-walgit.test.mjs \
+  scripts/walgit-publish/bookops-events.mjs scripts/walgit-publish/bookops-events.test.mjs
+git commit -m "[walgit-publish] orchestrate canonical gates and durable refusals"
+```
+
+### Task 3.3: Prove the live dry-run refusal
+
+**Files:**
+
+- Runtime only: `.infinity-notes/bookops/`
+- Record: Issue page progress toggle and Issue Thread evidence entry
+
+**Step 1: Run preflight without mutation.**
+
+```bash
+node scripts/walgit-publish/publish-from-walgit.mjs \
+  --slug onboard-dry-run \
+  --sha 9911f1bf306cf707020e3f3f9c32fbca3b161d7c \
+  --principal-class contributor \
+  --dry-run
+```
+
+Expected: exit 1, `blocked at gap-accepted`, exact independent-review error, no BookOps event, no release call.
+
+**Step 2: Review output for secret leakage and exact SHA.**
+
+Expected: no bearer value, token path, or private source path appears.
+
+**Step 3: Obtain approval to record the refusal, then run `--apply`.**
+
+Expected: one refusal event and one active named blocker are appended; ReleaseOps/Worker receive zero calls.
+
+**Step 4: Rerun `--apply`.**
+
+Expected: idempotent no-op for the same refusal evidence, not a duplicate/fork.
+
+---
+
+## Phase 4 — provenance-bound release adapter and text replacement proof
+
+### Task 4.1: Require source provenance in the release lock
+
+**Files:**
+
+- Modify: `scripts/book-rewrite/release-wave.mjs`
+- Modify: `scripts/book-rewrite/release-wave.test.mjs`
+- Modify: `scripts/book-rewrite/publish-book.sh`
+- Modify: `scripts/book-rewrite/publish-book.test.mjs`
+- Modify: `packages/worker/src/releases.ts`
+- Modify: `packages/worker/src/releases.test.ts`
+- Modify as required: `packages/worker/src/index.ts`
+- Modify as required: `packages/worker/src/index.test.ts`
+
+**Step 1: Write failing provenance tests.**
+
+Require every new lock to carry exactly one:
+
+```ts
+type ReleaseSourceProvenance =
+  | {kind: "walgit"; slug: string; sha: string; packet_sha256: string}
+  | {kind: "break-glass"; reason: string; event_id: string};
+```
+
+Cover missing provenance, unsafe slug/SHA, plan/lock drift, walgit provenance preserved through closure, explicit break-glass acceptance, and raw `publish-book.sh --apply` refusal without one of these records.
+
+**Step 2: Run RED.**
+
+```bash
+pnpm test:book-rewrite
+pnpm --filter @infinity-notes/worker test
+```
+
+Expected: FAIL on the new tests.
+
+**Step 3: Extend the immutable plan and Worker lock contract.**
+
+The provenance object is part of `planSha256`, lock assertions, activation, and closure. It contains no token or local path.
+
+**Step 4: Implement break-glass as an evidenced exception.**
+
+`release-wave.mjs` accepts break-glass only with a nonblank reason plus a pre-existing BookOps event ID. `publish-book.sh --apply` refuses without a provenance-bound release plan or explicit break-glass evidence.
+
+**Step 5: Run GREEN.**
+
+```bash
+pnpm test:book-rewrite
+pnpm --filter @infinity-notes/worker test
+pnpm verify
+```
+
+Expected: PASS.
+
+**Step 6: Commit.**
+
+```bash
+git add scripts/book-rewrite/release-wave.mjs scripts/book-rewrite/release-wave.test.mjs \
+  scripts/book-rewrite/publish-book.sh scripts/book-rewrite/publish-book.test.mjs \
+  packages/worker/src/releases.ts packages/worker/src/releases.test.ts \
+  packages/worker/src/index.ts packages/worker/src/index.test.ts
+git commit -m "[worker] bind releases to walgit or break-glass provenance"
+```
+
+### Task 4.2: Build a resumable release state machine
+
+**Files:**
+
+- Create: `scripts/walgit-publish/release-adapter.mjs`
+- Create: `scripts/walgit-publish/release-adapter.test.mjs`
+- Create: `scripts/walgit-publish/live-verify.mjs`
+- Create: `scripts/walgit-publish/live-verify.test.mjs`
+
+**Step 1: Write failing state-machine tests.**
+
+States: `preflighted`, `awaiting-production-approval`, `locked`, `uploaded`, `target-verified`, `activated`, `awaiting-pages`, `awaiting-live-verification`, `live-verified`, `release-incident`. Cover crash/restart after every state, exact resume, lock held by another release, same slug+SHA already live, changed SHA, upload chunk retry without duplicate inventory, Pages failure, live failure retaining the lock, and final event append failure recovery.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/release-adapter.test.mjs \
+  scripts/walgit-publish/live-verify.test.mjs
+```
+
+Expected: FAIL because the state machine does not exist.
+
+**Step 3: Implement a private durable journal.**
+
+Journal path: `.infinity-notes/bookops/walgit-releases/<release-id>/journal.json`. Every transition is atomic, content-addressed, and bound to slug, walgit SHA, packet digest, release ID, release type, frontend commit, plan hash, and remote lock identity.
+
+**Step 4: Implement the exact release phases.**
+
+1. Reconfirm eligibility, handoff authority, blockers, curation, clean frontend commit, and release type.
+2. Stop at `awaiting-production-approval` before `release-wave plan` acquires the lock.
+3. After exact approval, call plan, upload bounded chunks with Node `fetch`, verify, and activate.
+4. Build/deploy the exact frontend commit.
+5. Run API/catalog/reading/search/chat checks; record browser/mobile evidence as a required owner-supplied live-evidence file.
+6. Close the lock only after the evidence file and automated checks pass.
+7. Append walgit SHA, packet digest, release ID, plan hash, Pages deployment, live evidence hash, and closure disposition to BookOps.
+
+**Step 5: Run GREEN.**
+
+```bash
+pnpm walgit-publish:test
+pnpm test:book-rewrite
+pnpm --filter @infinity-notes/worker test
+```
+
+Expected: PASS.
+
+**Step 6: Commit.**
+
+```bash
+git add scripts/walgit-publish/release-adapter.mjs scripts/walgit-publish/release-adapter.test.mjs \
+  scripts/walgit-publish/live-verify.mjs scripts/walgit-publish/live-verify.test.mjs
+git commit -m "[walgit-publish] resume releases from durable protocol state"
+```
+
+### Task 4.3: Stage and verify the text replacement packet
+
+**Files:**
+
+- Runtime only: `.infinity-notes/source-cache/`
+- Runtime only: `.infinity-notes/bookops/rights-grants/`
+- Runtime only: `.infinity-notes/bookops/` staging event
+- External: `books/politics-as-a-vocation.git`
+
+**Step 1: Run same-day stop-condition checks.**
+
+```bash
+node scripts/booklib/derive-milestone.mjs --release \
+  /Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation --json
+pnpm --filter @infinity-notes/frontend exec vitest run src/data/book-enrichment.test.ts
+```
+
+Expected: `release-eligible`, no blocker, catalog curation tests pass. Separately verify the live catalog contains the ID and both image manifests are byte-identical with zero files.
+
+**Step 2: Stage locally in dry-run and review the inventory.**
+
+Expected: no private bytes, text-only, correct owner events/rights, deterministic digest.
+
+**Step 3: Apply local staging and cache/rights seeding.**
+
+Expected: exact private records and staging event written; no network push yet.
+
+**Step 4: Obtain explicit approval, push as `me`, and record the full SHA.**
+
+Use the token-safe Git client. Expected: `refs/heads/main` points to the recorded full SHA; a fresh clone produces the same packet digest.
+
+**Step 5: Run publish-job preflight.**
+
+Expected: `awaiting-production-approval`, `release_type=replacement`, exact release inventory parity with `/Users/pureicis/dev/infinity-notes/examples/politics-as-a-vocation`, no production lock yet.
+
+### Task 4.4: Execute the text replacement proof
+
+**Files:**
+
+- Runtime only: release journal and BookOps events
+- Record: Issue Thread production handoff/evidence entries
+
+**Step 1: Review the exact persisted preflight dossier.**
+
+The owner reviews release ID, replacement type, walgit SHA, packet digest, frontend commit, catalog parity, prior pointer/rollback owner, and planned live checks.
+
+**Step 2: Obtain explicit production approval.**
+
+No generic “go” is accepted; approval names the exact release ID and plan input hash.
+
+**Step 3: Resume the job through lock, upload, target verify, and activation.**
+
+Expected: every transition is journaled; any ambiguous failure becomes `release-incident` and retains the lock.
+
+**Step 4: Deploy Pages and complete automated plus browser/mobile verification.**
+
+Expected: exact replacement content remains live, catalog cardinality remains unchanged, homepage/search/reading/chat pass, and the evidence file is hashed.
+
+**Step 5: Resume closure.**
+
+Expected: Worker lock closes `live-verified`; BookOps records walgit SHA and closure evidence; repeating the same slug+SHA returns `already-live-verified` and creates no second release.
+
+---
+
+## Phase 5 — edge containment
+
+### Task 5.1: Implement and test the exact nginx ACL
+
+**Files in `/Users/pureicis/dev/walgit`:**
+
+- Create: `/Users/pureicis/dev/walgit/deploy/railway-edge/nginx.conf.template`
+- Create: `/Users/pureicis/dev/walgit/deploy/railway-edge/docker-entrypoint.sh`
+- Create: `/Users/pureicis/dev/walgit/deploy/railway-edge/Dockerfile`
+- Create: `/Users/pureicis/dev/walgit/deploy/railway-edge/live-smoke.sh`
+- Create: `/Users/pureicis/dev/walgit/tests/railway_edge.py`
+- Modify: `/Users/pureicis/dev/walgit/walgit.railway.toml`
+
+**Step 1: Write failing container tests.**
+
+Cover anonymous 401; `me` all routes; contributor own-repo upload-pack/receive-pack only; contributor other repo 403; own-repo policy/settings/API/repo DELETE 403; unknown path/method 403; token present only in runtime-rendered config; upstream walgit still independently rejects a token missing from its config.
+
+**Step 2: Run RED.**
+
+```bash
+python3 -m pytest tests/railway_edge.py
+```
+
+Expected: FAIL because edge files do not exist.
+
+**Step 3: Implement fail-closed runtime rendering.**
+
+The committed template contains environment placeholders, never token values. Entrypoint validates required variables, renders to a mode-0600 runtime file, runs `nginx -t`, and only then starts nginx. ACL keys on exact principal, method, URI, and `service` query value; broad repository regexes are forbidden.
+
+**Step 4: Run GREEN in Docker.**
+
+```bash
+python3 -m pytest tests/railway_edge.py
+docker build -t walgit-edge:test deploy/railway-edge
+```
+
+Expected: tests pass and image builds.
+
+**Step 5: Commit on the walgit fork branch.**
+
+Use the walgit repo's commit convention; push only after reviewing `git diff --check` and staged file names.
+
+### Task 5.2: Rehearse, deploy, and prove live containment
+
+**Files:**
+
+- External: Railway walgit and edge services
+- Runtime evidence: Issue Thread and private operator logs
+
+**Step 1: Create a throwaway `contain-test` token in both configurations.**
+
+Contributor token is `write=true, admin=false`; only `me` is admin. Token values remain Railway secrets.
+
+**Step 2: Deploy to a non-production Railway environment and run `live-smoke.sh`.**
+
+Expected: health, owner clone, own-slug contributor push, cross-slug denial, admin denial, and token-redaction checks pass.
+
+**Step 3: Review rollback and public-domain cutover.**
+
+Rollback restores the former public service domain and removes the edge domain. Record current domains before mutation.
+
+**Step 4: Obtain explicit production approval and deploy.**
+
+Remove walgit's direct public domain; make the edge the only public ingress; update `public_url` and operator docs.
+
+**Step 5: Run the hostile live matrix.**
+
+Expected: own push succeeds; other slug, repo create/delete, policy PUT/DELETE/dry-run, settings, API mutation all return edge 403; `me` retains access; the former direct public host is unavailable.
+
+**Step 6: Revoke `contain-test`, redeploy, and prove the old token returns 401.**
+
+Phase 6 cannot start until this completes.
+
+---
+
+## Phase 6 — first real contributor
+
+### Task 6.1: Write the token minting and rotation runbook
+
+**Files:**
+
+- Create: `.ai/knowledges/walgit_token_minting_runbook.md`
+- Modify: `.ai/knowledges/walgit_contributor_onboarding.md`
+- Modify: `scripts/book-skill-contract.test.mjs`
+
+**Step 1: Document preconditions and exact two-layer configuration.**
+
+Include: owner-approved principal/slug, 32-byte token generation, Railway secret, walgit `write=true/admin=false`, exact edge ACL entry, redeploy order, own-path smoke test, policy install, out-of-band delivery, rotation, revocation, and rollback.
+
+**Step 2: Document policy installation.**
+
+As `me`: validate/dry-run the exact policy, then `PUT /books/<slug>/api/policy`; contributor never receives policy authority. Use bare principal names in bypass lists.
+
+**Step 3: Add a documentation contract test.**
+
+Modify `scripts/book-skill-contract.test.mjs` or add a focused walgit documentation test so the runbook cannot omit `admin=false`, edge ACL, revocation, or no-secret logging.
+
+**Step 4: Run tests.**
+
+```bash
+pnpm test:book-skill
+pnpm walgit-publish:test
+```
+
+Expected: PASS.
+
+**Step 5: Commit.**
+
+```bash
+git add .ai/knowledges/walgit_token_minting_runbook.md \
+  .ai/knowledges/walgit_contributor_onboarding.md scripts/book-skill-contract.test.mjs
+git commit -m "[docs:onboarding] document scoped walgit token operations"
+```
+
+### Task 6.2: Mint one contributor and prove the refusal lane
+
+**Files:**
+
+- External: Railway secret/config and exact edge ACL entry
+- Runtime only: contributor packet repo and BookOps refusal evidence
+
+**Step 1: Obtain owner input.**
+
+Required: real contributor identity, canonical slug, consent, and approved out-of-band delivery channel. Absence blocks this task; do not invent a person.
+
+**Step 2: Mint and deploy through the runbook.**
+
+Expected: own-path push/clone succeeds and all hostile-path checks remain denied.
+
+**Step 3: Install the main-branch ref policy as `me`.**
+
+Expected: exact policy GET matches the reviewed JSON; contributor can update `main` but cannot mutate policy or other repos.
+
+**Step 4: Deliver only token plus URL.**
+
+Never deliver `me`, Railway, Worker, Wrangler, R2, Pages, or release credentials.
+
+**Step 5: Run their first packet through `publish-from-walgit`.**
+
+Expected v1 outcome: a durable named refusal at the first unmet gate or `owner-evidence-missing`; zero release-side calls. A contributor packet that self-asserts approval is refused as untrusted authority.
+
+---
+
+## Phase 7 — catalog staging, asset proof, and cutover
+
+### Task 7.1: Generate the canonical migration inventory
+
+**Files:**
+
+- Create: `scripts/walgit-publish/migration-inventory.mjs`
+- Create: `scripts/walgit-publish/migration-inventory.test.mjs`
+- Runtime output: `.infinity-notes/bookops/walgit-migration/inventory.json`
+
+**Step 1: Write failing classification tests.**
+
+Classes: `canonical-ready`, `packet-ready-source-missing`, `workspace-incomplete`, `live-only`, `already-staged`. Require exact evidence paths, live catalog membership, packet digest where possible, corpus digest where possible, and no silent default class.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/migration-inventory.test.mjs
+```
+
+Expected: FAIL because the inventory tool does not exist.
+
+**Step 3: Implement read-only generation.**
+
+Input is the fresh live `/api/books` ID set plus committed `published-catalog.json` and local workspaces. Refuse if the two catalog ID sets differ. Support `--show-unresolved` as a read-only view over the last applied private inventory.
+
+**Step 4: Run GREEN and generate the real inventory.**
+
+```bash
+node --test scripts/walgit-publish/migration-inventory.test.mjs
+node scripts/walgit-publish/migration-inventory.mjs --refresh --dry-run
+```
+
+Expected: tests pass; every live ID appears exactly once; output reports exact class counts and does not write in dry-run.
+
+**Step 5: Apply the private inventory after review.**
+
+Expected: atomic private JSON write; rerun produces byte-identical output if inputs are unchanged.
+
+**Step 6: Commit code.**
+
+```bash
+git add scripts/walgit-publish/migration-inventory.mjs \
+  scripts/walgit-publish/migration-inventory.test.mjs
+git commit -m "[walgit-publish] inventory catalog migration inputs"
+```
+
+### Task 7.2: Stage canonical-ready books in restartable waves
+
+**Files:**
+
+- Create: `scripts/walgit-publish/bulk-stage.mjs`
+- Create: `scripts/walgit-publish/bulk-stage.test.mjs`
+- Runtime journal: `.infinity-notes/bookops/walgit-migration/journal.jsonl`
+
+**Step 1: Write failing bulk-run tests.**
+
+Cover dry-run default, explicit `--apply`, batch size <= 10, resume after crash, existing identical SHA no-op, changed workspace creates new SHA, failed push stops the wave, journal append before advancing, no unresolved class staged, repo count reconciliation, and cache/storage budget abort thresholds.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/bulk-stage.test.mjs
+```
+
+Expected: FAIL because the bulk tool does not exist.
+
+**Step 3: Implement bounded waves using `stage-packet.mjs` and the safe Git client.**
+
+Default is `--dry-run`; `--apply --wave <n>` is required. Each success appends slug, source workspace, packet digest, corpus digest, walgit SHA, timestamp, and repo verification result.
+
+**Step 4: Run GREEN.**
+
+```bash
+pnpm walgit-publish:test
+```
+
+Expected: PASS.
+
+**Step 5: Run and review the first dry-run wave.**
+
+Expected: exact ten-or-fewer proposal list, estimated bytes, no network write.
+
+**Step 6: Obtain approval per wave, apply, and reconcile.**
+
+Stop on cache/budget threshold, first unexplained mismatch, or first failed verification. Never continue with a “skipped” success.
+
+**Step 7: Commit code.**
+
+```bash
+git add scripts/walgit-publish/bulk-stage.mjs scripts/walgit-publish/bulk-stage.test.mjs
+git commit -m "[walgit-publish] stage catalog packets in restartable waves"
+```
+
+### Task 7.3: Resolve every non-stageable catalog source disposition
+
+**Files:**
+
+- Runtime only: migration inventory/journal
+- Record: Issue page progress toggles and decisions
+
+**Step 1: Print the exact unresolved inventory.**
+
+```bash
+node scripts/walgit-publish/migration-inventory.mjs --show-unresolved
+```
+
+Expected: every `packet-ready-source-missing`, `workspace-incomplete`, or `live-only` ID is listed with its missing evidence paths and no default recovery claim.
+
+**Step 2: Resolve one ID at a time through owner evidence.**
+
+For each ID, the owner supplies a canonical private workspace/source recovery location or records a new scope decision. Public R2 output is not sufficient evidence for authoring provenance.
+
+**Step 3: Revalidate recovered bytes before staging.**
+
+Run the current source, ledger, render, packet, and staging dry-run contracts for the recovered workspace. Expected: all gates pass at the truthful current milestone; no tool promotes or fabricates missing evidence.
+
+**Step 4: Refresh and review the inventory after every recovery batch.**
+
+```bash
+node scripts/walgit-publish/migration-inventory.mjs --refresh --dry-run
+```
+
+Expected: only reviewed recovered IDs change class. Apply the refreshed private inventory after owner review.
+
+**Step 5: Prove the cutover condition.**
+
+```bash
+node scripts/walgit-publish/migration-inventory.mjs --show-unresolved
+```
+
+Expected completion: zero output IDs and exit 0. If any remain, this issue may continue staging and publishing through the walgit lane, but Task 7.5 remains blocked and the manual path is not retired.
+
+### Task 7.4: Prove one asset-bearing replacement through the same lane
+
+**Files:**
+
+- Candidate workspace selected from the refreshed migration inventory
+- Runtime only: staging/release evidence
+
+**Step 1: Select the smallest canonical-ready asset-bearing live book.**
+
+Current evidence shows no asset-bearing book is release-eligible. `how-to-solve-it` is a bounded starting candidate (17 source units, one publishable asset, currently `rendered`), but it must be rechecked and may require a separate authoring/audit review.
+
+**Step 2: Complete its existing authoring/audit gates using the author and audit skills.**
+
+No gate is waived for this proof. Expected: fresh `release-eligible`, current human decoder/Welcome evidence, approved rights, and byte-identical root/build image manifests.
+
+**Step 3: Stage, push, preflight, approve, and execute an explicit replacement release through the Phase 4 adapter.**
+
+Expected: exact asset bytes/MIME/manifest provenance in the packet and live layer; Pages and visual/mobile checks pass; closure records the walgit SHA.
+
+### Task 7.5: Retire direct publication only after every cutover gate passes
+
+**Files:**
+
+- Modify: `packages/infinity-notes-skills/skills/publish-infinity-notes-book/SKILL.md`
+- Modify: `packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md`
+- Generated by script: `packages/infinity-notes-skills/cards/infinity-notes/skills/publish-infinity-notes-book/`
+- Generated by script: `.agents/skills/publish-infinity-notes-book/`
+- Modify tests: `scripts/book-skill-contract.test.mjs`
+
+Preconditions:
+
+- Text replacement proof is live-verified.
+- Asset-bearing replacement proof is live-verified.
+- Edge containment and first-contributor refusal are evidenced.
+- Migration inventory has zero unresolved IDs and every catalog ID has a recorded walgit SHA/source disposition.
+- Release provenance enforcement is deployed and verified.
+
+**Step 1: Write failing skill/runbook contract tests.**
+
+Require walgit as the only sanctioned source lane, explicit break-glass evidence, provenance-bound release locks, and no direct `examples/` publication instructions.
+
+**Step 2: Run RED.**
+
+```bash
+pnpm test:book-skill
+```
+
+Expected: FAIL on the new contract.
+
+**Step 3: Edit the canonical skill source only.**
+
+Do not hand-edit `.agents`, `.codex`, card copies, or vendor copies.
+
+**Step 4: Regenerate owned projections.**
+
+```bash
+pnpm --dir packages/infinity-notes-skills run sync:cards
+pnpm --dir packages/infinity-notes-skills run sync:projections
+pnpm --dir packages/infinity-notes-skills run sync:projections -- --check
+```
+
+Expected: card and `.agents` projections exactly match the canonical source. `.codex` remains drwn-owned.
+
+**Step 5: Run GREEN and full verification.**
+
+```bash
+pnpm test:book-skill
+pnpm verify
+```
+
+Expected: PASS.
+
+**Step 6: Commit.**
+
+```bash
+git add packages/infinity-notes-skills/skills/publish-infinity-notes-book \
+  packages/infinity-notes-skills/cards/infinity-notes/skills/publish-infinity-notes-book \
+  .agents/skills/publish-infinity-notes-book scripts/book-skill-contract.test.mjs
+git commit -m "[skills] make walgit the sanctioned publication lane"
+```
+
+---
+
+## Phase 8 — final verification, review, and completion evidence
+
+### Task 8.1: Run the complete evidence gate
+
+**Files:**
+
+- Create: `.ai/tasks/cl0347_walgit_contributor_ingest_completion.md`
+- Update: Issue Tracker property, Issue Status table, and Issue Thread in one v0.4 transaction
+
+**Step 1: Run all local gates from a clean worktree.**
+
+```bash
+pnpm walgit-publish:test
+pnpm test:bookops
+pnpm test:booklib
+pnpm test:book-rewrite
+pnpm test:release-ops
+pnpm --filter @infinity-notes/worker test
+pnpm test:book-skill
+pnpm verify
+git diff --check
+git status --short --branch
+```
+
+Expected: every command exits 0; no unexpected generated or private files are tracked.
+
+**Step 2: Re-run live, containment, and migration reconciliations.**
+
+Expected: dry-run refusal remains idempotent; text and asset releases are live-verified; old contributor test tokens are revoked; direct walgit bypass is unavailable; catalog/source inventory has zero unresolved IDs; every staged repo SHA resolves.
+
+**Step 3: Write the completion artifact.**
+
+Include exact commands, outputs/counts, CI runs, release IDs, walgit SHAs, packet digests, Worker closure evidence, Pages deployments, live verification hashes, containment results, catalog reconciliation, residual risks, rollback state, and the immutable-chain follow-up issue.
+
+**Step 4: Submit GATE 3 review.**
+
+The PR description includes the mandatory `Testing & CI evidence` section. The issue transaction uses real Owner → Reviewer Notion mentions. Do not merge or claim completion before G3 passes.
+
+---
+
+## Testing strategy (TDD contract)
+
+### Behaviors and invariants
+
+- Packet bytes are inspected before checkout and bounded before materialization.
+- Tokens never appear in argv, logs, committed config, packets, events, fixtures, or snapshots.
+- Contributor packets cannot assert owner grants, human approvals, decoder acceptance, or handoff authority.
+- Owner release authority is reconstructed from private grant state plus healthy BookOps observations, acceptance events, handoff, and active-blocker projection.
+- The quote audit always regenerates from current notes and only owner-held waivers.
+- `derive-milestone.mjs` remains the only milestone oracle; the job adds orchestration, not competing gate logic.
+- `onboard-dry-run` can never cross the release seam.
+- A refusal is durable and idempotent; a repeated same slug/SHA/evidence does not fork the event chain.
+- Every release lock carries exact walgit provenance or explicit evidenced break-glass provenance.
+- Release execution is resumable after every remote transition and retains the lock on ambiguity.
+- Edge authorization is exact principal + method + URI + service, deny-by-default.
+- Bulk staging is dry-run-first, bounded, journaled, resumable, and incapable of silent skips.
+- Manual-path retirement is impossible while any catalog ID is unresolved or either production proof is incomplete.
+
+### Layer ownership
+
+- **Unit:** `pnpm walgit-publish:test` for packet, Git, cache, staging, audit, orchestration, release state, migration; BookOps Vitest for blockers/handoff; Worker Vitest for release provenance.
+- **Integration:** local bare Git remotes with real `git`; real booklib subprocesses over synthetic packet fixtures; nginx Docker tests with a fake/private upstream.
+- **Live smoke:** authenticated clone of `onboard-dry-run`, Railway health/readiness, exact edge ACL matrix, policy install/GET, token revocation.
+- **Production E2E:** text replacement, asset replacement, Pages deploy, API/catalog/search/reading/chat/browser/mobile verification, closure and idempotent rerun.
+
+### TDD sequence (ordered RED → GREEN increments)
+
+1. Blocker projection and observation-bound resolution.
+2. Runtime-authoritative handoff reconciliation.
+3. Shared corpus fingerprint.
+4. Packet/rights/authority contract.
+5. Object-safe Git transport.
+6. Source cache.
+7. Operator staging.
+8. Owner-only quote audit.
+9. Gate/refusal orchestration.
+10. Live dry-run refusal.
+11. Release provenance lock.
+12. Resumable release adapter.
+13. Text replacement proof.
+14. Edge ACL and containment.
+15. Contributor refusal.
+16. Migration inventory and bulk staging.
+17. Asset replacement proof.
+18. Skill/runbook cutover guard.
+
+Every code task follows: one behavior test → confirm meaningful failure → minimal implementation → focused green → broader affected tier → commit. Do not batch several RED behaviors behind an untested implementation.
+
+### Case catalog
+
+- Git: invalid slug/SHA, SHA not on main, symlink, submodule, unsafe mode, collision, LFS, file/blob/total limits, cleanup, secret redaction.
+- Packet: minimum contributor, operator release, forbidden classes, identity mismatch, missing/extra fields, image-manifest mismatch, assets by principal class.
+- Authority: forged handoff/event IDs, active/resolved blocker, approved contributor review, missing owner grant, stale grant, pending contributor evidence.
+- Source: cache hit/miss, mismatch, path escape, symlink/hard link, extra/missing file, operator fallback, immutable cache.
+- Quote: hostile waiver, owner waiver, stale waiver, warning/failure, current notes binding.
+- Orchestration: failure at every boundary, exact first blocker, no downstream effect, refusal idempotency, denylisted slug, release seam.
+- Release: addition/replacement, provenance drift, lock contention, crash/resume at each state, upload retry, Pages/live failure, closure retry, already-live no-op, break-glass.
+- Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, direct-host bypass, token drift/revocation.
+- Migration: every classification, catalog drift, dry-run, wave cap, crash/resume, identical/change SHA, budget abort, zero-unresolved cutover.
+
+### Harness, fixtures, and test data
+
+- Synthetic dry-run packet is the only checked-in book packet fixture.
+- Tests generate mutations in temporary directories and use local bare Git repositories; no test reads a real token.
+- BookOps tests use isolated temporary runtime roots and real event-chain writes.
+- Live tests are opt-in through `WALGIT_LIVE=1` and require operator credentials outside CI.
+- Production tests never run from CI; exact outputs are recorded in private runtime evidence and the issue/completion artifacts without secrets.
+
+### Commands and environment
+
+```bash
+pnpm walgit-publish:test
+pnpm test:bookops
+pnpm test:booklib
+pnpm test:book-rewrite
+pnpm test:release-ops
+pnpm --filter @infinity-notes/worker test
+pnpm test:book-skill
+pnpm verify
+```
+
+CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on Node 26-only behavior unless the entire repository and CI are deliberately upgraded in a separately reviewed toolchain change. Git must be >= 2.46. Nginx validation runs through Docker because host nginx is not required.
+
+### Required CI and definition of green
+
+- `pnpm walgit-publish:test` runs directly in `.github/workflows/bookops.yml` and through `pnpm verify`.
+- Existing BookOps, release-ops, Worker, frontend, build, release-file, skill, ledger, and booklib gates remain blocking.
+- Green means zero test failures, zero tolerated expected-error output, clean `git diff --check`, and no generated projection drift.
+- Live and production gates are separately evidenced and cannot be inferred from CI.
+
+### Non-goals, manual checks, and residual risk
+
+- **Non-goals:** Worker reads from walgit; contributor self-publication; contributor approval promotion in v1; feed/accounts/mobile; GitHub note PRs; six-record release-chain wiring; `the-prince` repair; new rights scopes.
+- **Manual checks:** Notion workflow transitions, replay approval, Railway domain cutover, contributor identity/consent, decoder/Welcome reviews, Pages/browser/mobile verification, missing-source dispositions.
+- **Residual risk:** Edge and walgit duplicate token configuration but fail closed; upstream walgit is young; packet cloning still consumes bounded network/storage; release-wave closure remains one mutable lock record until the follow-up immutable-chain issue; complete catalog cutover depends on recovering truthful private inputs for currently incomplete/live-only entries.
+
+---
+
+## Execution handoff
+
+This synchronized architecture and plan are ready for amended GATE 1 and GATE 2 review, not implementation. After the issue identity, amended G1, and G2 pass are recorded and both artifacts are committed, choose one execution mode:
+
+1. **Subagent-driven in the dedicated worktree:** one fresh implementation agent per code task, review and verification between tasks.
+2. **Separate execution session:** open the dedicated worktree with `executing-plans`, execute in reviewed batches, and stop at every production approval checkpoint.
+
+No mode may bypass Gate 0 or convert an unresolved production/source decision into an assumption.

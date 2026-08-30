@@ -4,7 +4,7 @@ How a person (or their agent) adds a book without Cloudflare, R2, Railway, or Pa
 
 The live site and Worker stay the operator's. You push a packet to walgit. The operator publishes.
 
-Details of the packet contract live in `.ai/analyses/cl0022_contributor_book_onboarding_target_architecture.md`.
+Details of the packet contract live in `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`.
 
 ## What you get
 

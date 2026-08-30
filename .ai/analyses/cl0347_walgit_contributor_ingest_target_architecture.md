@@ -1,12 +1,13 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Decided target (not implemented)
-**Date:** 2026-08-29
+**Status:** Amended target submitted for GATE 1 review (not implemented)
+**Date:** 2026-08-29; execution-readiness amendments 2026-08-30
+**Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
 **Audience:** Operator, stewards, independent reviewers
 **Does not implement:** no product code, no publish job, no walgit policy, no Worker changes
 
-This is the decided target. It does not invent a second ingest path, a GitHub markdown PR flow, or a Worker that reads walgit objects.
+This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. They do not invent a second ingest path, a GitHub markdown PR flow, or a Worker that reads walgit objects.
 
 ---
 
@@ -16,7 +17,7 @@ This is the decided target. It does not invent a second ingest path, a GitHub ma
 
 Give a human contributor (or an authoring agent acting for them) a write path that can land a book packet without ever receiving Worker, Wrangler, R2, Railway, or operator publish credentials.
 
-The write path is walgit: real git over HTTPS at https://walgit-production.up.railway.app, one repo per book at books/<slug>.git. The packet is rendered notes plus editorial ledgers plus rights grants. Going live remains an owner-only job: clone the packet, run existing BookOps gates, then run the existing ReleaseOps / Worker immutable release protocol into R2 prefix infinity-notes/.
+The write path is walgit behind a public containment edge: real git over HTTPS at `https://<public-edge-host>`, one repo per book at `books/<slug>.git`. The packet is rendered notes plus editorial ledgers plus a mirror of grant identifiers; packet JSON never authenticates an owner decision by itself. Going live remains an owner-only, resumable job: inspect the Git tree before checkout, bind private source and owner-held authority, run the existing BookOps gates, then drive the proven release-wave / Worker protocol into R2 prefix `infinity-notes/` with walgit provenance in the release lock.
 
 Home bookshelf and feed already work. They stay out of this design.
 
@@ -41,7 +42,7 @@ Infinity Notes is one shared reading platform. A book is content, not an applica
 
 | Surface | What it is today |
 | --- | --- |
-| Site | Vite React on Cloudflare Pages, https://ohmybeliefs.com |
+| Site | Vite React on Cloudflare Pages, <https://ohmybeliefs.com> |
 | API | Hono Worker infinity-notes-api, R2-backed |
 | Object store | R2 bucket carto-captures |
 | Live books prefix | infinity-notes/books (packages/worker/wrangler.toml R2_PREFIX) |
@@ -113,7 +114,7 @@ walgit is tobi/walgit on Railway.
 
 | Fact | Value |
 | --- | --- |
-| HTTPS origin | https://walgit-production.up.railway.app |
+| HTTPS origin | <https://walgit-production.up.railway.app> |
 | Object SoT | R2 carto-captures prefix walgit/ (git WAL / packs), not infinity-notes/ |
 | Auth | Bearer token; anonymous_read=false |
 | Create | auto_create_on_push=true; first push of a new path creates the repo |
@@ -133,7 +134,7 @@ walgit is the contributor WRITE path for packets. It is not a replacement for Wo
 Per-book repo (first push creates it):
 
 ```text
-https://walgit-production.up.railway.app/books/<slug>.git
+https://<public-edge-host>/books/<slug>.git
 ```
 
 `<slug>` is BookMeta.id is the Worker :bookId. Same token of identity end to end.
@@ -160,8 +161,8 @@ flowchart LR
   subgraph ownerPath [Owner only]
     J[Owner publish job]
     B[BookOps gates]
-    R[ReleaseOps]
-    W2[Worker immutable protocol]
+    R[Resumable release-wave adapter]
+    W2[Protected Worker release routes]
     J --> B --> R --> W2
   end
 
@@ -183,11 +184,11 @@ GitHub PRs remain platform code only. A markdown book does not enter this GitHub
 | --- | --- | --- | --- | --- |
 | Steward (owner operators) | yes (usually via me) | yes | yes | yes |
 | Independent reviewer | no (review evidence is local / BookOps) | observe / sign review objects | no | decoder / distinctness only, never publish |
-| Contributor | yes, only books/<their-slug>.git once policy.json exists | no | no | no |
+| Contributor | yes, only books/<their-slug>.git after edge + policy pass | no | no | no |
 | Authoring agent | yes, using the contributor token; cannot publish | no | no | no — must not self-sign Welcome or decoder |
 | Reader | out of scope | out of scope | no | no |
 
-Until policy.json ships, write tokens are host-wide. Treat that as an incident-class limitation: mint the fewest tokens, never share me, and do not run an open contributor program on the host-wide default. See section 8.
+Until the exact edge ACL passes its live hostile-path matrix and walgit's direct public domain is removed, write tokens are host-wide. Treat that as an incident-class limitation: mint no outsider token, never share `me`, and do not run an open contributor program. Ref policy is defense-in-depth; it is not the principal-to-repository boundary. See section 8.
 
 ---
 
@@ -222,14 +223,17 @@ books/<slug>.git  (branch: main)
 │   │   └── *.json
 │   ├── chapters.json             # required at publish if manifest has chapter_index
 │   ├── concept-inventory.json    # required at publish (--release)
-│   ├── quote-review.json         # required at publish; owner-produced
-│   └── validation-report.json    # decoder_acceptance; human-signed at publish
+│   ├── image-manifest.json       # canonical publisher manifest; operator release packet
+│   ├── quote-review.json         # never trusted from packet; regenerated by owner job
+│   ├── validation-report.json    # operator-only at release; contributor must omit/pending
+│   └── handoff.json              # operator-only; reconciled to BookOps events
 ├── rights/
-│   └── grants.json               # packet-level grant ids bound to the four scopes
-└── image-manifest.json           # book root; omit on text-only packets
+│   └── grants.json               # mirror of grant ids; owner registry is authoritative
+├── image-manifest.json           # booklib manifest; byte-identical to book-build copy for release
+└── assets/                       # operator release packets only; allowlisted publishable bytes
 ```
 
-`assets/` is not in the first-wave packet. Fat binaries and EPUBs are forbidden. A later text+image packet may add allowlisted images (PNG / JPEG / GIF / WebP / AVIF) only when `image-manifest.json` marks them `publishable: true` and the matching visual rights grant is approved. Until then, first end-to-end is text-only.
+Contributor packets are assetless in v1. Operator-staged release packets may carry allowlisted PNG/JPEG/GIF/WebP/AVIF assets only when both image manifests are byte-identical, the existing asset gates pass, and the private owner-rights registry matches the packet grant mirror. Fat binaries and EPUBs remain forbidden. The first production proof is text-only; a second asset-bearing replacement is required before direct publication can retire.
 
 ### 4.2 Forbidden in walgit (reject before clone-to-publish)
 
@@ -378,7 +382,7 @@ Needed so stageSectionsAuthored / stageRendered / decoder binding can run withou
 
 #### rights/grants.json (new packet file; binds to existing scope names)
 
-There is no grants schema in-repo today. The scope names are already frozen on source-manifest.json candidates[].authorization_scopes and on visual-inventory.json authorization_scope. The packet file only adds a grant id the steward records when the human grant happens.
+The implementation adds a closed grants schema. The scope names are already frozen on source-manifest.json candidates[].authorization_scopes and on visual-inventory.json authorization_scope. The packet file only mirrors a grant id and disposition; the matching private owner record under `.infinity-notes/bookops/rights-grants/` is the authority.
 
 ```json
 {
@@ -400,7 +404,7 @@ There is no grants schema in-repo today. The scope names are already frozen on s
 
 Closed fields. scope enum = the four names in section 7. status is pending, approved, or denied. grant_id is opaque, steward-issued, unique per (book_id, scope, source_candidate_id). No legal-document blobs, no secrets, no emails.
 
-At publish, for each grant with status approved, source-manifest.json candidates[id].authorization_scopes[scope].status must also be approved. BookOps does not treat the JSON status as the grant; the steward's out-of-band evidence is the grant. The files are the binding.
+At publish, every approved packet grant must match the private owner record and the same approved scope on `source-manifest.json`. A contributor-supplied approval without that private record is `owner-evidence-missing`, not a grant. Operator staging may seed the private record only from an already complete, owner-reviewed authorization record and only under explicit apply mode; it never invents or widens authority.
 
 ### 4.4 Minimal viable packet (accept on walgit main)
 
@@ -411,7 +415,7 @@ Enough to clone and fail loudly at the first BookOps milestone, not enough to go
 3. book-build/source-manifest.json schema v2 finalized with at least one candidates[] and at least one files[]
 4. book-build/source-unit-map.json reconciling those files
 5. book-build/coverage-ledger.json covering those units (reviews may be pending / not yet independently_reviewed)
-6. rights/grants.json with private_processing = approved for that candidate
+6. rights/grants.json naming the candidate and private_processing scope; its packet status may be pending and has no owner authority by itself
 
 Push of that tree is a packet accept. It is not a publication.
 
@@ -419,7 +423,7 @@ Push of that tree is a packet accept. It is not a publication.
 
 ### 4.5 Validation before publish (owner job, existing oracles)
 
-Run against the clone using the existing BookOps oracles. derive-milestone.mjs remains the single milestone oracle. The publish job does not reimplement it.
+Run against the clone using the existing BookOps oracles. `derive-milestone.mjs` remains the single milestone oracle. The publish job does not reimplement it. Before checkout, inspect Git object modes, paths, counts, and sizes; reject symlinks, submodules, LFS pointers, portable collisions, excessive content, and forbidden classes.
 
 Schema validation uses validate-ledgers.mjs plus ledger-schema.json and section-schema.json. Any $defs miss, hash drift, or missing REQUIRED_FILES blocks publish.
 
@@ -427,7 +431,7 @@ Coverage and graph: milestones mapped through graph-approved. Unit, claim, or th
 
 Sections and render: sections-authored and rendered. Sections that do not cover accepted claims, or a notes/ tree that is not a deterministic render, block.
 
-Quote checks write book-build/quote-review.json using the existing book-rewrite quote integrity command. Not status passed with release true and current notes_inventory_sha256 blocks.
+Quote checks first delete the packet copy, optionally restore only owner-held waivers from a trusted operator workspace, and run the existing quote integrity command with `--release --persist-audit`. Anything other than status passed with release true and the current notes inventory hash blocks.
 
 Decoder: decoder-accepted plus validation-report.json. Missing human_decoder_review with named reviewer, role, and non-future reviewed_at, or dimension scores other than 2, blocks.
 
@@ -437,7 +441,7 @@ Rights: stageReleaseClosure plus validateVisuals. quotation_publication not appr
 
 Identity: public-identity. meta.json must match book-config.meta.
 
-Handoff: schema-v2 BookOps handoff.json. Stale fingerprint or open blockers stop the job.
+Handoff: schema-v2 BookOps `handoff.json`. Its observations and acceptance event IDs must exist on a healthy owner event chain; its fingerprint/milestone must be current; both its blocker list and the authoritative active-blocker projection must be empty.
 
 Release protocol: ReleaseOps plus Worker. Lock held by another book, target-verify mismatch, or live-verify fail blocks.
 
@@ -452,25 +456,22 @@ The owner's private manuscript is attached at book-build/source-private/ on the 
 | Principal | Who | Token | Writes |
 | --- | --- | --- | --- |
 | me | Owner / stewards | Owner-only Bearer | Any repo, including clones for publish. Never share. |
-| contributor-id | One human contributor | One Bearer, write=true | Intended: only books/<slug>.git after policy.json. Today: host-wide (see section 8). |
+| contributor-id | One human contributor | One Bearer, write=true, admin=false | Only books/<slug>.git after the edge passes (see section 8). |
 | contributor-id-agent | Authoring agent acting for that human | Separate Bearer, write=true | Same repo as the human. Cannot publish. Must not be me. |
 
-Ops mints {principal, token_env, write=true} on Railway. The contributor receives only the Bearer token (out of band, once) and the git URL https://walgit-production.up.railway.app/books/<slug>.git.
+Ops mints `{principal, token_env, write=true, admin=false}` on Railway and adds the exact principal/slug to the edge. The contributor receives only the Bearer token (out of band, once) and the Git URL `https://<public-edge-host>/books/<slug>.git`.
 
 They never receive Wrangler, R2, Railway project, or the Worker release-publish secret.
 
 ### Push (contributor)
 
-```bash
-git -c http.extraHeader="Authorization: Bearer $TOKEN" \
-  push https://walgit-production.up.railway.app/books/<slug>.git main
-```
+Use the installed mode-0600 credential helper described by the onboarding runbook, then push `main` to `https://<public-edge-host>/books/<slug>.git`. Do not put the bearer token in command arguments or shell history.
 
 First push creates the repo (auto_create_on_push=true). Branch is main. Force-push policy is unspecified until policy.json; treat force-push as steward-only.
 
 ### Clone (owner publish job)
 
-Owner clones with principal me. The job must not log the token, write it into the packet, or persist it in BookOps runtime records.
+Owner fetches with principal `me` through a mode-0600 temporary Git config, with the token absent from child argv and cleared from the Git child environment. The job must not log the token, write it into the packet, or persist it in BookOps runtime records.
 
 ### Rules
 
@@ -483,7 +484,7 @@ Owner clones with principal me. The job must not log the token, write it into th
 
 ## 6. Publish job (architecture only — do not implement here)
 
-One owner job, one book at a time, under the existing active-release lock. Not a Worker cron. Not a contributor action.
+One owner CLI, one book at a time, with a private durable journal and the existing remote release lock. It is not a Worker cron and not a contributor action. It may stop at explicit owner approval or browser-verification pauses, then resume the exact recorded release; it never guesses past a pause.
 
 ### Inputs
 
@@ -491,21 +492,23 @@ One owner job, one book at a time, under the existing active-release lock. Not a
 - walgit URL for books/<slug>.git, ref main, recorded commit SHA
 - Owner clone via principal me
 - Owner-held private manuscript for that corpus_sha256, attached read-only at book-build/source-private/ on the job workspace (not fetched from walgit)
+- Packet class (`contributor` or owner-staged `operator`) and the matching private owner evidence
 - Operator-machine Wrangler and Worker release-publish configuration already in place
 - BookOps runtime root .infinity-notes/bookops/
 
 ### Sequence
 
-1. Clone books/<slug> at the recorded SHA. Refuse if the working tree contains forbidden classes (section 4.2).
-2. Bind source-private from the owner drop whose bytes hash to source-manifest.corpus_sha256. Mismatch is a hard stop (identity-conflict).
-3. Packet lint: tree shape, meta.id equals slug, rights/grants.json present, forbidden classes absent.
-4. BookOps gates: run the existing scan command on the clone, then derive-milestone.mjs. Advance only with consecutive proven milestones. On failure, open the named blocker and do not start ReleaseOps.
-5. Human pauses: decoder (human-review / decoder-review) and Welcome distinctness. Agents cannot clear these. Steward or independent reviewer writes the approval objects bound to artifact hashes.
-6. Quote integrity command; persist book-build/quote-review.json with status passed, release true, and notes_inventory_sha256 equal to the current notes tree hash.
-
-7. ReleaseOps / Worker immutable protocol, only after BookOps reports release-eligible with no open blockers: plan → lock → upload → rebuild → activate pointer → live-verify → close. If another book holds the active-release lock, wait or abort; never interleave uploads.
-8. Persist the recorded walgit commit SHA, the release id, and the Worker live-verify result on the BookOps event log. Close the BookOps presentation as remotely closed only after live-verify succeeds.
-9. If live-verify fails, do not activate a different pointer as a silent rollback. Leave the lock/release incident as a named blocker (release-incident) for a steward.
+1. Fetch `books/<slug>` `main`, prove the full recorded SHA is an ancestor, and inspect the commit tree before checkout. Refuse unsafe modes, paths, limits, or forbidden classes.
+2. Materialize the packet in a private temporary workspace; validate packet shape and `meta.id === slug`.
+3. In contributor mode, reject any handoff, decoder acceptance, or approved human-only field. In operator mode, require the matching `me` staging event and private owner grant records.
+4. Bind `source-private` from the hash-keyed cache or trusted operator workspace; mismatch is `identity-conflict`. Copy bytes into the disposable workspace—never alias the cache.
+5. Delete packet `quote-review.json`; restore only owner-held waivers if applicable; run and persist the owner quote audit.
+6. Run `validate-ledgers.mjs --release` and `derive-milestone.mjs --release --json`; `derive-milestone` remains the milestone authority. On failure, append one idempotent refusal event and active named blocker; do not start release work.
+7. Reconcile the handoff to stored owner observations and acceptance events, verify the event chain, and require zero authoritative active blockers.
+8. Stop at `awaiting-production-approval` with an exact dossier before the remote planner acquires the lock.
+9. After approval for the exact release ID and input hash, drive plan → lock → bounded upload → target verify → activate → Pages → automated/live browser evidence → close. Journal every transition for exact resume.
+10. Persist walgit SHA, packet digest, release/plan hashes, Pages deployment, live-evidence hash, and closure disposition on the BookOps event chain.
+11. On any ambiguous failure, retain the lock, journal `release-incident`, and stop. Never silently move the pointer or start another release.
 
 ### Failure and blockers
 
@@ -515,9 +518,9 @@ A clone that is a minimal viable packet (section 4.4) is supposed to fail at the
 
 ### Idempotency and lock
 
-- Same slug + same walgit SHA + already live-verified: no-op. Do not cut a second release.
+- Same slug + same walgit SHA + packet digest + already live-verified: no-op. Do not cut a second release.
 - Same slug + new SHA: new immutable release. Additive upload; stale renamed notes still need explicit delete then rebuild as in existing deployment docs.
-- One book at a time under the R2 active-release lock. The publish job is the only taker of that lock besides the operator running ReleaseOps by hand.
+- One book at a time under the remote active-release lock. Every new lock carries exact `{kind: "walgit", slug, sha, packet_sha256}` or explicit evidenced break-glass provenance.
 - Re-running after a failed live-verify resumes from the recorded plan/lock if still held; it does not invent a parallel plan.
 
 ### Outputs
@@ -525,7 +528,7 @@ A clone that is a minimal viable packet (section 4.4) is supposed to fail at the
 - A new layer under infinity-notes/releases
 - Updated infinity-notes/active-release.json
 - Worker catalog / book JSON for that bookId
-- BookOps remote-closure record
+- BookOps publication event with exact provenance and closure evidence
 
 The job never writes to walgit/ except git fetch/clone. It never pushes back to the contributor repo as part of publish.
 
@@ -547,33 +550,35 @@ Who may grant: stewards only, out of band. BookOps and authoring agents evaluate
 Where it lives:
 
 - Per-candidate status on book-build/source-manifest.json (existing)
-- Packet-level grant ids on rights/grants.json (new, section 4.3)
+- Packet-level grant-id mirror on `rights/grants.json` (section 4.3)
+- Private authoritative owner records under `.infinity-notes/bookops/rights-grants/`
 - Visuals additionally on visual-inventory.json rights_decision (existing)
 
-At publish, an approved grant_id for a scope must match approved status on the same source_candidate_id. Mismatch is a hard stop. Legal documents and emails stay out of the packet.
+At publish, an approved grant ID must match the private owner record and approved status on the same source candidate/scope. Mismatch or missing private authority is a hard stop. Legal documents and emails stay out of the packet.
 
-First end-to-end: private_processing approved, other three pending, text-only notes, no assets/. If notes contain attribution quotes, quotation_publication must be approved or those quotes must be removed before publish.
+First contributor packet: private_processing grant may be pending in packet JSON and has no authority without the owner registry; other scopes remain pending; no assets publish. The first owner production proof is the already-authorized text-only `politics-as-a-vocation` replacement. If any published notes contain attribution quotes, quotation_publication must be owner-approved or those quotes must be removed before release.
 
 ---
 
-## 8. Trust and policy.json hardening (later)
+## 8. Edge containment and policy hardening
 
-Today any write=true token can create and push any repo path. That is an incident-class limitation, not a product feature.
+The old deployed build gives any `write=true` token host-wide create/push and policy/repo-admin capability. Current reviewed upstream `6d8fa54` separates `admin`; the deployment pins that commit (or a separately reviewed successor), assigns `admin=true` only to `me`, and still uses the edge for repository scope.
 
-Until per-repo policy.json is live-tested on this walgit image:
+Until the edge and policy are live-tested together:
 
-- Mint the fewest tokens possible (target: one first contributor, optionally one agent principal).
+- Mint no outsider token; use only the operator-held dry-run and containment principals.
 - Never share principal me.
 - Do not announce an open contributor program.
-- Treat force-push as steward-only by convention, even if the server does not yet enforce it.
 - Owner publish job clones with me and records SHA so a later force-push cannot silently replace what was published without a new job.
 
-Later hardening (not in the first implementation):
+Required v1 containment:
 
-- Per-repo policy.json on books/<slug>.git locking refs/heads/main to {contributor-id, contributor-id-agent, me}.
-- Deny auto-create for tokens other than me, or restrict create to books/<assigned-slug>.git.
-- Live-test that a second contributor token cannot push a different slug.
-- Then, and only then, mint tokens for a broader set of people.
+- Walgit is private-network only; nginx is the sole public ingress.
+- The edge maps a bearer to one principal, allows `me` globally, and allows a contributor only Git upload-pack/receive-pack on one exact `.git` path. Everything else is 403.
+- Runtime-rendered edge config contains token bytes; committed templates contain placeholders only.
+- Per-repo `policy.json` locks `refs/heads/main` to the contributor/agent plus `me` as defense-in-depth.
+- A live matrix proves own-slug push, cross-slug denial, policy/settings/API/repo-admin denial, direct-host unavailability, `me` access, and revoked-token 401.
+- Then, and only then, mint one real contributor.
 
 ---
 
@@ -581,20 +586,15 @@ Later hardening (not in the first implementation):
 
 ### Contributor (human or their agent)
 
-1. Receive, out of band, one Bearer token and the URL https://walgit-production.up.railway.app/books/<slug>.git. Nothing else.
+1. Receive, out of band, one Bearer token and the URL `https://<public-edge-host>/books/<slug>.git`. Nothing else.
 2. Author the packet tree in section 4.1. Leave Welcome distinctness and decoder objects pending. Do not include source-private, EPUBs, secrets, or assets/ on the first wave.
-3. Commit on main. Push:
-
-```bash
-git -c http.extraHeader="Authorization: Bearer $TOKEN" \
-  push https://walgit-production.up.railway.app/books/<slug>.git main
-```
+3. Install the mode-0600 credential helper, commit on `main`, and push to the assigned URL. Never put the bearer in argv or shell history.
 
 4. Wait. They cannot rebuild, activate, or see operator BookOps. A later challenge (“this quote is wrong”) is a future inbox; it is not this workflow.
 
 ### Steward / operator
 
-1. Ask walgit-manager to mint {principal, write=true} and to confirm the slug. Hand the contributor token + URL only.
+1. Follow `.ai/knowledges/walgit_token_minting_runbook.md`: configure `{principal, write=true, admin=false}` in walgit and the exact edge ACL entry, redeploy, live-test, install policy as `me`, and hand the contributor token + URL only.
 2. Keep the manuscript in the existing private drop. Record corpus_sha256.
 3. When a packet SHA is ready, run the owner publish job (section 6).
 4. Sign decoder and Welcome as a human other than the authoring agent. Bind to artifact hashes.
@@ -613,19 +613,31 @@ Uses the contributor-id-agent token. Same packet rules. Must not set human revie
 
 ## 10. First end-to-end
 
-Goal of the first run: prove inbound git + clone + gate failure/success, not a public catalog of community books.
+Goal of the first run: prove inbound Git plus a durable gate refusal, then prove an owner-staged replacement release. A contributor does not publish in v1.
 
 1. First slug and principal are operator-held `onboard-dry-run`. Do not mint a second principal until this dry-run has failed loudly at a BookOps gate. Optional agent principal waits.
-2. walgit-manager mints the token(s). Operator keeps me unused for this push.
+2. Operator configures the dry-run principal through the token runbook. Operator keeps `me` unused for this push.
 3. Contributor (or operator acting as them for the dry-run) pushes a **minimal viable packet** (section 4.4).
 4. Owner job clones at that SHA, binds a matching source-private drop if one exists, runs derive-milestone.mjs. Expect a loud stop at the first missing milestone. That is success for step 4.
-5. Iterate the packet on walgit main until BookOps can reach private-authoring-complete except human signatures.
-6. Human decoder + Welcome signatures on the operator machine.
-7. Quote-review and rights closure (private_processing at minimum).
-8. ReleaseOps into infinity-notes/. Live-verify on the Worker. Close.
-9. Confirm the Worker still does not read walgit/ keys. Confirm the contributor token never appeared in Worker/Pages env.
+5. Do not promote the contributor packet in v1. Keep owner approvals private and treat its refusal as the contributor proof.
+6. Stage the current canonical `politics-as-a-vocation` workspace as an operator packet and push it as `me`. This replacement is a deliberate lowest-variance parity proof: 13 eligible unpublished campaign books now exist, but an addition would combine the first ingest/release exercise with reader-visible catalog activation.
+7. Rebuild exact inputs from its walgit SHA and prove release inventory parity with the canonical workspace.
+8. Execute an explicit `replacement` release through the resumable adapter, Pages deployment, live matrix, and closure.
+9. Confirm the Worker still does not read `walgit/` keys and no token appeared in Worker/Pages state.
 
-Stop after one book. Do not mint a second contributor token until step 8 has worked once, or until a dry-run through step 4 has been seen at least once and policy.json is scheduled.
+Do not mint a real contributor until the dry-run refusal and live containment matrix both pass. Do not retire direct publication until the text replacement, a later asset-bearing replacement, and catalog migration gates all close.
+
+### Catalog write-lane migration
+
+Migration is inventory-first and restartable, not one optimistic bulk session:
+
+1. Compare the live Worker catalog to committed curation; refuse set drift.
+2. Classify every live ID exactly once as canonical-ready, packet-ready/source-missing, workspace-incomplete, live-only, or already-staged.
+3. Stage canonical-ready books in owner-approved waves of at most ten, journaling workspace, packet/corpus digests, walgit SHA, and verification. Implementation code runs in the I347 worktree while ignored private workspaces remain at their canonical `/Users/pureicis/dev/infinity-notes/examples` locations and are passed by absolute path; do not move private source merely to populate a Git worktree.
+4. Recover private sources/workspaces for every unresolved ID through owner evidence. Public R2 output does not prove authoring provenance.
+5. Zero unresolved IDs is a hard cutover gate. Missing inputs never become fabricated legacy packets or silent skips.
+6. Prove one asset-bearing live replacement through the same lane.
+7. Only then update the canonical publication skill/runbook and require walgit or evidenced break-glass provenance for every release.
 
 ---
 
@@ -640,16 +652,19 @@ Stop after one book. Do not mint a second contributor token until step 8 has wor
 - Putting EPUBs, source-private manuscripts, tokens, or R2/Wrangler/Railway keys in walgit.
 - Sharing principal me.
 - A fifth rights scope.
+- Treating live R2 output as authoring/source provenance for an incomplete catalog workspace.
+- Promoting a contributor packet through private human approval to publication in v1.
+- Wiring the six-record immutable release chain to production persistence in this issue.
 - Community voting on publication, feed placement, or rights.
 - Discord / new chat product as a substitute for the packet + BookOps log.
 
 ---
 
-## 12. Frozen decisions
+## 12. Decisions for amended GATE 1
 
-Agreed 2026-08-29. These are no longer open.
+The original target was agreed 2026-08-29. Remy ratified the execution-readiness amendments below on 2026-08-30 by directing completion of every action required to make the plan execution-ready. They remain subject to independent amended GATE 1 review before implementation.
 
-1. **Tokens.** Operator dry-run with throwaway principal `onboard-dry-run` first. Then live-test `policy.json` so `books/<slug>.git` `main` is locked to that principal plus `me`. Then mint a real person. Do not mint an outsider onto host-wide write.
+1. **Tokens.** Operator dry-run with `onboard-dry-run` first. Then deploy/live-test the exact edge plus `admin=false` contributor token and `policy.json`; remove direct public ingress; then mint a real person. Do not mint an outsider onto host-wide write.
 
 2. **Manuscript drop.** Operator-authored books keep `examples/<id>/book-build/source-private`. Community packets use a hash-keyed local cache keyed by `corpus_sha256`. Do not fetch manuscripts from walgit. Private R2 for manuscripts only if the publish job must run off this Mac.
 
@@ -657,6 +672,16 @@ Agreed 2026-08-29. These are no longer open.
 
 4. **Signed decoder / Welcome write-back.** Never write signed review objects back to `books/<slug>.git` in v1. They stay on the operator workspace and BookOps. Revisit steward-only refs after `policy.json` is real.
 
-5. **First slug and principal.** `onboard-dry-run` / `onboard-dry-run`, operator-held. Prove clone plus loud gate failure. Then replay one unpublished campaign book through the publish job. Then a real person after policy.
+5. **First slug and principal.** `onboard-dry-run` / `onboard-dry-run`, operator-held. Prove object-safe clone plus loud, idempotent gate failure. Then execute an exact `politics-as-a-vocation` replacement through the owner lane. Mint a real person only after edge containment.
+
+6. **Owner authority.** Contributor JSON cannot authenticate grants, reviews, decoder acceptance, or handoff authority. Contributor packets with approved owner-only fields are refused. Only owner-staged packets bound to private grants and healthy BookOps events can release in v1.
+
+7. **Walgit base.** Review and pin upstream `6d8fa54` (or a separately reviewed successor), keep only `me` admin, and rehearse the overlay before production.
+
+8. **Release seam.** Use the proven release wave behind a resumable adapter. Every lock carries walgit provenance or explicit evidenced break-glass provenance. The six-record immutable-chain wiring is a follow-up issue.
+
+9. **Migration.** Inventory all live IDs, stage canonical inputs in bounded waves, and block manual-lane retirement until zero unresolved IDs and both text/asset replacement proofs.
+
+10. **Contributor outcome.** The first real contributor proves scoped push plus durable refusal. Promoting a contributor packet through human approval to publication is explicitly follow-up work.
 
 Not in scope still: feed, mobile, GitHub public lag, MCP authoring tools, Tauri.
