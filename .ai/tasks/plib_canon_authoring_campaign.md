@@ -1117,6 +1117,45 @@ document:
 Neither figure was trustworthy until both were fixed, and both bugs were found
 by agents reading the tool rather than by the operator who wrote it.
 
+### The dash bug was hiding real defects, confirmed
+
+the-prince's re-score is the direct evidence. After the fix, `--min 6` surfaced
+**seven violations that were never previously detectable** — each a 6-7 word
+lift doing argumentative work in the note's own prose, not a title citation.
+`axes-of-acquisition`'s definition paragraph contained **Chapter 1's opening
+sentence**. None was caused by the repair; all were pre-existing and invisible.
+
+It also found a **false verification claim** in the old rubric: a rationale had
+praised a sentence as "matching Chapter 12" when that sentence was itself an
+unfixed 6-word lift of Ch.12, and the same defect sat in a sibling concept
+drafted from the same prose. That is the sixth instance of a rubric asserting a
+verification it had not performed.
+
+**8 of 13 first-round repairs verified genuinely fixed**, with meaning preserved
+and no drift. The rename is clean end to end — About's Thread Organization list,
+the parent's Connections, and the child concept all carry the new name, and
+`audit-note-titles.py` reports zero assertions.
+
+### An open standard: where should the verbatim floor sit?
+
+This is now a campaign-level decision, not a per-book one, and the evidence for
+it arrived from three books independently:
+
+| floor | what it catches | what it costs |
+|---|---|---|
+| **8 words** (campaign default) | long reproductions | **misses the sentences most worth not reproducing** — an author's signature formulations are short. after-virtue reported 1 defect at 8 and **16** at 6. |
+| **6 words** | signature sentences. Surfaced 7 new defects on the-prince, 15 of after-virtue's 16 | some legitimate hits: terms of art, chapter titles, constitutional clause text |
+| **5 words** | more | **274 runs on the-prince alone** — the evaluator judged this "too many to reclassify without a dedicated pass" and held at 6 |
+
+Every book measured so far has been judged at **8**, so the corpus has been
+assessed against a floor that three separate evaluators now consider too high.
+Moving to 6 means re-judging books already passed. Staying at 8 means knowingly
+leaving the short-signature class unmeasured.
+
+A third option worth naming: keep 8 as the *scoring* floor but require every
+rubric to **read** the 6-word list and report on it, which is what the last three
+did voluntarily and which is how all of this was found.
+
 ### Decision this raises
 
 The standing production release authorization
