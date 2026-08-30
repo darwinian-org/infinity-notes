@@ -173,7 +173,10 @@ def spans(text: str):
 TRAILING = " .,;:!?\u2014-"
 
 
-def located(span: str, source: str) -> bool:
+UNQUOTE = re.compile(r"[\"']")
+
+
+def located(span: str, source: str, unquoted_source: str = None) -> bool:
     # Sentence punctuation is conventionally tucked INSIDE the closing quote
     # even when the source sentence continues past the quoted words - the
     # ledger's "...pondered over and sifted." against a source reading
@@ -184,11 +187,56 @@ def located(span: str, source: str) -> bool:
     segments = [s for s in segments if s]
     if not segments:
         return True
+    if _walk(segments, source):
+        return True
+    # Second pass with quotation marks removed from BOTH sides. Arendt's prose
+    # nests scare quotes inside her own sentences - `mob will greet "deeds of
+    # violence with the admiring remark: it may be mean but it is very clever."`
+    # - so a note quoting the sentence across that internal mark fails a literal
+    # match on punctuation alone. Three of the four hits on
+    # the-origins-of-totalitarianism were this and nothing else.
+    #
+    # This can only ADD matches, and only for spans that differ from the source
+    # by quotation marks alone. A phrase the author never wrote stays missing,
+    # and a splice asserting a false adjacency stays missing: the note quoting
+    # `races unfit to live` against a source reading `races that are "unfit to
+    # live"` is still reported, correctly.
+    if unquoted_source is None:
+        unquoted_source = UNQUOTE.sub("", source)
+    return _walk([UNQUOTE.sub("", s) for s in segments], unquoted_source)
+
+
+WORD = re.compile(r"[A-Za-z0-9]")
+
+
+def _find(haystack, needle, cursor) -> int:
+    """find(), but refusing a match that runs into a surrounding word.
+
+    A plain find() reports the quoted span `virtu` as present because ASCII
+    "virtu" sits inside the English word "virtue". That is precisely how a
+    sibling agent's own checker false-passed a misquotation of Machiavelli's
+    `virtu` with a grave accent. Short spans are where substring matching
+    fails, and short spans are what --all checks.
+    """
+    head, tail = WORD.match(needle[0]), WORD.match(needle[-1])
+    while True:
+        found = haystack.find(needle, cursor)
+        if found < 0:
+            return -1
+        before = haystack[found - 1] if found else ""
+        after = haystack[found + len(needle):found + len(needle) + 1]
+        if not (head and WORD.match(before or " ")) and \
+           not (tail and WORD.match(after or " ")):
+            return found
+        cursor = found + 1
+
+
+def _walk(segments, haystack) -> bool:
     cursor = 0
     for segment in segments:
         if len(segment) < 4:
             continue
-        found = source.find(segment, cursor)
+        found = _find(haystack, segment, cursor)
         if found < 0:
             return False
         cursor = found + len(segment)
@@ -212,6 +260,7 @@ def main():
         print(f"{book}: no source-private text found")
         return 2
 
+    unquoted = UNQUOTE.sub("", source)
     missing, checked = [], 0
     for path in candidate_files(book):
         text = open(path, encoding="utf-8", errors="replace").read()
@@ -219,7 +268,7 @@ def main():
             if len(span) < minimum and not show_all:
                 continue
             checked += 1
-            if not located(span, source):
+            if not located(span, source, unquoted):
                 missing.append((os.path.relpath(path, f"examples/{book}"), span))
 
     # Phase-2 prose, so a book can be checked before it renders. Off by
@@ -233,7 +282,7 @@ def main():
             if len(span) < minimum and not show_all:
                 continue
             checked += 1
-            if not located(span, source):
+            if not located(span, source, unquoted):
                 missing.append((where, span))
 
     print(f"{book}: {checked} quoted span(s) checked, {len(missing)} not located in the source")
