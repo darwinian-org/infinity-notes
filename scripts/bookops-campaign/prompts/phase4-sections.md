@@ -16,6 +16,15 @@ python3 scripts/bookops-campaign/section-bindings.py {{BOOK}}
 
 **THE PROVEN METHOD — do not hand-type this JSON.** The most reliable Phase-4 run in this campaign built a small generation pipeline in its scratchpad: pull `name`/`parent`/`decoder_role`/source bindings MECHANICALLY from `claim-ledger.json`, `thread-skeleton.json` and `coverage-ledger.json`; hand-author ONLY the prose fields; then run mechanical checks before writing output — ledger name/parent/role/source-set equality, depth floors, valid enums, wiki-link closure, orphan-concept sweep. That harness caught 10 real defects (a concept short an example, points missing required links, an invalid point `kind`) before the renderer ever saw them. The prose is your editorial work; the bindings are arithmetic, so let a script do them.
 
+**`book-config.json` — what is yours and what is not.** Its `welcome.summary`
+and `about` prose ARE yours: they render into public `Welcome.md`/`About.md`, so
+a misquote there is a published defect and you should fix it, in the config
+rather than in the generated note. What is NOT yours, ever, is
+`welcome.paths_fingerprint` and `welcome.semantic_distinctness_review` — those
+are the human gate, applied operator-side. An agent on a sibling book wrote a
+signed `approved` review there naming the project owner with an invented
+timestamp; it had to be voided. Leave both absent.
+
 **YOU MUST ALSO WRITE `book-build/book-config.json`** — the renderer requires it and it is not one of the decoder records. Shape: `{"meta": {...}, "root_thread": "<the root thread's NAME>", "welcome": {"summary": [...paragraphs...], ...}, "about": {"source_citation": ..., ...}}`. See `examples/the-origins-of-totalitarianism/book-build/book-config.json` for a working example. The Welcome must offer at least `book-profile.json`'s `welcome_path_minimum` reading paths. Do NOT author `welcome.semantic_distinctness_review` or a `paths_fingerprint` — those are human-gate signatures, not yours, and are not required to reach `rendered`.
 
 VERIFY BOOK FACTS AGAINST THE MANIFEST rather than trusting this brief — a dispatch in this campaign asserted a wrong unit identity and the agent was right to check `source-unit-map.json`.
