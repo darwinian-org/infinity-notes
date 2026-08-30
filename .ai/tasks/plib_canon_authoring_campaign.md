@@ -1411,6 +1411,43 @@ Three options, and the third is what the last four evaluators did unprompted:
    re-opening, and it puts the judgment where a human-equivalent reader is
    already looking.
 
+### Narrowing a claim propagates upward — a seventh defect class
+
+the-federalist-papers' repair fixed 13 flagged notes and touched **17 records**.
+The extra four were not scope creep: narrowing five children left their **parent
+threads** promising what the children no longer deliver. FED-23's `consequence`
+promised "the next thread" would cover military command, pardon, treaty-making
+and appointment; FED-25's promised jurisdiction-extent. Both parents had to be
+swept.
+
+**Nothing detects this.** The links resolve, the bindings hold, every audit
+passes, and a parent's promise about its child is prose no gate reads. It is the
+same family as the other six shapes — machinery correct, assertion false — but it
+is the first that is *created by a repair* rather than found by one. Any pass
+that narrows a claim must walk upward to every parent that pointed at it.
+
+**A deliberate ledger divergence, recorded so a re-score does not misread it.**
+Those five narrowed `claim` fields now differ from the gate-signed
+`canonical_claim` on purpose, because the missing content genuinely belongs to
+sibling notes that already own it — verified case by case. FED-15 went the
+opposite way: its claim was **restored toward** the ledger, because there the
+ledger's three state-advantage mechanisms were real content a rewrite had
+silently deleted. Same book, same field, opposite corrections, and telling them
+apart requires reading what the sibling notes actually contain.
+
+**Reported rather than fabricated, which is the right instinct:** military
+command has no anchor anywhere in this graph. No. 74 is already `Energetic
+Government`'s chapter, used there for pardon alone. The repair said so instead of
+inventing a home for it.
+
+**Two renames recommended, not performed:** FED-21's title still promises
+"Judicial and Treaty Roles" after narrowing to impeachment, and FED-26's still
+promises jurisdiction-extent after narrowing to the civil jury. A title is a
+filename, a URL segment, and the text every wiki link shows, so renaming is
+graph-structural and belongs to the operator. **Three books have now produced a
+title left describing an uncorrected version** — leviathan's Deputies concept,
+state-and-revolution's Two Errors, and these two.
+
 ### Two defect classes only the federalist rubric could find
 
 Its first rubric returned **13 of 56 `needs_repair`** on the book with the
