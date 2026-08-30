@@ -73,6 +73,19 @@ run 3%-62%.
 
 ## Per-book facts that must survive to publication
 
+- **`democracy-in-america` is bound out of sequence.** Units 011-016 are Book IV
+  chapters III-VIII, sitting immediately after unit-010 (Volume I chapter II),
+  while Book IV chapters I-II are units 109-110 near the corpus end. Verified
+  against the unit map. Claims that span the argument must reach both
+  locations; the frozen order stays as-is.
+- **"Soft despotism" does not occur in this translation.** The operator's brief
+  used the phrase; a corpus-wide grep returns zero. This edition (Reeve, revised
+  by Bowen, Sever and Francis 3rd ed. 1863) says "an immense and tutelary
+  power", "guardians", "a flock of timid and industrious animals". Use the
+  edition's own vocabulary.
+- Its unit-017 appendices are Tocqueville's own authorial prose — only 2 of the
+  corpus's 75 "AM. ED." editorial markers fall inside it.
+
 - **`the-federalist-papers`: the manifest's `files[]` is NOT in reading order.**
   The array was built by a lexicographic STRING sort of a number embedded in
   each extraction filename, so it runs 2, 3, ... 10, 100, 101, 183 rather than
