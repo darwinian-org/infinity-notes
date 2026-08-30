@@ -73,6 +73,28 @@ run 3%-62%.
 
 ## Per-book facts that must survive to publication
 
+- **`the-federalist-papers`: the manifest's `files[]` is NOT in reading order.**
+  The array was built by a lexicographic STRING sort of a number embedded in
+  each extraction filename, so it runs 2, 3, ... 10, 100, 101, 183 rather than
+  numerically. `chapter_index` and `source_unit_id` only track array position,
+  not sequence. True reading order is recoverable by sorting on the second
+  number in each path. The frozen order must stay as-is (the identity-verbatim
+  rule and every hash depend on it), so downstream phases have to derive
+  reading order themselves rather than assume it.
+- **Its 214 units are not one paper each.** 85 essays, **122 footnote
+  fragments**, 5 front-matter units, the reproduced Constitution, the Index.
+- **Its footnote apparatus is a genuine authorial/editorial mix** and a blanket
+  firewall either way would be wrong: of the 122 footnote units, 56 are wholly
+  Editor's-Introduction citations to 20th-century scholarship, 47 are wholly
+  Publius's own, 11 are editorial glosses marked `[Ed.]`, and 8 mix one
+  authorial and one editorial footnote inside the same unit.
+- **unit-006's manifest title is a mangled extraction artifact** — it is
+  Federalist No. 1 (Hamilton), confirmed by its in-text heading and PUBLIUS
+  signature.
+- This edition attributes the historically disputed papers (49-58, 62-63)
+  uniformly to Madison with no in-text flag of the dispute.
+
+
 Findings that the frozen Phase-1 manifest cannot carry and that would otherwise
 be lost between phases. Carry these into the Phase-3/4 dispatches and into the
 curation record at release.
