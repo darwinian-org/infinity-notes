@@ -423,12 +423,17 @@ ${thread.children.map((child) => `- [[${child}]]`).join("\n")}
 }
 
 function renderWelcome(config) {
+  // The author belongs on the entry page. meta.authors is validated as a
+  // non-empty array before generation, so this needs no fallback.
+  const byline = config.meta.authors.join(", ");
   let markdown = `---
 title: "Welcome"
-snippet: "Entry point to ${escapeYaml(config.meta.title)}"
+snippet: "Entry point to ${escapeYaml(config.meta.title)} by ${escapeYaml(byline)}"
 ---
 
 # ${config.meta.title}
+
+*${byline}*
 
 ${config.welcome.summary.join("\n\n")}
 

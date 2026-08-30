@@ -294,6 +294,10 @@ test("generates rich concepts, root threads, navigation, and descriptive sources
   const welcome = readFileSync(join(f.bookDir, "notes", "Welcome.md"), "utf8");
   assert.match(welcome, /\*\*Core thesis\*\*/);
   assert.match(welcome, /\[\[Models Must Remain Correctable\]\]/);
+  // The entry page names the author, under the title and in the snippet, so a
+  // reader landing on Welcome knows whose book this is without opening About.
+  assert.match(welcome, /^# .+\n\n\*.+\*$/m);
+  assert.match(welcome, /^snippet: "Entry point to .+ by .+"$/m);
 
   const about = readFileSync(join(f.bookDir, "notes", "About.md"), "utf8");
   assert.match(about, /Completely rewritten from the original Markdown source/);
