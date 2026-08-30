@@ -932,6 +932,41 @@ Engels's clauses and drops a third. The content is accurate; the *label* was
 false. Nothing in the pipeline checks whether a label's own truth-claim is true.
 Heading now reads "Engels's Origin Passage".
 
+### The repair-of-the-repair, and a fourth instance of one defect class
+
+The state-and-revolution re-score found the operator's fix **incomplete**:
+pluralising `machine` to `machines` left the article, so two records read *the
+illusion that **a** "ready-made state machines" can be redirected*. Corrected,
+and this time every sentence containing the phrase was read back in full.
+
+Twice on the same book a repair changed a word without reading the sentence
+around it. The rule: **after every edit, read the whole sentence back, not the
+span you edited.**
+
+It also found a defect nobody had named. The source reads *"fraudulently
+substituted **for** the question whether it is necessary to smash this machine
+**the question of the concrete forms**"* — the concrete-forms question replaces
+the whether-question, which is Lenin's whole charge: Kautsky dodged the
+fundamental question by discussing implementation. Two records stated the
+reverse, and `SAR-19`'s **published snippet** carried it.
+
+**Both records quote the source's own correctly ordered sentence verbatim
+elsewhere in the same record.** The quoted fragment was exact, so every
+quotation check passed while the surrounding paraphrase reversed the argument.
+That is now the fourth instance of one class:
+
+| where | citation | assertion |
+|---|---|---|
+| leviathan | a real Hobbes sentence, located fine | used to support an unrelated Ch.26 rule |
+| on-liberty | a valid `source.file` binding | label names a chapter the binding does not point at |
+| the-origins-of-totalitarianism | no quotation marks at all | wording attributed to Arendt that she did not write |
+| state-and-revolution | an exact quoted fragment | the paraphrase around it inverts the argument |
+
+**No tool in this pipeline can reach any of them**, because in every case the
+machinery is correct and the claim is false. Only a reader who checks what the
+cited passage *says* catches it. That is the strongest argument in this document
+for why the decoder rubric is load-bearing rather than ceremonial.
+
 ### A second book where repairing a claim invalidated its title
 
 leviathan's *Deputies Bear the Sovereign Person* and state-and-revolution's
