@@ -26,7 +26,7 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
 | 4. Sections + render | `rendered` | 28 / 29 | 1,428 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 23 / 29 | 1,023 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 24 / 29 | 1,133 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
@@ -504,16 +504,16 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | a-theory-of-justice | 56 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-prince | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
-| democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-federalist-papers | 214 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | leviathan | 182 | ✅ | ✅ | ✅ | · | · | · |  |
 
-Totals: 23 `private-authoring-complete` (1023 units, 13 of them live) · 5 `rendered` (405 units) · 1 `graph-approved` (182 units) · 29 books / 1,610 units.
+Totals: 24 `private-authoring-complete` (1133 units, 13 of them live) · 4 `rendered` (295 units) · 1 `sections-authored` (182 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
