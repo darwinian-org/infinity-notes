@@ -775,9 +775,14 @@ and `snippet`, which are published and were previously invisible.
 | politics-as-a-vocation | 178 | 213 runs / 2,057 w |
 | theological-political-treatise | 0 | 190 runs / 2,231 w |
 | two-treatises-of-government | 0 | 186 runs / 2,029 w |
+| capital-volume-i | 13 | 215 runs / 2,300 w |
+| discourses-on-livy | 1 | 140 runs / 1,454 w |
 | a-theory-of-justice | 4 | 99 runs / 978 w |
 | republic | 14 | 17 runs / 160 w |
 | the-communist-manifesto | 3 | 4 runs / 40 w |
+
+All thirteen live books measured: **2,784 unmarked runs, roughly 36,600 words**
+of source text published unmarked across the live corpus.
 
 **Correction to the entry below.** The earlier note recorded "369 quoted spans in
 capital-volume-i, 42 in a-theory-of-justice, 22 in on-liberty". Those counts were
