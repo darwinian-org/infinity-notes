@@ -26,8 +26,8 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
 | 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
 | 4. Sections + render | `rendered` | 29 / 29 | 1,610 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 27 / 29 | 1,214 |
-| 6. Published (separate gate) | live in production | 13 / 29 | 606 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 26 / 29 | 1,201 |
+| 6. Published (separate gate) | live in production | 27 / 29 | 1,214 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
 72% of the corpus), of which 13 are live. Every one of the 29 is now through
@@ -485,21 +485,20 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 |---|---:|---|---|---|---|---|---|---|
 | politics-as-a-vocation | 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | republic | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | on-liberty | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| discipline-and-punish | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| the-city-of-god | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| the-prince | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| republicanism | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| discipline-and-punish | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-city-of-god | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-prince | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| republicanism | 32 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | two-treatises-of-government | 34 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | theological-political-treatise | 37 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | the-constitution-of-liberty | 50 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
@@ -507,13 +506,14 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | a-theory-of-justice | 56 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | between-facts-and-norms | 67 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | capital-volume-i | 86 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| democracy-in-america | 110 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
+| reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
+| the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | · | · | 🌐 LIVE |
 | leviathan | 182 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 | the-federalist-papers | 214 | ✅ | ✅ | ✅ | ✅ | · | · |  |
 
-Totals: 27 `private-authoring-complete` (1214 units, 13 of them live) · 2 `rendered` (396 units) · 29 books / 1,610 units.
+Totals: 26 `private-authoring-complete` (1201 units, 27 of them live) · 3 `rendered` (409 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
