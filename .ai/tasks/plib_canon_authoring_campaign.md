@@ -1327,6 +1327,62 @@ Three options, and the third is what the last four evaluators did unprompted:
    re-opening, and it puts the judgment where a human-equivalent reader is
    already looking.
 
+### Two defect classes only the federalist rubric could find
+
+Its first rubric returned **13 of 56 `needs_repair`** on the book with the
+cleanest verbatim numbers in the corpus — 0 quoted spans, 0 runs at 8 words. The
+brief had told it "zero is not proof of care; it is a number produced by
+rewriting", and that is exactly what it found: **one fabrication, one deleted
+reasoning ground, one garbled clause, and an authoring label left in published
+prose**, all products of the nine rewriting rounds that produced the clean score.
+
+The fabrication is the now-familiar shape: `FED-06` **fuses two separate
+Federalist No. 11 clauses** — "arbiter of Europe *in America*" and "incline the
+balance of European competitions in this part of the world" — into a phrase
+Hamilton never wrote, marked "in his phrase". Both halves are real; the join is
+invented. `audit-quotes.py` cannot see it, because each half locates.
+
+**Two classes are new to this campaign:**
+
+**Compound titles promising more than the body delivers** — 5 notes (FED-10, 18,
+21, 24, 26). `FED-21`'s title and claim promise the Senate's treaty role
+alongside its judicial role; all four points and all five citations cover
+impeachment only. `FED-24` promises military command, pardon, treaty-making and
+appointment; the body covers treaty-making alone, and **military command has no
+anchor anywhere in the graph**. The missing content is usually real and correct —
+it just lives in a sibling note. So the defect is not fabrication; it is a
+**title writing a cheque the body does not cash**, and nothing checks a title
+against its own body.
+
+**`book_role` naming the wrong thread** — 3 concepts, found independently three
+times. `confederate-republic` says `[[Union Against Domestic War]]` uses it; the
+only thread that links it is `[[The Extended Republic Answer to Faction]]`.
+`three-fifths-clause` says a thread defends it, when that thread's own text says
+it is "separately defended" elsewhere and **no thread develops it at all**. The
+wiki links resolve, so `link-check` passes; the claim about which thread does the
+work is simply false.
+
+Both classes join the four-instance list of **citation machinery correct,
+assertion false**. That list is now six shapes, and none is machine-detectable.
+
+### A brief error, and a firewall stronger than claimed
+
+The evaluator corrected the operator on `about.method`: the brief asserted this
+book carries the campaign's standard sentence, and it does not. Federalist's is
+**bespoke**, making specific checkable claims — 28 threads, 28 concepts, one root
+and seven branches, 9 question-led entrances, the four-way footnote split, the
+silent disputed-authorship attribution — and the evaluator verified every one
+true. It also noted that the generic boilerplate elsewhere claims "verbatim
+supporting quotations checked against the source", which is false wherever no
+quotations are published.
+
+And the footnote firewall holds **more strongly than the operator framed it**:
+not merely "no editor's footnote attributed to Publius", but **zero of the 123
+footnote-shaped units contribute any concept, claim or example to the graph at
+all** — while still showing genuine per-unit review rather than blanket
+exclusion, e.g. unit-134 splitting Hamilton's own footnote 82 from the editor's
+`[Ed.]`-marked footnote 83.
+
 ### The trilemma: you cannot have all three at once
 
 leviathan's second repair pass surfaced this by being honest about a result that
