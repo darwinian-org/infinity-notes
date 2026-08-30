@@ -25,6 +25,9 @@ Usage:
   python3 scripts/bookops-campaign/audit-verbatim.py <book-id> [--min N] [--top K]
     --min N   minimum run length in WORDS to report (default 8)
     --top K   show at most K runs, longest first (default 15)
+    --unmarked-only  first blank out blockquote lines and quoted spans, so the
+                     count covers ONLY text the note presents as its own. The
+                     default count includes marked quotations by design.
 """
 import glob
 import importlib.util
@@ -48,10 +51,32 @@ def source_words(book):
     return text
 
 
-def note_texts(book):
+QUOTED_SPAN = re.compile(r"[\"\u201c\u201d][^\"\u201c\u201d\n]{4,600}[\"\u201c\u201d]"
+                         r"|(?<![A-Za-z0-9])['\u2018][^'\u2019\n]{4,600}['\u2019](?![A-Za-z0-9])")
+
+
+def strip_marked(raw: str) -> str:
+    """Blank out text the note has already MARKED as quotation.
+
+    audit-verbatim's raw count includes marked quotations, because it scans text
+    without span awareness - its docstring says so, and four separate agents
+    have since hand-estimated the split, badly and inconsistently ("roughly 11
+    of 127", "approximately 115 of 193"). This does it once, properly.
+
+    Blockquote lines go first, then quoted spans, each replaced by a marker word
+    that cannot occur in the source, so a run can never bridge the gap left
+    behind. What survives is text the note presents as its own.
+    """
+    raw = re.sub(r"^\s*>.*$", " \u2591 ", raw, flags=re.MULTILINE)
+    return QUOTED_SPAN.sub(" \u2591 ", raw)
+
+
+def note_texts(book, unmarked_only=False):
     for path in sorted(glob.glob(f"examples/{book}/notes/**/*.md", recursive=True)):
         raw = open(path, encoding="utf-8", errors="replace").read()
         raw = published_text(raw)
+        if unmarked_only:
+            raw = strip_marked(raw)
         raw = unlink(raw)
         raw = re.sub(r"^#{1,6} .*$", " ", raw, flags=re.MULTILINE)  # headings
         yield os.path.relpath(path, f"examples/{book}"), normalise(raw)
@@ -88,6 +113,7 @@ def main():
     book = argv[0]
     minimum = int(argv[argv.index("--min") + 1]) if "--min" in argv else 8
     top = int(argv[argv.index("--top") + 1]) if "--top" in argv else 15
+    unmarked_only = "--unmarked-only" in argv
 
     source = source_words(book)
     if not source:
@@ -95,13 +121,14 @@ def main():
         return 2
 
     found = []
-    for where, text in note_texts(book):
+    for where, text in note_texts(book, unmarked_only):
         for run in longest_runs(text, source, minimum):
             found.append((len(run.split()), where, run))
     found.sort(reverse=True)
 
     total_words = sum(n for n, _, _ in found)
-    print(f"{book}: {len(found)} unmarked run(s) of >= {minimum} words, "
+    label = "genuinely unmarked" if unmarked_only else "unmarked"
+    print(f"{book}: {len(found)} {label} run(s) of >= {minimum} words, "
           f"{total_words} words total, longest {found[0][0] if found else 0}")
     for n, where, run in found[:top]:
         print(f"    [{n} words] {where}")
