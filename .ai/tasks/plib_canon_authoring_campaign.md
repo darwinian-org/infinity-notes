@@ -469,8 +469,17 @@ Recorded as `conversation://2026-08-29/plib-canon-production-release-authorizati
 - Covers: flipping `quotation_publication` to approved per completed book
   (evidence basis: this instruction; reviewer: project owner; permitted
   scope: quotation publication for the exact frozen copy). Campaign books
-  publish paraphrase-first notes — quote fields are empty, so no source bytes
-  ship; exact-byte quotations may be added later only under this scope.
+  publish paraphrase-first notes. **Correction, 2026-08-29:** the rationale as
+  originally recorded — "quote fields are empty, so no source bytes ship" — is
+  only half true, and the half it gets wrong matters. The structured `quote`
+  fields ARE empty (verified: on-liberty 92/92, capital-volume-i 215/215). But
+  the notes carry exact-byte quotations inline in prose: 369 quoted spans in
+  capital-volume-i's concept notes, 42 in a-theory-of-justice, 22 in on-liberty.
+  So these books DO ship source bytes, and always have. The `quotation_publication`
+  scope is approved for all 13 live books, so the publishing is authorized — but
+  the recorded reasoning understated what is being published, and anyone relying
+  on that sentence to judge the rights posture would be misled. Raised by the
+  genealogy decoder-rubric evaluator as an aside outside its remit, then verified.
 - `source_visual_publication` and `derived_diagram_publication` remain
   pending (no source visuals or diagrams are published by these books).
 - Publication follows the immutable release protocol (publish-infinity-notes-
