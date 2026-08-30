@@ -1,0 +1,662 @@
+# Contributor book onboarding — target architecture
+
+**Status:** Decided target (not implemented)
+**Date:** 2026-08-29
+**Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
+**Audience:** Operator, stewards, independent reviewers
+**Does not implement:** no product code, no publish job, no walgit policy, no Worker changes
+
+This is the decided target. It does not invent a second ingest path, a GitHub markdown PR flow, or a Worker that reads walgit objects.
+
+---
+
+## 1. Purpose and non-goals
+
+### Purpose
+
+Give a human contributor (or an authoring agent acting for them) a write path that can land a book packet without ever receiving Worker, Wrangler, R2, Railway, or operator publish credentials.
+
+The write path is walgit: real git over HTTPS at https://walgit-production.up.railway.app, one repo per book at books/<slug>.git. The packet is rendered notes plus editorial ledgers plus rights grants. Going live remains an owner-only job: clone the packet, run existing BookOps gates, then run the existing ReleaseOps / Worker immutable release protocol into R2 prefix infinity-notes/.
+
+Home bookshelf and feed already work. They stay out of this design.
+
+### Non-goals (this document)
+
+See also section 11. In particular this document does not:
+
+- Change the public home, feed, shelves, or curation JSON.
+- Add accounts, comments, social, Tauri, or mobile.
+- Replace Worker/R2 notes with walgit as a read path.
+- Let contributors push markdown via GitHub PRs (notes remain gitignored in this repo).
+- Let agents self-sign Welcome / decoder acceptance or hold the Worker release-publish secret.
+- Implement the owner publish job (architecture only).
+
+---
+
+## 2. Current system (as-is)
+
+### Public product
+
+Infinity Notes is one shared reading platform. A book is content, not an application deploy. Live surfaces:
+
+| Surface | What it is today |
+| --- | --- |
+| Site | Vite React on Cloudflare Pages, https://ohmybeliefs.com |
+| API | Hono Worker infinity-notes-api, R2-backed |
+| Object store | R2 bucket carto-captures |
+| Live books prefix | infinity-notes/books (packages/worker/wrangler.toml R2_PREFIX) |
+| Active-release pointer | infinity-notes/active-release.json |
+| Immutable release layers | infinity-notes/releases |
+
+The Worker reads only the infinity-notes/ tree (plus the resolved active-release prefix). It has no walgit client and must never gain one.
+
+### Book as a directory (runtime contract)
+
+A published book is the create-infinity-notes shape consumed by @infinity-notes/note-processor and the Worker indexer:
+
+```text
+<meta.json>
+<notes/**/*.md>
+<assets/**>          # optional; allowlisted images only
+```
+
+packages/create-infinity-notes/template/meta.json and packages/note-processor/src/types.ts BookMeta:
+
+```json
+{
+  "id": "<book-id>",
+  "title": "<title>",
+  "authors": ["<name>", "..."],
+  "description": "<one-paragraph description>"
+}
+```
+
+Rebuild fills noteCount. Optional coverImage must pass isCoverImagePath (assets/..., no URLs, no traversal).
+
+Note path = path relative to notes/ without .md. Front matter parsed in packages/note-processor/src/parse.ts:
+
+| Field | Maps to Note | Allowed values |
+| --- | --- | --- |
+| title | title | string; default = note path |
+| snippet | snippet | string; default = first visible lines |
+| type | type | concept or thread |
+| parent | parent | note path or final segment (thread breadcrumbs) |
+| source_chapter | sourceChapter | number[] |
+| volume | volume | 1, 2, 3, or 4 |
+| status | status | alias or merged |
+| cross_volume | crossVolume | boolean |
+
+Body is CommonMark / GFM as owned by @infinity-notes/markdown. Wiki links `[[Note]]` / `[[Note|label]]`. Book images `![alt](assets/path.png)`. Source quotes are blockquotes whose last paragraph begins with an em-dash attribution line.
+
+### Operator control plane (private)
+
+This GitHub repo is platform code only. Example notes are gitignored except sanitized demos.
+
+BookOps (packages/bookops) is the private authoring control plane. Runtime is .infinity-notes/bookops/ (gitignored, owner-only). It coordinates and does not redefine editorial truth.
+
+The canonical oracle is scripts/booklib/derive-milestone.mjs over scripts/booklib/validate-ledgers.mjs.
+Ledger schemas live at scripts/booklib/ledger-schema.json.
+
+ReleaseOps (packages/release-ops) persists an immutable hash-linked chain: plan, lock, apply, Worker target-verify, activate pointer, Pages verify, live-verify, close. Contracts: packages/release-ops/src/contracts.ts and packages/release-ops/src/client.ts.
+
+Canonical milestones (scripts/booklib/validate-ledgers.mjs CANONICAL_MILESTONES): mapped, gap-accepted, graph-approved, sections-authored, rendered, decoder-accepted, private-authoring-complete, release-eligible.
+
+Humans own decoder acceptance (method: "human_decoder_review") and Welcome semantic distinctness (method: "human_editorial_review"). BookOps evaluates rights; it never grants them. Named blockers include human-review, decoder-review, identity-conflict, release-incident.
+
+### Operator credentials
+
+Worker, Pages, Wrangler, R2, and Railway are a single-operator surface. Contributors must not receive Cloudflare or Wrangler auth, R2 access to carto-captures, Railway project access, the Worker release-publish secret named in packages/worker/src/config.ts, the chat provider secret, or owner walgit principal me.
+
+### Inbound git (already live)
+
+walgit is tobi/walgit on Railway.
+
+| Fact | Value |
+| --- | --- |
+| HTTPS origin | https://walgit-production.up.railway.app |
+| Object SoT | R2 carto-captures prefix walgit/ (git WAL / packs), not infinity-notes/ |
+| Auth | Bearer token; anonymous_read=false |
+| Create | auto_create_on_push=true; first push of a new path creates the repo |
+| Principals | One Bearer token per principal. Only principal me exists today (owner). |
+| Writes today | Host-wide until policy.json. Any write token can create/push any repo path. |
+| Cache | about 400 MiB |
+| Sharing me | Never |
+
+walgit is git. It is not the Worker. The Worker must never list, get, or rebuild from walgit/ keys.
+
+---
+
+## 3. Target system (to-be)
+
+walgit is the contributor WRITE path for packets. It is not a replacement for Worker/R2 notes. Live readers continue to hit Pages -> Worker -> infinity-notes/.
+
+Per-book repo (first push creates it):
+
+```text
+https://walgit-production.up.railway.app/books/<slug>.git
+```
+
+`<slug>` is BookMeta.id is the Worker :bookId. Same token of identity end to end.
+
+### Data-plane split (frozen)
+
+| Prefix on carto-captures | Writer | Reader | Contents |
+| --- | --- | --- | --- |
+| walgit/ | walgit service | walgit service + owner git clone | git objects for books/<slug>.git |
+| infinity-notes/ | owner publish job via ReleaseOps / Worker | Worker, Pages (via Worker) | books, releases, active-release pointer |
+
+No process in the Worker isolate may construct a key under walgit/.
+
+### Flow
+
+```mermaid
+flowchart LR
+  subgraph writePath [Write path]
+    C[Contributor or authoring agent]
+    W["walgit books/<slug>.git"]
+    C -->|Bearer token, git push main| W
+  end
+
+  subgraph ownerPath [Owner only]
+    J[Owner publish job]
+    B[BookOps gates]
+    R[ReleaseOps]
+    W2[Worker immutable protocol]
+    J --> B --> R --> W2
+  end
+
+  subgraph livePath [Live]
+    R2["R2 infinity-notes/"]
+    WP[Worker / Pages]
+    R2 --> WP
+  end
+
+  W -->|clone by principal me| J
+  W2 -->|plan, lock, upload, rebuild, activate, live-verify, close| R2
+```
+
+GitHub PRs remain platform code only. A markdown book does not enter this GitHub repository.
+
+### Roles
+
+| Role | May write walgit packet | May run BookOps | May hold the Worker release-publish secret | May sign decoder / Welcome |
+| --- | --- | --- | --- | --- |
+| Steward (owner operators) | yes (usually via me) | yes | yes | yes |
+| Independent reviewer | no (review evidence is local / BookOps) | observe / sign review objects | no | decoder / distinctness only, never publish |
+| Contributor | yes, only books/<their-slug>.git once policy.json exists | no | no | no |
+| Authoring agent | yes, using the contributor token; cannot publish | no | no | no — must not self-sign Welcome or decoder |
+| Reader | out of scope | out of scope | no | no |
+
+Until policy.json ships, write tokens are host-wide. Treat that as an incident-class limitation: mint the fewest tokens, never share me, and do not run an open contributor program on the host-wide default. See section 8.
+
+---
+
+## 4. Packet contract
+
+A walgit commit on `main` is the packet. There is no extra envelope format.
+
+The sketch `ledger.json` / `notes/` / `rights/` is refined to the filenames and fields the repo already validates. A single `ledger.json` is rejected on sight. Ledgers live where `loadCanonicalContext` already looks: `book-build/<file>` (`scripts/booklib/validate-ledgers.mjs` `REQUIRED_FILES`).
+
+### 4.1 Exact tree
+
+```text
+books/<slug>.git  (branch: main)
+├── meta.json
+├── notes/
+│   ├── Welcome.md
+│   ├── About.md
+│   ├── concepts/
+│   │   └── <Concept Name>.md
+│   └── threads/
+│       └── <Thread Name>.md
+├── book-build/
+│   ├── source-manifest.json      # schema_version 2, stage finalized; hashes only
+│   ├── source-unit-map.json      # ledger-schema.json $defs/sourceUnitMap
+│   ├── coverage-ledger.json      # $defs/coverageLedger
+│   ├── claim-ledger.json         # $defs/claimLedger
+│   ├── thread-skeleton.json      # $defs/threadSkeleton
+│   ├── visual-inventory.json     # $defs/visualInventory
+│   ├── book-profile.json         # $defs/bookProfile
+│   ├── book-config.json          # meta + root_thread + $defs/approvedWelcome
+│   ├── sections/                 # scripts/book-rewrite/section-schema.json records
+│   │   └── *.json
+│   ├── chapters.json             # required at publish if manifest has chapter_index
+│   ├── concept-inventory.json    # required at publish (--release)
+│   ├── quote-review.json         # required at publish; owner-produced
+│   └── validation-report.json    # decoder_acceptance; human-signed at publish
+├── rights/
+│   └── grants.json               # packet-level grant ids bound to the four scopes
+└── image-manifest.json           # book root; omit on text-only packets
+```
+
+`assets/` is not in the first-wave packet. Fat binaries and EPUBs are forbidden. A later text+image packet may add allowlisted images (PNG / JPEG / GIF / WebP / AVIF) only when `image-manifest.json` marks them `publishable: true` and the matching visual rights grant is approved. Until then, first end-to-end is text-only.
+
+### 4.2 Forbidden in walgit (reject before clone-to-publish)
+
+| Class | Examples | Why |
+| --- | --- | --- |
+| Source-private manuscripts | book-build/source-private/, EPUBs, .docx, raw chapter dumps | Locator verification happens owner-side against a private drop. Packet carries hashes plus locators, not the book. |
+| Secrets | .env, tokens, Wrangler / R2 / Railway keys, principal me, Worker release-publish secret | Contributors never hold platform credentials. |
+| Platform deploy debris | wrangler.toml, .wrangler/, Worker/Pages source | GitHub is the platform-code path. |
+| Fat binaries | EPUBs, video, unrestricted assets/ dumps | walgit cache is about 400 MiB; Worker image allowlist is narrow. |
+| Local-path leakage | bookDir, sourceRoot, absolute validation_report, worktree paths in book-config.json | scripts/booklib/prepare-config.mjs emits these; strip them before push. |
+| Agent-forged human signatures | status "approved" on Welcome / decoder / independent review written by the authoring agent | Humans own those objects. Packet may carry pending. |
+
+notes/source/ is excluded from reader-facing quote checks in scripts/book-rewrite because it is extraction, not reader output. Do not ship it.
+
+---
+
+### 4.3 Required fields mapped to real types
+
+#### meta.json -> BookMeta
+
+Must match packages/create-infinity-notes/template/meta.json and packages/note-processor/src/types.ts:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| id | string | Equals walgit `<slug>` and Worker bookId. Prefer `[a-z0-9][a-z0-9-]{0,127}` to stay inside release-id hygiene. |
+| title | string | Non-blank. Must equal book-build/book-config.json meta.title at publish (public-identity closure). |
+| authors | string[] | At least one named author, all non-blank. |
+| description | string | Non-blank. |
+| noteCount | number | Omit in the packet; Worker rebuild writes it. |
+| coverImage | string | Omit until an image packet exists; then assets/... only. |
+
+No extra identity fields. No reviewer names in meta.json.
+
+#### notes/**/*.md -> Note front matter + CommonMark body
+
+Every note:
+
+```yaml
+---
+title: <display title>
+snippet: <one-line preview>
+type: concept   # or thread; omit only for Welcome/About
+parent: <parent note path>   # threads that are not root
+source_chapter: [1]          # optional
+---
+```
+
+- Welcome.md and About.md are reserved names (scripts/booklib/prepare-config.mjs RESERVED). Inventory notes must not collide.
+- At least one wiki-link graph: Welcome links into the root thread; threads/concepts link each other.
+- Quotes, if any, are attribution-caption blockquotes. Quote publication requires quotation_publication (see section 7).
+- Packet notes are the rendered tree. stageRendered in derive-milestone.mjs re-renders book-build/sections/ and requires byte-identical notes/. Shipping notes without matching sections cannot pass rendered.
+
+#### book-build/source-manifest.json
+
+Not a ledger-schema.json $defs root. Enforced by stageMapped. Frozen from scripts/booklib/validate-ledgers.test.mjs fixture plus stageMapped:
+
+```json
+{
+  "schema_version": 2,
+  "stage": "finalized",
+  "presentation_id": "<slug>",
+  "generated_at": "<ISO-8601>",
+  "corpus_sha256": "<64 hex>",
+  "word_count": 0,
+  "candidates": [
+    {
+      "id": "source-v1",
+      "authorization_scopes": {
+        "private_processing": { "status": "approved" },
+        "quotation_publication": { "status": "pending" },
+        "source_visual_publication": { "status": "pending" },
+        "derived_diagram_publication": { "status": "pending" }
+      }
+    }
+  ],
+  "files": [
+    {
+      "source_unit_id": "unit-1",
+      "order": 1,
+      "path": "unit-1.md",
+      "chapter_index": 1,
+      "classification": "substantive",
+      "candidate_id": "source-v1"
+    }
+  ]
+}
+```
+
+- schema_version 2 and stage "finalized" are mandatory. The v1 generator in scripts/book-rewrite/source-manifest.mjs is not the packet contract.
+- files[].path is a logical source-unit path, not a filesystem path into someone's Downloads folder.
+- corpus_sha256 binds the owner's private manuscript. The manuscript bytes themselves are not in the packet.
+- Do not include source_root.
+- candidates[].authorization_scopes keys are exactly the four scopes in section 7. Packet-level rights/grants.json must name the same candidate ids.
+
+---
+
+#### Ledger files (scripts/booklib/ledger-schema.json)
+
+Every ledger except approvedWelcome carries sourceBinding: schema_version 1 (numeric), source_manifest_sha256 (sha256 of source-manifest.json bytes), source_fingerprint (equals source-manifest.corpus_sha256).
+
+| File | $defs | Publish-blocking highlights |
+| --- | --- | --- |
+| source-unit-map.json | sourceUnitMap | stage mapped; every manifest unit present; heading / synopsis / role meaningful; mapping_status |
+| coverage-ledger.json | coverageLedger | one unit per source unit; arrays for concepts, claim_ids, reasoning, qualifications, objections, examples, evidence, note_coverage, exclusions, gaps; review_status independently_reviewed at publish; aggregate_review |
+| claim-ledger.json | claimLedger | evidence[] with source_unit_id plus locator; at least two reasoning_steps; disposition; editorial_form_review; independent_review_outcome; semantic_distinctness_review.method = human_editorial_review |
+| thread-skeleton.json | threadSkeleton | exactly one root (parent_thread_id null); depth 1-4; computed depth 2-4; all accepted claims present; approval_status approved at publish |
+| visual-inventory.json | visualInventory | every source unit; selected visuals need authorization_scope in {source_visual_publication, derived_diagram_publication} matching publication_kind; rights_decision.status = approved for selected public material |
+| book-profile.json | bookProfile | welcome_path_minimum >= 7; source_scale.substantive_unit_count matches manifest; profile_fingerprint of planning core; editorial plus independent artifactApproval with the eight reviewed_artifact_hashes |
+| book-config.json | welcome is approvedWelcome | meta.id/title/authors/description; root_thread equals the skeleton root name; at least 7 approved reading_paths; paths_fingerprint; Welcome semantic_distinctness_review |
+
+---
+
+book-config.json packet subset (strip generator locals from scripts/booklib/prepare-config.mjs):
+
+```json
+{
+  "meta": {
+    "id": "<slug>",
+    "title": "<title>",
+    "authors": ["<name>"],
+    "description": "<description>"
+  },
+  "root_thread": "<Root Thread Name>",
+  "welcome": {
+    "summary": ["<line>"],
+    "reading_paths": [],
+    "paths_fingerprint": "<64 hex>",
+    "semantic_distinctness_review": {
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null,
+      "method": "human_editorial_review"
+    }
+  }
+}
+```
+
+A contributor may ship status pending. Only a human independent reviewer may flip Welcome distinctness to approved. Authoring agents must leave it pending.
+
+#### book-build/sections/*.json -> section-schema.json
+
+Needed so stageSectionsAuthored / stageRendered / decoder binding can run without inventing a new pipeline. Each file is a closed object with concepts and/or threads as defined in scripts/book-rewrite/section-schema.json. claim_id pattern is A-Za-z0-9 with hyphen or dot separators; concept_id pattern is lowercase kebab-case.
+
+---
+
+#### rights/grants.json (new packet file; binds to existing scope names)
+
+There is no grants schema in-repo today. The scope names are already frozen on source-manifest.json candidates[].authorization_scopes and on visual-inventory.json authorization_scope. The packet file only adds a grant id the steward records when the human grant happens.
+
+```json
+{
+  "schema_version": 1,
+  "kind": "rights/grants",
+  "book_id": "<slug>",
+  "grants": [
+    {
+      "grant_id": "g-private-processing-001",
+      "source_candidate_id": "source-v1",
+      "scope": "private_processing",
+      "status": "approved",
+      "basis": "Steward-recorded license to process this title into notes. No manuscript in packet.",
+      "granted_at": "2026-08-29T00:00:00.000Z"
+    }
+  ]
+}
+```
+
+Closed fields. scope enum = the four names in section 7. status is pending, approved, or denied. grant_id is opaque, steward-issued, unique per (book_id, scope, source_candidate_id). No legal-document blobs, no secrets, no emails.
+
+At publish, for each grant with status approved, source-manifest.json candidates[id].authorization_scopes[scope].status must also be approved. BookOps does not treat the JSON status as the grant; the steward's out-of-band evidence is the grant. The files are the binding.
+
+### 4.4 Minimal viable packet (accept on walgit main)
+
+Enough to clone and fail loudly at the first BookOps milestone, not enough to go live:
+
+1. meta.json with id = slug, title, authors[], description
+2. notes/Welcome.md, notes/About.md, at least one notes/concepts/*.md or notes/threads/*.md with valid front matter and at least one wiki link
+3. book-build/source-manifest.json schema v2 finalized with at least one candidates[] and at least one files[]
+4. book-build/source-unit-map.json reconciling those files
+5. book-build/coverage-ledger.json covering those units (reviews may be pending / not yet independently_reviewed)
+6. rights/grants.json with private_processing = approved for that candidate
+
+Push of that tree is a packet accept. It is not a publication.
+
+---
+
+### 4.5 Validation before publish (owner job, existing oracles)
+
+Run against the clone using the existing BookOps oracles. derive-milestone.mjs remains the single milestone oracle. The publish job does not reimplement it.
+
+Schema validation uses validate-ledgers.mjs plus ledger-schema.json and section-schema.json. Any $defs miss, hash drift, or missing REQUIRED_FILES blocks publish.
+
+Coverage and graph: milestones mapped through graph-approved. Unit, claim, or thread identity drift, fewer than two reasoning steps, illegal graph depth, or missing accepted claims blocks.
+
+Sections and render: sections-authored and rendered. Sections that do not cover accepted claims, or a notes/ tree that is not a deterministic render, block.
+
+Quote checks write book-build/quote-review.json using the existing book-rewrite quote integrity command. Not status passed with release true and current notes_inventory_sha256 blocks.
+
+Decoder: decoder-accepted plus validation-report.json. Missing human_decoder_review with named reviewer, role, and non-future reviewed_at, or dimension scores other than 2, blocks.
+
+Welcome: approvedWelcome in book-config.json. Fewer than 7 approved paths, fingerprint mismatch, or agent-signed distinctness blocks.
+
+Rights: stageReleaseClosure plus validateVisuals. quotation_publication not approved on every source candidate if quotes publish, visual scope mismatch, or a selected asset that is not publishable, blocks.
+
+Identity: public-identity. meta.json must match book-config.meta.
+
+Handoff: schema-v2 BookOps handoff.json. Stale fingerprint or open blockers stop the job.
+
+Release protocol: ReleaseOps plus Worker. Lock held by another book, target-verify mismatch, or live-verify fail blocks.
+
+The owner's private manuscript is attached at book-build/source-private/ on the operator machine. It is never fetched from walgit.
+
+---
+
+## 5. Identity and tokens
+
+### Principals
+
+| Principal | Who | Token | Writes |
+| --- | --- | --- | --- |
+| me | Owner / stewards | Owner-only Bearer | Any repo, including clones for publish. Never share. |
+| contributor-id | One human contributor | One Bearer, write=true | Intended: only books/<slug>.git after policy.json. Today: host-wide (see section 8). |
+| contributor-id-agent | Authoring agent acting for that human | Separate Bearer, write=true | Same repo as the human. Cannot publish. Must not be me. |
+
+Ops mints {principal, token_env, write=true} on Railway. The contributor receives only the Bearer token (out of band, once) and the git URL https://walgit-production.up.railway.app/books/<slug>.git.
+
+They never receive Wrangler, R2, Railway project, or the Worker release-publish secret.
+
+### Push (contributor)
+
+```bash
+git -c http.extraHeader="Authorization: Bearer $TOKEN" \
+  push https://walgit-production.up.railway.app/books/<slug>.git main
+```
+
+First push creates the repo (auto_create_on_push=true). Branch is main. Force-push policy is unspecified until policy.json; treat force-push as steward-only.
+
+### Clone (owner publish job)
+
+Owner clones with principal me. The job must not log the token, write it into the packet, or persist it in BookOps runtime records.
+
+### Rules
+
+- One token per human or agent. Do not reuse tokens across people.
+- Authoring agents use the agent principal, never me, never the Worker release-publish secret.
+- Rotate by minting a new principal token and discarding the old env; do not put rotation procedure in the packet.
+- anonymous_read=false: a contributor cannot read another book's packet without a token that can.
+
+---
+
+## 6. Publish job (architecture only — do not implement here)
+
+One owner job, one book at a time, under the existing active-release lock. Not a Worker cron. Not a contributor action.
+
+### Inputs
+
+- slug / book_id (identical)
+- walgit URL for books/<slug>.git, ref main, recorded commit SHA
+- Owner clone via principal me
+- Owner-held private manuscript for that corpus_sha256, attached read-only at book-build/source-private/ on the job workspace (not fetched from walgit)
+- Operator-machine Wrangler and Worker release-publish configuration already in place
+- BookOps runtime root .infinity-notes/bookops/
+
+### Sequence
+
+1. Clone books/<slug> at the recorded SHA. Refuse if the working tree contains forbidden classes (section 4.2).
+2. Bind source-private from the owner drop whose bytes hash to source-manifest.corpus_sha256. Mismatch is a hard stop (identity-conflict).
+3. Packet lint: tree shape, meta.id equals slug, rights/grants.json present, forbidden classes absent.
+4. BookOps gates: run the existing scan command on the clone, then derive-milestone.mjs. Advance only with consecutive proven milestones. On failure, open the named blocker and do not start ReleaseOps.
+5. Human pauses: decoder (human-review / decoder-review) and Welcome distinctness. Agents cannot clear these. Steward or independent reviewer writes the approval objects bound to artifact hashes.
+6. Quote integrity command; persist book-build/quote-review.json with status passed, release true, and notes_inventory_sha256 equal to the current notes tree hash.
+
+7. ReleaseOps / Worker immutable protocol, only after BookOps reports release-eligible with no open blockers: plan → lock → upload → rebuild → activate pointer → live-verify → close. If another book holds the active-release lock, wait or abort; never interleave uploads.
+8. Persist the recorded walgit commit SHA, the release id, and the Worker live-verify result on the BookOps event log. Close the BookOps presentation as remotely closed only after live-verify succeeds.
+9. If live-verify fails, do not activate a different pointer as a silent rollback. Leave the lock/release incident as a named blocker (release-incident) for a steward.
+
+### Failure and blockers
+
+The job stops at the first hard gate. It does not skip decoder, Welcome, quote-review, or rights to “just ship.” Named blockers (human-review, decoder-review, identity-conflict, release-incident) are immutable events bound to evidence hashes. Clearing a blocker is a human action, then a new job run on the same or a later SHA.
+
+A clone that is a minimal viable packet (section 4.4) is supposed to fail at the first missing milestone. That is a successful dry-run, not a publish.
+
+### Idempotency and lock
+
+- Same slug + same walgit SHA + already live-verified: no-op. Do not cut a second release.
+- Same slug + new SHA: new immutable release. Additive upload; stale renamed notes still need explicit delete then rebuild as in existing deployment docs.
+- One book at a time under the R2 active-release lock. The publish job is the only taker of that lock besides the operator running ReleaseOps by hand.
+- Re-running after a failed live-verify resumes from the recorded plan/lock if still held; it does not invent a parallel plan.
+
+### Outputs
+
+- A new layer under infinity-notes/releases
+- Updated infinity-notes/active-release.json
+- Worker catalog / book JSON for that bookId
+- BookOps remote-closure record
+
+The job never writes to walgit/ except git fetch/clone. It never pushes back to the contributor repo as part of publish.
+
+---
+
+## 7. Rights model
+
+Four scopes already exist on source-manifest candidates[].authorization_scopes and on visual-inventory authorization_scope. This design does not add a fifth.
+
+| Scope | What it allows in the live book | Typical packet status at first push |
+| --- | --- | --- |
+| private_processing | Owner may hash, map, and rewrite from a privately held manuscript. Required for any packet. | approved (steward-recorded) |
+| quotation_publication | Short exact quotes with locators may appear in notes/ | pending until steward grant |
+| source_visual_publication | Source figures/scans may appear as assets | pending; first-wave packets omit assets |
+| derived_diagram_publication | Newly drawn diagrams derived from the work may appear | pending; first-wave packets omit assets |
+
+Who may grant: stewards only, out of band. BookOps and authoring agents evaluate whether the files are consistent with a grant. They never grant.
+
+Where it lives:
+
+- Per-candidate status on book-build/source-manifest.json (existing)
+- Packet-level grant ids on rights/grants.json (new, section 4.3)
+- Visuals additionally on visual-inventory.json rights_decision (existing)
+
+At publish, an approved grant_id for a scope must match approved status on the same source_candidate_id. Mismatch is a hard stop. Legal documents and emails stay out of the packet.
+
+First end-to-end: private_processing approved, other three pending, text-only notes, no assets/. If notes contain attribution quotes, quotation_publication must be approved or those quotes must be removed before publish.
+
+---
+
+## 8. Trust and policy.json hardening (later)
+
+Today any write=true token can create and push any repo path. That is an incident-class limitation, not a product feature.
+
+Until per-repo policy.json is live-tested on this walgit image:
+
+- Mint the fewest tokens possible (target: one first contributor, optionally one agent principal).
+- Never share principal me.
+- Do not announce an open contributor program.
+- Treat force-push as steward-only by convention, even if the server does not yet enforce it.
+- Owner publish job clones with me and records SHA so a later force-push cannot silently replace what was published without a new job.
+
+Later hardening (not in the first implementation):
+
+- Per-repo policy.json on books/<slug>.git locking refs/heads/main to {contributor-id, contributor-id-agent, me}.
+- Deny auto-create for tokens other than me, or restrict create to books/<assigned-slug>.git.
+- Live-test that a second contributor token cannot push a different slug.
+- Then, and only then, mint tokens for a broader set of people.
+
+---
+
+## 9. Operator vs contributor workflows
+
+### Contributor (human or their agent)
+
+1. Receive, out of band, one Bearer token and the URL https://walgit-production.up.railway.app/books/<slug>.git. Nothing else.
+2. Author the packet tree in section 4.1. Leave Welcome distinctness and decoder objects pending. Do not include source-private, EPUBs, secrets, or assets/ on the first wave.
+3. Commit on main. Push:
+
+```bash
+git -c http.extraHeader="Authorization: Bearer $TOKEN" \
+  push https://walgit-production.up.railway.app/books/<slug>.git main
+```
+
+4. Wait. They cannot rebuild, activate, or see operator BookOps. A later challenge (“this quote is wrong”) is a future inbox; it is not this workflow.
+
+### Steward / operator
+
+1. Ask walgit-manager to mint {principal, write=true} and to confirm the slug. Hand the contributor token + URL only.
+2. Keep the manuscript in the existing private drop. Record corpus_sha256.
+3. When a packet SHA is ready, run the owner publish job (section 6).
+4. Sign decoder and Welcome as a human other than the authoring agent. Bind to artifact hashes.
+5. Only then let ReleaseOps take the lock.
+6. On live-verify success, close BookOps remotely. Do not push review objects back to the contributor repo as a requirement of going live (owner workspace is source for signed objects).
+
+### Independent reviewer
+
+Reads the clone or BookOps review objects. Signs decoder / distinctness. Does not hold the Worker release-publish secret. Does not push to walgit unless they are also the contributor for that slug.
+
+### Authoring agent
+
+Uses the contributor-id-agent token. Same packet rules. Must not set human review fields to approved. Must not receive me or platform secrets.
+
+---
+
+## 10. First end-to-end
+
+Goal of the first run: prove inbound git + clone + gate failure/success, not a public catalog of community books.
+
+1. First slug and principal are operator-held `onboard-dry-run`. Do not mint a second principal until this dry-run has failed loudly at a BookOps gate. Optional agent principal waits.
+2. walgit-manager mints the token(s). Operator keeps me unused for this push.
+3. Contributor (or operator acting as them for the dry-run) pushes a **minimal viable packet** (section 4.4).
+4. Owner job clones at that SHA, binds a matching source-private drop if one exists, runs derive-milestone.mjs. Expect a loud stop at the first missing milestone. That is success for step 4.
+5. Iterate the packet on walgit main until BookOps can reach private-authoring-complete except human signatures.
+6. Human decoder + Welcome signatures on the operator machine.
+7. Quote-review and rights closure (private_processing at minimum).
+8. ReleaseOps into infinity-notes/. Live-verify on the Worker. Close.
+9. Confirm the Worker still does not read walgit/ keys. Confirm the contributor token never appeared in Worker/Pages env.
+
+Stop after one book. Do not mint a second contributor token until step 8 has worked once, or until a dry-run through step 4 has been seen at least once and policy.json is scheduled.
+
+---
+
+## 11. Explicit non-goals
+
+- Feed, shelves, curation JSON, homepage bookshelf changes.
+- Accounts, comments, follows, reputation, in-app submit.
+- Tauri, Capacitor, React Native, PWA, mobile app shell.
+- Pointing the Worker at walgit/ objects or git packs.
+- Opening unauthenticated or contributor-held direct rebuild (stays 403 in release-configured mode).
+- GitHub PRs of notes/ or book-build/ into darwinian-org/infinity-notes.
+- Putting EPUBs, source-private manuscripts, tokens, or R2/Wrangler/Railway keys in walgit.
+- Sharing principal me.
+- A fifth rights scope.
+- Community voting on publication, feed placement, or rights.
+- Discord / new chat product as a substitute for the packet + BookOps log.
+
+---
+
+## 12. Frozen decisions
+
+Agreed 2026-08-29. These are no longer open.
+
+1. **Tokens.** Operator dry-run with throwaway principal `onboard-dry-run` first. Then live-test `policy.json` so `books/<slug>.git` `main` is locked to that principal plus `me`. Then mint a real person. Do not mint an outsider onto host-wide write.
+
+2. **Manuscript drop.** Operator-authored books keep `examples/<id>/book-build/source-private`. Community packets use a hash-keyed local cache keyed by `corpus_sha256`. Do not fetch manuscripts from walgit. Private R2 for manuscripts only if the publish job must run off this Mac.
+
+3. **`quote-review.json`.** Owner overwrites and ignores any contributor copy. Owner regenerates at publish. Do not trust a contributor pass. Byte-compare against the owner run is optional later.
+
+4. **Signed decoder / Welcome write-back.** Never write signed review objects back to `books/<slug>.git` in v1. They stay on the operator workspace and BookOps. Revisit steward-only refs after `policy.json` is real.
+
+5. **First slug and principal.** `onboard-dry-run` / `onboard-dry-run`, operator-held. Prove clone plus loud gate failure. Then replay one unpublished campaign book through the publish job. Then a real person after policy.
+
+Not in scope still: feed, mobile, GitHub public lag, MCP authoring tools, Tauri.
