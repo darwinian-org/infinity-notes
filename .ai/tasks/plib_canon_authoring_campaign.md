@@ -1167,6 +1167,48 @@ occurrence across every file in the book directory *before* editing anything;
 fix; then re-read each affected sentence in the rendered output. Searching the
 artifact you intend to edit finds only what you already expected.
 
+### A re-score that was itself wrong, and why deferring to the latest pass is not a rule
+
+the-prince's third pass returned 77/78 and one `needs_repair`: `PR-06`, for
+"the turk and the king of france" (7 words, 2 occurrences), which it classified
+as **unmarked body prose** from Chapter 4.
+
+Checked against the rendered note, both occurrences are:
+
+    line 23   2. **Evidence — The Turk and the King of France as the two exemplars**
+    line 56   - Chapter 4: ... — on the Turk and the King of France as illustrations
+              of the two models
+
+A **bolded point-label** and a **Source References citation**. `audit-verbatim.py
+--min 6` filtered to that note returns those two and nothing else; a grep of the
+whole book directory finds the phrase only there and in the `label` /
+`chapter_ref` fields that generate them. There is no flowing-prose occurrence.
+
+Under the discriminator both evaluators endorse — *a run that names is not a
+defect; a run that asserts is* — this is a naming use, which is how round two
+classified it. And the span is two proper nouns joined by "and the": it cannot be
+reworded without ceasing to name the two rulers Machiavelli names, exactly like
+`PR-31`'s "the Turk and the Soldan", which the same evaluator correctly left
+alone.
+
+**The operator did not overwrite the score.** The evaluator was sent the two
+lines and the filtered audit output and asked to re-examine and rule either way,
+because a rubric file is an independent artifact and silently correcting one
+would destroy the only control this campaign has. If it defends the finding with
+a reason about bolded labels being reader-facing, that reason is worth having.
+
+**The lesson is about method, not about this phrase.** Six re-scores in a row
+found real defects the previous pass missed, which made "the latest pass is
+right" a comfortable default. It is not a rule. The right posture is the one
+these evaluators have been modelling toward the operator: check the claim against
+the artifact, and say so when it does not hold — in either direction.
+
+Worth keeping from that pass regardless of the ruling: a **third** under-floor
+residual in `Love and Fear` ("love and fear can hardly", 5 words) where the brief
+said two, and a genuine rationale defect — `PR-06`'s pre-existing acceptance
+claimed "matching Chapter 4's own account" without ever checking verbatim
+overlap, which is the same unearned-verification pattern found six times now.
+
 ### Repair passes were surgical, not comprehensive — and the fix for that
 
 after-virtue's re-score named the failure exactly: round one "fixed exactly the
