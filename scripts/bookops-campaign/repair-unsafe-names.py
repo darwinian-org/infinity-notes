@@ -15,6 +15,9 @@ bindings break. This does that in one pass:
                             id, not a name, so it is left alone
     sections/*.json         concepts[].name, threads[].name, threads[].parent,
                             and [[wiki links]] anywhere in the file
+    book-config.json        root_thread, welcome summary prose, reading-path
+                            items - Welcome.md renders from these and its wiki
+                            links must resolve against the note tree
 
 New names come from clean_name, which mirrors the platform's own
 prepare-config.mjs sanitisation (":" -> " -", "/" -> " and ").
@@ -157,6 +160,20 @@ def main():
     touched["concept-inventory.json"] = rewrite_json(f"{build}/concept-inventory.json", rename, inventory)
     touched["claim-ledger.json"] = rewrite_json(f"{build}/claim-ledger.json", rename, claims)
     touched["thread-skeleton.json"] = rewrite_json(f"{build}/thread-skeleton.json", rename, threads)
+
+    # book-config.json carries thread names too - root_thread, the welcome
+    # summary prose, and reading_path items - and the renderer resolves its
+    # wiki links against the note tree. Missing it leaves Welcome.md pointing
+    # at a note that no longer exists, which fails the render outright.
+    config_path = f"{build}/book-config.json"
+    if os.path.exists(config_path):
+        text = original = open(config_path, encoding="utf-8").read()
+        for old_name, new_name in rename.items():
+            text = text.replace(old_name, new_name)
+        if text != original:
+            json.loads(text)
+            open(config_path, "w", encoding="utf-8").write(text)
+            touched["book-config.json"] = "rewritten"
 
     # Section records carry the names as identity AND inside [[wiki links]] and
     # prose, so a plain text substitution is the reliable pass here. But that
