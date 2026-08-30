@@ -24,9 +24,9 @@ are cumulative: a book at `graph-approved` counts in every row above it.
 | 0. Preflight | — | 29 / 29 | 1,610 |
 | 1. Mapping | `mapped` | 29 / 29 | 1,610 |
 | 2. Coverage + gap gate | `gap-accepted` | 29 / 29 | 1,610 |
-| 3. Claims/graph + gate | `graph-approved` | 27 / 29 | 1,286 |
-| 4. Sections + render | `rendered` | 23 / 29 | 1,160 |
-| 5. Decoder gate + completion | `private-authoring-complete` | 23 / 29 | 1,160 |
+| 3. Claims/graph + gate | `graph-approved` | 29 / 29 | 1,610 |
+| 4. Sections + render | `rendered` | 27 / 29 | 1,286 |
+| 5. Decoder gate + completion | `private-authoring-complete` | 19 / 29 | 1,092 |
 | 6. Published (separate gate) | live in production | 13 / 29 | 606 |
 
 **Headline:** 23 of 29 books are `private-authoring-complete` (1,160 units,
@@ -487,11 +487,7 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | republic | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | the-communist-manifesto | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | on-liberty | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | discourse-on-the-origin-of-inequality | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
-| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | politics | 21 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | anarchy-state-and-utopia | 26 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | on-the-republic | 27 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
@@ -506,14 +502,18 @@ than editing cells. Dispatch convention: wave = 4 parallel agents; L-tier books
 | discourses-on-livy | 162 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🌐 LIVE |
 | leviathan | 182 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
 | reflections-on-the-revolution-in-france | 203 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ PAC |
-| after-virtue | 30 | ✅ | ✅ | ✅ | · | · | · |  |
-| the-city-of-god | 32 | ✅ | ✅ | ✅ | · | · | · |  |
-| the-prince | 32 | ✅ | ✅ | ✅ | · | · | · |  |
-| republicanism | 32 | ✅ | ✅ | ✅ | · | · | · |  |
-| democracy-in-america | 110 | ✅ | ✅ | · | · | · | · |  |
-| the-federalist-papers | 214 | ✅ | ✅ | · | · | · | · |  |
+| the-origins-of-totalitarianism | 15 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| on-the-genealogy-of-morality | 15 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| the-social-contract | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| state-and-revolution | 19 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| after-virtue | 30 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| the-city-of-god | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| the-prince | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| republicanism | 32 | ✅ | ✅ | ✅ | ✅ | · | · |  |
+| democracy-in-america | 110 | ✅ | ✅ | ✅ | · | · | · |  |
+| the-federalist-papers | 214 | ✅ | ✅ | ✅ | · | · | · |  |
 
-Totals: 23 `private-authoring-complete` (1160 units, 13 of them live) · 4 `graph-approved` (126 units) · 2 `gap-accepted` (324 units) · 29 books / 1,610 units.
+Totals: 19 `private-authoring-complete` (1092 units, 13 of them live) · 8 `rendered` (194 units) · 2 `graph-approved` (324 units) · 29 books / 1,610 units.
 
 ## Pre-release quotation audit: the ten complete-but-unpublished books
 
@@ -664,6 +664,71 @@ quotation defects, and two of them reproduced the defects in their own text:
 
 Every rubric refresh dispatched since must re-read the **rationales**, not only
 the notes, and must not write "verified" about a phrase it did not locate.
+
+### Set-equality can force a false citation (structural, and it is live)
+
+`audit-chapter-refs.py` found **22 suspects across 27 books and 1,678 labelled
+citations**. Twenty-one are content words colliding with a title-page filename
+("constitution", "anarchy", "reason", "notes"). **One is real, and it is in a
+published book.**
+
+`on-liberty`, concept *Self-Regarding Conduct*, `key_examples[1]`:
+
+- label: `Chapter 4: Of the Limits to the Authority of Society Over the Individual, on self-regarding faults and spontaneous penalties`
+- setup: entirely Chapter IV material — "for conduct affecting no one besides himself, all persons of full age and ordinary understanding should have perfect freedom, legal and social..."
+- bound to: `01-02-i-introductory.md`
+- and `section` reads `I Introductory, sovereignty over body and mind`
+
+Both distinctive phrases (`perfect freedom, legal and social`, `self-regarding
+faults`) occur **only** in chapter four's file. So a reader following that
+citation lands in the wrong chapter.
+
+**This is not a slip.** `section-bindings.py` reports that the gate REQUIRES this
+concept's `key_examples[]` to cite exactly `01-02-i-introductory.md`, because the
+gate-signed coverage ledger binds the concept to that one unit. The author had
+Chapter IV material to cite and a gate that forbade citing Chapter IV's file. It
+kept the honest label and took the dishonest binding.
+
+So `stageSectionsAuthored`'s set-equality rule — the mechanism that makes Phase 4
+verifiable — can **force** a false citation whenever a concept's argument spans
+more units than its coverage entry allows. Nothing detects it: the binding is
+valid, the label is unchecked, and link-check passes.
+
+Fixing the instance means editing a gate-signed ledger and republishing a live
+book, so it is held with the other owner-decisions below. The general hazard is
+the more important finding, and it applies to every book in the corpus.
+
+### Held for the owner: misquotations inside gate-signed ledgers
+
+Four books carry known quotation defects in artifacts nobody may edit without
+re-signing the gate. This is **one decision, not four**:
+
+| book | where |
+|---|---|
+| the-social-contract | `claim-ledger.json` 568, 1302, 1310; `coverage-ledger.json` 503, 504, 610, 772 |
+| on-the-genealogy-of-morality | `claim-ledger.json`, `coverage-ledger.json`, `concept-inventory.json` — the inward/inwards and reordered-`deduce` defects |
+| after-virtue | `coverage-ledger.json` unit-020, unit-013, unit-023 |
+| state-and-revolution | `coverage-ledger.json` — one `ready-made state machine` |
+
+None can reach a note on its own: Phase-4 records were authored from these
+ledgers once and are now independent of them. The exposure is any future
+re-derivation. `democracy-in-america`'s 82 unlocated Phase-2 spans are the same
+class at larger scale, still untriaged.
+
+### Rubric-refresh queue (books dropped out of complete by repair)
+
+Repair invalidates the note hashes in a signed decoder acceptance, which drops
+the book below `private-authoring-complete`. That is correct — the gate must not
+be re-applied until an independent rubric re-reads the changed notes, and the
+operator must not re-sign it alone.
+
+| book | notes changed | refresh |
+|---|---|---|
+| the-social-contract | 15 | dispatched |
+| on-the-genealogy-of-morality | 7 | dispatched |
+| the-origins-of-totalitarianism | 1 | **queued** |
+| state-and-revolution | 5 | **queued** |
+| leviathan | repair in flight | not yet |
 
 ### Decision this raises
 
