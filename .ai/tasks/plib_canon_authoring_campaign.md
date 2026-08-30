@@ -1216,23 +1216,44 @@ but the collision was silent.
 
 ### An open standard: where should the verbatim floor sit?
 
-This is now a campaign-level decision, not a per-book one, and the evidence for
-it arrived from three books independently:
+Measured across **all 29 books**, in words of *genuinely unmarked* reproduction
+(`--unmarked-only`, after both instrument fixes):
 
-| floor | what it catches | what it costs |
-|---|---|---|
-| **8 words** (campaign default) | long reproductions | **misses the sentences most worth not reproducing** — an author's signature formulations are short. after-virtue reported 1 defect at 8 and **16** at 6. |
-| **6 words** | signature sentences. Surfaced 7 new defects on the-prince, 15 of after-virtue's 16 | some legitimate hits: terms of art, chapter titles, constitutional clause text |
-| **5 words** | more | **274 runs on the-prince alone** — the evaluator judged this "too many to reclassify without a dedicated pass" and held at 6 |
+| floor | corpus total | vs. 8 |
+|---|---:|---:|
+| **8 words** (campaign default) | **48,297** | — |
+| **6 words** | **83,967** | 1.7x |
+| **5 words** | **126,167** | 2.6x |
 
-Every book measured so far has been judged at **8**, so the corpus has been
-assessed against a floor that three separate evaluators now consider too high.
-Moving to 6 means re-judging books already passed. Staying at 8 means knowingly
-leaving the short-signature class unmeasured.
+The multiplier is not uniform, and the spread is the interesting part. Books
+whose authors write long periodic sentences barely move —
+discourse-on-the-origin-of-inequality 1.3x, the-prince 1.4x, the-spirit-of-the-laws
+1.4x. Books built on short, quotable formulations explode: **a-theory-of-justice
+3.0x, capital-volume-i 2.5x, republicanism 8.4x, the-communist-manifesto 6.6x,
+republic 4.7x**.
 
-A third option worth naming: keep 8 as the *scoring* floor but require every
-rubric to **read** the 6-word list and report on it, which is what the last three
-did voluntarily and which is how all of this was found.
+That is the whole argument for lowering the floor, in one row:
+**`the-communist-manifesto` reports 40 words at 8 and 263 at 6.** A book of
+slogans is invisible at a floor built for paragraphs.
+
+And the argument against, in another: **`the-federalist-papers` reports 0 at 8
+and 820 at 6** — but its 6-word residue is largely literal constitutional clause
+text, which `book-profile.json`'s own `formal_content_obligations` directs it to
+preserve exactly. Lowering the floor there would flag compliance with a rule the
+book is required to follow.
+
+Three options, and the third is what the last four evaluators did unprompted:
+
+1. **Keep 8.** Every book so far was judged there; nothing is re-opened. Accepts
+   that the short-signature class stays unmeasured.
+2. **Move to 6.** Re-opens ~24 books already passed, and would fail notes for
+   preserving constitutional clause wording unless the discriminator is applied
+   by hand to all 83,967 words.
+3. **Keep 8 as the scoring floor; require every rubric to READ the 6-word list
+   and report on it**, applying the naming-versus-asserting discriminator. This
+   is how every defect in the last two days was actually found, it costs no
+   re-opening, and it puts the judgment where a human-equivalent reader is
+   already looking.
 
 ### Decision this raises
 
