@@ -1136,6 +1136,37 @@ and no drift. The rename is clean end to end — About's Thread Organization lis
 the parent's Connections, and the child concept all carry the new name, and
 `audit-note-titles.py` reports zero assertions.
 
+### Four rounds on state-and-revolution, and the gap the repair rules created
+
+The third re-score found the operator's third round still incomplete. Rounds two
+and three each fixed exactly the occurrences their brief named. The defects were
+in more places than any brief listed, because **nobody surveyed the whole book
+before editing**.
+
+Two survivors were on **`Welcome.md`** — the first page a reader sees. They
+survived three rounds because every round searched `sections/*.json` and nothing
+else. Welcome renders from `book-config.json`, which is **neither a section
+record nor a gate-signed ledger**, so it sits in the gap between what repair
+passes look at and what they are forbidden to touch. That gap is a rule defect,
+not an agent error: the repair briefs say "repair in the section records, notes
+regenerate from them", which is true and incomplete.
+
+Three more were in the canonical records — `claim-ledger.json` SAR-19 and
+SAR-23, `concept-inventory.json`, `coverage-ledger.json` — asserting the reverse
+of what the corrected notes now say.
+
+**Resolution:** all five fixed, gates re-signed. Propagating a repair into the
+canonical record so it stops contradicting the notes is distinct from rewriting
+a ledger's *original* editorial content; that second thing remains the owner's
+decision and is untouched here and on the other four books.
+`reviews/sar-gap-review-packet.json` keeps both defects deliberately — it is a
+frozen Phase-2 review snapshot and rewriting it would falsify the record.
+
+**The method, now proven, that all repair passes should use:** survey every
+occurrence across every file in the book directory *before* editing anything;
+fix; then re-read each affected sentence in the rendered output. Searching the
+artifact you intend to edit finds only what you already expected.
+
 ### An open standard: where should the verbatim floor sit?
 
 This is now a campaign-level decision, not a per-book one, and the evidence for
