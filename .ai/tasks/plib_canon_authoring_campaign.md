@@ -1167,6 +1167,53 @@ occurrence across every file in the book directory *before* editing anything;
 fix; then re-read each affected sentence in the rendered output. Searching the
 artifact you intend to edit finds only what you already expected.
 
+### Repair passes were surgical, not comprehensive — and the fix for that
+
+after-virtue's re-score named the failure exactly: round one "fixed exactly the
+span the previous rubric named and left sibling instances of the identical
+near-verbatim pattern elsewhere in the same note untouched." Its snippet was
+fixed while its Examples section kept the same lift. **8 of the 14 notes round
+one touched still carried a residual run of the same pattern**, and 13 notes
+never previously flagged failed once the dash bug was fixed. 16 -> 21.
+
+the-prince's round two shows the method that works, stated by the agent itself:
+
+> the rubric samples per-note dimensions, `audit-verbatim.py` is exhaustive, and
+> they aren't the same guarantee
+
+So it enumerated **every unique phrase in all 148-158 remaining `--min 6` hits**
+and traced each to its containing note, rather than working the failures list.
+That is how it found a tenth defect nobody had flagged — a 6-word lift in
+`hatred-and-contempt` that had been present in the baseline all along. **Repair
+briefs now say: work from the run list, not the note list.**
+
+That round also demonstrates why rewriting needs its own guard. Two of its own
+rewrites drifted — one deleted the alliance-with-the-defeated-enemy mechanism
+entirely, leaving prose that was verbatim-clean and no longer explained the
+anecdote; the other swapped Machiavelli's *fear* framing for objective danger,
+contradicting the note's own `qualification` field. Both were caught before
+finalizing. **And the correction to the second introduced a fresh 7-word match**,
+caught only because the agent re-ran the audit instead of assuming its fix was
+safe.
+
+### A useful discriminator, from the after-virtue evaluator
+
+> A run that **names** a thing — a doctrinal label, a technical term, a chapter
+> title — is not a defect. A run that **asserts or explains** a claim is.
+
+On that rule it kept "an Aristotelian but not yet a Thomist" and failed "there is
+no such thing as behavior...". The hard case it named precisely:
+"the precepts of rational ethics" alone would be a name, but reproduced inside
+the source's own three-item enumeration it is *structure*, not a term.
+
+### Operational: the session scratchpad is shared across the fleet
+
+An evaluator had its `build_rubric.py` overwritten mid-task by a concurrent agent
+using the same generic filename. The scratchpad is **not** isolated per agent.
+Briefs now direct agents to put scratch files inside their own book directory
+with a book-specific prefix, or to use uniquely-named files. No data was lost,
+but the collision was silent.
+
 ### An open standard: where should the verbatim floor sit?
 
 This is now a campaign-level decision, not a per-book one, and the evidence for
