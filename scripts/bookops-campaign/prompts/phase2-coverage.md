@@ -72,6 +72,18 @@ translator-firewall over a book's endnotes when those notes were the author's ow
 first-person prose. Both times the agent checked and was right. Correct the brief
 in your report rather than working around it silently.
 
+**IF YOU BUILD YOUR OWN QUOTE CHECKER, TEST THE CHECKER.** Two agents in this
+campaign wrote one and later found it silently broken — one used
+`split("\n")`, which overcounts by one on trailing-newline files and passed a
+locator citing line 111 of a 110-line file; another's curly-quote normalisation
+was a no-op because both sides of the replace were already ASCII, so it did no
+normalising at all and reported clean. The operator's own checker has had six
+such bugs. Before trusting yours, feed it a phrase you KNOW is in the source and
+one you know is not, and confirm it says so. Better: use the committed
+`python3 scripts/bookops-campaign/audit-quotes.py <book> --phase2`, which scans
+ledger and packet prose and has been measured against known-clean and
+known-defective books.
+
 HONESTY CONTRACT: this is source-grounded editorial work. Read the actual unit text — the map's synopses are a spine, not a substitute. Never fabricate a concept, an evidence range, or an exclusion reason. If you could not read a unit fully, say so in that unit's `gaps` AND in your final report.
 
 FINAL REPORT: unit count, concepts proposed, proposed claim ids, the exact derive-milestone output, and any unit you could not fully ground.
