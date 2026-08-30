@@ -45,6 +45,35 @@ CASES = [
      "absent"),
     # The substring trap that false-passed a sibling agent's own checker.
     ("the-prince", "virtu", False, "source has virtu with a grave accent"),
+
+    # --- the denoise fallback pass -------------------------------------------
+    # These were unverifiable before the fallback existed, and each exercises a
+    # different rule in it. Without them the fallback had no coverage at all,
+    # which is how a loosened check would slip through unnoticed.
+
+    # Marginal line numbers extracted inline, plus a hyphen-split word:
+    # "there was no impossibil- 10 ity discoverable"
+    ("leviathan", "no impossibility discoverable", True,
+     "critical-edition line numbers and a hyphen-split word"),
+    # A digit glued to the FOLLOWING word: "the thing we see, is in 10one place"
+    ("leviathan", "the thing we see, is in one place; the apparence, in another", True,
+     "line number glued to the next word"),
+    # A soft hyphen mid-word: "belonged to the civill \u00adsoveraigne"
+    ("leviathan", "the canonizing, or making of the scripture law, belonged to the civill soveraigne.",
+     True, "soft hyphen inside a word"),
+    # An editor's bracket mid-sentence, which a faithful quotation drops:
+    # "but to smash it [marxs italics-the original is zerbrechen], and this is"
+    ("state-and-revolution",
+     "to transfer the bureaucratic-military machine from one hand to another, but to smash it, and this is the precondition",
+     True, "editorial interpolation dropped, and the space it strands"),
+
+    # The fallback must NOT rescue a phrase the author did not write. leviathan
+    # is the book with the most page furniture, so if denoise were going to
+    # over-match anywhere it would be here.
+    ("leviathan", "no man can be representative of any people that hath not first borne their person by their consent",
+     False, "fabricated quotation - denoise must not rescue it"),
+    ("leviathan", "ignorance is no excuse", False,
+     "source reads: ignorance of the law, is no good excuse"),
 ]
 
 
