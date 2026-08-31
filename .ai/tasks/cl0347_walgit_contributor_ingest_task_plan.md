@@ -5,9 +5,9 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Execution-ready — GATE 2 passed and primary-worktree baseline green 2026-08-30
+**Status:** Execution in progress — GATE 2 passed; evidence-driven live-preflight amendment recorded 2026-08-31
 **Created:** 2026-08-30
-**Updated:** 2026-08-30 after execution-readiness audit and primary-worktree correction
+**Updated:** 2026-08-31 after authenticated live preflight exposed and isolated two implementation-boundary defects
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
 **Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance; an nginx edge enforces principal-to-repository access before requests reach walgit. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
 **Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, nginx tested in Docker, Railway, Cloudflare Workers/Pages.
@@ -98,6 +98,23 @@ node scripts/booklib/derive-milestone.mjs --release \
 
 The authenticated walgit `ls-remote` and live catalog/roster scan must use the token-safe transport and preflight tooling created below; do not put bearer tokens in command arguments.
 
+### Execution evidence amendment — 2026-08-31
+
+These observations were produced by the implemented lane against the configured Railway production service. They amend the execution baseline; they do not change the selected architecture or relax any trust boundary.
+
+1. A token-safe authenticated `ls-remote` against `https://walgit-production.up.railway.app/books/onboard-dry-run.git` proved `refs/heads/main` is exactly `9911f1bf306cf707020e3f3f9c32fbca3b161d7c`.
+2. Railway exposes the operator-held secret by the name `WALGIT_TOKEN_ONBOARD_DRY_RUN`. The value was never printed, placed in argv, persisted in a packet/event, or passed into the Git child environment.
+3. The first CLI attempt relied on `RAILWAY_PUBLIC_DOMAIN`, but `railway run` did not provide that value in the child environment. The job refused at `fetch-inspect` with `Walgit base URL is required`, before network access or a packet digest. The live command now supplies the already observed public base explicitly rather than assuming Railway will inject it.
+4. A second attempt supplied the explicit `--base-url` and exposed a separate implementation defect: `createDefaultEffects(...)` read the orchestration wrapper rather than the captured CLI input, so the valid value still did not reach the secure transport. The failure again occurred before a packet digest and wrote no refusal event or blocker. A focused regression test now proves exact base URL, slug, SHA, and token-source propagation.
+5. After that wiring correction, authenticated fetch, main-ancestry proof, object inspection, materialization, packet digesting, packet lint, and contributor-authority checks all passed. The live packet digest observed at the next boundary was `eb3131371839cbe0dd482fced57df185df1a7a8f96a058eb9eca9acb865730c3`.
+6. The run then failed at `source-bind` because macOS returned the lexical job path under `/var/folders/...` while `realpath` returned the same directory under `/private/var/folders/...`. The packet leaf was a real directory, not a symlink; the implementation incorrectly equated different ancestor spellings with an unsafe leaf.
+7. The source-cache unit fixtures had canonicalized their temporary roots before calling the binder, so they did not exercise the real fetch-to-bind seam. This is a demonstrated coverage gap, not evidence that the source-cache design is wrong.
+8. The verified synthetic source cache was seeded owner-side at corpus SHA-256 `006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27`, with one regular source unit. `.infinity-notes/source-cache/` is owner-private runtime state and must remain ignored.
+9. After all failed dry-runs, the `onboard-dry-run` presentation had zero walgit refusal events and zero `blk-walgit-onboard-dry-run-*` blockers. The release seam was not reached.
+10. No observed output contained the bearer value, a token file, or a private source path. The next live attempt must reconfirm this rather than infer it from the earlier runs.
+
+**Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
+
 ---
 
 ## Frozen guardrails
@@ -121,10 +138,10 @@ The completed state is one provenance-bound publication lane with explicit human
 
 - [x] The canonical Issue Tracker ID, amended GATE 1, GATE 2 approval, reviewed commits, and primary-worktree baseline are all evidenced.
 - [x] The unrelated Welcome-byline generator/output migration is closed for every current generator-owned workspace, with private rollback/evidence retained and legacy exceptions handed to the migration inventory.
-- [ ] Active BookOps blockers are derived from immutable blocker plus resolution history; reconciliation is idempotent and handoffs are checked against real observation/acceptance events.
-- [ ] Packet inspection happens before checkout and rejects every forbidden mode, path, size, identity, secret, and authority condition in the case catalog.
-- [ ] `source-private` is materialized only from a digest-verified owner cache/workspace and never aliases or mutates the cache.
-- [ ] Contributor-supplied waivers, approved grants, human reviews, decoder acceptance, and handoffs have zero release authority.
+- [x] Active BookOps blockers are derived from immutable blocker plus resolution history; reconciliation is idempotent and handoffs are checked against real observation/acceptance events.
+- [x] Packet inspection happens before checkout and rejects every forbidden mode, path, size, identity, secret, and authority condition in the case catalog.
+- [ ] `source-private` is materialized only from a digest-verified owner cache/workspace and never aliases or mutates the cache; Task 2.4a must close the demonstrated macOS ancestor-alias regression before this criterion is complete.
+- [x] Contributor-supplied waivers, approved grants, human reviews, decoder acceptance, and handoffs have zero release authority.
 - [ ] `onboard-dry-run` at `9911f1bf306cf707020e3f3f9c32fbca3b161d7c` produces one idempotent `gap-accepted` refusal and zero release calls; its denylist prevents publication even with forged eligible inputs.
 - [ ] Every release lock contains exact `{kind:"walgit", slug, sha, packet_sha256}` provenance or explicit evidenced break-glass provenance.
 - [ ] `politics-as-a-vocation` completes an exact text-only replacement release through the walgit lane, Pages deployment, live matrix, closure, and same-SHA idempotent rerun.
@@ -194,6 +211,15 @@ The completed state is one provenance-bound publication lane with explicit human
 - **Answer 1 — exact replacement of `politics-as-a-vocation` (selected):** Stage its current canonical workspace, prove the walgit clone rebuilds the identical release inventory, and publish an explicit `replacement` release. *Pros:* smallest text-only eligible book, no asset variables, exercises the real lock. *Cons:* adds a new immutable layer without new reader content.
 - **Answer 2 — publish an eligible unpublished book:** *Pros:* adds reader value and proves addition semantics. *Cons:* combines ingest validation with new catalog activation and reader-visible change.
 - **Decision:** Use Answer 1. Abort if the same-day preflight no longer proves live membership, release eligibility, zero publishable assets, or exact input parity.
+
+### Decision G — canonical disposable-workspace paths
+
+- **Situation:** The secure Git transport creates a fresh directory below Node's operating-system temporary root and materializes the inspected packet there. On macOS, `tmpdir()` and `mkdtempSync()` returned `/var/folders/...`, while `realpath()` returned the same directory below `/private/var/folders/...`.
+- **Complication:** `source-cache.mjs` required the caller's lexical directory spelling to equal `realpath()` exactly. That rejected a real, non-symlink packet directory solely because an ancestor was an operating-system alias. Existing unit fixtures called `realpathSync()` before the binder and therefore did not exercise this boundary.
+- **Question:** How should the source binder distinguish a harmless aliased ancestor from a symlink or traversal at the trusted leaf?
+- **Answer 1 — verify the leaf, then normalize and contain (selected):** Resolve the input lexically, require `lstat` on that exact leaf to report a directory rather than a symlink, obtain its canonical `realpath`, and use only that canonical path for child containment, inventory, inode, and copy checks. *Pros:* preserves the intended security boundary, works with real macOS temporary directories, and centralizes the canonical path used downstream. *Cons:* tests must deliberately cover both lexical and canonical spellings.
+- **Answer 2 — require callers to pre-canonicalize every path:** Reject whenever the lexical spelling differs from `realpath`. *Pros:* a superficially simple precondition. *Cons:* treats an operating-system ancestor alias as hostile, makes correct behavior depend on caller path spelling, and already failed the authenticated live seam despite a non-symlink leaf.
+- **Decision:** Use Answer 1. Continue to reject a leaf symlink, child symlink, hard-link alias, traversal, non-regular entry, and inventory/hash drift. Do not weaken `verifySourcePrivateAgainstManifest`; pass it the canonical root produced at the boundary.
 
 ---
 
@@ -729,6 +755,68 @@ git add scripts/walgit-publish/source-cache.mjs scripts/walgit-publish/source-ca
 git commit -m "[walgit-publish] bind private source by canonical corpus hash"
 ```
 
+### Task 2.4a: Normalize verified disposable roots before source binding
+
+This corrective task was added from the authenticated 2026-08-31 live preflight. It is required before Task 3.3 resumes.
+
+**Files:**
+
+- Modify: `scripts/walgit-publish/source-cache.mjs`
+- Modify: `scripts/walgit-publish/source-cache.test.mjs`
+
+**Step 1: Write failing boundary tests.**
+
+Cover both forms of the demonstrated distinction:
+
+1. A packet directory whose leaf is a real directory but whose ancestor is reached through an alternate/aliased path must be accepted and normalized before binding. Use the actual uncanonicalized `mkdtempSync(join(tmpdir(), ...))` result when `resolve(path) !== realpathSync(path)`; use a temporary ancestor alias as the portable equivalent on hosts where those strings are already equal.
+2. A packet leaf that is itself a symlink must still be rejected.
+3. Child symlinks, hard-link aliases, path escapes, byte drift, and extra/missing units must remain rejected.
+4. Success must return the same path-free evidence and copy independent regular files; failure must leave no partial `source-private` tree.
+
+Do not pre-canonicalize every fixture before calling `bindSourcePrivate`; at least one test must cross the same lexical fetch-to-bind seam as production.
+
+**Step 2: Run RED.**
+
+```bash
+node --test scripts/walgit-publish/source-cache.test.mjs
+```
+
+Expected before the correction: the aliased-ancestor case fails with `packet root must be a canonical directory`, matching the live failure. The leaf-symlink case already fails and must remain green throughout the correction.
+
+**Step 3: Implement verify-then-normalize semantics.**
+
+Replace lexical-equality-as-safety with one boundary helper whose contract is:
+
+```js
+function canonicalDirectoryLeaf(path, label) {
+  const lexical = resolve(path);
+  const leaf = lstatSync(lexical, {throwIfNoEntry: false});
+  if (!leaf?.isDirectory() || leaf.isSymbolicLink()) {
+    throw new Error(`${label} must be a non-symlink directory`);
+  }
+  return realpathSync(lexical);
+}
+```
+
+Use the returned canonical root for every manifest join, containment check, inventory walk, inode check, verification call, and destination copy. Keep `verifySourcePrivateAgainstManifest` strict by passing it that canonical root; do not relax its contract.
+
+**Step 4: Run focused and seam-level GREEN.**
+
+```bash
+node --test scripts/walgit-publish/source-cache.test.mjs
+node --test scripts/walgit-publish/publish-from-walgit.test.mjs
+pnpm walgit-publish:test
+```
+
+Expected: the ancestor-alias regression passes; the direct leaf-symlink and all existing source-cache refusal cases pass; the default fetch-to-bind integration reaches the canonical milestone boundary rather than failing on path spelling.
+
+**Step 5: Commit the correction independently.**
+
+```bash
+git add scripts/walgit-publish/source-cache.mjs scripts/walgit-publish/source-cache.test.mjs
+git commit -m "[walgit-publish] normalize disposable source paths"
+```
+
 ### Task 2.5: Stage canonical operator packets before the replay
 
 **Files:**
@@ -834,6 +922,7 @@ git commit -m "[walgit-publish] regenerate quote evidence from owner state"
 - Create: `scripts/walgit-publish/publish-from-walgit.test.mjs`
 - Create: `scripts/walgit-publish/bookops-events.mjs`
 - Create: `scripts/walgit-publish/bookops-events.test.mjs`
+- Modify: `scripts/walgit-publish/stage-packet.mjs` (reuse the shared BookOps event adapter)
 
 **Step 1: Write failing orchestration tests.**
 
@@ -841,7 +930,7 @@ Cover the exact sequence: fetch/inspect → packet lint → owner authority chec
 
 **Step 2: Add refusal/idempotency tests.**
 
-Cover named gate errors verbatim, content-addressed refusal event, repeated same refusal as no-op, healthy predecessor chain, matching blocker creation without duplicates, token redaction, contributor packet with approved owner fields, and explicit release denial for `onboard-dry-run` even with a forged eligible fixture.
+Cover named gate errors verbatim, content-addressed refusal event, repeated same refusal as no-op, healthy predecessor chain, matching blocker creation without duplicates, token redaction, contributor packet with approved owner fields, and explicit release denial for `onboard-dry-run` even with a forged eligible fixture. The operator staging event and gate-refusal event must use one shared chain reader/appender; do not retain separate implementations with different fork/idempotency behavior.
 
 **Step 3: Run RED.**
 
@@ -878,40 +967,184 @@ Expected: PASS.
 ```bash
 git add scripts/walgit-publish/publish-from-walgit.mjs \
   scripts/walgit-publish/publish-from-walgit.test.mjs \
-  scripts/walgit-publish/bookops-events.mjs scripts/walgit-publish/bookops-events.test.mjs
+  scripts/walgit-publish/bookops-events.mjs scripts/walgit-publish/bookops-events.test.mjs \
+  scripts/walgit-publish/stage-packet.mjs
 git commit -m "[walgit-publish] orchestrate canonical gates and durable refusals"
+```
+
+### Task 3.2a: Prove parsed CLI inputs cross the real default-effect boundary
+
+This corrective task was added from the first authenticated 2026-08-31 CLI preflight. Dependency-injected sequence tests remain necessary but are not sufficient evidence that the production defaults consume the same input object.
+
+**Files:**
+
+- Modify: `scripts/walgit-publish/publish-from-walgit.mjs`
+- Modify: `scripts/walgit-publish/publish-from-walgit.test.mjs`
+
+**Step 1: Preserve the observed failure as a regression test.**
+
+Construct `createDefaultEffects(input, dependencies)` with a captured CLI input containing an exact base URL, slug, full SHA, and token source. Supply a test transport that records its arguments and materializes a small regular-file packet. Invoke the default fetch effect through the same orchestration-context wrapper used by `runPublishJob`.
+
+Assert that the transport receives the captured CLI values—not similarly named fields on the wrapper—and that the returned packet digest is a lowercase SHA-256 value. The test must never serialize the token value.
+
+**Step 2: Confirm RED against the pre-correction implementation.**
+
+```bash
+node --test scripts/walgit-publish/publish-from-walgit.test.mjs
+```
+
+Expected before the correction: `Walgit base URL is required` even though the captured CLI input contains one, reproducing the live failure.
+
+**Step 3: Bind defaults to one captured input contract.**
+
+`createDefaultEffects(input, dependencies = {})` closes over the parsed input. Every default effect reads identity/configuration from that captured object; the per-call argument contains only evolving job context such as the fetched packet, ledger result, and derived milestone. Keep production dependencies as defaults and permit test-only injection at construction time.
+
+Add the protected environment token source contract:
+
+- `--token-env` names a validated environment variable; it never accepts a token value.
+- the parent process may read that value;
+- the Git child environment removes both token-named variables and any variable containing the token value;
+- the token remains in the mode-0600 temporary Git config only;
+- error/result serialization never contains the token value.
+
+**Step 4: Run GREEN and broader affected tiers.**
+
+```bash
+node --test scripts/walgit-publish/publish-from-walgit.test.mjs
+pnpm walgit-publish:test
+pnpm test:bookops
+pnpm test:booklib
+```
+
+Expected: exact default argument propagation passes, the injected orchestration sequence remains unchanged, token-redaction cases pass, and all canonical BookOps/booklib gates remain green.
+
+**Step 5: Commit the wiring correction independently.**
+
+```bash
+git add scripts/walgit-publish/publish-from-walgit.mjs \
+  scripts/walgit-publish/publish-from-walgit.test.mjs
+git commit -m "[walgit-publish] bind CLI inputs through default effects"
 ```
 
 ### Task 3.3: Prove the live dry-run refusal
 
 **Files:**
 
+- Modify: `.gitignore`
+- Runtime only: `.infinity-notes/source-cache/`
 - Runtime only: `.infinity-notes/bookops/`
 - Record: Issue page progress toggle and Issue Thread evidence entry
 
-**Step 1: Run preflight without mutation.**
+**Step 1: Reconfirm the exact live identity without exposing credentials.**
 
-```bash
-node scripts/walgit-publish/publish-from-walgit.mjs \
-  --slug onboard-dry-run \
-  --sha 9911f1bf306cf707020e3f3f9c32fbca3b161d7c \
-  --principal-class contributor \
-  --dry-run
+Use Railway's production service context and the token-safe Git configuration path. Expected:
+
+```text
+service=walgit
+environment=production
+public base=https://walgit-production.up.railway.app/books
+refs/heads/main=9911f1bf306cf707020e3f3f9c32fbca3b161d7c
+token source=WALGIT_TOKEN_ONBOARD_DRY_RUN
 ```
 
-Expected: exit 1, `blocked at gap-accepted`, exact independent-review error, no BookOps event, no release call.
+The variable name may be recorded; its value may not. A different ref, service, environment, or public base is identity drift and stops the task. Do not edit the plan to fit an unexplained live value.
 
-**Step 2: Review output for secret leakage and exact SHA.**
+**Step 2: Establish and verify the owner-private source-cache prerequisite separately from preflight.**
 
-Expected: no bearer value, token path, or private source path appears.
+First add and verify the ignore boundary:
 
-**Step 3: Obtain approval to record the refusal, then run `--apply`.**
+```gitignore
+/.infinity-notes/source-cache/
+```
+
+Then seed or verify the synthetic cache from the checked-in synthetic-only fixture through the canonical helper:
+
+```bash
+node --input-type=module - <<'NODE'
+import {readFileSync, realpathSync} from "node:fs";
+import {resolve} from "node:path";
+import {seedSourceCacheFromOperator} from "./scripts/walgit-publish/source-cache.mjs";
+
+const book = realpathSync("./scripts/walgit-publish/fixtures/onboard-dry-run");
+const manifest = JSON.parse(
+  readFileSync(`${book}/book-build/source-manifest.json`, "utf8"),
+);
+const result = seedSourceCacheFromOperator({
+  cacheRoot: resolve(".infinity-notes/source-cache"),
+  sourceRoot: `${book}/book-build/source-private`,
+  manifest,
+});
+console.log(JSON.stringify(result));
+NODE
+git check-ignore -v .infinity-notes/source-cache/006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27/unit-1.md
+```
+
+Expected: `fileCount=1`, corpus SHA-256 `006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27`, status `seeded` on the first authorized write or `hit` thereafter, and an explicit repository-owned ignore match. This owner-private cache write is a prerequisite; it is not part of the later non-mutating dry-run.
+
+Commit only the ignore rule, never the runtime cache:
+
+```bash
+git add .gitignore
+git commit -m "[walgit-publish] ignore private source cache"
+```
+
+**Step 3: Snapshot the no-mutation baseline.**
+
+```bash
+find .infinity-notes/bookops/events/presentations/onboard-dry-run \
+  -maxdepth 1 -type f -name '*.json' 2>/dev/null | wc -l
+find .infinity-notes/bookops/blockers \
+  -maxdepth 1 -type f -name 'blk-walgit-onboard-dry-run-*.json' 2>/dev/null | wc -l
+```
+
+Expected before the first successful refusal apply: both counts are zero. Any existing record must be inspected and reconciled by exact event/blocker identity; never delete it to force the expected count.
+
+**Step 4: Run the authenticated preflight without BookOps or release mutation.**
+
+```bash
+railway run \
+  --project f3b5cdd8-1318-497c-a010-fbde0701fa78 \
+  --environment production \
+  --service walgit \
+  --no-local -- \
+  node scripts/walgit-publish/publish-from-walgit.mjs \
+    --base-url https://walgit-production.up.railway.app/books \
+    --token-env WALGIT_TOKEN_ONBOARD_DRY_RUN \
+    --slug onboard-dry-run \
+    --sha 9911f1bf306cf707020e3f3f9c32fbca3b161d7c \
+    --principal-class contributor \
+    --dry-run
+```
+
+Expected: exit 1 with all of the following exact evidence:
+
+- `status=refused`;
+- `gate=gap-accepted`;
+- `sha=9911f1bf306cf707020e3f3f9c32fbca3b161d7c`;
+- `packetSha256=eb3131371839cbe0dd482fced57df185df1a7a8f96a058eb9eca9acb865730c3`;
+- exact first-blocker error `coverage-ledger.json: unit-1 review_status must be independently_reviewed`;
+- `refusal=null` because dry-run cannot append BookOps evidence;
+- zero release-seam calls.
+
+The packet digest is an observed input identity, not a value to preserve by force. If the same live SHA produces a different digest, stop for object/inventory investigation before any apply.
+
+**Step 5: Prove cleanup, non-mutation, and secret absence.**
+
+Repeat the Step 3 counts and compare them to the baseline. Expected: unchanged counts, no release journal/lock, and no retained temporary packet checkout. Review stdout/stderr/result objects for the bearer value, `WALGIT_TOKEN_ONBOARD_DRY_RUN`'s value, token-file paths, cache paths, private source paths, and temporary job paths. Expected: none appear. The configured environment-variable name and public base URL are non-secret and may appear.
+
+**Step 6: Obtain exact approval to record this refusal, then run `--apply`.**
+
+Use the same Railway context, base URL, token source name, slug, SHA, and principal class as Step 4; change only `--dry-run` to `--apply`. Approval binds the exact SHA, packet digest, gate, and ordered error list above. A mismatch requires a new dry-run and renewed approval.
 
 Expected: one refusal event and one active named blocker are appended; ReleaseOps/Worker receive zero calls.
 
-**Step 4: Rerun `--apply`.**
+**Step 7: Rerun the exact `--apply`.**
 
-Expected: idempotent no-op for the same refusal evidence, not a duplicate/fork.
+Expected: idempotent no-op for the same refusal evidence, not a duplicate/fork. The event ID, blocker ID, predecessor identity, packet digest, gate, and ordered error list remain exact; event and blocker counts do not increase.
+
+**Step 8: Record the live proof.**
+
+Add a newest-first Issue Thread progress toggle containing the service/environment, full walgit SHA, packet digest, corpus digest, exact refusal gate/error, event ID, blocker ID, idempotent-rerun result, zero release calls, and secret/temporary-path review. Do not record the token value or a private filesystem path.
 
 ---
 
@@ -1501,6 +1734,7 @@ The PR description includes the mandatory `Testing & CI evidence` section. The i
 ### Behaviors and invariants
 
 - Packet bytes are inspected before checkout and bounded before materialization.
+- A verified non-symlink directory leaf is normalized to one canonical root before containment checks; an operating-system/ancestor alias is not confused with a leaf or child symlink.
 - Tokens never appear in argv, logs, committed config, packets, events, fixtures, or snapshots.
 - Contributor packets cannot assert owner grants, human approvals, decoder acceptance, or handoff authority.
 - Owner release authority is reconstructed from private grant state plus healthy BookOps observations, acceptance events, handoff, and active-blocker projection.
@@ -1517,7 +1751,7 @@ The PR description includes the mandatory `Testing & CI evidence` section. The i
 ### Layer ownership
 
 - **Unit:** `pnpm walgit-publish:test` for packet, Git, cache, staging, audit, orchestration, release state, migration; BookOps Vitest for blockers/handoff; Worker Vitest for release provenance.
-- **Integration:** local bare Git remotes with real `git`; real booklib subprocesses over synthetic packet fixtures; nginx Docker tests with a fake/private upstream.
+- **Integration:** local bare Git remotes with real `git`; the production default-effect stack from parsed CLI input through fetch, materialization, and source bind; real uncanonicalized `tmpdir()` paths plus portable ancestor-alias fixtures; real booklib subprocesses over synthetic packet fixtures; nginx Docker tests with a fake/private upstream.
 - **Live smoke:** authenticated clone of `onboard-dry-run`, Railway health/readiness, exact edge ACL matrix, policy install/GET, token revocation.
 - **Production E2E:** text replacement, asset replacement, Pages deploy, API/catalog/search/reading/chat/browser/mobile verification, closure and idempotent rerun.
 
@@ -1532,15 +1766,16 @@ The PR description includes the mandatory `Testing & CI evidence` section. The i
 7. Operator staging.
 8. Owner-only quote audit.
 9. Gate/refusal orchestration.
-10. Live dry-run refusal.
-11. Release provenance lock.
-12. Resumable release adapter.
-13. Text replacement proof.
-14. Edge ACL and containment.
-15. Contributor refusal.
-16. Migration inventory and bulk staging.
-17. Asset replacement proof.
-18. Skill/runbook cutover guard.
+10. Default CLI-input wiring and disposable-root canonicalization regressions.
+11. Live dry-run refusal.
+12. Release provenance lock.
+13. Resumable release adapter.
+14. Text replacement proof.
+15. Edge ACL and containment.
+16. Contributor refusal.
+17. Migration inventory and bulk staging.
+18. Asset replacement proof.
+19. Skill/runbook cutover guard.
 
 Every code task follows: one behavior test → confirm meaningful failure → minimal implementation → focused green → broader affected tier → commit. Do not batch several RED behaviors behind an untested implementation.
 
@@ -1549,9 +1784,9 @@ Every code task follows: one behavior test → confirm meaningful failure → mi
 - Git: invalid slug/SHA, SHA not on main, symlink, submodule, unsafe mode, collision, LFS, file/blob/total limits, cleanup, secret redaction.
 - Packet: minimum contributor, operator release, forbidden classes, identity mismatch, missing/extra fields, image-manifest mismatch, assets by principal class.
 - Authority: forged handoff/event IDs, active/resolved blocker, approved contributor review, missing owner grant, stale grant, pending contributor evidence.
-- Source: cache hit/miss, mismatch, path escape, symlink/hard link, extra/missing file, operator fallback, immutable cache.
+- Source: cache hit/miss, mismatch, path escape, real leaf below an aliased ancestor, direct leaf symlink, child symlink/hard link, extra/missing file, operator fallback, immutable cache.
 - Quote: hostile waiver, owner waiver, stale waiver, warning/failure, current notes binding.
-- Orchestration: failure at every boundary, exact first blocker, no downstream effect, refusal idempotency, denylisted slug, release seam.
+- Orchestration: failure at every boundary, exact first blocker, no downstream effect, parsed-input/default-effect propagation, protected environment token source, fetch-to-bind through the real temporary-root spelling, refusal idempotency, denylisted slug, release seam.
 - Release: addition/replacement, provenance drift, lock contention, crash/resume at each state, upload retry, Pages/live failure, closure retry, already-live no-op, break-glass.
 - Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, direct-host bypass, token drift/revocation.
 - Migration: every classification, catalog drift, dry-run, wave cap, crash/resume, identical/change SHA, budget abort, zero-unresolved cutover.
@@ -1559,7 +1794,7 @@ Every code task follows: one behavior test → confirm meaningful failure → mi
 ### Harness, fixtures, and test data
 
 - Synthetic dry-run packet is the only checked-in book packet fixture.
-- Tests generate mutations in temporary directories and use local bare Git repositories; no test reads a real token.
+- Tests generate mutations in temporary directories and use local bare Git repositories; no test reads a real token. Do not pre-canonicalize every temporary fixture: the seam suite must pass the lexical `tmpdir()` result into the binder, and the portable alias fixture must distinguish an aliased ancestor from a symlink leaf.
 - BookOps tests use isolated temporary runtime roots and real event-chain writes.
 - Live tests are opt-in through `WALGIT_LIVE=1` and require operator credentials outside CI.
 - Production tests never run from CI; exact outputs are recorded in private runtime evidence and the issue/completion artifacts without secrets.
@@ -1583,14 +1818,14 @@ CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on 
 
 - `pnpm walgit-publish:test` runs directly in `.github/workflows/bookops.yml` and through `pnpm verify`.
 - Existing BookOps, release-ops, Worker, frontend, build, release-file, skill, ledger, and booklib gates remain blocking.
-- Green means zero test failures, zero tolerated expected-error output, clean `git diff --check`, and no generated projection drift.
+- Green means zero test failures, zero tolerated expected-error output, exact default-effect argument propagation, a passing fetch-to-bind seam over the host's real temporary-root spelling, clean `git diff --check`, and no generated projection drift.
 - Live and production gates are separately evidenced and cannot be inferred from CI.
 
 ### Non-goals, manual checks, and residual risk
 
 - **Non-goals:** Worker reads from walgit; contributor self-publication; contributor approval promotion in v1; feed/accounts/mobile; GitHub note PRs; six-record release-chain wiring; `the-prince` repair; new rights scopes.
 - **Manual checks:** Notion workflow transitions, replay approval, Railway domain cutover, contributor identity/consent, decoder/Welcome reviews, Pages/browser/mobile verification, missing-source dispositions.
-- **Residual risk:** Edge and walgit duplicate token configuration but fail closed; upstream walgit is young; packet cloning still consumes bounded network/storage; release-wave closure remains one mutable lock record until the follow-up immutable-chain issue; complete catalog cutover depends on recovering truthful private inputs for currently incomplete/live-only entries.
+- **Residual risk:** Edge and walgit duplicate token configuration but fail closed; upstream walgit is young; packet cloning still consumes bounded network/storage; filesystem path spellings differ by host, so canonical containment is tested at the seam rather than inferred from unit fixtures; release-wave closure remains one mutable lock record until the follow-up immutable-chain issue; complete catalog cutover depends on recovering truthful private inputs for currently incomplete/live-only entries.
 
 ---
 
