@@ -13,7 +13,13 @@ import {dirname, join} from "node:path";
 import test from "node:test";
 import {fileURLToPath} from "node:url";
 
-import {lintPacketForPrincipal, runPublishJob} from "./publish-from-walgit.mjs";
+import {
+  lintPacketForPrincipal,
+  createDefaultEffects,
+  runPublishJob,
+  tokenSourceFromEnvironment,
+} from "./publish-from-walgit.mjs";
+import {seedSourceCacheFromOperator} from "./source-cache.mjs";
 
 const FIXTURE = fileURLToPath(new URL("./fixtures/onboard-dry-run", import.meta.url));
 
@@ -68,6 +74,86 @@ test("runPublishJob executes the canonical gate sequence before the release seam
     "active-blockers",
     "release-seam",
   ]);
+});
+
+test("the default fetch effect passes captured CLI input to the secure transport", async () => {
+  const observed = [];
+  const effects = createDefaultEffects(input({
+    baseUrl: "https://walgit.example/books",
+    tokenSource: async () => "secret",
+  }), {
+    async fetchAndMaterializePacket(options) {
+      observed.push(options);
+      mkdirSync(options.destination, {recursive: true});
+      writeFileSync(join(options.destination, "packet.txt"), "packet\n");
+      return {destination: options.destination, fileCount: 1, totalBytes: 7};
+    },
+  });
+  const result = await effects.fetchAndInspect({input: {baseUrl: "wrong-wrapper-value"}});
+  try {
+    assert.equal(observed[0].baseUrl, "https://walgit.example/books");
+    assert.equal(observed[0].sha, "a".repeat(40));
+    assert.equal(observed[0].slug, "book-x");
+    assert.equal(result.packetSha256.length, 64);
+  } finally {
+    effects.cleanup({packet: result});
+  }
+});
+
+test("the default stack crosses a real temporary checkout into source binding", async () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "walgit-default-stack-")));
+  const cacheRoot = join(root, "source-cache");
+  const sourceManifest = JSON.parse(readFileSync(join(FIXTURE, "book-build", "source-manifest.json"), "utf8"));
+  seedSourceCacheFromOperator({
+    cacheRoot,
+    manifest: sourceManifest,
+    sourceRoot: join(FIXTURE, "book-build", "source-private"),
+  });
+  const jobInput = input({
+    baseUrl: "https://walgit.example/books",
+    cacheRoot,
+    packetMode: "contributor",
+    principalClass: "contributor",
+    runtimeRoot: join(root, "bookops"),
+    slug: "onboard-dry-run",
+    tokenSource: async () => "secret",
+  });
+  const effects = createDefaultEffects(jobInput, {
+    async fetchAndMaterializePacket(options) {
+      cpSync(FIXTURE, options.destination, {recursive: true});
+      rmSync(join(options.destination, "book-build", "source-private"), {recursive: true, force: true});
+      rmSync(join(options.destination, "book-build", "handoff.json"), {force: true});
+      const manifestPath = join(options.destination, "book-build", "source-manifest.json");
+      const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+      delete manifest.source_root;
+      writeJson(manifestPath, manifest);
+      writeJson(join(options.destination, "rights", "grants.json"), {
+        book_id: "onboard-dry-run",
+        grants: [{
+          basis: null,
+          grant_id: "grant-onboard-private",
+          granted_at: null,
+          scope: "private_processing",
+          source_candidate_id: "source-v1",
+          status: "pending",
+        }],
+        kind: "rights/grants",
+        schema_version: 1,
+      });
+      return {destination: options.destination, fileCount: 9, totalBytes: 1};
+    },
+  });
+  try {
+    const result = await runPublishJob(jobInput, effects);
+    assert.equal(result.status, "refused");
+    assert.equal(result.gate, "gap-accepted");
+    assert.deepEqual(result.errors, [
+      "coverage-ledger.json: unit-1 review_status must be independently_reviewed",
+    ]);
+    assert.equal(result.errors.some((error) => /canonical directory|source-bind/iu.test(error)), false);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
 });
 
 test("a thrown gate failure prevents every later canonical effect", async () => {
@@ -127,6 +213,14 @@ test("refusal evidence redacts bearer tokens and private paths", async () => {
   assert.equal(serialized.includes(token), false);
   assert.equal(serialized.includes("/Users/owner"), false);
   assert.match(result.errors[0], /\[REDACTED\]/u);
+});
+
+test("environment token sources resolve without placing the secret in configuration output", async () => {
+  const token = "runtime-secret-value";
+  const source = tokenSourceFromEnvironment("WALGIT_TOKEN_TEST", {WALGIT_TOKEN_TEST: token});
+  assert.equal(await source(), token);
+  assert.equal(JSON.stringify({tokenEnv: "WALGIT_TOKEN_TEST"}).includes(token), false);
+  assert.throws(() => tokenSourceFromEnvironment("../../TOKEN", {}), /variable name is invalid/i);
 });
 
 test("onboard-dry-run is denied before the release seam even with forged eligible effects", async () => {

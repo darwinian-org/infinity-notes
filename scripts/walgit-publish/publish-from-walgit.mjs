@@ -92,21 +92,22 @@ function defaultRoots(input) {
   };
 }
 
-export function createDefaultEffects(input) {
+export function createDefaultEffects(input, dependencies = {}) {
   const roots = defaultRoots(input);
+  const fetchPacket = dependencies.fetchAndMaterializePacket ?? fetchAndMaterializePacket;
   return {
-    async fetchAndInspect(job) {
-      if (typeof job.baseUrl !== "string" || !job.baseUrl) throw new Error("Walgit base URL is required");
-      if (!job.tokenSource) throw new Error("a protected Walgit token source is required");
+    async fetchAndInspect() {
+      if (typeof input.baseUrl !== "string" || !input.baseUrl) throw new Error("Walgit base URL is required");
+      if (!input.tokenSource) throw new Error("a protected Walgit token source is required");
       const jobRoot = mkdtempSync(join(tmpdir(), "walgit-publish-job-"));
       const destination = join(jobRoot, "packet");
       try {
-        const fetched = await fetchAndMaterializePacket({
-          baseUrl: job.baseUrl,
+        const fetched = await fetchPacket({
+          baseUrl: input.baseUrl,
           destination,
-          sha: job.sha,
-          slug: job.slug,
-          tokenSource: job.tokenSource,
+          sha: input.sha,
+          slug: input.slug,
+          tokenSource: input.tokenSource,
         });
         const inventory = packetInventory(destination);
         return {...fetched, ...inventory, destination, jobRoot};
@@ -320,6 +321,19 @@ function tokenSourceFromFile(path) {
   return async () => readFileSync(tokenPath, "utf8").trim();
 }
 
+export function tokenSourceFromEnvironment(name, environment = process.env) {
+  if (typeof name !== "string" || !/^[A-Z][A-Z0-9_]{0,127}$/u.test(name)) {
+    throw new Error("Walgit token environment variable name is invalid");
+  }
+  return async () => {
+    const token = environment[name];
+    if (typeof token !== "string" || !token.trim()) {
+      throw new Error("configured Walgit token environment variable is empty");
+    }
+    return token.trim();
+  };
+}
+
 function parseArgs(argv) {
   const options = {apply: null};
   const valueOptions = new Set([
@@ -332,6 +346,7 @@ function parseArgs(argv) {
     "--sha",
     "--slug",
     "--token-file",
+    "--token-env",
   ]);
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
@@ -352,8 +367,13 @@ function parseArgs(argv) {
   if (!options.slug || !options.sha || !options.principal_class || options.apply === null) {
     throw new Error("usage: publish-from-walgit.mjs --slug <id> --sha <full-sha> --principal-class <contributor|operator> (--dry-run|--apply)");
   }
-  const baseUrl = options.base_url ?? process.env.WALGIT_BASE_URL;
+  const baseUrl = options.base_url
+    ?? process.env.WALGIT_BASE_URL
+    ?? (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}/books` : undefined);
   const tokenFile = options.token_file ?? process.env.WALGIT_TOKEN_FILE;
+  const tokenEnv = options.token_env
+    ?? process.env.WALGIT_TOKEN_ENV
+    ?? (options.slug === "onboard-dry-run" ? "WALGIT_TOKEN_ONBOARD_DRY_RUN" : undefined);
   return {
     apply: options.apply,
     baseUrl,
@@ -366,7 +386,11 @@ function parseArgs(argv) {
     sha: options.sha,
     slug: options.slug,
     tokenFile,
-    tokenSource: tokenFile ? tokenSourceFromFile(tokenFile) : null,
+    tokenSource: tokenFile
+      ? tokenSourceFromFile(tokenFile)
+      : tokenEnv
+        ? tokenSourceFromEnvironment(tokenEnv)
+        : null,
   };
 }
 
