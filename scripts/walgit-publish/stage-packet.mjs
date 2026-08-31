@@ -429,10 +429,15 @@ function stageTree({book, slug, stage, grantDocument}) {
       .sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0)) {
       if (entry.isSymbolicLink()) throw new Error(`sections contain a forbidden symlink: ${entry.name}`);
       if (entry.isFile() && entry.name.endsWith(".json")) {
-        writeJson(
-          join(stage, "book-build", "sections", entry.name),
-          sanitizeJson(readJson(join(sections, entry.name), `book-build/sections/${entry.name}`), ["sections", entry.name]),
-        );
+        const source = join(sections, entry.name);
+        const parsed = readJson(source, `book-build/sections/${entry.name}`);
+        const sanitized = sanitizeJson(parsed, ["sections", entry.name]);
+        const destination = join(stage, "book-build", "sections", entry.name);
+        if (canonicalJson(parsed) === canonicalJson(sanitized)) {
+          copyRegularFile(source, destination, identities);
+        } else {
+          writeJson(destination, sanitized);
+        }
       }
     }
   }

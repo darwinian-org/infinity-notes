@@ -197,6 +197,24 @@ test("staging makes image manifests byte-identical and copies only allowlisted p
   }
 });
 
+test("staging preserves exact reviewed section bytes when no sanitization is needed", () => {
+  const f = fixture();
+  try {
+    const sectionPath = join(f.book, "book-build", "sections", "reviewed.json");
+    const reviewedBytes = '{"concepts": [], "threads": []}\n';
+    mkdirSync(join(sectionPath, ".."), {recursive: true});
+    writeFileSync(sectionPath, reviewedBytes);
+    stageOperatorPacket(options(f, {
+      apply: true,
+      appendStagingEvent: () => ({eventId: "event-1", status: "appended"}),
+    }));
+    assert.equal(
+      readFileSync(join(f.out, "book-build", "sections", "reviewed.json"), "utf8"),
+      reviewedBytes,
+    );
+  } finally { rmSync(f.root, {recursive: true, force: true}); }
+});
+
 test("apply seeds an exact owner grant mirror and a verified immutable source cache", () => {
   const f = fixture();
   try {

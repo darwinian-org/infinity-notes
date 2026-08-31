@@ -590,11 +590,13 @@ export function validateSections({
   imageManifestPath,
   language,
   strandPolicy,
+  sourceRoot,
 }) {
   const errors = [];
   const manifest = loadJson(manifestPath, errors);
   if (!manifest) return { files: [], errors };
-  if (!nonEmptyString(manifest.source_root)) {
+  const effectiveSourceRoot = sourceRoot ?? manifest.source_root;
+  if (!nonEmptyString(effectiveSourceRoot)) {
     errors.push(`${manifestPath}: missing source_root`);
     return { files: [], errors };
   }
@@ -639,7 +641,7 @@ export function validateSections({
     const context = {
       errors,
       manifestFiles,
-      sourceRoot: manifest.source_root,
+      sourceRoot: effectiveSourceRoot,
       imageManifestFiles,
       language,
       strandPolicy,

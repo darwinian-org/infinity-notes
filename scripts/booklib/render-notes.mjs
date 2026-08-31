@@ -216,6 +216,8 @@ export function stageGeneration(book, { configPath: configuredConfigPath } = {})
       sectionDirectory: rendererInput,
       imageManifestPath: imageManifest,
       language: config.meta?.language ?? "en",
+      sourceRoot: readJson(paths.sourceManifest).source_root
+        ?? join(paths.buildDirectory, "source-private"),
     });
     if (sectionValidation.errors.length > 0) {
       throw new Error(

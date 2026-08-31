@@ -190,6 +190,7 @@ function fixture() {
     section,
     sectionPath,
     sectionRoot,
+    sourceRoot,
   };
 }
 
@@ -279,6 +280,22 @@ test("shared section validation imposes no universal strand vocabulary", async (
     excludingPolicy.errors.some((error) => /strand policy/i.test(error)),
     `expected strand-policy error, got: ${excludingPolicy.errors.join("; ")}`,
   );
+});
+
+test("library validation accepts an explicit bound source root without persisting it in the manifest", async () => {
+  const f = fixture();
+  const manifest = JSON.parse(readFileSync(f.manifestPath, "utf8"));
+  delete manifest.source_root;
+  writeFileSync(f.manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  const before = readFileSync(f.manifestPath);
+  const {validateSections} = await import("./validate-sections.mjs");
+  const result = validateSections({
+    manifestPath: f.manifestPath,
+    sectionDirectory: f.sectionRoot,
+    sourceRoot: f.sourceRoot,
+  });
+  assert.deepEqual(result.errors, []);
+  assert.equal(readFileSync(f.manifestPath).equals(before), true);
 });
 
 test("accepts an uppercase canonical claim ID from a legacy or imported ledger", () => {
