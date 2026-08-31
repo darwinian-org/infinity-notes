@@ -19,6 +19,7 @@ import {pathToFileURL} from "node:url";
 
 import {
   fetchAndMaterializePacket,
+  pushPacketToWalgit,
   validateTreeEntries,
 } from "./git-client.mjs";
 
@@ -70,6 +71,7 @@ function makeRemote({files = {"notes/Welcome.md": "# Welcome\n"}, mutateIndex = 
     baseUrl: pathToFileURL(books).href,
     destination: join(root, "packet"),
     root,
+    remote,
     sha,
     slug,
     tempRoot: join(root, "temporary"),
@@ -306,6 +308,61 @@ test("fetchAndMaterializePacket keeps tokens out of child argv, environment, res
     assert.equal(String(error).includes(token), false);
     assert.equal(JSON.stringify(error, Object.getOwnPropertyNames(error)).includes(token), false);
     assert.deepEqual(readdirSync(fixture.tempRoot), []);
+  } finally {
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
+test("pushPacketToWalgit fast-forwards changed trees and no-ops identical trees", async () => {
+  const fixture = makeRemote();
+  const packetRoot = join(fixture.root, "outbound-packet");
+  mkdirSync(join(packetRoot, "notes"), {recursive: true});
+  writeFileSync(join(packetRoot, "notes", "Welcome.md"), "# Replacement\n");
+  const options = {
+    baseUrl: fixture.baseUrl,
+    now: () => new Date("2026-08-31T00:00:00Z"),
+    packetRoot,
+    packetSha256: SHA256,
+    slug: fixture.slug,
+    tokenSource: () => "push-token-do-not-leak",
+  };
+  try {
+    const first = await pushPacketToWalgit(options);
+    assert.equal(first.status, "pushed");
+    assert.equal(first.verified, true);
+    assert.match(first.sha, /^[a-f0-9]{40}$/u);
+
+    const second = await pushPacketToWalgit(options);
+    assert.deepEqual(second, {...first, status: "existing"});
+
+    writeFileSync(join(packetRoot, "notes", "About.md"), "# About\n");
+    const third = await pushPacketToWalgit({...options, packetSha256: "b".repeat(64)});
+    assert.equal(third.status, "pushed");
+    assert.notEqual(third.sha, first.sha);
+    assert.equal(git(["rev-parse", "refs/heads/main"], {cwd: fixture.remote}), third.sha);
+  } finally {
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
+test("pushPacketToWalgit keeps the token out of process observations and results", async () => {
+  const fixture = makeRemote();
+  const packetRoot = join(fixture.root, "outbound-packet");
+  const token = "push-token-that-must-never-escape";
+  const observations = [];
+  mkdirSync(packetRoot);
+  writeFileSync(join(packetRoot, "meta.json"), "{}\n");
+  try {
+    const result = await pushPacketToWalgit({
+      baseUrl: fixture.baseUrl,
+      onSpawn: (observation) => observations.push(observation),
+      packetRoot,
+      packetSha256: SHA256,
+      slug: fixture.slug,
+      tokenSource: () => token,
+    });
+    assert.equal(JSON.stringify({observations, result}).includes(token), false);
+    assert.ok(observations.every((observation) => !observation.args.some((argument) => argument.includes(token))));
   } finally {
     rmSync(fixture.root, {recursive: true, force: true});
   }
