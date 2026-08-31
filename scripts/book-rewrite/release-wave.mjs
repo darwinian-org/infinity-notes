@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {join, relative, sep} from 'node:path'
+import {join, relative, resolve, sep} from 'node:path'
 import {
   buildBookIndex,
   buildSearchIndex,
@@ -26,6 +26,24 @@ const inventoryEntry = (key, value) => {
 const immutablePlanPayload = (plan) => {
   const {status, planSha256, ...immutable} = plan
   return immutable
+}
+
+const bookopsEventIds = (root = process.env.INFINITY_NOTES_BOOKOPS_ROOT ?? resolve('.infinity-notes/bookops')) => {
+  const eventsRoot = join(root, 'events')
+  if (!existsSync(eventsRoot)) return []
+  const ids = []
+  const walk = (directory) => {
+    for (const entry of readdirSync(directory, {withFileTypes: true})) {
+      const path = join(directory, entry.name)
+      if (entry.isDirectory()) walk(path)
+      else if (entry.isFile() && entry.name.endsWith('.json')) {
+        const event = JSON.parse(readFileSync(path, 'utf8'))
+        if (typeof event.event_id === 'string' && /^[a-f0-9]{64}$/.test(event.event_id)) ids.push(event.event_id)
+      }
+    }
+  }
+  walk(eventsRoot)
+  return ids
 }
 
 export const releasePlanSha256 = (plan) => sha256(stable(immutablePlanPayload(plan)))
@@ -122,6 +140,31 @@ export const buildBookReleaseInventory = (book) => {
 const equalSets = (left, right) =>
   left.length === right.length && [...left].sort().every((value, index) => value === [...right].sort()[index])
 
+const sourceProvenance = (value, bookIds, bookopsEventIds = []) => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error('release manifest requires source provenance')
+  }
+  if (value.kind === 'walgit') {
+    if (
+      Object.keys(value).sort().join(',') !== 'kind,packet_sha256,sha,slug' ||
+      !safePath(value.slug) || value.slug !== bookIds[0] ||
+      !/^[a-f0-9]{40}$/.test(value.sha ?? '') ||
+      !/^[a-f0-9]{64}$/.test(value.packet_sha256 ?? '')
+    ) throw new Error('release manifest has invalid walgit source provenance')
+    return {...value}
+  }
+  if (value.kind === 'break-glass') {
+    if (
+      Object.keys(value).sort().join(',') !== 'event_id,kind,reason' ||
+      typeof value.reason !== 'string' || !value.reason.trim() ||
+      !/^[a-f0-9]{64}$/.test(value.event_id ?? '') ||
+      !bookopsEventIds.includes(value.event_id)
+    ) throw new Error('break-glass source provenance requires a pre-existing BookOps event')
+    return {...value, reason: value.reason.trim()}
+  }
+  throw new Error('release manifest has invalid source provenance kind')
+}
+
 export const buildReleasePlan = (manifest, remote) => {
   if (!manifest || typeof manifest !== 'object' || manifest.schema_version !== 1) {
     throw new Error('release manifest must use schema version 1')
@@ -155,6 +198,11 @@ export const buildReleasePlan = (manifest, remote) => {
     throw new Error('release planning requires current active pointer and catalog evidence')
   }
   const [bookId] = bookIds
+  const provenance = sourceProvenance(
+    manifest.source_provenance,
+    bookIds,
+    remote.bookopsEventIds ?? [],
+  )
   const active = remote.activeCatalogIds.includes(bookId)
   if (manifest.release_type === 'addition' && active) {
     throw new Error('addition release type cannot include an already active catalog ID')
@@ -192,6 +240,7 @@ export const buildReleasePlan = (manifest, remote) => {
       : null,
     activeCatalogIds: [...remote.activeCatalogIds].sort(),
     imageManifestSha256: plannedBooks[0].imageManifestSha256,
+    sourceProvenance: provenance,
     expectedInventory,
   }
   return {...plan, planSha256: releasePlanSha256(plan)}
@@ -208,12 +257,17 @@ export const releaseLockForPlan = (plan) => {
     typeof plan.pointerBeforeEtag !== 'string' ||
     typeof plan.imageManifestSha256 !== 'string' ||
     typeof plan.planSha256 !== 'string' ||
+    !plan.sourceProvenance ||
     !/^[a-f0-9]{64}$/.test(plan.manifestSha256) ||
     !/^[a-f0-9]{64}$/.test(plan.pointerBeforeSha256) ||
     !/^[a-f0-9]{64}$/.test(plan.planSha256) ||
     !/^[a-f0-9]{64}$/.test(plan.imageManifestSha256) ||
     plan.planSha256 !== releasePlanSha256(plan)
   ) throw new Error('release plan is missing its immutable lock binding')
+
+  sourceProvenance(plan.sourceProvenance, plan.bookIds ?? plan.books, [
+    plan.sourceProvenance?.event_id,
+  ].filter(Boolean))
 
   return {
     schema_version: 1,
@@ -223,6 +277,7 @@ export const releaseLockForPlan = (plan) => {
     pointer_before_sha256: plan.pointerBeforeSha256,
     pointer_before_etag: plan.pointerBeforeEtag,
     plan_sha256: plan.planSha256,
+    source_provenance: plan.sourceProvenance,
   }
 }
 
@@ -305,6 +360,7 @@ const main = async () => {
       activePointerEtag: active.headers.get('x-infinity-notes-release-pointer-etag'),
       activeCatalogIds: catalog.books.map((book) => book.id),
       targetInventory: targetInventory.entries,
+      bookopsEventIds: bookopsEventIds(),
     })
     writeFileSync(outputPath, `${JSON.stringify(plan, null, 2)}\n`)
     // Materialize the exact planned bytes for worker-API upload (the plan

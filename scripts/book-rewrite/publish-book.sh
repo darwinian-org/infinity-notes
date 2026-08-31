@@ -57,6 +57,18 @@ if (plan.targetPrefix !== targetPrefix) {
 if (!Array.isArray(plan.bookIds) || plan.bookIds.length !== 1 || plan.bookIds[0] !== bookId) {
   throw new Error('release plan must bind exactly the book being applied')
 }
+const provenance = plan.sourceProvenance
+const keys = provenance && typeof provenance === 'object' ? Object.keys(provenance).sort().join(',') : ''
+const validWalgit = provenance?.kind === 'walgit'
+  && keys === 'kind,packet_sha256,sha,slug'
+  && provenance.slug === bookId
+  && /^[a-f0-9]{40}$/.test(provenance.sha ?? '')
+  && /^[a-f0-9]{64}$/.test(provenance.packet_sha256 ?? '')
+const validBreakGlass = provenance?.kind === 'break-glass'
+  && keys === 'event_id,kind,reason'
+  && typeof provenance.reason === 'string' && provenance.reason.trim()
+  && /^[a-f0-9]{64}$/.test(provenance.event_id ?? '')
+if (!validWalgit && !validBreakGlass) throw new Error('release plan requires valid source provenance')
 NODE
   fi
 fi
@@ -196,6 +208,22 @@ try {
 } catch {
   throw new Error(`release plan is not valid JSON: ${planPath}`)
 }
+const provenance = plan.sourceProvenance
+const provenanceKeys = provenance && typeof provenance === 'object'
+  ? Object.keys(provenance).sort().join(',')
+  : ''
+const validWalgit = provenance?.kind === 'walgit'
+  && provenanceKeys === 'kind,packet_sha256,sha,slug'
+  && /^[a-z0-9][a-z0-9-]{0,127}$/.test(provenance.slug ?? '')
+  && /^[a-f0-9]{40}$/.test(provenance.sha ?? '')
+  && /^[a-f0-9]{64}$/.test(provenance.packet_sha256 ?? '')
+const validBreakGlass = provenance?.kind === 'break-glass'
+  && provenanceKeys === 'event_id,kind,reason'
+  && typeof provenance.reason === 'string' && provenance.reason.trim()
+  && /^[a-f0-9]{64}$/.test(provenance.event_id ?? '')
+if (!validWalgit && !validBreakGlass) {
+  throw new Error('release plan requires valid source provenance')
+}
 const lock = {
   schema_version: 1,
   release_id: plan.releaseId,
@@ -204,14 +232,17 @@ const lock = {
   pointer_before_sha256: plan.pointerBeforeSha256,
   pointer_before_etag: plan.pointerBeforeEtag,
   plan_sha256: plan.planSha256,
+  source_provenance: provenance,
 }
 const {status, planSha256, ...immutablePlan} = plan
 const actualPlanSha256 = require('node:crypto')
   .createHash('sha256')
   .update(JSON.stringify(immutablePlan))
   .digest('hex')
+const {source_provenance: sourceProvenance, ...scalarLock} = lock
 if (
-  !Object.values(lock).every((value) => typeof value === 'string' || value === 1) ||
+  !Object.values(scalarLock).every((value) => typeof value === 'string' || value === 1) ||
+  !sourceProvenance ||
   !/^[a-f0-9]{64}$/.test(lock.manifest_sha256) ||
   !/^[a-f0-9]{64}$/.test(lock.pointer_before_sha256) ||
   !/^[a-f0-9]{64}$/.test(lock.plan_sha256) ||

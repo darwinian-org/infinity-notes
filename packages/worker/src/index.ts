@@ -52,7 +52,12 @@ type ReleaseLock = {
   pointer_before_sha256: string
   pointer_before_etag: string
   plan_sha256: string
+  source_provenance: ReleaseSourceProvenance
 }
+
+type ReleaseSourceProvenance =
+  | {kind: 'walgit'; slug: string; sha: string; packet_sha256: string}
+  | {kind: 'break-glass'; reason: string; event_id: string}
 
 type ReleaseClosure = {
   disposition: 'live-verified' | 'rollback-verified'
@@ -66,6 +71,25 @@ type ReleaseLockRecord = ReleaseLock & (
 
 const sha256Pattern = /^[a-f0-9]{64}$/
 const releaseIdPattern = /^[a-z0-9][a-z0-9-]{0,127}$/
+const sha1Pattern = /^[a-f0-9]{40}$/
+
+const parseSourceProvenance = (value: unknown): ReleaseSourceProvenance | null => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const record = value as Record<string, unknown>
+  const keys = Object.keys(record).sort().join(',')
+  if (
+    record.kind === 'walgit' && keys === 'kind,packet_sha256,sha,slug' &&
+    typeof record.slug === 'string' && releaseIdPattern.test(record.slug) &&
+    typeof record.sha === 'string' && sha1Pattern.test(record.sha) &&
+    typeof record.packet_sha256 === 'string' && sha256Pattern.test(record.packet_sha256)
+  ) return record as ReleaseSourceProvenance
+  if (
+    record.kind === 'break-glass' && keys === 'event_id,kind,reason' &&
+    typeof record.reason === 'string' && record.reason.trim().length > 0 &&
+    typeof record.event_id === 'string' && sha256Pattern.test(record.event_id)
+  ) return record as ReleaseSourceProvenance
+  return null
+}
 
 const releaseLockKey = (env: Env): string | null => {
   const root = env.RELEASES_ROOT?.replace(/^\/+|\/+$/g, '')
@@ -77,6 +101,7 @@ const releaseLockKey = (env: Env): string | null => {
 const parseReleaseLock = (env: Env, value: unknown): ReleaseLock | null => {
   if (!value || typeof value !== 'object') return null
   const lock = value as Partial<ReleaseLock>
+  const provenance = parseSourceProvenance(lock.source_provenance)
   if (
     lock.schema_version !== 1 ||
     typeof lock.release_id !== 'string' ||
@@ -90,9 +115,10 @@ const parseReleaseLock = (env: Env, value: unknown): ReleaseLock | null => {
     typeof lock.pointer_before_etag !== 'string' ||
     lock.pointer_before_etag.length === 0 ||
     typeof lock.plan_sha256 !== 'string' ||
-    !sha256Pattern.test(lock.plan_sha256)
+    !sha256Pattern.test(lock.plan_sha256) ||
+    !provenance
   ) return null
-  return lock as ReleaseLock
+  return {...lock, source_provenance: provenance} as ReleaseLock
 }
 
 const parseReleaseClosure = (lock: ReleaseLock, value: unknown): ReleaseClosure | null => {
@@ -120,7 +146,8 @@ const sameReleaseLock = (left: ReleaseLock, right: ReleaseLock): boolean =>
   left.manifest_sha256 === right.manifest_sha256 &&
   left.pointer_before_sha256 === right.pointer_before_sha256 &&
   left.pointer_before_etag === right.pointer_before_etag &&
-  left.plan_sha256 === right.plan_sha256
+  left.plan_sha256 === right.plan_sha256 &&
+  JSON.stringify(left.source_provenance) === JSON.stringify(right.source_provenance)
 
 const activeRelease = async (env: Env) => {
   const pointerKey = releasePointerKey(env)
@@ -498,6 +525,7 @@ type ReleaseUploadPlan = {
   pointerBeforeSha256: string
   pointerBeforeEtag: string
   planSha256: string
+  sourceProvenance: ReleaseSourceProvenance
   expectedInventory: Array<{key: string, bytes: number, sha256: string}>
 }
 
@@ -526,6 +554,7 @@ app.post('/api/releases/upload/:bookId', async (c) => {
     return c.json({error: {message: 'release upload requires a plan and a files array'}}, 400)
   }
   const typed = plan as Partial<ReleaseUploadPlan>
+  const provenance = parseSourceProvenance(typed.sourceProvenance)
   const inventoryValid = Array.isArray(typed.expectedInventory) && typed.expectedInventory.every((entry) =>
     entry && typeof entry === 'object' &&
     typeof (entry as {key?: unknown}).key === 'string' &&
@@ -547,6 +576,7 @@ app.post('/api/releases/upload/:bookId', async (c) => {
     typed.pointerBeforeEtag.length === 0 ||
     typeof typed.planSha256 !== 'string' ||
     !sha256Pattern.test(typed.planSha256) ||
+    !provenance ||
     !inventoryValid
   ) {
     return c.json({error: {message: 'release plan is invalid for this upload'}}, 400)
@@ -567,6 +597,7 @@ app.post('/api/releases/upload/:bookId', async (c) => {
     pointer_before_sha256: typed.pointerBeforeSha256,
     pointer_before_etag: typed.pointerBeforeEtag,
     plan_sha256: typed.planSha256,
+    source_provenance: provenance,
   }
   if (!await assertHeldReleaseLock(c.env, expectedLock)) {
     return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)

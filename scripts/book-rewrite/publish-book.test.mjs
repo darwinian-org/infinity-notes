@@ -38,6 +38,12 @@ const immutablePlanFor = (
       release_type: "addition",
       curated_catalog_ids: ["fixture"],
       books: [{ id: "fixture", directory: root }],
+      source_provenance: {
+        kind: "walgit",
+        slug: "fixture",
+        sha: "c".repeat(40),
+        packet_sha256: "d".repeat(64),
+      },
     },
     {
       activePointer: releasePointer,
@@ -399,6 +405,16 @@ test("authenticated apply accepts an exact unchanged immutable inventory", () =>
   const { result } = applyWithReleasePlan(root, immutablePlanFor(root));
 
   assert.equal(result.status, 0, result.stderr);
+});
+
+test("authenticated apply refuses a release plan without source provenance before remote access", () => {
+  const root = writeAuthenticatedReleaseFixture();
+  const releasePlan = immutablePlanFor(root);
+  delete releasePlan.sourceProvenance;
+  const {calls, result} = applyWithReleasePlan(root, releasePlan);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /source provenance/i);
+  assert.equal(existsSync(calls), false);
 });
 
 test("authenticated immutable apply accepts a plan-confirmed empty target", () => {

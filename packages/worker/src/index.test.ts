@@ -45,6 +45,12 @@ const acquireReleaseLock = async (
     pointer_before_sha256: await sha256Json(pointer),
     pointer_before_etag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
     plan_sha256: 'b'.repeat(64),
+    source_provenance: {
+      kind: 'walgit',
+      slug: 'fixture',
+      sha: 'c'.repeat(40),
+      packet_sha256: 'd'.repeat(64),
+    },
   }
   const acquired = await request('/api/releases/lock/acquire', bucket, {
     method: 'POST',
@@ -613,7 +619,25 @@ describe('worker API', () => {
       pointer_before_sha256: '0'.repeat(64),
       pointer_before_etag: 'fake-1',
       plan_sha256: 'b'.repeat(64),
+      source_provenance: {
+        kind: 'walgit',
+        slug: 'fixture',
+        sha: 'c'.repeat(40),
+        packet_sha256: 'd'.repeat(64),
+      },
     }
+
+    const missingProvenance = {...lock} as Record<string, unknown>
+    delete missingProvenance.source_provenance
+    const missingProvenanceResponse = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify(missingProvenance),
+    }, env)
+    expect(missingProvenanceResponse.status).toBe(400)
 
     const stale = await request('/api/releases/lock/acquire', bucket, {
       method: 'POST',
@@ -668,6 +692,19 @@ describe('worker API', () => {
       body: JSON.stringify(lock),
     }, env)
     expect(asserted.status).toBe(200)
+
+    const provenanceDrift = await request('/api/releases/lock/assert', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({
+        ...lock,
+        source_provenance: {...lock.source_provenance, packet_sha256: 'e'.repeat(64)},
+      }),
+    }, env)
+    expect(provenanceDrift.status).toBe(409)
 
     const wrongRelease = await request('/api/releases/lock/release', bucket, {
       method: 'POST',
@@ -804,6 +841,12 @@ describe('worker API', () => {
       pointerBefore: pointer,
       pointerBeforeSha256: await sha256Json(pointer),
       pointerBeforeEtag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
+      sourceProvenance: {
+        kind: 'walgit',
+        slug: 'bayesians',
+        sha: 'c'.repeat(40),
+        packet_sha256: 'd'.repeat(64),
+      },
       expectedInventory: inventory,
     }
     const plan = {...core, status: 'planned', planSha256: await sha256Json(core)}
@@ -815,6 +858,7 @@ describe('worker API', () => {
       pointer_before_sha256: plan.pointerBeforeSha256,
       pointer_before_etag: plan.pointerBeforeEtag,
       plan_sha256: plan.planSha256,
+      source_provenance: plan.sourceProvenance,
     }
     const acquired = await request('/api/releases/lock/acquire', bucket, {
       method: 'POST',
@@ -926,6 +970,12 @@ describe('worker API', () => {
         .join(''),
       pointer_before_etag: 'fake-1',
       plan_sha256: 'b'.repeat(64),
+      source_provenance: {
+        kind: 'walgit',
+        slug: 'fixture',
+        sha: 'c'.repeat(40),
+        packet_sha256: 'd'.repeat(64),
+      },
     }
     const acquire = await request('/api/releases/lock/acquire', bucket, {
       method: 'POST',

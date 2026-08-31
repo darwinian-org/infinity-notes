@@ -48,6 +48,12 @@ const manifestFor = (directory) => ({
   release_type: 'addition',
   curated_catalog_ids: ['bayesians-versus-frequentists'],
   books: [{id: 'bayesians-versus-frequentists', directory}],
+  source_provenance: {
+    kind: 'walgit',
+    slug: 'bayesians-versus-frequentists',
+    sha: 'c'.repeat(40),
+    packet_sha256: 'd'.repeat(64),
+  },
 })
 
 const pointer = {
@@ -209,6 +215,61 @@ test('buildReleasePlan requires a declared release type for its single book', ()
     }),
     /release type/,
   )
+})
+
+test('buildReleasePlan requires exactly one valid source provenance record', () => {
+  const directory = makeBook()
+  const missing = manifestFor(directory)
+  delete missing.source_provenance
+  assert.throws(
+    () => buildReleasePlan(missing, {
+      activePointer: pointer,
+      activeCatalogIds: [],
+      targetInventory: [],
+    }),
+    /source provenance/i,
+  )
+
+  for (const source_provenance of [
+    {kind: 'walgit', slug: '../book', sha: 'c'.repeat(40), packet_sha256: 'd'.repeat(64)},
+    {kind: 'walgit', slug: 'other-book', sha: 'c'.repeat(12), packet_sha256: 'd'.repeat(64)},
+    {kind: 'walgit', slug: 'other-book', sha: 'c'.repeat(40), packet_sha256: 'short'},
+    {kind: 'walgit', slug: 'other-book', sha: 'c'.repeat(40), packet_sha256: 'd'.repeat(64), token: 'forbidden'},
+  ]) {
+    assert.throws(
+      () => buildReleasePlan({...manifestFor(directory), source_provenance}, {
+        activePointer: pointer,
+        activeCatalogIds: [],
+        targetInventory: [],
+      }),
+      /source provenance/i,
+    )
+  }
+})
+
+test('buildReleasePlan accepts break-glass only for a pre-existing BookOps event', () => {
+  const directory = makeBook()
+  const eventId = 'e'.repeat(64)
+  const manifest = {
+    ...manifestFor(directory),
+    source_provenance: {kind: 'break-glass', reason: 'Recover the verified publication path.', event_id: eventId},
+  }
+  assert.throws(
+    () => buildReleasePlan(manifest, {
+      activePointer: pointer,
+      activeCatalogIds: [],
+      targetInventory: [],
+      bookopsEventIds: [],
+    }),
+    /break-glass.*BookOps event/i,
+  )
+  const plan = buildReleasePlan(manifest, {
+    activePointer: pointer,
+    activeCatalogIds: [],
+    targetInventory: [],
+    bookopsEventIds: [eventId],
+  })
+  assert.deepEqual(plan.sourceProvenance, manifest.source_provenance)
 })
 
 test('buildReleasePlan accepts an active ID only as an explicit replacement', () => {
@@ -373,7 +434,24 @@ test('releaseLockForPlan binds an immutable plan to its exact active-pointer ver
     pointer_before_sha256: plan.pointerBeforeSha256,
     pointer_before_etag: 'pointer-etag-v1',
     plan_sha256: plan.planSha256,
+    source_provenance: plan.sourceProvenance,
   })
+})
+
+test('releaseLockForPlan rejects provenance drift after planning', () => {
+  const plan = buildReleasePlan(manifestFor(makeBook()), {
+    activePointer: pointer,
+    activePointerEtag: 'pointer-etag-v1',
+    activeCatalogIds: [],
+    targetInventory: [],
+  })
+  assert.throws(
+    () => releaseLockForPlan({
+      ...plan,
+      sourceProvenance: {...plan.sourceProvenance, sha: 'f'.repeat(40)},
+    }),
+    /immutable lock binding/i,
+  )
 })
 
 test('releaseLockForPlan rejects a persisted plan whose immutable payload was changed', () => {
