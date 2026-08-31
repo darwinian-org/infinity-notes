@@ -37,6 +37,7 @@ examples/age-of-thinking/ko/*
 
 # BookOps runtime state (private, owner-only; see pnpm bookops doctor)
 /.infinity-notes/bookops/
+/.infinity-notes/source-cache/
 
 .dev.vars
 **/.dev.vars
