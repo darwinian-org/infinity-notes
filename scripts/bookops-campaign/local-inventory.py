@@ -18,7 +18,8 @@ Columns:
            build-only  artifacts but never rendered here
            ABSENT      nothing on this machine
   notes    rendered .md files on disk
-  live     noteCount the worker serves, or "not live" for unreleased work
+  deployed whether the id is in the live catalog - the only thing that decides it
+  live notes  noteCount the worker reports, "?" when the record omits it
   backup   whether infinity-notes/book-build/<id>.tar.gz exists
 
 Exit status is non-zero when a live book is ABSENT locally, or when any book
@@ -102,11 +103,16 @@ def rows():
         state, notes = local_state(book)
         has_build = os.path.isdir(f"examples/{book}/book-build")
         backup = "-" if backups is None else ("yes" if book in backups else ("MISSING" if has_build else "n/a"))
+        # Deployment and note count are separate facts. 28 of the catalog's
+        # records carry no noteCount, so reading deployment out of that field
+        # reports a live book as unreleased. Membership in the catalog is the
+        # only thing that decides deployed.
         out.append({
             "book": book,
             "local": state,
             "notes": notes,
-            "live": live[book].get("noteCount", "not live") if book in live else "not live",
+            "deployed": "yes" if book in live else "no",
+            "live_notes": live[book].get("noteCount", "?") if book in live else "-",
             "backup": backup,
         })
     return out
@@ -120,15 +126,18 @@ def render(data):
         "than editing cells. `examples/` is gitignored, so this is the only tracked",
         "record of what exists on the machine as opposed to what is deployed.",
         "",
-        "| book | local | notes | live | backup |",
-        "|---|---|---:|---:|---|",
+        "| book | local | notes | deployed | live notes | backup |",
+        "|---|---|---:|---|---:|---|",
     ]
     for row in data:
-        lines.append(f"| {row['book']} | {row['local']} | {row['notes']} | {row['live']} | {row['backup']} |")
+        lines.append(
+            f"| {row['book']} | {row['local']} | {row['notes']} | {row['deployed']} "
+            f"| {row['live_notes']} | {row['backup']} |"
+        )
     counts = {}
     for row in data:
         counts[row["local"]] = counts.get(row["local"], 0) + 1
-    not_live = sum(1 for row in data if row["live"] == "not live")
+    not_live = sum(1 for row in data if row["deployed"] == "no")
     summary = " · ".join(f"{value} {key}" for key, value in sorted(counts.items()))
     missing = sum(1 for row in data if row["backup"] == "MISSING")
     lines += ["", f"Totals: {len(data)} books ({not_live} not yet released) — {summary}. "
