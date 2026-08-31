@@ -34,7 +34,6 @@ record of what exists on the machine as opposed to what is deployed.
 | demo-01 | full | 4 | no | - | yes |
 | demo-basic | notes-only | 5 | no | - | n/a |
 | democracy-in-america | full | 101 | yes | 101 | yes |
-| deutsch | build-only | 0 | no | - | n/a |
 | devil-take-the-hindmost | full | 50 | yes | ? | yes |
 | discipline-and-punish | full | 47 | yes | 47 | yes |
 | discourse-on-the-origin-of-inequality | full | 28 | yes | 28 | yes |
@@ -52,7 +51,6 @@ record of what exists on the machine as opposed to what is deployed.
 | gifts-of-athena | notes-only | 95 | yes | 95 | n/a |
 | godel-escher-bach | notes-only | 117 | yes | 117 | n/a |
 | great-mental-models | full | 212 | yes | ? | yes |
-| harari | build-only | 0 | no | - | n/a |
 | hegels-world-revolutions | notes-only | 79 | yes | 79 | n/a |
 | high-growth-handbook | notes-only | 89 | yes | 89 | n/a |
 | homo-deus | full | 65 | yes | ? | yes |
@@ -69,7 +67,6 @@ record of what exists on the machine as opposed to what is deployed.
 | material-world | full | 58 | yes | 58 | yes |
 | mathematical-finance | full | 60 | yes | 60 | yes |
 | measure-what-matters | full | 137 | yes | 115 | yes |
-| mental-models | build-only | 0 | no | - | n/a |
 | modern-poker-theory | full | 57 | yes | 57 | yes |
 | mystery-of-capital | build-only | 0 | yes | 76 | yes |
 | narrative-and-numbers | full | 70 | yes | ? | yes |
@@ -163,4 +160,4 @@ record of what exists on the machine as opposed to what is deployed.
 | working-backwards | full | 47 | yes | 47 | yes |
 | world-of-oil-derivatives | full | 56 | yes | 56 | yes |
 
-Totals: 156 books (11 not yet released) — 18 build-only · 106 full · 32 notes-only. Backups missing: 0.
+Totals: 153 books (8 not yet released) — 15 build-only · 106 full · 32 notes-only. Backups missing: 0.

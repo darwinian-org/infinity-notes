@@ -94,9 +94,15 @@ def rows():
     # Unreleased books belong here too. They are the ones with no published copy
     # to fall back on, which makes them the most exposed, not the least - the 31
     # books lost in August were unreleased work that a release would have copied.
+    # A directory is only a book if it carries book identity or rendered notes.
+    # examples/ also holds script scaffolding (deutsch, harari, mental-models
+    # are a scripts/ dir and nothing else), which is not deployable and only
+    # inflates the undeployed count.
     local_only = {
         entry for entry in os.listdir("examples")
         if os.path.isdir(f"examples/{entry}") and entry not in live
+        and (os.path.exists(f"examples/{entry}/meta.json")
+             or glob.glob(f"examples/{entry}/notes/**/*.md", recursive=True))
     }
     out = []
     for book in sorted(set(live) | local_only):
