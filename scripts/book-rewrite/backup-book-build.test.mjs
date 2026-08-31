@@ -5,7 +5,7 @@ import {mkdtempSync, mkdirSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import test from 'node:test'
-import {backupPaths, assertBucketPrivate} from './backup-book-build.mjs'
+import {backupPaths, assertBucketPrivate, assertNoPublicBinding} from './backup-book-build.mjs'
 
 const makeBook = () => {
   const directory = mkdtempSync(join(tmpdir(), 'infinity-backup-'))
@@ -55,4 +55,34 @@ test('refuses to upload when the canary proved the bucket is publicly readable',
 
 test('proceeds when the canary is not publicly reachable', () => {
   assert.doesNotThrow(() => assertBucketPrivate({canaryStatus: 404, bucket: 'private-bucket'}))
+})
+
+test('rejects a bucket whose r2.dev public access is enabled', () => {
+  assert.throws(
+    () => assertNoPublicBinding({
+      bucket: 'carto-captures',
+      devUrl: "Public access is enabled at 'https://pub-abc.r2.dev'.",
+      domains: 'There are no custom domains connected to this bucket.',
+    }),
+    /public access is enabled/i,
+  )
+})
+
+test('rejects a bucket that has a custom domain attached', () => {
+  assert.throws(
+    () => assertNoPublicBinding({
+      bucket: 'somewhere',
+      devUrl: 'Public access via the r2.dev URL is disabled.',
+      domains: 'domain: files.example.com  status: active',
+    }),
+    /custom domain/i,
+  )
+})
+
+test('accepts a bucket with no r2.dev access and no custom domain', () => {
+  assert.doesNotThrow(() => assertNoPublicBinding({
+    bucket: 'infinity-notes-book-build',
+    devUrl: 'Public access via the r2.dev URL is disabled.',
+    domains: 'There are no custom domains connected to this bucket.',
+  }))
 })

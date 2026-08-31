@@ -59,6 +59,22 @@ const bucketName = () => {
   return bucket
 }
 
+/**
+ * Refuse a bucket that Cloudflare reports as publicly served.
+ *
+ * A bucket with no public URL has nothing for the canary to fetch, so "no URL"
+ * would otherwise be taken on trust - the same unverified inference that made
+ * carto-captures look private. This reads the binding state instead.
+ */
+export const assertNoPublicBinding = ({bucket, devUrl, domains}) => {
+  if (/public access is enabled/i.test(devUrl)) {
+    throw new Error(`${bucket}: r2.dev public access is enabled. ${devUrl.trim()}`)
+  }
+  if (!/no custom domains/i.test(domains)) {
+    throw new Error(`${bucket}: a custom domain is attached, which serves the bucket publicly.`)
+  }
+}
+
 /** Refuse the run unless a canary proved the destination is not publicly readable. */
 export const assertBucketPrivate = ({canaryStatus, bucket}) => {
   if (canaryStatus === 200) {
@@ -124,13 +140,15 @@ const probeBucketIsPrivate = () => {
   const bucket = bucketName()
   const publicUrl = process.env.INFINITY_NOTES_BACKUP_PUBLIC_URL
   if (!publicUrl) {
-    throw new Error(
-      'set INFINITY_NOTES_BACKUP_PUBLIC_URL to the bucket\'s public r2.dev URL so the canary ' +
-        'can run. If you believe the bucket has no public binding, say so explicitly by ' +
-        'setting it to "none" - not knowing is not the same as knowing it is private.',
-    )
+    // No URL given: ask Cloudflare what it actually serves rather than assuming.
+    assertNoPublicBinding({
+      bucket,
+      devUrl: run('npx', ['wrangler', 'r2', 'bucket', 'dev-url', 'get', bucket]),
+      domains: run('npx', ['wrangler', 'r2', 'bucket', 'domain', 'list', bucket]),
+    })
+    console.log(`  binding check: ${bucket} has no r2.dev access and no custom domain`)
+    return
   }
-  if (publicUrl === 'none') return
   const key = `${PREFIX}/.canary`
   const scratch = mkdtempSync(join(tmpdir(), 'infinity-canary-'))
   const file = join(scratch, 'canary.txt')
