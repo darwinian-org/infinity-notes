@@ -10,8 +10,9 @@ import { HANDOFF, validateRecord } from "../domain/contracts.ts";
 import { contractViolation } from "../domain/errors.ts";
 import { artifactFingerprint } from "../evidence/fingerprint.ts";
 import { assertLeaseAuthority } from "../stores/leases.ts";
-import { verifyChain } from "../stores/events.ts";
+import { listScopeEvents, verifyChain } from "../stores/events.ts";
 import { listObservations } from "../stores/observations.ts";
+import { listActiveBlockers } from "../domain/blockers.ts";
 
 const HANDOFF_WORKSPACE_PATHS = [
   "book-build/source-manifest.json",
@@ -116,8 +117,9 @@ export interface HandoffReconciliation {
 // Reconcile an arriving handoff against canonical paths without treating
 // its milestone field as evidence.
 export function reconcileHandoff({
-  workspaceRoot, presentationId, expectedMilestone,
+  runtimeRoot, workspaceRoot, presentationId, expectedMilestone,
 }: {
+  runtimeRoot: string;
   workspaceRoot: string;
   presentationId: string;
   expectedMilestone: string;
@@ -146,6 +148,65 @@ export function reconcileHandoff({
   // requires that the independently derived milestone matches.
   if (record.milestone !== expectedMilestone) {
     return {eligible: false, reason: `handoff milestone ${String(record.milestone)} disagrees with the derived milestone ${expectedMilestone}`};
+  }
+  const knownObservations = new Set(
+    listObservations(runtimeRoot, presentationId).map(({id}) => id),
+  );
+  for (const observationId of record.gate_observations as string[]) {
+    if (!knownObservations.has(observationId)) {
+      return {eligible: false, reason: `handoff references an unstored observation: ${observationId}`};
+    }
+  }
+  let events;
+  try {
+    events = listScopeEvents(runtimeRoot, `presentations/${presentationId}`);
+  } catch (error) {
+    return {eligible: false, reason: `presentation event chain is unhealthy (${(error as Error).message})`};
+  }
+  const eventsById = new Map(events.map((event) => [event.event_id, event]));
+  const observationIds = new Set(record.gate_observations as string[]);
+  for (const acceptanceEventId of record.acceptance_event_ids as string[]) {
+    const event = eventsById.get(acceptanceEventId);
+    if (event === undefined) {
+      return {
+        eligible: false,
+        reason: `handoff acceptance event is not on the presentation chain: ${acceptanceEventId}`,
+      };
+    }
+    if (
+      event.payload_type !== "gate-accepted"
+      || typeof event.payload.observation_id !== "string"
+      || !observationIds.has(event.payload.observation_id)
+    ) {
+      return {
+        eligible: false,
+        reason: `handoff acceptance event does not bind a handoff observation: ${acceptanceEventId}`,
+      };
+    }
+    if (event.payload.presentation_id !== presentationId) {
+      return {
+        eligible: false,
+        reason: `handoff acceptance event presentation mismatch: ${acceptanceEventId}`,
+      };
+    }
+    if (event.payload.milestone !== expectedMilestone) {
+      return {
+        eligible: false,
+        reason: `handoff acceptance event milestone mismatch: ${acceptanceEventId}`,
+      };
+    }
+  }
+  if (expectedMilestone === "release-eligible") {
+    const activeBlockerIds = new Set([
+      ...(record.blockers as string[]),
+      ...listActiveBlockers(runtimeRoot, presentationId).map((blocker) => blocker.blocker_id),
+    ]);
+    if (activeBlockerIds.size > 0) {
+      return {
+        eligible: false,
+        reason: `handoff has active blockers: ${[...activeBlockerIds].sort().join(", ")}`,
+      };
+    }
   }
   return {eligible: true, reason: "current"};
 }
