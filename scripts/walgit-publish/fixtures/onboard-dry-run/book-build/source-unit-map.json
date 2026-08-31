@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_fingerprint": "006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27",
+  "units": [
+    {
+      "source_unit_id": "unit-1",
+      "order": 1,
+      "path": "unit-1.md",
+      "classification": "substantive",
+      "heading": "Synthetic source",
+      "synopsis": "A small synthetic source unit.",
+      "role": "Fixture evidence for ingest tests.",
+      "mapping_status": "mapped",
+      "visual_references": [],
+      "cross_unit_relationships": []
+    }
+  ]
+}

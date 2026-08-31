@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "kind": "handoff",
+  "presentation_id": "onboard-dry-run",
+  "workspace_root": "scripts/walgit-publish/fixtures/onboard-dry-run",
+  "milestone": "mapped",
+  "artifact_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+  "gate_observations": [],
+  "acceptance_event_ids": [],
+  "blockers": []
+}

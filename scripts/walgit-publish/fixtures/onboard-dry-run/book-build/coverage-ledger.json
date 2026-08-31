@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_fingerprint": "006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27",
+  "units": [
+    {
+      "source_unit_id": "unit-1",
+      "concepts": [],
+      "claim_ids": [],
+      "reasoning": [],
+      "qualifications": [],
+      "objections": [],
+      "examples": [],
+      "evidence": [],
+      "note_coverage": [],
+      "exclusions": [],
+      "gaps": [],
+      "review_status": "pending"
+    }
+  ]
+}

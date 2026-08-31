@@ -1,0 +1,6 @@
+{
+  "id": "onboard-dry-run",
+  "title": "Onboard Dry Run",
+  "authors": ["Synthetic Contributor"],
+  "description": "A synthetic packet used to prove the contributor ingest boundary."
+}

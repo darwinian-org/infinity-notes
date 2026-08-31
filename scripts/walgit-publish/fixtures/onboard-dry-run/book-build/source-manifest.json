@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "stage": "finalized",
+  "presentation_id": "onboard-dry-run",
+  "source_root": "/private/operator/onboard-dry-run/book-build/source-private",
+  "corpus_sha256": "006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27",
+  "file_count": 1,
+  "word_count": 2,
+  "candidates": [
+    {
+      "id": "source-v1",
+      "path": "/private/operator/synthetic.epub",
+      "authorization_scopes": {
+        "private_processing": {
+          "authorization_id": "grant-onboard-private",
+          "candidate_path": "/private/operator/synthetic.epub",
+          "status": "approved",
+          "evidence_basis": "Owner-approved processing of this synthetic fixture.",
+          "confirmed_at": "2026-08-30"
+        },
+        "quotation_publication": {
+          "authorization_id": "grant-onboard-quotes",
+          "candidate_path": "/private/operator/synthetic.epub",
+          "status": "pending",
+          "evidence_basis": null,
+          "confirmed_at": null
+        },
+        "source_visual_publication": {
+          "authorization_id": "grant-onboard-source-visual",
+          "candidate_path": "/private/operator/synthetic.epub",
+          "status": "pending",
+          "evidence_basis": null,
+          "confirmed_at": null
+        },
+        "derived_diagram_publication": {
+          "authorization_id": "grant-onboard-derived-visual",
+          "candidate_path": "/private/operator/synthetic.epub",
+          "status": "pending",
+          "evidence_basis": null,
+          "confirmed_at": null
+        }
+      }
+    }
+  ],
+  "files": [
+    {
+      "source_unit_id": "unit-1",
+      "order": 1,
+      "path": "unit-1.md",
+      "bytes": 18,
+      "sha256": "dffae6325cfee7ac7a230da4b765aece14aa6143eb18c910159f2d43dc1906e1",
+      "chapter_index": 1,
+      "classification": "substantive",
+      "candidate_id": "source-v1"
+    }
+  ]
+}

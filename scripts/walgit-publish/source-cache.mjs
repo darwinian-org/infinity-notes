@@ -22,15 +22,7 @@ function pathExists(path) {
   return lstatSync(path, {throwIfNoEntry: false}) !== undefined;
 }
 
-function readManifest(packetRoot) {
-  const manifestPath = join(packetRoot, "book-build", "source-manifest.json");
-  if (!existsSync(manifestPath)) throw new Error("packet is missing book-build/source-manifest.json");
-  let manifest;
-  try {
-    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  } catch {
-    throw new Error("packet source manifest is not valid JSON");
-  }
+function validateManifestDocument(manifest) {
   if (!CORPUS_SHA256.test(manifest?.corpus_sha256)) {
     throw new Error("source manifest requires a valid corpus_sha256");
   }
@@ -57,6 +49,18 @@ function readManifest(packetRoot) {
     seen.set(portable, path);
   }
   return manifest;
+}
+
+function readManifest(packetRoot) {
+  const manifestPath = join(packetRoot, "book-build", "source-manifest.json");
+  if (!existsSync(manifestPath)) throw new Error("packet is missing book-build/source-manifest.json");
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch {
+    throw new Error("packet source manifest is not valid JSON");
+  }
+  return validateManifestDocument(manifest);
 }
 
 function assertCanonicalDirectory(path, label) {
@@ -116,13 +120,11 @@ function sealCacheTree(directory) {
   chmodSync(directory, 0o700);
 }
 
-function seedCache({cacheRoot, manifest, operatorWorkspace}) {
-  const operatorSource = join(resolve(operatorWorkspace), "book-build", "source-private");
-  verifySourceRoot(operatorSource, manifest);
-
+function seedCache({cacheRoot, manifest, sourceRoot}) {
+  verifySourceRoot(sourceRoot, manifest);
   const finalCache = join(cacheRoot, manifest.corpus_sha256);
   const temporaryCache = join(cacheRoot, `.seed-${manifest.corpus_sha256}-${randomUUID()}`);
-  copyManifestFiles({from: operatorSource, manifest, mode: 0o400, to: temporaryCache});
+  copyManifestFiles({from: sourceRoot, manifest, mode: 0o400, to: temporaryCache});
   try {
     verifySourceRoot(temporaryCache, manifest);
     sealCacheTree(temporaryCache);
@@ -138,6 +140,31 @@ function seedCache({cacheRoot, manifest, operatorWorkspace}) {
     rmSync(temporaryCache, {recursive: true, force: true});
     throw error;
   }
+}
+
+export function seedSourceCacheFromOperator({cacheRoot, sourceRoot, manifest}) {
+  const checkedManifest = validateManifestDocument(manifest);
+  const canonicalSource = assertCanonicalDirectory(sourceRoot, "operator source-private root");
+  const sourceVerification = verifySourceRoot(canonicalSource, checkedManifest);
+  mkdirSync(resolve(cacheRoot), {recursive: true, mode: 0o700});
+  const canonicalCacheRoot = assertCanonicalDirectory(cacheRoot, "source cache root");
+  const finalCache = join(canonicalCacheRoot, checkedManifest.corpus_sha256);
+  let cacheStatus = "hit";
+  if (pathExists(finalCache)) {
+    verifySourceRoot(finalCache, checkedManifest);
+    sealCacheTree(finalCache);
+  } else {
+    ({cacheStatus} = seedCache({
+      cacheRoot: canonicalCacheRoot,
+      manifest: checkedManifest,
+      sourceRoot: canonicalSource,
+    }));
+  }
+  return {
+    cacheStatus,
+    corpusSha256: sourceVerification.corpusSha256,
+    fileCount: sourceVerification.fileCount,
+  };
 }
 
 export function bindSourcePrivate({packetRoot, cacheRoot, operatorWorkspace = null}) {
@@ -159,7 +186,7 @@ export function bindSourcePrivate({packetRoot, cacheRoot, operatorWorkspace = nu
     ({cachePath, cacheStatus} = seedCache({
       cacheRoot: canonicalCacheRoot,
       manifest,
-      operatorWorkspace,
+      sourceRoot: join(resolve(operatorWorkspace), "book-build", "source-private"),
     }));
   }
 
