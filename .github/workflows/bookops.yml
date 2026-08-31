@@ -19,6 +19,7 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm walgit-publish:test
       - run: pnpm test:bookops
       - run: pnpm test:release-ops
       - run: pnpm verify

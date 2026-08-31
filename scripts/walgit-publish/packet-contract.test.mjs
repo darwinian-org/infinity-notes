@@ -1,0 +1,404 @@
+import assert from "node:assert/strict";
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import test from "node:test";
+
+function writeJson(root, relative, value) {
+  const path = join(root, relative);
+  mkdirSync(join(path, ".."), {recursive: true});
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function minimumContributorPacket() {
+  const root = mkdtempSync(join(tmpdir(), "walgit-packet-"));
+  const slug = "book-x";
+  writeJson(root, "meta.json", {
+    id: slug,
+    title: "Book X",
+    authors: ["Author X"],
+    description: "A synthetic contributor packet.",
+  });
+  mkdirSync(join(root, "notes", "concepts"), {recursive: true});
+  writeFileSync(join(root, "notes", "Welcome.md"), "---\ntitle: Welcome\n---\n\n# Welcome\n\nRead [[Concept X]].\n");
+  writeFileSync(join(root, "notes", "About.md"), "---\ntitle: About\n---\n\n# About\n\nSynthetic source.\n");
+  writeFileSync(join(root, "notes", "concepts", "Concept X.md"), "---\ntitle: Concept X\ntype: concept\nconcept_id: concept-x\ndecoder_role: supporting\n---\n\n# Concept X\n\nSee [[Welcome]].\n");
+  const sourceManifest = {
+    schema_version: 2,
+    stage: "finalized",
+    presentation_id: slug,
+    corpus_sha256: "a".repeat(64),
+    file_count: 1,
+    candidates: [{
+      id: "source-v1",
+      authorization_scopes: {
+        private_processing: {status: "pending"},
+        quotation_publication: {status: "pending"},
+        source_visual_publication: {status: "pending"},
+        derived_diagram_publication: {status: "pending"},
+      },
+    }],
+    files: [{
+      source_unit_id: "unit-1",
+      order: 1,
+      path: "unit-1.md",
+      chapter_index: 1,
+      classification: "substantive",
+      candidate_id: "source-v1",
+    }],
+  };
+  writeJson(root, "book-build/source-manifest.json", sourceManifest);
+  writeJson(root, "book-build/source-unit-map.json", {schema_version: 1, units: [{source_unit_id: "unit-1"}]});
+  writeJson(root, "book-build/coverage-ledger.json", {schema_version: 1, units: [{source_unit_id: "unit-1"}]});
+  writeJson(root, "rights/grants.json", {
+    schema_version: 1,
+    kind: "rights/grants",
+    book_id: slug,
+    grants: [{
+      grant_id: "grant-private-source-v1",
+      source_candidate_id: "source-v1",
+      scope: "private_processing",
+      status: "pending",
+      basis: null,
+      granted_at: null,
+    }],
+  });
+  return {root, slug};
+}
+
+test("validatePacketTree accepts the minimum contributor packet", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    assert.doesNotThrow(() => validatePacketTree({
+      root: packet.root,
+      slug: packet.slug,
+      mode: "contributor",
+    }));
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects unknown top-level files", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeFileSync(join(packet.root, "rogue.txt"), "unclassified\n");
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /unknown top-level.*rogue\.txt/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects private manuscript bytes", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    mkdirSync(join(packet.root, "book-build", "source-private"), {recursive: true});
+    writeFileSync(join(packet.root, "book-build", "source-private", "unit-1.md"), "private source\n");
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /forbidden.*source-private/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects unknown packet identity fields", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "meta.json", {
+      id: packet.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic contributor packet.",
+      noteCount: 3,
+    });
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /unknown meta field.*noteCount/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("assertNoContributorAuthority rejects an operator handoff", async () => {
+  const {assertNoContributorAuthority} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "book-build/handoff.json", {schema_version: 2, kind: "handoff"});
+    assert.throws(
+      () => assertNoContributorAuthority({root: packet.root}),
+      /contributor.*handoff/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("assertNoContributorAuthority rejects approved human review fields", async () => {
+  const {assertNoContributorAuthority} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "book-build/book-config.json", {
+      meta: {id: packet.slug, title: "Book X", authors: ["Author X"], description: "Synthetic."},
+      welcome: {
+        semantic_distinctness_review: {
+          status: "approved",
+          reviewer: "Contributor",
+          reviewed_at: "2026-08-31T00:00:00.000Z",
+        },
+      },
+    });
+    assert.throws(
+      () => assertNoContributorAuthority({root: packet.root}),
+      /contributor.*approved.*human review/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree enforces the closed grant mirror fields", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "rights/grants.json", {
+      schema_version: 1,
+      kind: "rights/grants",
+      book_id: packet.slug,
+      grants: [{
+        grant_id: "grant-private-source-v1",
+        source_candidate_id: "source-v1",
+        scope: "private_processing",
+        status: "pending",
+        basis: null,
+        granted_at: null,
+        reviewer_email: "forbidden@example.com",
+      }],
+    });
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /unknown grant field.*reviewer_email/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree binds grant candidates to the source manifest", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "rights/grants.json", {
+      schema_version: 1,
+      kind: "rights/grants",
+      book_id: packet.slug,
+      grants: [{
+        grant_id: "grant-private-unknown",
+        source_candidate_id: "unknown-source",
+        scope: "private_processing",
+        status: "pending",
+        basis: null,
+        granted_at: null,
+      }],
+    });
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /grant.*unknown source candidate.*unknown-source/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree requires a private-processing grant for every source candidate", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "rights/grants.json", {
+      schema_version: 1,
+      kind: "rights/grants",
+      book_id: packet.slug,
+      grants: [{
+        grant_id: "grant-quote-source-v1",
+        source_candidate_id: "source-v1",
+        scope: "quotation_publication",
+        status: "pending",
+        basis: null,
+        granted_at: null,
+      }],
+    });
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /source-v1.*private_processing grant/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects contributor assets", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    mkdirSync(join(packet.root, "assets"), {recursive: true});
+    writeFileSync(join(packet.root, "assets", "image.png"), Buffer.from("not-a-real-png"));
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /contributor packets are assetless/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree requires both image manifests for operator packets", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "operator"}),
+      /operator packet.*image-manifest\.json/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects operator assets outside the image allowlist", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    const imageManifest = {schema_version: 1, files: []};
+    writeJson(packet.root, "image-manifest.json", imageManifest);
+    writeJson(packet.root, "book-build/image-manifest.json", imageManifest);
+    mkdirSync(join(packet.root, "assets"), {recursive: true});
+    writeFileSync(join(packet.root, "assets", "payload.exe"), "binary\n");
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "operator"}),
+      /unsupported operator asset.*payload\.exe/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects source archives anywhere in the packet", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeFileSync(join(packet.root, "book-build", "source.epub"), "private archive\n");
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /forbidden packet file.*source\.epub/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects portable source path collisions", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "book-build/source-manifest.json", {
+      schema_version: 2,
+      stage: "finalized",
+      presentation_id: packet.slug,
+      corpus_sha256: "a".repeat(64),
+      file_count: 2,
+      candidates: [{
+        id: "source-v1",
+        authorization_scopes: {
+          private_processing: {status: "pending"},
+          quotation_publication: {status: "pending"},
+          source_visual_publication: {status: "pending"},
+          derived_diagram_publication: {status: "pending"},
+        },
+      }],
+      files: [
+        {source_unit_id: "unit-1", order: 1, path: "Unit.md", classification: "substantive", candidate_id: "source-v1"},
+        {source_unit_id: "unit-2", order: 2, path: "unit.md", classification: "substantive", candidate_id: "source-v1"},
+      ],
+    });
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /portable source path collision.*Unit\.md.*unit\.md/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects local source paths in packet JSON", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    const path = join(packet.root, "book-build", "source-manifest.json");
+    const manifest = JSON.parse(readFileSync(path, "utf8"));
+    manifest.source_root = "/Users/owner/Downloads/private-source";
+    writeJson(packet.root, "book-build/source-manifest.json", manifest);
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /source-manifest.*source_root.*forbidden/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree rejects unknown book-build artifacts", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    writeJson(packet.root, "book-build/rogue.json", {status: "invented"});
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /unknown book-build artifact.*rogue\.json/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree requires all four candidate authorization scopes", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    const path = join(packet.root, "book-build", "source-manifest.json");
+    const manifest = JSON.parse(readFileSync(path, "utf8"));
+    delete manifest.candidates[0].authorization_scopes.derived_diagram_publication;
+    writeJson(packet.root, "book-build/source-manifest.json", manifest);
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /source-v1.*authorization scopes.*derived_diagram_publication/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree binds the source manifest presentation to the slug", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+  const packet = minimumContributorPacket();
+  try {
+    const path = join(packet.root, "book-build", "source-manifest.json");
+    const manifest = JSON.parse(readFileSync(path, "utf8"));
+    manifest.presentation_id = "other-book";
+    writeJson(packet.root, "book-build/source-manifest.json", manifest);
+    assert.throws(
+      () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
+      /source-manifest presentation_id.*book-x/i,
+    );
+  } finally {
+    rmSync(packet.root, {recursive: true, force: true});
+  }
+});
