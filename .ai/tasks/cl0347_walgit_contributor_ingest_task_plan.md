@@ -50,7 +50,7 @@ No implementation, commit, deployment, token mutation, production lock, or bulk 
 - [x] This plan and its synchronized architecture/review record are committed as the G1/G2 review candidate.
 - [x] Execution runs in the primary checkout at `/Users/pureicis/dev/infinity-notes` on branch `codex/i347-walgit-contributor-ingest`; `pnpm install --frozen-lockfile` and `pnpm verify` pass there. No separate I347 worktree is used.
 - [x] The private-workspace topology is explicit: implementation code and ignored private books share the primary repository root, with canonical books remaining under `/Users/pureicis/dev/infinity-notes/examples`; operator commands use absolute workspace paths and never copy or rebind `source-private` merely to satisfy checkout topology.
-- [x] The walgit fork/base decision in Decision E is recorded; Task 5 does not operate from the stale local `origin/main` assumption.
+- [x] The local-only walgit overlay/base decision in Decision E is recorded; Task 5 pins reviewed upstream bytes locally and never pushes the deployment overlay to upstream or a fork.
 - [x] The production replay choice in Decision F is recorded. `politics-as-a-vocation` remains the text-only replacement proof because it isolates ingest/release parity from new-book curation and reader-visible content, despite 13 eligible unpublished alternatives now existing.
 - [x] Remy is the named execution and rollback owner; every production or Railway mutation still requires its exact change-window approval immediately before the mutation.
 
@@ -180,11 +180,11 @@ The completed state is one provenance-bound publication lane with explicit human
 ### Decision E — walgit base
 
 - **Situation:** The local overlay clone is based on stale `8e3ece5`; upstream `main` is `6d8fa54` and includes an admin permission that the old build lacks.
-- **Complication:** Forking or deploying without choosing a base can preserve known authorization defects or accidentally absorb unreviewed upstream drift.
+- **Complication:** Deploying an unpinned local overlay can preserve known authorization defects or accidentally absorb unreviewed upstream drift. Publishing the deployment overlay to a fork would add remote maintenance that the owner does not want.
 - **Question:** Which exact commit owns the edge deployment?
-- **Answer 1 — review and pin `6d8fa54` (selected):** Rebase the overlay onto the reviewed current upstream commit and mark only `me` as `admin=true`. *Pros:* removes contributor policy/repo-delete authority in-process. *Cons:* requires overlay revalidation and deployment rehearsal.
-- **Answer 2 — preserve `8e3ece5`:** *Pros:* matches the presumed live binary. *Cons:* commit provenance is stale and keeps known admin defects.
-- **Decision:** Use Answer 1 unless upstream has moved at execution time; any new HEAD requires a fresh review and a newly recorded pin, never an automatic upgrade.
+- **Answer 1 — review and pin `6d8fa54` on a local-only overlay branch (selected):** Rebase the six deployment files onto the reviewed upstream commit, mark only `me` as `admin=true`, commit them locally, and deploy from that exact local commit through the Railway CLI. Keep `origin=https://github.com/tobi/walgit.git`; do not create a fork or push the overlay upstream. *Pros:* removes contributor policy/repo-delete authority in-process, preserves exact local provenance, and adds no remote maintenance surface. *Cons:* the local repository and retained evidence are the only source of the deployment overlay, so backup and exact commit recording are mandatory.
+- **Answer 2 — maintain a remote deployment fork:** *Pros:* remote backup and hosted CI. *Cons:* creates an unnecessary public maintenance surface and contradicts the owner-selected local-only operating model.
+- **Decision:** Use Answer 1. Any upstream HEAD different from the recorded pin requires a fresh review and a newly recorded local pin, never an automatic upgrade. Never push the local deployment branch to `tobi/walgit` or a fork.
 
 ### Decision F — replay proof
 
@@ -260,7 +260,7 @@ Expected: both GATE artifacts are tracked at the reviewed commit.
 
 Expected: `/Users/pureicis/dev/infinity-notes` is on `codex/i347-walgit-contributor-ingest`, the workspace is installed, `pnpm verify` exits 0, and no auxiliary I347 worktree exists.
 
-### Task 0.2: Review and pin the walgit fork base
+### Task 0.2: Review and pin the upstream base for the local walgit overlay
 
 **Files:**
 
@@ -289,9 +289,9 @@ Expected at plan revision: `6d8fa54ba0f83072a1a50317bb6c8c1afa5a3cd1`. Any diffe
 
 Confirm `require_admin` protects repository deletion and policy/settings mutation and static tokens support `admin=false`. Expected: contributor tokens retain `write=true, admin=false`; only `me` has `admin=true`.
 
-**Step 4: Resolve the fork and overlay branch with the owner.**
+**Step 4: Prepare the owner-approved local overlay branch.**
 
-Create the fork/branch only after approval, rebase the six existing overlay files onto the pinned commit, and preserve `upstream=https://github.com/tobi/walgit.git`.
+Keep the sole remote as `origin=https://github.com/tobi/walgit.git`, create a local I347 branch at the pinned commit, and rebase the six existing overlay files onto it. Do not create a fork or push the branch upstream.
 
 **Step 5: Run upstream gates and overlay tests before the first deployment.**
 
@@ -304,9 +304,9 @@ git status --short --branch
 
 Expected: all commands exit 0 and only reviewed overlay files are changed.
 
-**Step 6: Commit and push the reviewed overlay branch.**
+**Step 6: Commit the reviewed overlay on the local branch only.**
 
-Use the walgit repository's native commit convention. Expected: clean branch pushed to the fork; the exact base SHA is recorded in the Issue Thread.
+Use the walgit repository's native commit convention. Expected: the local branch is clean, its exact base and overlay commit SHAs are recorded in the Issue Thread, and no remote contains the deployment overlay.
 
 ### Task 0.3: Refresh the repository and live execution baseline
 
@@ -1135,9 +1135,9 @@ docker build -t walgit-edge:test deploy/railway-edge
 
 Expected: tests pass and image builds.
 
-**Step 5: Commit on the walgit fork branch.**
+**Step 5: Commit on the local-only walgit overlay branch.**
 
-Use the walgit repo's commit convention; push only after reviewing `git diff --check` and staged file names.
+Use the walgit repo's commit convention after reviewing `git diff --check` and staged file names. Do not push the deployment branch to upstream or a fork.
 
 ### Task 5.2: Rehearse, deploy, and prove live containment
 
@@ -1150,7 +1150,7 @@ Use the walgit repo's commit convention; push only after reviewing `git diff --c
 
 Contributor token is `write=true, admin=false`; only `me` is admin. Token values remain Railway secrets.
 
-**Step 2: Deploy to a non-production Railway environment and run `live-smoke.sh`.**
+**Step 2: Deploy the exact local overlay commit to a non-production Railway environment with the Railway CLI and run `live-smoke.sh`.**
 
 Expected: health, owner clone, own-slug contributor push, cross-slug denial, admin denial, and token-redaction checks pass.
 
@@ -1158,7 +1158,7 @@ Expected: health, owner clone, own-slug contributor push, cross-slug denial, adm
 
 Rollback restores the former public service domain and removes the edge domain. Record current domains before mutation.
 
-**Step 4: Obtain explicit production approval and deploy.**
+**Step 4: Obtain explicit production approval and deploy the same exact local commit with the Railway CLI.**
 
 Remove walgit's direct public domain; make the edge the only public ingress; update `public_url` and operator docs.
 

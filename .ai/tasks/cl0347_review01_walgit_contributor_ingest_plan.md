@@ -86,7 +86,7 @@ The byline migration is not I347 implementation. Its generator code landed separ
 | B — proven release wave behind resumable adapter | Ratified 2026-08-30 | Submitted in amended G1 |
 | C — inventory-first staged migration | Re-ratified 2026-08-30 after source-gap evidence | Submitted in amended G1 |
 | D — private owner-evidence boundary | Ratified 2026-08-30 | Submitted in amended G1 |
-| E — review/pin upstream `6d8fa54`, contributor `admin=false` | Ratified 2026-08-30 | Submitted in amended G1 |
+| E — review/pin upstream `6d8fa54` on a local-only overlay branch, contributor `admin=false`, no fork/push | Re-ratified 2026-08-30 | Owner-directed execution correction recorded after G2 |
 | F — `politics-as-a-vocation` replacement proof | Ratified 2026-08-30 as the lowest-variance parity proof | Submitted in amended G1 |
 
 Decision F is deliberate rather than forced: 13 eligible unpublished campaign books now exist. The replacement remains selected because it avoids combining the first ingest/release exercise with reader-visible catalog activation and new-book curation.
@@ -102,7 +102,7 @@ GATE 1 and GATE 2 are complete, and the primary execution checkout is prepared:
 3. Ignored private workspaces remain at their canonical `/Users/pureicis/dev/infinity-notes/examples` paths; no source or owner evidence is copied or rebound to satisfy checkout topology.
 4. Primary-worktree verification no longer relies on stale build artifacts: BookOps builds before CLI tests and release-ops declares/builds note-processor without racing parallel readers.
 5. The 145-book live/committed curation and exact test oracles agree.
-6. Task 0.2 still rechecks/pins upstream and the overlay before any Railway mutation.
+6. Task 0.2 still rechecks/pins upstream and the local-only overlay before any Railway mutation; the exact local commit is deployed through the Railway CLI and is never pushed upstream or to a fork.
 7. Every later Railway, contributor-token, bulk-push, and production-release mutation retains its explicit approval and rollback checkpoint with Remy as execution and rollback owner.
 
 ---

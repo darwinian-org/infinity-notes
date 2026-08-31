@@ -562,7 +562,7 @@ First contributor packet: private_processing grant may be pending in packet JSON
 
 ## 8. Edge containment and policy hardening
 
-The old deployed build gives any `write=true` token host-wide create/push and policy/repo-admin capability. Current reviewed upstream `6d8fa54` separates `admin`; the deployment pins that commit (or a separately reviewed successor), assigns `admin=true` only to `me`, and still uses the edge for repository scope.
+The old deployed build gives any `write=true` token host-wide create/push and policy/repo-admin capability. Current reviewed upstream `6d8fa54` separates `admin`; the deployment pins that commit (or a separately reviewed successor) on a local-only overlay branch, assigns `admin=true` only to `me`, and still uses the edge for repository scope. The overlay is committed locally and deployed through the Railway CLI; it is never pushed to upstream or a fork.
 
 Until the edge and policy are live-tested together:
 
@@ -676,7 +676,7 @@ The original target was agreed 2026-08-29. Remy ratified the execution-readiness
 
 6. **Owner authority.** Contributor JSON cannot authenticate grants, reviews, decoder acceptance, or handoff authority. Contributor packets with approved owner-only fields are refused. Only owner-staged packets bound to private grants and healthy BookOps events can release in v1.
 
-7. **Walgit base.** Review and pin upstream `6d8fa54` (or a separately reviewed successor), keep only `me` admin, and rehearse the overlay before production.
+7. **Walgit base.** Review and pin upstream `6d8fa54` (or a separately reviewed successor) on a local-only overlay branch, keep only `me` admin, rehearse and deploy the exact local commit through the Railway CLI, and never push the deployment overlay upstream or to a fork.
 
 8. **Release seam.** Use the proven release wave behind a resumable adapter. Every lock carries walgit provenance or explicit evidenced break-glass provenance. The six-record immutable-chain wiring is a follow-up issue.
 
