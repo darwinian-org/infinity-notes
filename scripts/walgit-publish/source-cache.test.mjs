@@ -101,6 +101,54 @@ test("bindSourcePrivate verifies a digest-keyed cache hit and copies exact bytes
   }
 });
 
+test("bindSourcePrivate accepts a real packet leaf reached through an aliased ancestor", () => {
+  const fixture = makeFixture();
+  const aliasHost = realpathSync(mkdtempSync(join(tmpdir(), "walgit-source-alias-")));
+  try {
+    seedCache(fixture);
+    const aliasedRoot = join(aliasHost, "workspace-alias");
+    symlinkSync(fixture.root, aliasedRoot, "dir");
+    const aliasedPacket = join(aliasedRoot, "packet");
+    assert.equal(lstatSync(aliasedPacket).isDirectory(), true);
+    assert.notEqual(aliasedPacket, realpathSync(aliasedPacket));
+
+    assert.deepEqual(bindSourcePrivate({
+      cacheRoot: fixture.cacheRoot,
+      packetRoot: aliasedPacket,
+    }), {
+      cacheStatus: "hit",
+      corpusSha256: fixture.manifest.corpus_sha256,
+      fileCount: 2,
+    });
+    assert.equal(
+      readFileSync(join(fixture.packetRoot, "book-build", "source-private", "chapter-1.md"), "utf8"),
+      fixture.files["chapter-1.md"],
+    );
+  } finally {
+    rmSync(aliasHost, {recursive: true, force: true});
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
+test("bindSourcePrivate rejects a packet leaf that is itself a symlink", () => {
+  const fixture = makeFixture();
+  const linkHost = realpathSync(mkdtempSync(join(tmpdir(), "walgit-source-leaf-link-")));
+  try {
+    seedCache(fixture);
+    const packetLink = join(linkHost, "packet-link");
+    symlinkSync(fixture.packetRoot, packetLink, "dir");
+    assert.equal(lstatSync(packetLink).isSymbolicLink(), true);
+    assert.throws(
+      () => bindSourcePrivate({cacheRoot: fixture.cacheRoot, packetRoot: packetLink}),
+      /packet root.*directory|symlink/i,
+    );
+    assert.equal(existsSync(join(fixture.packetRoot, "book-build", "source-private")), false);
+  } finally {
+    rmSync(linkHost, {recursive: true, force: true});
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
 test("bindSourcePrivate rejects a missing or malformed corpus digest", () => {
   for (const corpusSha256 of [undefined, "short", "A".repeat(64)]) {
     const fixture = makeFixture();

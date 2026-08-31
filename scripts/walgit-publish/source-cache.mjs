@@ -63,13 +63,13 @@ function readManifest(packetRoot) {
   return validateManifestDocument(manifest);
 }
 
-function assertCanonicalDirectory(path, label) {
+function canonicalDirectoryLeaf(path, label) {
   const lexical = resolve(path);
-  const stats = lstatSync(lexical, {throwIfNoEntry: false});
-  if (!stats?.isDirectory() || realpathSync(lexical) !== lexical) {
-    throw new Error(`${label} must be a canonical directory`);
+  const leaf = lstatSync(lexical, {throwIfNoEntry: false});
+  if (!leaf?.isDirectory() || leaf.isSymbolicLink()) {
+    throw new Error(`${label} must be a non-symlink directory`);
   }
-  return lexical;
+  return realpathSync(lexical);
 }
 
 function assertIndependentFiles(sourceRoot, manifest) {
@@ -81,7 +81,7 @@ function assertIndependentFiles(sourceRoot, manifest) {
 }
 
 function verifySourceRoot(sourceRoot, manifest) {
-  const canonical = assertCanonicalDirectory(sourceRoot, "source-private root");
+  const canonical = canonicalDirectoryLeaf(sourceRoot, "source-private root");
   const verification = verifySourcePrivateAgainstManifest({sourceRoot: canonical, manifest});
   assertIndependentFiles(canonical, manifest);
   return verification;
@@ -144,10 +144,10 @@ function seedCache({cacheRoot, manifest, sourceRoot}) {
 
 export function seedSourceCacheFromOperator({cacheRoot, sourceRoot, manifest}) {
   const checkedManifest = validateManifestDocument(manifest);
-  const canonicalSource = assertCanonicalDirectory(sourceRoot, "operator source-private root");
+  const canonicalSource = canonicalDirectoryLeaf(sourceRoot, "operator source-private root");
   const sourceVerification = verifySourceRoot(canonicalSource, checkedManifest);
   mkdirSync(resolve(cacheRoot), {recursive: true, mode: 0o700});
-  const canonicalCacheRoot = assertCanonicalDirectory(cacheRoot, "source cache root");
+  const canonicalCacheRoot = canonicalDirectoryLeaf(cacheRoot, "source cache root");
   const finalCache = join(canonicalCacheRoot, checkedManifest.corpus_sha256);
   let cacheStatus = "hit";
   if (pathExists(finalCache)) {
@@ -168,7 +168,7 @@ export function seedSourceCacheFromOperator({cacheRoot, sourceRoot, manifest}) {
 }
 
 export function bindSourcePrivate({packetRoot, cacheRoot, operatorWorkspace = null}) {
-  const canonicalPacket = assertCanonicalDirectory(packetRoot, "packet root");
+  const canonicalPacket = canonicalDirectoryLeaf(packetRoot, "packet root");
   const manifest = readManifest(canonicalPacket);
   const destination = join(canonicalPacket, "book-build", "source-private");
   if (pathExists(destination)) {
@@ -176,7 +176,7 @@ export function bindSourcePrivate({packetRoot, cacheRoot, operatorWorkspace = nu
   }
 
   mkdirSync(resolve(cacheRoot), {recursive: true, mode: 0o700});
-  const canonicalCacheRoot = assertCanonicalDirectory(cacheRoot, "source cache root");
+  const canonicalCacheRoot = canonicalDirectoryLeaf(cacheRoot, "source cache root");
   let cachePath = join(canonicalCacheRoot, manifest.corpus_sha256);
   let cacheStatus = "hit";
   if (!pathExists(cachePath)) {
