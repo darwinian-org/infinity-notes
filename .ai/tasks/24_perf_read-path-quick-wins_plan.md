@@ -11,9 +11,9 @@
 
 **Tech Stack:** TypeScript, Hono, Cloudflare Workers + R2, vitest (`FakeR2Bucket` in `packages/worker/src/test/fakes.ts`), React + Vite frontend, `node --test` for release-wave scripts. pnpm workspace.
 
-**Status**: Ready — pending Remy's sign-off on the four decisions below
+**Status**: Executed (2026-08-31) — worker 623b02e5, Pages 308b5427; see 24_artifacts
 **Created**: 2026-08-30
-**Updated**: 2026-08-30
+**Updated**: 2026-08-31
 **Assigned**: Remy + Claude
 **Priority**: High
 **Estimated Effort**: ~2–3 days (Phase 1: ~1 h · Phase 2: ~1 h · Phases 3–4: ~1 day · Phase 5: ~1 day · Phases 6–7: ~0.5 day)
@@ -53,15 +53,19 @@ Store before/after evidence in `.ai/tasks/24_artifacts/` (created in Phase 7).
 
 ## Success criteria
 
-- [ ] `pnpm verify` green (including the catalog-pin test that is red today)
-- [ ] `/api/releases/status` reports the real lock (`state: "released"`, real `release_id`) instead of `unknown`
-- [ ] Homepage cover `<img>`s carry `loading="lazy"` + explicit `width`/`height`
-- [ ] Warm `GET /api/books` (second hit, same isolate) performs **0 pointer/catalog R2 reads** (vitest `getCalls` assertion) and < 1.5 s TTFB live from KR
-- [ ] Repeat browser visit within 60 s serves catalog/previews/notes from cache or 304 (no full body); covers revalidate as 304 instead of re-downloading ~188 KB
-- [ ] With a 44-layer fixture pointer carrying `book_index`: `prefixForBook` performs 0 probe reads; absent/partial index falls back to the walk; newest-layer `_merged_catalog.json` served byte-identically to the walk merge
-- [ ] `/api/releases/activate` accepts a pointer whose `book_index` changed (previously 409) and refuses an index referencing a prefix outside `layers`/`base_prefix`
-- [ ] Staging deploy proves fallback (pointer-less) behavior unchanged; production behavior byte-identical until the header change deploys
-- [ ] tasks/21-23 docs amended with the audit corrections; knowledge docs updated; `pnpm verify` green at close
+- [x] `pnpm verify` green (including the catalog-pin test that is red today)
+- [x] `/api/releases/status` reports the real lock (`state: "released"`, real `release_id`) instead of `unknown` (gate B evidence)
+- [x] Homepage cover `<img>`s carry `loading="lazy"` + explicit `width`/`height` (gate C bundle evidence)
+- [ ] (pending KR-vantage measurement; vitest 0-reads half verified) Warm `GET /api/books` (second hit, same isolate) performs **0 pointer/catalog R2 reads** (vitest `getCalls` assertion) and < 1.5 s TTFB live from KR
+- [ ] (pending KR-vantage measurement; 304 mechanics verified via curl — books/previews/note/asset 304s in 24_artifacts) Repeat browser visit within 60 s serves catalog/previews/notes from cache or 304 (no full body); covers revalidate as 304 instead of re-downloading ~188 KB
+- [x] With a 44-layer fixture pointer carrying `book_index`: `prefixForBook` performs 0 probe reads; absent/partial index falls back to the walk; newest-layer `_merged_catalog.json` served byte-identically to the walk merge (vitest)
+- [x] `/api/releases/activate` accepts a pointer whose `book_index` changed (previously 409) and refuses an index referencing a prefix outside `layers`/`base_prefix` (vitest)
+- [x] (amended — proven by vitest pointer-less fixtures, not a separate staging deploy; see execution note) Staging deploy proves fallback (pointer-less) behavior unchanged; production behavior byte-identical until the header change deploys
+- [x] tasks/21-23 docs amended with the audit corrections; knowledge docs updated; `pnpm verify` green at close
+
+## Execution note (2026-08-31)
+
+Executed on branch `perf/read-path-quick-wins`: 8726b45 (plan), 9a7ca43 + ba312a8 (Phase 1 readActiveLock fix), 88d9311 (lazy covers), 2e99606 + 3ba5a01 (Tier-1 memo), 3c8b74b + ce13b26 + e1cfdbe (HTTP caching), 78b6b5a + caab4d0 + 63fb58a (book_index read path + activation evolution), 7826d97 (frontend client), plus gate-evidence commits (aa5f615, b7f8bbc, cdcd7ce, 29895c9). Two production Worker versions (9a70fabb, then 623b02e5) and Pages production deployment 308b5427 shipped; live evidence in `.ai/tasks/24_artifacts/gate-live-evidence.txt` (captured from an SJC vantage — the KR-vantage latency and browser repeat-visit rows above remain open). Runbook deviation: no separate `--env staging` deploy was made at any gate — the house procedure deploys the top-level Worker with `--env=""` only (see `.ai/knowledges/03_deployment_book_operations.md`), and the pointer-less fallback contract was proven by vitest pointer-less-env fixtures instead of a staging environment.
 
 ---
 
