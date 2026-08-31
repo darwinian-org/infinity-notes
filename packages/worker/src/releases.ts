@@ -11,6 +11,7 @@ export interface ReleaseLayer {
 export interface ReleaseView {
   basePrefix: string
   layers: ReleaseLayer[]
+  bookIndex?: Map<string, string>
 }
 
 interface CatalogRecord {
@@ -21,6 +22,7 @@ interface StoredReleasePointer {
   schema_version: unknown
   base_prefix: unknown
   layers: unknown
+  book_index?: unknown
 }
 
 const safePrefix = (value: unknown): string | null => {
@@ -69,7 +71,23 @@ const parsePointer = (value: unknown, releasesRoot: string): ReleaseView | null 
     layers.push({releaseId, prefix, manifestSha256})
   }
 
-  return {basePrefix, layers}
+  // Reads stay tolerant of a bad book index: any violation drops it entirely
+  // and routing falls back to the newest-first probe walk.
+  const rawIndex = pointer.book_index
+  let bookIndex: Map<string, string> | undefined
+  if (rawIndex && typeof rawIndex === 'object' && !Array.isArray(rawIndex)) {
+    const allowed = new Set([basePrefix, ...prefixes])
+    bookIndex = new Map()
+    for (const [id, value] of Object.entries(rawIndex as Record<string, unknown>)) {
+      if (!safeReleaseId(id) || typeof value !== 'string' || !allowed.has(value)) {
+        bookIndex = undefined
+        break
+      }
+      bookIndex.set(id, value)
+    }
+  }
+
+  return bookIndex ? {basePrefix, layers, bookIndex} : {basePrefix, layers}
 }
 
 export const withR2Prefix = (env: Env, prefix: string): Env => ({
@@ -151,6 +169,8 @@ const activeView = async (env: Env): Promise<{etag: string | null; view: Release
 
 export const prefixForBook = async (env: Env, bookId: string): Promise<string> => {
   const view = await resolveReleaseView(env)
+  const indexed = view.bookIndex?.get(bookId)
+  if (indexed) return indexed
   for (const layer of [...view.layers].reverse()) {
     const layerEnv = withR2Prefix(env, layer.prefix)
     if (await getObject(layerEnv.NOTES_BUCKET, r2Key(layerEnv, bookId, 'meta.json'))) {
@@ -180,6 +200,26 @@ export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
   const {etag, view} = await activeView(env)
   if (etag !== null && catalogMemo && catalogMemo.etag === etag && memoFresh(catalogMemo.at)) {
     return catalogMemo.catalog
+  }
+
+  // Publish-side merged artifact on the newest layer: one read replaces the
+  // per-prefix walk. Served as stored — byte parity with the walk is the
+  // publisher's responsibility.
+  const newestLayer = view.layers.at(-1)
+  if (newestLayer) {
+    const artifact = await readJson<unknown>(
+      env.NOTES_BUCKET,
+      r2Key(withR2Prefix(env, newestLayer.prefix), '_merged_catalog.json'),
+    )
+    if (artifact) {
+      if (
+        typeof artifact !== 'object' ||
+        !Array.isArray((artifact as Partial<CatalogRecord>).books)
+      ) throw new Error('active release catalog is invalid')
+      const merged = {books: (artifact as CatalogRecord).books}
+      if (etag !== null) catalogMemo = {etag, catalog: merged, at: Date.now()}
+      return merged
+    }
   }
 
   const prefixes = [view.basePrefix, ...view.layers.map((layer) => layer.prefix)]
