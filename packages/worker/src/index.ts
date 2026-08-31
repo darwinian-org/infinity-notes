@@ -9,6 +9,7 @@ import {rebuildBook, rebuildCatalog} from './indexer'
 import {isReleaseConfigured, readActiveLock, readReleaseRecord, releaseLockKey} from './release-records'
 import {
   basePrefixFor,
+  clearRuntimeCaches,
   contentEnvForBook,
   hasReleaseToken,
   mergedCatalog,
@@ -478,6 +479,7 @@ app.post('/api/releases/rebuild/:bookId', async (c) => {
   const targetEnv = withR2Prefix(c.env, targetPrefix)
   const {noteCount} = await rebuildBook(targetEnv, c.req.param('bookId'))
   clearContextCache()
+  clearRuntimeCaches()
   return c.json({success: true, noteCount, duration: `${Date.now() - started}ms`})
 })
 
@@ -665,6 +667,7 @@ app.post('/api/releases/activate', async (c) => {
   )
   if (!activated) return c.json({error: {message: 'active release pointer changed after planning'}}, 409)
   clearContextCache()
+  clearRuntimeCaches()
   return c.json({success: true, layers: view.layers.length})
 })
 
@@ -693,6 +696,7 @@ app.post('/api/books/:bookId/rebuild', async (c) => {
   }
   const {noteCount, diagnosticCount, diagnostics} = result
   clearContextCache()
+  clearRuntimeCaches()
 
   return c.json({
     success: true,

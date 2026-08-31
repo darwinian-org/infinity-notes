@@ -1,6 +1,7 @@
 import app from './index'
 import {loadSearchIndex, searchIndex} from '@infinity-notes/note-processor'
-import {describe, expect, it, vi} from 'vitest'
+import {beforeEach, describe, expect, it, vi} from 'vitest'
+import {clearRuntimeCaches} from './releases'
 import {FakeR2Bucket, seedBook} from './test/fakes'
 import type {Env} from './types'
 
@@ -59,6 +60,10 @@ const acquireReleaseLock = async (
 }
 
 describe('worker API', () => {
+  beforeEach(() => {
+    clearRuntimeCaches()
+  })
+
   it('should report whether chat is configured', async () => {
     const bucket = new FakeR2Bucket()
 
@@ -963,5 +968,62 @@ describe('worker API', () => {
     }, env)
     expect(activation.status).toBe(409)
     expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).not.toEqual(attemptedPointer)
+  })
+
+  it('serves the activated release catalog immediately after activation', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+
+    const before = await request('/api/books', bucket, undefined, env)
+    await expect(before.json()).resolves.toMatchObject({
+      books: [expect.objectContaining({id: 'base-book'})],
+    })
+
+    const releasePrefix = 'infinity-notes/releases/2026-08-30-pilot/books'
+    await bucket.put(`${releasePrefix}/_catalog.json`, JSON.stringify({
+      books: [{id: 'layer-book', title: 'Layer Book', authors: [], description: '', noteCount: 0}],
+    }))
+    const lock = await acquireReleaseLock(bucket, env, '2026-08-30-pilot', releasePrefix)
+    const activated = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({
+        pointer: {
+          schema_version: 1,
+          base_prefix: 'books',
+          layers: [{
+            release_id: '2026-08-30-pilot',
+            prefix: releasePrefix,
+            manifest_sha256: 'a'.repeat(64),
+          }],
+        },
+        lock,
+      }),
+    }, env)
+    expect(activated.status).toBe(200)
+
+    const after = await request('/api/books', bucket, undefined, env)
+    await expect(after.json()).resolves.toMatchObject({
+      books: expect.arrayContaining([
+        expect.objectContaining({id: 'base-book'}),
+        expect.objectContaining({id: 'layer-book'}),
+      ]),
+    })
   })
 })

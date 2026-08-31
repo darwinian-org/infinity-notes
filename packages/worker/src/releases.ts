@@ -101,20 +101,45 @@ export const parseReleasePointer = (env: Env, value: unknown): ReleaseView | nul
   return releasesRoot ? parsePointer(value, releasesRoot) : null
 }
 
-export const resolveReleaseView = async (env: Env): Promise<ReleaseView> => {
+export const resolveReleaseView = async (env: Env): Promise<ReleaseView> =>
+  (await activeView(env)).view
+
+// Isolate-lifetime memos: release content changes only at activation, which
+// clears them; the TTL bounds staleness from any out-of-band pointer write.
+const RUNTIME_MEMO_TTL_MS = 60_000
+
+let pointerMemo: {etag: string; view: ReleaseView; at: number} | undefined
+let catalogMemo: {etag: string; catalog: CatalogRecord; at: number} | undefined
+
+export const clearRuntimeCaches = () => {
+  pointerMemo = undefined
+  catalogMemo = undefined
+}
+
+const memoFresh = (at: number): boolean => Date.now() - at < RUNTIME_MEMO_TTL_MS
+
+const activeView = async (env: Env): Promise<{etag: string | null; view: ReleaseView}> => {
   const basePrefix = basePrefixFor(env)
 
-  if (!env.ACTIVE_RELEASE_POINTER_KEY) return {basePrefix, layers: []}
+  if (!env.ACTIVE_RELEASE_POINTER_KEY) return {etag: null, view: {basePrefix, layers: []}}
+
+  if (pointerMemo && memoFresh(pointerMemo.at)) {
+    return {etag: pointerMemo.etag, view: pointerMemo.view}
+  }
 
   const pointerKey = releasePointerKey(env)
   if (!pointerKey) {
     throw new Error('active release pointer is missing or invalid')
   }
 
-  const pointer = await readJson<unknown>(env.NOTES_BUCKET, pointerKey)
-  const view = parseReleasePointer(env, pointer)
+  const object = await env.NOTES_BUCKET.get(pointerKey)
+  if (!object) throw new Error('active release pointer is missing or invalid')
+  const text = await object.text()
+  const view = parseReleasePointer(env, text ? JSON.parse(text) : null)
   if (!view) throw new Error('active release pointer is missing or invalid')
-  return view
+
+  pointerMemo = {etag: object.etag, view, at: Date.now()}
+  return {etag: object.etag, view}
 }
 
 export const prefixForBook = async (env: Env, bookId: string): Promise<string> => {
@@ -145,7 +170,11 @@ const catalogAtPrefix = async (env: Env, prefix: string): Promise<BookMeta[] | n
 }
 
 export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
-  const view = await resolveReleaseView(env)
+  const {etag, view} = await activeView(env)
+  if (etag !== null && catalogMemo && catalogMemo.etag === etag && memoFresh(catalogMemo.at)) {
+    return catalogMemo.catalog
+  }
+
   const prefixes = [view.basePrefix, ...view.layers.map((layer) => layer.prefix)]
   const books = new Map<string, BookMeta>()
 
@@ -158,5 +187,7 @@ export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
     for (const book of catalog) books.set(book.id, book)
   }
 
-  return {books: [...books.values()].sort((a, b) => a.title.localeCompare(b.title))}
+  const merged = {books: [...books.values()].sort((a, b) => a.title.localeCompare(b.title))}
+  if (etag !== null) catalogMemo = {etag, catalog: merged, at: Date.now()}
+  return merged
 }
