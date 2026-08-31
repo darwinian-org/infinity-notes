@@ -75,6 +75,28 @@ def backed_up():
     return {key.split("/")[-1].removesuffix(".tar.gz") for key in keys}
 
 
+def is_book(entry):
+    """Whether examples/<entry> is a deployable book rather than scaffolding.
+
+    examples/ also holds script directories (deutsch, harari, mental-models are
+    a scripts/ dir and nothing else) and viewer apps whose notes/ and
+    book-build/ are symlinks into a real book - surfaces-and-essences-next
+    carries id "surfaces-and-essences" and would otherwise be counted, and
+    double-counted, as its own undeployed book.
+    """
+    root = f"examples/{entry}"
+    if os.path.islink(f"{root}/notes") or os.path.islink(f"{root}/book-build"):
+        return False
+    meta = f"{root}/meta.json"
+    if os.path.exists(meta):
+        try:
+            declared = json.load(open(meta)).get("id")
+        except (ValueError, OSError):
+            return False
+        return declared is None or declared == entry
+    return bool(glob.glob(f"{root}/notes/**/*.md", recursive=True))
+
+
 def local_state(book):
     directory = f"examples/{book}"
     if not os.path.isdir(directory):
@@ -100,9 +122,7 @@ def rows():
     # inflates the undeployed count.
     local_only = {
         entry for entry in os.listdir("examples")
-        if os.path.isdir(f"examples/{entry}") and entry not in live
-        and (os.path.exists(f"examples/{entry}/meta.json")
-             or glob.glob(f"examples/{entry}/notes/**/*.md", recursive=True))
+        if os.path.isdir(f"examples/{entry}") and entry not in live and is_book(entry)
     }
     out = []
     for book in sorted(set(live) | local_only):

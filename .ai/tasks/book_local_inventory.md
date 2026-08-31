@@ -105,7 +105,6 @@ record of what exists on the machine as opposed to what is deployed.
 | superagency | full | 51 | yes | ? | yes |
 | superforecasting | full | 54 | yes | 54 | yes |
 | surfaces-and-essences | full | 46 | yes | ? | yes |
-| surfaces-and-essences-next | full | 46 | no | - | yes |
 | technological-republic | build-only | 0 | yes | 83 | yes |
 | the-art-of-thinking-clearly | full | 72 | yes | ? | yes |
 | the-art-of-war | full | 49 | yes | 49 | yes |
@@ -160,4 +159,4 @@ record of what exists on the machine as opposed to what is deployed.
 | working-backwards | full | 47 | yes | 47 | yes |
 | world-of-oil-derivatives | full | 56 | yes | 56 | yes |
 
-Totals: 153 books (8 not yet released) — 15 build-only · 106 full · 32 notes-only. Backups missing: 0.
+Totals: 152 books (7 not yet released) — 15 build-only · 105 full · 32 notes-only. Backups missing: 0.
