@@ -670,7 +670,8 @@ app.post('/api/releases/activate', async (c) => {
 
 // Legacy direct-rebuild entrypoint. In release-configured mode this path is
 // a production bypass: it is refused unless the caller carries the release
-// token and the exact held plan/lock for this book.
+// token and some plan's lock is currently held. The check does not bind the
+// held lock to this :bookId, so one held lock authorizes any book.
 app.post('/api/books/:bookId/rebuild', async (c) => {
   if (isReleaseConfigured(c.env)) {
     const authorized = c.req.header('x-release-token') === c.env.RELEASE_PUBLISH_TOKEN

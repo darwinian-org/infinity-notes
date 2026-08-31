@@ -56,6 +56,34 @@ const seedReleasedLock = async (bucket: FakeR2Bucket) => {
   )
 }
 
+// Held locks carry no closure: parseReleaseLockRecord accepts state 'held'
+// on the plan fields alone, while 'released' additionally requires a valid
+// closure record.
+const seedHeldLock = async (bucket: FakeR2Bucket) => {
+  await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+    schema_version: 1,
+    base_prefix: 'books',
+    layers: [{
+      release_id: 'test-release',
+      prefix: 'books/_releases/test-release/books',
+      manifest_sha256: 'a'.repeat(64),
+    }],
+  }))
+  await bucket.put(
+    'books/_releases/_private/active-release.lock.json',
+    JSON.stringify({
+      schema_version: 1,
+      release_id: 'test-release',
+      target_prefix: 'books/_releases/test-release/books',
+      manifest_sha256: 'a'.repeat(64),
+      pointer_before_sha256: '0'.repeat(64),
+      pointer_before_etag: 'some-etag',
+      plan_sha256: 'b'.repeat(64),
+      state: 'held',
+    }),
+  )
+}
+
 describe('release hardening', () => {
   it('refuses the direct rebuild bypass in release-configured mode', async () => {
     const bucket = new FakeR2Bucket()
@@ -74,6 +102,19 @@ describe('release hardening', () => {
       headers: {'x-release-token': 'release-token'},
     }, releaseEnv)
     expect(tokenOnly.status).toBe(403)
+  });
+
+  it('passes the direct rebuild gate with the token and a held lock', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedHeldLock(bucket)
+    const result = await request('/api/books/missing-book/rebuild', bucket, {
+      method: 'POST',
+      headers: {'x-release-token': 'release-token'},
+    }, distinctPointerEnv)
+    // Pins gate passage, not rebuild success: with the release token and a
+    // held lock in place the 403 protocol refusal must not fire, even for a
+    // book the held plan never named.
+    expect(result.status).not.toBe(403)
   });
 
   it('non-release mode keeps the direct rebuild available (scaffolding)', async () => {
