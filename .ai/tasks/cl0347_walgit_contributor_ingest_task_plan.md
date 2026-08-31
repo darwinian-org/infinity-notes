@@ -75,7 +75,7 @@ These are starting observations, not permanent truths. Gate 0 rechecks them; Tas
 1. `pnpm verify` exits 0 on the current repository baseline.
 2. Project skill projections pass `pnpm --dir packages/infinity-notes-skills run sync:projections -- --check`.
 3. Walgit `/healthz` and `/readyz` return 200, but readiness reports an empty revision; the deployed commit cannot be proven from health metadata.
-4. `books/onboard-dry-run.git` `refs/heads/main` is `9911f1bf306cf707020e3f3f9c32fbca3b161d7c`.
+4. `books/onboard-dry-run.git` `refs/heads/main` is `9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a`; its direct parent `9911f1bf306cf707020e3f3f9c32fbca3b161d7c` is the pre-amendment packet recorded below.
 5. The dry-run packet derives `mapped` and blocks at `gap-accepted` because `unit-1` is not independently reviewed.
 6. The live Worker catalog contains 131 IDs.
 7. After the Welcome-byline migration and audit refresh, fresh release derivation across the 29-book campaign finds 26 `release-eligible` books and 3 at `rendered` awaiting decoder acceptance. Thirteen eligible books are live and thirteen are unpublished.
@@ -112,6 +112,8 @@ These observations were produced by the implemented lane against the configured 
 8. The verified synthetic source cache was seeded owner-side at corpus SHA-256 `006f1767b93ef6ea23d5ce3796c1dd12982630f728dafb93ec2e5fe014652d27`, with one regular source unit. `.infinity-notes/source-cache/` is owner-private runtime state and must remain ignored.
 9. After all failed dry-runs, the `onboard-dry-run` presentation had zero walgit refusal events and zero `blk-walgit-onboard-dry-run-*` blockers. The release seam was not reached.
 10. No observed output contained the bearer value, a token file, or a private source path. The next live attempt must reconfirm this rather than infer it from the earlier runs.
+11. With exact owner approval, one fast-forward commit updated only `book-build/source-manifest.json` to bind the reviewed synthetic source. The remote advanced from `9911f1bf306cf707020e3f3f9c32fbca3b161d7c` to `9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a`; `git diff-tree` reported exactly one modified file and zero asset changes.
+12. The authenticated dry-run at the new SHA passed fetch, ancestry, object inspection, packet lint, contributor-authority refusal, source binding, and quote audit. It produced packet SHA-256 `e7b1dddd2ed1bedeae7eead08595409afd53a9bcf082cc2661f956a8eb22fcef`, derived `mapped`, and refused at `gap-accepted` with exact error `coverage-ledger.json: unit-1 review_status must be independently_reviewed`. Refusal/event/blocker/release-journal counts and retained job-directory counts remained zero.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -142,7 +144,7 @@ The completed state is one provenance-bound publication lane with explicit human
 - [x] Packet inspection happens before checkout and rejects every forbidden mode, path, size, identity, secret, and authority condition in the case catalog.
 - [ ] `source-private` is materialized only from a digest-verified owner cache/workspace and never aliases or mutates the cache; Task 2.4a must close the demonstrated macOS ancestor-alias regression before this criterion is complete.
 - [x] Contributor-supplied waivers, approved grants, human reviews, decoder acceptance, and handoffs have zero release authority.
-- [ ] `onboard-dry-run` at `9911f1bf306cf707020e3f3f9c32fbca3b161d7c` produces one idempotent `gap-accepted` refusal and zero release calls; its denylist prevents publication even with forged eligible inputs.
+- [ ] `onboard-dry-run` at `9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a` produces one idempotent `gap-accepted` refusal and zero release calls; its denylist prevents publication even with forged eligible inputs.
 - [ ] Every release lock contains exact `{kind:"walgit", slug, sha, packet_sha256}` provenance or explicit evidenced break-glass provenance.
 - [ ] `politics-as-a-vocation` completes an exact text-only replacement release through the walgit lane, Pages deployment, live matrix, closure, and same-SHA idempotent rerun.
 - [ ] The edge passes the complete live hostile-path matrix; walgit has no bypassable public domain; only `me` is admin; the throwaway token is revoked and proven unusable.
@@ -1043,7 +1045,7 @@ Use Railway's production service context and the token-safe Git configuration pa
 service=walgit
 environment=production
 public base=https://walgit-production.up.railway.app/books
-refs/heads/main=9911f1bf306cf707020e3f3f9c32fbca3b161d7c
+refs/heads/main=9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a
 token source=WALGIT_TOKEN_ONBOARD_DRY_RUN
 ```
 
@@ -1111,7 +1113,7 @@ railway run \
     --base-url https://walgit-production.up.railway.app/books \
     --token-env WALGIT_TOKEN_ONBOARD_DRY_RUN \
     --slug onboard-dry-run \
-    --sha 9911f1bf306cf707020e3f3f9c32fbca3b161d7c \
+    --sha 9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a \
     --principal-class contributor \
     --dry-run
 ```
@@ -1120,8 +1122,8 @@ Expected: exit 1 with all of the following exact evidence:
 
 - `status=refused`;
 - `gate=gap-accepted`;
-- `sha=9911f1bf306cf707020e3f3f9c32fbca3b161d7c`;
-- `packetSha256=eb3131371839cbe0dd482fced57df185df1a7a8f96a058eb9eca9acb865730c3`;
+- `sha=9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a`;
+- `packetSha256=e7b1dddd2ed1bedeae7eead08595409afd53a9bcf082cc2661f956a8eb22fcef`;
 - exact first-blocker error `coverage-ledger.json: unit-1 review_status must be independently_reviewed`;
 - `refusal=null` because dry-run cannot append BookOps evidence;
 - zero release-seam calls.
