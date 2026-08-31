@@ -1,0 +1,71 @@
+# Gate A live evidence — 2026-08-31T04:30:16Z — worker version 9a70fabb-2a47-4a71-9b7e-390cffa47b9b (commit e1cfdbe)
+
+## health
+{"status":"ok","chat":"ready"}
+health TTFB=0.371816s code=200
+
+## books cold/warm/warm
+books#1(cold) TTFB=2.775325s code=200 bytes=48545
+books#2(warm) TTFB=3.159243s code=200
+books#3(warm) TTFB=2.182160s code=200
+
+## books response headers (cold)
+HTTP/2 200 
+date: Mon, 31 Aug 2026 04:30:20 GMT
+content-type: application/json
+content-length: 48545
+cache-control: public, max-age=60, stale-while-revalidate=600
+etag: "fece5270cba80a9185a0132526949f3e"
+vary: Origin
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Fy%2BTVk%2BD%2B3ndr9IfLRhGp9pLzejXaMnPro8vuj3ZxJLfqofWdoBBHs8r7qMQAr4C36lVUSzfkWftm92KjXi8S6aDaISdrgv%2B%2FBNQTbVcoZi0pqjsqowsKM3yjVVWFN9D5LVH4BjBonDRIXrIHGpvUDaXyy3AM7Ybuw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a3394c905de2eb26-SJC
+alt-svc: h3=":443"; ma=86400
+
+
+## conditional 304 (If-None-Match from cold response)
+HTTP/2 304 
+date: Mon, 31 Aug 2026 04:30:53 GMT
+cache-control: public, max-age=60, stale-while-revalidate=600
+etag: "fece5270cba80a9185a0132526949f3e"
+vary: Origin
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=utpOTg5cn427YLhKVWrri42cIwGfeUSiMqIKlv7k%2FQ7hEJR%2F2uBVt2uziQMw8MmI5O7UDjl%2Bw97LTx0FYZwYeg1cfhzCdZCCCl1p98f4taO2%2BC5%2FmHS6Yfd1TyD7ulr9TaWtmwiFdgt%2BFYDq4MOfiHFc4yKYofOcmQ%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a3394d6f18272386-SJC
+alt-svc: h3=":443"; ma=86400
+
+books304 TTFB=0.556012s code=304 bytes=0
+
+## CORS approved origin
+access-control-allow-origin: https://ohmybeliefs.com
+vary: Origin
+
+## CORS unapproved origin (expect no ACAO)
+(no access-control headers — correct)
+
+## asset 200 (streamed, cacheable)
+asset TTFB=2.173901s total=2.218908s code=200 bytes=188744
+content-type: image/jpeg
+cache-control: public, max-age=3600, stale-while-revalidate=86400
+etag: "0770c9d0f67d08b2993abad0972129dc"
+x-content-type-options: nosniff
+
+## asset 304 (If-None-Match: "0770c9d0f67d08b2993abad0972129dc")
+HTTP/2 304 
+cache-control: public, max-age=3600, stale-while-revalidate=86400
+etag: "0770c9d0f67d08b2993abad0972129dc"
+asset304 TTFB=2.924634s code=304 bytes=0
+
+# Gate B live evidence — 2026-08-31T05:07:36Z — worker version 623b02e5-b3d7-465a-87ee-104a46571019 (commit 63fb58a)
+
+## health
+{"status":"ok","chat":"ready"}
+## books (inert index code — expect Gate-A-identical behavior)
+books TTFB=2.055876s code=200 bytes=48545
+etag="fece5270cba80a9185a0132526949f3e"
+books304 code=304 bytes=0 TTFB=s
+
+## release protocol intact (lock readable, still released)
+held: False | state: released
