@@ -6,6 +6,7 @@
     "build": "pnpm -r --filter './packages/*' build",
     "test": "pnpm -r --filter './packages/*' test",
     "audit:quotes": "node scripts/book-rewrite/audit-quote-integrity.mjs --release",
+    "books:backup": "INFINITY_NOTES_BACKUP_BUCKET=${INFINITY_NOTES_BACKUP_BUCKET:-infinity-notes-book-build} node scripts/book-rewrite/backup-book-build.mjs backup --all",
     "test:book-rewrite": "node --test scripts/book-rewrite/*.test.mjs",
     "test:book-ledgers": "node --test scripts/booklib/validate-ledgers.test.mjs",
     "test:booklib": "node --test scripts/booklib/*.test.mjs",
