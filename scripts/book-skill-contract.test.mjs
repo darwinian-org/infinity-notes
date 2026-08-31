@@ -722,3 +722,31 @@ test('Claude and Codex projections are drwn-owned, not package materialized', ()
   }
   assert.deepEqual(mismatches, [], `Agents projection differs from the pin: ${mismatches.join(', ')}`);
 });
+
+test('walgit contributor onboarding requires two-layer scoped token operations', () => {
+  const mintingPath = resolve(projectRoot, '.ai/knowledges/walgit_token_minting_runbook.md');
+  assert.equal(existsSync(mintingPath), true, 'missing walgit token minting runbook');
+  const minting = read(mintingPath);
+  const onboarding = read(resolve(projectRoot, '.ai/knowledges/walgit_contributor_onboarding.md'));
+
+  for (const [description, expression] of [
+    ['32-byte generation', /32-byte[^.]*cryptographically secure/iu],
+    ['non-admin walgit principal', /write\s*=\s*true[^.]*admin\s*=\s*false/isu],
+    ['exact edge binding', /exact[^.]*principal[^.]*slug[^.]*edge ACL/iu],
+    ['two-layer deployment order', /walgit[^.]*first[^.]*edge[^.]*second/iu],
+    ['owner-only policy installation', /as `me`[^.]*policy[^.]*validate[^.]*dry-run[^.]*PUT/isu],
+    ['token-safe smoke verification', /mode-0600[^.]*credential[^.]*own-path[^.]*smoke/iu],
+    ['out-of-band delivery', /out-of-band/iu],
+    ['rotation', /rotation/iu],
+    ['revocation', /revocation/iu],
+    ['no secret logging', /never[^.]*token[^.]*argv[^.]*log/iu],
+    ['rollback', /rollback/iu],
+  ]) {
+    assert.match(minting, expression, description);
+  }
+
+  assert.match(onboarding, /public edge URL/iu);
+  assert.match(onboarding, /mode-0600 credential helper/iu);
+  assert.doesNotMatch(onboarding, /git\s+-c\s+http\.extraHeader|http\.extraHeader\s*=/iu);
+  assert.doesNotMatch(onboarding, /walgit-production\.up\.railway\.app/iu);
+});
