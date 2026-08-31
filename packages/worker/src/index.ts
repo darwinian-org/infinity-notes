@@ -6,7 +6,7 @@ import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
 import {rebuildBook, rebuildCatalog} from './indexer'
-import {isReleaseConfigured, readActiveLock, readReleaseRecord} from './release-records'
+import {isReleaseConfigured, readActiveLock, readReleaseRecord, releaseLockKey} from './release-records'
 import {
   basePrefixFor,
   contentEnvForBook,
@@ -66,13 +66,6 @@ type ReleaseLockRecord = ReleaseLock & (
 
 const sha256Pattern = /^[a-f0-9]{64}$/
 const releaseIdPattern = /^[a-z0-9][a-z0-9-]{0,127}$/
-
-const releaseLockKey = (env: Env): string | null => {
-  const root = env.RELEASES_ROOT?.replace(/^\/+|\/+$/g, '')
-  return root && root.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
-    ? `${root}/_private/active-release.lock.json`
-    : null
-}
 
 const parseReleaseLock = (env: Env, value: unknown): ReleaseLock | null => {
   if (!value || typeof value !== 'object') return null

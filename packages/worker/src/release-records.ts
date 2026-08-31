@@ -70,10 +70,17 @@ export const computeTargetInventorySha256 = async (
 export const isReleaseConfigured = (env: Env): boolean =>
   Boolean(env.RELEASES_ROOT && env.ACTIVE_RELEASE_POINTER_KEY && env.RELEASE_PUBLISH_TOKEN)
 
+export const releaseLockKey = (env: Env): string | null => {
+  const root = env.RELEASES_ROOT?.replace(/^\/+|\/+$/g, '')
+  return root && root.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
+    ? `${root}/_private/active-release.lock.json`
+    : null
+}
+
 export const readActiveLock = async (env: Env): Promise<{state?: string; release_id?: string; plan_sha256?: string} | null> => {
-  const pointerKey = env.ACTIVE_RELEASE_POINTER_KEY
-  if (!pointerKey) return null
-  const raw = await readJson<unknown>(env.NOTES_BUCKET, pointerKey)
+  const lockKey = releaseLockKey(env)
+  if (!lockKey) return null
+  const raw = await readJson<unknown>(env.NOTES_BUCKET, lockKey)
   if (!raw || typeof raw !== 'object') return null
   return raw as {state?: string; release_id?: string; plan_sha256?: string}
 }

@@ -22,6 +22,40 @@ const releaseEnv = {
   R2_PREFIX: 'books',
 } satisfies Partial<Env>
 
+// Production separates the pointer from the lock: the pointer object lives
+// at ACTIVE_RELEASE_POINTER_KEY while the lock file is derived from
+// RELEASES_ROOT as <root>/_private/active-release.lock.json.
+const distinctPointerEnv = {
+  ...releaseEnv,
+  ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+} satisfies Partial<Env>
+
+const seedReleasedLock = async (bucket: FakeR2Bucket) => {
+  await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+    schema_version: 1,
+    base_prefix: 'books',
+    layers: [{
+      release_id: 'test-release',
+      prefix: 'books/_releases/test-release/books',
+      manifest_sha256: 'a'.repeat(64),
+    }],
+  }))
+  await bucket.put(
+    'books/_releases/_private/active-release.lock.json',
+    JSON.stringify({
+      schema_version: 1,
+      release_id: 'test-release',
+      target_prefix: 'books/_releases/test-release/books',
+      manifest_sha256: 'a'.repeat(64),
+      pointer_before_sha256: '0'.repeat(64),
+      pointer_before_etag: 'some-etag',
+      plan_sha256: 'b'.repeat(64),
+      state: 'released',
+      closure: {disposition: 'live-verified', plan_sha256: 'b'.repeat(64)},
+    }),
+  )
+}
+
 describe('release hardening', () => {
   it('refuses the direct rebuild bypass in release-configured mode', async () => {
     const bucket = new FakeR2Bucket()
@@ -63,6 +97,39 @@ describe('release hardening', () => {
     }
     expect(body.release_configured).toBe(true)
     expect(body.lock).toBeNull()
+    expect(body.holder_has_immutable_closure).toBe(false)
+  });
+
+  it('reports the released lock holder from the lock file, not the pointer', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedReleasedLock(bucket)
+    await bucket.put(
+      'books/_releases/_private/releases/test-release/release/closure.json',
+      JSON.stringify({disposition: 'live-verified', plan_sha256: 'b'.repeat(64)}),
+    )
+    const status = await request('/api/releases/status', bucket, {}, distinctPointerEnv)
+    expect(status.status).toBe(200)
+    await expect(status.json()).resolves.toEqual({
+      release_configured: true,
+      lock: {state: 'released', release_id: 'test-release', plan_sha256: 'b'.repeat(64)},
+      holder_has_immutable_closure: true,
+    })
+  });
+
+  it('reports a lock holder with no closure record as closureless', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedReleasedLock(bucket)
+    const status = await request('/api/releases/status', bucket, {}, distinctPointerEnv)
+    expect(status.status).toBe(200)
+    const body = (await status.json()) as {
+      lock: {state: string; release_id: string | null; plan_sha256: string | null} | null
+      holder_has_immutable_closure: boolean
+    }
+    expect(body.lock).toEqual({
+      state: 'released',
+      release_id: 'test-release',
+      plan_sha256: 'b'.repeat(64),
+    })
     expect(body.holder_has_immutable_closure).toBe(false)
   });
 });
