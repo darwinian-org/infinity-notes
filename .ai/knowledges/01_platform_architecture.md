@@ -7,7 +7,7 @@
 **Status**: Active
 **Category**: Reference
 **Tags**: architecture, packages, worker, pages, r2, cli
-**Last Updated**: 2026-08-01
+**Last Updated**: 2026-08-31
 **References**: [.ai/knowledges/02_chat_runtime_configuration.md, .ai/knowledges/03_deployment_book_operations.md, packages/create-infinity-notes/src/index.ts, packages/create-infinity-notes/template/upload.sh, packages/note-processor/src/index.ts, packages/note-processor/src/types.ts, packages/worker/src/index.ts, packages/worker/src/indexer.ts, packages/worker/src/config.ts, packages/worker/src/storage/r2.ts, packages/frontend/src/api/client.ts, packages/frontend/src/main.tsx]
 
 ---
@@ -142,9 +142,24 @@ source upload is not sufficient evidence that the API is serving a fresh index.
 2. The frontend calls the Worker API. Development uses the Vite `/api` proxy;
    production uses `VITE_API_URL` when provided or the compiled production API
    default.
-3. The Worker builds every object key from `R2_PREFIX` and reads catalog,
-   preview, or hydrated-note JSON from R2.
+3. The Worker resolves the active release pointer (`ACTIVE_RELEASE_POINTER_KEY`,
+   naming a base prefix and ordered immutable release layers under
+   `RELEASES_ROOT`), then reads catalog, preview, or hydrated-note JSON from
+   the resolved R2 prefix. A 60-second in-isolate memo holds the parsed pointer
+   view and the merged catalog, keyed by the pointer's R2 etag; rebuild and
+   activation clear it via `clearRuntimeCaches()`. Two pointer-carried fast
+   paths are optional and fall back to the newest-first layer walk when absent:
+   a `book_index` map in the pointer routes a book id to its serving prefix
+   with zero probes, and a `_merged_catalog.json` on the newest layer serves
+   the catalog in one read.
 4. The frontend renders API responses; it never reads R2 directly.
+
+Responses carry a release-aware cache contract: content JSON
+(`Cache-Control: public, max-age=60, stale-while-revalidate=600`) with a strong
+`ETag` derived from the pointer etag and `304` revalidation; assets
+(`public, max-age=3600, stale-while-revalidate=86400`) streamed from R2 with
+`304` revalidation; error responses `no-store`. Pointer-less deployments
+(staging shape) keep `no-store` on content reads.
 
 ### Rebuild flow
 
