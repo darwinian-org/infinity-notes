@@ -244,6 +244,9 @@ importers:
 
   packages/release-ops:
     devDependencies:
+      '@infinity-notes/note-processor':
+        specifier: workspace:*
+        version: link:../note-processor
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.1
