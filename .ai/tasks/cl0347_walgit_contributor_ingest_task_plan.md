@@ -5,7 +5,7 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** GATE 1 review requested from committed review candidate; GATE 2 plan content ready behind G1
+**Status:** GATE 2 passed 2026-08-30; execution worktree baseline is the remaining pre-implementation check
 **Created:** 2026-08-30
 **Updated:** 2026-08-30 after execution-readiness audit
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
@@ -44,8 +44,8 @@ No implementation, commit, deployment, token mutation, production lock, or bulk 
 - [x] The Issue Tracker row exists with generated ID 347 and every local artifact uses `cl0347_`.
 - [x] The issue page records motivation, objectives, target end state, and verifiable success criteria.
 - [x] The Welcome-byline generator migration is closed for all 88 current generator-owned workspaces: 59 safe one-file regenerations plus 29 already migrated, 29 release-grade quote audits refreshed with waiver counts preserved, no migrated workspace blocked at `rendered`, and 21 legacy/demo/rollback exceptions recorded for Task 7 inventory.
-- [ ] The target architecture is synchronized with Decisions C–F in this revision and the amended GATE 1 is approved before GATE 2 review.
-- [ ] GATE 1 is passed and this revised GATE 2 artifact is submitted through the workflow-v0.4 atomic transaction: tracker property, Issue Status table, and newest-first Issue Thread entry with real Notion mentions.
+- [x] The target architecture is synchronized with Decisions C–F and amended GATE 1 is passed.
+- [x] GATE 1 and GATE 2 passed through workflow-v0.4 status/table/thread transactions; Remy is both Owner and Reviewer, with review and Owner acknowledgement recorded as separate transitions.
 - [x] Workflow-rule projection drift is recorded: the active machine contract names `.ai/rules/org-wide/06_issue_workflow.md` and `.ai/rules/repo-wide/{01_git_conventions,02_test_stack}.md`, while this checkout has only the older flat `.ai/rules/` files; I347 follows the active v0.4 contract and does not mix the legacy workflow.
 - [x] This plan and its synchronized architecture/review record are committed as the G1/G2 review candidate.
 - [ ] Execution runs in a dedicated clean worktree created from the reviewed commit, with `pnpm install --frozen-lockfile` completed.
@@ -58,9 +58,9 @@ Recommended worktree commands after the issue and G2 state are authoritative:
 
 ```bash
 git status --short --branch
-git worktree add /Users/pureicis/dev/infinity-notes-i347-walgit \
+git worktree add /Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest \
   -b codex/i347-walgit-contributor-ingest main
-cd /Users/pureicis/dev/infinity-notes-i347-walgit
+cd /Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest
 pnpm install --frozen-lockfile
 pnpm verify
 ```
@@ -233,7 +233,7 @@ The edge lane may run alongside BookOps/packet implementation after Gate 0. Cont
 
 **Step 1: Prove the tracker-generated issue ID.**
 
-Read CL Issue Tracker row `3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`. Expected: ID 347, title begins `[I347]`, Owner is Remy, Reviewer is JGB, and local artifacts use `cl0347_`.
+Read CL Issue Tracker row `3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`. Expected: ID 347, title begins `[I347]`, both Owner and Reviewer are Remy, and local artifacts use `cl0347_`.
 
 **Step 2: Record workflow-rule drift.**
 
@@ -1597,7 +1597,7 @@ CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on 
 
 ## Execution handoff
 
-This synchronized architecture and plan are ready for amended GATE 1 and GATE 2 review, not implementation. After the issue identity, amended G1, and G2 pass are recorded and both artifacts are committed, choose one execution mode:
+This synchronized architecture and plan passed GATE 1 and GATE 2. After the dedicated I347 worktree is created from the final reviewed commit and its baseline passes, choose one execution mode:
 
 1. **Subagent-driven in the dedicated worktree:** one fresh implementation agent per code task, review and verification between tasks.
 2. **Separate execution session:** open the dedicated worktree with `executing-plans`, execute in reviewed batches, and stop at every production approval checkpoint.

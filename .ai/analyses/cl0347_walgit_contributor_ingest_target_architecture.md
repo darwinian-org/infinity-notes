@@ -1,6 +1,6 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Amended target submitted for GATE 1 review (not implemented)
+**Status:** Amended GATE 1 passed 2026-08-30 (not implemented)
 **Date:** 2026-08-29; execution-readiness amendments 2026-08-30
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
@@ -662,7 +662,7 @@ Migration is inventory-first and restartable, not one optimistic bulk session:
 
 ## 12. Decisions for amended GATE 1
 
-The original target was agreed 2026-08-29. Remy ratified the execution-readiness amendments below on 2026-08-30 by directing completion of every action required to make the plan execution-ready. They remain subject to independent amended GATE 1 review before implementation.
+The original target was agreed 2026-08-29. Remy ratified the execution-readiness amendments below on 2026-08-30 by directing completion of every action required to make the plan execution-ready, then passed amended GATE 1 as the issue's recorded Reviewer. Owner and Reviewer are the same Notion person for I347; the workflow still records review and acknowledgement transitions separately.
 
 1. **Tokens.** Operator dry-run with `onboard-dry-run` first. Then deploy/live-test the exact edge plus `admin=false` contributor token and `policy.json`; remove direct public ingress; then mint a real person. Do not mint an outsider onto host-wide write.
 
