@@ -8,6 +8,7 @@ import {missingConfig} from './config'
 import {rebuildBook, rebuildCatalog} from './indexer'
 import {isReleaseConfigured, readActiveLock, readReleaseRecord, releaseLockKey} from './release-records'
 import {
+  activePointerEtag,
   basePrefixFor,
   clearRuntimeCaches,
   contentEnvForBook,
@@ -21,9 +22,19 @@ import {
 import {getObject, listAllKeys, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
-const cacheHeaders = {
+const noStoreHeaders = {
   'Cache-Control': 'no-store',
 }
+
+const jsonCacheHeaders = (etag: string | null): Record<string, string> =>
+  etag
+    ? {'Cache-Control': 'public, max-age=60, stale-while-revalidate=600', ETag: `"${etag}"`}
+    : noStoreHeaders
+
+const notModified = (c: Context<{Bindings: Env}>, etag: string | null): Response | null =>
+  etag && c.req.header('if-none-match') === `"${etag}"`
+    ? new Response(null, {status: 304, headers: jsonCacheHeaders(etag)})
+    : null
 
 const releaseUnauthorized = (c: Context<{Bindings: Env}>) => {
   if (!c.env.RELEASE_PUBLISH_TOKEN) {
@@ -187,38 +198,50 @@ app.get('/api/health', (c) =>
 )
 
 app.get('/api/books', async (c) => {
-  return c.json(await mergedCatalog(c.env), 200, cacheHeaders)
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
+  return c.json(await mergedCatalog(c.env), 200, jsonCacheHeaders(etag))
 })
 
 app.get('/api/books/:bookId/previews', async (c) => {
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
   const bookId = c.req.param('bookId')
   const bookEnv = await contentEnvForBook(c.env, bookId)
   const previews = await readJson(
     bookEnv.NOTES_BUCKET,
     r2Key(bookEnv, bookId, '_previews.json'),
   )
-  if (!previews) return c.json({error: {message: 'unknown book'}}, 404)
+  if (!previews) return c.json({error: {message: 'unknown book'}}, 404, noStoreHeaders)
 
-  return c.json(previews, 200, cacheHeaders)
+  return c.json(previews, 200, jsonCacheHeaders(etag))
 })
 
 app.get('/api/books/:bookId/concepts', async (c) => {
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
   const bookId = c.req.param('bookId')
   const bookEnv = await contentEnvForBook(c.env, bookId)
   const previews = await readJson<NotePreview[]>(
     bookEnv.NOTES_BUCKET,
     r2Key(bookEnv, bookId, '_previews.json'),
   )
-  if (!previews) return c.json({error: {message: 'unknown book'}}, 404)
+  if (!previews) return c.json({error: {message: 'unknown book'}}, 404, noStoreHeaders)
 
   const concepts = previews
     .filter((preview) => preview.type === 'concept')
     .sort((a, b) => a.title.localeCompare(b.title))
 
-  return c.json(concepts, 200, cacheHeaders)
+  return c.json(concepts, 200, jsonCacheHeaders(etag))
 })
 
 app.get('/api/books/:bookId/note/*', async (c) => {
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
   const bookId = c.req.param('bookId')
   const bookEnv = await contentEnvForBook(c.env, bookId)
   const prefix = `/api/books/${bookId}/note/`
@@ -228,7 +251,7 @@ app.get('/api/books/:bookId/note/*', async (c) => {
     r2Key(bookEnv, bookId, '_notes', `${notePath}.json`),
   )
 
-  if (exactNote) return c.json(exactNote, 200, cacheHeaders)
+  if (exactNote) return c.json(exactNote, 200, jsonCacheHeaders(etag))
 
   const previews = await readJson<NotePreview[]>(
     bookEnv.NOTES_BUCKET,
@@ -242,9 +265,9 @@ app.get('/api/books/:bookId/note/*', async (c) => {
       )
     : null
 
-  if (!resolvedNote) return c.json({error: {message: 'unknown note'}}, 404)
+  if (!resolvedNote) return c.json({error: {message: 'unknown note'}}, 404, noStoreHeaders)
 
-  return c.json(resolvedNote, 200, cacheHeaders)
+  return c.json(resolvedNote, 200, jsonCacheHeaders(etag))
 })
 
 type ActiveAsset = {

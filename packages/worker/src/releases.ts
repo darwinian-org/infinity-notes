@@ -104,6 +104,11 @@ export const parseReleasePointer = (env: Env, value: unknown): ReleaseView | nul
 export const resolveReleaseView = async (env: Env): Promise<ReleaseView> =>
   (await activeView(env)).view
 
+// The pointer etag versions all release content: revalidation compares
+// against it without re-reading content. Memo-consistent with activeView.
+export const activePointerEtag = async (env: Env): Promise<string | null> =>
+  (await activeView(env)).etag
+
 // Isolate-lifetime memos: release content changes only via activation or
 // rebuild, which clear them; the TTL bounds staleness from any out-of-band
 // pointer write.

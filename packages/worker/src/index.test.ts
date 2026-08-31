@@ -333,6 +333,89 @@ describe('worker API', () => {
     expect(previews.headers.get('cache-control')).toBe('no-store')
   })
 
+  it('versions pointer-bearing JSON content on the pointer etag with 304 revalidation', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+    }
+    const pointerEtag = `"${(await bucket.get('infinity-notes/active-release.json'))!.etag}"`
+
+    for (const path of [
+      '/api/books',
+      '/api/books/hofstadter/previews',
+      '/api/books/hofstadter/concepts',
+      '/api/books/hofstadter/note/concepts%2FZeugma',
+    ]) {
+      const response = await request(path, bucket, undefined, env)
+      expect(response.status, path).toBe(200)
+      expect(response.headers.get('cache-control'), path).toBe(
+        'public, max-age=60, stale-while-revalidate=600',
+      )
+      expect(response.headers.get('etag'), path).toBe(pointerEtag)
+
+      const revalidated = await request(path, bucket, {
+        headers: {'If-None-Match': pointerEtag},
+      }, env)
+      expect(revalidated.status, path).toBe(304)
+      expect(revalidated.headers.get('cache-control'), path).toBe(
+        'public, max-age=60, stale-while-revalidate=600',
+      )
+      expect(revalidated.headers.get('etag'), path).toBe(pointerEtag)
+      await expect(revalidated.text(), path).resolves.toBe('')
+    }
+  })
+
+  it('keeps JSON 404s uncacheable when a release pointer is active', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+    }
+
+    const unknownBook = await request('/api/books/unknown-book/previews', bucket, undefined, env)
+    expect(unknownBook.status).toBe(404)
+    expect(unknownBook.headers.get('cache-control')).toBe('no-store')
+
+    const unknownNote = await request('/api/books/hofstadter/note/Missing', bucket, undefined, env)
+    expect(unknownNote.status).toBe(404)
+    expect(unknownNote.headers.get('cache-control')).toBe('no-store')
+  })
+
+  it('serves pointer-less content uncached without ETags or conditional 304s', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+
+    for (const path of [
+      '/api/books',
+      '/api/books/hofstadter/previews',
+      '/api/books/hofstadter/concepts',
+      '/api/books/hofstadter/note/concepts%2FZeugma',
+    ]) {
+      const response = await request(path, bucket, {
+        headers: {'If-None-Match': '"fake-1"'},
+      })
+      expect(response.status, path).toBe(200)
+      expect(response.headers.get('cache-control'), path).toBe('no-store')
+      expect(response.headers.get('etag'), path).toBeNull()
+    }
+  })
+
   it('should allow exact and wildcard-subdomain origins when ALLOWED_ORIGINS is set', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('books/_catalog.json', JSON.stringify({books: []}))
