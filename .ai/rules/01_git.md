@@ -130,3 +130,36 @@ Avoid destructive commands unless explicitly requested:
 3. No unintended `.ai/` files are staged.
 4. Tests relevant to changed paths have been run.
 5. Diff is scoped to requested work only.
+
+## Worktrees And Ignored Content
+
+`git worktree remove` deletes ignored files without warning, and gives no sign
+that it is about to.
+
+Git decides a worktree is "clean" from `git status`, which does not report
+ignored files. A worktree holding nothing but ignored content therefore reads as
+clean, and plain `git worktree remove` — no `--force` — removes the directory and
+everything in it. Reproduced directly:
+
+```
+worktree contains examples/<book>/coverage-ledger.json, matched by .gitignore
+git -C <worktree> status --short   ->  (no output; git considers it clean)
+git worktree remove <worktree>     ->  succeeds silently
+the file                           ->  destroyed
+```
+
+This is how 31 published books lost their authoring artifacts. They were
+authored in `~/.config/superpowers/worktrees/infinity-notes/release-integration`
+and awaited a manual copy into this repo's `examples/`. The worktree was removed
+before that copy happened. Because `.gitignore` excludes `examples/*`, the
+content had never been staged, so git held no copy to restore.
+
+Rules that follow from this:
+
+1. Author book content directly in this repo's `examples/`, not in a worktree.
+   Content that only ever exists in one ignored directory has no second copy.
+2. Before removing any worktree, list what is about to be destroyed:
+   `git -C <worktree> status --short --ignored` — plain `status` will not show it.
+3. Keep `scripts/book-rewrite/backup-book-build.mjs` current. It is the only
+   copy of the derived authoring artifacts outside the working directory: a
+   release uploads `notes/` and its derived indexes, never `book-build/`.
