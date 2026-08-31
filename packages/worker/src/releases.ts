@@ -41,6 +41,26 @@ const safeReleaseId = (value: unknown): value is string =>
 const isSha256 = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
 
+// Tri-state: undefined = absent, Map = valid, null = malformed. A JSON null
+// field reads as absent so the activation gate and the tolerant read path
+// agree on it. Keys follow the release-id grammar; values must be strings
+// drawn from allowedPrefixes. Callers supply their own prefix set.
+export const parseBookIndex = (
+  raw: unknown,
+  allowedPrefixes: ReadonlySet<string>,
+): Map<string, string> | null | undefined => {
+  if (raw === undefined || raw === null) return undefined
+  if (typeof raw !== 'object' || Array.isArray(raw)) return null
+  const index = new Map<string, string>()
+  for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!safeReleaseId(id) || typeof value !== 'string' || !allowedPrefixes.has(value)) {
+      return null
+    }
+    index.set(id, value)
+  }
+  return index
+}
+
 const parsePointer = (value: unknown, releasesRoot: string): ReleaseView | null => {
   if (!value || typeof value !== 'object') return null
   const pointer = value as StoredReleasePointer
@@ -72,20 +92,10 @@ const parsePointer = (value: unknown, releasesRoot: string): ReleaseView | null 
   }
 
   // Reads stay tolerant of a bad book index: any violation drops it entirely
-  // and routing falls back to the newest-first probe walk.
-  const rawIndex = pointer.book_index
-  let bookIndex: Map<string, string> | undefined
-  if (rawIndex && typeof rawIndex === 'object' && !Array.isArray(rawIndex)) {
-    const allowed = new Set([basePrefix, ...prefixes])
-    bookIndex = new Map()
-    for (const [id, value] of Object.entries(rawIndex as Record<string, unknown>)) {
-      if (!safeReleaseId(id) || typeof value !== 'string' || !allowed.has(value)) {
-        bookIndex = undefined
-        break
-      }
-      bookIndex.set(id, value)
-    }
-  }
+  // and routing falls back to the newest-first probe walk. An empty index is
+  // normalized away — read-equivalent to no index at all.
+  const parsedIndex = parseBookIndex(pointer.book_index, new Set([basePrefix, ...prefixes]))
+  const bookIndex = parsedIndex && parsedIndex.size > 0 ? parsedIndex : undefined
 
   return bookIndex ? {basePrefix, layers, bookIndex} : {basePrefix, layers}
 }
@@ -170,6 +180,7 @@ const activeView = async (env: Env): Promise<{etag: string | null; view: Release
 export const prefixForBook = async (env: Env, bookId: string): Promise<string> => {
   const view = await resolveReleaseView(env)
   const indexed = view.bookIndex?.get(bookId)
+  // Trusted, no fallback: a shape-valid entry pointing at a prefix lacking the book 404s until the next activation — verifying it would cost the probe this design eliminates.
   if (indexed) return indexed
   for (const layer of [...view.layers].reverse()) {
     const layerEnv = withR2Prefix(env, layer.prefix)

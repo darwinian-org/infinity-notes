@@ -362,7 +362,8 @@ describe('runtime memoization', () => {
   const pointerReads = (bucket: FakeR2Bucket) =>
     bucket.getCalls.filter((key) => key === pointerKey).length
 
-  const catalogReads = (bucket: FakeR2Bucket) =>
+  // Counts every *_catalog.json read, including the _merged_catalog.json artifact.
+  const catalogLikeReads = (bucket: FakeR2Bucket) =>
     bucket.getCalls.filter((key) => key.endsWith('_catalog.json')).length
 
   it('serves a repeat view from the memo without re-reading the pointer', async () => {
@@ -410,17 +411,17 @@ describe('runtime memoization', () => {
     const env = envFor(bucket)
 
     const first = await mergedCatalog(env)
-    const reads = catalogReads(bucket)
+    const reads = catalogLikeReads(bucket)
 
     await expect(mergedCatalog(env)).resolves.toEqual(first)
-    expect(catalogReads(bucket)).toBe(reads)
+    expect(catalogLikeReads(bucket)).toBe(reads)
 
     vi.setSystemTime(Date.now() + 61_000)
     await seedPointer(bucket, [])
     await expect(mergedCatalog(env)).resolves.toEqual({
       books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
     })
-    expect(catalogReads(bucket)).toBeGreaterThan(reads)
+    expect(catalogLikeReads(bucket)).toBeGreaterThan(reads)
   })
 
   it('re-walks the catalog when an out-of-band pointer write lands between memo expirations', async () => {
@@ -475,7 +476,7 @@ describe('runtime memoization', () => {
     await resolveReleaseView(env)
     await mergedCatalog(env)
     const pointers = pointerReads(bucket)
-    const catalogs = catalogReads(bucket)
+    const catalogs = catalogLikeReads(bucket)
 
     clearRuntimeCaches()
     await resolveReleaseView(env)
@@ -483,7 +484,7 @@ describe('runtime memoization', () => {
 
     expect(pointerReads(bucket)).toBe(pointers + 1)
     // The newest-layer merged-catalog probe joins the two per-prefix reads.
-    expect(catalogReads(bucket)).toBe(catalogs + 3)
+    expect(catalogLikeReads(bucket)).toBe(catalogs + 3)
   })
 
   it('resolves pointer-less envs without consulting the memo', async () => {

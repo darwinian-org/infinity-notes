@@ -14,6 +14,7 @@ import {
   contentEnvForBook,
   hasReleaseToken,
   mergedCatalog,
+  parseBookIndex,
   parseReleasePointer,
   releasePointerKey,
   releaseTargetPrefix,
@@ -687,13 +688,11 @@ app.post('/api/releases/activate', async (c) => {
     ? {...stable, layers: (pointer as {layers: unknown[]}).layers.slice(0, -1)}
     : null
   const rawIndex = (pointer as {book_index?: unknown}).book_index
+  // Null reads as absent (see parseBookIndex); any other malformed shape —
+  // including arrays — is rejected against the NEW pointer's layer bounds.
   if (rawIndex !== undefined) {
     const allowed = new Set([view.basePrefix, ...view.layers.map((layer) => layer.prefix)])
-    const entries = rawIndex && typeof rawIndex === 'object'
-      ? Object.entries(rawIndex as Record<string, unknown>)
-      : null
-    if (!entries || entries.some(([id, value]) =>
-      !/^[a-z0-9][a-z0-9-]{0,127}$/.test(id) || typeof value !== 'string' || !allowed.has(value))) {
+    if (parseBookIndex(rawIndex, allowed) === null) {
       return c.json({error: {message: 'release pointer book index is inconsistent with layers'}}, 400)
     }
   }

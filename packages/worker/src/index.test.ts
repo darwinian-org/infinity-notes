@@ -1,7 +1,7 @@
 import app from './index'
 import {loadSearchIndex, searchIndex} from '@infinity-notes/note-processor'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
-import {clearRuntimeCaches} from './releases'
+import {clearRuntimeCaches, parseReleasePointer} from './releases'
 import {FakeR2Bucket, seedBook} from './test/fakes'
 import type {Env} from './types'
 
@@ -1201,6 +1201,100 @@ describe('worker API', () => {
     const reactivated = await activate(unchangedIndex, nextLock)
     expect(reactivated.status).toBe(200)
     expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(unchangedIndex)
+  })
+
+  it('rejects an array-shaped book index while treating an empty one as absent', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-30-shape-pilot/books'
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const lock = await acquireReleaseLock(bucket, env, '2026-08-30-shape-pilot', releasePrefix)
+
+    const activate = (pointer: unknown) =>
+      request('/api/releases/activate', bucket, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-infinity-notes-release-token': 'pilot-token',
+        },
+        body: JSON.stringify({pointer, lock}),
+      }, env)
+
+    const pointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [{
+        release_id: '2026-08-30-shape-pilot',
+        prefix: releasePrefix,
+        manifest_sha256: 'a'.repeat(64),
+      }],
+    }
+
+    const arrayIndex = await activate({...pointer, book_index: []})
+    expect(arrayIndex.status).toBe(400)
+    await expect(arrayIndex.json()).resolves.toMatchObject({
+      error: {message: 'release pointer book index is inconsistent with layers'},
+    })
+
+    const emptyIndex = await activate({...pointer, book_index: {}})
+    expect(emptyIndex.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual({
+      ...pointer,
+      book_index: {},
+    })
+    // An empty index reads exactly like no index at all.
+    const readEnv = {RELEASES_ROOT: 'infinity-notes/releases'} as Env
+    expect(parseReleasePointer(readEnv, {...pointer, book_index: {}})).toEqual(
+      parseReleasePointer(readEnv, pointer),
+    )
+  })
+
+  it('treats a null book index as absent at the activation gate', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-30-null-pilot/books'
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const lock = await acquireReleaseLock(bucket, env, '2026-08-30-null-pilot', releasePrefix)
+
+    const pointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [{
+        release_id: '2026-08-30-null-pilot',
+        prefix: releasePrefix,
+        manifest_sha256: 'a'.repeat(64),
+      }],
+      book_index: null,
+    }
+
+    const activated = await request('/api/releases/activate', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({pointer, lock}),
+    }, env)
+    expect(activated.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(pointer)
   })
 
   it('serves the activated release catalog immediately after activation', async () => {
