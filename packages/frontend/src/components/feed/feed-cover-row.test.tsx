@@ -44,6 +44,24 @@ describe('BookCover', () => {
     )
   })
 
+  it('lazy-loads the cover image with explicit dimensions', () => {
+    render(
+      <BookCover
+        book={book('assets/cover.jpg')}
+        hue={352}
+        clusterShort="Power"
+        width={200}
+        height={300}
+        onOpen={() => {}}
+      />,
+    )
+
+    const img = screen.getByRole('img', {name: 'Cover of Sapiens'})
+    expect(img).toHaveAttribute('loading', 'lazy')
+    expect(img).toHaveAttribute('width', '200')
+    expect(img).toHaveAttribute('height', '300')
+  })
+
   it('keeps the title, authors, and year visible over a declared cover image', () => {
     const {container} = renderCover('assets/cover.jpg')
 
