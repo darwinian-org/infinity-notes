@@ -191,9 +191,12 @@ expect exactly this contract:
 
 Freshness after an activation is bounded at roughly two minutes worst case
 (60 s Worker memo + 60 s browser `max-age`); a revoked asset can remain visible
-in a browser up to one hour. The emergency freshness escape is to rewrite the
-pointer — any rewrite rotates the etag and therefore every cache key and
-validation header.
+in a browser up to one hour. The emergency freshness escape for JSON routes is
+to rewrite the pointer — any rewrite rotates its etag and therefore every JSON
+cache entry and validator. Asset caches are different: they key on each asset's
+own R2 etag under `max-age=3600`, so a pointer rewrite does not force asset
+revalidation — a replaced same-path asset settles as browsers revalidate
+against its new etag within the one-hour window.
 
 ### Release lock status
 

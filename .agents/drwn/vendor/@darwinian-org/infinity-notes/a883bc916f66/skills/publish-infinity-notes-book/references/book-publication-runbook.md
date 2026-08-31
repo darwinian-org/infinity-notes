@@ -244,8 +244,11 @@ remain visible in a reader's browser up to one hour. Post-activation checks
 must verify the new content appears within that bounded window — poll past it
 rather than demanding `no-store` — and must confirm the response `ETag`
 changed from the pre-activation value, proving the pointer rotated. Emergency
-freshness escape: rewrite the active pointer so its etag rotates; every cache
-key and validator invalidates with no purge tooling.
+freshness escape for JSON routes: rewrite the active pointer so its etag
+rotates; every JSON cache entry and validator invalidates with no purge
+tooling. Asset caches key on each asset's own R2 etag (`max-age=3600`), not
+the pointer's — a replaced same-path asset settles within the one-hour window
+as browsers revalidate against its new etag.
 
 Record the pre-activation pointer and the prior Pages deployment as the
 rollback snapshot. If post-activation checks fail, restore that pointer and
