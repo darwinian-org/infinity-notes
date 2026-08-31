@@ -5,9 +5,9 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Execution-ready — GATE 2 passed and dedicated worktree baseline green 2026-08-30
+**Status:** Execution-ready — GATE 2 passed and primary-worktree baseline green 2026-08-30
 **Created:** 2026-08-30
-**Updated:** 2026-08-30 after execution-readiness audit
+**Updated:** 2026-08-30 after execution-readiness audit and primary-worktree correction
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
 **Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance; an nginx edge enforces principal-to-repository access before requests reach walgit. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
 **Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, nginx tested in Docker, Railway, Cloudflare Workers/Pages.
@@ -48,24 +48,23 @@ No implementation, commit, deployment, token mutation, production lock, or bulk 
 - [x] GATE 1 and GATE 2 passed through workflow-v0.4 status/table/thread transactions; Remy is both Owner and Reviewer, with review and Owner acknowledgement recorded as separate transitions.
 - [x] Workflow-rule projection drift is recorded: the active machine contract names `.ai/rules/org-wide/06_issue_workflow.md` and `.ai/rules/repo-wide/{01_git_conventions,02_test_stack}.md`, while this checkout has only the older flat `.ai/rules/` files; I347 follows the active v0.4 contract and does not mix the legacy workflow.
 - [x] This plan and its synchronized architecture/review record are committed as the G1/G2 review candidate.
-- [x] Execution runs in `/Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest` on branch `codex/i347-walgit-contributor-ingest`; `pnpm install --frozen-lockfile` and a clean `pnpm verify` baseline pass.
-- [x] The private-workspace topology is explicit: implementation code runs in the I347 worktree, while ignored private books remain under `/Users/pureicis/dev/infinity-notes/examples`; operator commands use absolute workspace paths and never copy or rebind `source-private` merely to populate the worktree.
+- [x] Execution runs in the primary checkout at `/Users/pureicis/dev/infinity-notes` on branch `codex/i347-walgit-contributor-ingest`; `pnpm install --frozen-lockfile` and `pnpm verify` pass there. No separate I347 worktree is used.
+- [x] The private-workspace topology is explicit: implementation code and ignored private books share the primary repository root, with canonical books remaining under `/Users/pureicis/dev/infinity-notes/examples`; operator commands use absolute workspace paths and never copy or rebind `source-private` merely to satisfy checkout topology.
 - [x] The walgit fork/base decision in Decision E is recorded; Task 5 does not operate from the stale local `origin/main` assumption.
 - [x] The production replay choice in Decision F is recorded. `politics-as-a-vocation` remains the text-only replacement proof because it isolates ingest/release parity from new-book curation and reader-visible content, despite 13 eligible unpublished alternatives now existing.
 - [x] Remy is the named execution and rollback owner; every production or Railway mutation still requires its exact change-window approval immediately before the mutation.
 
-Recommended worktree commands after the issue and G2 state are authoritative:
+Primary-worktree setup commands after the issue and G2 state are authoritative:
 
 ```bash
+cd /Users/pureicis/dev/infinity-notes
 git status --short --branch
-git worktree add /Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest \
-  -b codex/i347-walgit-contributor-ingest main
-cd /Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest
+git switch codex/i347-walgit-contributor-ingest
 pnpm install --frozen-lockfile
 pnpm verify
 ```
 
-Expected: the new worktree is clean, the committed plan is present, dependency installation exits 0, and the baseline `pnpm verify` exits 0 before the first RED test.
+Expected: the primary checkout is on the I347 branch, the committed plan is present, unrelated user files remain untouched, dependency installation exits 0, and the baseline `pnpm verify` exits 0 before the first RED test. Do not create an auxiliary I347 worktree.
 
 ---
 
@@ -120,7 +119,7 @@ The authenticated walgit `ls-remote` and live catalog/roster scan must use the t
 
 The completed state is one provenance-bound publication lane with explicit human pauses: contributors can write only their assigned walgit repository; the owner CLI can reproduce or refuse a recorded commit; production releases are resumable and bind their walgit origin; catalog migration is fully reconciled before the old lane is retired.
 
-- [x] The canonical Issue Tracker ID, amended GATE 1, GATE 2 approval, reviewed commits, and dedicated worktree baseline are all evidenced.
+- [x] The canonical Issue Tracker ID, amended GATE 1, GATE 2 approval, reviewed commits, and primary-worktree baseline are all evidenced.
 - [x] The unrelated Welcome-byline generator/output migration is closed for every current generator-owned workspace, with private rollback/evidence retained and legacy exceptions handed to the migration inventory.
 - [ ] Active BookOps blockers are derived from immutable blocker plus resolution history; reconciliation is idempotent and handoffs are checked against real observation/acceptance events.
 - [ ] Packet inspection happens before checkout and rejects every forbidden mode, path, size, identity, secret, and authority condition in the case catalog.
@@ -202,7 +201,7 @@ The completed state is one provenance-bound publication lane with explicit human
 
 ```mermaid
 flowchart LR
-  G0["Gate 0: issue, G2, worktree, pins"] --> B["BookOps authority foundation"]
+  G0["Gate 0: issue, G2, primary checkout, pins"] --> B["BookOps authority foundation"]
   B --> P["Packet, Git, cache, staging"]
   P --> O["Gate orchestration"]
   O --> D["Live dry-run refusal"]
@@ -222,7 +221,7 @@ The edge lane may run alongside BookOps/packet implementation after Gate 0. Cont
 
 ## Phase 0 — workflow, baseline, and deployment provenance
 
-### Task 0.1: Establish canonical issue identity and execution worktree
+### Task 0.1: Establish canonical issue identity and the primary execution checkout
 
 **Files:**
 
@@ -257,9 +256,9 @@ git commit -m "[docs:bookops] align walgit ingest architecture and plan"
 
 Expected: both GATE artifacts are tracked at the reviewed commit.
 
-**Step 6: Create the dedicated worktree and run the baseline commands from Gate 0.**
+**Step 6: Prepare the primary checkout and run the baseline commands from Gate 0.**
 
-Expected: clean worktree, installed workspace, `pnpm verify` exit 0.
+Expected: `/Users/pureicis/dev/infinity-notes` is on `codex/i347-walgit-contributor-ingest`, the workspace is installed, `pnpm verify` exits 0, and no auxiliary I347 worktree exists.
 
 ### Task 0.2: Review and pin the walgit fork base
 
@@ -1466,7 +1465,7 @@ git commit -m "[skills] make walgit the sanctioned publication lane"
 - Create: `.ai/tasks/cl0347_walgit_contributor_ingest_completion.md`
 - Update: Issue Tracker property, Issue Status table, and Issue Thread in one v0.4 transaction
 
-**Step 1: Run all local gates from a clean worktree.**
+**Step 1: Run all local gates from the primary worktree with no tracked changes.**
 
 ```bash
 pnpm walgit-publish:test
@@ -1597,9 +1596,6 @@ CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on 
 
 ## Execution handoff
 
-This synchronized architecture and plan passed GATE 1 and GATE 2, and the dedicated I347 worktree baseline is green. Choose one execution mode:
+This synchronized architecture and plan passed GATE 1 and GATE 2, and the primary checkout baseline is green. Execute from `/Users/pureicis/dev/infinity-notes` on `codex/i347-walgit-contributor-ingest` with the plan-execution workflow, in reviewed batches, stopping at every production approval checkpoint. Do not create or redirect execution to a separate I347 worktree.
 
-1. **Subagent-driven in the dedicated worktree:** one fresh implementation agent per code task, review and verification between tasks.
-2. **Separate execution session:** open the dedicated worktree with `executing-plans`, execute in reviewed batches, and stop at every production approval checkpoint.
-
-No mode may bypass Gate 0 or convert an unresolved production/source decision into an assumption.
+Execution may not bypass Gate 0 or convert an unresolved production/source decision into an assumption. Unrelated user-owned untracked files in the primary checkout must remain untouched and must not be staged into I347 commits.

@@ -633,7 +633,7 @@ Migration is inventory-first and restartable, not one optimistic bulk session:
 
 1. Compare the live Worker catalog to committed curation; refuse set drift.
 2. Classify every live ID exactly once as canonical-ready, packet-ready/source-missing, workspace-incomplete, live-only, or already-staged.
-3. Stage canonical-ready books in owner-approved waves of at most ten, journaling workspace, packet/corpus digests, walgit SHA, and verification. Implementation code runs in the I347 worktree while ignored private workspaces remain at their canonical `/Users/pureicis/dev/infinity-notes/examples` locations and are passed by absolute path; do not move private source merely to populate a Git worktree.
+3. Stage canonical-ready books in owner-approved waves of at most ten, journaling workspace, packet/corpus digests, walgit SHA, and verification. Implementation runs in the primary checkout at `/Users/pureicis/dev/infinity-notes`, alongside the ignored private workspaces at their canonical `examples/` paths; do not create an auxiliary I347 worktree or move private source to satisfy checkout topology.
 4. Recover private sources/workspaces for every unresolved ID through owner evidence. Public R2 output does not prove authoring provenance.
 5. Zero unresolved IDs is a hard cutover gate. Missing inputs never become fabricated legacy packets or silent skips.
 6. Prove one asset-bearing live replacement through the same lane.
