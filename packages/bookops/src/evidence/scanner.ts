@@ -57,14 +57,16 @@ export interface ScanInput {
   workspaceRoot: string;
   runner?: ScanRunner;
   now?: () => string;
+  release?: boolean;
 }
 
 export function scanPresentation({
   repositoryRoot, presentationId, workspaceRoot,
   runner = deriveMilestoneRunner(repositoryRoot),
   now = () => new Date().toISOString(),
+  release = false,
 }: ScanInput): ScanResult {
-  const {report, failed, detail} = runner({book: workspaceRoot, release: false});
+  const {report, failed, detail} = runner({book: workspaceRoot, release});
   let milestone: string | null = null;
   let blocker: {milestone: string; errors: string[]} | null = null;
   let findings: {code: string; detail: string}[] = [];

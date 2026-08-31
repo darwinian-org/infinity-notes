@@ -358,6 +358,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
             inspector: (await import("../integrations/process-inspector.ts")).osProcessInspector(),
             runner: deriveMilestoneRunner(repositoryRoot),
             now: () => new Date(),
+            release: migrateRest.includes("--release"),
           });
           process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
           return report.status === "adopted" ? 0 : 1;

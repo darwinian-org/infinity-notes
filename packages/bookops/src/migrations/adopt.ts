@@ -29,6 +29,7 @@ export interface AdoptBaselineInput {
   inspector: ProcessInspector;
   runner: ScanRunner;
   now: () => Date;
+  release?: boolean;
 }
 
 export interface AdoptionReport {
@@ -45,7 +46,7 @@ export interface AdoptionReport {
 }
 
 export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
-  const {runtimeRoot, repositoryRoot, presentationId, workspaceRoot, coordinatorInstanceId, batchId, inspector, runner, now} = input;
+  const {runtimeRoot, repositoryRoot, presentationId, workspaceRoot, coordinatorInstanceId, batchId, inspector, runner, now, release = false} = input;
   const resourceId = `book:${presentationId}`;
 
   // Real verification attempt + immutable epoch + global book lease before
@@ -83,7 +84,7 @@ export function adoptBaseline(input: AdoptBaselineInput): AdoptionReport {
   };
 
   const scan = scanPresentation({
-    repositoryRoot, presentationId, workspaceRoot, runner, now: () => now().toISOString(),
+    repositoryRoot, presentationId, workspaceRoot, runner, now: () => now().toISOString(), release,
   });
   storeObservation(runtimeRoot, {...scan});
 

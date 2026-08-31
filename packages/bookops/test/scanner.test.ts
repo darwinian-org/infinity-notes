@@ -83,6 +83,30 @@ describe("gate catalog", () => {
 });
 
 describe("shadow scanner", () => {
+  it("passes an explicit release scan through to the canonical runner", () => {
+    const root = mkdtempSync(join(tmpdir(), "bookops-release-scan-"));
+    const workspace = join(root, "book");
+    mkdirSync(workspace, {recursive: true});
+    const modes: boolean[] = [];
+    try {
+      const observation = scanPresentation({
+        repositoryRoot,
+        presentationId: "book-x",
+        workspaceRoot: workspace,
+        release: true,
+        runner: ({release}) => {
+          modes.push(release);
+          return {failed: false, report: {
+            book: workspace, release, milestone: "release-eligible", first_blocker: null,
+          }};
+        },
+      });
+      expect(modes).toEqual([true]);
+      expect(observation.proven_milestone).toBe("release-eligible");
+    } finally {
+      rmSync(root, {recursive: true, force: true});
+    }
+  });
   it("returns the highest proven milestone with the first exact blocker", () => {
     const root = makeMappedBook();
     try {
