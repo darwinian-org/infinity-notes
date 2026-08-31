@@ -285,7 +285,7 @@ const assetMimeByExtension: Record<string, string> = {
   '.webp': 'image/webp',
 }
 
-const assetHeaders = {'Cache-Control': 'private, no-store'}
+const assetHeaders = {'Cache-Control': 'no-store'}
 const unknownAsset = (c: Context<{Bindings: Env}>) =>
   c.json({error: {message: 'unknown asset'}}, 404, assetHeaders)
 
@@ -360,17 +360,19 @@ app.get('/api/books/:bookId/assets/*', async (c) => {
   )
 
   if (!object) return unknownAsset(c)
-  const bytes = await object.arrayBuffer()
-  if (await sha256(bytes) !== approved.sha256) return unknownAsset(c)
 
-  return new Response(bytes, {
-    headers: {
-      ...assetHeaders,
-      'Content-Type': approved.mime,
-      ETag: object.httpEtag,
-      'X-Content-Type-Options': 'nosniff',
-    },
-  })
+  // Integrity is guaranteed upstream: publish-time hash verification plus the
+  // manifest approval read above. The body streams straight from R2.
+  const headers = {
+    'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    'Content-Type': approved.mime,
+    ETag: object.httpEtag,
+    'X-Content-Type-Options': 'nosniff',
+  }
+  if (c.req.header('if-none-match') === object.httpEtag) {
+    return new Response(null, {status: 304, headers})
+  }
+  return new Response(object.body, {headers})
 })
 
 app.post('/api/books/:bookId/chat', chatRoute)

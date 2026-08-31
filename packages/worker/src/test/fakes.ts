@@ -8,8 +8,10 @@ export class FakeR2Object {
     readonly httpMetadata?: {contentType?: string},
   ) {}
 
-  get body() {
-    return this.value
+  // Real R2 exposes the object as a single-use stream; each access yields a
+  // fresh one so text/arrayBuffer/json consumers keep working.
+  get body(): ReadableStream {
+    return new Response(this.value).body!
   }
 
   get httpEtag() {

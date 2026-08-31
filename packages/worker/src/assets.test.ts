@@ -15,8 +15,9 @@ const request = (
   path: string,
   bucket: FakeR2Bucket,
   env: Record<string, unknown> = {},
+  init?: RequestInit,
 ) =>
-  app.request(`http://worker.test${path}`, undefined, {
+  app.request(`http://worker.test${path}`, init, {
     NOTES_BUCKET: bucket as unknown as R2Bucket,
     ...env,
   })
@@ -117,10 +118,15 @@ describe('GET /api/books/:bookId/assets/*', () => {
       .toBe(200)
 
     await activate(bucket, [])
+    // Server-side revocation is immediate: the manifest no longer approves the
+    // path, so the next fetch 404s while the stale object bytes remain stored.
+    // Browsers may keep serving a cached copy for up to the max-age=3600 window
+    // after revocation — an accepted ≤1 h visibility lag (approved decision);
+    // stale-while-revalidate only serves one stale copy while revalidating.
     const revoked = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
     expect(revoked.status).toBe(404)
-    expect(revoked.headers.get('Cache-Control')).toBe('private, no-store')
+    expect(revoked.headers.get('Cache-Control')).toBe('no-store')
     expect(bucket.objects.has('books/hofstadter/assets/fig.png')).toBe(true)
   })
 
@@ -142,9 +148,9 @@ describe('GET /api/books/:bookId/assets/*', () => {
     expect(approved.headers.get('Content-Type')).toBe('image/webp')
   })
 
-  it('denies an approved path when its stored bytes do not match the active hash', async () => {
+  it('serves an approved path without per-request hashing; integrity gates at publish time', async () => {
     const bucket = new FakeR2Bucket()
-    await bucket.put('books/hofstadter/assets/fig.png', 'stale-bytes')
+    await bucket.put('books/hofstadter/assets/fig.png', 'drifted-bytes')
     await activate(bucket, [{
       path: 'fig.png',
       sha256: await hash('approved-bytes'),
@@ -153,7 +159,8 @@ describe('GET /api/books/:bookId/assets/*', () => {
 
     const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
 
-    expect(response.status).toBe(404)
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe('drifted-bytes')
   })
 
   it('denies SVG, unknown image MIME, non-image MIME, and extension mismatches', async () => {
@@ -199,7 +206,54 @@ describe('GET /api/books/:bookId/assets/*', () => {
     expect(await response.text()).toBe('nested-bytes')
   })
 
-  it('sends no-store and nosniff headers so revocation cannot be cached', async () => {
+  it('serves approved assets cacheable with a quoted ETag and nosniff', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes')
+    await activate(bucket, [{
+      path: 'fig.png',
+      sha256: await hash('png-bytes'),
+      mime: 'image/png',
+    }])
+    const httpEtag = (await bucket.get('books/hofstadter/assets/fig.png'))!.httpEtag
+
+    const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('Cache-Control')).toBe(
+      'public, max-age=3600, stale-while-revalidate=86400',
+    )
+    expect(response.headers.get('ETag')).toBe(httpEtag)
+    expect(response.headers.get('Content-Type')).toBe('image/png')
+    expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff')
+    expect(await response.text()).toBe('png-bytes')
+  })
+
+  it('answers an exact If-None-Match with 304, an empty body, and the same headers', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes')
+    await activate(bucket, [{
+      path: 'fig.png',
+      sha256: await hash('png-bytes'),
+      mime: 'image/png',
+    }])
+    const etag = (await request('/api/books/hofstadter/assets/fig.png', bucket))
+      .headers.get('ETag')!
+
+    const revalidated = await request('/api/books/hofstadter/assets/fig.png', bucket, {}, {
+      headers: {'If-None-Match': etag},
+    })
+
+    expect(revalidated.status).toBe(304)
+    expect(revalidated.headers.get('Cache-Control')).toBe(
+      'public, max-age=3600, stale-while-revalidate=86400',
+    )
+    expect(revalidated.headers.get('ETag')).toBe(etag)
+    expect(revalidated.headers.get('Content-Type')).toBe('image/png')
+    expect(revalidated.headers.get('X-Content-Type-Options')).toBe('nosniff')
+    await expect(revalidated.text()).resolves.toBe('')
+  })
+
+  it('keeps asset 404s uncacheable for unknown, unsafe, and unapproved paths', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('books/hofstadter/assets/fig.png', 'png-bytes')
     await activate(bucket, [{
@@ -208,11 +262,17 @@ describe('GET /api/books/:bookId/assets/*', () => {
       mime: 'image/png',
     }])
 
-    const response = await request('/api/books/hofstadter/assets/fig.png', bucket)
+    const unknown = await request('/api/books/hofstadter/assets/other.png', bucket)
+    expect(unknown.status).toBe(404)
+    expect(unknown.headers.get('Cache-Control')).toBe('no-store')
 
-    expect(response.headers.get('Cache-Control')).toBe('private, no-store')
-    expect(response.headers.get('ETag')).toBe('"fake-9"')
-    expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff')
+    const unsafe = await request('/api/books/hofstadter/assets/..%2Ffig.png', bucket)
+    expect(unsafe.status).toBe(404)
+    expect(unsafe.headers.get('Cache-Control')).toBe('no-store')
+
+    const unapproved = await request('/api/books/other-book/assets/fig.png', bucket)
+    expect(unapproved.status).toBe(404)
+    expect(unapproved.headers.get('Cache-Control')).toBe('no-store')
   })
 
   it('does not reach objects outside the book assets prefix', async () => {
