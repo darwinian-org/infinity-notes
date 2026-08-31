@@ -69,6 +69,11 @@ type ReleaseLockRecord = ReleaseLock & (
   | {state: 'released'; closure: ReleaseClosure}
 )
 
+type LegacyReleasedLockRecord = Omit<ReleaseLock, 'source_provenance'> & {
+  state: 'released'
+  closure: ReleaseClosure
+}
+
 const sha256Pattern = /^[a-f0-9]{64}$/
 const releaseIdPattern = /^[a-z0-9][a-z0-9-]{0,127}$/
 const sha1Pattern = /^[a-f0-9]{40}$/
@@ -137,6 +142,27 @@ const parseReleaseLockRecord = (env: Env, value: unknown): ReleaseLockRecord | n
   if (state === 'held') return {...lock, state}
   const closure = parseReleaseClosure(lock, (value as {closure?: unknown}).closure)
   return state === 'released' && closure ? {...lock, state, closure} : null
+}
+
+const parseLegacyReleasedLockRecord = (env: Env, value: unknown): LegacyReleasedLockRecord | null => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const record = value as Record<string, unknown>
+  if ('source_provenance' in record || record.state !== 'released') return null
+  const legacy = {
+    ...record,
+    source_provenance: {
+      kind: 'break-glass',
+      reason: 'legacy parser sentinel',
+      event_id: '0'.repeat(64),
+    },
+  }
+  const parsed = parseReleaseLock(env, legacy)
+  if (!parsed) return null
+  const closure = parseReleaseClosure(parsed, record.closure)
+  if (!closure) return null
+  const {source_provenance: _ignored, ...withoutProvenance} = parsed
+  void _ignored
+  return {...withoutProvenance, state: 'released', closure}
 }
 
 const sameReleaseLock = (left: ReleaseLock, right: ReleaseLock): boolean =>
@@ -401,12 +427,15 @@ app.post('/api/releases/lock/acquire', async (c) => {
   const existing = await c.env.NOTES_BUCKET.get(lockKey)
   if (existing) {
     let record: ReleaseLockRecord | null = null
+    let legacyReleased: LegacyReleasedLockRecord | null = null
     try {
-      record = parseReleaseLockRecord(c.env, JSON.parse(await existing.text()))
+      const value = JSON.parse(await existing.text())
+      record = parseReleaseLockRecord(c.env, value)
+      legacyReleased = record ? null : parseLegacyReleasedLockRecord(c.env, value)
     } catch {
       return c.json({error: {message: 'release lock is invalid'}}, 409)
     }
-    if (!record || record.state === 'held') {
+    if ((!record && !legacyReleased) || record?.state === 'held') {
       if (record && sameReleaseLock(record, lock)) return c.json({success: true, held: true})
       return c.json({error: {message: 'another release plan holds the publication lock'}}, 409)
     }

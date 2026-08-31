@@ -789,6 +789,61 @@ describe('worker API', () => {
     await expect(held.json()).resolves.toEqual({held: true, lock: {...lock, state: 'held'}})
   })
 
+  it('atomically supersedes only a valid released legacy lock with a provenance-bound lock', async () => {
+    const bucket = new FakeR2Bucket()
+    const pointer = {schema_version: 1, base_prefix: 'books', layers: []}
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify(pointer))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const legacy = {
+      schema_version: 1,
+      release_id: 'legacy-release',
+      target_prefix: 'infinity-notes/releases/legacy-release/books',
+      manifest_sha256: 'a'.repeat(64),
+      pointer_before_sha256: 'b'.repeat(64),
+      pointer_before_etag: 'legacy-etag',
+      plan_sha256: 'c'.repeat(64),
+      state: 'released',
+      closure: {disposition: 'live-verified', plan_sha256: 'c'.repeat(64)},
+    }
+    await bucket.put('infinity-notes/releases/_private/active-release.lock.json', JSON.stringify(legacy))
+    const active = await request('/api/releases/active', bucket, {
+      headers: {'x-infinity-notes-release-token': 'pilot-token'},
+    }, env)
+    const lock = {
+      schema_version: 1,
+      release_id: 'new-release',
+      target_prefix: 'infinity-notes/releases/new-release/books',
+      manifest_sha256: 'd'.repeat(64),
+      pointer_before_sha256: await sha256Json(await active.json()),
+      pointer_before_etag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
+      plan_sha256: 'e'.repeat(64),
+      source_provenance: {
+        kind: 'walgit', slug: 'book-x', sha: 'f'.repeat(40), packet_sha256: '1'.repeat(64),
+      },
+    }
+    const acquired = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {'content-type': 'application/json', 'x-infinity-notes-release-token': 'pilot-token'},
+      body: JSON.stringify(lock),
+    }, env)
+    expect(acquired.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/releases/_private/active-release.lock.json')!))
+      .toMatchObject({...lock, state: 'held'})
+
+    await bucket.put('infinity-notes/releases/_private/active-release.lock.json', JSON.stringify({...legacy, state: 'held'}))
+    const blocked = await request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {'content-type': 'application/json', 'x-infinity-notes-release-token': 'pilot-token'},
+      body: JSON.stringify(lock),
+    }, env)
+    expect(blocked.status).toBe(409)
+  })
+
   it('uploads plan-bound release content through the worker API', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('infinity-notes/active-release.json', JSON.stringify({
