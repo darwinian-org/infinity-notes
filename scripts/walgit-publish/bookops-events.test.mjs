@@ -1,0 +1,222 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import {tmpdir} from "node:os";
+import {dirname, join} from "node:path";
+import test from "node:test";
+
+import {
+  appendBookOpsEvent,
+  appendOperatorStagingEvent,
+  assertOperatorAuthority,
+  listActiveWalgitBlockers,
+  listBookOpsEvents,
+  recordGateRefusal,
+} from "./bookops-events.mjs";
+
+function writeJson(path, value) {
+  mkdirSync(dirname(path), {recursive: true});
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function canonicalJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
+}
+
+function hash(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function fixture() {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "walgit-bookops-events-")));
+  return {
+    packetRoot: join(root, "packet"),
+    rightsRoot: join(root, "rights-grants"),
+    root,
+    runtimeRoot: join(root, "bookops"),
+    sha: "a".repeat(40),
+    slug: "book-x",
+  };
+}
+
+test("recordGateRefusal appends one content-addressed event and one named blocker idempotently", () => {
+  const f = fixture();
+  try {
+    const input = {
+      errors: ["coverage-ledger.json: unit-1 review_status must be independently_reviewed"],
+      gate: "gap-accepted",
+      now: () => new Date("2026-08-31T08:00:00.000Z"),
+      packetSha256: "b".repeat(64),
+      runtimeRoot: f.runtimeRoot,
+      sha: f.sha,
+      slug: f.slug,
+    };
+    const first = recordGateRefusal(input);
+    const second = recordGateRefusal(input);
+    assert.equal(first.status, "recorded");
+    assert.equal(second.status, "existing");
+    assert.equal(first.eventId, second.eventId);
+    assert.equal(first.blockerId, second.blockerId);
+    const events = listBookOpsEvents(f.runtimeRoot, f.slug);
+    assert.equal(events.length, 1);
+    assert.deepEqual(events[0].payload.errors, input.errors);
+    const blockers = listActiveWalgitBlockers(f.runtimeRoot, f.slug);
+    assert.equal(blockers.length, 1);
+    assert.equal(blockers[0].reason, input.errors[0]);
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});
+
+test("a refusal extends a healthy predecessor chain without a fork", () => {
+  const f = fixture();
+  try {
+    const stage = appendOperatorStagingEvent({
+      now: () => new Date("2026-08-31T08:00:00.000Z"),
+      packetSha256: "b".repeat(64),
+      principal: "me",
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+      sourceCorpusSha256: "c".repeat(64),
+    });
+    const refusal = recordGateRefusal({
+      errors: ["exact named failure"],
+      gate: "decoder-accepted",
+      now: () => new Date("2026-08-31T08:01:00.000Z"),
+      packetSha256: "b".repeat(64),
+      runtimeRoot: f.runtimeRoot,
+      sha: f.sha,
+      slug: f.slug,
+    });
+    const events = listBookOpsEvents(f.runtimeRoot, f.slug);
+    assert.equal(events.length, 2);
+    assert.equal(events[1].event_id, refusal.eventId);
+    assert.equal(events[1].predecessor_id, stage.eventId);
+    assert.equal(events[1].predecessor_sha256, hash(canonicalJson(events[0])));
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});
+
+test("resolved refusal blockers leave the active projection", () => {
+  const f = fixture();
+  try {
+    const refusal = recordGateRefusal({
+      errors: ["exact named failure"],
+      gate: "gap-accepted",
+      now: () => new Date("2026-08-31T08:00:00.000Z"),
+      packetSha256: "b".repeat(64),
+      runtimeRoot: f.runtimeRoot,
+      sha: f.sha,
+      slug: f.slug,
+    });
+    appendBookOpsEvent({
+      eventId: "d".repeat(64),
+      payload: {blocker_id: refusal.blockerId, evidence_sha256: "e".repeat(64)},
+      payloadType: "blocker-resolved",
+      recordedAt: "2026-08-31T08:02:00.000Z",
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+    });
+    assert.deepEqual(listActiveWalgitBlockers(f.runtimeRoot, f.slug), []);
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});
+
+test("assertOperatorAuthority binds owner rights, me staging, handoff observations, and acceptance events", () => {
+  const f = fixture();
+  try {
+    const build = join(f.packetRoot, "book-build");
+    const bound = [
+      "book-config.json",
+      "book-profile.json",
+      "claim-ledger.json",
+      "coverage-ledger.json",
+      "source-manifest.json",
+      "source-unit-map.json",
+      "thread-skeleton.json",
+      "visual-inventory.json",
+    ];
+    for (const name of bound) writeJson(join(build, name), {name});
+    const fingerprint = createHash("sha256");
+    for (const name of bound) {
+      fingerprint.update(`book-build/${name}`);
+      fingerprint.update("\0");
+      fingerprint.update(hash(readFileSync(join(build, name))));
+      fingerprint.update("\0");
+    }
+    const observationId = "1".repeat(64);
+    writeJson(join(f.runtimeRoot, "observations", f.slug, "release-eligible", `${observationId}.json`), {
+      observation_id: observationId,
+      presentation_id: f.slug,
+      proven_milestone: "release-eligible",
+    });
+    const acceptance = appendBookOpsEvent({
+      eventId: "2".repeat(64),
+      payload: {
+        milestone: "release-eligible",
+        observation_id: observationId,
+        presentation_id: f.slug,
+      },
+      payloadType: "gate-accepted",
+      recordedAt: "2026-08-31T08:00:00.000Z",
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+    });
+    const packetSha256 = "3".repeat(64);
+    appendOperatorStagingEvent({
+      now: () => new Date("2026-08-31T08:01:00.000Z"),
+      packetSha256,
+      principal: "me",
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+      sourceCorpusSha256: "4".repeat(64),
+    });
+    writeJson(join(build, "handoff.json"), {
+      acceptance_event_ids: [acceptance.eventId],
+      artifact_fingerprint: fingerprint.digest("hex"),
+      blockers: [],
+      gate_observations: [observationId],
+      kind: "handoff",
+      milestone: "release-eligible",
+      presentation_id: f.slug,
+      schema_version: 2,
+    });
+    const grants = {
+      book_id: f.slug,
+      grants: [{
+        basis: "Owner-approved synthetic processing.",
+        grant_id: "grant-private",
+        granted_at: "2026-08-31T00:00:00.000Z",
+        scope: "private_processing",
+        source_candidate_id: "source-v1",
+        status: "approved",
+      }],
+      kind: "rights/grants",
+      schema_version: 1,
+    };
+    writeJson(join(f.packetRoot, "rights", "grants.json"), grants);
+    writeJson(join(f.rightsRoot, `${f.slug}.json`), grants);
+    assert.doesNotThrow(() => assertOperatorAuthority({
+      expectedMilestone: "release-eligible",
+      packetRoot: f.packetRoot,
+      packetSha256,
+      rightsRoot: f.rightsRoot,
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+    }));
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});

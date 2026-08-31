@@ -19,6 +19,7 @@ import {basename, dirname, isAbsolute, join, relative, resolve, sep} from "node:
 import {fileURLToPath} from "node:url";
 
 import {verifySourcePrivateAgainstManifest} from "../booklib/source-fingerprint.mjs";
+import {appendOperatorStagingEvent} from "./bookops-events.mjs";
 import {validateGrantMirror} from "./owner-rights.mjs";
 import {validatePacketTree} from "./packet-contract.mjs";
 import {seedSourceCacheFromOperator} from "./source-cache.mjs";
@@ -507,103 +508,6 @@ function writeExactPrivateRecord(path, document) {
     throw error;
   }
   return "seeded";
-}
-
-function readEventChain(runtimeRoot, slug) {
-  const directory = join(runtimeRoot, "events", "presentations", slug);
-  if (!existsSync(directory)) return {directory, events: [], head: null};
-  const events = readdirSync(directory)
-    .filter((name) => name.endsWith(".json"))
-    .map((name) => {
-      const event = readJson(join(directory, name), `BookOps event ${name}`);
-      const contentHash = sha256(canonicalJson(event));
-      if (name !== `${event.event_id}--${contentHash}.json`) {
-        throw new Error(`BookOps event chain has a filename/hash mismatch: ${name}`);
-      }
-      return {contentHash, event};
-    });
-  const byId = new Map(events.map((entry) => [entry.event.event_id, entry]));
-  const claimed = new Set();
-  for (const {event} of events) {
-    if (event.predecessor_id === null) continue;
-    const predecessor = byId.get(event.predecessor_id);
-    if (!predecessor || predecessor.contentHash !== event.predecessor_sha256 || claimed.has(event.predecessor_id)) {
-      throw new Error("BookOps event chain is unhealthy");
-    }
-    claimed.add(event.predecessor_id);
-  }
-  const heads = events.filter(({event}) => !claimed.has(event.event_id));
-  if (events.length > 0 && heads.length !== 1) throw new Error("BookOps event chain has no unique head");
-  return {directory, events, head: heads[0] ?? null};
-}
-
-export function appendOperatorStagingEvent({
-  runtimeRoot,
-  slug,
-  packetSha256,
-  sourceCorpusSha256,
-  principal,
-  now = () => new Date(),
-}) {
-  if (principal !== "me") throw new Error("operator staging events require principal me");
-  const eventId = sha256(canonicalJson({
-    kind: "walgit/operator-packet-staged",
-    packet_sha256: packetSha256,
-    presentation_id: slug,
-    principal,
-    source_corpus_sha256: sourceCorpusSha256,
-  }));
-  const matchesExpected = (event) => (
-    event?.payload_type === "walgit-operator-packet-staged"
-    && event?.scope_id === `presentations/${slug}`
-    && event?.payload?.kind === "walgit/operator-packet-staged"
-    && event?.payload?.presentation_id === slug
-    && event?.payload?.principal === principal
-    && event?.payload?.packet_sha256 === packetSha256
-    && event?.payload?.source_corpus_sha256 === sourceCorpusSha256
-  );
-  const initial = readEventChain(runtimeRoot, slug);
-  const existing = initial.events.find(({event}) => event.event_id === eventId);
-  if (existing) {
-    if (!matchesExpected(existing.event)) throw new Error("existing staging event does not match its derived identity");
-    return {eventId, status: "existing"};
-  }
-
-  mkdirSync(initial.directory, {recursive: true, mode: 0o700});
-  const lock = join(initial.directory, ".walgit-stage-event.lock");
-  mkdirSync(lock);
-  try {
-    const chain = readEventChain(runtimeRoot, slug);
-    const afterLock = chain.events.find(({event}) => event.event_id === eventId);
-    if (afterLock) {
-      if (!matchesExpected(afterLock.event)) throw new Error("existing staging event does not match its derived identity");
-      return {eventId, status: "existing"};
-    }
-    const record = {
-      event_id: eventId,
-      kind: "event",
-      payload: {
-        kind: "walgit/operator-packet-staged",
-        packet_sha256: packetSha256,
-        presentation_id: slug,
-        principal,
-        schema_version: 1,
-        source_corpus_sha256: sourceCorpusSha256,
-      },
-      payload_type: "walgit-operator-packet-staged",
-      predecessor_id: chain.head?.event.event_id ?? null,
-      predecessor_sha256: chain.head?.contentHash ?? null,
-      recorded_at: now().toISOString(),
-      schema_version: 1,
-      scope_id: `presentations/${slug}`,
-    };
-    const contentHash = sha256(canonicalJson(record));
-    const path = join(chain.directory, `${eventId}--${contentHash}.json`);
-    writeFileSync(path, `${canonicalJson(record)}\n`, {flag: "wx", mode: 0o600});
-    return {eventId, status: "appended"};
-  } finally {
-    rmSync(lock, {recursive: true, force: true});
-  }
 }
 
 function repositoryRoot(start) {
