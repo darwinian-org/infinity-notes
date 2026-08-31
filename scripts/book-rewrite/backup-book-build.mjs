@@ -16,9 +16,24 @@
 //
 // source-private/ is excluded. It is the licensed source copy, it is re-obtainable,
 // and the source manifests state that redistributing the source itself is not
-// permitted. The derived artifacts do quote the source in places - a claim ledger's
-// canonical_claim can be near-verbatim - so this writes to a private bucket prefix
-// that no worker route reads, not to a git remote.
+// permitted. The derived artifacts still quote the source in places - a claim
+// ledger's canonical_claim can be near-verbatim - so where these archives land
+// matters, and the destination is not a detail to be assumed.
+//
+// The bucket that serves published notes, carto-captures, has a public r2.dev
+// binding that exposes EVERY key in it: a release note answers 200 on that URL.
+// "No worker route reads this prefix" is therefore not the same as private, and
+// an earlier revision of this script relied on exactly that mistaken inference.
+// So the destination is never defaulted; it is named explicitly, and before any
+// upload the run proves the bucket is unreachable from its public URL by writing
+// a canary and fetching it. Configuration is not evidence.
+//
+// Env:
+//   INFINITY_NOTES_BACKUP_BUCKET      required; the destination bucket
+//   INFINITY_NOTES_BACKUP_PUBLIC_URL  optional; that bucket's public r2.dev URL,
+//                                     probed with a canary. Without it the run
+//                                     refuses, because absence of a URL is not
+//                                     proof that none exists.
 //
 // Usage:
 //   node scripts/book-rewrite/backup-book-build.mjs list <book-id>
@@ -30,9 +45,29 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 
-const BUCKET = 'carto-captures'
 const PREFIX = 'infinity-notes/book-build'
 const EXCLUDED_ROOTS = new Set(['source-private'])
+
+const bucketName = () => {
+  const bucket = process.env.INFINITY_NOTES_BACKUP_BUCKET
+  if (!bucket) {
+    throw new Error(
+      'set INFINITY_NOTES_BACKUP_BUCKET. Do not point it at carto-captures: that bucket ' +
+        'has a public r2.dev binding and every key in it is world-readable.',
+    )
+  }
+  return bucket
+}
+
+/** Refuse the run unless a canary proved the destination is not publicly readable. */
+export const assertBucketPrivate = ({canaryStatus, bucket}) => {
+  if (canaryStatus === 200) {
+    throw new Error(
+      `${bucket} is publicly readable: the canary object answered 200 on its public URL. ` +
+        'These archives quote source text; pick a bucket with no public binding.',
+    )
+  }
+}
 
 const walk = (directory, relativeDirectory = '') =>
   readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
@@ -68,7 +103,7 @@ const backupBook = (bookId) => {
   const archive = join(scratch, `${bookId}.tar.gz`)
   writeFileSync(listFile, `${paths.join('\n')}\n`)
   run('tar', ['czf', archive, '-C', join(directory, 'book-build'), '-T', listFile])
-  run('npx', ['wrangler', 'r2', 'object', 'put', `${BUCKET}/${archiveKey(bookId)}`,
+  run('npx', ['wrangler', 'r2', 'object', 'put', `${bucketName()}/${archiveKey(bookId)}`,
     '--file', archive, '--remote'])
   return {bookId, files: paths.length}
 }
@@ -77,11 +112,35 @@ const restoreBook = (bookId) => {
   const destination = join('examples', bookId, 'book-build')
   const scratch = mkdtempSync(join(tmpdir(), 'infinity-bb-restore-'))
   const archive = join(scratch, `${bookId}.tar.gz`)
-  run('npx', ['wrangler', 'r2', 'object', 'get', `${BUCKET}/${archiveKey(bookId)}`,
+  run('npx', ['wrangler', 'r2', 'object', 'get', `${bucketName()}/${archiveKey(bookId)}`,
     '--file', archive, '--remote'])
   mkdirSync(destination, {recursive: true})
   run('tar', ['xzf', archive, '-C', destination])
   return {bookId, restoredTo: destination}
+}
+
+/** Write a canary, fetch it over the bucket's public URL, delete it, and judge. */
+const probeBucketIsPrivate = () => {
+  const bucket = bucketName()
+  const publicUrl = process.env.INFINITY_NOTES_BACKUP_PUBLIC_URL
+  if (!publicUrl) {
+    throw new Error(
+      'set INFINITY_NOTES_BACKUP_PUBLIC_URL to the bucket\'s public r2.dev URL so the canary ' +
+        'can run. If you believe the bucket has no public binding, say so explicitly by ' +
+        'setting it to "none" - not knowing is not the same as knowing it is private.',
+    )
+  }
+  if (publicUrl === 'none') return
+  const key = `${PREFIX}/.canary`
+  const scratch = mkdtempSync(join(tmpdir(), 'infinity-canary-'))
+  const file = join(scratch, 'canary.txt')
+  writeFileSync(file, 'infinity-notes backup canary\n')
+  run('npx', ['wrangler', 'r2', 'object', 'put', `${bucket}/${key}`, '--file', file, '--remote'])
+  const probe = spawnSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '25',
+    `${publicUrl.replace(/\/$/, '')}/${key}`], {encoding: 'utf8'})
+  run('npx', ['wrangler', 'r2', 'object', 'delete', `${bucket}/${key}`, '--remote'])
+  assertBucketPrivate({canaryStatus: Number(probe.stdout.trim()), bucket})
+  console.log(`  canary: ${bucket} is not publicly reachable (${probe.stdout.trim()})`)
 }
 
 const localBooks = () =>
@@ -99,6 +158,7 @@ const main = () => {
   if (command === 'backup') {
     const books = rest.includes('--all') ? localBooks() : rest
     if (books.length === 0) throw new Error('name at least one book, or pass --all')
+    probeBucketIsPrivate()
     let failed = 0
     for (const bookId of books) {
       try {

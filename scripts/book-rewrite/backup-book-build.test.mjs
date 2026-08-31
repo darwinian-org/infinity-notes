@@ -5,7 +5,7 @@ import {mkdtempSync, mkdirSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import test from 'node:test'
-import {backupPaths} from './backup-book-build.mjs'
+import {backupPaths, assertBucketPrivate} from './backup-book-build.mjs'
 
 const makeBook = () => {
   const directory = mkdtempSync(join(tmpdir(), 'infinity-backup-'))
@@ -43,4 +43,16 @@ test('never collects licensed source text', () => {
 test('a book with no book-build directory yields nothing rather than throwing', () => {
   const directory = mkdtempSync(join(tmpdir(), 'infinity-backup-empty-'))
   assert.deepEqual(backupPaths(directory), [])
+})
+
+test('refuses to upload when the canary proved the bucket is publicly readable', () => {
+  assert.throws(
+    () => assertBucketPrivate({canaryStatus: 200, bucket: 'carto-captures'}),
+    /publicly readable/,
+    'a reachable canary must stop the run',
+  )
+})
+
+test('proceeds when the canary is not publicly reachable', () => {
+  assert.doesNotThrow(() => assertBucketPrivate({canaryStatus: 404, bucket: 'private-bucket'}))
 })
