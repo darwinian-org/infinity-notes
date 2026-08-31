@@ -78,3 +78,11 @@ bundle: /assets/index-DGlw7iaN.js
 catalog=2 occurrences: 0
 no-store occurrences: 0
 loading:"lazy" occurrences: 3
+
+## previews + note routes (headers/304)
+HTTP/2 200 
+cache-control: public, max-age=60, stale-while-revalidate=600
+etag: "fece5270cba80a9185a0132526949f3e"
+previews TTFB=2.279664s code=200
+previews304 code=304 bytes=0
+note304 code=304 bytes=0
