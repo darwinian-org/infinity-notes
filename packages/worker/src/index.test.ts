@@ -373,6 +373,55 @@ describe('worker API', () => {
     }
   })
 
+  it('re-tags the etag and answers 200 to a stale client after pointer rotation', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedBook(bucket)
+    await request('/api/books/hofstadter/rebuild', bucket, {method: 'POST'})
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+    }
+    const staleEtag = (await request('/api/books', bucket, undefined, env)).headers.get('etag')
+    expect(staleEtag).toMatch(/^".+"$/)
+
+    const releasePrefix = 'infinity-notes/releases/2026-08-30-rotation/books'
+    await bucket.put(`${releasePrefix}/_catalog.json`, JSON.stringify({
+      books: [{id: 'rotated-book', title: 'Rotated Book', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [{
+        release_id: '2026-08-30-rotation',
+        prefix: releasePrefix,
+        manifest_sha256: 'a'.repeat(64),
+      }],
+    }))
+    // The rotation becomes visible the way activation provides for: the
+    // isolate re-reads the pointer (activation clears these memos; the TTL
+    // bounds any out-of-band pointer write).
+    clearRuntimeCaches()
+
+    const rotated = await request('/api/books', bucket, {
+      headers: {'If-None-Match': staleEtag!},
+    }, env)
+    expect(rotated.status).toBe(200)
+    await expect(rotated.json()).resolves.toMatchObject({
+      books: expect.arrayContaining([
+        expect.objectContaining({id: 'hofstadter'}),
+        expect.objectContaining({id: 'rotated-book'}),
+      ]),
+    })
+    const rotatedEtag = `"${(await bucket.get('infinity-notes/active-release.json'))!.etag}"`
+    expect(rotated.headers.get('etag')).not.toBe(staleEtag)
+    expect(rotated.headers.get('etag')).toBe(rotatedEtag)
+  })
+
   it('keeps JSON 404s uncacheable when a release pointer is active', async () => {
     const bucket = new FakeR2Bucket()
     await seedBook(bucket)

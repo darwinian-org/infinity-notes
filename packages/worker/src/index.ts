@@ -285,9 +285,8 @@ const assetMimeByExtension: Record<string, string> = {
   '.webp': 'image/webp',
 }
 
-const assetHeaders = {'Cache-Control': 'no-store'}
 const unknownAsset = (c: Context<{Bindings: Env}>) =>
-  c.json({error: {message: 'unknown asset'}}, 404, assetHeaders)
+  c.json({error: {message: 'unknown asset'}}, 404, noStoreHeaders)
 
 const safeAssetPath = (path: string): boolean =>
   path.length > 0 &&
