@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   buildMigrationInventory,
   classifyMigrationEntry,
+  formatUnresolvedEntry,
   unresolvedEntries,
   writeMigrationInventory,
 } from "./migration-inventory.mjs";
@@ -112,4 +113,10 @@ test("unresolved view includes only source/workspace/live gaps", () => {
     {id: "e", class: "live-only"},
   ];
   assert.deepEqual(unresolvedEntries({entries}).map((entry) => entry.id), ["c", "d", "e"]);
+  assert.match(formatUnresolvedEntry({
+    class: "workspace-incomplete",
+    id: "d",
+    invalid_evidence: [{path: "examples/d/image-manifest.json", reason: "manifest drift"}],
+    missing_paths: [],
+  }), /examples\/d\/image-manifest\.json.*manifest drift/iu);
 });

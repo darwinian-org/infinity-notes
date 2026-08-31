@@ -152,6 +152,17 @@ export function unresolvedEntries(inventory) {
   return inventory.entries.filter((entry) => UNRESOLVED.has(entry.class));
 }
 
+export function formatUnresolvedEntry(entry) {
+  const missing = Array.isArray(entry?.missing_paths) ? entry.missing_paths : [];
+  const invalid = Array.isArray(entry?.invalid_evidence) ? entry.invalid_evidence.map((evidence) =>
+    `${evidence.path} (${String(evidence.reason).replaceAll(/\s+/gu, " ")})`) : [];
+  const details = [...missing, ...invalid];
+  if (!SLUG.test(entry?.id ?? "") || !UNRESOLVED.has(entry?.class) || details.length === 0) {
+    throw new Error("unresolved inventory entry has no exact evidence path");
+  }
+  return `${entry.id}\t${entry.class}\t${details.join(",")}`;
+}
+
 export function writeMigrationInventory({inventory, path}) {
   const target = resolve(path);
   const bytes = Buffer.from(`${JSON.stringify(inventory, null, 2)}\n`);
@@ -424,7 +435,7 @@ export async function main(argv = process.argv.slice(2)) {
   if (options.command === "show-unresolved") {
     const unresolved = unresolvedEntries(readInventory(output));
     for (const entry of unresolved) {
-      process.stdout.write(`${entry.id}\t${entry.class}\t${entry.missing_paths.join(",") || "invalid-evidence"}\n`);
+      process.stdout.write(`${formatUnresolvedEntry(entry)}\n`);
     }
     return unresolved.length === 0 ? 0 : 2;
   }
