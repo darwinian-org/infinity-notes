@@ -69,3 +69,12 @@ books304 code=304 bytes=0 TTFB=s
 
 ## release protocol intact (lock readable, still released)
 held: False | state: released
+
+# Gate C live evidence — 2026-08-31T05:16:47Z — pages deploy 308b5427 (commit 7826d97)
+
+## homepage
+home TTFB=0.085795s code=200 bytes=2254
+bundle: /assets/index-DGlw7iaN.js
+catalog=2 occurrences: 0
+no-store occurrences: 0
+loading:"lazy" occurrences: 3
