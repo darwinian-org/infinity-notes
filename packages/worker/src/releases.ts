@@ -104,10 +104,12 @@ export const parseReleasePointer = (env: Env, value: unknown): ReleaseView | nul
 export const resolveReleaseView = async (env: Env): Promise<ReleaseView> =>
   (await activeView(env)).view
 
-// Isolate-lifetime memos: release content changes only at activation, which
-// clears them; the TTL bounds staleness from any out-of-band pointer write.
+// Isolate-lifetime memos: release content changes only via activation or
+// rebuild, which clear them; the TTL bounds staleness from any out-of-band
+// pointer write.
 const RUNTIME_MEMO_TTL_MS = 60_000
 
+// Not keyed by pointer key or bucket: one deployment per isolate.
 let pointerMemo: {etag: string; view: ReleaseView; at: number} | undefined
 let catalogMemo: {etag: string; catalog: CatalogRecord; at: number} | undefined
 

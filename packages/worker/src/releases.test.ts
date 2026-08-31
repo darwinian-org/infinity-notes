@@ -208,9 +208,42 @@ describe('runtime memoization', () => {
     expect(catalogReads(bucket)).toBe(reads)
 
     vi.setSystemTime(Date.now() + 61_000)
-    await seedPointer(bucket)
-    await mergedCatalog(env)
+    await seedPointer(bucket, [])
+    await expect(mergedCatalog(env)).resolves.toEqual({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    })
     expect(catalogReads(bucket)).toBeGreaterThan(reads)
+  })
+
+  it('re-walks the catalog when an out-of-band pointer write lands between memo expirations', async () => {
+    const bucket = new FakeR2Bucket()
+    const layerPrefix = 'infinity-notes/releases/wave-one/books'
+    await seedPointer(bucket, [
+      {
+        release_id: 'wave-one',
+        prefix: layerPrefix,
+        manifest_sha256: 'a'.repeat(64),
+      },
+    ])
+    await bucket.put('infinity-notes/books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put(`${layerPrefix}/_catalog.json`, JSON.stringify({
+      books: [{id: 'layer-book', title: 'Layer Book', authors: [], description: '', noteCount: 0}],
+    }))
+    const env = envFor(bucket)
+
+    await mergedCatalog(env)
+    vi.setSystemTime(Date.now() + 61_000)
+    await resolveReleaseView(env)
+    vi.setSystemTime(Date.now() + 30_000)
+    await mergedCatalog(env)
+
+    // The pointer memo is now expired while the catalog memo is still fresh.
+    vi.setSystemTime(Date.now() + 30_000)
+    await seedPointer(bucket, [])
+    const books = (await mergedCatalog(env)).books
+    expect(books.map((book) => book.id)).toEqual(['base-book'])
   })
 
   it('clearRuntimeCaches empties the pointer and catalog memos', async () => {
