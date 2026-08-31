@@ -19,11 +19,22 @@ export async function verifyLiveSurfaces({baseUrl, slug, fetchImpl = fetch}) {
   if (!note || typeof note !== "object") throw new Error("live reading route returned no note");
   const previews = await json(fetchImpl, `${base}/api/books/${encodeURIComponent(slug)}/previews`);
   if (!Array.isArray(previews) || previews.length === 0) throw new Error("live search substrate returned no previews");
-  await json(fetchImpl, `${base}/api/books/${encodeURIComponent(slug)}/chat`, {
+  const chat = await fetchImpl(`${base}/api/books/${encodeURIComponent(slug)}/chat`, {
     method: "POST",
     headers: {"content-type": "application/json"},
-    body: JSON.stringify({messages: [{role: "user", content: "Summarize the book in one sentence."}]}),
+    body: JSON.stringify({messages: [{
+      id: "live-verification",
+      role: "user",
+      parts: [{type: "text", text: "Summarize the book in one sentence."}],
+    }]}),
   });
+  if (!chat.ok) {
+    throw new Error(`live verification HTTP ${chat.status}: /api/books/${encodeURIComponent(slug)}/chat`);
+  }
+  if (chat.headers.get("x-vercel-ai-ui-message-stream") !== "v1") {
+    throw new Error("live chat response is not an AI UI message stream");
+  }
+  if (!(await chat.text()).trim()) throw new Error("live chat response stream is empty");
   return {status: "passed", checks: ["catalog", "reading", "previews", "chat"]};
 }
 

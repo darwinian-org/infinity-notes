@@ -9,18 +9,27 @@ import {verifyLiveEvidenceFile, verifyLiveSurfaces} from "./live-verify.mjs";
 test("verifyLiveSurfaces checks catalog, reading, search, and chat", async () => {
   const calls = [];
   const fetchImpl = async (url, init = {}) => {
-    calls.push([String(url), init.method ?? "GET"]);
+    calls.push([String(url), init]);
     const path = new URL(url).pathname;
+    if (path.includes("/chat")) {
+      return new Response('data: {"type":"finish"}\n\n', {
+        status: 200,
+        headers: {"x-vercel-ai-ui-message-stream": "v1"},
+      });
+    }
     const value = path === "/api/books" ? {books: [{id: "book-x"}]}
       : path.includes("/previews") ? [{path: "Welcome", title: "Welcome"}]
-        : path.includes("/chat") ? {ok: true}
-          : {id: "book-x", content: "Welcome"};
+        : {id: "book-x", content: "Welcome"};
     return new Response(JSON.stringify(value), {status: 200, headers: {"content-type": "application/json"}});
   };
   const result = await verifyLiveSurfaces({baseUrl: "https://example.test", fetchImpl, slug: "book-x"});
   assert.equal(result.status, "passed");
   assert.equal(calls.length, 4);
-  assert.equal(calls.some(([url, method]) => url.includes("/chat") && method === "POST"), true);
+  const chatCall = calls.find(([url]) => url.includes("/chat"));
+  assert.equal(chatCall?.[1].method, "POST");
+  assert.deepEqual(JSON.parse(chatCall?.[1].body), {
+    messages: [{id: "live-verification", role: "user", parts: [{type: "text", text: "Summarize the book in one sentence."}]}],
+  });
 });
 
 test("verifyLiveSurfaces fails on absent catalog identity or any non-OK response", async () => {
