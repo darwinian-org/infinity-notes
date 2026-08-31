@@ -76,6 +76,7 @@ function usage(): string {
     "  migrate propose [--examples <dir>] [--catalog <ids-file>] [--out <path>]",
     "  migrate apply --proposal <path> --seed <path> [--apply]",
     "  migrate adopt --presentation <id> --workspace <dir> --apply",
+    "  blockers reconcile [--presentation <id>] [--dry-run|--apply]",
     "  scan <workspaceDir> [--presentation <id>]",
     "",
     "mutating commands are plan-only by default and require --apply after",
@@ -175,6 +176,61 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
         } else {
           process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
         }
+        return 0;
+      }
+      case "blockers": {
+        const [subcommand] = rest;
+        const dryRun = rest.includes("--dry-run");
+        const apply = rest.includes("--apply");
+        if (subcommand !== "reconcile" || dryRun === apply) {
+          process.stderr.write(
+            "usage: bookops blockers reconcile [--presentation <id>] [--dry-run|--apply]\n",
+          );
+          return 2;
+        }
+        const repositoryRoot = findRepositoryRoot(process.cwd());
+        const runtimeRoot = resolveBookOpsRoot({repositoryRoot});
+        const presentationIndex = rest.indexOf("--presentation");
+        const presentationId = presentationIndex === -1
+          ? undefined
+          : rest[presentationIndex + 1];
+        if (presentationIndex !== -1 && !presentationId) {
+          process.stderr.write(
+            "usage: bookops blockers reconcile [--presentation <id>] [--dry-run|--apply]\n",
+          );
+          return 2;
+        }
+        const {proposeAdoptionBlockerResolutions} = await import("../domain/blockers.ts");
+        const proposals = proposeAdoptionBlockerResolutions(runtimeRoot, presentationId);
+        if (dryRun) {
+          process.stdout.write(`${JSON.stringify({mode: "dry-run", proposals}, null, 2)}\n`);
+          return 0;
+        }
+        assertPrivateRuntimeBoundary({
+          repositoryRoot,
+          runtimeRoot,
+          gitInspector: gitInspectorFor(repositoryRoot),
+        });
+        const {
+          listActiveBlockers,
+          resolveAdoptionBlockerFromObservation,
+        } = await import("../domain/blockers.ts");
+        const blockers = new Map(
+          listActiveBlockers(runtimeRoot, presentationId)
+            .map((blocker) => [blocker.blocker_id, blocker]),
+        );
+        const results = proposals.map((proposal) => ({
+          blocker_id: proposal.blocker_id,
+          status: resolveAdoptionBlockerFromObservation({
+            runtimeRoot,
+            blocker: blockers.get(proposal.blocker_id)!,
+            observationId: proposal.observation_id,
+            observationSha256: proposal.observation_sha256,
+            provenMilestone: proposal.proven_milestone,
+            recordedAt: new Date().toISOString(),
+          }),
+        }));
+        process.stdout.write(`${JSON.stringify({mode: "apply", results}, null, 2)}\n`);
         return 0;
       }
       case "work": {

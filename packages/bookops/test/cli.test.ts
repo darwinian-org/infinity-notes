@@ -5,6 +5,10 @@ import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {createBlocker, listActiveBlockers} from "../src/domain/blockers.ts";
+import {storeObservation} from "../src/stores/observations.ts";
+import {listScopeEvents} from "../src/stores/events.ts";
+import {canonicalJson, sha256Hex} from "../src/evidence/fingerprint.ts";
 
 const packageRoot = join(fileURLToPath(new URL("..", import.meta.url)));
 const built = join(packageRoot, "dist", "index.js");
@@ -86,6 +90,122 @@ describe("bookops cli", () => {
       const result = run(root, "definitely-not-a-command");
       expect(result.status).toBe(2);
       expect(result.stderr).toMatch(/unknown or missing command/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("requires an explicit blocker reconciliation mode", () => {
+    const root = makeRepo(true);
+    try {
+      const result = run(root, "blockers", "reconcile");
+      expect(result.status).toBe(2);
+      expect(result.stderr).toMatch(/usage: bookops blockers reconcile.*--dry-run\|--apply/);
+      expect(existsSync(join(root, ".infinity-notes", "bookops"))).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("prints exact blocker reconciliation proposals without writing in dry-run", () => {
+    const root = makeRepo(true);
+    const runtimeRoot = join(root, ".infinity-notes", "bookops");
+    try {
+      createBlocker(runtimeRoot, {
+        blocker_id: "blk-adopt-book-x-mapped",
+        presentation_id: "book-x",
+        resource_id: "book:book-x",
+        resolver_class: "editorial-work",
+        reason: "mapped gate failed",
+        unblock_evidence_sha256: "a".repeat(64),
+        created_at: "2026-08-31T00:00:00.000Z",
+        lease_retained: false,
+      });
+      const observation = {
+        schema_version: 1 as const,
+        kind: "observation/gate" as const,
+        observation_id: "b".repeat(64),
+        presentation_id: "book-x",
+        gate_id: "gap-accepted",
+        canonical_workspace: "examples/book-x",
+        artifact_fingerprint: "c".repeat(64),
+        validator_bundle_fingerprint: "d".repeat(64),
+        execution_environment_fingerprint: "e".repeat(64),
+        authority_bindings_fingerprint: "f".repeat(64),
+        external_state_fingerprint: null,
+        checked_at: "2026-08-31T01:00:00.000Z",
+        valid_until: null,
+        status: "passed" as const,
+        proven_milestone: "gap-accepted",
+        findings: [],
+      };
+      storeObservation(runtimeRoot, observation);
+
+      const result = run(root, "blockers", "reconcile", "--dry-run");
+      expect(result.status).toBe(0);
+      expect(JSON.parse(result.stdout)).toEqual({
+        mode: "dry-run",
+        proposals: [{
+          blocker_id: "blk-adopt-book-x-mapped",
+          presentation_id: "book-x",
+          observation_id: observation.observation_id,
+          observation_sha256: sha256Hex(canonicalJson(observation)),
+          proven_milestone: "gap-accepted",
+          checked_at: observation.checked_at,
+        }],
+      });
+      expect(listScopeEvents(runtimeRoot, "presentations/book-x")).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("applies the proposed blocker resolutions and leaves a zero-proposal rerun", () => {
+    const root = makeRepo(true);
+    const runtimeRoot = join(root, ".infinity-notes", "bookops");
+    try {
+      createBlocker(runtimeRoot, {
+        blocker_id: "blk-adopt-book-x-mapped",
+        presentation_id: "book-x",
+        resource_id: "book:book-x",
+        resolver_class: "editorial-work",
+        reason: "mapped gate failed",
+        unblock_evidence_sha256: "a".repeat(64),
+        created_at: "2026-08-31T00:00:00.000Z",
+        lease_retained: false,
+      });
+      const observation = {
+        schema_version: 1 as const,
+        kind: "observation/gate" as const,
+        observation_id: "b".repeat(64),
+        presentation_id: "book-x",
+        gate_id: "gap-accepted",
+        canonical_workspace: "examples/book-x",
+        artifact_fingerprint: "c".repeat(64),
+        validator_bundle_fingerprint: "d".repeat(64),
+        execution_environment_fingerprint: "e".repeat(64),
+        authority_bindings_fingerprint: "f".repeat(64),
+        external_state_fingerprint: null,
+        checked_at: "2026-08-31T01:00:00.000Z",
+        valid_until: null,
+        status: "passed" as const,
+        proven_milestone: "gap-accepted",
+        findings: [],
+      };
+      storeObservation(runtimeRoot, observation);
+
+      const applied = run(root, "blockers", "reconcile", "--apply");
+      expect(applied.status).toBe(0);
+      expect(JSON.parse(applied.stdout)).toEqual({
+        mode: "apply",
+        results: [{blocker_id: "blk-adopt-book-x-mapped", status: "resolved"}],
+      });
+      expect(listActiveBlockers(runtimeRoot)).toEqual([]);
+      expect(listScopeEvents(runtimeRoot, "presentations/book-x")).toHaveLength(1);
+
+      const rerun = run(root, "blockers", "reconcile", "--dry-run");
+      expect(rerun.status).toBe(0);
+      expect(JSON.parse(rerun.stdout)).toEqual({mode: "dry-run", proposals: []});
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

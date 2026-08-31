@@ -40,7 +40,7 @@ function readEvent(path: string): EventRecord {
   return readValidatedRecord<EventRecord>(path, EVENT);
 }
 
-function listScopeEvents(runtimeRoot: string, scope: string): {name: string; path: string}[] {
+function listScopeEventFiles(runtimeRoot: string, scope: string): {name: string; path: string}[] {
   const directory = scopeDirectory(runtimeRoot, scope);
   if (!existsSync(directory)) return [];
   return readdirSync(directory)
@@ -51,7 +51,7 @@ function listScopeEvents(runtimeRoot: string, scope: string): {name: string; pat
 
 function locateEvent(runtimeRoot: string, eventId: string, scopes: string[]): {scope: string; contentHash: string} | null {
   for (const scope of scopes) {
-    for (const {name, path} of listScopeEvents(runtimeRoot, scope)) {
+    for (const {name, path} of listScopeEventFiles(runtimeRoot, scope)) {
       if (name.startsWith(`${eventId}--`)) {
         return {scope, contentHash: name.slice(eventId.length + 2, -5)};
       }
@@ -87,7 +87,7 @@ export function appendEvent(runtimeRoot: string, event: Omit<EventRecord, "kind"
     recorded_at: event.recorded_at,
   };
   const directory = scopeDirectory(runtimeRoot, record.scope_id);
-  const existing = listScopeEvents(runtimeRoot, record.scope_id);
+  const existing = listScopeEventFiles(runtimeRoot, record.scope_id);
   const known = knownScopes(runtimeRoot);
 
   // Duplicate id anywhere.
@@ -136,7 +136,7 @@ export interface ChainProblem {
 
 export function verifyChain(runtimeRoot: string, scope: string): {head: EventRecord | null; problems: ChainProblem[]} {
   const problems: ChainProblem[] = [];
-  const events = listScopeEvents(runtimeRoot, scope);
+  const events = listScopeEventFiles(runtimeRoot, scope);
   const byId = new Map<string, {event: EventRecord; contentHash: string; name: string}>();
   events.forEach(({name, path}, index) => {
     const parts = name.replace(/\.json$/, "").split("--");
@@ -200,4 +200,26 @@ export function verifyChain(runtimeRoot: string, scope: string): {head: EventRec
     }
   }
   return {head, problems};
+}
+
+export function listScopeEvents(runtimeRoot: string, scope: string): EventRecord[] {
+  const chain = verifyChain(runtimeRoot, scope);
+  if (chain.problems.length > 0) {
+    throw contractViolation(`cannot read an unhealthy event chain: ${chain.problems[0]!.detail}`);
+  }
+  if (chain.head === null) return [];
+
+  const byId = new Map(
+    listScopeEventFiles(runtimeRoot, scope).map(({path}) => {
+      const event = readEvent(path);
+      return [event.event_id, event] as const;
+    }),
+  );
+  const ordered: EventRecord[] = [];
+  let current: EventRecord | undefined = chain.head;
+  while (current !== undefined) {
+    ordered.unshift(current);
+    current = current.predecessor_id === null ? undefined : byId.get(current.predecessor_id);
+  }
+  return ordered;
 }
