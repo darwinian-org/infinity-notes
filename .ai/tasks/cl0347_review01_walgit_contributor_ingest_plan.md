@@ -8,7 +8,7 @@
 **Owner:** Remy K
 **Reviewer:** Remy K (same person as Owner; review and acknowledgement transitions recorded separately)
 **Review state:** Amended GATE 1 passed; GATE 2 passed; Owner acknowledged into Building
-**Disposition:** Architecture and plan approved. Their prior fleet blocker is closed. Implementation may begin only after the dedicated I347 worktree is created from the final reviewed commit and its clean baseline passes.
+**Disposition:** Architecture and plan approved, prior fleet blocker closed, and the dedicated I347 worktree baseline passes. The plan is execution-ready; later external mutations retain their named approval checkpoints.
 
 **References:**
 
@@ -93,15 +93,17 @@ Decision F is deliberate rather than forced: 13 eligible unpublished campaign bo
 
 ---
 
-## 4. Remaining pre-implementation check
+## 4. Pre-implementation checks completed
 
-GATE 1 and GATE 2 are complete. Before implementation starts:
+GATE 1 and GATE 2 are complete, and the execution workspace is prepared:
 
-1. Create `codex/i347-walgit-contributor-ingest` in a dedicated worktree from the final reviewed commit.
-2. Run `pnpm install --frozen-lockfile` and `pnpm verify` in that worktree.
-3. Keep ignored private workspaces at `/Users/pureicis/dev/infinity-notes/examples` and pass them by absolute path; do not copy them merely to populate the worktree.
-4. Task 0.2 still rechecks/pins upstream and the overlay before any Railway mutation.
-5. Every later Railway, contributor-token, bulk-push, and production-release mutation retains its explicit approval and rollback checkpoint with Remy as execution and rollback owner.
+1. `codex/i347-walgit-contributor-ingest` exists at `/Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest` from the final reviewed mainline.
+2. `pnpm install --frozen-lockfile` and `pnpm verify` pass in that worktree.
+3. Ignored private workspaces remain at `/Users/pureicis/dev/infinity-notes/examples` and are passed by absolute path; they were not copied into the worktree.
+4. Clean-worktree verification no longer relies on stale build artifacts: BookOps builds before CLI tests and release-ops declares/builds note-processor.
+5. The 145-book live/committed curation and exact test oracles agree.
+6. Task 0.2 still rechecks/pins upstream and the overlay before any Railway mutation.
+7. Every later Railway, contributor-token, bulk-push, and production-release mutation retains its explicit approval and rollback checkpoint with Remy as execution and rollback owner.
 
 ---
 
@@ -112,4 +114,4 @@ GATE 1 and GATE 2 are complete. Before implementation starts:
 - Contributor quote waivers remain inert: the owner job deletes the packet ledger, restores only owner-held waivers, and regenerates the audit.
 - The canonical Worker API is `https://infinity-notes-api.dev-726.workers.dev/api`; `https://ohmybeliefs.com/api/*` is the SPA fallback and must not replace it in operator tooling.
 
-**Final disposition:** R1 is closed, issue identity is canonical, Decisions A–F are ratified, and Remy passed amended GATE 1 and GATE 2 as the recorded Reviewer. Implementation is authorized only after the dedicated worktree baseline passes.
+**Final disposition:** R1 is closed, issue identity is canonical, Decisions A–F are ratified, Remy passed amended GATE 1 and GATE 2 as the recorded Reviewer, and the dedicated worktree baseline passes. I347 is execution-ready.

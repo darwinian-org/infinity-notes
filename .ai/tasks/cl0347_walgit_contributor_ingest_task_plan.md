@@ -5,7 +5,7 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** GATE 2 passed 2026-08-30; execution worktree baseline is the remaining pre-implementation check
+**Status:** Execution-ready — GATE 2 passed and dedicated worktree baseline green 2026-08-30
 **Created:** 2026-08-30
 **Updated:** 2026-08-30 after execution-readiness audit
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
@@ -48,11 +48,11 @@ No implementation, commit, deployment, token mutation, production lock, or bulk 
 - [x] GATE 1 and GATE 2 passed through workflow-v0.4 status/table/thread transactions; Remy is both Owner and Reviewer, with review and Owner acknowledgement recorded as separate transitions.
 - [x] Workflow-rule projection drift is recorded: the active machine contract names `.ai/rules/org-wide/06_issue_workflow.md` and `.ai/rules/repo-wide/{01_git_conventions,02_test_stack}.md`, while this checkout has only the older flat `.ai/rules/` files; I347 follows the active v0.4 contract and does not mix the legacy workflow.
 - [x] This plan and its synchronized architecture/review record are committed as the G1/G2 review candidate.
-- [ ] Execution runs in a dedicated clean worktree created from the reviewed commit, with `pnpm install --frozen-lockfile` completed.
+- [x] Execution runs in `/Users/pureicis/.config/superpowers/worktrees/infinity-notes/i347-walgit-contributor-ingest` on branch `codex/i347-walgit-contributor-ingest`; `pnpm install --frozen-lockfile` and a clean `pnpm verify` baseline pass.
 - [x] The private-workspace topology is explicit: implementation code runs in the I347 worktree, while ignored private books remain under `/Users/pureicis/dev/infinity-notes/examples`; operator commands use absolute workspace paths and never copy or rebind `source-private` merely to populate the worktree.
 - [x] The walgit fork/base decision in Decision E is recorded; Task 5 does not operate from the stale local `origin/main` assumption.
 - [x] The production replay choice in Decision F is recorded. `politics-as-a-vocation` remains the text-only replacement proof because it isolates ingest/release parity from new-book curation and reader-visible content, despite 13 eligible unpublished alternatives now existing.
-- [ ] Every production or Railway mutation has a named owner, rollback owner, change window, and explicit approval immediately before the mutation.
+- [x] Remy is the named execution and rollback owner; every production or Railway mutation still requires its exact change-window approval immediately before the mutation.
 
 Recommended worktree commands after the issue and G2 state are authoritative:
 
@@ -120,7 +120,7 @@ The authenticated walgit `ls-remote` and live catalog/roster scan must use the t
 
 The completed state is one provenance-bound publication lane with explicit human pauses: contributors can write only their assigned walgit repository; the owner CLI can reproduce or refuse a recorded commit; production releases are resumable and bind their walgit origin; catalog migration is fully reconciled before the old lane is retired.
 
-- [ ] The canonical Issue Tracker ID, amended GATE 1, GATE 2 approval, reviewed commit, and dedicated worktree are all evidenced.
+- [x] The canonical Issue Tracker ID, amended GATE 1, GATE 2 approval, reviewed commits, and dedicated worktree baseline are all evidenced.
 - [x] The unrelated Welcome-byline generator/output migration is closed for every current generator-owned workspace, with private rollback/evidence retained and legacy exceptions handed to the migration inventory.
 - [ ] Active BookOps blockers are derived from immutable blocker plus resolution history; reconciliation is idempotent and handoffs are checked against real observation/acceptance events.
 - [ ] Packet inspection happens before checkout and rejects every forbidden mode, path, size, identity, secret, and authority condition in the case catalog.
@@ -1597,7 +1597,7 @@ CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on 
 
 ## Execution handoff
 
-This synchronized architecture and plan passed GATE 1 and GATE 2. After the dedicated I347 worktree is created from the final reviewed commit and its baseline passes, choose one execution mode:
+This synchronized architecture and plan passed GATE 1 and GATE 2, and the dedicated I347 worktree baseline is green. Choose one execution mode:
 
 1. **Subagent-driven in the dedicated worktree:** one fresh implementation agent per code task, review and verification between tasks.
 2. **Separate execution session:** open the dedicated worktree with `executing-plans`, execute in reviewed batches, and stop at every production approval checkpoint.
