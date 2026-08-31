@@ -142,12 +142,21 @@ const activeRelease = async (env: Env) => {
   return {pointerKey, pointer, etag: object.etag, httpEtag: object.httpEtag}
 }
 
+// book_index evolves at activation and cannot be reconstructed from the
+// incoming pointer, so it is projected out wherever pointer_before_sha256 is
+// computed or compared: the lock binds the stable pointer shape only.
+const stablePointer = (pointer: unknown): Record<string, unknown> | null => {
+  if (!pointer || typeof pointer !== 'object') return null
+  const {book_index: _evolving, ...stable} = pointer as Record<string, unknown>
+  return stable
+}
+
 const lockBindsActivePointer = async (
   lock: ReleaseLock,
   active: NonNullable<Awaited<ReturnType<typeof activeRelease>>>,
 ): Promise<boolean> =>
   lock.pointer_before_etag === active.etag &&
-  lock.pointer_before_sha256 === await sha256Json(active.pointer)
+  lock.pointer_before_sha256 === await sha256Json(stablePointer(active.pointer))
 
 const heldReleaseLock = async (env: Env, expected: ReleaseLock) => {
   const key = releaseLockKey(env)
@@ -468,7 +477,7 @@ app.post('/api/releases/lock/release', async (c) => {
     ? lastLayer?.releaseId === lock.release_id &&
       lastLayer.prefix === lock.target_prefix &&
       lastLayer.manifestSha256 === lock.manifest_sha256
-    : active && await sha256Json(active.pointer) === lock.pointer_before_sha256
+    : active && await sha256Json(stablePointer(active.pointer)) === lock.pointer_before_sha256
   if (!closureMatchesPublication) {
     return c.json({error: {message: 'release lock closure does not match the verified publication state'}}, 409)
   }
@@ -671,9 +680,23 @@ app.post('/api/releases/activate', async (c) => {
     return c.json({error: {message: 'release pointer is invalid'}}, 400)
   }
   const lastLayer = view.layers.at(-1)
-  const expectedPreviousPointer = pointer && typeof pointer === 'object'
-    ? {...pointer as Record<string, unknown>, layers: (pointer as {layers: unknown[]}).layers.slice(0, -1)}
+  // The previous pointer is reconstructed from the incoming one minus its
+  // last layer; stablePointer projects the evolving book_index out first.
+  const stable = stablePointer(pointer)
+  const expectedPreviousPointer = stable
+    ? {...stable, layers: (pointer as {layers: unknown[]}).layers.slice(0, -1)}
     : null
+  const rawIndex = (pointer as {book_index?: unknown}).book_index
+  if (rawIndex !== undefined) {
+    const allowed = new Set([view.basePrefix, ...view.layers.map((layer) => layer.prefix)])
+    const entries = rawIndex && typeof rawIndex === 'object'
+      ? Object.entries(rawIndex as Record<string, unknown>)
+      : null
+    if (!entries || entries.some(([id, value]) =>
+      !/^[a-z0-9][a-z0-9-]{0,127}$/.test(id) || typeof value !== 'string' || !allowed.has(value))) {
+      return c.json({error: {message: 'release pointer book index is inconsistent with layers'}}, 400)
+    }
+  }
   if (
     !lastLayer ||
     lastLayer.releaseId !== lock.release_id ||

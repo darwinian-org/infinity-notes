@@ -38,12 +38,15 @@ const acquireReleaseLock = async (
   }, env)
   expect(active.status).toBe(200)
   const pointer = await active.json()
+  // The lock binds the plan-time pointer with the evolving book_index field
+  // projected out, mirroring the activation-side reconstruction.
+  const {book_index: _evolving, ...stable} = pointer as Record<string, unknown>
   const lock = {
     schema_version: 1,
     release_id: releaseId,
     target_prefix: targetPrefix,
     manifest_sha256: 'a'.repeat(64),
-    pointer_before_sha256: await sha256Json(pointer),
+    pointer_before_sha256: await sha256Json(stable),
     pointer_before_etag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
     plan_sha256: 'b'.repeat(64),
   }
@@ -1100,6 +1103,104 @@ describe('worker API', () => {
     }, env)
     expect(activation.status).toBe(409)
     expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).not.toEqual(attemptedPointer)
+  })
+
+  it('evolves the pointer book index within layer bounds on activation', async () => {
+    const bucket = new FakeR2Bucket()
+    const releasePrefix = 'infinity-notes/releases/2026-08-30-index-pilot/books'
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [],
+    }))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const lock = await acquireReleaseLock(bucket, env, '2026-08-30-index-pilot', releasePrefix)
+
+    const activate = (pointer: unknown, lockValue: unknown) =>
+      request('/api/releases/activate', bucket, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-infinity-notes-release-token': 'pilot-token',
+        },
+        body: JSON.stringify({pointer, lock: lockValue}),
+      }, env)
+
+    const indexedPointer = {
+      schema_version: 1,
+      base_prefix: 'books',
+      layers: [{
+        release_id: '2026-08-30-index-pilot',
+        prefix: releasePrefix,
+        manifest_sha256: 'a'.repeat(64),
+      }],
+      book_index: {bayesians: releasePrefix},
+    }
+
+    const ghostPrefix = await activate(
+      {...indexedPointer, book_index: {bayesians: 'infinity-notes/releases/ghost/books'}},
+      lock,
+    )
+    expect(ghostPrefix.status).toBe(400)
+    await expect(ghostPrefix.json()).resolves.toMatchObject({
+      error: {message: 'release pointer book index is inconsistent with layers'},
+    })
+
+    const nonObject = await activate({...indexedPointer, book_index: 'nope'}, lock)
+    expect(nonObject.status).toBe(400)
+    await expect(nonObject.json()).resolves.toMatchObject({
+      error: {message: 'release pointer book index is inconsistent with layers'},
+    })
+
+    const nonStringValue = await activate({...indexedPointer, book_index: {bayesians: 42}}, lock)
+    expect(nonStringValue.status).toBe(400)
+
+    const badKey = await activate(
+      {...indexedPointer, book_index: {'INVALID_KEY': releasePrefix}},
+      lock,
+    )
+    expect(badKey.status).toBe(400)
+
+    const activated = await activate(indexedPointer, lock)
+    expect(activated.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(indexedPointer)
+
+    // The next wave releases the lock before acquiring, as the protocol runs.
+    const released = await request('/api/releases/lock/release', bucket, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-infinity-notes-release-token': 'pilot-token',
+      },
+      body: JSON.stringify({
+        lock,
+        closure: {disposition: 'live-verified', plan_sha256: lock.plan_sha256},
+      }),
+    }, env)
+    expect(released.status).toBe(200)
+
+    // A later activation carrying the UNCHANGED index still round-trips.
+    const nextPrefix = 'infinity-notes/releases/2026-08-31-index-next/books'
+    const nextLock = await acquireReleaseLock(bucket, env, '2026-08-31-index-next', nextPrefix)
+    const unchangedIndex = {
+      ...indexedPointer,
+      layers: [
+        ...indexedPointer.layers,
+        {
+          release_id: '2026-08-31-index-next',
+          prefix: nextPrefix,
+          manifest_sha256: 'a'.repeat(64),
+        },
+      ],
+    }
+    const reactivated = await activate(unchangedIndex, nextLock)
+    expect(reactivated.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/active-release.json')!)).toEqual(unchangedIndex)
   })
 
   it('serves the activated release catalog immediately after activation', async () => {
