@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizedCorpusSha256 } from "../booklib/source-fingerprint.mjs";
 
 function parseArgs(argv) {
   const values = {};
@@ -126,7 +127,7 @@ export function generateManifest({ root, include, exclude, generatedAt }) {
   }
 
   const seenChapterIndexes = new Map();
-  const corpusHash = createHash("sha256");
+  const corpusFiles = [];
   const files = matches.map(({ absolutePath, path }) => {
     const bytes = readFileSync(absolutePath);
     const content = bytes.toString("utf8");
@@ -146,10 +147,7 @@ export function generateManifest({ root, include, exclude, generatedAt }) {
     }
 
     const fileHash = sha256(bytes);
-    corpusHash.update(path);
-    corpusHash.update("\0");
-    corpusHash.update(bytes);
-    corpusHash.update("\0");
+    corpusFiles.push({path, bytes});
 
     return {
       path,
@@ -168,7 +166,7 @@ export function generateManifest({ root, include, exclude, generatedAt }) {
     source_root: sourceRoot,
     include,
     ...(exclude ? { exclude } : {}),
-    corpus_sha256: corpusHash.digest("hex"),
+    corpus_sha256: normalizedCorpusSha256(corpusFiles),
     file_count: files.length,
     word_count: files.reduce((total, file) => total + file.words, 0),
     files,

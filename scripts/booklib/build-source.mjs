@@ -16,6 +16,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateManifest } from "../book-rewrite/source-manifest.mjs";
+import { normalizedCorpusSha256 } from "./source-fingerprint.mjs";
 
 const AUTHORIZATION_SCOPES = [
   "private_processing",
@@ -604,19 +605,6 @@ function verifyBytes(bytes, expected, label) {
   if (digest(bytes) !== expected.sha256) {
     throw new Error(`${label} sha256 mismatch`);
   }
-}
-
-function normalizedCorpusSha256(files) {
-  const hash = createHash("sha256");
-  for (const file of [...files].sort((left, right) =>
-    left.path.localeCompare(right.path, "en")
-  )) {
-    hash.update(file.path);
-    hash.update("\0");
-    hash.update(file.bytes);
-    hash.update("\0");
-  }
-  return hash.digest("hex");
 }
 
 function validateAuthorizationRecord(candidate, scope, authorization, usedIds) {
