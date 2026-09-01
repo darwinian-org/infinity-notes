@@ -936,7 +936,44 @@ inventory, resolved graph, accurate Welcome/About, and no private identity.
 #### Step 5: Record score-2 semantic acceptance and double-render determinism
 
 Do not infer acceptance from the novella's short length or the familiarity of
-its themes.
+its themes. Use the tested decoder-review boundary:
+
+```bash
+node scripts/booklib/decoder-review.mjs prepare \
+  --book examples/the-little-prince \
+  --reviewer-name JGB \
+  --reviewer-role 'independent human decoder reviewer' \
+  --reviewer-account aalps-dev \
+  --reviewer-github-id 150200245 \
+  --reviewer-notion-id 346d872b-594c-8111-ae52-0002e9152e4a \
+  --output examples/the-little-prince/book-build/reviews/jgb-decoder-review-request.json \
+  --decision-output examples/the-little-prince/book-build/decoder-rubric-scores.json
+```
+
+JGB personally reads every rendered concept and thread note in full, checks
+source grounding, paraphrase drift, the four essential-visual textual
+substitutes, and every required dimension, then scores each exact note hash.
+Remy may transcribe only after JGB completes that judgment; proxy provenance is
+closed and validated. Any 0/1 score or open material finding stops for one
+dependency-scoped repair.
+
+```bash
+node scripts/booklib/decoder-review.mjs validate \
+  --book examples/the-little-prince \
+  --request examples/the-little-prince/book-build/reviews/jgb-decoder-review-request.json \
+  --decision examples/the-little-prince/book-build/decoder-rubric-scores.json
+
+node scripts/booklib/decoder-review.mjs apply \
+  --book examples/the-little-prince \
+  --request examples/the-little-prince/book-build/reviews/jgb-decoder-review-request.json \
+  --decision examples/the-little-prince/book-build/decoder-rubric-scores.json \
+  --receipt examples/the-little-prince/book-build/reviews/jgb-decoder-review-application.json
+```
+
+The apply writes only the exact `decoder_acceptance` block into the existing
+validation report, retains the prior report as a private checkpoint, and is
+idempotent. Render twice again after any repair; a changed note or section hash
+invalidates the request.
 
 #### Step 6: Pass normal and release ledgers
 
