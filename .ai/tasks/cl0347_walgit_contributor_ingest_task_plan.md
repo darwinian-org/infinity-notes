@@ -1822,7 +1822,8 @@ git commit -m "[walgit-publish] stage catalog packets in restartable waves"
 
 **Execution result — 2026-09-01:** Complete for every canonical-ready input.
 After the `request-buffered` production correction, all nine bounded waves
-completed with 84 unique mode-0600 journal rows, the single ambiguous `mastery`
+completed with 85 passing mode-0600 journal rows across 84 unique slugs (the
+second `why-we-sleep` row binds its renewed approval packet), the single ambiguous `mastery`
 client finalization reconciled by exact remote tree on restart, and production
 repository census at 87. Every row binds inventory SHA-256
 `b0c4ecc3b72102e50d996aa28d7965280ecf9f54f7c76860c8aa0f70ff02807b`,
