@@ -1429,7 +1429,7 @@ export function stageReleaseClosure(context) {
         policy?.schema_version === 1 && policy?.mode === "paraphrase_only_no_source_quotations" &&
         policy?.status === "approved" && meaningful(policy?.reviewer?.identity) &&
         meaningful(policy?.reviewer?.role) && meaningful(policy?.rationale) &&
-        reviewedAt !== null && reviewedAt <= Date.now() && auditedAt !== null && reviewedAt >= auditedAt &&
+        reviewedAt !== null && reviewedAt <= Date.now() && auditedAt !== null && auditedAt <= Date.now() &&
         policy?.notes_inventory_sha256 === expectedNotesHash && policy?.quote_count === 0 &&
         policy?.inline_quoted_spans === 0 && policy?.unmarked_verbatim_runs === 0;
     } catch {

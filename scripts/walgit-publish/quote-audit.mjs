@@ -8,6 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import {dirname, join, resolve} from "node:path";
+import {isDeepStrictEqual} from "node:util";
 import {fileURLToPath} from "node:url";
 
 import {notesInventoryHash} from "../booklib/validate-ledgers.mjs";
@@ -15,6 +16,19 @@ import {notesInventoryHash} from "../booklib/validate-ledgers.mjs";
 const AUDITOR = fileURLToPath(new URL("../book-rewrite/audit-quote-integrity.mjs", import.meta.url));
 const REPOSITORY_ROOT = resolve(dirname(AUDITOR), "..", "..");
 const WAIVER_FIELDS = new Set(["issue", "reason"]);
+const PUBLIC_QUOTE_POLICY_FIELDS = new Set([
+  "schema_version",
+  "mode",
+  "status",
+  "reviewer",
+  "reviewed_at",
+  "rationale",
+  "notes_inventory_sha256",
+  "quote_count",
+  "inline_quoted_spans",
+  "unmarked_verbatim_runs",
+  "recording",
+]);
 
 function canonicalDirectory(path, label) {
   const lexical = resolve(path);
@@ -56,33 +70,73 @@ function validateWaivers(waivers) {
   });
 }
 
-function ownerWaivers({mode, operatorWorkspace}) {
+function validatePublicQuotePolicy(policy) {
+  if (policy === undefined) return undefined;
+  if (policy === null || typeof policy !== "object" || Array.isArray(policy)) {
+    throw new Error("owner public_quote_policy must be an object");
+  }
+  const unknown = Object.keys(policy).find((field) => !PUBLIC_QUOTE_POLICY_FIELDS.has(field));
+  if (unknown !== undefined) throw new Error(`owner public_quote_policy has unknown field ${unknown}`);
+  if (
+    policy.schema_version !== 1
+    || policy.mode !== "paraphrase_only_no_source_quotations"
+    || policy.status !== "approved"
+    || policy.reviewer === null
+    || typeof policy.reviewer !== "object"
+    || Array.isArray(policy.reviewer)
+    || typeof policy.reviewer.identity !== "string"
+    || !policy.reviewer.identity.trim()
+    || typeof policy.reviewer.role !== "string"
+    || !policy.reviewer.role.trim()
+    || typeof policy.reviewed_at !== "string"
+    || !Number.isFinite(Date.parse(policy.reviewed_at))
+    || typeof policy.rationale !== "string"
+    || !policy.rationale.trim()
+    || typeof policy.notes_inventory_sha256 !== "string"
+    || !/^[a-f0-9]{64}$/u.test(policy.notes_inventory_sha256)
+    || policy.quote_count !== 0
+    || policy.inline_quoted_spans !== 0
+    || policy.unmarked_verbatim_runs !== 0
+  ) {
+    throw new Error("owner public_quote_policy is not a complete approved zero-quotation decision");
+  }
+  return policy;
+}
+
+function ownerReviewEvidence({mode, operatorWorkspace}) {
   if (mode === "contributor") {
     if (operatorWorkspace !== null) {
       throw new Error("contributor quote audit cannot receive an owner waiver source");
     }
-    return [];
+    return {publicQuotePolicy: undefined, waivers: []};
   }
-  if (operatorWorkspace === null) return [];
+  if (operatorWorkspace === null) return {publicQuotePolicy: undefined, waivers: []};
   const ownerRoot = canonicalDirectory(operatorWorkspace, "operator workspace");
   const ledgerPath = join(ownerRoot, "book-build", "quote-review.json");
-  if (!existsSync(ledgerPath)) return [];
-  return validateWaivers(readJson(ledgerPath, "owner quote-review.json").waivers);
+  if (!existsSync(ledgerPath)) return {publicQuotePolicy: undefined, waivers: []};
+  const ledger = readJson(ledgerPath, "owner quote-review.json");
+  return {
+    publicQuotePolicy: validatePublicQuotePolicy(ledger.public_quote_policy),
+    waivers: validateWaivers(ledger.waivers),
+  };
 }
 
 function defaultAuditRunner({command, args, cwd}) {
   return spawnSync(command, args, {cwd, encoding: "utf8"});
 }
 
-function persistedOutcome(packetRoot, waiverCount) {
+function persistedOutcome(packetRoot, waiverCount, expectedPublicQuotePolicy) {
   const ledgerPath = join(packetRoot, "book-build", "quote-review.json");
   if (!existsSync(ledgerPath)) throw new Error("quote auditor did not persist quote-review.json");
   const ledger = readJson(ledgerPath, "persisted quote-review.json");
-  const allowed = new Set(["waivers", "audit"]);
+  const allowed = new Set(["waivers", "audit", "public_quote_policy"]);
   const unknown = Object.keys(ledger).find((field) => !allowed.has(field));
   if (unknown !== undefined) throw new Error(`persisted quote-review.json has unknown field ${unknown}`);
   const waivers = validateWaivers(ledger.waivers);
   if (waivers.length !== waiverCount) throw new Error("persisted quote-review.json changed the owner waiver count");
+  if (!isDeepStrictEqual(ledger.public_quote_policy, expectedPublicQuotePolicy)) {
+    throw new Error("persisted quote-review.json changed the owner public quote policy");
+  }
   const audit = ledger.audit;
   const expectedNotesHash = notesInventoryHash(packetRoot);
   if (
@@ -93,6 +147,12 @@ function persistedOutcome(packetRoot, waiverCount) {
     || audit.notes_inventory_sha256 !== expectedNotesHash
   ) {
     throw new Error("persisted quote-review.json is not bound to the current release notes inventory");
+  }
+  if (
+    expectedPublicQuotePolicy !== undefined
+    && expectedPublicQuotePolicy.notes_inventory_sha256 !== expectedNotesHash
+  ) {
+    throw new Error("owner public_quote_policy is not bound to the packet notes inventory");
   }
   return {audit, ledger, notesInventorySha256: expectedNotesHash, waivers};
 }
@@ -107,10 +167,13 @@ export function runOwnerQuoteAudit({
     throw new Error(`invalid quote-audit packet mode: ${String(mode)}`);
   }
   const packet = canonicalDirectory(packetRoot, "quote-audit packet root");
-  const waivers = ownerWaivers({mode, operatorWorkspace});
+  const {publicQuotePolicy, waivers} = ownerReviewEvidence({mode, operatorWorkspace});
   const ledgerPath = join(packet, "book-build", "quote-review.json");
   rmSync(ledgerPath, {force: true});
-  writeFileSync(ledgerPath, `${JSON.stringify({waivers}, null, 2)}\n`, {mode: 0o600});
+  const ownerLedger = publicQuotePolicy === undefined
+    ? {waivers}
+    : {waivers, public_quote_policy: publicQuotePolicy};
+  writeFileSync(ledgerPath, `${JSON.stringify(ownerLedger, null, 2)}\n`, {mode: 0o600});
 
   const manifestPath = join(packet, "book-build", "source-manifest.json");
   const originalManifest = readFileSync(manifestPath);
@@ -129,7 +192,7 @@ export function runOwnerQuoteAudit({
     writeFileSync(manifestPath, originalManifest);
   }
 
-  const persisted = persistedOutcome(packet, waivers.length);
+  const persisted = persistedOutcome(packet, waivers.length, publicQuotePolicy);
   if (execution?.error || execution?.status !== 0 || persisted.audit.status !== "passed") {
     throw new Error(
       `quote audit failed (${persisted.audit.hard_failures ?? "unknown"} hard failures, ${persisted.audit.unresolved_warnings ?? "unknown"} unresolved warnings)`,

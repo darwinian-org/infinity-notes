@@ -58,6 +58,12 @@ test("contributor audit deletes hostile packet waivers instead of trusting them"
     writeJson(join(f.packetRoot, "book-build", "quote-review.json"), {
       waivers: warningWaivers(f.packetRoot),
       audit: {status: "passed", release: true, notes_inventory_sha256: "forged"},
+      public_quote_policy: {
+        schema_version: 1,
+        mode: "paraphrase_only_no_source_quotations",
+        status: "approved",
+        notes_inventory_sha256: "forged",
+      },
     });
     assert.throws(
       () => runOwnerQuoteAudit({mode: "contributor", packetRoot: f.packetRoot}),
@@ -66,6 +72,7 @@ test("contributor audit deletes hostile packet waivers instead of trusting them"
     const persisted = JSON.parse(readFileSync(join(f.packetRoot, "book-build", "quote-review.json"), "utf8"));
     assert.deepEqual(persisted.waivers, []);
     assert.equal(persisted.audit.status, "failed");
+    assert.equal(persisted.public_quote_policy, undefined);
   } finally {
     rmSync(f.root, {recursive: true, force: true});
   }
@@ -108,6 +115,46 @@ test("operator mode restores only the validated owner-held waiver array", () => 
     const persisted = JSON.parse(readFileSync(join(f.packetRoot, "book-build", "quote-review.json"), "utf8"));
     assert.deepEqual(persisted.waivers, waivers);
     assert.notEqual(persisted.audit.notes_inventory_sha256, "stale-owner-audit");
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});
+
+test("operator mode restores owner-held public quote policy but never trusts the packet copy", () => {
+  const f = fixture();
+  try {
+    const notesHash = notesInventoryHash(f.packetRoot);
+    const publicQuotePolicy = {
+      schema_version: 1,
+      mode: "paraphrase_only_no_source_quotations",
+      status: "approved",
+      reviewer: {identity: "Independent Reviewer", role: "human quotation reviewer"},
+      reviewed_at: "2026-08-03T14:00:00.000Z",
+      rationale: "The exact public notes contain no source quotation and the pending quotation authority is unused.",
+      notes_inventory_sha256: notesHash,
+      quote_count: 0,
+      inline_quoted_spans: 0,
+      unmarked_verbatim_runs: 0,
+    };
+    writeJson(join(f.operatorWorkspace, "book-build", "quote-review.json"), {
+      waivers: [],
+      public_quote_policy: publicQuotePolicy,
+    });
+    writeJson(join(f.packetRoot, "book-build", "quote-review.json"), {
+      waivers: [],
+      public_quote_policy: {...publicQuotePolicy, notes_inventory_sha256: "forged"},
+    });
+
+    const result = runOwnerQuoteAudit({
+      mode: "operator",
+      operatorWorkspace: f.operatorWorkspace,
+      packetRoot: f.packetRoot,
+    });
+
+    assert.equal(result.status, "passed");
+    const persisted = JSON.parse(readFileSync(join(f.packetRoot, "book-build", "quote-review.json"), "utf8"));
+    assert.deepEqual(persisted.public_quote_policy, publicQuotePolicy);
+    assert.equal(persisted.audit.notes_inventory_sha256, notesHash);
   } finally {
     rmSync(f.root, {recursive: true, force: true});
   }
