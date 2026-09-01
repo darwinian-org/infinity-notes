@@ -592,6 +592,15 @@ Required v1 containment:
   An oversized, incomplete, aborted, or locally failed body is refused and
   never reaches Walgit. The temporary file is removed after upstream
   completion or failure.
+- At most four allowed requests are in flight by default, bounding aggregate
+  spool storage to 400 MiB. Additional authenticated requests receive 503 with
+  `Retry-After`; they do not open an upstream connection.
+- For receive-pack only, the edge sets
+  `X-Walgit-Capabilities: request-buffered` after stripping every client value.
+  Walgit then consumes and publishes the complete request before emitting final
+  HTTP response headers. This closes the second duplex boundary observed on
+  Railway's private hop while leaving ordinary direct/sideband behavior and all
+  non-receive routes unchanged.
 - Upload-pack and every other upstream response stream to the client after the
   request-body boundary has closed; the edge does not buffer a repository read
   in memory or on disk. Upstream DNS is resolved for each request so a Walgit
@@ -674,7 +683,7 @@ The exception is a closed object with these fields:
 
 For `rights-and-hash-only-rebind`, the validator accepts overlap only when the
 editorial approval, independent profile approval, coverage aggregate review,
-and claim-distinctness review use the exact same identity string as the
+claim-distinctness review, and Welcome distinctness review use the exact same identity string as the
 exception; the exception's `approved_by` is that same real identity; both
 profile approvals and the exception contain the exact current eight-hash set;
 the timestamp is current relative to the profile; and all ordinary approval,
@@ -781,7 +790,9 @@ The original target was agreed 2026-08-29. Remy ratified the execution-readiness
     Implement a dependency-free application edge that fully spools each
     bounded request before connecting upstream, forwards a measured
     `Content-Length`, streams responses, re-resolves upstream DNS per request,
-    and retains the exact trusted-hop ACL. Prove the causal boundary with a
+    announces `request-buffered` for receive-pack so Walgit delays final
+    response headers until it consumes the request, and retains the exact
+    trusted-hop ACL. Prove the causal boundary with a
     fake upstream and the real formerly failing packet before replacing the
     production edge. Keep deployment `8f9100c8-b61f-4171-a8aa-5f6c61090e7c`
     available for rollback until the new matrix passes.

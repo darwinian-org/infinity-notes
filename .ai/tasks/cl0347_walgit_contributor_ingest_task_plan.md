@@ -5,7 +5,7 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Execution in progress — bounded application edge and `why-we-sleep` reviewer exception G1/G2 passed 2026-09-01; Task 5.1b authorized
+**Status:** Core implementation/deployment proofs complete 2026-09-01; G3 and manual-lane retirement withheld for the owner-deferred real-contributor proof and 60 truthful source-recovery dispositions
 **Created:** 2026-08-30
 **Updated:** 2026-08-31 after production proof and blocker-resolution investigation selected trusted edge-hop forwarding, explicit recovery cohorts, and `why-we-sleep` as the asset proof
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
@@ -1588,6 +1588,22 @@ Walgit redeploy only if already authorized, and log redaction. If a blocking
 case fails, roll the edge service back to the recorded baseline and retain all
 evidence. Only a full pass permits Task 7.2 to resume.
 
+**Execution result — 2026-09-01:** Complete. RED established five failures on
+nginx and then isolated the private-hop early-response mechanism. The final
+contract passes 45 Python edge/architecture cases, including complete-body
+connection timing, declared and streamed byte limits, abort/spool failure,
+response streaming, four-request aggregate capacity, fresh upstream
+connections, exact trust headers, cleanup, and credential redaction. Native
+Walgit tests preserve ordinary sideband streaming and defer final headers only
+for `request-buffered`. Staging pushed the exact 1,045,322-byte packet in three
+seconds; Walgit ingested 376,089 bytes/81 objects and published WAL sequence 1.
+Production Walgit deployment `78d258db-a535-42bd-aeff-8473eba3a986` and edge
+deployment `0765060a-697f-4696-ae80-4109b91c4bae` run local-only commit
+`20474c8`. Health, owner, active/next, revoked token, direct 401, hostile paths,
+large push, attribution, cleanup, and log redaction pass. The known nginx
+deployment remains the rollback record; no repository, R2 object, volume, or
+asset was deleted.
+
 ### Task 5.2: Rehearse, deploy, and prove live containment
 
 **Files:**
@@ -1804,13 +1820,15 @@ git add scripts/walgit-publish/bulk-stage.mjs scripts/walgit-publish/bulk-stage.
 git commit -m "[walgit-publish] stage catalog packets in restartable waves"
 ```
 
-**Execution result — 2026-09-01:** Repository-precreation TDD and production
-containment are complete, but wave apply is stopped before its first journal
-row. Large receive-pack bodies are truncated only across nginx; direct Walgit
-accepts the exact packet. Two bounded nginx hypotheses failed, so the edge
-transport requires an amended design before catalog staging can resume. The
-first repository is empty/unborn, all 84 candidates remain unstaged by this
-wave, and no false success was recorded.
+**Execution result — 2026-09-01:** Complete for every canonical-ready input.
+After the `request-buffered` production correction, all nine bounded waves
+completed with 84 unique mode-0600 journal rows, the single ambiguous `mastery`
+client finalization reconciled by exact remote tree on restart, and production
+repository census at 87. Every row binds inventory SHA-256
+`b0c4ecc3b72102e50d996aa28d7965280ecf9f54f7c76860c8aa0f70ff02807b`,
+packet, corpus, and Walgit main SHA. No row is a skip or unverified success.
+The 60 `workspace-incomplete` records remain outside this task by evidence,
+not by staging failure; Task 7.5 therefore remains blocked.
 
 ### Task 7.3: Resolve every non-stageable catalog source disposition
 
@@ -1969,14 +1987,28 @@ exception hashes, and byte-identical root/build image manifests.
 
 Expected: exact asset bytes/MIME/manifest provenance in the packet and live layer; Pages and visual/mobile checks pass; closure records the walgit SHA.
 
-**Execution result — 2026-09-01:** Steps 1–5 are mechanically complete. The
-owner confirmed the exact cover-only scope; source and image bindings were
-recomputed by the checkpoint-bound tool while corpus, candidates, units,
-notes, sections, graph, and JPEG bytes remained unchanged. Draft validation
-passes and BookOps proves `private-authoring-complete`. Release remains blocked
-only on exact human renewal of the rebound profile approvals and a current
-schema-v2 handoff. No reviewer signature was inferred, and no packet, R2
-object, Pages deployment, or live release changed.
+**Execution result — 2026-09-01:** Complete. The default distinct-reviewer rule
+remains blocking; 15 focused exception cases and the 302-case booklib tier pass.
+Canonical/Card/projected skill contracts are synchronized and local immutable
+Card `@darwinian-org/infinity-notes@0.1.6` is pinned. Remy is recorded once as
+owner/reviewer in a closed `rights-and-hash-only-rebind` exception bound to the
+current eight hashes; coverage, claim, Welcome, and both profile approvals use
+that same identity. BookOps resolved the path-spelling false blocker through
+observation evidence and proves `release-eligible` at epoch 5. Walgit packet
+`d65ac8dadb3cd650cf5f5d44e50996a2d0926ce0ecacaea14b52fb0fa1feb975`
+is main SHA `5dd3091d3453c2ea99fd6b46a0fc99c899467926`.
+
+Replacement `i347-why-sleep-5dd3091d-r1` uploaded and verified 111 immutable
+objects, activated one pointer layer, and served the exact 73,428-byte JPEG
+with SHA-256 `31de81a4864b9659d8bb28423c9558038ee1b73c5224e52c480c9d59c14e6ac3`,
+`image/jpeg`, `private, no-store`, and `nosniff`. Frontend tests pass 153/153;
+Pages deployment `ce116580-13e8-44c5-8e2e-57539b6dd406`, automated
+catalog/reading/previews/chat, desktop, true 390×844 mobile, representative
+note, cover aspect ratio, and public/immutable URLs pass. BookOps closure event
+`a4b39a3f51ca536331c364c6f4131985bfe8089f0e6a96ad078ceb1b98d5281e`
+binds live evidence SHA-256
+`c4f9d9770b19fb02c3565bc71689cc177adf3a455348011f93a1c9bd24a55543`;
+the Worker lock is released and exact rerun returns `already-live-verified`.
 
 ### Task 7.5: Retire direct publication only after every cutover gate passes
 
@@ -2100,7 +2132,9 @@ The PR description includes the mandatory `Testing & CI evidence` section. The i
 - Edge authorization is exact principal + method + URI + service, deny-by-default.
 - The edge makes no upstream connection before a bounded request body has been
   completely and durably spooled; oversize, abort, and local spool failure send
-  no partial request upstream. Responses stream after that phase boundary.
+  no partial request upstream. Four requests bound aggregate spool storage;
+  receive-pack announces `request-buffered`, and Walgit consumes it before
+  final response headers. Responses stream after that phase boundary.
 - Separate editorial and independent reviewers remain the default. Same-person
   overlap requires a closed per-book exception for the exact real identity,
   approved scope, timestamp, rationale, and current eight reviewed hashes; an
@@ -2152,7 +2186,7 @@ Every code task follows: one behavior test → confirm meaningful failure → mi
 - Release: addition/replacement, provenance drift, lock contention, crash/resume at each state, upload retry, Pages/live failure, closure retry, already-live no-op, break-glass.
 - Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, contributor absent from Walgit, direct contributor 401, spoofed forwarded principal, untrusted forwarder, trusted `edge-hop`, reserved-principal rejection, active/next rotation, direct-host removal, token drift/revocation, no upstream connection before complete body, exact replay, 100-MiB-plus-one, incomplete/disconnected body, spool failure, temp cleanup, response streaming, per-request DNS, formerly failing real packet.
 - Migration: every classification, every remediation lane, no silent lane default, catalog drift, dry-run, wave cap, crash/resume, identical/change SHA, budget abort, source/corpus recovery mismatch, exact checkpoint restore, zero-unresolved cutover.
-- Reviewer exception: default same-identity refusal; missing/null/pending, wrong book/scope/identity/approver, alias spelling, stale/future time, placeholder rationale, wrong artifact hash, extra field, invalid underlying approval, exact approved overlap, unrelated distinct reviewer.
+- Reviewer exception: default same-identity refusal; missing/null/pending, wrong book/scope/identity/approver, alias spelling, stale/future time, placeholder rationale, wrong artifact hash, extra field, invalid underlying approval, exact approved overlap across profile/coverage/claim/Welcome, unrelated distinct reviewer.
 - Asset proof: source-derived cover with pending authoritative scope, image-rights text that cannot grant, authorization-only manifest rebind, unchanged corpus/notes/sections/assets, selective approval invalidation, exact checkpoint manifest restore, asset MIME/hash/live responsive evidence.
 
 ### Harness, fixtures, and test data

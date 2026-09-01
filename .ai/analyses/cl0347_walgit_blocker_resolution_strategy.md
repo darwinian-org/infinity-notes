@@ -958,7 +958,13 @@ connection before client completion. It forwards the exact measured bytes with
 `Content-Length`, removes the file after completion/failure, and sends no
 partial request after abort, size failure, or local I/O failure. Upstream
 responses stream; repository reads are not fully buffered. DNS is resolved for
-each request.
+each request. Four in-flight requests bound aggregate spool storage to 400 MiB;
+excess authenticated work receives 503 without contacting Walgit. Receive-pack
+adds the stripped-and-replaced `request-buffered` capability, which makes
+Walgit consume/publish the complete body before sending final response headers.
+This second phase boundary is required because production telemetry proved that
+Node fully spooled 376,314 bytes but its HTTP client stopped flushing them when
+streaming Walgit emitted a final 200 response early on the private Railway hop.
 
 The falsification suite must observe upstream connection count, timing, bytes,
 headers, response chunk timing, cleanup, and credential redaction. A local
@@ -974,6 +980,14 @@ This blocker closes only when the fake-upstream causal tests pass, the exact
 large packet succeeds through the application edge and real Walgit, the full
 security/rotation/redaction matrix passes locally and in production, and the
 catalog wave can write and verify its first journal row without a false skip.
+
+**Resolved 2026-09-01.** Local contracts pass 45 application-edge/architecture
+cases and the native Walgit buffered-request tests. Isolated staging ingested
+the exact 376,089-byte/81-object pack and published WAL sequence 1. Production
+deployments `78d258db-a535-42bd-aeff-8473eba3a986` (Walgit) and
+`0765060a-697f-4696-ae80-4109b91c4bae` (edge) run local-only commit `20474c8`.
+All 84 canonical-ready catalog packets have mode-0600 journal rows with exact
+remote SHA/tree verification; production repository census reconciles at 87.
 
 ---
 
@@ -1030,6 +1044,15 @@ This blocker closes only when RED/GREEN schema and validator tests pass,
 canonical/projected contracts agree, the exact `why-we-sleep` exception and
 approvals validate at release level, and the resulting BookOps handoff is
 current. The exception is evidence, not a waived gate.
+
+**Resolved 2026-09-01.** The closed schema and validator pass 302 booklib cases;
+the canonical skill contract is locally published and pinned as
+`@darwinian-org/infinity-notes@0.1.6`. Remy's single identity binds both profile
+approvals plus coverage, claim, and Welcome review to the current eight hashes.
+BookOps proves `release-eligible` at epoch 5. Replacement release
+`i347-why-sleep-5dd3091d-r1` is live-verified from Walgit SHA `5dd3091d`, with
+111 exact objects, the 73,428-byte JPEG, Pages deployment `ce116580`, closure
+event `a4b39a3f`, and an `already-live-verified` same-input rerun.
 
 ---
 
