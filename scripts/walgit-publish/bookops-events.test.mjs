@@ -149,13 +149,16 @@ test("assertOperatorAuthority binds owner rights, me staging, handoff observatio
       "visual-inventory.json",
     ];
     for (const name of bound) writeJson(join(build, name), {name});
-    const fingerprint = createHash("sha256");
-    for (const name of bound) {
-      fingerprint.update(`book-build/${name}`);
-      fingerprint.update("\0");
-      fingerprint.update(hash(readFileSync(join(build, name))));
-      fingerprint.update("\0");
-    }
+    const fingerprintFiles = bound.map((name) => {
+      const bytes = readFileSync(join(build, name));
+      return {
+        bytes: bytes.byteLength,
+        path: `book-build/${name}`,
+        sha256: hash(bytes),
+        type: "file",
+      };
+    });
+    const fingerprint = hash(canonicalJson(fingerprintFiles));
     const observationId = "1".repeat(64);
     writeJson(join(f.runtimeRoot, "observations", f.slug, "release-eligible", `${observationId}.json`), {
       observation_id: observationId,
@@ -185,7 +188,7 @@ test("assertOperatorAuthority binds owner rights, me staging, handoff observatio
     });
     writeJson(join(build, "handoff.json"), {
       acceptance_event_ids: [acceptance.eventId],
-      artifact_fingerprint: fingerprint.digest("hex"),
+      artifact_fingerprint: fingerprint,
       blockers: [],
       gate_observations: [observationId],
       kind: "handoff",

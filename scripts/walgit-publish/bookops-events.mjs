@@ -305,14 +305,19 @@ export function recordGateRefusal({
 }
 
 function workspaceFingerprint(packetRoot) {
-  const hash = createHash("sha256");
-  for (const path of HANDOFF_BOUND_PATHS.filter((path) => existsSync(join(packetRoot, path)))) {
-    hash.update(path);
-    hash.update("\0");
-    hash.update(sha256(readFileSync(join(packetRoot, path))));
-    hash.update("\0");
-  }
-  return hash.digest("hex");
+  const files = HANDOFF_BOUND_PATHS
+    .filter((path) => existsSync(join(packetRoot, path)))
+    .sort((left, right) => left < right ? -1 : left > right ? 1 : 0)
+    .map((path) => {
+      const bytes = readFileSync(join(packetRoot, path));
+      return {
+        bytes: bytes.byteLength,
+        path,
+        sha256: sha256(bytes),
+        type: "file",
+      };
+    });
+  return sha256(canonicalJson(files));
 }
 
 function observationIds(runtimeRoot, slug) {
