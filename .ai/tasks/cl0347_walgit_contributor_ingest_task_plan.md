@@ -135,11 +135,14 @@ These observations were produced by the implemented lane against the configured 
 14. All 51 canonical-ready asset-bearing live candidates currently stop at `rendered` on missing decoder acceptance. Most also have pending `source_visual_publication`; `theory-and-reality`, `thinking-in-bets`, and `trades-quotes-and-prices` have approved source-visual status but still lack genuine human decoder acceptance. `how-to-solve-it` has one byte-verified 178,839-byte cover but pending source-visual and quotation-publication rights plus decoder, quote, handoff, and schema blockers. No human signature or rights grant was fabricated, so the asset proof and direct-lane retirement remain blocked.
 15. The blocker-resolution investigation is recorded in `.ai/analyses/cl0347_walgit_blocker_resolution_strategy.md`. Reviewed upstream Walgit already supports an authenticated non-admin `trusted_forwarder` that may set `X-Walgit-Principal`; this lets contributor Bearers remain edge-only and return 401 at the direct Walgit host. The investigation also identifies `why-we-sleep` as the lowest-risk asset candidate: one 73,428-byte JPEG, current 50-note Remy decoder acceptance, an exact recoverable root image manifest, and six release-ledger errors tied to missing image/handoff projections. Its authoritative cover scope remains pending and must be reconciled explicitly.
 16. Task 5.1a is implemented on the local-only Walgit overlay at commits `795a636` and `1e1ff31`. Walgit configuration contains only `me` and non-admin `edge-hop`, with `trusted_forwarders=["edge-hop"]`; nginx terminates active/next contributor Bearers, replaces upstream authorization with the hop credential, binds the mapped principal, strips spoofed trust headers, and preserves literal route ACLs. RED failed on the superseded single-token design; GREEN passed 33 Python edge/architecture contracts, the native Rust trusted-forwarder unit, shell syntax, and the Docker image build. The sole remote remains `https://github.com/tobi/walgit.git`, and no overlay commit was pushed.
-17. Railway environment `i347-containment` (`fa097698-9422-47cf-88fe-a2868be0dccc`) and offline edge service `i347-edge` (`72ae14d7-141d-4623-98b2-c849c70dff4e`) were created additively but contain no deployment, domain, volume, repository, or data. Official Railway environment evidence showed that an empty environment cannot attach the existing Walgit service through `railway up`. A second environment, `i347-containment-v2` (`b8fa94af-9b8b-4b72-a55d-628812559900`), was therefore created as an undeployed production duplicate with initial deploys suppressed. Its store prefix was changed before deployment to `walgit/i347-containment-v2`, and distinct mode-0600 owner, hop, active, and next credentials were generated. Exact Walgit commit `1e1ff31` deployed successfully as `eb2dadd4-9a8a-4a1c-aa3a-67a0aed48a93`; health and readiness return 200, owner and hop authentication return 200, and the edge-only contributor returns 401 directly even with a spoofed forwarded principal. Deployment logs contain none of the four staging credentials. Production remained unchanged. The only remaining staging-topology mutation is deletion of the never-deployed offline edge service in the old environment to free its service slot; that exact action awaits approval.
+17. Railway environment `i347-containment` (`fa097698-9422-47cf-88fe-a2868be0dccc`) and offline edge service `i347-edge` (`72ae14d7-141d-4623-98b2-c849c70dff4e`) were created additively but contained no deployment, domain, volume, repository, or data. Official Railway environment evidence showed that an empty environment cannot attach the existing Walgit service through `railway up`. A second environment, `i347-containment-v2` (`b8fa94af-9b8b-4b72-a55d-628812559900`), was therefore created as an undeployed production duplicate with initial deploys suppressed. Its store prefix was changed before deployment to `walgit/i347-containment-v2`, and distinct mode-0600 owner, hop, active, and next credentials were generated. Exact Walgit commit `1e1ff31` deployed successfully; health and readiness return 200, owner and hop authentication return 200, and the edge-only contributor returns 401 directly even with a spoofed forwarded principal. Deployment logs contain none of the four staging credentials. Production remained unchanged. Exact deletion approval for the never-deployed old edge was executed; the final two-service topology and evidence are recorded in item 22.
 18. The read-only remediation planner is implemented at commit `d75047e`. Against initial inventory `d049826f3c81f35ba555ec6e882b36e3ee1ebe0a00e2cd525a5a2cf2182ac336`, it reproduced exactly 4 `local-repair`, 2 `exact-corpus-recovery`, 14 `legacy-reintake`, 43 `full-reconstruction`, and 0 `owner-decision-required` rows, with deterministic plan SHA-256 `cebe420b0f1e19f1967c864c3100be9f0689a058f9768ed04b97e6d183e05253`.
 19. Three non-destructive local repairs changed only private source/packet readiness: `why-we-sleep` received its exact checkpointed root image manifest, while `thinking-in-systems` and `total-freedom` received build image manifests byte-identical to the already reviewed zero-asset roots. The applied inventory is now 84 `canonical-ready`, 60 `workspace-incomplete`, and one `already-staged`, with SHA-256 `71b1ace80dca1888dcb65474ea67a027343e89f724f39b5d67dabc9212e771eb`. Current remediation plan remains 1 local repair, 2 exact recoveries, 14 re-intakes, 43 reconstructions, and 0 silent fallbacks.
 20. `why-we-sleep` root and build image manifests were initially restored byte-identically from recovery hash `b9f1b3031fb54caf34fb3e4ed3dfe839688f36d6c9f3bf6929c0e344f0fb39d3`; the exact cover was then classified without approving it as `publication_kind=source_visual`, `authorization_scope=source_visual_publication`, and `source_candidate_id=source-v1`, producing current root/build hash `4c6d12a5fc151af08dd6159af0a30338c7576668b23475d10eaf716a01c45c44`. Its 73,428-byte JPEG remains exactly `31de81a4864b9659d8bb28423c9558038ee1b73c5224e52c480c9d59c14e6ac3`. Release validation now stops on the explicit pending `source_visual_publication` scope plus the expected image/profile/handoff hash renewals. Booklib commit `9d3d6dc` proves this gate applies even when the visual inventory selects zero inline figures. No rights status or human approval was changed.
 21. `the-infinity-machine` legacy arrays were wrapped losslessly by commit `c231a81`: 58 concept records retain hash `521b28eab92ea7237a43f7eedcc18ab3e1c6857f7963be077f54eb39026bdcf5`, and 56 thread records retain `cce46745165412e7e913bac9ed751e9606e2240f570d148432b73bea6b0f05f9`. Recovery checkpoint `2814299a56ba185d15ff27f7e9c2388a06f9b9a28492bfc86b7d2b4fbc3ebd4f` retains the original arrays. Current BookOps evidence proves only `graph-approved`; every record still lacks current `concept_id` or `claim_id` reconciliation, so sections, decoder acceptance, handoff, and staging remain blocked rather than fabricated.
+22. Exact approval removed only never-deployed offline edge service `72ae14d7-141d-4623-98b2-c849c70dff4e`; a mistakenly recreated empty service was immediately removed after evidence showed the CLI was still linked to the old environment. The local link was corrected before replacement edge service `00df95ad-9d10-487d-8d3d-02f424c73942` was created beside staging Walgit. Edge deployment `c2e47c15-5fc4-4727-86c2-e5c7ef0a553e` runs local-only commit `9a1f6d1`. Staging matrix results: active and next tokens pass, append-only contributor push advanced `main` from `15490a299d10e0442329bfd2124dd0770dec7ad6` to `7ea02e3f8a684b7fcfa26927f069aa6a8eb132e9`, cross-slug/admin/method/query/encoded-path probes deny, direct contributor returns 401, spoofed trust headers resolve only to `i347-containment`, and logs contain no staging credential. A live 499/HTTP2 symptom was traced to nginx retaining Walgit's removed private IP after redeploy; RED/GREEN added dynamic resolver semantics and a live Walgit restart now preserves edge 200 without an edge restart.
+23. The production rollback dossier is retained privately and records current production Walgit deployment `e52d3ca0-a532-44b2-8bc7-c8b2526e7302`, domain `4669c60b-c849-4940-a0a4-2e61349c6288`, bucket `carto-captures`, prefix `walgit`, volume `walgit-volume` at `/var/lib/walgit`, non-secret variable names, and the dashboard/public-API arbitrary-deployment rollback procedure. Production remains unchanged.
+24. The owner confirmed the exact `why-we-sleep` cover-only authorization. Source manifest hash is now `3edf59132f56c4ce282baa43464b8f4b099ebcf6038fdb9d9b77b38a53359bbe`; image manifest hash remains `4c6d12a5fc151af08dd6159af0a30338c7576668b23475d10eaf716a01c45c44`; corpus, notes, sections, graph, and asset bytes are unchanged. Commit `5707c86` adds a checkpoint-bound rebind tool with three RED/GREEN cases. Baseline checkpoint `c77bdbd517e7fd6dbbe0777e638d538f615af9506b044234017f06840f629acc` retains prior approvals. Rebind produced profile fingerprint `6a231227638eb26a4e5af162c3e060687f2fcd4b428da0a3d9c90ff84a2e2b7e`, left approvals pending, passed draft validation, and yielded BookOps `private-authoring-complete` observation `c19be280ad02aae75d1c1b92acdfe5c4c36607eeb1b43378cdb72cb7656d1255`. Applied inventory is 84 canonical-ready, 60 workspace-incomplete, one already-staged, SHA-256 `b0c4ecc3b72102e50d996aa28d7965280ecf9f54f7c76860c8aa0f70ff02807b`.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -1496,16 +1499,17 @@ Remove it from both active and next edge slots. Walgit never contains this crede
 
 Phase 6 cannot start until this completes.
 
-**Execution result — 2026-09-01:** Staging Walgit is deployed and its direct
-authentication boundary is proven. Environment `i347-containment-v2` uses
-isolated prefix `walgit/i347-containment-v2`; deployment `eb2dadd4-9a8a-4a1c-aa3a-67a0aed48a93`
-is healthy, ready, and free of credential leakage. Owner and non-admin hop
-credentials authenticate; the external contributor credential returns 401
-directly despite a spoofed forwarding header. The public edge is not yet
-deployed because Railway's service limit is occupied by the never-deployed
-offline edge service in the old empty environment. Deleting only that exact
-service is the narrowest safe recovery and awaits explicit approval. No
-production service, domain, variable, volume, repository, or R2 object changed.
+**Execution result — 2026-09-01:** Steps 1–3 and 5 are complete. Environment
+`i347-containment-v2` uses isolated prefix `walgit/i347-containment-v2`;
+Walgit deployment `94757716-a7d6-402b-bf31-e1f210b68f2f` and edge deployment
+`c2e47c15-5fc4-4727-86c2-e5c7ef0a553e` are healthy. The complete active/next,
+push/clone, hostile-path, direct-401, spoofing, dynamic-DNS, attribution, and
+redaction matrix passes against remote `main` SHA
+`7ea02e3f8a684b7fcfa26927f069aa6a8eb132e9`. The production rollback dossier
+is complete and production remains unchanged. Step 4 now awaits exact approval
+to delete and recreate only staging Walgit domain
+`ce6c8762-d797-4719-bfe2-7f0848931047`; production deployment and domain
+removal remain separately gated.
 
 ---
 
@@ -1760,14 +1764,14 @@ No gate is waived. Expected: fresh `release-eligible`, current human decoder/Wel
 
 Expected: exact asset bytes/MIME/manifest provenance in the packet and live layer; Pages and visual/mobile checks pass; closure records the walgit SHA.
 
-**Execution result — 2026-09-01:** Steps 1, 2, and the byte-preserving part of
-Step 5 are complete. The exact root manifest was restored, the cover now has a
-machine-readable source/scope classification, and the cover-rights validator
-closes the zero-inline-visual gap. The current release remains blocked on
-explicit owner confirmation or rejection of the exact 2026-08-11 cover-only
-authorization, authorization/profile hash rebind, and a renewed hash-bound
-handoff. No source rights status, reviewer signature, asset byte, packet, R2
-object, Pages deployment, or live release was changed.
+**Execution result — 2026-09-01:** Steps 1–5 are mechanically complete. The
+owner confirmed the exact cover-only scope; source and image bindings were
+recomputed by the checkpoint-bound tool while corpus, candidates, units,
+notes, sections, graph, and JPEG bytes remained unchanged. Draft validation
+passes and BookOps proves `private-authoring-complete`. Release remains blocked
+only on exact human renewal of the rebound profile approvals and a current
+schema-v2 handoff. No reviewer signature was inferred, and no packet, R2
+object, Pages deployment, or live release changed.
 
 ### Task 7.5: Retire direct publication only after every cutover gate passes
 
