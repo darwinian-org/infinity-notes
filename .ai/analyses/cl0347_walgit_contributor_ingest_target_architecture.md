@@ -1,13 +1,13 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Amended GATE 1 passed 2026-08-30 (not implemented)
-**Date:** 2026-08-29; execution-readiness amendments 2026-08-30
+**Status:** 2026-08-31 blocker-resolution amendment owner-approved; formal amended G1/G2 workflow synchronization pending
+**Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, and asset-proof amendments 2026-08-31
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
 **Audience:** Operator, stewards, independent reviewers
 **Does not implement:** no product code, no publish job, no walgit policy, no Worker changes
 
-This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. They do not invent a second ingest path, a GitHub markdown PR flow, or a Worker that reads walgit objects.
+This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. The 2026-08-31 blocker-resolution amendment replaces duplicated contributor credentials with Walgit's reviewed trusted-forwarder contract, classifies the unresolved catalog into explicit remediation cohorts, and selects `why-we-sleep` as the evidence-minimizing asset proof. The amendments do not invent a second ingest path, a GitHub markdown PR flow, or a Worker that reads walgit objects.
 
 ---
 
@@ -456,10 +456,11 @@ The owner's private manuscript is attached at book-build/source-private/ on the 
 | Principal | Who | Token | Writes |
 | --- | --- | --- | --- |
 | me | Owner / stewards | Owner-only Bearer | Any repo, including clones for publish. Never share. |
-| contributor-id | One human contributor | One Bearer, write=true, admin=false | Only books/<slug>.git after the edge passes (see section 8). |
-| contributor-id-agent | Authoring agent acting for that human | Separate Bearer, write=true | Same repo as the human. Cannot publish. Must not be me. |
+| edge-hop | nginx service only | One Bearer, write=true, admin=false; configured in Walgit and nginx only | Authenticates the private edge-to-Walgit hop and may forward only the principal already resolved by the exact edge ACL. Never deliver to a contributor. |
+| contributor-id | One human contributor | One edge-only Bearer; absent from Walgit | Only books/<slug>.git after the edge passes (see section 8). |
+| contributor-id-agent | Authoring agent acting for that human | Separate edge-only Bearer; absent from Walgit | Same repo as the human. Cannot publish. Must not be me. |
 
-Ops mints `{principal, token_env, write=true, admin=false}` on Railway and adds the exact principal/slug to the edge. The contributor receives only the Bearer token (out of band, once) and the Git URL `https://<public-edge-host>/books/<slug>.git`.
+Ops configures `{principal = "edge-hop", write=true, admin=false}` plus `trusted_forwarders=["edge-hop"]` in Walgit. The edge maps each contributor Bearer to one exact principal/slug, replaces the upstream `Authorization` with the hop Bearer, and sets `X-Walgit-Principal` only from that resolved mapping. Contributor Bearers are never configured in Walgit, so the same Bearer sent directly to Walgit returns 401 before domain removal. The contributor receives only their edge Bearer (out of band, once) and the Git URL `https://<public-edge-host>/books/<slug>.git`.
 
 They never receive Wrangler, R2, Railway project, or the Worker release-publish secret.
 
@@ -477,7 +478,8 @@ Owner fetches with principal `me` through a mode-0600 temporary Git config, with
 
 - One token per human or agent. Do not reuse tokens across people.
 - Authoring agents use the agent principal, never me, never the Worker release-publish secret.
-- Rotate by minting a new principal token and discarding the old env; do not put rotation procedure in the packet.
+- The edge supports active and next token slots for one contributor principal so rotation is additive: add next, prove both, deliver next, promote, remove old, and prove old 401. Walgit does not redeploy for contributor rotation.
+- Reject contributor mappings to reserved principals including `me` and `edge-hop`.
 - anonymous_read=false: a contributor cannot read another book's packet without a token that can.
 
 ---
@@ -574,10 +576,13 @@ Until the edge and policy are live-tested together:
 Required v1 containment:
 
 - Walgit is private-network only; nginx is the sole public ingress.
-- The edge maps a bearer to one principal, allows `me` globally, and allows a contributor only Git upload-pack/receive-pack on one exact `.git` path. Everything else is 403.
+- Contributor credentials exist only at the edge. Walgit recognizes `me` and one non-admin `edge-hop`; only `edge-hop` is a trusted forwarder.
+- The edge maps a bearer to one principal, rejects reserved contributor principals, allows `me` globally, and allows a contributor only Git upload-pack/receive-pack on one exact `.git` path. Everything else is 403.
+- The edge replaces upstream `Authorization` with the hop credential and sets `X-Walgit-Principal` from the resolved map after stripping all client-supplied Walgit trust headers. It does not announce `client-authorization` for this flow.
+- The same contributor bearer sent directly to Walgit returns 401. A direct caller cannot self-assert `X-Walgit-Principal`; Walgit honors it only from authenticated `edge-hop`.
 - Runtime-rendered edge config contains token bytes; committed templates contain placeholders only.
 - Per-repo `policy.json` locks `refs/heads/main` to the contributor/agent plus `me` as defense-in-depth.
-- A live matrix proves own-slug push, cross-slug denial, policy/settings/API/repo-admin denial, direct-host unavailability, `me` access, and revoked-token 401.
+- A live matrix proves own-slug push, cross-slug denial, policy/settings/API/repo-admin denial, direct contributor 401 before domain removal, direct-host unavailability after removal, `me` access, active/next rotation, and revoked-token 401.
 - Then, and only then, mint one real contributor.
 
 ---
@@ -594,7 +599,7 @@ Required v1 containment:
 
 ### Steward / operator
 
-1. Follow `.ai/knowledges/walgit_token_minting_runbook.md`: configure `{principal, write=true, admin=false}` in walgit and the exact edge ACL entry, redeploy, live-test, install policy as `me`, and hand the contributor token + URL only.
+1. Follow `.ai/knowledges/walgit_token_minting_runbook.md`: configure one non-admin trusted `edge-hop` in Walgit, configure the contributor only in the exact edge ACL, redeploy, prove the contributor token returns 401 directly, install policy as `me`, and hand the contributor token + URL only.
 2. Keep the manuscript in the existing private drop. Record corpus_sha256.
 3. When a packet SHA is ready, run the owner publish job (section 6).
 4. Sign decoder and Welcome as a human other than the authoring agent. Bind to artifact hashes.
@@ -635,9 +640,10 @@ Migration is inventory-first and restartable, not one optimistic bulk session:
 2. Classify every live ID exactly once as canonical-ready, packet-ready/source-missing, workspace-incomplete, live-only, or already-staged.
 3. Stage canonical-ready books in owner-approved waves of at most ten, journaling workspace, packet/corpus digests, walgit SHA, and verification. Implementation runs in the primary checkout at `/Users/pureicis/dev/infinity-notes`, alongside the ignored private workspaces at their canonical `examples/` paths; do not create an auxiliary I347 worktree or move private source to satisfy checkout topology.
 4. Recover private sources/workspaces for every unresolved ID through owner evidence. Public R2 output does not prove authoring provenance.
-5. Zero unresolved IDs is a hard cutover gate. Missing inputs never become fabricated legacy packets or silent skips.
-6. Prove one asset-bearing live replacement through the same lane.
-7. Only then update the canonical publication skill/runbook and require walgit or evidenced break-glass provenance for every release.
+5. Preserve the five canonical classes and assign each unresolved entry one explicit private remediation lane: `local-repair`, `exact-corpus-recovery`, `legacy-reintake`, `full-reconstruction`, or `owner-decision-required`. Current evidence yields four local repairs, two exact-corpus recoveries, fourteen legacy re-intakes, and forty-three full reconstructions.
+6. Zero unresolved IDs is a hard cutover gate. Missing inputs never become fabricated legacy packets or silent skips. If the owner changes this completion model, amend G1/G2 explicitly and retain the manual lane for every listed legacy exception.
+7. Use `why-we-sleep` as the preferred asset replacement candidate because its current Remy decoder acceptance is hash-bound and only six release-ledger errors remain. Restore its exact root image manifest from the BookOps checkpoint, close the cover-rights validator gap, reconcile the authoritative cover-only source-visual grant, rebind hashes without semantic drift, renew only invalidated approvals, then prove the same asset lane.
+8. Only then update the canonical publication skill/runbook and require walgit or evidenced break-glass provenance for every release.
 
 ---
 
@@ -664,7 +670,7 @@ Migration is inventory-first and restartable, not one optimistic bulk session:
 
 The original target was agreed 2026-08-29. Remy ratified the execution-readiness amendments below on 2026-08-30 by directing completion of every action required to make the plan execution-ready, then passed amended GATE 1 as the issue's recorded Reviewer. Owner and Reviewer are the same Notion person for I347; the workflow still records review and acknowledgement transitions separately.
 
-1. **Tokens.** Operator dry-run with `onboard-dry-run` first. Then deploy/live-test the exact edge plus `admin=false` contributor token and `policy.json`; remove direct public ingress; then mint a real person. Do not mint an outsider onto host-wide write.
+1. **Tokens.** Operator dry-run with `onboard-dry-run` first. Then deploy/live-test the exact edge with edge-only contributor credentials, one non-admin Walgit `edge-hop`, `trusted_forwarders=["edge-hop"]`, and `policy.json`. Prove the contributor token returns 401 directly before removing public ingress; then remove that ingress and mint a real person. Do not configure an outsider bearer in Walgit.
 
 2. **Manuscript drop.** Operator-authored books keep `examples/<id>/book-build/source-private`. Community packets use a hash-keyed local cache keyed by `corpus_sha256`. Do not fetch manuscripts from walgit. Private R2 for manuscripts only if the publish job must run off this Mac.
 
@@ -683,5 +689,9 @@ The original target was agreed 2026-08-29. Remy ratified the execution-readiness
 9. **Migration.** Inventory all live IDs, stage canonical inputs in bounded waves, and block manual-lane retirement until zero unresolved IDs and both text/asset replacement proofs.
 
 10. **Contributor outcome.** The first real contributor proves scoped push plus durable refusal. Promoting a contributor packet through human approval to publication is explicitly follow-up work.
+
+11. **Containment hop.** Supersede the duplicated contributor-token implementation with edge-only contributor bearers and Walgit's reviewed trusted-forwarder contract. The hop token is service-only, `write=true/admin=false`, and the edge must reject reserved principal mappings, strip spoofed forwarding headers, support active/next rotation, and retain direct contributor 401 as a blocking live check.
+
+12. **Asset proof.** Supersede the tentative `how-to-solve-it` candidate with `why-we-sleep`, conditional on exact cover-only rights reconciliation. Its recovery checkpoint image-manifest hash matches the canonical build manifest and reviewed profile hashes, and its existing Remy decoder acceptance binds the current 50 rendered notes. Any rights or hash rebind invalidates only the evidence actually changed; no approval or signature is fabricated.
 
 Not in scope still: feed, mobile, GitHub public lag, MCP authoring tools, Tauri.

@@ -5,11 +5,11 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Execution in progress — GATE 2 passed; evidence-driven live-preflight amendment recorded 2026-08-31
+**Status:** Execution in progress — 2026-08-31 blocker-resolution amendment owner-approved; formal amended G1/G2 workflow synchronization pending before corrective implementation
 **Created:** 2026-08-30
-**Updated:** 2026-08-31 after authenticated live preflight exposed and isolated two implementation-boundary defects
+**Updated:** 2026-08-31 after production proof and blocker-resolution investigation selected trusted edge-hop forwarding, explicit recovery cohorts, and `why-we-sleep` as the asset proof
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
-**Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance; an nginx edge enforces principal-to-repository access before requests reach walgit. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
+**Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance. Contributor Bearers exist only at nginx; nginx authenticates to Walgit as non-admin `edge-hop` and sets `X-Walgit-Principal`, which Walgit accepts only from that trusted forwarder. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
 **Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, nginx tested in Docker, Railway, Cloudflare Workers/Pages.
 
 **Canonical issue identity:** The CL Issue Tracker generated **I347** (`3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`). All architecture, plan, review, branch, PR, and completion artifacts use the zero-padded `cl0347_` / `I347` identity.
@@ -17,6 +17,7 @@
 **References:**
 
 - `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
+- `.ai/analyses/cl0347_walgit_blocker_resolution_strategy.md`
 - `.ai/knowledges/walgit_contributor_onboarding.md`
 - `.ai/tasks/plib_canon_authoring_campaign.md`
 - `scripts/booklib/derive-milestone.mjs`
@@ -132,6 +133,7 @@ These observations were produced by the implemented lane against the configured 
 12. Restartable wave code defaults to dry-run, caps waves at ten, writes a mode-0600 fsynced journal only after remote SHA/tree verification, resumes exact packets, creates a new commit for changed packets, stops on the first push/verification/census failure, and aborts on storage budget before materialization. First dry-run wave proposes ten books totaling 13,959,057 bytes; it created no packet directory, journal, or network write.
 13. The unresolved view names 63 exact workspace evidence gaps and exits nonzero. Owner evidence is required one ID at a time; public R2 output is not treated as provenance.
 14. All 51 canonical-ready asset-bearing live candidates currently stop at `rendered` on missing decoder acceptance. Most also have pending `source_visual_publication`; `theory-and-reality`, `thinking-in-bets`, and `trades-quotes-and-prices` have approved source-visual status but still lack genuine human decoder acceptance. `how-to-solve-it` has one byte-verified 178,839-byte cover but pending source-visual and quotation-publication rights plus decoder, quote, handoff, and schema blockers. No human signature or rights grant was fabricated, so the asset proof and direct-lane retirement remain blocked.
+15. The blocker-resolution investigation is recorded in `.ai/analyses/cl0347_walgit_blocker_resolution_strategy.md`. Reviewed upstream Walgit already supports an authenticated non-admin `trusted_forwarder` that may set `X-Walgit-Principal`; this lets contributor Bearers remain edge-only and return 401 at the direct Walgit host. The investigation also identifies `why-we-sleep` as the lowest-risk asset candidate: one 73,428-byte JPEG, current 50-note Remy decoder acceptance, an exact recoverable root image manifest, and six release-ledger errors tied to missing image/handoff projections. Its authoritative cover scope remains pending and must be reconciled explicitly.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -183,9 +185,9 @@ The completed state is one provenance-bound publication lane with explicit human
 - **Situation:** The deployed walgit build has host-wide write tokens and no per-principal repository scope.
 - **Complication:** Ref policy alone cannot stop cross-slug creation/push, and the deployed revision cannot be read from health metadata.
 - **Question:** Where does v1 principal-to-repository authorization live?
-- **Answer 1 — exact edge ACL (selected):** A private walgit service sits behind a public nginx edge. The edge maps a bearer to one principal, allows `me` globally, and allows a contributor only the four smart-HTTP read/write operations on one exact `.git` path. *Pros:* bounded, independently testable, no Rust fork. *Cons:* token configuration is duplicated and requires a redeploy.
+- **Answer 1 — exact edge ACL with a trusted hop (selected, amended):** A private walgit service sits behind a public nginx edge. Contributor Bearers exist only at the edge. The edge maps a Bearer to one principal, allows `me` globally, allows a contributor only the four smart-HTTP operations on one exact `.git` path, replaces upstream authorization with a service-only non-admin `edge-hop` Bearer, and sets `X-Walgit-Principal`. Walgit lists only `edge-hop` in `trusted_forwarders`, so the contributor Bearer returns 401 directly. *Pros:* bounded, independently testable, no Rust fork, no duplicated contributor credential, direct bypass closes before domain deletion. *Cons:* the hop credential is high-value and requires strict header stripping, reserved-principal rejection, and rotation evidence.
 - **Answer 2 — maintain a scoped Rust fork:** Add repository scopes to walgit. *Pros:* one authorization layer. *Cons:* delays v1 and creates a fork burden.
-- **Decision:** Use Answer 1 for v1, with current-upstream admin separation as defense-in-depth and a future upstream scoping proposal.
+- **Decision:** Use amended Answer 1 for v1, with current-upstream admin separation and policy as defense-in-depth. The local duplicated-token edge is evidence for the ACL but is superseded before deployment.
 
 ### Decision B — release protocol
 
@@ -1394,6 +1396,50 @@ Expected: tests pass and image builds.
 
 Use the walgit repo's commit convention after reviewing `git diff --check` and staged file names. Do not push the deployment branch to upstream or a fork.
 
+### Task 5.1a: Supersede duplicate contributor credentials with a trusted edge hop
+
+**Files in `/Users/pureicis/dev/walgit`:**
+
+- Modify: `deploy/railway-edge/nginx.conf.template`
+- Modify: `deploy/railway-edge/docker-entrypoint.sh`
+- Modify: `deploy/railway-edge/live-smoke.sh`
+- Modify: `tests/railway_edge.py`
+- Modify: `walgit.railway.toml`
+
+**Step 1: Write failing trusted-forwarder tests.**
+
+Require contributor Bearers to be absent from Walgit configuration; require one `edge-hop` token with `write=true`, `admin=false`, and `trusted_forwarders=["edge-hop"]`; require the edge to replace upstream `Authorization` with the hop Bearer and set `X-Walgit-Principal` from the resolved map. Cover direct contributor 401, direct spoofed-principal rejection, untrusted forwarder rejection, trusted-hop forwarding, reserved-principal refusal, and active/next contributor rotation.
+
+**Step 2: Run RED.**
+
+```bash
+uv run --with pytest python -m pytest tests/railway_edge.py -q
+```
+
+Expected: FAIL because the current edge forwards the contributor Bearer, strips rather than sets `X-Walgit-Principal`, has no hop credential, accepts a configurable contributor principal of `me`, and has no next-token rotation slot.
+
+**Step 3: Implement the minimum trusted-hop edge.**
+
+Keep exact literal request-target ACLs. Render owner, hop, active contributor, and optional next contributor credentials only at runtime. Reject `me` and `edge-hop` as contributor principals. Clear every client-supplied Walgit trust header, set the mapped principal explicitly, and never announce `client-authorization` for this flow.
+
+**Step 4: Run GREEN and upstream authentication tests.**
+
+```bash
+uv run --with pytest python -m pytest tests/architecture_overview.py tests/railway_edge.py -q
+docker build -t walgit-edge:test deploy/railway-edge
+cargo test -p walgit-server auth::tests::forwarded_principal_requires_trusted_caller --lib
+```
+
+Expected: all pass; no secret appears in committed bytes, child argv, observations, or logs.
+
+**Step 5: Update the token runbook contract before deployment.**
+
+The contributor token is edge-only; Walgit receives only `me` and `edge-hop`. Rotation is active → active+next → next → old 401 and does not redeploy Walgit.
+
+**Step 6: Commit locally only.**
+
+Review the exact staged paths and keep the sole remote at `https://github.com/tobi/walgit.git`. Do not push the overlay.
+
 ### Task 5.2: Rehearse, deploy, and prove live containment
 
 **Files:**
@@ -1401,27 +1447,37 @@ Use the walgit repo's commit convention after reviewing `git diff --check` and s
 - External: Railway walgit and edge services
 - Runtime evidence: Issue Thread and private operator logs
 
-**Step 1: Create a throwaway `contain-test` token in both configurations.**
+**Step 1: Create an isolated `i347-containment` Railway environment.**
 
-Contributor token is `write=true, admin=false`; only `me` is admin. Token values remain Railway secrets.
+Use separate owner, hop, and containment contributor secrets plus a non-production R2 prefix such as `walgit/i347-containment`. Do not reuse production contributor credentials or the production Walgit prefix.
 
-**Step 2: Deploy the exact local overlay commit to a non-production Railway environment with the Railway CLI and run `live-smoke.sh`.**
+**Step 2: Deploy exact Walgit and edge commits to separate services.**
 
-Expected: health, owner clone, own-slug contributor push, cross-slug denial, admin denial, and token-redaction checks pass.
+Deploy Walgit from the repository root and the edge from `deploy/railway-edge --path-as-root`. The edge uses `http://walgit.railway.internal:8080`; only the edge receives a public domain.
 
-**Step 3: Review rollback and public-domain cutover.**
+**Step 3: Run the complete staging matrix.**
 
-Rollback restores the former public service domain and removes the edge domain. Record current domains before mutation.
+Expected: health, owner access, own-slug clone and append-only push, cross-slug/admin/method/query/encoded-path denial, direct contributor 401, spoofed forwarding denial, trusted-hop attribution, active/next rotation, and token redaction all pass against a real Walgit service.
 
-**Step 4: Obtain explicit production approval and deploy the same exact local commit with the Railway CLI.**
+**Step 4: Rehearse domain deletion and recovery in staging.**
 
-Remove walgit's direct public domain; make the edge the only public ingress; update `public_url` and operator docs.
+Record whether a deleted Railway-provided hostname can be recreated. Record the exact owner-only emergency-domain procedure if the old hostname cannot be reclaimed. Do not infer production rollback semantics.
 
-**Step 5: Run the hostile live matrix.**
+**Step 5: Review the production rollback dossier.**
 
-Expected: own push succeeds; other slug, repo create/delete, policy PUT/DELETE/dry-run, settings, API mutation all return edge 403; `me` retains access; the former direct public host is unavailable.
+Record the current Walgit deployment ID, variable names, domain/domain ID, R2 prefix, volume, edge rollback candidate, and Railway dashboard/API rollback procedure. Healthcheck success is deployment gating only; the hostile matrix remains required.
 
-**Step 6: Revoke `contain-test`, redeploy, and prove the old token returns 401.**
+**Step 6: Obtain explicit production approval and deploy additively.**
+
+Deploy Walgit hop trust while retaining the direct domain. Deploy and expose the edge. Prove the contributor token returns 401 directly before requesting permission to delete any domain.
+
+**Step 7: Obtain action-time destructive approval and remove the direct domain.**
+
+Delete only the recorded Walgit service domain. Make the edge the only contributor-facing ingress, update `public_url`, and prove the former direct host is unavailable. Do not delete services, volumes, repositories, R2 objects, or assets.
+
+**Step 8: Revoke `contain-test` and prove the old token returns 401.**
+
+Remove it from both active and next edge slots. Walgit never contains this credential. Re-run owner, hop, contributor, direct-host, and hostile-path checks.
 
 Phase 6 cannot start until this completes.
 
@@ -1437,9 +1493,9 @@ Phase 6 cannot start until this completes.
 - Modify: `.ai/knowledges/walgit_contributor_onboarding.md`
 - Modify: `scripts/book-skill-contract.test.mjs`
 
-**Step 1: Document preconditions and exact two-layer configuration.**
+**Step 1: Document preconditions and the trusted-hop configuration.**
 
-Include: owner-approved principal/slug, 32-byte token generation, Railway secret, walgit `write=true/admin=false`, exact edge ACL entry, redeploy order, own-path smoke test, policy install, out-of-band delivery, rotation, revocation, and rollback.
+Include: owner-approved principal/slug, 32-byte token generation, edge-only contributor secret, Walgit `edge-hop` with `write=true/admin=false`, `trusted_forwarders=["edge-hop"]`, reserved-principal rejection, exact edge ACL entry, direct contributor 401, redeploy order, own-path smoke test, policy install, out-of-band delivery, active/next rotation, revocation, and rollback. Remove instructions that duplicate a contributor secret into Walgit.
 
 **Step 2: Document policy installation.**
 
@@ -1479,7 +1535,7 @@ Required: real contributor identity, canonical slug, consent, and approved out-o
 
 **Step 2: Mint and deploy through the runbook.**
 
-Expected: own-path push/clone succeeds and all hostile-path checks remain denied.
+Expected: the contributor token exists only at the edge; own-path push/clone succeeds; the same token returns 401 directly at Walgit; and all hostile-path checks remain denied.
 
 **Step 3: Install the main-branch ref policy as `me`.**
 
@@ -1604,6 +1660,10 @@ node scripts/walgit-publish/migration-inventory.mjs --show-unresolved
 
 Expected: every `packet-ready-source-missing`, `workspace-incomplete`, or `live-only` ID is listed with its missing evidence paths and no default recovery claim.
 
+**Step 1a: Generate the read-only remediation-lane plan.**
+
+Preserve the five canonical inventory classes and assign each unresolved ID exactly one private remediation lane. Current evidence must reproduce: four `local-repair`, two `exact-corpus-recovery`, fourteen `legacy-reintake`, and forty-three `full-reconstruction` entries. Each row names exact missing/invalid paths, corpus hash when known, source/recovery presence, required owner input, next command, public-byte impact, and invalidated approvals. Unknown evidence becomes `owner-decision-required`, never a default success.
+
 **Step 2: Resolve one ID at a time through owner evidence.**
 
 For each ID, the owner supplies a canonical private workspace/source recovery location or records a new scope decision. Public R2 output is not sufficient evidence for authoring provenance.
@@ -1637,13 +1697,31 @@ Expected completion: zero output IDs and exit 0. If any remain, this issue may c
 
 **Step 1: Select the smallest canonical-ready asset-bearing live book.**
 
-Current evidence shows no asset-bearing book is release-eligible. `how-to-solve-it` is a bounded starting candidate (17 source units, one publishable asset, currently `rendered`), but it must be rechecked and may require a separate authoring/audit review.
+Select `why-we-sleep`, conditional on exact cover-rights reconciliation. Evidence: one 73,428-byte JPEG cover; current 50-note Remy human decoder acceptance bound to section hash `d7ea4a69d9d2af686420f53a8d1a7d0f511a1274dfc12bec20cdb9a13abf190f`; and six release errors caused by a missing root image manifest plus stale image/handoff projections. The BookOps checkpoint root manifest SHA-256 `b9f1b3031fb54caf34fb3e4ed3dfe839688f36d6c9f3bf6929c0e344f0fb39d3` exactly matches the canonical build manifest and reviewed profile hashes.
 
-**Step 2: Complete its existing authoring/audit gates using the author and audit skills.**
+**Step 2: Write RED for the source-derived cover rights gap.**
 
-No gate is waived for this proof. Expected: fresh `release-eligible`, current human decoder/Welcome evidence, approved rights, and byte-identical root/build image manifests.
+Require a publishable source-derived cover to have approved `source_visual_publication` even when the visual inventory has zero selected inline figures. Expected: the current `why-we-sleep` dossier fails because its authoritative scope is pending despite a human-readable image rights string.
 
-**Step 3: Stage, push, preflight, approve, and execute an explicit replacement release through the Phase 4 adapter.**
+**Step 3: Obtain exact owner rights evidence.**
+
+The owner confirms or rejects the recorded 2026-08-11 authorization for the exact cover and cover-only public scope. If confirmed, record admissible evidence basis/reference, authorizer identity/role, confirmation time, exact scope, no-inline constraint, and expiry/review date. Do not infer approval from the image manifest.
+
+**Step 4: Implement and test the authorization-hash rebind.**
+
+Prove corpus, candidates, units, notes, sections, graph, and asset bytes are unchanged; rebind the old source-manifest hash in dependent records; retain prior approvals; set only genuinely affected profile approvals pending; recompute the profile fingerprint; and reject unexpected semantic/public drift.
+
+**Step 5: Restore and verify the exact root image manifest.**
+
+Restore only the missing file from the verified BookOps checkpoint. Prove its bytes equal the current build manifest and reviewed hash. Run the author and audit skills, deterministic rendering, quote audit, identity scan, draft/release ledgers, and decoder hash comparison.
+
+**Step 6: Renew invalidated human approval and BookOps handoff.**
+
+If note and section hashes are unchanged, preserve the existing decoder acceptance. Remy reviews the exact rights/hash-only delta and renews affected profile approvals. Run BookOps release adoption to record a current release-eligible observation, acceptance event, checkpoint, and schema-v2 handoff.
+
+No gate is waived. Expected: fresh `release-eligible`, current human decoder/Welcome evidence, authoritative cover rights, and byte-identical root/build image manifests.
+
+**Step 7: Stage, push, preflight, approve, and execute an explicit replacement release through the Phase 4 adapter.**
 
 Expected: exact asset bytes/MIME/manifest provenance in the packet and live layer; Pages and visual/mobile checks pass; closure records the walgit SHA.
 
@@ -1810,8 +1888,9 @@ Every code task follows: one behavior test → confirm meaningful failure → mi
 - Quote: hostile waiver, owner waiver, stale waiver, warning/failure, current notes binding.
 - Orchestration: failure at every boundary, exact first blocker, no downstream effect, parsed-input/default-effect propagation, protected environment token source, fetch-to-bind through the real temporary-root spelling, refusal idempotency, denylisted slug, release seam.
 - Release: addition/replacement, provenance drift, lock contention, crash/resume at each state, upload retry, Pages/live failure, closure retry, already-live no-op, break-glass.
-- Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, direct-host bypass, token drift/revocation.
-- Migration: every classification, catalog drift, dry-run, wave cap, crash/resume, identical/change SHA, budget abort, zero-unresolved cutover.
+- Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, contributor absent from Walgit, direct contributor 401, spoofed forwarded principal, untrusted forwarder, trusted `edge-hop`, reserved-principal rejection, active/next rotation, direct-host removal, token drift/revocation.
+- Migration: every classification, every remediation lane, no silent lane default, catalog drift, dry-run, wave cap, crash/resume, identical/change SHA, budget abort, source/corpus recovery mismatch, exact checkpoint restore, zero-unresolved cutover.
+- Asset proof: source-derived cover with pending authoritative scope, image-rights text that cannot grant, authorization-only manifest rebind, unchanged corpus/notes/sections/assets, selective approval invalidation, exact checkpoint manifest restore, asset MIME/hash/live responsive evidence.
 
 ### Harness, fixtures, and test data
 
